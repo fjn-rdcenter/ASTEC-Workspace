@@ -1,0 +1,33 @@
+# Cấu hình pipeline. Có thể ghi đè bằng tham số dòng lệnh.
+
+# Bộ chạy:
+#   api         - gọi Anthropic API, cần ANTHROPIC_API_KEY (đầy đủ tính năng: cache, ảnh, fallback)
+#   claude_cli  - gọi `claude -p` bằng phiên đăng nhập Claude Code (chỉ để thử nghiệm;
+#                 không có ảnh, không kiểm soát được cache)
+backend: api
+cli_timeout_s: 900
+
+model: claude-haiku-5-5
+
+# Ngôn ngữ cho mọi trường văn bản người đọc (title, steps, expected...)
+output_language: vi
+
+# Effort theo từng agent: low | medium | high | xhigh | max
+effort:
+  analyzer: high     # trích requirement: sai ở đây thì mọi bước sau sai theo
+  designer: medium   # gọi nhiều lần -> bắt đầu medium, đo trên golden set rồi mới tăng
+  reviewer: high
+
+max_tokens: 64000            # luôn gọi dạng streaming nên đặt cao được
+designer_concurrency: 4      # số lời gọi Agent 2 chạy song song
+max_review_rounds: 2         # số vòng Reviewer -> Designer tối đa
+
+# Fallback phía server khi model từ chối (refusal). Đặt false nếu không muốn dùng beta này.
+server_side_fallback: true
+
+# Đường dẫn context và dữ liệu (tương đối với thư mục chứa file này, hoặc tuyệt đối)
+rules_dir: ../../.claude/rules                              # test_design_rules.md
+shared_dir: ../../../ASTEC-Context/shared                   # conventions (common-standards.md), glossary.md
+testcases_dir: ../../templates/testcases                          # test case mẫu đã duyệt cho Designer
+golden_dir: ../../evaluation/golden                         # bộ dữ liệu vàng cho testgen eval
+samples_dir: ../../evaluation/samples                       # spec mẫu
