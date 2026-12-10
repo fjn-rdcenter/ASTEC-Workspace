@@ -1,0 +1,197 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "requirements": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "description": "Dạng REQ-<MODULE>-<NNN>, ví dụ REQ-AUTH-001",
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "type": {
+            "enum": [
+              "functional",
+              "non_functional",
+              "constraint"
+            ],
+            "type": "string"
+          },
+          "module": {
+            "description": "Tên module/tính năng, viết HOA không dấu, ví dụ AUTH",
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "source_refs": {
+            "description": "ID đoạn trong spec, ví dụ ['§3.2-p4']",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "actors": {
+            "description": "Vai trò liên quan, ví dụ ['Admin', 'Guest']",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "preconditions": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "business_rules": {
+            "description": "Quy tắc nghiệp vụ, ràng buộc dữ liệu, giới hạn số; mỗi mục một quy tắc",
+            "items": {
+              "additionalProperties": false,
+              "description": "Một quy tắc nghiệp vụ hoặc tiêu chí chấp nhận, có ID để test case khai báo `covers`.",
+              "properties": {
+                "id": {
+                  "description": "Để chuỗi rỗng; tgkit tự đánh số (BR-... / AC-...)",
+                  "type": "string"
+                },
+                "text": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "text"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "acceptance_criteria": {
+            "description": "Tiêu chí chấp nhận; mỗi mục một điều kiện kiểm được",
+            "items": {
+              "additionalProperties": false,
+              "description": "Một quy tắc nghiệp vụ hoặc tiêu chí chấp nhận, có ID để test case khai báo `covers`.",
+              "properties": {
+                "id": {
+                  "description": "Để chuỗi rỗng; tgkit tự đánh số (BR-... / AC-...)",
+                  "type": "string"
+                },
+                "text": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "text"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "related_req_ids": {
+            "description": "Requirement có ảnh hưởng chéo",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "ambiguities": {
+            "description": "Điểm spec mơ hồ/thiếu liên quan đến requirement này",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "type",
+          "module",
+          "description",
+          "source_refs",
+          "actors",
+          "preconditions",
+          "business_rules",
+          "acceptance_criteria",
+          "related_req_ids",
+          "ambiguities"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "role_matrix": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "role": {
+            "type": "string"
+          },
+          "allowed_actions": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "denied_actions": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "role",
+          "allowed_actions",
+          "denied_actions"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "open_questions": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "description": "Dạng Q-NNN",
+            "type": "string"
+          },
+          "question": {
+            "type": "string"
+          },
+          "source_refs": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "impacted_req_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "id",
+          "question",
+          "source_refs",
+          "impacted_req_ids"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "requirements",
+    "role_matrix",
+    "open_questions"
+  ],
+  "type": "object"
+}

@@ -1,0 +1,14 @@
+# Cấu hình tgkit. Đường dẫn tương đối tính từ thư mục chứa file này.
+
+output_language: vi          # ngôn ngữ cho mọi trường văn bản người đọc
+max_parallel: 4              # số task tối đa `tgkit next` trả về trong một lượt dispatch
+max_review_rounds: 2         # số vòng Reviewer -> Designer làm lại tối đa
+max_task_failures: 3         # một task bị `accept` từ chối bấy nhiêu lần thì `next` trả error
+
+# Định nghĩa subagent (hash nội dung đưa vào manifest: sửa chỉ dẫn thì bước liên quan tự chạy lại)
+agents_dir: ../../../plugins/testgen/agents
+# Context dùng chung, gộp vào <run>/context/shared.md
+rules_file: ../../../plugins/testgen/references/test_design_rules.md
+shared_dir: ../../../../ASTEC-Context/shared      # common-standards.md, glossary.md
+testcases_dir: ../../../templates/testcases       # ví dụ test case đã duyệt cho test-designer
+schemas_dir: schemas                              # JSON Schema sinh bởi `tgkit schemas`

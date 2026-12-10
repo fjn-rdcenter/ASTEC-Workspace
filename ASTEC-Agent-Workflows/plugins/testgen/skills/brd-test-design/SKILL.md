@@ -21,15 +21,15 @@ Bạn chỉ **điều phối**. Trạng thái và quyết định bước tiếp
 ## Vòng lặp (Giai đoạn 3 sẽ hoàn thiện)
 
 1. Lần đầu: `tgkit prepare <spec...> --out <run>`.
-2. `tgkit next <run>` trả JSON `{action, tasks[], max_parallel}`:
-   - `dispatch`: gọi subagent `testgen:<agent>` cho từng task, song song tối đa `max_parallel`.
-     Prompt cho subagent chỉ gồm: đường dẫn run, `input`, `output` của task, đều là đường dẫn TUYỆT ĐỐI (lấy nguyên văn từ `tgkit next`). Không thêm nhận xét riêng.
+2. `tgkit next <run>` trả JSON `{action, step, progress, tasks[]}` (tgkit tự chạy mọi bước code: đánh ID,
+   kiểm tra, coverage, gộp kết quả):
+   - `dispatch`: gọi subagent `agent` của từng task với đúng `prompt` của task (tgkit đã giới hạn số task mỗi lượt).
+     Dùng nguyên văn `prompt` (đã chứa đường dẫn TUYỆT ĐỐI của input pack và output). Không thêm nhận xét riêng.
      Gọi mọi task của một lượt trong CÙNG một phản hồi để chúng chạy song song, rồi chờ tất cả xong.
-   - `run`: chạy đúng lệnh `tgkit` được trả về.
    - `await_approval`: báo người dùng mở `<run>/testcases.xlsx` để duyệt, hướng dẫn `tgkit import/approve`, rồi DỪNG.
    - `error`: báo lỗi cho người dùng, DỪNG.
-3. Sau mỗi subagent: `tgkit accept <run> <task>`. Lỗi: giao lại cho chính subagent đó kèm thông báo lỗi,
-   tối đa 2 lần. Vẫn lỗi: báo người dùng, DỪNG spec đó.
+3. Sau mỗi subagent: `tgkit accept <run> <task_id>`. Không cần tự giao lại khi bị từ chối: lần `next` sau
+   tự trả lại task đó, prompt đã kèm lỗi; quá số lần cho phép thì `next` trả `error`.
 4. Quay lại bước 2.
 
 ## Cấm

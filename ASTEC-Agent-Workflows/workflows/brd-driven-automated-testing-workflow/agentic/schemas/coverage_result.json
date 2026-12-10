@@ -1,0 +1,69 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "gaps": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "description": "Để chuỗi rỗng; tgkit tự đánh số",
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "uncovered_criterion",
+              "unreferenced_paragraph",
+              "role_conflict",
+              "missing_scenario",
+              "cross_spec_flow",
+              "cross_spec_conflict",
+              "cross_spec_duplicate"
+            ],
+            "type": "string"
+          },
+          "severity": {
+            "enum": [
+              "major",
+              "minor"
+            ],
+            "type": "string"
+          },
+          "req_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "detail": {
+            "type": "string"
+          },
+          "suggestion": {
+            "description": "Scenario/test case cụ thể nên bổ sung",
+            "type": "string"
+          },
+          "source_refs": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "severity",
+          "req_ids",
+          "detail",
+          "suggestion",
+          "source_refs"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "gaps"
+  ],
+  "type": "object"
+}

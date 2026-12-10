@@ -1,0 +1,72 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "findings": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "description": "Để chuỗi rỗng; tgkit tự đánh số",
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "missing_coverage",
+              "duplicate",
+              "ambiguous",
+              "contradicts_spec",
+              "wrong_expected",
+              "not_traceable",
+              "other"
+            ],
+            "type": "string"
+          },
+          "severity": {
+            "enum": [
+              "major",
+              "minor"
+            ],
+            "type": "string"
+          },
+          "req_id": {
+            "type": "string"
+          },
+          "tc_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "detail": {
+            "type": "string"
+          },
+          "suggestion": {
+            "type": "string"
+          },
+          "source_refs": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "severity",
+          "req_id",
+          "tc_ids",
+          "detail",
+          "suggestion",
+          "source_refs"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "findings"
+  ],
+  "type": "object"
+}

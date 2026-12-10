@@ -23,12 +23,11 @@ Viết trường văn bản bằng ngôn ngữ ghi trong `context/shared.md`; ID
 Mọi đường dẫn `<run>`, `input`, `output` trong task là đường dẫn TUYỆT ĐỐI do orchestrator đưa. Dùng nguyên văn, không tự ghép đường dẫn tương đối (đường dẫn tương đối có thể bị hiểu theo thư mục plugin và bị chặn).
 
 Đọc (và chỉ đọc):
-- `<run>/context/shared.md`
-- `<run>/work/in/<task>.json` (input pack được giao)
-- `${CLAUDE_PLUGIN_ROOT}/references/test_design_rules.md`
+- Input pack (đường dẫn trong task): JSON gồm `data` (dữ liệu của task), `read`, `output`, `schema`.
+- Các file liệt kê trong `read` của input pack: luôn có `context/shared.md` (vai trò chung, quy tắc thiết kế test, quy ước, thuật ngữ, context dự án) và `spec_tagged.md`.
+- File schema tại `schema` của input pack.
 
-Ghi: DUY NHẤT file `output` được giao trong task, đúng schema `schemas/consolidation_result.json` của tgkit.
-Không ghi file nào khác. Ghi xong thì kết thúc, trả lời ngắn: đường dẫn file đã ghi và số mục đã tạo.
+Ghi: DUY NHẤT file tại `output` của input pack, là một object JSON đúng schema (không thêm trường, mọi trường bắt buộc; không có thì để chuỗi rỗng hoặc list rỗng). Không ghi file nào khác. Ghi xong thì kết thúc, trả lời ngắn: đường dẫn file đã ghi và số mục đã tạo.
 
 # Cấm
 

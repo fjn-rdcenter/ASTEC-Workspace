@@ -1,0 +1,148 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "req_id": {
+      "type": "string"
+    },
+    "test_cases": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "description": "Dạng TC-<REQ-ID không có tiền tố REQ->-<NN>, ví dụ TC-AUTH-001-03",
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "req_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "covers": {
+            "description": "ID các BR-/AC- mà case này kiểm, lấy từ requirement đang xử lý hoặc requirement liên quan",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "type": {
+            "enum": [
+              "happy",
+              "negative",
+              "boundary",
+              "authorization",
+              "exception"
+            ],
+            "type": "string"
+          },
+          "priority": {
+            "enum": [
+              "high",
+              "medium",
+              "low"
+            ],
+            "type": "string"
+          },
+          "technique": {
+            "description": "Kỹ thuật thiết kế: EP, BVA, decision table, state transition, error guessing...",
+            "type": "string"
+          },
+          "preconditions": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "test_data": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "steps": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "action": {
+                  "type": "string"
+                },
+                "expected": {
+                  "description": "Kết quả mong đợi của bước này; để chuỗi rỗng nếu chỉ kiểm ở cuối",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "action",
+                "expected"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "expected_result": {
+            "description": "Kết quả cuối, phải quan sát/đo được",
+            "type": "string"
+          },
+          "source_refs": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "req_ids",
+          "covers",
+          "type",
+          "priority",
+          "technique",
+          "preconditions",
+          "test_data",
+          "steps",
+          "expected_result",
+          "source_refs"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "not_applicable": {
+      "description": "Loại test không áp dụng cho requirement này, kèm lý do",
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "type": {
+            "enum": [
+              "happy",
+              "negative",
+              "boundary",
+              "authorization",
+              "exception"
+            ],
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "req_id",
+    "test_cases",
+    "not_applicable"
+  ],
+  "type": "object"
+}
