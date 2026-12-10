@@ -3,7 +3,7 @@
 Workflow BRD-driven test design (Phase 1) theo kiến trúc 1 orchestrator + nhiều subagent.
 Kế hoạch: [docs/plans/testgen-agentic-plan.md](../../docs/plans/testgen-agentic-plan.md).
 
-**Trạng thái: khung.** Skill và subagent đã khai báo nhưng chưa triển khai; `tgkit` chưa có.
+**Trạng thái:** 5 subagent có chỉ dẫn đầy đủ (Giai đoạn 2); `tgkit` đã có cho luồng một spec. Orchestrator còn là khung (Giai đoạn 3).
 
 | Thành phần | Gọi bằng | File |
 |---|---|---|
