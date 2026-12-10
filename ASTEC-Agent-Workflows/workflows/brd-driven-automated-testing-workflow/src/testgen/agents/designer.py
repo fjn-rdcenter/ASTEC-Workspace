@@ -34,6 +34,8 @@ Quy tắc:
   không bịa nội dung.
 - test_data cụ thể (giá trị thật), không ghi chung chung "dữ liệu hợp lệ".
 - req_ids luôn chứa ID requirement đang xử lý (có thể thêm requirement liên quan nếu case phủ cả hai).
+- covers: ID các quy tắc (BR-...) và tiêu chí chấp nhận (AC-...) mà case thực sự kiểm. MỖI BR và AC
+  của requirement đang xử lý phải được ít nhất một case phủ. Không khai báo phủ cho mục case không kiểm.
 - ID: TC-<phần sau "REQ-" của requirement>-<NN>, đánh số từ 01. Khi làm lại, GIỮ ID của case không đổi.
 - Không sinh case trùng ý nhau chỉ khác dữ liệu nếu không thuộc lớp tương đương khác.
 </task>"""
@@ -101,9 +103,29 @@ def design_one(
     # Ràng buộc cứng bằng code, không tin hoàn toàn vào LLM
     result.req_id = req.id
     for tc in result.test_cases:
-        if req.id not in tc.req_ids:
-            tc.req_ids.insert(0, req.id)
+        if req.id in tc.req_ids:
+            tc.req_ids.remove(req.id)
+        tc.req_ids.insert(0, req.id)
+    _fix_tc_ids(req.id, result)
     return result
+
+
+def _fix_tc_ids(req_id: str, result: DesignResult) -> None:
+    """Đảm bảo ID dạng TC-<phần sau REQ->-<NN> và không trùng trong cùng requirement.
+    Case đúng dạng giữ nguyên ID (quan trọng khi làm lại); case sai dạng hoặc trùng được cấp số tiếp theo."""
+    prefix = "TC-" + req_id.removeprefix("REQ-") + "-"
+
+    def num(tid: str) -> int | None:
+        tail = tid[len(prefix):]
+        return int(tail) if tid.startswith(prefix) and tail.isdigit() else None
+
+    seen: set[str] = set()
+    next_n = max((n for tc in result.test_cases if (n := num(tc.id)) is not None), default=0) + 1
+    for tc in result.test_cases:
+        if num(tc.id) is None or tc.id in seen:
+            tc.id = f"{prefix}{next_n:02d}"
+            next_n += 1
+        seen.add(tc.id)
 
 
 def design_many(

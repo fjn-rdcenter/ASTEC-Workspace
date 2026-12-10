@@ -26,7 +26,7 @@ Hãy đối chiếu NGƯỢC từng test case với spec qua source_refs và tì
 - ambiguous: bước hoặc expected không đo được, dữ liệu chung chung, phụ thuộc ngầm.
 - contradicts_spec: case mâu thuẫn với spec.
 - wrong_expected: kết quả mong đợi sai hoặc tự bịa so với spec (case có ghi "[CẦN XÁC NHẬN]" là hợp lệ).
-- not_traceable: case không có căn cứ trong spec.
+- not_traceable: case không có căn cứ trong spec, hoặc covers khai báo BR/AC mà case không thực sự kiểm.
 
 Quy tắc:
 - Mỗi finding phải cụ thể: chỉ ra tc_ids, trích source_refs, đưa suggestion làm được ngay.
