@@ -4,7 +4,7 @@
 #   api         - gọi Anthropic API, cần ANTHROPIC_API_KEY (đầy đủ tính năng: cache, ảnh, fallback)
 #   claude_cli  - gọi `claude -p` bằng phiên đăng nhập Claude Code (chỉ để thử nghiệm;
 #                 không có ảnh, không kiểm soát được cache)
-backend: api
+backend: claude_cli
 cli_timeout_s: 900
 
 model: claude-haiku-5-5

@@ -57,6 +57,7 @@ Thư mục workflow này chứa code Python và cấu hình. Context và dữ li
 python -m venv .venv
 .venv\Scripts\activate
 pip install -e ".[docs,dev]"
+# Sử dụng khi backend là api, còn nếu dùng backend là claude_cli thì bỏ qua (Thay đổi ở config.yaml)
 ant auth login        # hoặc đặt biến môi trường ANTHROPIC_API_KEY
 ```
 
