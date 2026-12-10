@@ -216,3 +216,22 @@ user      đầu vào riêng của lần gọi
 - Consolidation Agent nhận bản rút gọn requirement của các spec, không nhận toàn văn spec.
 - Ma trận truy vết, coverage và checklist do code tính từ JSON.
 
+## Tùy chỉnh
+
+- `config.yaml`: backend, model, effort cho từng agent (`analyzer`, `designer`, `reviewer`, `coverage`, `consolidator`), số lời gọi song song (`designer_concurrency`, `max_parallel_calls`), số spec chạy song song (`spec_concurrency`), số vòng rà soát, ngôn ngữ đầu ra, đường dẫn context/dữ liệu.
+- `../../.claude/rules/test_design_rules.md`: nơi chính để cải thiện chất lượng. Khi QA lead sửa cùng một kiểu lỗi nhiều lần, hãy thêm một quy tắc vào đây.
+- `../../../ASTEC-Context/shared/`: quy ước chung (`common-standards.md`) và thuật ngữ (`glossary.md`).
+- `../../templates/testcases/`: 2–3 bộ test case đã được duyệt, dùng làm ví dụ cho Designer.
+- `src/testgen/agents/exporter.py`: đổi cột và sheet theo mẫu của công ty. Các cột QA điền được `review.py` đọc theo tên cột; đổi tên cột thì sửa các hằng số `COL_*`.
+- `server_side_fallback` (chỉ backend `api`): khi model từ chối trả lời, API tự chạy lại trên model dự phòng (beta). Đặt `false` nếu không muốn dùng.
+
+## Đánh giá
+
+- `../../evaluation/golden/`: bộ dữ liệu vàng, mỗi case gồm spec gốc và test case QA lead đã duyệt. Xem [README](../../evaluation/golden/README.md).
+- Chạy lại `testgen eval` sau mỗi lần sửa prompt, quy tắc hoặc context dùng chung để biết thay đổi tốt lên hay xấu đi.
+
+## Giới hạn hiện tại
+
+- Gap do Coverage/Consolidation Agent tìm ra chỉ được báo cáo, chưa tự sinh test case bổ sung. QA thêm case trong Excel hoặc chọn `Chấp nhận bỏ qua`.
+- Duyệt qua Excel và lệnh dòng lệnh, chưa có giao diện web hay đồng bộ Jira/Xray.
+- Với backend `claude_cli`, mỗi lời gọi là một tiến trình `claude` riêng nên chậm hơn backend `api` và tốn tài nguyên máy. Nên giữ `max_parallel_calls` thấp (2–4).
