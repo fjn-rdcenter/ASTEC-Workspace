@@ -1,0 +1,10 @@
+{
+  "extraKnownMarketplaces": {
+    "astec": {
+      "source": { "source": "directory", "path": "./ASTEC-Agent-Workflows" }
+    }
+  },
+  "enabledPlugins": {
+    "testgen@astec": true
+  }
+}

@@ -30,7 +30,7 @@ max_review_rounds: 2         # số vòng Reviewer -> Designer tối đa
 server_side_fallback: true
 
 # Đường dẫn context và dữ liệu (tương đối với thư mục chứa file này, hoặc tuyệt đối)
-rules_dir: ../../../.claude/rules                              # test_design_rules.md
+rules_dir: ../../../plugins/testgen/references                            # test_design_rules.md
 shared_dir: ../../../../ASTEC-Context/shared                   # conventions (common-standards.md), glossary.md
 testcases_dir: ../../../templates/testcases                          # test case mẫu đã duyệt cho Designer
 golden_dir: ../../../evaluation/golden                         # bộ dữ liệu vàng cho testgen eval

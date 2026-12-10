@@ -49,7 +49,7 @@ Thư mục workflow này chứa code Python và cấu hình. Context và dữ li
 | Nội dung | Vị trí |
 |---|---|
 | Code pipeline, cấu hình, test | thư mục này (`src/`, `config.yaml`, `tests/`) |
-| Quy tắc thiết kế test | `../../../.claude/rules/test_design_rules.md` |
+| Quy tắc thiết kế test | `../../../plugins/testgen/references/test_design_rules.md` |
 | Quy ước chung, thuật ngữ | `../../../../ASTEC-Context/shared/common-standards.md`, `glossary.md` |
 | Test case mẫu đã duyệt | `../../../templates/testcases/` |
 | Spec mẫu, project mẫu | `../../../evaluation/samples/` (`project_sample.yaml`) |
@@ -221,7 +221,7 @@ user      đầu vào riêng của lần gọi
 ## Tùy chỉnh
 
 - `config.yaml`: backend, model, effort cho từng agent (`analyzer`, `designer`, `reviewer`, `coverage`, `consolidator`), số lời gọi song song (`designer_concurrency`, `max_parallel_calls`), số spec chạy song song (`spec_concurrency`), số vòng rà soát, ngôn ngữ đầu ra, đường dẫn context/dữ liệu.
-- `../../../.claude/rules/test_design_rules.md`: nơi chính để cải thiện chất lượng. Khi QA lead sửa cùng một kiểu lỗi nhiều lần, hãy thêm một quy tắc vào đây.
+- `../../../plugins/testgen/references/test_design_rules.md`: nơi chính để cải thiện chất lượng. Khi QA lead sửa cùng một kiểu lỗi nhiều lần, hãy thêm một quy tắc vào đây.
 - `../../../../ASTEC-Context/shared/`: quy ước chung (`common-standards.md`) và thuật ngữ (`glossary.md`).
 - `../../../templates/testcases/`: 2–3 bộ test case đã được duyệt, dùng làm ví dụ cho Designer.
 - `src/testgen/agents/exporter.py`: đổi cột và sheet theo mẫu của công ty. Các cột QA điền được `review.py` đọc theo tên cột; đổi tên cột thì sửa các hằng số `COL_*`.

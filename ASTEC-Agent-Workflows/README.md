@@ -14,8 +14,10 @@ Workflow được thiết kế theo hướng dùng chung cho ASTEC. Các đặc 
 | `CLAUDE.md` | Điểm vào của workflow và hướng dẫn cho Claude |
 | `.claude/skills/` | Claude Code Skills: `context-loader`, `context-extraction`, `context-contribution`, `context-conflict-check`, `requirement-analysis`, `brd-code-review`, `brd-test-design`, `test-automation` |
 | `.claude/agents/` | Định nghĩa Subagents |
-| `.claude/rules/` | Quy tắc dùng chung cho agent (ví dụ `test_design_rules.md`) |
+| `.claude/rules/` | Quy tắc dùng chung cho MỌI workflow (Claude Code tự nạp vào mọi phiên, nên chỉ đặt quy tắc thật sự chung) |
 | `.claude/settings.json` | Cấu hình Claude Code cho dự án |
+| `.claude-plugin/marketplace.json` | Marketplace nội bộ `astec`: danh sách plugin, mỗi plugin là một workflow |
+| `plugins/<workflow>/` | Plugin của workflow: skill orchestrator, subagent, hook, tài liệu tham chiếu. Hiện có `testgen/` (quy tắc thiết kế test ở `plugins/testgen/references/`) |
 | `workflows/` | Định nghĩa workflow và hướng dẫn Agent Teams. Hiện có `brd-driven-automated-testing-workflow/` |
 | `scripts/` | Script đồng bộ context, kiểm tra và thực thi |
 | `adapters/` | Adapter riêng cho từng project: `autofocus/`, `tl3-tl4/`, `ai/` |
@@ -30,5 +32,8 @@ Workflow được thiết kế theo hướng dùng chung cho ASTEC. Các đặc 
 - **Expected result lấy từ tài liệu đã xác nhận:** BRD, Specification và Business Rules, không lấy từ hành vi hiện tại của source code.
 
 ## Bắt đầu
+
+Mở Claude Code từ `ASTEC-Workspace/`. File `ASTEC-Workspace/.claude/settings.json` khai báo marketplace `astec`; lần đầu chấp nhận cài plugin khi được hỏi (hoặc chạy `claude plugin install testgen@astec --scope project`). Gọi workflow bằng `/testgen:brd-test-design`.
+
 
 Xem `CLAUDE.md` để biết điểm vào, `docs/` để biết cách sử dụng, và `workflows/<ten-workflow>/README.md` cho từng workflow cụ thể.

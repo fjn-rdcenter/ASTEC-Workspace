@@ -17,4 +17,4 @@ evaluation/golden/<ten-case>/
 ```
 
 Chạy: `testgen eval` → kết quả trong `runs/eval_report.json` (recall, các case bị sót, số finding major còn lại).
-Chạy lại sau mỗi lần sửa prompt, `.claude/rules/` hoặc `ASTEC-Context/shared/` để biết thay đổi tốt lên hay xấu đi.
+Chạy lại sau mỗi lần sửa prompt, `plugins/testgen/references/test_design_rules.md` hoặc `ASTEC-Context/shared/` để biết thay đổi tốt lên hay xấu đi.

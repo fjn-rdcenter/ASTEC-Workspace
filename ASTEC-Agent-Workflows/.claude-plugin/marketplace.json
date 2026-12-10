@@ -1,0 +1,12 @@
+{
+  "name": "astec",
+  "owner": { "name": "ASTEC" },
+  "metadata": { "description": "Marketplace nội bộ: mỗi plugin là một agent workflow của ASTEC." },
+  "plugins": [
+    {
+      "name": "testgen",
+      "source": "./plugins/testgen",
+      "description": "BRD-driven test design (Phase 1): orchestrator + subagent sinh test case có truy vết từ BRD/spec."
+    }
+  ]
+}

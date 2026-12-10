@@ -27,7 +27,7 @@ class Config:
     max_review_rounds: int = 2
     server_side_fallback: bool = True
     # Context và dữ liệu nằm ngoài thư mục workflow này
-    rules_dir: Path = Path("../../../.claude/rules")                 # quy tắc thiết kế test (test_design_rules.md)
+    rules_dir: Path = Path("../../../plugins/testgen/references")                 # quy tắc thiết kế test (test_design_rules.md)
     shared_dir: Path = Path("../../../../ASTEC-Context/shared")      # conventions, glossary dùng chung
     testcases_dir: Path = Path("../../../templates/testcases")       # test case mẫu đã duyệt cho Designer
     golden_dir: Path = Path("../../../evaluation/golden")            # bộ dữ liệu vàng cho `testgen eval`
