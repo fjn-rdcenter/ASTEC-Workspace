@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Gọi tgkit trong venv dùng chung ASTEC-Agent-Workflows/.venv, bất kể thư mục hiện tại.
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)"
+for c in "$ROOT/.venv/Scripts/tgkit.exe" "$ROOT/.venv/bin/tgkit"; do
+  [ -f "$c" ] && exec "$c" "$@"
+done
+echo "{\"action\": \"error\", \"message\": \"Chưa cài tgkit trong $ROOT/.venv. Xem workflows/brd-driven-automated-testing-workflow/agentic/README.md\"}"
+exit 1

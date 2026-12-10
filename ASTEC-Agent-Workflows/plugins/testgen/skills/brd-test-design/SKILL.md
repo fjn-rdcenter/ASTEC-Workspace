@@ -1,43 +1,65 @@
 ---
 name: brd-test-design
 description: Orchestrator Phase 1 của workflow BRD-driven testing. Sinh test case có truy vết từ BRD/spec bằng các subagent testgen:*, dừng ở cổng duyệt của QA. Chỉ chạy khi người dùng gọi /testgen:brd-test-design.
-argument-hint: <spec...|project.yaml> --out <thư mục run>
+argument-hint: <spec...> [--out <thư mục run>] [--spec-id <MÃ>]
 disable-model-invocation: true
+allowed-tools: Bash(tgkit:*), Agent
 ---
 
 # Orchestrator: BRD-driven test design (Phase 1)
 
-> **TRẠNG THÁI: KHUNG (chưa triển khai).** `tgkit` và các subagent chưa sẵn sàng.
-> Khi được gọi, chỉ báo cho người dùng: "Plugin testgen đang ở giai đoạn dựng khung; dùng
-> pipeline legacy tại ASTEC-Agent-Workflows/workflows/brd-driven-automated-testing-workflow/legacy/"
-> rồi dừng. KHÔNG tự thiết kế test case thay cho subagent.
-
 Đầu vào: $ARGUMENTS
 
-## Vai trò
+Bạn chỉ **điều phối**. `tgkit` (đã có trong PATH) quyết định bước tiếp theo, tự chạy mọi bước tất định
+(đánh ID, kiểm tra, coverage, gộp kết quả) và kiểm output của subagent. Subagent `testgen:*` làm phần cần
+phán đoán. Bạn không tự làm phần việc của hai bên này.
 
-Bạn chỉ **điều phối**. Trạng thái và quyết định bước tiếp theo nằm ở `tgkit next`, không nằm ở bạn.
+## 1. Chuẩn bị
 
-## Vòng lặp (Giai đoạn 3 sẽ hoàn thiện)
+- Tách đầu vào: các file spec (`.md`, `.txt`, `.docx`, `.pdf`, ảnh wireframe), `--out`, `--spec-id`.
+  - Nếu đầu vào là `project.yaml`: báo người dùng chế độ nhiều spec chưa có (Giai đoạn 4) và DỪNG.
+  - Không có file spec nào: hỏi người dùng file spec, DỪNG.
+- Chuyển mọi đường dẫn thành đường dẫn TUYỆT ĐỐI (dựa trên thư mục hiện tại, `pwd`).
+- Không có `--out`: dùng `<thư mục project>/ASTEC-Agent-Workflows/workflows/brd-driven-automated-testing-workflow/agentic/runs/<tên file spec đầu tiên, bỏ đuôi>`.
+  Thư mục run phải nằm trong thư mục project (ngoài project thì subagent không ghi được).
+- Chạy `tgkit prepare <spec...> --out <run> [--spec-id <MÃ>]`. Lỗi (`"ok": false`): báo người dùng, DỪNG.
+  Từ đây dùng `run_dir` mà `prepare` trả về cho mọi lệnh.
+- Báo một dòng: số đoạn spec, số ảnh, thư mục run. Chạy lại cùng thư mục run thì các task đã xong được giữ nguyên.
 
-1. Lần đầu: `tgkit prepare <spec...> --out <run>`.
-2. `tgkit next <run>` trả JSON `{action, step, progress, tasks[]}` (tgkit tự chạy mọi bước code: đánh ID,
-   kiểm tra, coverage, gộp kết quả):
-   - `dispatch`: gọi subagent `agent` của từng task với đúng `prompt` của task (tgkit đã giới hạn số task mỗi lượt).
-     Dùng nguyên văn `prompt` (đã chứa đường dẫn TUYỆT ĐỐI của input pack và output). Không thêm nhận xét riêng.
-     Gọi mọi task của một lượt trong CÙNG một phản hồi để chúng chạy song song, rồi chờ tất cả xong.
-   - `await_approval`: báo người dùng mở `<run>/testcases.xlsx` để duyệt, hướng dẫn `tgkit import/approve`, rồi DỪNG.
-   - `error`: báo lỗi cho người dùng, DỪNG.
-3. Sau mỗi subagent: `tgkit accept <run> <task_id>`. Không cần tự giao lại khi bị từ chối: lần `next` sau
-   tự trả lại task đó, prompt đã kèm lỗi; quá số lần cho phép thì `next` trả `error`.
-4. Quay lại bước 2.
+## 2. Vòng lặp (tối đa 60 lượt)
+
+Mỗi lần gọi `tgkit` là MỘT lệnh đơn, đường dẫn tuyệt đối trong dấu ngoặc kép: không gán biến, không `cd`,
+không nối lệnh bằng `;`, `&&` hay `|`.
+
+1. Chạy `tgkit next "<run_dir>"`. Đọc JSON trả về:
+   - `action: "dispatch"`: sang bước 2.
+   - `action: "await_approval"`: sang mục 3.
+   - `action: "error"`: báo `message` cho người dùng, DỪNG.
+2. Báo một dòng tiến độ: `step`, `progress.done/progress.total`, số task của lượt này.
+3. Gọi subagent cho MỌI task trong `tasks`, tất cả trong CÙNG MỘT phản hồi (để chạy song song):
+   công cụ Agent với `subagent_type` = `agent` của task, `description` = `task_id`, `prompt` = NGUYÊN VĂN
+   `prompt` của task. Không thêm, bớt hay diễn giải prompt.
+4. Chờ đến khi MỌI subagent của lượt đã xong (có thông báo hoàn tất). Không gọi `tgkit next` trước đó.
+   Không cần tự kiểm output: hook của plugin tự chạy `tgkit accept` khi subagent kết thúc; output bị từ chối
+   thì subagent được yêu cầu sửa ngay, còn lỗi thì lần `next` sau tự giao lại task kèm lỗi.
+5. Quay lại bước 1.
+
+## 3. Kết thúc ở cổng duyệt
+
+Khi `next` trả `await_approval`:
+- Báo bảng ngắn từ `summary`: requirement, test case, finding (major), BR/AC được phủ, gap (major), câu hỏi mở.
+- Đường dẫn `bundle.json` và thư mục run.
+- Bước tiếp theo là QA duyệt (xuất Excel, import, approve). Các lệnh này sẽ có ở Giai đoạn 5; hiện kết quả nằm trong `bundle.json`.
+- DỪNG.
 
 ## Cấm
 
-- Tự viết, sửa, xóa test case hay bất kỳ file JSON nào trong thư mục run.
-- Tự quyết bước tiếp theo, tự đếm vòng rà soát, bỏ qua `tgkit accept`.
-- Chạy `tgkit approve` hay ghi vào `approved/`.
+- Đọc, viết, sửa hay xóa file trong thư mục run (input pack, output, `bundle.json`, `manifest.json`...).
+  Chỉ đọc JSON mà `tgkit` in ra.
+- Tự thiết kế, sửa hay đánh giá test case; tự quyết bước tiếp theo; tự đếm vòng rà soát.
+- Gọi subagent không có trong `tasks`, hoặc sửa `prompt` của task.
 - Sửa expected result theo hành vi source code. Expected result chỉ lấy từ BRD/spec/business rules đã xác nhận.
+- Ghi vào `approved/` hay chạy lệnh duyệt thay QA.
 
 ## Subagent
 
@@ -47,4 +69,4 @@ Bạn chỉ **điều phối**. Trạng thái và quyết định bước tiếp
 | `testgen:test-designer` | Thiết kế test case cho 1 requirement (và làm lại theo finding) |
 | `testgen:test-reviewer` | Rà soát độc lập test case của 1 module |
 | `testgen:coverage-analyst` | Tìm scenario còn thiếu của 1 spec |
-| `testgen:spec-consolidator` | Đối chiếu giữa các spec trong 1 project |
+| `testgen:spec-consolidator` | Đối chiếu giữa các spec trong 1 project (Giai đoạn 4) |

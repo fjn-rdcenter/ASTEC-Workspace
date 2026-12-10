@@ -3,13 +3,16 @@
 Workflow BRD-driven test design (Phase 1) theo kiến trúc 1 orchestrator + nhiều subagent.
 Kế hoạch: [docs/plans/testgen-agentic-plan.md](../../docs/plans/testgen-agentic-plan.md).
 
-**Trạng thái:** 5 subagent có chỉ dẫn đầy đủ (Giai đoạn 2); `tgkit` đã có cho luồng một spec. Orchestrator còn là khung (Giai đoạn 3).
+**Trạng thái:** chạy được Phase 1 cho MỘT spec, dừng ở cổng duyệt (`bundle.json`). Chưa có: nhiều spec (Giai đoạn 4), xuất Excel/duyệt (Giai đoạn 5).
+
+Yêu cầu: `python` trong PATH (hook), `tgkit` đã cài trong `ASTEC-Agent-Workflows/.venv`, workspace đã được trust để quy tắc `Bash(tgkit:*)` trong `ASTEC-Workspace/.claude/settings.json` có hiệu lực.
 
 | Thành phần | Gọi bằng | File |
 |---|---|---|
 | Orchestrator | `/testgen:brd-test-design` (chỉ người dùng gọi) | `skills/brd-test-design/SKILL.md` |
 | Subagent | `testgen:requirement-analyst`, `testgen:test-designer`, `testgen:test-reviewer`, `testgen:coverage-analyst`, `testgen:spec-consolidator` | `agents/*.md` |
-| Hook | tự động (Giai đoạn 3: `guard.py`, `tgkit accept`) | `hooks/hooks.json` |
+| Hook | tự động: giới hạn đọc/ghi của subagent theo task, tự `tgkit accept` khi subagent kết thúc | `hooks/hooks.json`, `hooks/guard.py` |
+| Lệnh `tgkit` | trong PATH khi plugin bật | `bin/tgkit` (gọi venv dùng chung) |
 | Quy tắc thiết kế test | subagent tự đọc | `references/test_design_rules.md` |
 
 Quy ước bảo trì:
