@@ -86,7 +86,8 @@ def tag_paragraphs(markdown: str, doc_prefix: str = "") -> tuple[str, list[str]]
     return "\n\n".join(out), ids
 
 
-def load_spec(paths: list[Path]) -> Spec:
+def load_spec(paths: list[Path], id_prefix: str = "") -> Spec:
+    """id_prefix: mã spec khi chạy project (vd LOGIN -> [§LOGIN.3.1-p1]) để ID đoạn không trùng giữa các spec."""
     texts, all_ids, images, sources = [], [], [], []
     multi = sum(1 for p in paths if p.suffix.lower() not in IMAGE_TYPES) > 1
     doc_idx = 0
@@ -101,7 +102,7 @@ def load_spec(paths: list[Path]) -> Spec:
             ))
             continue
         doc_idx += 1
-        prefix = f"D{doc_idx}." if multi else ""
+        prefix = (f"{id_prefix}." if id_prefix else "") + (f"D{doc_idx}." if multi else "")
         tagged, ids = tag_paragraphs(_read_text_file(path), prefix)
         texts.append(f"<document name=\"{path.name}\">\n{tagged}\n</document>")
         all_ids.extend(ids)

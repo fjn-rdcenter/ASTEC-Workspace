@@ -3,7 +3,8 @@
 Thứ tự trong MỌI request (cache là khớp tiền tố, nên phần giống nhau phải đứng trước):
 
     system[0]: vai trò chung + quy ước + bộ quy tắc test + glossary   ┐ giống hệt nhau ở mọi agent
-    system[1]: toàn văn spec đã gắn ID đoạn       ◄─ breakpoint 1     ┘
+    system[1]: toàn văn spec đã gắn ID đoạn       ◄─ breakpoint 1     ┘ (không có khi spec=None,
+                                                                         vd Consolidation Agent)
     user[0..]: ảnh wireframe (nếu có)
     user[k]  : nhiệm vụ của agent này (+ ví dụ mẫu)  ◄─ breakpoint 2 (dùng chung giữa các lần gọi
                                                         CÙNG agent, ví dụ hàng trăm lần gọi Agent 2)
@@ -90,6 +91,8 @@ def _read_knowledge(cfg: Config) -> str:
             logging.getLogger(__name__).warning("Thiếu file context: %s", p)
             continue
         parts.append(f"<{tag}>\n{p.read_text(encoding='utf-8').strip()}\n</{tag}>")
+    if cfg.project_context.strip():
+        parts.append(f"<project_context>\n{cfg.project_context.strip()}\n</project_context>")
     return "\n\n".join(parts)
 
 
@@ -108,8 +111,10 @@ def build_shared_system(cfg: Config) -> str:
     )
 
 
-def system_blocks(cfg: Config, spec: Spec) -> list[dict[str, Any]]:
+def system_blocks(cfg: Config, spec: Spec | None) -> list[dict[str, Any]]:
     """Phần system dùng chung: hướng dẫn chung + spec, breakpoint cache ở cuối spec."""
+    if spec is None:
+        return [{"type": "text", "text": build_shared_system(cfg), "cache_control": {"type": "ephemeral"}}]
     return [
         {"type": "text", "text": build_shared_system(cfg)},
         {
@@ -120,9 +125,9 @@ def system_blocks(cfg: Config, spec: Spec) -> list[dict[str, Any]]:
     ]
 
 
-def image_blocks(spec: Spec) -> list[dict[str, Any]]:
+def image_blocks(spec: Spec | None) -> list[dict[str, Any]]:
     blocks: list[dict[str, Any]] = []
-    for img in spec.images:
+    for img in (spec.images if spec else []):
         blocks.append({"type": "text", "text": f"Wireframe: {img.name}"})
         blocks.append({
             "type": "image",
@@ -149,10 +154,24 @@ class LLMError(RuntimeError):
     pass
 
 
+# Trần số lời gọi đồng thời dùng chung cho mọi LLM trong tiến trình: khi chạy project, nhiều spec
+# cùng chạy, mỗi spec lại có Designer song song; không có trần chung sẽ chạm rate limit.
+_slots_lock = threading.Lock()
+_slots: threading.BoundedSemaphore | None = None
+
+
+def _call_slots(n: int) -> threading.BoundedSemaphore:
+    global _slots
+    with _slots_lock:
+        if _slots is None:
+            _slots = threading.BoundedSemaphore(max(1, n))
+        return _slots
+
+
 @dataclass
 class LLM:
     cfg: Config
-    spec: Spec
+    spec: Spec | None          # None: lời gọi không cần spec (Consolidation Agent)
     usage_log: UsageLog
     client: anthropic.Anthropic | None = None
 
@@ -178,6 +197,12 @@ class LLM:
         output_model: type[T],
         tag: str = "",
     ) -> T:
+        with _call_slots(self.cfg.max_parallel_calls):
+            return self._call(agent=agent, task_instructions=task_instructions,
+                              payload=payload, output_model=output_model, tag=tag)
+
+    def _call(self, *, agent: str, task_instructions: str, payload: str,
+              output_model: type[T], tag: str) -> T:
         if self.cfg.backend == "claude_cli":
             return self._call_cli(agent=agent, task_instructions=task_instructions,
                                   payload=payload, output_model=output_model, tag=tag)
@@ -233,7 +258,7 @@ class LLM:
 
     def _call_cli(self, *, agent: str, task_instructions: str, payload: str,
                   output_model: type[T], tag: str) -> T:
-        if self.spec.images:
+        if self.spec is not None and self.spec.images:
             raise LLMError("Backend claude_cli chưa hỗ trợ ảnh wireframe. Bỏ ảnh hoặc chuyển backend 'api'.")
         binary = shutil.which("claude")
         if not binary:
@@ -251,7 +276,8 @@ class LLM:
             "--json-schema", schema,
         ]
         # Spec đi qua stdin vì system prompt đặt trên dòng lệnh có giới hạn độ dài (Windows ~32K ký tự)
-        stdin_text = f"<spec>\n{self.spec.text}\n</spec>\n\n{task_instructions}\n\n{payload}"
+        spec_part = f"<spec>\n{self.spec.text}\n</spec>\n\n" if self.spec is not None else ""
+        stdin_text = f"{spec_part}{task_instructions}\n\n{payload}"
 
         started = time.time()
         res = None
