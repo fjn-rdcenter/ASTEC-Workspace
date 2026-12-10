@@ -27,11 +27,11 @@ class Config:
     max_review_rounds: int = 2
     server_side_fallback: bool = True
     # Context và dữ liệu nằm ngoài thư mục workflow này
-    rules_dir: Path = Path("../../.claude/rules")                 # quy tắc thiết kế test (test_design_rules.md)
-    shared_dir: Path = Path("../../../ASTEC-Context/shared")      # conventions, glossary dùng chung
-    testcases_dir: Path = Path("../../templates/testcases")       # test case mẫu đã duyệt cho Designer
-    golden_dir: Path = Path("../../evaluation/golden")            # bộ dữ liệu vàng cho `testgen eval`
-    samples_dir: Path = Path("../../evaluation/samples")          # spec mẫu
+    rules_dir: Path = Path("../../../.claude/rules")                 # quy tắc thiết kế test (test_design_rules.md)
+    shared_dir: Path = Path("../../../../ASTEC-Context/shared")      # conventions, glossary dùng chung
+    testcases_dir: Path = Path("../../../templates/testcases")       # test case mẫu đã duyệt cho Designer
+    golden_dir: Path = Path("../../../evaluation/golden")            # bộ dữ liệu vàng cho `testgen eval`
+    samples_dir: Path = Path("../../../evaluation/samples")          # spec mẫu
     # Do orchestrator gán lúc chạy project (nội dung context_files trong project.yaml), không đặt trong config.yaml
     project_context: str = ""
 
