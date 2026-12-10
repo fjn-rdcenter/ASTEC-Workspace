@@ -1,0 +1,12 @@
+# Project mẫu cho `testgen project` (brd-driven-automated-testing-workflow).
+# Đường dẫn tương đối tính từ thư mục chứa file này.
+name: sample-portal
+spec_concurrency: 2
+# context_files:                     # context dự án: tổng quan hệ thống, vai trò chung, quy ước riêng
+#   - ../../../ASTEC-Context/projects/<project>/overview.md
+specs:
+  - id: LOGIN
+    files: [login_spec.md]
+  - id: BOOKING
+    files: [booking_short.md]
+    depends_on: [LOGIN]

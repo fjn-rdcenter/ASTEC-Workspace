@@ -17,9 +17,13 @@ effort:
   analyzer: high     # trích requirement: sai ở đây thì mọi bước sau sai theo
   designer: medium   # gọi nhiều lần -> bắt đầu medium, đo trên golden set rồi mới tăng
   reviewer: high
+  coverage: high       # Coverage Agent: tìm scenario còn thiếu, 1 lần gọi mỗi spec
+  consolidator: high   # Consolidation Agent: đối chiếu giữa các spec, 1 lần gọi mỗi project
 
 max_tokens: 64000            # luôn gọi dạng streaming nên đặt cao được
-designer_concurrency: 4      # số lời gọi Agent 2 chạy song song
+designer_concurrency: 4      # số lời gọi song song trong một spec (Designer, Reviewer)
+max_parallel_calls: 4        # trần số lời gọi LLM đồng thời của cả tiến trình (mọi spec cộng lại)
+spec_concurrency: 2          # số spec chạy song song khi chạy `testgen project` (project.yaml có thể ghi đè)
 max_review_rounds: 2         # số vòng Reviewer -> Designer tối đa
 
 # Fallback phía server khi model từ chối (refusal). Đặt false nếu không muốn dùng beta này.
