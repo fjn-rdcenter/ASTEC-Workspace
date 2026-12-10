@@ -299,3 +299,131 @@ def import_review(run_dir: Path, xlsx: Path | None = None) -> dict:
     return summary
 
 
+# ---------- Cổng duyệt ----------
+
+@dataclass
+class Gate:
+    blockers: list[str] = field(default_factory=list)
+    bundle: RunBundle | None = None
+    state: ReviewState | None = None
+    approved_tcs: list[TestCase] = field(default_factory=list)
+    coverage: CoverageReport | None = None
+
+
+def check_gate(run_dir: Path) -> Gate:
+    bundle, state, reviewed, stale = load_state(run_dir)
+    g = Gate(bundle=reviewed or bundle, state=state)
+    if state is None:
+        g.blockers.append("Chưa import kết quả duyệt: chạy `testgen import <thư mục run>`")
+        return g
+    if stale:
+        g.blockers.append("bundle.json đã thay đổi sau lần import (pipeline chạy lại): "
+                          "`testgen export` để xuất Excel mới, duyệt lại rồi `testgen import`")
+    b = g.bundle
+    for s in b.specs:
+        if s.status != "done":
+            g.blockers.append(f"Spec {s.spec_id or '-'} chưa chạy xong ({s.status}): {s.error}")
+
+    pending, change, unconfirmed = [], [], []
+    for tc in b.all_test_cases():
+        st = state.test_cases.get(tc.id, TCReview()).status
+        if st == ReviewStatus.pending:
+            pending.append(tc.id)
+        elif st == ReviewStatus.needs_change:
+            change.append(tc.id)
+        elif st == ReviewStatus.approved:
+            g.approved_tcs.append(tc)
+            texts = [tc.expected_result, *(s.expected for s in tc.steps)]
+            if any(NEEDS_CONFIRM in t for t in texts):
+                unconfirmed.append(tc.id)
+
+    def block(msg: str, ids: list[str]) -> None:
+        if ids:
+            g.blockers.append(f"{msg} ({len(ids)}): {', '.join(ids[:15])}{' ...' if len(ids) > 15 else ''}")
+
+    block("Test case chưa duyệt", pending)
+    block("Test case đang 'Cần sửa'", change)
+    block(f"Test case đã duyệt nhưng còn {NEEDS_CONFIRM} trong kết quả mong đợi", unconfirmed)
+    block("Câu hỏi mở chưa có trả lời", [q.id for q in b.analysis.open_questions
+                                          if not state.answers.get(q.id, "").strip()])
+    if not g.approved_tcs:
+        g.blockers.append("Không có test case nào được duyệt")
+
+    # Coverage tính lại trên tập case ĐÃ DUYỆT; gap LLM/consolidation giữ nguyên từ lúc chạy
+    cov = checks.compute_coverage(b.analysis, g.approved_tcs, b.paragraph_ids)
+    cov.gaps += [x for x in b.coverage.gaps if x.kind not in RECOMPUTED_GAP_KINDS]
+    g.coverage = cov
+    open_gaps = []
+    for x in cov.gaps:
+        if x.severity != Severity.major:
+            continue
+        d = state.gaps.get(x.id, GapReview()).decision
+        # Gap tính bằng code chỉ hết khi thực sự có case phủ, hoặc QA chấp nhận bỏ qua
+        ok = d == GapDecision.waived if x.kind in RECOMPUTED_GAP_KINDS else d != GapDecision.none
+        if not ok:
+            open_gaps.append(x.id)
+    block("Gap coverage major chưa xử lý (bổ sung case, hoặc 'Quyết định QA' trong sheet Coverage)", open_gaps)
+    return g
+
+
+def _versions(approved_dir: Path) -> list[tuple[int, Path]]:
+    out = []
+    for f in approved_dir.glob("approved_spec_v*.json"):
+        m = re.fullmatch(r"approved_spec_v(\d+)\.json", f.name)
+        if m:
+            out.append((int(m.group(1)), f))
+    return sorted(out)
+
+
+def approve(run_dir: Path, approved_by: str) -> tuple[Gate, Path | None]:
+    """Trả (gate, file đã tạo). File None khi chưa đạt điều kiện hoặc nội dung không đổi so với bản trước."""
+    g = check_gate(run_dir)
+    if g.blockers:
+        return g, None
+    b, state, cov = g.bundle, g.state, g.coverage
+    gap_ids = {x.id for x in cov.gaps}
+    decisions = {k: v for k, v in state.gaps.items() if k in gap_ids}
+    answers = {q.id: state.answers[q.id] for q in b.analysis.open_questions if q.id in state.answers}
+    content = fingerprint(
+        json.dumps([s.model_dump(mode="json") for s in b.specs], ensure_ascii=False),
+        b.analysis.model_dump_json(), json.dumps(answers, ensure_ascii=False, sort_keys=True),
+        json.dumps([tc.model_dump(mode="json") for tc in g.approved_tcs], ensure_ascii=False),
+        cov.model_dump_json(),
+        json.dumps({k: v.model_dump(mode="json") for k, v in sorted(decisions.items())}, ensure_ascii=False),
+    )
+    out_dir = _paths(run_dir)["approved"]
+    out_dir.mkdir(exist_ok=True)
+    versions = _versions(out_dir)
+    if versions:
+        last_n, last_p = versions[-1]
+        last = ApprovedSpec.model_validate_json(last_p.read_text(encoding="utf-8"))
+        if last.content_sha256 == content:
+            log.info("Nội dung không đổi so với v%d (%s); không tạo version mới", last_n, last_p.name)
+            return g, None
+    n = (versions[-1][0] + 1) if versions else 1
+    spec = ApprovedSpec(
+        version=n, approved_by=approved_by, approved_at=now(),
+        base_bundle_sha256=state.base_bundle_sha256, content_sha256=content,
+        specs=b.specs, analysis=b.analysis, answers=answers, test_cases=g.approved_tcs,
+        coverage=cov, gap_decisions=decisions,
+    )
+    path = out_dir / f"approved_spec_v{n}.json"
+    with path.open("x", encoding="utf-8") as f:   # không bao giờ ghi đè bản đã duyệt
+        f.write(spec.model_dump_json(indent=2))
+
+    # Bản Excel/checklist của bản đã duyệt, chỉ gồm case đã duyệt
+    by_req: dict[str, list[TestCase]] = {}
+    for tc in g.approved_tcs:
+        by_req.setdefault(tc.req_ids[0], []).append(tc)
+    approved_bundle = RunBundle(
+        analysis=b.analysis, findings=[], coverage=cov, paragraph_ids=b.paragraph_ids, specs=b.specs,
+        designs=[DesignResult(req_id=r.id, test_cases=by_req[r.id], not_applicable=[])
+                 for r in b.analysis.requirements if r.id in by_req],
+    )
+    view = ReviewState(base_bundle_sha256=state.base_bundle_sha256, answers=answers, gaps=decisions,
+                       test_cases={tc.id: TCReview(status=ReviewStatus.approved,
+                                                   comment=state.test_cases[tc.id].comment)
+                                   for tc in g.approved_tcs})
+    exporter.export_excel(approved_bundle, out_dir / f"approved_spec_v{n}.xlsx", view)
+    exporter.export_markdown_checklist(approved_bundle, out_dir / f"approved_spec_v{n}_checklist.md")
+    return g, path
