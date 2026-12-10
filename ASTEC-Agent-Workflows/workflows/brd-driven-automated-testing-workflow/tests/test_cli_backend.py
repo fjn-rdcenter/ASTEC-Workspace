@@ -130,9 +130,16 @@ def test_cli_rejects_images(tmp_path, fake_run):
 
 def test_cli_schema_fits_windows_command_line(tmp_path):
     """Lệnh Windows giới hạn ~32K ký tự; schema lớn nhất không được vượt xa mức này."""
-    from testgen.schemas import DesignResult, ReviewResult
-    for model in (AnalysisResult, DesignResult, ReviewResult):
+    from testgen.schemas import ConsolidationResult, CoverageResult, DesignResult, ReviewResult
+    for model in (AnalysisResult, DesignResult, ReviewResult, CoverageResult, ConsolidationResult):
         assert len(json.dumps(strict_schema(model), ensure_ascii=False)) < 15000, model.__name__
+
+
+def test_cli_without_spec_omits_spec_block(tmp_path, fake_run):
+    calls = fake_run(_envelope(structured={"requirements": [], "role_matrix": [], "open_questions": []}))
+    LLM(cfg=_cfg(tmp_path), spec=None, usage_log=UsageLog(None)).call(
+        agent="consolidator", task_instructions="TASK", payload="P", output_model=AnalysisResult)
+    assert "<spec>" not in calls["input"] and calls["input"].startswith("TASK")
 
 
 def test_invalid_backend_rejected(tmp_path):
