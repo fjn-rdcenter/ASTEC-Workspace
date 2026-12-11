@@ -1,0 +1,2 @@
+# Cấu hình Claude Code cá nhân (vd bật/tắt plugin bằng --scope local): không commit
+.claude/settings.local.json
