@@ -1,0 +1,155 @@
+{
+  "stats": {
+    "requirements": 16,
+    "requirements_with_tc": 16,
+    "criteria": 59,
+    "criteria_covered": 59,
+    "paragraphs": 8,
+    "paragraphs_referenced": 7
+  },
+  "gaps": [
+    {
+      "id": "GAP-§LOGIN.1-p1",
+      "kind": "unreferenced_paragraph",
+      "severity": "minor",
+      "req_ids": [],
+      "detail": "Đoạn §LOGIN.1-p1 không được requirement nào trích dẫn",
+      "suggestion": "Kiểm tra đoạn này có chứa yêu cầu kiểm được không",
+      "source_refs": [
+        "§LOGIN.1-p1"
+      ]
+    },
+    {
+      "id": "GAP-LOGIN-S001",
+      "kind": "missing_scenario",
+      "severity": "major",
+      "req_ids": [
+        "REQ-LOGIN-010",
+        "REQ-LOGIN-011",
+        "REQ-LOGIN-014"
+      ],
+      "detail": "Vòng đời tài khoản Staff bị khóa tự động rồi được Admin mở khóa thủ công trong thời gian 15 phút chưa có case đi trọn. Các case hiện có chỉ kiểm tra mở khóa chung chung (TC-LOGIN-014-01, 014-02) hoặc tự mở khóa sau 15 phút (TC-LOGIN-011-01). Spec còn để ngỏ việc mở khóa thủ công có áp dụng cho khóa tự động hay không và có reset bộ đếm sai hay không (ghi nhận tại REQ-014, Q-005, Q-009). Thiếu case kiểm tra việc tài khoản có đăng nhập lại được sau khi mở khóa và số lần sai tiếp theo có làm khóa lại ngay không.",
+      "suggestion": "Thêm case đi trọn: (1) Staff nhập sai 5 lần → bị khóa tự động lúc T0; (2) trong vòng 15 phút, Admin mở khóa thủ công tài khoản đó; (3) Staff đăng nhập đúng mật khẩu → kỳ vọng thành công và chuyển tới Dashboard Staff [CẦN XÁC NHẬN theo Q-009 về việc mở khóa có áp dụng cho khóa tự động]; (4) Staff nhập sai 1 lần → kỳ vọng [CẦN XÁC NHẬN theo Q-005: bộ đếm có được reset khi mở khóa thủ công hay không; nếu reset thì lần sai này chưa khóa lại]. Ghi kết quả mong đợi cho từng bước.",
+      "source_refs": [
+        "§LOGIN.3.1-p3",
+        "§LOGIN.3.2-p1"
+      ]
+    },
+    {
+      "id": "GAP-LOGIN-S002",
+      "kind": "missing_scenario",
+      "severity": "major",
+      "req_ids": [
+        "REQ-LOGIN-011",
+        "REQ-LOGIN-013"
+      ],
+      "detail": "Tương tác giữa khóa thủ công (Admin khóa Staff) và khóa tự động 15 phút chưa được kiểm. Không có case nào kiểm tra việc khóa thủ công có còn hiệu lực sau 15 phút hay không; spec không nói khóa thủ công là vô thời hạn hay theo 15 phút (Q-009). Cũng chưa có case cho tình huống Admin khóa thủ công khi tài khoản đang bị khóa tự động: sau khi hết 15 phút, tài khoản có tự mở hay vẫn bị khóa.",
+      "suggestion": "Thêm hai case: (a) Admin khóa thủ công một tài khoản Staff đang hoạt động lúc T0; kiểm tra tại T0 + 15 phút 01 giây Staff nhập đúng mật khẩu → kỳ vọng [CẦN XÁC NHẬN theo Q-009: khóa thủ công vô thời hạn, nên đăng nhập vẫn bị từ chối]. (b) Staff bị khóa tự động lúc T0; Admin khóa thủ công trong khoảng T0 + 5 phút; tại T0 + 15 phút 01 giây Staff nhập đúng mật khẩu → kỳ vọng [CẦN XÁC NHẬN theo Q-006/Q-009: tài khoản vẫn bị khóa vì còn khóa thủ công].",
+      "source_refs": [
+        "§LOGIN.3.1-p3",
+        "§LOGIN.3.2-p1"
+      ]
+    },
+    {
+      "id": "GAP-LOGIN-S003",
+      "kind": "missing_scenario",
+      "severity": "major",
+      "req_ids": [
+        "REQ-LOGIN-010",
+        "REQ-LOGIN-011"
+      ],
+      "detail": "Chưa có case kiểm tra bộ đếm sai mật khẩu sau khi hết thời gian khóa 15 phút. TC-LOGIN-010-12 chỉ kiểm việc đăng nhập đúng xen giữa có reset bộ đếm, và TC-LOGIN-011-05 chỉ kiểm đăng nhập đúng sau 15 phút. Chưa có case nào kiểm tình huống: sau khi tự mở khóa, một lần nhập sai có khóa lại ngay hay bộ đếm phải đếm lại từ 0 đến 5. Đây là điểm liên quan đến chống dò mật khẩu, và spec chưa quy định (Q-005, Q-006).",
+      "suggestion": "Thêm case: Staff bị khóa lúc T0 do sai 5 lần; tại T0 + 15 phút 01 giây đăng nhập sai 1 lần (mật khẩu sai, email đúng) → kỳ vọng [CẦN XÁC NHẬN theo Q-005: tài khoản chưa bị khóa lại vì bộ đếm được reset, hoặc bị khóa ngay vì bộ đếm không reset]. Thêm case tiếp theo: sau đó sai đủ 5 lần liên tiếp → kỳ vọng bị khóa lại 15 phút.",
+      "source_refs": [
+        "§LOGIN.3.1-p3"
+      ]
+    },
+    {
+      "id": "GAP-LOGIN-S004",
+      "kind": "missing_scenario",
+      "severity": "major",
+      "req_ids": [
+        "REQ-LOGIN-010"
+      ],
+      "detail": "Phạm vi đếm sai (theo tài khoản hay theo IP/thiết bị) chưa được kiểm. REQ-LOGIN-010 ghi nhận spec chưa nói rõ (Q-005), nhưng chưa có case nào kiểm việc đếm có cô lập giữa các tài khoản hay không. Nếu đếm theo IP, một người có thể làm khóa tài khoản khác.",
+      "suggestion": "Thêm case: đăng nhập sai xen kẽ 4 lần trên tài khoản A và 4 lần trên tài khoản B (cùng thiết bị, cùng IP). Kỳ vọng: cả hai tài khoản chưa bị khóa, vì mỗi tài khoản đếm riêng [CẦN XÁC NHẬN theo Q-005 về phạm vi đếm]. Thêm case thứ hai: sai 5 lần trên A rồi đăng nhập đúng trên B → B đăng nhập thành công.",
+      "source_refs": [
+        "§LOGIN.3.1-p3"
+      ]
+    },
+    {
+      "id": "GAP-LOGIN-S005",
+      "kind": "missing_scenario",
+      "severity": "minor",
+      "req_ids": [
+        "REQ-LOGIN-006"
+      ],
+      "detail": "Ambiguity về phân biệt hoa/thường và email phân biệt chữ hoa chữ thường (Q-002) đã được ghi nhận nhưng chưa có case. Chưa có case nào kiểm email viết khác hoa/thường so với email đã đăng ký.",
+      "suggestion": "Thêm case: tài khoản đã đăng ký là 'staff01@noibo.vn', nhập 'Staff01@Noibo.vn' cùng mật khẩu đúng → kỳ vọng [CẦN XÁC NHẬN theo Q-002: đăng nhập thành công nếu không phân biệt hoa/thường, hoặc bị từ chối nếu phân biệt]. Ghi rõ quyết định để tránh khóa nhầm tài khoản hợp lệ.",
+      "source_refs": [
+        "§LOGIN.3.1-p1"
+      ]
+    },
+    {
+      "id": "GAP-LOGIN-S006",
+      "kind": "missing_scenario",
+      "severity": "minor",
+      "req_ids": [
+        "REQ-LOGIN-007",
+        "REQ-LOGIN-008",
+        "REQ-LOGIN-009"
+      ],
+      "detail": "Chưa có bảng quyết định cho tổ hợp vi phạm nhiều quy tắc mật khẩu cùng lúc (độ dài, chữ hoa, chữ số). TC-LOGIN-008-05 chỉ kiểm thiếu chữ hoa kết hợp độ dài 5 ký tự. Chưa có case thiếu đồng thời chữ hoa và chữ số, hoặc mật khẩu chỉ gồm chữ thường (không có số, không có hoa). Nhóm này thuộc bảng quyết định với 3 điều kiện, và chưa phủ hết các tổ hợp.",
+      "suggestion": "Lập bảng quyết định với 3 điều kiện (độ dài trong 8–32; có chữ hoa; có chữ số), gồm các dòng: (a) 'abcdefgh' (đủ độ dài, thiếu hoa, thiếu số) → bị từ chối; (b) 'ABCDEFGH' (thiếu số) → bị từ chối; (c) '12345678' (thiếu hoa) → bị từ chối; (d) 'Abcdefg1' (đủ cả 3) → chấp nhận; (e) 'Ab1' (đủ hoa và số nhưng 3 ký tự) → bị từ chối do độ dài; kiểm kết quả và thông báo theo Q-001.",
+      "source_refs": [
+        "§LOGIN.3.1-p2"
+      ]
+    },
+    {
+      "id": "GAP-LOGIN-S007",
+      "kind": "missing_scenario",
+      "severity": "minor",
+      "req_ids": [
+        "REQ-LOGIN-004",
+        "REQ-LOGIN-006",
+        "REQ-LOGIN-007"
+      ],
+      "detail": "Chưa có case cho ký tự emoji và chuỗi rất dài trong email và mật khẩu, dù đây là mục bắt buộc trong bộ quy tắc thiết kế test. Spec không nêu độ dài tối đa của email (Q-002), nên kết quả cần xác nhận.",
+      "suggestion": "Thêm case: (a) mật khẩu chứa emoji, ví dụ 'Abcdefg1😀' (9 ký tự theo Unicode) → kỳ vọng được nhập và đếm theo quy tắc đã chốt [CẦN XÁC NHẬN theo Q-004 về cách đếm]; (b) email chứa emoji → kỳ vọng bị từ chối theo định dạng [CẦN XÁC NHẬN theo Q-002]; (c) email rất dài (ví dụ 300 ký tự) → kỳ vọng [CẦN XÁC NHẬN theo Q-002: độ dài tối đa], hệ thống không lỗi máy chủ.",
+      "source_refs": [
+        "§LOGIN.3.1-p1",
+        "§LOGIN.3.1-p2"
+      ]
+    },
+    {
+      "id": "GAP-LOGIN-S008",
+      "kind": "missing_scenario",
+      "severity": "minor",
+      "req_ids": [
+        "REQ-LOGIN-013",
+        "REQ-LOGIN-012"
+      ],
+      "detail": "Chưa có case race giữa thao tác khóa và thao tác đăng nhập: Admin khóa Staff đúng lúc Staff đang gửi yêu cầu đăng nhập với mật khẩu đúng. TC-LOGIN-013-09 chỉ kiểm phiên đang hoạt động, không kiểm yêu cầu đăng nhập đang xử lý.",
+      "suggestion": "Thêm case: Staff gửi form đăng nhập với mật khẩu đúng, đồng thời Admin gửi lệnh khóa Staff đó. Kỳ vọng: kết quả nhất quán, tức là hoặc đăng nhập thành công rồi bị khóa sau đó, hoặc bị từ chối. Trạng thái cuối phải là bị khóa, và Staff không được vào Dashboard sau khi lệnh khóa đã có hiệu lực [CẦN XÁC NHẬN theo Q-009 về thời điểm hiệu lực].",
+      "source_refs": [
+        "§LOGIN.3.2-p1",
+        "§LOGIN.3.1-p4"
+      ]
+    },
+    {
+      "id": "GAP-LOGIN-S009",
+      "kind": "missing_scenario",
+      "severity": "minor",
+      "req_ids": [
+        "REQ-LOGIN-012",
+        "REQ-LOGIN-001"
+      ],
+      "detail": "Chưa có case cho Admin truy cập trực tiếp URL Dashboard của Staff. TC-LOGIN-012-06 chỉ kiểm Staff truy cập Dashboard Admin. Spec chỉ quy định chuyển tới Dashboard tương ứng vai trò, không nói rõ hành vi khi vai trò này truy cập Dashboard của vai trò khác.",
+      "suggestion": "Thêm case: đăng nhập Admin, sau đó nhập trực tiếp URL Dashboard Staff → kỳ vọng [CẦN XÁC NHẬN: chặn, chuyển hướng hay cho phép xem]. Ghi nhận như điểm cần làm rõ, không xác nhận kết quả. Làm tương tự chiều ngược lại để đối xứng với TC-LOGIN-012-06.",
+      "source_refs": [
+        "§LOGIN.3.1-p4",
+        "§LOGIN.2-p1"
+      ]
+    }
+  ]
+}

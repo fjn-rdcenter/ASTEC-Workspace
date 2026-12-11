@@ -1,0 +1,504 @@
+[
+  {
+    "id": "F-BOOKING-001",
+    "kind": "duplicate",
+    "severity": "minor",
+    "req_id": "REQ-BOOKING-008",
+    "tc_ids": [
+      "TC-BOOKING-001-06",
+      "TC-BOOKING-008-03",
+      "TC-BOOKING-008-04",
+      "TC-BOOKING-009-01",
+      "TC-BOOKING-009-02",
+      "TC-BOOKING-010-06"
+    ],
+    "detail": "Sáu case cùng kiểm một lớp: lịch thứ 4 của cùng SĐT trong cùng ngày bị từ chối, không tạo bản ghi mới (001-06 và 008-03 kiểm từ chối; 009-01 kiểm thêm nội dung thông báo; 008-04, 009-02 và 010-06 kiểm không tạo bản ghi và không gửi tin nhắn). Chúng nằm ở bốn requirement khác nhau nhưng cùng dữ liệu và cùng kết quả mong đợi.",
+    "suggestion": "Giữ TC-BOOKING-008-03 (biên max+1), TC-BOOKING-009-01 (nội dung thông báo) và TC-BOOKING-010-06 (kiểm side effect tin nhắn). Gộp kiểm tra 'không tạo bản ghi' của 008-04 vào 008-03 và của 009-02 vào 009-01. Bỏ TC-BOOKING-001-06 khỏi REQ-001 hoặc chỉ giữ như một bước của luồng tổng.",
+    "source_refs": [
+      "§BOOKING.1.2-p1",
+      "§BOOKING.1.2-p2"
+    ]
+  },
+  {
+    "id": "F-BOOKING-002",
+    "kind": "duplicate",
+    "severity": "minor",
+    "req_id": "REQ-BOOKING-008",
+    "tc_ids": [
+      "TC-BOOKING-001-05",
+      "TC-BOOKING-008-02",
+      "TC-BOOKING-009-03",
+      "TC-BOOKING-010-05"
+    ],
+    "detail": "Bốn case cùng kiểm lịch thứ 3 (đạt đúng giới hạn 3) được tạo thành công; 009-03 chỉ thêm kiểm 'không hiện thông báo' và 010-05 chỉ thêm kiểm 'gửi tin nhắn'.",
+    "suggestion": "Giữ TC-BOOKING-008-02 làm case chính. Gộp kiểm tra 'không hiện thông báo' vào 008-02 và kiểm tin nhắn vào 010-05; bỏ TC-BOOKING-001-05 và 009-03 như case độc lập.",
+    "source_refs": [
+      "§BOOKING.1.2-p1",
+      "§BOOKING.1.2-p2"
+    ]
+  },
+  {
+    "id": "F-BOOKING-003",
+    "kind": "duplicate",
+    "severity": "minor",
+    "req_id": "REQ-BOOKING-008",
+    "tc_ids": [
+      "TC-BOOKING-001-07",
+      "TC-BOOKING-008-05",
+      "TC-BOOKING-009-05",
+      "TC-BOOKING-008-06",
+      "TC-BOOKING-009-06"
+    ],
+    "detail": "Hai lớp lặp lại: (a) cùng SĐT nhưng khác ngày hẹn không bị tính vào giới hạn (001-07, 008-05, 009-05); (b) SĐT khác cùng ngày hẹn không bị ảnh hưởng (008-06, 009-06). Mỗi lớp có ba case trùng ý.",
+    "suggestion": "Giữ TC-BOOKING-008-05 cho lớp (a) và TC-BOOKING-008-06 cho lớp (b). Bỏ 001-07, 009-05, 009-06 hoặc chỉ giữ như một bước kiểm tra phụ.",
+    "source_refs": [
+      "§BOOKING.1.2-p1"
+    ]
+  },
+  {
+    "id": "F-BOOKING-004",
+    "kind": "duplicate",
+    "severity": "minor",
+    "req_id": "REQ-BOOKING-001",
+    "tc_ids": [
+      "TC-BOOKING-001-09",
+      "TC-BOOKING-001-10",
+      "TC-BOOKING-002-05",
+      "TC-BOOKING-004-05",
+      "TC-BOOKING-006-06",
+      "TC-BOOKING-008-07",
+      "TC-BOOKING-009-07",
+      "TC-BOOKING-010-07"
+    ],
+    "detail": "Tám case cùng kiểm thao tác lặp (double-click) hoặc gửi đồng thời trên cùng form đặt lịch, rải ở nhiều requirement. Với 002-05, 004-05 và 006-06, input là dữ liệu sai nên cùng kết quả 'không tạo lịch' đã được kiểm ở các case negative tương ứng; 008-07, 009-07 và 001-10 đều kiểm vượt giới hạn 3 lịch khi gửi đồng thời.",
+    "suggestion": "Giữ TC-BOOKING-001-09 (double-click) và TC-BOOKING-001-10 (đồng thời) làm bộ chính cho form. Ở REQ-002, REQ-004, REQ-006 chỉ giữ case lặp nếu kết quả mong đợi khác; bỏ 008-07, 009-07 vì trùng 001-10. Giữ 010-07 chỉ để kiểm số tin nhắn khi lặp (side effect khác).",
+    "source_refs": [
+      "§BOOKING.1.1-p1",
+      "§BOOKING.1.1-p2",
+      "§BOOKING.1.2-p1"
+    ]
+  },
+  {
+    "id": "F-BOOKING-005",
+    "kind": "duplicate",
+    "severity": "minor",
+    "req_id": "REQ-BOOKING-006",
+    "tc_ids": [
+      "TC-BOOKING-005-01",
+      "TC-BOOKING-006-01"
+    ],
+    "detail": "Hai case dùng cùng dữ liệu (họ tên Nguyễn Văn An, SĐT 0912345678, ngày mai) và cùng kết quả 'SĐT 10 chữ số bắt đầu bằng 0 được chấp nhận, lịch được tạo'.",
+    "suggestion": "Giữ một case. Nếu muốn tách, TC-BOOKING-005-01 chỉ kiểm độ dài 10 chữ số và TC-BOOKING-006-01 chỉ kiểm chữ số đầu 0 với một SĐT khác, nhưng cần ghi rõ sự khác biệt trong expected.",
+    "source_refs": [
+      "§BOOKING.1.1-p2"
+    ]
+  },
+  {
+    "id": "F-BOOKING-006",
+    "kind": "duplicate",
+    "severity": "minor",
+    "req_id": "REQ-BOOKING-002",
+    "tc_ids": [
+      "TC-BOOKING-001-02",
+      "TC-BOOKING-002-02"
+    ],
+    "detail": "Cùng kiểm họ tên để trống thì form bị từ chối và không tạo lịch; TC-BOOKING-002-02 là bản chi tiết hơn của TC-BOOKING-001-02.",
+    "suggestion": "Giữ TC-BOOKING-002-02 và bỏ TC-BOOKING-001-02 khỏi REQ-001 (hoặc chỉ tham chiếu).",
+    "source_refs": [
+      "§BOOKING.1.1-p1"
+    ]
+  },
+  {
+    "id": "F-BOOKING-007",
+    "kind": "duplicate",
+    "severity": "minor",
+    "req_id": "REQ-BOOKING-005",
+    "tc_ids": [
+      "TC-BOOKING-001-03",
+      "TC-BOOKING-005-02",
+      "TC-BOOKING-010-03"
+    ],
+    "detail": "Ba case cùng kiểm SĐT 9 chữ số bị từ chối. TC-BOOKING-010-03 chỉ thêm kiểm 'không gửi tin nhắn', TC-BOOKING-001-03 không có thêm giá trị so với 005-02.",
+    "suggestion": "Giữ TC-BOOKING-005-02. Giữ 010-03 nếu muốn kiểm side effect tin nhắn, nhưng ghi rõ điều đó là mục tiêu. Bỏ 001-03.",
+    "source_refs": [
+      "§BOOKING.1.1-p2",
+      "§BOOKING.1-p1"
+    ]
+  },
+  {
+    "id": "F-BOOKING-008",
+    "kind": "duplicate",
+    "severity": "minor",
+    "req_id": "REQ-BOOKING-006",
+    "tc_ids": [
+      "TC-BOOKING-006-02",
+      "TC-BOOKING-006-04"
+    ],
+    "detail": "Cả hai case đều là SĐT 10 chữ số bắt đầu bằng 1 (1234567890 và 1000000000) bị từ chối, cùng một lớp tương đương. TC-BOOKING-006-04 gắn nhãn 'BVA' nhưng miền chữ số đầu hợp lệ chỉ có 0, nên không phải BVA đúng nghĩa.",
+    "suggestion": "Giữ một case cho lớp 'đầu số khác 0'. Nếu muốn BVA thật, ghi rõ giá trị biên là 0 (hợp lệ) và 1 (liền kề không hợp lệ) và đổi nhãn kỹ thuật.",
+    "source_refs": [
+      "§BOOKING.1.1-p2"
+    ]
+  },
+  {
+    "id": "F-BOOKING-009",
+    "kind": "duplicate",
+    "severity": "minor",
+    "req_id": "REQ-BOOKING-007",
+    "tc_ids": [
+      "TC-BOOKING-001-04",
+      "TC-BOOKING-007-04",
+      "TC-BOOKING-010-04"
+    ],
+    "detail": "Ba case cùng kiểm ngày hẹn là hôm qua bị từ chối; TC-BOOKING-010-04 chỉ thêm kiểm 'không gửi tin nhắn'.",
+    "suggestion": "Giữ TC-BOOKING-007-04 (BVA min-1). Giữ 010-04 nếu kiểm side effect tin nhắn. Bỏ 001-04 khỏi REQ-001.",
+    "source_refs": [
+      "§BOOKING.1.1-p3",
+      "§BOOKING.1.2-p2"
+    ]
+  },
+  {
+    "id": "F-BOOKING-010",
+    "kind": "duplicate",
+    "severity": "minor",
+    "req_id": "REQ-BOOKING-008",
+    "tc_ids": [
+      "TC-BOOKING-008-08",
+      "TC-BOOKING-012-08"
+    ],
+    "detail": "Cùng một câu hỏi (lịch đã hủy có được tính vào giới hạn 3 lịch/ngày không, Q-005) được đặt ở hai nơi: TC-BOOKING-008-08 và TC-BOOKING-012-08.",
+    "suggestion": "Giữ TC-BOOKING-008-08 trong REQ-008 và bỏ TC-BOOKING-012-08 (xem finding về title mâu thuẫn của 012-08).",
+    "source_refs": [
+      "§BOOKING.1.2-p1",
+      "§BOOKING.2-p1"
+    ]
+  },
+  {
+    "id": "F-BOOKING-011",
+    "kind": "wrong_expected",
+    "severity": "major",
+    "req_id": "REQ-BOOKING-012",
+    "tc_ids": [
+      "TC-BOOKING-012-08"
+    ],
+    "detail": "Title khẳng định 'Lịch đã hủy không còn chiếm chỗ trong giới hạn 3 lịch', nhưng spec không nói gì về lịch đã hủy (Q-005 còn mở) và expected của chính case ghi [CẦN XÁC NHẬN]. Title và expected mâu thuẫn nhau và title đặt ra một quy tắc không có trong spec. Ngoài ra, case gắn BR-012-1/AC-012-1 (quyền hủy) nhưng thực chất kiểm quy tắc đếm giới hạn của REQ-008.",
+    "suggestion": "Đổi title thành 'Đặt lại sau khi hủy: kết quả phụ thuộc quy tắc đếm lịch đã hủy [CẦN XÁC NHẬN]'. Chuyển case về REQ-008 (gộp với TC-BOOKING-008-08), bỏ BR-012-1/AC-012-1 khỏi covers.",
+    "source_refs": [
+      "§BOOKING.1.2-p1",
+      "§BOOKING.2-p1"
+    ]
+  },
+  {
+    "id": "F-BOOKING-012",
+    "kind": "wrong_expected",
+    "severity": "major",
+    "req_id": "REQ-BOOKING-010",
+    "tc_ids": [
+      "TC-BOOKING-010-08"
+    ],
+    "detail": "Expected cuối của case ghi 'Hệ thống không được báo gửi thành công khi tin nhắn chưa gửi' như một kết quả đã chắc chắn, nhưng spec §BOOKING.1.2-p2 không quy định hành vi khi gửi thất bại (Q-007). Precondition 'dịch vụ gửi tin nhắn đang lỗi' cũng không có trong spec. Đây là quy tắc tự bịa được trình bày như đã xác định.",
+    "suggestion": "Thay câu trên bằng '[CẦN XÁC NHẬN] hành vi khi gửi tin nhắn thất bại (Q-007)'. Giữ phần đã có [CẦN XÁC NHẬN] về trạng thái lịch và thử gửi lại. Nếu muốn giữ yêu cầu 'không báo thành công giả', ghi rõ đó là đề xuất cần được chốt.",
+    "source_refs": [
+      "§BOOKING.1.2-p2"
+    ]
+  },
+  {
+    "id": "F-BOOKING-013",
+    "kind": "wrong_expected",
+    "severity": "minor",
+    "req_id": "REQ-BOOKING-010",
+    "tc_ids": [
+      "TC-BOOKING-010-01"
+    ],
+    "detail": "Step 2 kỳ vọng 'hiển thị xác nhận đặt lịch' (UI) nhưng spec chỉ nêu 'gửi tin nhắn xác nhận' (§BOOKING.1.2-p2), không nêu màn hình xác nhận.",
+    "suggestion": "Bỏ phần 'hiển thị xác nhận đặt lịch' hoặc đánh dấu [CẦN XÁC NHẬN] để chốt có màn hình xác nhận hay không.",
+    "source_refs": [
+      "§BOOKING.1.2-p2"
+    ]
+  },
+  {
+    "id": "F-BOOKING-014",
+    "kind": "wrong_expected",
+    "severity": "minor",
+    "req_id": "REQ-BOOKING-010",
+    "tc_ids": [
+      "TC-BOOKING-006-05",
+      "TC-BOOKING-008-04",
+      "TC-BOOKING-009-02",
+      "TC-BOOKING-010-02",
+      "TC-BOOKING-010-03",
+      "TC-BOOKING-010-04",
+      "TC-BOOKING-010-06"
+    ],
+    "detail": "Các case này khẳng định 'không có tin nhắn xác nhận được gửi' khi đặt lịch bị từ chối như một kết quả chắc chắn. Nhưng AC-BOOKING-010-2 và BR-BOOKING-010-2 của requirement đều được đánh dấu [CẦN XÁC NHẬN] (suy ra từ 'sau khi đặt lịch thành công'). Hai cách trình bày không nhất quán.",
+    "suggestion": "Thêm tiền tố [CẦN XÁC NHẬN] vào expected của các case này, hoặc ghi rõ 'theo BR-BOOKING-010-2' để người đọc biết đây là suy luận. Đồng bộ với cách trình bày ở AC-BOOKING-010-2.",
+    "source_refs": [
+      "§BOOKING.1.2-p2",
+      "§BOOKING.1.1-p2"
+    ]
+  },
+  {
+    "id": "F-BOOKING-015",
+    "kind": "not_traceable",
+    "severity": "minor",
+    "req_id": "REQ-BOOKING-007",
+    "tc_ids": [
+      "TC-BOOKING-007-06"
+    ],
+    "detail": "Case kiểm 'ngày hẹn để trống' nhưng gắn covers BR-BOOKING-007-1 (ngày hẹn từ hôm nay trở đi), không kiểm quy tắc đó. Source_refs trỏ §BOOKING.1.1-p1, là đoạn nói về họ tên bắt buộc; không đoạn nào nói ngày hẹn bắt buộc. Precondition tham chiếu 'F-BOOKING-001' là ID chưa được tạo trong danh sách finding.",
+    "suggestion": "Đặt covers rỗng hoặc gắn đúng ý (tính bắt buộc của ngày hẹn chưa có BR). Source_refs đổi thành §BOOKING.1.1-p3 nếu cần. Thêm câu hỏi Q mới về tính bắt buộc của ngày hẹn và bỏ tham chiếu F-BOOKING-001.",
+    "source_refs": [
+      "§BOOKING.1.1-p1",
+      "§BOOKING.1.1-p3"
+    ]
+  },
+  {
+    "id": "F-BOOKING-016",
+    "kind": "not_traceable",
+    "severity": "minor",
+    "req_id": "REQ-BOOKING-005",
+    "tc_ids": [
+      "TC-BOOKING-005-01"
+    ],
+    "detail": "source_refs có §BOOKING.1.2-p2 (tin nhắn xác nhận sau đặt lịch) nhưng case này chỉ kiểm định dạng số điện thoại 10 chữ số. Đoạn này không liên quan đến định dạng SĐT.",
+    "suggestion": "Bỏ §BOOKING.1.2-p2 khỏi source_refs của TC-BOOKING-005-01.",
+    "source_refs": [
+      "§BOOKING.1.1-p2",
+      "§BOOKING.1.2-p2"
+    ]
+  },
+  {
+    "id": "F-BOOKING-017",
+    "kind": "not_traceable",
+    "severity": "minor",
+    "req_id": "REQ-BOOKING-012",
+    "tc_ids": [
+      "TC-BOOKING-012-04",
+      "TC-BOOKING-012-07"
+    ],
+    "detail": "TC-BOOKING-012-04 gắn BR-012-1 (khách được hủy lịch của chính mình) nhưng thực chất kiểm yêu cầu thiếu danh tính bị từ chối, là một điều kiện khác. TC-BOOKING-012-07 gắn AC-012-1 (hủy được lịch của chính mình) nhưng kiểm việc hủy lịch đã xác nhận, mà spec chưa cho phép/cấm (Q-009) và expected là [CẦN XÁC NHẬN].",
+    "suggestion": "Với 012-04: gắn BR-012-2 hoặc ghi rõ phụ thuộc Q-011. Với 012-07: bỏ AC-012-1 khỏi covers vì case không kiểm AC này một cách xác định.",
+    "source_refs": [
+      "§BOOKING.2-p1"
+    ]
+  },
+  {
+    "id": "F-BOOKING-018",
+    "kind": "not_traceable",
+    "severity": "minor",
+    "req_id": "REQ-BOOKING-014",
+    "tc_ids": [
+      "TC-BOOKING-014-03"
+    ],
+    "detail": "Case gắn covers BR-BOOKING-014-2, nhưng BR này là chỗ trống của spec ('chưa được spec quy định'), không phải quy tắc có thể kiểm. Step 1 chỉ có expected [CẦN XÁC NHẬN] nên không đo được.",
+    "suggestion": "Không tạo TC cho BR-014-2. Giữ Q-010 làm điều kiện chặn (blocker) và ghi rõ trong ghi chú của REQ-014.",
+    "source_refs": [
+      "§BOOKING.2-p1"
+    ]
+  },
+  {
+    "id": "F-BOOKING-019",
+    "kind": "not_traceable",
+    "severity": "minor",
+    "req_id": "REQ-BOOKING-011",
+    "tc_ids": [
+      "TC-BOOKING-011-09",
+      "TC-BOOKING-013-08"
+    ],
+    "detail": "TC-BOOKING-011-09 gắn BR-011-2 nhưng kiểm hành vi khi máy chủ lỗi, không kiểm việc khách xem lịch người khác. TC-BOOKING-013-08 (thuộc REQ-013) gắn BR-013-1 nhưng kiểm cơ chế làm mới/cập nhật thời gian thực, mà spec không nêu.",
+    "suggestion": "Đổi covers của 011-09 thành AC-011-1 (xem danh sách chỉ có lịch của mình khi lỗi, không lộ dữ liệu). Với 013-08 bỏ BR-013-1 và giữ phần [CẦN XÁC NHẬN] về cập nhật thời gian thực.",
+    "source_refs": [
+      "§BOOKING.2-p1"
+    ]
+  },
+  {
+    "id": "F-BOOKING-020",
+    "kind": "not_traceable",
+    "severity": "minor",
+    "req_id": "REQ-BOOKING-013",
+    "tc_ids": [
+      "TC-BOOKING-013-03",
+      "TC-BOOKING-013-07"
+    ],
+    "detail": "Hai case có covers rỗng, nên không truy được về BR/AC nào. TC-BOOKING-013-03 có expected 'chuyển hướng hoặc từ chối truy cập' (hai kết quả khác nhau, không đo được); spec không nêu hành vi với người chưa đăng nhập.",
+    "suggestion": "Gắn covers AC-BOOKING-013-1 (lễ tân chỉ xem khi được xác thực) cho 013-03 và 013-07. Thay 'hoặc' bằng một kết quả và đánh dấu [CẦN XÁC NHẬN] phần còn lại.",
+    "source_refs": [
+      "§BOOKING.2-p1"
+    ]
+  },
+  {
+    "id": "F-BOOKING-021",
+    "kind": "ambiguous",
+    "severity": "minor",
+    "req_id": "REQ-BOOKING-005",
+    "tc_ids": [
+      "TC-BOOKING-005-05"
+    ],
+    "detail": "Step 1 kỳ vọng 'báo lỗi định dạng hoặc không chấp nhận giá trị', hai kết quả khác nhau, nên không có tiêu chí pass/fail rõ ràng.",
+    "suggestion": "Chọn một kết quả quan sát được (ví dụ: không cho lưu giá trị và không hiện trong trường), đánh dấu [CẦN XÁC NHẬN] phần nào chưa được spec.",
+    "source_refs": [
+      "§BOOKING.1.1-p2"
+    ]
+  },
+  {
+    "id": "F-BOOKING-022",
+    "kind": "ambiguous",
+    "severity": "minor",
+    "req_id": "REQ-BOOKING-001",
+    "tc_ids": [
+      "TC-BOOKING-001-04"
+    ],
+    "detail": "Step 2 kỳ vọng 'Ngày 09/12/2026 được chọn hoặc bị hệ thống chặn chọn', hai kết quả khác nhau; case vì vậy có thể pass trong cả hai trường hợp.",
+    "suggestion": "Chọn một kết quả mong đợi. Nếu spec chưa rõ có chặn chọn ngày quá khứ trên lịch hay không, ghi [CẦN XÁC NHẬN] và tách thành hai case.",
+    "source_refs": [
+      "§BOOKING.1.1-p3"
+    ]
+  },
+  {
+    "id": "F-BOOKING-023",
+    "kind": "ambiguous",
+    "severity": "minor",
+    "req_id": "REQ-BOOKING-008",
+    "tc_ids": [
+      "TC-BOOKING-008-09"
+    ],
+    "detail": "Expected 'Số lịch là 2 hoặc 3' không xác định trạng thái cần kiểm; case không thể fail trong cả hai trường hợp.",
+    "suggestion": "Ghi rõ điều kiện pass bắt buộc (ví dụ: số lịch không vượt 3 và không có bản ghi trùng) và đánh dấu [CẦN XÁC NHẬN] cho trạng thái cụ thể.",
+    "source_refs": [
+      "§BOOKING.1.2-p1",
+      "§BOOKING.1.2-p2"
+    ]
+  },
+  {
+    "id": "F-BOOKING-024",
+    "kind": "ambiguous",
+    "severity": "minor",
+    "req_id": "REQ-BOOKING-003",
+    "tc_ids": [
+      "TC-BOOKING-003-02",
+      "TC-BOOKING-003-03",
+      "TC-BOOKING-003-04",
+      "TC-BOOKING-003-05",
+      "TC-BOOKING-003-06",
+      "TC-BOOKING-003-07"
+    ],
+    "detail": "Nhiều step 1 có expected rỗng (''), nên bước không có kiểm tra. TC-BOOKING-003-06 step 2 chỉ ghi 'Trạng thái form và lịch hẹn' không đo được. TC-BOOKING-003-07 step 2 ghi 'bị từ chối hoặc chấp nhận tùy quy tắc đếm', nghĩa là hai kết quả.",
+    "suggestion": "Điền expected cho mọi step, ví dụ 'Form không báo lỗi độ dài ở trường họ tên' hoặc 'Form báo lỗi độ dài [CẦN XÁC NHẬN nội dung]'. Với 003-07, chọn kết quả theo quy tắc trim đã chốt (Q-001) và ghi [CẦN XÁC NHẬN] nếu chưa chốt.",
+    "source_refs": [
+      "§BOOKING.1.1-p1"
+    ]
+  },
+  {
+    "id": "F-BOOKING-025",
+    "kind": "ambiguous",
+    "severity": "minor",
+    "req_id": "REQ-BOOKING-002",
+    "tc_ids": [
+      "TC-BOOKING-002-02",
+      "TC-BOOKING-002-05"
+    ],
+    "detail": "Step 1 của hai case có expected rỗng (''), không kiểm được trạng thái sau thao tác nhập liệu.",
+    "suggestion": "Điền expected: ví dụ 'Trường họ tên hiển thị rỗng; các trường khác hiển thị đúng giá trị đã nhập'.",
+    "source_refs": [
+      "§BOOKING.1.1-p1"
+    ]
+  },
+  {
+    "id": "F-BOOKING-026",
+    "kind": "wrong_expected",
+    "severity": "minor",
+    "req_id": "REQ-BOOKING-002",
+    "tc_ids": [
+      "TC-BOOKING-002-03"
+    ],
+    "detail": "Expected 'Trường họ tên được đánh dấu là lỗi bắt buộc' mô tả cách hiển thị lỗi tại trường, nhưng spec (§BOOKING.1.1-p1) chỉ nói họ tên bắt buộc và AC-BOOKING-002-1 chỉ nói form bị từ chối. Cách đánh dấu trường chưa được spec quy định.",
+    "suggestion": "Ghi expected là 'form bị từ chối' (theo AC-BOOKING-002-1) và đánh dấu [CẦN XÁC NHẬN] cho cách đánh dấu trường và nội dung thông báo (Q-002).",
+    "source_refs": [
+      "§BOOKING.1.1-p1"
+    ]
+  },
+  {
+    "id": "F-BOOKING-027",
+    "kind": "wrong_expected",
+    "severity": "minor",
+    "req_id": "REQ-BOOKING-006",
+    "tc_ids": [
+      "TC-BOOKING-006-02",
+      "TC-BOOKING-006-03"
+    ],
+    "detail": "Expected 'hiển thị thông báo lỗi tại trường số điện thoại' khẳng định vị trí hiển thị lỗi, nhưng spec không quy định (Q-002). Chỉ phần 'không tạo lịch hẹn' là có căn cứ.",
+    "suggestion": "Tách expected: phần từ chối và không tạo lịch giữ nguyên; phần vị trí và nội dung thông báo ghi [CẦN XÁC NHẬN] (Q-002).",
+    "source_refs": [
+      "§BOOKING.1.1-p2"
+    ]
+  },
+  {
+    "id": "F-BOOKING-028",
+    "kind": "missing_coverage",
+    "severity": "minor",
+    "req_id": "REQ-BOOKING-001",
+    "tc_ids": [
+      "TC-BOOKING-001-01",
+      "TC-BOOKING-001-02",
+      "TC-BOOKING-001-03",
+      "TC-BOOKING-001-04"
+    ],
+    "detail": "BR-BOOKING-001-2 và AC-BOOKING-001-2 nói 'bất kỳ thông tin nào không hợp lệ' và BR-BOOKING-001-3 có điều kiện giới hạn, tức là ba đầu vào và giới hạn kết hợp với nhau. Các case hiện chỉ có một trường sai tại một thời điểm. Chưa có bảng quyết định cho các tổ hợp như (họ tên trống + SĐT sai), (ngày quá khứ + SĐT đã đủ 3 lịch), để kiểm thứ tự kiểm tra và việc lịch không bị ghi nhận dở dang.",
+    "suggestion": "Lập bảng quyết định 3 đầu vào + giới hạn với ít nhất các tổ hợp: tất cả hợp lệ; hai trường sai; ngày quá khứ kèm giới hạn đã đạt. Mỗi tổ hợp kiểm 'không tạo lịch' và số lịch không đổi.",
+    "source_refs": [
+      "§BOOKING.1-p1",
+      "§BOOKING.1.2-p1"
+    ]
+  },
+  {
+    "id": "F-BOOKING-029",
+    "kind": "missing_coverage",
+    "severity": "major",
+    "req_id": "REQ-BOOKING-001",
+    "tc_ids": [
+      "TC-BOOKING-001-01"
+    ],
+    "detail": "not_applicable về phân quyền viện dẫn 'ma trận vai trò' chỉ có Khách hàng và 'spec không nêu vai trò nào bị cấm đặt lịch'. Spec không chứa ma trận vai trò, và câu 'không nêu vai trò bị cấm' chính là khoảng trống: spec không nói Nhân viên lễ tân có được đặt lịch hay không (§BOOKING.1-p1 chỉ nói khách hàng đặt lịch). Vì vậy quyền đặt lịch của lễ tân chưa được kiểm và cũng chưa có Q nào nêu rõ. Lý do này không đủ để loại bỏ. Lặp lại cùng kiểu lý do ở REQ-002, 004, 006, 007, 008, 009, 010.",
+    "suggestion": "Thêm Q mới 'Nhân viên lễ tân có được đặt lịch thay khách không?' và một TC [CẦN XÁC NHẬN] cho vai trò lễ tân × hành động đặt lịch (kiểm cả giao diện và URL/API). Sửa lý do not_applicable để trỏ đúng vào câu hỏi mở thay vì ma trận không có trong spec.",
+    "source_refs": [
+      "§BOOKING.1-p1",
+      "§BOOKING.2-p1"
+    ]
+  },
+  {
+    "id": "F-BOOKING-030",
+    "kind": "duplicate",
+    "severity": "minor",
+    "req_id": "REQ-BOOKING-011",
+    "tc_ids": [
+      "TC-BOOKING-011-05",
+      "TC-BOOKING-011-06",
+      "TC-BOOKING-011-07"
+    ],
+    "detail": "Cả ba case cùng kiểm khách A không truy cập được lịch của khách B qua URL/API. 011-07 (dò ID tuần tự) là biến thể của 011-05 và 011-06 với cùng kết quả 'bị chặn'.",
+    "suggestion": "Giữ 011-05 (URL) và 011-06 (API). Gộp kiểm dò ID của 011-07 vào 011-05 như một bước bổ sung, hoặc giữ 011-07 là case độc lập nhưng bỏ bước đối chứng lặp lại.",
+    "source_refs": [
+      "§BOOKING.2-p1"
+    ]
+  },
+  {
+    "id": "F-BOOKING-031",
+    "kind": "other",
+    "severity": "minor",
+    "req_id": "REQ-BOOKING-001",
+    "tc_ids": [
+      "TC-BOOKING-002-03",
+      "TC-BOOKING-003-02",
+      "TC-BOOKING-004-04",
+      "TC-BOOKING-005-01",
+      "TC-BOOKING-007-06",
+      "TC-BOOKING-011-03",
+      "TC-BOOKING-013-03"
+    ],
+    "detail": "Mã tham chiếu không đồng nhất: các case dùng 'Q-BOOKING-001', 'Q-BOOKING-002', 'Q-BOOKING-011', 'F-BOOKING-001', còn requirement và convention dùng 'Q-001', 'Q-011' (Q-<NNN>). Finding 'F-BOOKING-001' cũng chưa tồn tại trong danh sách finding. Việc này làm khó truy vết câu hỏi mở.",
+    "suggestion": "Chuẩn hóa về Q-<NNN> theo đúng ID đã có (Q-001 đến Q-014). Xóa tham chiếu F-BOOKING-001 hoặc thay bằng ID finding thật sau khi hệ thống đánh số.",
+    "source_refs": [
+      "§BOOKING.1-p1"
+    ]
+  }
+]

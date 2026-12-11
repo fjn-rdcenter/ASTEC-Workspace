@@ -1,0 +1,867 @@
+{
+  "requirements": [
+    {
+      "id": "REQ-BOOKING-001",
+      "title": "Đặt lịch hẹn khám qua trang web",
+      "type": "functional",
+      "module": "BOOKING",
+      "description": "Khách hàng đặt lịch hẹn khám qua trang web bằng cách nhập họ tên, số điện thoại và ngày hẹn. Lịch chỉ được tạo khi cả ba thông tin đều hợp lệ và không vi phạm giới hạn số lịch trong ngày.",
+      "source_refs": [
+        "§BOOKING.1-p1",
+        "§BOOKING.1.1-p1"
+      ],
+      "actors": [
+        "Khách hàng"
+      ],
+      "preconditions": [],
+      "business_rules": [
+        {
+          "id": "BR-BOOKING-001-1",
+          "text": "Ba thông tin đầu vào để đặt lịch là họ tên, số điện thoại và ngày hẹn."
+        },
+        {
+          "id": "BR-BOOKING-001-2",
+          "text": "Mỗi thông tin đầu vào phải thỏa quy tắc tương ứng tại REQ-BOOKING-002 đến REQ-BOOKING-007."
+        },
+        {
+          "id": "BR-BOOKING-001-3",
+          "text": "Lịch hẹn không được tạo nếu vi phạm giới hạn tại REQ-BOOKING-008."
+        }
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "AC-BOOKING-001-1",
+          "text": "Khi cả ba thông tin hợp lệ và chưa vượt giới hạn trong ngày, lịch hẹn được tạo thành công."
+        },
+        {
+          "id": "AC-BOOKING-001-2",
+          "text": "Khi có bất kỳ thông tin nào không hợp lệ, lịch hẹn không được tạo."
+        }
+      ],
+      "related_req_ids": [
+        "REQ-BOOKING-002",
+        "REQ-BOOKING-003",
+        "REQ-BOOKING-004",
+        "REQ-BOOKING-005",
+        "REQ-BOOKING-006",
+        "REQ-BOOKING-007",
+        "REQ-BOOKING-008",
+        "REQ-BOOKING-010"
+      ],
+      "ambiguities": [
+        "Spec không nêu thông báo lỗi khi đặt lịch không thành công do dữ liệu không hợp lệ (xem Q-002).",
+        "Spec không nêu khách có cần đăng nhập để đặt lịch hay không (xem Q-011).",
+        "Spec chỉ nêu ngày hẹn, không nêu khung giờ, bác sĩ hay dịch vụ (xem Q-014).",
+        "Spec không có yêu cầu phi chức năng (hiệu năng, bảo mật, khả dụng, tương thích, khả năng truy cập) cho chức năng này (xem Q-013)."
+      ]
+    },
+    {
+      "id": "REQ-BOOKING-002",
+      "title": "Họ tên là trường bắt buộc",
+      "type": "functional",
+      "module": "BOOKING",
+      "description": "Trường họ tên khi đặt lịch là bắt buộc; hệ thống không cho đặt lịch nếu họ tên để trống.",
+      "source_refs": [
+        "§BOOKING.1.1-p1"
+      ],
+      "actors": [
+        "Khách hàng"
+      ],
+      "preconditions": [
+        "Khách đang ở form đặt lịch"
+      ],
+      "business_rules": [
+        {
+          "id": "BR-BOOKING-002-1",
+          "text": "Họ tên là trường bắt buộc."
+        },
+        {
+          "id": "BR-BOOKING-002-2",
+          "text": "Họ tên để trống thì lịch hẹn không được tạo."
+        }
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "AC-BOOKING-002-1",
+          "text": "Khi họ tên để trống, form bị từ chối và lịch hẹn không được tạo."
+        },
+        {
+          "id": "AC-BOOKING-002-2",
+          "text": "Khi họ tên có giá trị, trường này không gây lỗi bắt buộc."
+        }
+      ],
+      "related_req_ids": [
+        "REQ-BOOKING-001",
+        "REQ-BOOKING-003"
+      ],
+      "ambiguities": [
+        "Spec không nêu trường hợp họ tên chỉ chứa khoảng trắng có được coi là để trống hay không (xem Q-001).",
+        "Spec không nêu nội dung thông báo lỗi khi họ tên trống (xem Q-002)."
+      ]
+    },
+    {
+      "id": "REQ-BOOKING-003",
+      "title": "Độ dài họ tên từ 2 đến 50 ký tự",
+      "type": "functional",
+      "module": "BOOKING",
+      "description": "Họ tên khi đặt lịch phải có độ dài từ 2 đến 50 ký tự.",
+      "source_refs": [
+        "§BOOKING.1.1-p1"
+      ],
+      "actors": [
+        "Khách hàng"
+      ],
+      "preconditions": [
+        "Họ tên không để trống"
+      ],
+      "business_rules": [
+        {
+          "id": "BR-BOOKING-003-1",
+          "text": "Độ dài họ tên tối thiểu là 2 ký tự."
+        },
+        {
+          "id": "BR-BOOKING-003-2",
+          "text": "Độ dài họ tên tối đa là 50 ký tự."
+        },
+        {
+          "id": "BR-BOOKING-003-3",
+          "text": "Họ tên 1 ký tự (dưới min) bị từ chối."
+        },
+        {
+          "id": "BR-BOOKING-003-4",
+          "text": "Họ tên 2 ký tự (min) và 50 ký tự (max) được chấp nhận."
+        },
+        {
+          "id": "BR-BOOKING-003-5",
+          "text": "Họ tên 51 ký tự (trên max) bị từ chối."
+        }
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "AC-BOOKING-003-1",
+          "text": "Họ tên 1 ký tự bị từ chối."
+        },
+        {
+          "id": "AC-BOOKING-003-2",
+          "text": "Họ tên 2 ký tự được chấp nhận."
+        },
+        {
+          "id": "AC-BOOKING-003-3",
+          "text": "Họ tên 50 ký tự được chấp nhận."
+        },
+        {
+          "id": "AC-BOOKING-003-4",
+          "text": "Họ tên 51 ký tự bị từ chối."
+        }
+      ],
+      "related_req_ids": [
+        "REQ-BOOKING-002"
+      ],
+      "ambiguities": [
+        "Spec không nêu cách đếm ký tự: có tính khoảng trắng đầu/cuối và khoảng trắng liên tiếp hay không (xem Q-001).",
+        "Spec không nêu tập ký tự được phép (chữ có dấu tiếng Việt, số, ký tự đặc biệt, emoji) (xem Q-001).",
+        "Spec không nêu nội dung thông báo lỗi khi vượt giới hạn độ dài (xem Q-002)."
+      ]
+    },
+    {
+      "id": "REQ-BOOKING-004",
+      "title": "Số điện thoại là trường bắt buộc",
+      "type": "functional",
+      "module": "BOOKING",
+      "description": "Trường số điện thoại khi đặt lịch là bắt buộc; hệ thống không cho đặt lịch nếu số điện thoại để trống.",
+      "source_refs": [
+        "§BOOKING.1.1-p2"
+      ],
+      "actors": [
+        "Khách hàng"
+      ],
+      "preconditions": [
+        "Khách đang ở form đặt lịch"
+      ],
+      "business_rules": [
+        {
+          "id": "BR-BOOKING-004-1",
+          "text": "Số điện thoại là trường bắt buộc."
+        },
+        {
+          "id": "BR-BOOKING-004-2",
+          "text": "Số điện thoại để trống thì lịch hẹn không được tạo."
+        }
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "AC-BOOKING-004-1",
+          "text": "Khi số điện thoại để trống, form bị từ chối và lịch hẹn không được tạo."
+        }
+      ],
+      "related_req_ids": [
+        "REQ-BOOKING-001",
+        "REQ-BOOKING-005",
+        "REQ-BOOKING-006"
+      ],
+      "ambiguities": [
+        "Spec không nêu trường hợp số điện thoại chỉ chứa khoảng trắng (xem Q-001).",
+        "Spec không nêu nội dung thông báo lỗi khi số điện thoại trống (xem Q-002)."
+      ]
+    },
+    {
+      "id": "REQ-BOOKING-005",
+      "title": "Số điện thoại gồm đúng 10 chữ số",
+      "type": "functional",
+      "module": "BOOKING",
+      "description": "Số điện thoại khi đặt lịch phải gồm đúng 10 chữ số.",
+      "source_refs": [
+        "§BOOKING.1.1-p2"
+      ],
+      "actors": [
+        "Khách hàng"
+      ],
+      "preconditions": [
+        "Số điện thoại không để trống"
+      ],
+      "business_rules": [
+        {
+          "id": "BR-BOOKING-005-1",
+          "text": "Số điện thoại phải gồm đúng 10 chữ số."
+        },
+        {
+          "id": "BR-BOOKING-005-2",
+          "text": "Số điện thoại có 9 chữ số (dưới 10) bị từ chối."
+        },
+        {
+          "id": "BR-BOOKING-005-3",
+          "text": "Số điện thoại có 10 chữ số được chấp nhận."
+        },
+        {
+          "id": "BR-BOOKING-005-4",
+          "text": "Số điện thoại có 11 chữ số (trên 10) bị từ chối."
+        },
+        {
+          "id": "BR-BOOKING-005-5",
+          "text": "Số điện thoại chứa ký tự không phải chữ số bị từ chối (suy ra từ 'gồm đúng 10 chữ số'; cần xác nhận)."
+        }
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "AC-BOOKING-005-1",
+          "text": "Số điện thoại 9 chữ số bị từ chối."
+        },
+        {
+          "id": "AC-BOOKING-005-2",
+          "text": "Số điện thoại 10 chữ số hợp lệ được chấp nhận."
+        },
+        {
+          "id": "AC-BOOKING-005-3",
+          "text": "Số điện thoại 11 chữ số bị từ chối."
+        },
+        {
+          "id": "AC-BOOKING-005-4",
+          "text": "Số điện thoại chứa chữ cái hoặc ký tự đặc biệt bị từ chối [CẦN XÁC NHẬN]."
+        }
+      ],
+      "related_req_ids": [
+        "REQ-BOOKING-004",
+        "REQ-BOOKING-006",
+        "REQ-BOOKING-008"
+      ],
+      "ambiguities": [
+        "Spec không nêu có chấp nhận khoảng trắng, dấu gạch ngang hay tiền tố +84 khi nhập hay không (xem Q-003).",
+        "Spec không nêu nội dung thông báo lỗi (xem Q-002)."
+      ]
+    },
+    {
+      "id": "REQ-BOOKING-006",
+      "title": "Số điện thoại bắt đầu bằng số 0",
+      "type": "functional",
+      "module": "BOOKING",
+      "description": "Số điện thoại khi đặt lịch phải bắt đầu bằng chữ số 0.",
+      "source_refs": [
+        "§BOOKING.1.1-p2"
+      ],
+      "actors": [
+        "Khách hàng"
+      ],
+      "preconditions": [
+        "Số điện thoại gồm 10 chữ số"
+      ],
+      "business_rules": [
+        {
+          "id": "BR-BOOKING-006-1",
+          "text": "Chữ số đầu tiên của số điện thoại phải là 0."
+        },
+        {
+          "id": "BR-BOOKING-006-2",
+          "text": "Số điện thoại 10 chữ số bắt đầu bằng 1 (ví dụ 1234567890) bị từ chối."
+        }
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "AC-BOOKING-006-1",
+          "text": "Số điện thoại 10 chữ số bắt đầu bằng 0 được chấp nhận."
+        },
+        {
+          "id": "AC-BOOKING-006-2",
+          "text": "Số điện thoại 10 chữ số không bắt đầu bằng 0 bị từ chối."
+        }
+      ],
+      "related_req_ids": [
+        "REQ-BOOKING-005"
+      ],
+      "ambiguities": [
+        "Spec không nêu nội dung thông báo lỗi khi số điện thoại không bắt đầu bằng 0 (xem Q-002).",
+        "Spec không nêu có cần kiểm tra đầu số theo nhà mạng hay không (xem Q-003)."
+      ]
+    },
+    {
+      "id": "REQ-BOOKING-007",
+      "title": "Ngày hẹn không được là ngày quá khứ",
+      "type": "functional",
+      "module": "BOOKING",
+      "description": "Ngày hẹn khi đặt lịch phải là hôm nay hoặc một ngày sau hôm nay. Không được chọn ngày trong quá khứ.",
+      "source_refs": [
+        "§BOOKING.1.1-p3"
+      ],
+      "actors": [
+        "Khách hàng"
+      ],
+      "preconditions": [],
+      "business_rules": [
+        {
+          "id": "BR-BOOKING-007-1",
+          "text": "Ngày hẹn phải từ hôm nay trở đi."
+        },
+        {
+          "id": "BR-BOOKING-007-2",
+          "text": "Ngày hẹn là hôm nay được chấp nhận."
+        },
+        {
+          "id": "BR-BOOKING-007-3",
+          "text": "Ngày hẹn trong quá khứ (hôm qua trở về trước) bị từ chối."
+        }
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "AC-BOOKING-007-1",
+          "text": "Ngày hẹn là hôm nay được chấp nhận."
+        },
+        {
+          "id": "AC-BOOKING-007-2",
+          "text": "Ngày hẹn là hôm qua bị từ chối và lịch hẹn không được tạo."
+        },
+        {
+          "id": "AC-BOOKING-007-3",
+          "text": "Ngày hẹn trong tương lai được chấp nhận."
+        }
+      ],
+      "related_req_ids": [
+        "REQ-BOOKING-001"
+      ],
+      "ambiguities": [
+        "Spec không nêu múi giờ dùng để xác định 'hôm nay' (xem Q-004).",
+        "Spec không nêu khi ngày hẹn là hôm nay nhưng giờ đã qua thì xử lý thế nào, vì spec không có giờ hẹn (xem Q-004).",
+        "Spec không nêu khoảng cách tối đa được đặt lịch trước và định dạng ngày nhập (xem Q-004).",
+        "Spec không nêu nội dung thông báo lỗi (xem Q-002)."
+      ]
+    },
+    {
+      "id": "REQ-BOOKING-008",
+      "title": "Giới hạn 3 lịch hẹn cho cùng số điện thoại trong một ngày",
+      "type": "functional",
+      "module": "BOOKING",
+      "description": "Mỗi số điện thoại được đặt tối đa 3 lịch hẹn cho cùng một ngày. Lịch thứ 4 bị từ chối.",
+      "source_refs": [
+        "§BOOKING.1.2-p1"
+      ],
+      "actors": [
+        "Khách hàng",
+        "Hệ thống"
+      ],
+      "preconditions": [
+        "Số điện thoại và ngày hẹn đã hợp lệ theo REQ-BOOKING-004 đến REQ-BOOKING-007"
+      ],
+      "business_rules": [
+        {
+          "id": "BR-BOOKING-008-1",
+          "text": "Mỗi số điện thoại được đặt tối đa 3 lịch hẹn cho cùng một ngày."
+        },
+        {
+          "id": "BR-BOOKING-008-2",
+          "text": "Lịch thứ 1, 2, 3 của cùng số điện thoại trong cùng một ngày được chấp nhận."
+        },
+        {
+          "id": "BR-BOOKING-008-3",
+          "text": "Lịch thứ 4 của cùng số điện thoại trong cùng một ngày bị từ chối."
+        }
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "AC-BOOKING-008-1",
+          "text": "Số điện thoại đã có 2 lịch trong ngày, đặt lịch thứ 3 được chấp nhận."
+        },
+        {
+          "id": "AC-BOOKING-008-2",
+          "text": "Số điện thoại đã có 3 lịch trong ngày, đặt lịch thứ 4 bị từ chối và không tạo lịch mới."
+        },
+        {
+          "id": "AC-BOOKING-008-3",
+          "text": "Cùng số điện thoại nhưng khác ngày hẹn không bị tính chung vào giới hạn của ngày khác."
+        }
+      ],
+      "related_req_ids": [
+        "REQ-BOOKING-001",
+        "REQ-BOOKING-009"
+      ],
+      "ambiguities": [
+        "Spec không nêu giới hạn đếm theo ngày hẹn hay theo ngày đặt lịch (xem Q-005).",
+        "Spec không nêu lịch đã bị hủy có được tính vào giới hạn 3 lịch hay không (xem Q-005).",
+        "Spec không nêu cách chuẩn hóa số điện thoại khi đếm (xem Q-005).",
+        "Spec không nêu xử lý khi nhiều yêu cầu đặt cùng lúc vượt giới hạn (xem Q-006)."
+      ]
+    },
+    {
+      "id": "REQ-BOOKING-009",
+      "title": "Thông báo khi vượt giới hạn lịch hẹn trong ngày",
+      "type": "functional",
+      "module": "BOOKING",
+      "description": "Khi lịch hẹn thứ 4 của cùng số điện thoại trong một ngày bị từ chối, hệ thống hiển thị thông báo 'Bạn đã đạt giới hạn lịch hẹn trong ngày'.",
+      "source_refs": [
+        "§BOOKING.1.2-p1"
+      ],
+      "actors": [
+        "Khách hàng",
+        "Hệ thống"
+      ],
+      "preconditions": [
+        "Số điện thoại đã có 3 lịch hẹn trong cùng ngày hẹn"
+      ],
+      "business_rules": [
+        {
+          "id": "BR-BOOKING-009-1",
+          "text": "Thông báo từ chối phải có nội dung: \"Bạn đã đạt giới hạn lịch hẹn trong ngày\"."
+        }
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "AC-BOOKING-009-1",
+          "text": "Khi đặt lịch thứ 4 trong ngày bị từ chối, hệ thống hiển thị đúng thông báo \"Bạn đã đạt giới hạn lịch hẹn trong ngày\"."
+        },
+        {
+          "id": "AC-BOOKING-009-2",
+          "text": "Khi đặt lịch thứ 4 bị từ chối, không có lịch hẹn mới nào được tạo."
+        }
+      ],
+      "related_req_ids": [
+        "REQ-BOOKING-008"
+      ],
+      "ambiguities": [
+        "Spec không nêu hình thức hiển thị thông báo (popup, dòng dưới form, mã lỗi) (xem Q-002).",
+        "Spec không nêu thông báo có được hiển thị bằng ngôn ngữ nào khác ngoài tiếng Việt (xem Q-002)."
+      ]
+    },
+    {
+      "id": "REQ-BOOKING-010",
+      "title": "Gửi tin nhắn xác nhận sau khi đặt lịch thành công",
+      "type": "functional",
+      "module": "BOOKING",
+      "description": "Sau khi đặt lịch hẹn thành công, hệ thống gửi tin nhắn xác nhận.",
+      "source_refs": [
+        "§BOOKING.1.2-p2"
+      ],
+      "actors": [
+        "Hệ thống",
+        "Khách hàng"
+      ],
+      "preconditions": [
+        "Lịch hẹn đã được tạo thành công"
+      ],
+      "business_rules": [
+        {
+          "id": "BR-BOOKING-010-1",
+          "text": "Tin nhắn xác nhận chỉ được gửi sau khi đặt lịch thành công."
+        },
+        {
+          "id": "BR-BOOKING-010-2",
+          "text": "Đặt lịch không thành công thì không gửi tin nhắn xác nhận (suy ra từ 'sau khi đặt lịch thành công'; cần xác nhận)."
+        }
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "AC-BOOKING-010-1",
+          "text": "Khi đặt lịch thành công, hệ thống gửi một tin nhắn xác nhận."
+        },
+        {
+          "id": "AC-BOOKING-010-2",
+          "text": "Khi đặt lịch bị từ chối, không có tin nhắn xác nhận nào được gửi [CẦN XÁC NHẬN]."
+        }
+      ],
+      "related_req_ids": [
+        "REQ-BOOKING-001"
+      ],
+      "ambiguities": [
+        "Spec không nêu kênh gửi tin nhắn (SMS, Zalo, email...) (xem Q-007).",
+        "Spec không nêu nội dung tin nhắn xác nhận (xem Q-007).",
+        "Spec không nêu thời điểm gửi (ngay lập tức hay bất đồng bộ) và xử lý khi gửi thất bại (xem Q-007)."
+      ]
+    },
+    {
+      "id": "REQ-BOOKING-011",
+      "title": "Khách hàng chỉ xem lịch hẹn của chính mình",
+      "type": "functional",
+      "module": "BOOKING",
+      "description": "Khách hàng chỉ được xem các lịch hẹn thuộc về chính mình; không xem được lịch hẹn của người khác.",
+      "source_refs": [
+        "§BOOKING.2-p1"
+      ],
+      "actors": [
+        "Khách hàng"
+      ],
+      "preconditions": [
+        "Khách hàng đã được xác định danh tính (cơ chế chưa rõ, xem Q-011)"
+      ],
+      "business_rules": [
+        {
+          "id": "BR-BOOKING-011-1",
+          "text": "Khách hàng chỉ xem được lịch hẹn của chính mình."
+        },
+        {
+          "id": "BR-BOOKING-011-2",
+          "text": "Khách hàng không xem được lịch hẹn của khách hàng khác."
+        }
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "AC-BOOKING-011-1",
+          "text": "Khách hàng xem danh sách lịch hẹn chỉ thấy lịch thuộc về mình."
+        },
+        {
+          "id": "AC-BOOKING-011-2",
+          "text": "Khách hàng truy cập trực tiếp (URL/API) lịch hẹn của người khác bị chặn."
+        }
+      ],
+      "related_req_ids": [
+        "REQ-BOOKING-012",
+        "REQ-BOOKING-013"
+      ],
+      "ambiguities": [
+        "Spec không nêu cách xác định 'chính mình' (đăng nhập tài khoản, theo số điện thoại, hay cách khác) (xem Q-011).",
+        "Spec không nêu thông báo hoặc mã lỗi khi bị chặn truy cập (xem Q-002)."
+      ]
+    },
+    {
+      "id": "REQ-BOOKING-012",
+      "title": "Khách hàng chỉ hủy lịch hẹn của chính mình",
+      "type": "functional",
+      "module": "BOOKING",
+      "description": "Khách hàng được hủy lịch hẹn của chính mình; không được hủy lịch hẹn của người khác.",
+      "source_refs": [
+        "§BOOKING.2-p1"
+      ],
+      "actors": [
+        "Khách hàng"
+      ],
+      "preconditions": [
+        "Khách hàng đã được xác định danh tính (cơ chế chưa rõ, xem Q-011)"
+      ],
+      "business_rules": [
+        {
+          "id": "BR-BOOKING-012-1",
+          "text": "Khách hàng được hủy lịch hẹn của chính mình."
+        },
+        {
+          "id": "BR-BOOKING-012-2",
+          "text": "Khách hàng không được hủy lịch hẹn của khách hàng khác."
+        }
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "AC-BOOKING-012-1",
+          "text": "Khách hàng hủy được lịch hẹn của chính mình."
+        },
+        {
+          "id": "AC-BOOKING-012-2",
+          "text": "Khách hàng gửi yêu cầu hủy lịch hẹn của người khác (qua giao diện hoặc URL/API) bị chặn."
+        }
+      ],
+      "related_req_ids": [
+        "REQ-BOOKING-011",
+        "REQ-BOOKING-014"
+      ],
+      "ambiguities": [
+        "Spec không nêu khách hàng có được hủy lịch đã xác nhận hay không (xem Q-009).",
+        "Spec không nêu thời hạn tối thiểu trước giờ hẹn để được hủy (xem Q-009).",
+        "Spec không nêu hệ thống có giảm số lịch đang tính vào giới hạn 3 lịch khi lịch bị hủy hay không (xem Q-005)."
+      ]
+    },
+    {
+      "id": "REQ-BOOKING-013",
+      "title": "Nhân viên lễ tân xem được mọi lịch hẹn",
+      "type": "functional",
+      "module": "BOOKING",
+      "description": "Nhân viên lễ tân được xem tất cả lịch hẹn trong hệ thống.",
+      "source_refs": [
+        "§BOOKING.2-p1"
+      ],
+      "actors": [
+        "Nhân viên lễ tân"
+      ],
+      "preconditions": [
+        "Nhân viên lễ tân đã đăng nhập (cơ chế xác thực chưa được spec nêu, xem Q-012)"
+      ],
+      "business_rules": [
+        {
+          "id": "BR-BOOKING-013-1",
+          "text": "Nhân viên lễ tân xem được mọi lịch hẹn, không giới hạn theo khách hàng."
+        }
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "AC-BOOKING-013-1",
+          "text": "Nhân viên lễ tân xem được lịch hẹn của bất kỳ khách hàng nào."
+        },
+        {
+          "id": "AC-BOOKING-013-2",
+          "text": "Nhân viên lễ tân xem được cả lịch hẹn đã xác nhận và chưa xác nhận."
+        }
+      ],
+      "related_req_ids": [
+        "REQ-BOOKING-014",
+        "REQ-BOOKING-011"
+      ],
+      "ambiguities": [
+        "Spec không nêu cách nhân viên lễ tân được xác thực và phân quyền (xem Q-012).",
+        "Spec không nêu lễ tân có được tạo hoặc sửa lịch hẹn thay khách hay không (xem Q-012).",
+        "Spec không nêu cách hiển thị hoặc lọc khi có nhiều lịch hẹn (xem Q-012)."
+      ]
+    },
+    {
+      "id": "REQ-BOOKING-014",
+      "title": "Nhân viên lễ tân không được hủy lịch hẹn đã xác nhận",
+      "type": "functional",
+      "module": "BOOKING",
+      "description": "Nhân viên lễ tân không được hủy lịch hẹn ở trạng thái đã xác nhận.",
+      "source_refs": [
+        "§BOOKING.2-p1"
+      ],
+      "actors": [
+        "Nhân viên lễ tân"
+      ],
+      "preconditions": [
+        "Lịch hẹn ở trạng thái đã xác nhận (định nghĩa trạng thái chưa rõ, xem Q-008)"
+      ],
+      "business_rules": [
+        {
+          "id": "BR-BOOKING-014-1",
+          "text": "Nhân viên lễ tân không được hủy lịch hẹn đã xác nhận."
+        },
+        {
+          "id": "BR-BOOKING-014-2",
+          "text": "Việc hủy lịch hẹn chưa xác nhận của nhân viên lễ tân chưa được spec quy định (xem Q-010)."
+        }
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "AC-BOOKING-014-1",
+          "text": "Khi nhân viên lễ tân thao tác hủy một lịch hẹn đã xác nhận, thao tác bị chặn và lịch hẹn giữ nguyên trạng thái."
+        }
+      ],
+      "related_req_ids": [
+        "REQ-BOOKING-012",
+        "REQ-BOOKING-013"
+      ],
+      "ambiguities": [
+        "Spec không định nghĩa 'đã xác nhận': ai xác nhận, bằng cách nào, và lịch mới tạo có ở trạng thái nào (xem Q-008).",
+        "Spec không nêu nội dung thông báo khi thao tác hủy bị chặn (xem Q-002).",
+        "Spec không nêu nhân viên lễ tân có được hủy lịch chưa xác nhận hay không (xem Q-010)."
+      ]
+    }
+  ],
+  "role_matrix": [
+    {
+      "role": "Khách hàng",
+      "allowed_actions": [
+        "Đặt lịch hẹn khám qua trang web",
+        "Xem lịch hẹn của chính mình",
+        "Hủy lịch hẹn của chính mình"
+      ],
+      "denied_actions": [
+        "Xem lịch hẹn của khách hàng khác",
+        "Hủy lịch hẹn của khách hàng khác",
+        "Truy cập trực tiếp qua URL/API để xem hoặc hủy lịch của người khác (phải bị chặn, theo nguyên tắc phân quyền)"
+      ]
+    },
+    {
+      "role": "Nhân viên lễ tân",
+      "allowed_actions": [
+        "Xem mọi lịch hẹn"
+      ],
+      "denied_actions": [
+        "Hủy lịch hẹn đã xác nhận"
+      ]
+    }
+  ],
+  "open_questions": [
+    {
+      "id": "Q-BOOKING-001",
+      "question": "Độ dài họ tên 2–50 ký tự được đếm thế nào? Có loại bỏ khoảng trắng đầu/cuối không, khoảng trắng liên tiếp có tính không? Họ tên chỉ chứa khoảng trắng có coi là để trống không? Được phép dùng ký tự nào (chữ có dấu tiếng Việt, số, ký tự đặc biệt, emoji)?",
+      "source_refs": [
+        "§BOOKING.1.1-p1"
+      ],
+      "impacted_req_ids": [
+        "REQ-BOOKING-002",
+        "REQ-BOOKING-003",
+        "REQ-BOOKING-004"
+      ]
+    },
+    {
+      "id": "Q-BOOKING-002",
+      "question": "Nội dung thông báo lỗi và hình thức hiển thị cho các trường hợp không hợp lệ (họ tên trống/sai độ dài, số điện thoại trống/sai định dạng/không bắt đầu bằng 0, ngày quá khứ, truy cập trái quyền) là gì? Spec chỉ quy định thông báo cho trường hợp vượt giới hạn 3 lịch trong ngày.",
+      "source_refs": [
+        "§BOOKING.1.1-p1",
+        "§BOOKING.1.1-p2",
+        "§BOOKING.1.1-p3",
+        "§BOOKING.1.2-p1"
+      ],
+      "impacted_req_ids": [
+        "REQ-BOOKING-002",
+        "REQ-BOOKING-003",
+        "REQ-BOOKING-004",
+        "REQ-BOOKING-005",
+        "REQ-BOOKING-006",
+        "REQ-BOOKING-007",
+        "REQ-BOOKING-009",
+        "REQ-BOOKING-011",
+        "REQ-BOOKING-014"
+      ]
+    },
+    {
+      "id": "Q-BOOKING-003",
+      "question": "Định dạng số điện thoại nhập vào: chỉ chấp nhận 10 chữ số liền nhau, hay chấp nhận khoảng trắng, dấu gạch ngang, tiền tố +84 (được chuẩn hóa về 0)? Có kiểm tra đầu số theo nhà mạng không?",
+      "source_refs": [
+        "§BOOKING.1.1-p2"
+      ],
+      "impacted_req_ids": [
+        "REQ-BOOKING-004",
+        "REQ-BOOKING-005",
+        "REQ-BOOKING-006"
+      ]
+    },
+    {
+      "id": "Q-BOOKING-004",
+      "question": "Với ngày hẹn: 'hôm nay' theo múi giờ nào? Khi ngày hẹn là hôm nay nhưng giờ hiện tại đã qua thì có cho đặt không (spec không có giờ hẹn)? Có giới hạn đặt trước tối đa bao nhiêu ngày không? Định dạng ngày nhập là gì?",
+      "source_refs": [
+        "§BOOKING.1.1-p3"
+      ],
+      "impacted_req_ids": [
+        "REQ-BOOKING-007"
+      ]
+    },
+    {
+      "id": "Q-BOOKING-005",
+      "question": "Giới hạn 3 lịch 'cho cùng một ngày' tính theo ngày hẹn hay theo ngày đặt lịch? Lịch đã bị hủy có được tính vào 3 lịch không? Số điện thoại được so khớp theo định dạng nào (đã chuẩn hóa hay chuỗi nguyên)?",
+      "source_refs": [
+        "§BOOKING.1.2-p1"
+      ],
+      "impacted_req_ids": [
+        "REQ-BOOKING-008",
+        "REQ-BOOKING-012"
+      ]
+    },
+    {
+      "id": "Q-BOOKING-006",
+      "question": "Khi nhiều yêu cầu đặt lịch cùng số điện thoại được gửi đồng thời (ví dụ double-click hoặc hai thiết bị), làm sao để đảm bảo không vượt quá 3 lịch trong ngày? Spec không nêu.",
+      "source_refs": [
+        "§BOOKING.1.2-p1"
+      ],
+      "impacted_req_ids": [
+        "REQ-BOOKING-008",
+        "REQ-BOOKING-009"
+      ]
+    },
+    {
+      "id": "Q-BOOKING-007",
+      "question": "Tin nhắn xác nhận: kênh gửi (SMS, Zalo, email), nội dung, thời điểm gửi (đồng bộ hay bất đồng bộ), và xử lý khi gửi thất bại (thử lại, báo lỗi cho khách, hay vẫn giữ lịch) là gì? Spec không nêu.",
+      "source_refs": [
+        "§BOOKING.1.2-p2"
+      ],
+      "impacted_req_ids": [
+        "REQ-BOOKING-010"
+      ]
+    },
+    {
+      "id": "Q-BOOKING-008",
+      "question": "'Đã xác nhận' là trạng thái nào và do ai, bằng cách nào xác nhận? Lịch hẹn mới tạo có ở trạng thái chưa xác nhận hay đã xác nhận? Spec không định nghĩa vòng đời trạng thái của lịch hẹn và các chuyển trạng thái hợp lệ.",
+      "source_refs": [
+        "§BOOKING.2-p1"
+      ],
+      "impacted_req_ids": [
+        "REQ-BOOKING-012",
+        "REQ-BOOKING-014"
+      ]
+    },
+    {
+      "id": "Q-BOOKING-009",
+      "question": "Khách hàng có được hủy lịch đã xác nhận không? Có thời hạn tối thiểu trước giờ hẹn để được hủy không? Hệ thống có cần thông báo cho lễ tân/khách khi hủy không? Spec không nêu.",
+      "source_refs": [
+        "§BOOKING.2-p1"
+      ],
+      "impacted_req_ids": [
+        "REQ-BOOKING-012"
+      ]
+    },
+    {
+      "id": "Q-BOOKING-010",
+      "question": "Nhân viên lễ tân có được hủy lịch hẹn chưa xác nhận không? Spec chỉ cấm hủy lịch đã xác nhận, không nói rõ quyền hủy lịch chưa xác nhận.",
+      "source_refs": [
+        "§BOOKING.2-p1"
+      ],
+      "impacted_req_ids": [
+        "REQ-BOOKING-014"
+      ]
+    },
+    {
+      "id": "Q-BOOKING-011",
+      "question": "Hệ thống xác định 'lịch hẹn của chính mình' bằng cơ chế nào: khách có tài khoản đăng nhập không, hay dựa vào số điện thoại đã nhập? Khách có bắt buộc đăng nhập để đặt lịch không?",
+      "source_refs": [
+        "§BOOKING.1-p1",
+        "§BOOKING.2-p1"
+      ],
+      "impacted_req_ids": [
+        "REQ-BOOKING-001",
+        "REQ-BOOKING-011",
+        "REQ-BOOKING-012"
+      ]
+    },
+    {
+      "id": "Q-BOOKING-012",
+      "question": "Nhân viên lễ tân được xác thực và phân quyền như thế nào? Lễ tân có được tạo, sửa lịch thay khách không? Có vai trò khác (quản trị viên, bác sĩ) không được nêu trong spec? Khách hàng có được đổi ngày hẹn không (spec chỉ nêu xem và hủy)?",
+      "source_refs": [
+        "§BOOKING.2-p1"
+      ],
+      "impacted_req_ids": [
+        "REQ-BOOKING-013",
+        "REQ-BOOKING-011"
+      ]
+    },
+    {
+      "id": "Q-BOOKING-013",
+      "question": "Spec không nêu yêu cầu phi chức năng nào (hiệu năng, bảo mật, khả dụng, tương thích trình duyệt/thiết bị, khả năng truy cập). Có cần bổ sung không?",
+      "source_refs": [
+        "§BOOKING.1-p1"
+      ],
+      "impacted_req_ids": [
+        "REQ-BOOKING-001"
+      ]
+    },
+    {
+      "id": "Q-BOOKING-014",
+      "question": "Lịch hẹn chỉ có ngày hẹn; spec không nêu khung giờ, bác sĩ, chuyên khoa hay dịch vụ khám. Đây có phải toàn bộ thông tin của một lịch hẹn không?",
+      "source_refs": [
+        "§BOOKING.1.1-p1",
+        "§BOOKING.1-p1"
+      ],
+      "impacted_req_ids": [
+        "REQ-BOOKING-001"
+      ]
+    }
+  ]
+}

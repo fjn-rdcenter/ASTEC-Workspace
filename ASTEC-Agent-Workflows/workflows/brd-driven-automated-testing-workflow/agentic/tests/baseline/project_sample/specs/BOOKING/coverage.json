@@ -1,0 +1,171 @@
+{
+  "stats": {
+    "requirements": 14,
+    "requirements_with_tc": 14,
+    "criteria": 67,
+    "criteria_covered": 67,
+    "paragraphs": 7,
+    "paragraphs_referenced": 7
+  },
+  "gaps": [
+    {
+      "id": "GAP-BOOKING-S001",
+      "kind": "missing_scenario",
+      "severity": "major",
+      "req_ids": [
+        "REQ-BOOKING-001",
+        "REQ-BOOKING-010",
+        "REQ-BOOKING-011",
+        "REQ-BOOKING-012",
+        "REQ-BOOKING-013"
+      ],
+      "detail": "Chưa có case đi trọn luồng đầu-cuối của khách hàng: đặt lịch thành công -> nhận tin nhắn xác nhận -> xem lịch của chính mình -> hủy lịch -> lễ tân xem được lịch ở trạng thái đã hủy. Các case hiện có kiểm từng bước riêng lẻ, không kiểm dữ liệu chạy xuyên suốt qua các bước.",
+      "suggestion": "Thêm TC E2E: (1) khách A đặt lịch hợp lệ với SĐT 0912345678, ngày 2026-12-20; kỳ vọng lịch được tạo và đúng một tin nhắn xác nhận được gửi. (2) Khách A mở danh sách lịch của mình: thấy đúng lịch vừa tạo, không thấy lịch của khách khác. (3) Khách A hủy lịch đó: trạng thái đổi thành đã hủy. (4) Lễ tân đăng nhập và xem danh sách: thấy lịch ở trạng thái đã hủy. [CẦN XÁC NHẬN] tên trạng thái và việc có gửi tin nhắn khi hủy hay không (spec không nêu).",
+      "source_refs": [
+        "§BOOKING.1-p1",
+        "§BOOKING.1.2-p2",
+        "§BOOKING.2-p1"
+      ]
+    },
+    {
+      "id": "GAP-BOOKING-S002",
+      "kind": "missing_scenario",
+      "severity": "minor",
+      "req_ids": [
+        "REQ-BOOKING-001",
+        "REQ-BOOKING-010",
+        "REQ-BOOKING-013",
+        "REQ-BOOKING-014"
+      ],
+      "detail": "Chưa có case đi trọn vòng đời của lịch hẹn từ lúc tạo đến khi đã xác nhận rồi bị lễ tân thao tác: lịch được tạo bởi khách, chuyển sang trạng thái đã xác nhận, lễ tân cố hủy bị chặn, và lịch vẫn hiển thị đúng với khách. Các case REQ-BOOKING-014 hiện dùng dữ liệu có sẵn, không đi từ bước đặt lịch.",
+      "suggestion": "Thêm TC: khách đặt lịch thành công (kiểm tra tin nhắn xác nhận đúng một lần); lịch được chuyển sang trạng thái đã xác nhận theo cơ chế [CẦN XÁC NHẬN, Q-008]; lễ tân thử hủy lịch này qua giao diện và URL/API đều bị chặn; khách xem lại lịch thì thấy lịch vẫn ở trạng thái đã xác nhận, không đổi.",
+      "source_refs": [
+        "§BOOKING.1.2-p2",
+        "§BOOKING.2-p1"
+      ]
+    },
+    {
+      "id": "GAP-BOOKING-S003",
+      "kind": "missing_scenario",
+      "severity": "major",
+      "req_ids": [
+        "REQ-BOOKING-001",
+        "REQ-BOOKING-002",
+        "REQ-BOOKING-003",
+        "REQ-BOOKING-004",
+        "REQ-BOOKING-005",
+        "REQ-BOOKING-006",
+        "REQ-BOOKING-007",
+        "REQ-BOOKING-008"
+      ],
+      "detail": "Chưa có bảng quyết định cho tổ hợp nhiều trường không hợp lệ cùng lúc. Các case hiện chỉ làm sai từng trường một (còn các trường khác hợp lệ). Spec chỉ nêu 'khi có bất kỳ thông tin nào không hợp lệ thì không tạo lịch' nhưng chưa kiểm tổ hợp như họ tên trống + SĐT sai + ngày quá khứ, hoặc lịch thứ 4 kèm họ tên sai.",
+      "suggestion": "Lập bảng quyết định với các điều kiện: họ tên (hợp lệ / trống / 1 ký tự / 51 ký tự), SĐT (hợp lệ / 9 số / bắt đầu bằng 1), ngày hẹn (hôm nay / hôm qua), số lịch trong ngày (<3 / =3). Chọn các tổ hợp đại diện, ví dụ: họ tên trống + SĐT 9 số + ngày hôm qua; SĐT hợp lệ + họ tên 51 ký tự + SĐT đã có 3 lịch. Kết quả mong đợi: không tạo lịch nào, không gửi tin xác nhận, không tăng số lịch của SĐT. [CẦN XÁC NHẬN] thứ tự ưu tiên hiển thị thông báo lỗi khi có nhiều lỗi cùng lúc (spec không nêu).",
+      "source_refs": [
+        "§BOOKING.1.1-p1",
+        "§BOOKING.1.1-p2",
+        "§BOOKING.1.1-p3",
+        "§BOOKING.1.2-p1"
+      ]
+    },
+    {
+      "id": "GAP-BOOKING-S004",
+      "kind": "missing_scenario",
+      "severity": "major",
+      "req_ids": [
+        "REQ-BOOKING-008",
+        "REQ-BOOKING-001"
+      ],
+      "detail": "Chưa kiểm tra tương tác giữa việc từ chối do dữ liệu không hợp lệ và bộ đếm giới hạn 3 lịch/ngày. Spec yêu cầu lịch không hợp lệ không được tạo, nên lần đặt bị từ chối không được chiếm một chỗ trong giới hạn. Nếu hệ thống đếm sai, khách có thể bị chặn oan ở lịch thứ 3 hợp lệ.",
+      "suggestion": "Thêm TC: SĐT 0912345678 đã có 2 lịch cho ngày 2026-12-20. Gửi một yêu cầu với họ tên 1 ký tự (bị từ chối). Sau đó gửi yêu cầu hợp lệ cùng SĐT và ngày: kỳ vọng được chấp nhận làm lịch thứ 3, tổng số lịch của ngày là 3. Thêm biến thể: lần từ chối do SĐT 9 số, rồi lịch hợp lệ vẫn được tạo.",
+      "source_refs": [
+        "§BOOKING.1.1-p1",
+        "§BOOKING.1.2-p1",
+        "§BOOKING.1-p1"
+      ]
+    },
+    {
+      "id": "GAP-BOOKING-S005",
+      "kind": "missing_scenario",
+      "severity": "minor",
+      "req_ids": [
+        "REQ-BOOKING-008"
+      ],
+      "detail": "Chưa kiểm tra giới hạn được tính theo số điện thoại, không theo họ tên. Spec nêu 'mỗi số điện thoại được đặt tối đa 3 lịch', nên 3 lịch cùng SĐT với 3 họ tên khác nhau vẫn được tính chung. Các case hiện chỉ kiểm tra khác SĐT.",
+      "suggestion": "Thêm TC: đặt 3 lịch cùng SĐT 0912345678 và cùng ngày 2026-12-20 nhưng dùng 3 họ tên khác nhau (ví dụ 'Nguyễn Văn An', 'Trần Thị Bình', 'Lê Hoàng Cường'); lịch thứ 4 với họ tên mới bị từ chối với thông báo giới hạn, và không tạo lịch mới.",
+      "source_refs": [
+        "§BOOKING.1.2-p1",
+        "§BOOKING.1.2-p2"
+      ]
+    },
+    {
+      "id": "GAP-BOOKING-S006",
+      "kind": "missing_scenario",
+      "severity": "minor",
+      "req_ids": [
+        "REQ-BOOKING-005",
+        "REQ-BOOKING-006"
+      ],
+      "detail": "Chưa có bảng quyết định kết hợp độ dài SĐT (9, 10, 11 chữ số) với chữ số đầu (0 hoặc khác 0). Các case hiện có 9 chữ số và 11 chữ số nhưng không ghi chữ số đầu, nên các ô như 9 số bắt đầu bằng 0 hoặc 11 số bắt đầu bằng 0 chưa được kiểm.",
+      "suggestion": "Thêm các TC: '091234567' (9 số bắt đầu bằng 0) bị từ chối; '01234567890' (11 số bắt đầu bằng 0) bị từ chối; '0912345678' (10 số bắt đầu bằng 0) được chấp nhận; '1912345678' (10 số bắt đầu bằng 1) bị từ chối. Với các trường hợp bị từ chối, lịch không được tạo; [CẦN XÁC NHẬN] nội dung thông báo lỗi.",
+      "source_refs": [
+        "§BOOKING.1.1-p2"
+      ]
+    },
+    {
+      "id": "GAP-BOOKING-S007",
+      "kind": "missing_scenario",
+      "severity": "minor",
+      "req_ids": [
+        "REQ-BOOKING-003"
+      ],
+      "detail": "Chưa kiểm họ tên chứa emoji, ký tự đặc biệt hoặc chuỗi rất dài. Spec không nêu tập ký tự được phép, nên kết quả chưa xác định; nhưng cần ít nhất kiểm không lỗi hệ thống và kết quả nhất quán với quy tắc độ dài.",
+      "suggestion": "Thêm TC: họ tên 'An 😀' và 'Nguyễn@An#1' và họ tên chuỗi rất dài (ví dụ 10.000 ký tự). Kết quả mong đợi: hệ thống không lỗi máy chủ; với chuỗi dài vượt 50 ký tự thì bị từ chối theo quy tắc độ dài; với emoji/ký tự đặc biệt [CẦN XÁC NHẬN] có được chấp nhận hay không (spec không nêu tập ký tự).",
+      "source_refs": [
+        "§BOOKING.1.1-p1"
+      ]
+    },
+    {
+      "id": "GAP-BOOKING-S008",
+      "kind": "missing_scenario",
+      "severity": "minor",
+      "req_ids": [
+        "REQ-BOOKING-011",
+        "REQ-BOOKING-013"
+      ],
+      "detail": "Chưa có case cho danh sách lịch hẹn với 0 và 1 bản ghi ở phía lễ tân. Các case danh sách rỗng và nhiều bản ghi hiện chỉ có cho khách hàng, chưa có cho lễ tân là vai trò xem mọi lịch.",
+      "suggestion": "Thêm TC: lễ tân mở danh sách khi hệ thống chưa có lịch hẹn nào, kỳ vọng danh sách rỗng và không lỗi; thêm lịch đầu tiên (1 bản ghi), kỳ vọng danh sách có đúng một dòng. [CẦN XÁC NHẬN] thông báo khi danh sách rỗng và cách hiển thị (spec không nêu, Q-012).",
+      "source_refs": [
+        "§BOOKING.2-p1"
+      ]
+    },
+    {
+      "id": "GAP-BOOKING-S009",
+      "kind": "missing_scenario",
+      "severity": "minor",
+      "req_ids": [
+        "REQ-BOOKING-007",
+        "REQ-BOOKING-001"
+      ],
+      "detail": "Chưa kiểm khác biệt múi giờ khi xác định 'hôm nay'. Spec không nêu múi giờ, nên trình duyệt của khách và máy chủ có thể cho kết quả khác nhau quanh nửa đêm. Đây là điểm mơ hồ đã được ghi nhận (Q-004) nhưng chưa có case kiểm.",
+      "suggestion": "Thêm TC: khách ở múi giờ khác với máy chủ chọn ngày hẹn là 'hôm nay' theo múi giờ của mình nhưng 'hôm qua' theo máy chủ (hoặc ngược lại); kết quả mong đợi [CẦN XÁC NHẬN] múi giờ chuẩn để xác định hôm nay (Q-004). Không chốt kết quả cho đến khi có quy định.",
+      "source_refs": [
+        "§BOOKING.1.1-p3"
+      ]
+    },
+    {
+      "id": "GAP-BOOKING-S010",
+      "kind": "missing_scenario",
+      "severity": "minor",
+      "req_ids": [
+        "REQ-BOOKING-012",
+        "REQ-BOOKING-008"
+      ],
+      "detail": "Chưa kiểm chuyển trạng thái không hợp lệ của lịch hẹn đã hủy. Lịch có vòng đời (chưa xác nhận -> đã hủy, và đã xác nhận -> đã hủy bởi khách chưa rõ). Chưa có case cho lịch đã hủy bị thao tác lại từ vai trò khác, hoặc lịch đã hủy được chuyển sang trạng thái khác.",
+      "suggestion": "Thêm TC (chuyển không hợp lệ): khách A hủy lịch của mình thành công; sau đó lễ tân thử thao tác hủy hoặc xác nhận lại lịch này. Kết quả mong đợi: thao tác bị chặn hoặc không đổi trạng thái; [CẦN XÁC NHẬN] quy tắc chuyển trạng thái từ 'đã hủy' (Q-008, Q-009).",
+      "source_refs": [
+        "§BOOKING.2-p1",
+        "§BOOKING.1.2-p1"
+      ]
+    }
+  ]
+}

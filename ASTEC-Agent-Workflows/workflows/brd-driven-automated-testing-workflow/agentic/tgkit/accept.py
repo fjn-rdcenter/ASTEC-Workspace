@@ -17,7 +17,10 @@ from .config import Config
 from .ids import normalize_analysis, normalize_design, normalize_scenario_gaps
 from .manifest import now
 from .run import Run
-from .schemas import AGENT_OUTPUT, AnalysisResult, CoverageResult, DesignResult, ReviewResult
+from .project import normalize_consolidation
+from .schemas import (
+    AGENT_OUTPUT, AnalysisResult, ConsolidationResult, CoverageResult, DesignResult, ReviewResult,
+)
 from .state import task_hash
 
 MAX_ERRORS = 20
@@ -59,6 +62,8 @@ def _normalize(obj: BaseModel, pack: dict[str, Any]) -> BaseModel:
         for f in obj.findings:
             f.id = ""
         return obj
+    if isinstance(obj, ConsolidationResult):
+        return normalize_consolidation(obj, data)
     if isinstance(obj, CoverageResult):
         known = {r["id"] for r in data.get("requirements", [])}
         normalize_scenario_gaps(obj.gaps, known, spec_id)

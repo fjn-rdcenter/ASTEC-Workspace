@@ -1,0 +1,126 @@
+{
+  "cross_links": [
+    {
+      "req_id": "REQ-LOGIN-001",
+      "related_req_id": "REQ-BOOKING-011",
+      "reason": "BOOKING dùng vai trò 'Khách hàng' không nằm trong hai vai trò Admin và Staff mà LOGIN-001 quy định là đầy đủ. LOGIN không mô tả cách khách hàng đăng nhập."
+    },
+    {
+      "req_id": "REQ-LOGIN-001",
+      "related_req_id": "REQ-BOOKING-013",
+      "reason": "BOOKING dùng vai trò 'Nhân viên lễ tân' không có trong LOGIN-001. Spec không nói lễ tân là Staff hay vai trò riêng."
+    },
+    {
+      "req_id": "REQ-LOGIN-003",
+      "related_req_id": "REQ-BOOKING-013",
+      "reason": "Nếu lễ tân được ánh xạ thành Staff, LOGIN-003 chỉ cho Staff xem báo cáo, trong khi BOOKING-013 cho lễ tân xem mọi lịch hẹn. Hai quy định không khớp nhau."
+    },
+    {
+      "req_id": "REQ-LOGIN-013",
+      "related_req_id": "REQ-BOOKING-013",
+      "reason": "Admin khóa tài khoản Staff (có thể là lễ tân) thì tài khoản đó không đăng nhập được, nên không xem được lịch hẹn theo BOOKING-013. Đây là ảnh hưởng về trạng thái tài khoản."
+    },
+    {
+      "req_id": "REQ-LOGIN-014",
+      "related_req_id": "REQ-BOOKING-013",
+      "reason": "Sau khi Admin mở khóa, tài khoản đăng nhập lại được và lễ tân khôi phục quyền xem lịch hẹn theo BOOKING-013 (phụ thuộc vào [CẦN XÁC NHẬN] theo Q-009 của LOGIN)."
+    },
+    {
+      "req_id": "REQ-LOGIN-004",
+      "related_req_id": "REQ-BOOKING-011",
+      "reason": "Quy tắc khách chỉ xem lịch của chính mình cần biết danh tính người gọi. LOGIN-004 chỉ có form đăng nhập cho Admin và Staff, nên cách xác định khách hàng chưa được spec nêu."
+    },
+    {
+      "req_id": "REQ-LOGIN-012",
+      "related_req_id": "REQ-BOOKING-013",
+      "reason": "LOGIN-012 chuyển người dùng tới Dashboard theo vai trò (Admin hoặc Staff). Spec không nói lễ tân được chuyển tới Dashboard nào, và cũng không có Dashboard cho khách hàng."
+    }
+  ],
+  "gaps": [
+    {
+      "id": "GAP-X001",
+      "kind": "cross_spec_conflict",
+      "severity": "major",
+      "req_ids": [
+        "REQ-LOGIN-001",
+        "REQ-BOOKING-011",
+        "REQ-BOOKING-013",
+        "REQ-BOOKING-014"
+      ],
+      "detail": "LOGIN-001 quy định hệ thống có đúng hai vai trò là Admin và Staff. BOOKING dùng thêm hai vai trò 'Khách hàng' và 'Nhân viên lễ tân' mà không ánh xạ sang hai vai trò của LOGIN. Chưa rõ lễ tân có phải Staff không, khách hàng có tài khoản đăng nhập không, và ai tạo các tài khoản này (LOGIN-002 chỉ nêu Admin quản lý tài khoản).",
+      "suggestion": "Test đối chiếu vai trò: liệt kê mọi vai trò xuất hiện trong cả hai spec và kiểm tra từng vai trò có tương ứng trong LOGIN-001 hay không. Test đăng nhập bằng tài khoản lễ tân và tài khoản khách hàng: kết quả mong đợi [CẦN XÁC NHẬN] theo spec LOGIN (có được đăng nhập không, chuyển tới Dashboard nào).",
+      "source_refs": [
+        "§LOGIN.2-p1",
+        "§BOOKING.2-p1"
+      ]
+    },
+    {
+      "id": "GAP-X002",
+      "kind": "cross_spec_conflict",
+      "severity": "major",
+      "req_ids": [
+        "REQ-LOGIN-003",
+        "REQ-BOOKING-013",
+        "REQ-BOOKING-014"
+      ],
+      "detail": "LOGIN-003 nói Staff 'chỉ' được xem báo cáo và không có thao tác nào khác. BOOKING-013 cho nhân viên lễ tân xem mọi lịch hẹn, và BOOKING-014 chỉ cấm lễ tân hủy lịch đã xác nhận. Nếu lễ tân là Staff thì hai quy định mâu thuẫn; nếu không thì LOGIN-003 không áp dụng cho lễ tân nhưng spec không nói rõ.",
+      "suggestion": "Test E2E: đăng nhập tài khoản lễ tân (theo vai trò đã xác nhận) → chuyển tới Dashboard → mở danh sách lịch hẹn → kỳ vọng xem được mọi lịch hẹn (BOOKING-013). Đồng thời đăng nhập tài khoản Staff và thử mở danh sách lịch hẹn → kết quả mong đợi [CẦN XÁC NHẬN] theo LOGIN-003. Cần làm rõ trước khi viết expected result.",
+      "source_refs": [
+        "§LOGIN.2-p1",
+        "§BOOKING.2-p1"
+      ]
+    },
+    {
+      "id": "GAP-X003",
+      "kind": "cross_spec_flow",
+      "severity": "major",
+      "req_ids": [
+        "REQ-LOGIN-013",
+        "REQ-LOGIN-014",
+        "REQ-BOOKING-013"
+      ],
+      "detail": "Admin khóa và mở khóa tài khoản (LOGIN-013, LOGIN-014) ảnh hưởng trực tiếp tới việc nhân viên lễ tân xem lịch hẹn (BOOKING-013). Không có test nào đi qua cả hai spec để kiểm tra trạng thái khóa có chặn quyền xem lịch không.",
+      "suggestion": "E2E: (1) Admin đăng nhập → Dashboard Admin → khóa tài khoản lễ tân/Staff (LOGIN-013) → kỳ vọng khóa thành công. (2) Tài khoản đó đăng nhập → bị chặn [CẦN XÁC NHẬN] theo Q-009. (3) Admin mở khóa (LOGIN-014) → tài khoản đăng nhập lại được. (4) Tài khoản lễ tân mở danh sách lịch hẹn → xem được mọi lịch (BOOKING-013). Ở bước (2) không được xem được lịch hẹn.",
+      "source_refs": [
+        "§LOGIN.3.2-p1",
+        "§BOOKING.2-p1"
+      ]
+    },
+    {
+      "id": "GAP-X004",
+      "kind": "cross_spec_flow",
+      "severity": "major",
+      "req_ids": [
+        "REQ-BOOKING-001",
+        "REQ-BOOKING-011",
+        "REQ-BOOKING-012",
+        "REQ-LOGIN-004",
+        "REQ-LOGIN-001"
+      ],
+      "detail": "Luồng đầu-cuối của khách hàng: đặt lịch (BOOKING-001) → xem lịch của mình (BOOKING-011) → hủy lịch của mình (BOOKING-012). BOOKING yêu cầu phân quyền theo chủ sở hữu lịch hẹn, nhưng spec không nêu khách hàng có đăng nhập hay không. LOGIN chỉ có form đăng nhập cho Admin và Staff (LOGIN-004, LOGIN-001), nên không rõ cơ chế xác định 'chính mình'.",
+      "suggestion": "E2E: (1) Khách hàng mới, không đăng nhập, đặt lịch hợp lệ (BOOKING-001) → lịch được tạo và có tin nhắn xác nhận (BOOKING-010). (2) Khách hàng xem danh sách lịch của mình → chỉ thấy lịch của mình (BOOKING-011). (3) Khách hàng hủy lịch của mình (BOOKING-012) → thành công. (4) Thử truy cập trực tiếp URL/API lịch của khách khác → bị chặn (BOOKING-011, BOOKING-012). Kết quả mong đợi cho bước (2)-(4) phụ thuộc vào cơ chế xác định khách hàng: [CẦN XÁC NHẬN] có đăng nhập bằng email/mật khẩu theo LOGIN hay không.",
+      "source_refs": [
+        "§BOOKING.1-p1",
+        "§BOOKING.2-p1",
+        "§LOGIN.3.1-p1",
+        "§LOGIN.2-p1"
+      ]
+    },
+    {
+      "id": "GAP-X005",
+      "kind": "cross_spec_flow",
+      "severity": "minor",
+      "req_ids": [
+        "REQ-BOOKING-014",
+        "REQ-BOOKING-013",
+        "REQ-LOGIN-002"
+      ],
+      "detail": "Quyền của lễ tân phụ thuộc vào trạng thái 'đã xác nhận' của lịch hẹn, nhưng không spec nào nêu ai thực hiện việc xác nhận. Vai trò Admin trong LOGIN-002 cũng không có thao tác xác nhận lịch hẹn.",
+      "suggestion": "Làm rõ trước khi viết test: ai xác nhận lịch hẹn và qua thao tác nào. Khi đã rõ, bổ sung E2E: khách đặt lịch → (người có quyền) xác nhận → lễ tân xem được lịch (BOOKING-013) → lễ tân hủy lịch đã xác nhận bị chặn và lịch giữ nguyên trạng thái (BOOKING-014). Kết quả mong đợi ở bước xác nhận: [CẦN XÁC NHẬN].",
+      "source_refs": [
+        "§BOOKING.2-p1",
+        "§LOGIN.2-p1"
+      ]
+    }
+  ]
+}

@@ -41,6 +41,7 @@ class TaskSpec:
     data: dict[str, Any]
     read: list[Path] = field(default_factory=list)
     extra_hash: str = ""                # hash của file được đọc ngoài pack (vd ví dụ mẫu)
+    with_spec: bool = True              # False: không đọc toàn văn spec (spec-consolidator)
 
 
 class _Stop(Exception):
@@ -103,7 +104,7 @@ class Planner:
             "run_dir": str(self.run.dir),
             "output": str(self.run.out(t.id)),
             "schema": str(self.cfg.schemas_dir / schema_file),
-            "read": [str(self.run.shared), str(self.run.spec), *[str(p) for p in t.read]],
+            "read": [str(self.run.shared), *([str(self.run.spec)] if t.with_spec else []), *[str(p) for p in t.read]],
             "spec_id": self.spec_id,
             "context_hash": self.ctx,
             "extra_hash": t.extra_hash,
@@ -127,7 +128,8 @@ class Planner:
         if fails:
             last = (self.m.data["tasks"].get(t.id) or {}).get("last_errors", [])
             prompt += "\n\nLần trước output bị từ chối vì:\n" + "\n".join(f"- {e}" for e in last[:20])
-        return {"task_id": t.id, "agent": f"testgen:{t.agent}", "input": str(pack), "output": str(out),
+        label = f"{self.spec_id}/{t.id}" if self.spec_id else t.id
+        return {"task_id": t.id, "label": label, "agent": f"testgen:{t.agent}", "input": str(pack), "output": str(out),
                 "prompt": prompt, "previous_failures": fails}
 
     # ---------- các bước ----------
@@ -237,14 +239,24 @@ class Planner:
         _write_if_changed(self.run.dir / name, _designs.dump_json(designs, indent=2).decode())
 
 
-def next_action(run: Run, cfg: Config) -> dict[str, Any]:
-    if not run.is_prepared():
-        return {"action": "error", "message": f"Run chưa được chuẩn bị: chạy `tgkit prepare <spec...> --out {run.dir}`"}
+def _ensure_tooling(cfg: Config) -> dict[str, Any] | None:
     if not all((cfg.schemas_dir / f).exists() for f, _ in AGENT_OUTPUT.values()):
         jsonschema.write_all(cfg.schemas_dir)
     missing_agents = [a for a in AGENT_OUTPUT if not cfg.agent_file(a).exists()]
     if missing_agents:
         return {"action": "error", "message": f"Thiếu file chỉ dẫn agent trong {cfg.agents_dir}: {missing_agents}"}
+    return None
+
+
+def next_action(run: Run, cfg: Config) -> dict[str, Any]:
+    from .project import is_project_run
+    if is_project_run(run):
+        return project_next(run, cfg)
+    if not run.is_prepared():
+        return {"action": "error", "message": f"Run chưa được chuẩn bị: chạy `tgkit prepare <spec...> --out {run.dir}`"}
+    err = _ensure_tooling(cfg)
+    if err:
+        return err
     p = Planner(run, cfg)
     try:
         a = p.analysis()
@@ -275,4 +287,73 @@ def next_action(run: Run, cfg: Config) -> dict[str, Any]:
             "open_questions": len(a.open_questions),
         },
         "message": "Phase 1 (AI) xong. Bước duyệt (export Excel / import / approve) sẽ có ở Giai đoạn 5.",
+    }
+
+
+def _summary(bundle: RunBundle) -> dict[str, Any]:
+    cov = bundle.coverage
+    return {
+        "requirements": len(bundle.analysis.requirements),
+        "test_cases": len(bundle.all_test_cases()),
+        "findings": len(bundle.findings),
+        "findings_major": sum(1 for f in bundle.findings if f.severity == Severity.major),
+        "criteria_covered": f"{cov.stats.criteria_covered}/{cov.stats.criteria}",
+        "gaps": len(cov.gaps),
+        "gaps_major": sum(1 for g in cov.gaps if g.severity == Severity.major),
+        "open_questions": len(bundle.analysis.open_questions),
+    }
+
+
+def project_next(run: Run, cfg: Config) -> dict[str, Any]:
+    """Gom task của mọi spec chưa xong; khi tất cả xong: consolidation (≥ 2 spec) rồi gộp."""
+    from .project import apply_consolidation, consolidation_data, merge
+    from .schemas import ConsolidationResult
+    err = _ensure_tooling(cfg)
+    if err:
+        return err
+    m = run.manifest()
+    specs = m.data.get("specs", [])
+    results = {s["id"]: next_action(Run(run.dir / "specs" / s["id"]), cfg) for s in specs}
+    progress: dict[str, str] = {}
+    tasks: list[dict[str, Any]] = []
+    for sid, r in results.items():
+        if r["action"] == "dispatch":
+            progress[sid] = f"{r['step']} {r['progress']['done']}/{r['progress']['total']}"
+            tasks += r["tasks"]
+        else:
+            progress[sid] = r["action"]
+    if tasks:
+        m.set(status="running", step="specs")
+        return {"run_dir": str(run.dir), "action": "dispatch", "step": "specs", "progress": progress,
+                "max_parallel": cfg.max_parallel, "tasks": tasks[: max(1, cfg.max_parallel)]}
+    errors = {sid: r.get("message", "") for sid, r in results.items() if r["action"] == "error"}
+    if errors:
+        m.set(status="partial", step="specs")
+        return {"run_dir": str(run.dir), "action": "error", "progress": progress,
+                "message": "Spec lỗi (các spec khác đã xong): "
+                           + " | ".join(f"{k}: {v}" for k, v in errors.items())
+                           + f". Sửa nguyên nhân, chạy `tgkit reset \"{run.dir}\"` rồi `tgkit next` lại."}
+
+    bundles = {s["id"]: RunBundle.model_validate_json(
+        (run.dir / "specs" / s["id"] / "bundle.json").read_text(encoding="utf-8")) for s in specs}
+    depends = {s["id"]: s["depends_on"] for s in specs if s.get("depends_on")}
+    cons = ConsolidationResult(cross_links=[], gaps=[])
+    if len(bundles) >= 2:
+        p = Planner(run, cfg)
+        t = TaskSpec("consolidation", "spec-consolidator", consolidation_data(bundles, depends), with_spec=False)
+        try:
+            cons = p.need("consolidation", [t], ConsolidationResult)["consolidation"]
+        except _Stop as s:
+            return {"run_dir": str(run.dir), "progress": progress, **s.result}
+    _write_if_changed(run.dir / "consolidation.json", cons.model_dump_json(indent=2))
+    bundle = merge(bundles)
+    apply_consolidation(bundle, cons)
+    bundle_path = run.dir / "bundle.json"
+    _write_if_changed(bundle_path, bundle.model_dump_json(indent=2))
+    m.set(status="awaiting_approval", step="bundle")
+    return {
+        "run_dir": str(run.dir), "action": "await_approval", "bundle": str(bundle_path),
+        "summary": {**_summary(bundle), "cross_links": len(cons.cross_links)},
+        "specs": {sid: _summary(b) for sid, b in bundles.items()},
+        "message": "Phase 1 (AI) xong cho cả project. Bước duyệt (export Excel / import / approve) sẽ có ở Giai đoạn 5.",
     }

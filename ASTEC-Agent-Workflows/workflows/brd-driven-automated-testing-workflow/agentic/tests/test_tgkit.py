@@ -58,15 +58,18 @@ def _crit(texts):
 
 def fake_agent(pack: dict, review_major_rounds=("r0",)) -> dict:
     agent, data = pack["agent"], pack["data"]
-    pids = json.loads((Path(pack["run_dir"]) / "paragraph_ids.json").read_text(encoding="utf-8"))
+    pf = Path(pack["run_dir"]) / "paragraph_ids.json"
+    pids = json.loads(pf.read_text(encoding="utf-8")) if pf.exists() else []   # run cấp project không có
     if agent == "testgen:requirement-analyst":
         def req(rid, module, refs):
             return {"id": rid, "title": rid, "type": "functional", "module": module, "description": "d",
                     "source_refs": refs, "actors": ["User"], "preconditions": [],
                     "business_rules": _crit(["quy tắc"]), "acceptance_criteria": _crit(["tiêu chí"]),
                     "related_req_ids": [], "ambiguities": []}
+        denied_login = pack.get("spec_id") == "BOOKING"     # tạo xung đột vai trò giữa hai spec
         return {"requirements": [req("REQ-AUTH-001", "AUTH", pids[:2]), req("REQ-PROFILE-001", "PROFILE", pids[2:])],
-                "role_matrix": [{"role": "User", "allowed_actions": ["login"], "denied_actions": []}],
+                "role_matrix": [{"role": "User", "allowed_actions": [] if denied_login else ["login"],
+                                 "denied_actions": ["login"] if denied_login else []}],
                 "open_questions": [{"id": "Q-001", "question": "Thông báo lỗi?", "source_refs": pids[:1],
                                     "impacted_req_ids": ["REQ-AUTH-001"]}]}
     if agent == "testgen:test-designer":
@@ -84,13 +87,22 @@ def fake_agent(pack: dict, review_major_rounds=("r0",)) -> dict:
     if agent == "testgen:test-reviewer":
         rnd = pack["task_id"].split("-")[1]
         if rnd in review_major_rounds and data["module"] == "AUTH":
-            return {"findings": [{"id": "", "kind": "missing_coverage", "severity": "major", "req_id": "REQ-AUTH-001",
+            return {"findings": [{"id": "", "kind": "missing_coverage", "severity": "major",
+                                  "req_id": data["requirements"][0]["id"],
                                   "tc_ids": [], "detail": "thiếu case khóa tài khoản", "suggestion": "thêm case",
                                   "source_refs": pids[1:2]}]}
         return {"findings": []}
     if agent == "testgen:coverage-analyst":
         return {"gaps": [{"id": "", "kind": "cross_spec_flow", "severity": "minor", "req_ids": ["REQ-AUTH-001", "REQ-X"],
                           "detail": "luồng đăng nhập -> sửa hồ sơ", "suggestion": "thêm E2E", "source_refs": pids[:1]}]}
+    if agent == "testgen:spec-consolidator":
+        a, b = data["specs"][0], data["specs"][1]
+        ra, rb = a["requirements"][0]["id"], b["requirements"][0]["id"]
+        return {"cross_links": [{"req_id": ra, "related_req_id": rb, "reason": "đăng nhập trước khi đặt lịch"},
+                                {"req_id": ra, "related_req_id": a["requirements"][1]["id"], "reason": "cùng spec"},
+                                {"req_id": ra, "related_req_id": rb, "reason": "trùng"}],
+                "gaps": [{"id": "x", "kind": "missing_scenario", "severity": "major", "req_ids": [ra, rb, "REQ-NOPE"],
+                          "detail": "luồng E2E", "suggestion": "đăng nhập rồi đặt lịch", "source_refs": []}]}
     raise AssertionError(agent)
 
 
@@ -106,7 +118,7 @@ def drive(run_dir: Path, cfg: Config, agent=fake_agent, max_iter=50):
             assert Path(t["input"]).is_absolute() and Path(t["output"]).is_absolute()
             pack = json.loads(Path(t["input"]).read_text(encoding="utf-8"))
             Path(t["output"]).write_text(json.dumps(agent(pack), ensure_ascii=False), encoding="utf-8")
-            r = accept(Run(run_dir), cfg, t["task_id"])
+            r = accept(Run(Path(t["input"]).parents[2]), cfg, t["task_id"])   # run của task (spec con khi là project)
             assert r["ok"], r
             dispatched.append(t["task_id"])
     raise AssertionError("không kết thúc")

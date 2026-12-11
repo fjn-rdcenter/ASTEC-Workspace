@@ -3,6 +3,5 @@ __pycache__/
 .venv/
 .env
 runs/
-tests/
 *.egg-info/
 .pytest_cache/

@@ -21,6 +21,8 @@ Mọi lệnh in một object JSON ra stdout.
 | `tgkit prepare <spec...> --out <run> [--spec-id X] [--context-file f]` | Gắn ID đoạn spec, tạo `context/shared.md` (quy tắc thiết kế test + quy ước + thuật ngữ + context dự án), chép ảnh vào `inputs/` |
 | `tgkit next <run>` | Chạy mọi bước code có thể chạy, rồi trả việc tiếp theo: `dispatch` (task cho subagent), `await_approval`, hoặc `error` |
 | `tgkit accept <run> <task_id>` | Kiểm output của subagent theo schema (không trường thừa) và hợp đồng; đạt thì đánh ID và lưu vào `work/accepted/` |
+| `tgkit prepare <project.yaml> --out <run>` | Chế độ nhiều spec: kiểm project.yaml, chuẩn bị `specs/<ID>/` cho từng spec (mã spec gắn vào mọi ID, context dự án dùng chung) |
+| `tgkit reset <run>` | Xóa bộ đếm lần bị từ chối của mọi task (cả spec con) để thử lại task lỗi |
 | `tgkit schemas` | Sinh `schemas/*.json` (`next` tự sinh nếu thiếu) |
 
 ## Luồng một spec
@@ -37,6 +39,18 @@ analysis ─► design r0 (mỗi requirement 1 task) ─► review r0 (mỗi mod
 - **Bị từ chối:** `next` giao lại task, prompt kèm lỗi. Bị từ chối `max_task_failures` lần thì `next` trả `error`.
 - **Mỗi lượt `dispatch`** có tối đa `max_parallel` task. Mọi đường dẫn trả về là đường dẫn tuyệt đối.
 
+## Chế độ project (nhiều spec)
+
+```
+project.yaml ─► specs/<ID>/ chạy luồng một spec (task của các spec gom chung, mỗi lượt ≤ max_parallel)
+             ─► khi mọi spec xong: spec-consolidator (≥ 2 spec; chỉ nhận bản rút gọn requirement)
+             ─► gộp bằng code (+ xung đột vai trò giữa spec) ─► bundle.json cấp project ─► await_approval
+```
+
+- Định dạng `project.yaml` giống legacy (xem docstring `tgkit/project.py`).
+- Một spec lỗi không chặn spec khác. Khi các spec khác đã xong, `next` trả `error` kèm tên spec lỗi và project ở trạng thái `partial`. Sửa nguyên nhân, chạy `tgkit reset <run>` rồi `next` để thử lại.
+- Mỗi task trong `dispatch` có `label` dạng `<SPEC>/<task_id>`.
+
 ## Thư mục run
 
 | File | Nội dung |
@@ -52,9 +66,8 @@ analysis ─► design r0 (mỗi requirement 1 task) ─► review r0 (mỗi mod
 .venv/Scripts/python -m pytest workflows/brd-driven-automated-testing-workflow/agentic
 ```
 
-Test offline: subagent được thay bằng hàm giả, kiểm toàn bộ vòng `next`/`accept`, vòng rà soát, giới hạn song song, chạy lại khi đầu vào đổi, và các trường hợp bị từ chối.
+Test offline: subagent được thay bằng hàm giả, kiểm toàn bộ vòng `next`/`accept`, vòng rà soát, giới hạn song song, chạy lại khi đầu vào đổi, các trường hợp bị từ chối, chế độ project và hook `guard.py`.
 
 ## Chưa có
 
-- Project nhiều spec, `spec-consolidator` (Giai đoạn 4).
 - `export` / `import` / `approve` (Giai đoạn 5).

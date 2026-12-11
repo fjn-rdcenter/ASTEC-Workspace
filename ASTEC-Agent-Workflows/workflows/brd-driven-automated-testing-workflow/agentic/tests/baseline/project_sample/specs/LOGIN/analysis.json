@@ -1,0 +1,913 @@
+{
+  "requirements": [
+    {
+      "id": "REQ-LOGIN-001",
+      "title": "Hệ thống có hai vai trò: Admin và Staff",
+      "type": "functional",
+      "module": "LOGIN",
+      "description": "Hệ thống định nghĩa đúng hai vai trò là Admin và Staff. Các requirement phân quyền khác trong module được xây dựng trên hai vai trò này.",
+      "source_refs": [
+        "§LOGIN.2-p1"
+      ],
+      "actors": [
+        "Admin",
+        "Staff"
+      ],
+      "preconditions": [],
+      "business_rules": [
+        {
+          "id": "BR-LOGIN-001-1",
+          "text": "Hệ thống có hai vai trò: Admin và Staff."
+        }
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "AC-LOGIN-001-1",
+          "text": "Hệ thống nhận diện và phân biệt được hai vai trò Admin và Staff."
+        }
+      ],
+      "related_req_ids": [
+        "REQ-LOGIN-002",
+        "REQ-LOGIN-003",
+        "REQ-LOGIN-012"
+      ],
+      "ambiguities": [
+        "Spec không nêu cách gán vai trò cho tài khoản (ai tạo tài khoản Admin/Staff, bằng cách nào). Xem Q-014."
+      ]
+    },
+    {
+      "id": "REQ-LOGIN-002",
+      "title": "Admin quản lý tài khoản người dùng",
+      "type": "functional",
+      "module": "LOGIN",
+      "description": "Vai trò Admin được quản lý tài khoản người dùng. Phạm vi cụ thể được spec mô tả ở chức năng khóa/mở khóa tài khoản Staff (REQ-LOGIN-013, REQ-LOGIN-014).",
+      "source_refs": [
+        "§LOGIN.2-p1",
+        "§LOGIN.3.2-p1"
+      ],
+      "actors": [
+        "Admin"
+      ],
+      "preconditions": [
+        "Người dùng đã đăng nhập với vai trò Admin."
+      ],
+      "business_rules": [
+        {
+          "id": "BR-LOGIN-002-1",
+          "text": "Admin được quản lý tài khoản người dùng."
+        },
+        {
+          "id": "BR-LOGIN-002-2",
+          "text": "Chỉ Admin được phép truy cập trang quản lý tài khoản (suy ra từ việc Staff bị chặn ở REQ-LOGIN-015)."
+        }
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "AC-LOGIN-002-1",
+          "text": "Tài khoản Admin truy cập được trang quản lý tài khoản."
+        },
+        {
+          "id": "AC-LOGIN-002-2",
+          "text": "Các thao tác quản lý tài khoản ngoài khóa/mở khóa Staff [CẦN XÁC NHẬN] theo Q-010."
+        }
+      ],
+      "related_req_ids": [
+        "REQ-LOGIN-013",
+        "REQ-LOGIN-014",
+        "REQ-LOGIN-015"
+      ],
+      "ambiguities": [
+        "Spec không liệt kê các thao tác quản lý tài khoản ngoài khóa/mở khóa Staff (vd tạo, sửa, xóa, khóa Admin khác). Xem Q-010.",
+        "Tên và đường dẫn trang quản lý tài khoản không được nêu. Xem Q-011.",
+        "Quyền truy cập trang quản lý tài khoản của Admin được suy ra, spec không ghi trực tiếp."
+      ]
+    },
+    {
+      "id": "REQ-LOGIN-003",
+      "title": "Staff chỉ có quyền xem báo cáo",
+      "type": "functional",
+      "module": "LOGIN",
+      "description": "Vai trò Staff chỉ được xem báo cáo, không được thực hiện các thao tác khác được nêu trong spec.",
+      "source_refs": [
+        "§LOGIN.2-p1"
+      ],
+      "actors": [
+        "Staff"
+      ],
+      "preconditions": [
+        "Người dùng đã đăng nhập với vai trò Staff."
+      ],
+      "business_rules": [
+        {
+          "id": "BR-LOGIN-003-1",
+          "text": "Staff được xem báo cáo."
+        },
+        {
+          "id": "BR-LOGIN-003-2",
+          "text": "Staff không có quyền thao tác nào khác ngoài xem báo cáo (theo chữ 'chỉ' trong spec)."
+        }
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "AC-LOGIN-003-1",
+          "text": "Tài khoản Staff xem được báo cáo."
+        },
+        {
+          "id": "AC-LOGIN-003-2",
+          "text": "Tài khoản Staff không thực hiện được thao tác ngoài xem báo cáo [CẦN XÁC NHẬN] danh sách thao tác cụ thể theo Q-012."
+        }
+      ],
+      "related_req_ids": [
+        "REQ-LOGIN-001",
+        "REQ-LOGIN-015"
+      ],
+      "ambiguities": [
+        "'Báo cáo' không được định nghĩa: spec không nêu loại báo cáo hay màn hình xem báo cáo. Xem Q-012.",
+        "Spec không nêu cụ thể các thao tác Staff bị cấm ngoài quản lý tài khoản. Xem Q-012."
+      ]
+    },
+    {
+      "id": "REQ-LOGIN-004",
+      "title": "Form đăng nhập nhận email và mật khẩu",
+      "type": "functional",
+      "module": "LOGIN",
+      "description": "Người dùng nhập email và mật khẩu vào form để đăng nhập.",
+      "source_refs": [
+        "§LOGIN.3.1-p1"
+      ],
+      "actors": [
+        "Admin",
+        "Staff"
+      ],
+      "preconditions": [
+        "Người dùng chưa đăng nhập và đang ở màn hình đăng nhập (ngụ ý từ spec)."
+      ],
+      "business_rules": [
+        {
+          "id": "BR-LOGIN-004-1",
+          "text": "Form đăng nhập có trường email."
+        },
+        {
+          "id": "BR-LOGIN-004-2",
+          "text": "Form đăng nhập có trường mật khẩu."
+        }
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "AC-LOGIN-004-1",
+          "text": "Người dùng nhập được email và mật khẩu vào form đăng nhập để gửi yêu cầu đăng nhập."
+        }
+      ],
+      "related_req_ids": [
+        "REQ-LOGIN-005",
+        "REQ-LOGIN-006",
+        "REQ-LOGIN-007"
+      ],
+      "ambiguities": [
+        "Spec chỉ nói email bắt buộc, không nói rõ mật khẩu có bắt buộc hay không. Xem Q-003.",
+        "Hành vi khi để trống mật khẩu không được nêu. Xem Q-003."
+      ]
+    },
+    {
+      "id": "REQ-LOGIN-005",
+      "title": "Email là trường bắt buộc",
+      "type": "functional",
+      "module": "LOGIN",
+      "description": "Trường email là bắt buộc khi đăng nhập; không được gửi yêu cầu đăng nhập khi email trống.",
+      "source_refs": [
+        "§LOGIN.3.1-p1"
+      ],
+      "actors": [
+        "Admin",
+        "Staff"
+      ],
+      "preconditions": [
+        "Người dùng đang ở form đăng nhập."
+      ],
+      "business_rules": [
+        {
+          "id": "BR-LOGIN-005-1",
+          "text": "Email là trường bắt buộc."
+        },
+        {
+          "id": "BR-LOGIN-005-2",
+          "text": "Khi email trống, hệ thống không thực hiện đăng nhập."
+        }
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "AC-LOGIN-005-1",
+          "text": "Gửi form đăng nhập với email trống thì hệ thống không đăng nhập và hiển thị thông báo lỗi [CẦN XÁC NHẬN] nội dung thông báo theo Q-001."
+        }
+      ],
+      "related_req_ids": [
+        "REQ-LOGIN-004",
+        "REQ-LOGIN-006"
+      ],
+      "ambiguities": [
+        "Nội dung và cách hiển thị thông báo lỗi không được nêu. Xem Q-001.",
+        "Chưa rõ chuỗi chỉ có khoảng trắng có được coi là trống không. Xem Q-003.",
+        "Thời điểm kiểm tra (khi nhập, khi rời trường hay khi gửi form) không được nêu."
+      ]
+    },
+    {
+      "id": "REQ-LOGIN-006",
+      "title": "Email phải đúng định dạng email",
+      "type": "functional",
+      "module": "LOGIN",
+      "description": "Email nhập vào phải đúng định dạng email; email sai định dạng bị từ chối trước khi xác thực.",
+      "source_refs": [
+        "§LOGIN.3.1-p1"
+      ],
+      "actors": [
+        "Admin",
+        "Staff"
+      ],
+      "preconditions": [
+        "Người dùng đang ở form đăng nhập và đã nhập email."
+      ],
+      "business_rules": [
+        {
+          "id": "BR-LOGIN-006-1",
+          "text": "Email phải đúng định dạng email."
+        },
+        {
+          "id": "BR-LOGIN-006-2",
+          "text": "Email sai định dạng không được chấp nhận để đăng nhập."
+        }
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "AC-LOGIN-006-1",
+          "text": "Email đúng định dạng vượt qua bước kiểm tra định dạng."
+        },
+        {
+          "id": "AC-LOGIN-006-2",
+          "text": "Email sai định dạng bị chặn và hiển thị thông báo lỗi [CẦN XÁC NHẬN] nội dung theo Q-001."
+        }
+      ],
+      "related_req_ids": [
+        "REQ-LOGIN-005"
+      ],
+      "ambiguities": [
+        "'Định dạng email' không được định nghĩa: chuẩn áp dụng, ký tự hợp lệ, độ dài tối đa, có cho phép ký tự Unicode/tiếng Việt có dấu không. Xem Q-002.",
+        "Chưa rõ email có phân biệt hoa/thường và có tự cắt khoảng trắng đầu/cuối không. Xem Q-002.",
+        "Nội dung thông báo lỗi không được nêu. Xem Q-001."
+      ]
+    },
+    {
+      "id": "REQ-LOGIN-007",
+      "title": "Độ dài mật khẩu từ 8 đến 32 ký tự",
+      "type": "functional",
+      "module": "LOGIN",
+      "description": "Mật khẩu phải có độ dài nằm trong khoảng 8 đến 32 ký tự.",
+      "source_refs": [
+        "§LOGIN.3.1-p2"
+      ],
+      "actors": [
+        "Admin",
+        "Staff"
+      ],
+      "preconditions": [
+        "Người dùng đã nhập mật khẩu."
+      ],
+      "business_rules": [
+        {
+          "id": "BR-LOGIN-007-1",
+          "text": "Độ dài mật khẩu tối thiểu là 8 ký tự."
+        },
+        {
+          "id": "BR-LOGIN-007-2",
+          "text": "Độ dài mật khẩu tối đa là 32 ký tự."
+        }
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "AC-LOGIN-007-1",
+          "text": "Mật khẩu 7 ký tự (min-1) bị từ chối."
+        },
+        {
+          "id": "AC-LOGIN-007-2",
+          "text": "Mật khẩu 8 ký tự (min) được chấp nhận về độ dài."
+        },
+        {
+          "id": "AC-LOGIN-007-3",
+          "text": "Mật khẩu 32 ký tự (max) được chấp nhận về độ dài."
+        },
+        {
+          "id": "AC-LOGIN-007-4",
+          "text": "Mật khẩu 33 ký tự (max+1) bị từ chối."
+        }
+      ],
+      "related_req_ids": [
+        "REQ-LOGIN-008",
+        "REQ-LOGIN-009"
+      ],
+      "ambiguities": [
+        "Không rõ đơn vị đếm (ký tự Unicode/grapheme hay byte). Xem Q-004.",
+        "Không rõ mật khẩu có được chứa khoảng trắng không. Xem Q-004.",
+        "Không rõ quy tắc áp dụng khi đăng nhập hay chỉ khi tạo/đổi mật khẩu. Xem Q-004.",
+        "Hành vi khi mật khẩu vượt quá 32 ký tự (từ chối hay cắt bớt) không được nêu. Xem Q-001."
+      ]
+    },
+    {
+      "id": "REQ-LOGIN-008",
+      "title": "Mật khẩu có ít nhất một chữ hoa",
+      "type": "functional",
+      "module": "LOGIN",
+      "description": "Mật khẩu phải chứa ít nhất một chữ hoa.",
+      "source_refs": [
+        "§LOGIN.3.1-p2"
+      ],
+      "actors": [
+        "Admin",
+        "Staff"
+      ],
+      "preconditions": [
+        "Người dùng đã nhập mật khẩu."
+      ],
+      "business_rules": [
+        {
+          "id": "BR-LOGIN-008-1",
+          "text": "Mật khẩu phải có ít nhất một chữ hoa."
+        }
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "AC-LOGIN-008-1",
+          "text": "Mật khẩu có ít nhất một chữ hoa vượt qua kiểm tra chữ hoa."
+        },
+        {
+          "id": "AC-LOGIN-008-2",
+          "text": "Mật khẩu không có chữ hoa nào bị từ chối và hiển thị thông báo lỗi [CẦN XÁC NHẬN] nội dung theo Q-001."
+        }
+      ],
+      "related_req_ids": [
+        "REQ-LOGIN-007",
+        "REQ-LOGIN-009"
+      ],
+      "ambiguities": [
+        "'Chữ hoa' không được định nghĩa: chỉ A–Z hay bao gồm chữ có dấu tiếng Việt. Xem Q-004.",
+        "Không rõ quy tắc áp dụng khi đăng nhập hay khi tạo/đổi mật khẩu. Xem Q-004.",
+        "Thông báo khi vi phạm không được nêu. Xem Q-001."
+      ]
+    },
+    {
+      "id": "REQ-LOGIN-009",
+      "title": "Mật khẩu có ít nhất một chữ số",
+      "type": "functional",
+      "module": "LOGIN",
+      "description": "Mật khẩu phải chứa ít nhất một chữ số.",
+      "source_refs": [
+        "§LOGIN.3.1-p2"
+      ],
+      "actors": [
+        "Admin",
+        "Staff"
+      ],
+      "preconditions": [
+        "Người dùng đã nhập mật khẩu."
+      ],
+      "business_rules": [
+        {
+          "id": "BR-LOGIN-009-1",
+          "text": "Mật khẩu phải có ít nhất một chữ số."
+        }
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "AC-LOGIN-009-1",
+          "text": "Mật khẩu có ít nhất một chữ số vượt qua kiểm tra chữ số."
+        },
+        {
+          "id": "AC-LOGIN-009-2",
+          "text": "Mật khẩu không có chữ số nào bị từ chối và hiển thị thông báo lỗi [CẦN XÁC NHẬN] nội dung theo Q-001."
+        }
+      ],
+      "related_req_ids": [
+        "REQ-LOGIN-007",
+        "REQ-LOGIN-008"
+      ],
+      "ambiguities": [
+        "'Chữ số' không được định nghĩa: chỉ 0–9 hay bao gồm ký tự số Unicode khác. Xem Q-004.",
+        "Không rõ quy tắc áp dụng khi đăng nhập hay khi tạo/đổi mật khẩu. Xem Q-004.",
+        "Thông báo khi vi phạm không được nêu. Xem Q-001."
+      ]
+    },
+    {
+      "id": "REQ-LOGIN-010",
+      "title": "Khóa tài khoản khi nhập sai mật khẩu 5 lần liên tiếp",
+      "type": "functional",
+      "module": "LOGIN",
+      "description": "Khi người dùng nhập sai mật khẩu đủ 5 lần liên tiếp, tài khoản bị khóa.",
+      "source_refs": [
+        "§LOGIN.3.1-p3"
+      ],
+      "actors": [
+        "Admin",
+        "Staff"
+      ],
+      "preconditions": [
+        "Tài khoản tồn tại và đang không bị khóa."
+      ],
+      "business_rules": [
+        {
+          "id": "BR-LOGIN-010-1",
+          "text": "Ngưỡng khóa là 5 lần nhập sai mật khẩu liên tiếp."
+        },
+        {
+          "id": "BR-LOGIN-010-2",
+          "text": "Sau khi nhập sai đủ 5 lần liên tiếp, tài khoản bị khóa."
+        }
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "AC-LOGIN-010-1",
+          "text": "Nhập sai mật khẩu 4 lần liên tiếp (max-1 của ngưỡng) thì tài khoản chưa bị khóa."
+        },
+        {
+          "id": "AC-LOGIN-010-2",
+          "text": "Nhập sai mật khẩu đúng 5 lần liên tiếp thì tài khoản bị khóa."
+        }
+      ],
+      "related_req_ids": [
+        "REQ-LOGIN-011",
+        "REQ-LOGIN-013"
+      ],
+      "ambiguities": [
+        "Bộ đếm reset khi nào (đăng nhập đúng xen giữa, sau khi hết khóa) không được nêu. Xem Q-005.",
+        "Chưa rõ đếm theo tài khoản hay theo IP/thiết bị. Xem Q-005.",
+        "Chưa rõ nhập sai với email không tồn tại có được đếm không. Xem Q-005.",
+        "Chưa rõ nhập sai khi tài khoản đang bị khóa có được tính không. Xem Q-005.",
+        "Thông báo cho người dùng khi bị khóa không được nêu. Xem Q-001."
+      ]
+    },
+    {
+      "id": "REQ-LOGIN-011",
+      "title": "Thời gian khóa tài khoản là 15 phút",
+      "type": "functional",
+      "module": "LOGIN",
+      "description": "Tài khoản bị khóa do nhập sai mật khẩu có thời gian khóa 15 phút.",
+      "source_refs": [
+        "§LOGIN.3.1-p3"
+      ],
+      "actors": [
+        "Admin",
+        "Staff"
+      ],
+      "preconditions": [
+        "Tài khoản đang bị khóa do nhập sai mật khẩu 5 lần liên tiếp."
+      ],
+      "business_rules": [
+        {
+          "id": "BR-LOGIN-011-1",
+          "text": "Thời gian khóa tài khoản là 15 phút."
+        }
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "AC-LOGIN-011-1",
+          "text": "Trong 15 phút kể từ lúc bị khóa, tài khoản không đăng nhập được."
+        },
+        {
+          "id": "AC-LOGIN-011-2",
+          "text": "Sau đúng 15 phút, tài khoản được mở khóa tự động (suy ra từ 'khóa 15 phút'; [CẦN XÁC NHẬN] theo Q-006)."
+        }
+      ],
+      "related_req_ids": [
+        "REQ-LOGIN-010",
+        "REQ-LOGIN-014"
+      ],
+      "ambiguities": [
+        "Chưa rõ mốc tính 15 phút và có gia hạn khi người dùng tiếp tục thử đăng nhập trong lúc bị khóa không. Xem Q-006.",
+        "Cơ chế tự mở khóa sau 15 phút chưa được spec xác nhận rõ. Xem Q-006.",
+        "Chưa rõ quy tắc khóa có áp dụng cho tài khoản Admin không. Xem Q-006.",
+        "Thông báo khi đang bị khóa không được nêu. Xem Q-001."
+      ]
+    },
+    {
+      "id": "REQ-LOGIN-012",
+      "title": "Đăng nhập thành công chuyển tới Dashboard tương ứng vai trò",
+      "type": "functional",
+      "module": "LOGIN",
+      "description": "Sau khi đăng nhập thành công, hệ thống chuyển người dùng tới trang Dashboard tương ứng với vai trò của tài khoản.",
+      "source_refs": [
+        "§LOGIN.3.1-p4"
+      ],
+      "actors": [
+        "Admin",
+        "Staff"
+      ],
+      "preconditions": [
+        "Email, mật khẩu hợp lệ và tài khoản không bị khóa."
+      ],
+      "business_rules": [
+        {
+          "id": "BR-LOGIN-012-1",
+          "text": "Chuyển trang tới Dashboard chỉ xảy ra khi đăng nhập thành công."
+        },
+        {
+          "id": "BR-LOGIN-012-2",
+          "text": "Tài khoản Admin được chuyển tới Dashboard tương ứng vai trò Admin."
+        },
+        {
+          "id": "BR-LOGIN-012-3",
+          "text": "Tài khoản Staff được chuyển tới Dashboard tương ứng vai trò Staff."
+        }
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "AC-LOGIN-012-1",
+          "text": "Đăng nhập thành công bằng tài khoản Admin thì chuyển tới Dashboard Admin."
+        },
+        {
+          "id": "AC-LOGIN-012-2",
+          "text": "Đăng nhập thành công bằng tài khoản Staff thì chuyển tới Dashboard Staff."
+        },
+        {
+          "id": "AC-LOGIN-012-3",
+          "text": "Đăng nhập thất bại không chuyển tới Dashboard."
+        }
+      ],
+      "related_req_ids": [
+        "REQ-LOGIN-001",
+        "REQ-LOGIN-010"
+      ],
+      "ambiguities": [
+        "Spec không nêu tên hoặc đường dẫn Dashboard của từng vai trò. Xem Q-007.",
+        "Spec không nêu thời hạn phiên, đăng xuất, phiên hết hạn giữa chừng, hay truy cập Dashboard khi chưa đăng nhập. Xem Q-008."
+      ]
+    },
+    {
+      "id": "REQ-LOGIN-013",
+      "title": "Admin khóa tài khoản Staff",
+      "type": "functional",
+      "module": "LOGIN",
+      "description": "Admin có quyền khóa tài khoản Staff.",
+      "source_refs": [
+        "§LOGIN.3.2-p1"
+      ],
+      "actors": [
+        "Admin"
+      ],
+      "preconditions": [
+        "Người dùng đã đăng nhập với vai trò Admin.",
+        "Tài khoản Staff tồn tại."
+      ],
+      "business_rules": [
+        {
+          "id": "BR-LOGIN-013-1",
+          "text": "Admin có quyền khóa tài khoản Staff."
+        },
+        {
+          "id": "BR-LOGIN-013-2",
+          "text": "Hiệu lực của việc khóa thủ công (chặn đăng nhập) [CẦN XÁC NHẬN] theo Q-009."
+        }
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "AC-LOGIN-013-1",
+          "text": "Admin khóa thành công một tài khoản Staff."
+        },
+        {
+          "id": "AC-LOGIN-013-2",
+          "text": "Tài khoản Staff bị Admin khóa không đăng nhập được [CẦN XÁC NHẬN] theo Q-009."
+        }
+      ],
+      "related_req_ids": [
+        "REQ-LOGIN-014",
+        "REQ-LOGIN-010",
+        "REQ-LOGIN-002"
+      ],
+      "ambiguities": [
+        "Spec không nêu việc khóa thủ công có chặn đăng nhập và hủy phiên đang hoạt động hay không. Xem Q-009.",
+        "Spec không nêu thời hạn khóa thủ công (vô thời hạn hay theo 15 phút). Xem Q-009.",
+        "Spec không nêu Admin có khóa được Admin khác không. Xem Q-010.",
+        "Thông báo xác nhận thao tác không được nêu. Xem Q-001."
+      ]
+    },
+    {
+      "id": "REQ-LOGIN-014",
+      "title": "Admin mở khóa tài khoản Staff",
+      "type": "functional",
+      "module": "LOGIN",
+      "description": "Admin có quyền mở khóa tài khoản Staff đang bị khóa.",
+      "source_refs": [
+        "§LOGIN.3.2-p1"
+      ],
+      "actors": [
+        "Admin"
+      ],
+      "preconditions": [
+        "Người dùng đã đăng nhập với vai trò Admin.",
+        "Tài khoản Staff đang bị khóa."
+      ],
+      "business_rules": [
+        {
+          "id": "BR-LOGIN-014-1",
+          "text": "Admin có quyền mở khóa tài khoản Staff."
+        },
+        {
+          "id": "BR-LOGIN-014-2",
+          "text": "Sau khi Admin mở khóa, tài khoản Staff đó đăng nhập được trở lại [CẦN XÁC NHẬN] theo Q-009."
+        }
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "AC-LOGIN-014-1",
+          "text": "Admin mở khóa thành công một tài khoản Staff đang bị khóa."
+        },
+        {
+          "id": "AC-LOGIN-014-2",
+          "text": "Tài khoản Staff sau khi được mở khóa đăng nhập được với thông tin hợp lệ [CẦN XÁC NHẬN] theo Q-009."
+        }
+      ],
+      "related_req_ids": [
+        "REQ-LOGIN-013",
+        "REQ-LOGIN-011"
+      ],
+      "ambiguities": [
+        "Chưa rõ việc mở khóa áp dụng cho khóa thủ công, khóa tự động 15 phút, hay cả hai. Xem Q-009.",
+        "Chưa rõ mở khóa có reset bộ đếm sai mật khẩu không. Xem Q-005.",
+        "Chưa rõ hành vi khi Admin mở khóa tài khoản đang không bị khóa. Xem Q-009.",
+        "Thông báo xác nhận thao tác không được nêu. Xem Q-001."
+      ]
+    },
+    {
+      "id": "REQ-LOGIN-015",
+      "title": "Staff không truy cập được trang quản lý tài khoản",
+      "type": "functional",
+      "module": "LOGIN",
+      "description": "Tài khoản Staff bị chặn không cho truy cập trang quản lý tài khoản.",
+      "source_refs": [
+        "§LOGIN.3.2-p1"
+      ],
+      "actors": [
+        "Staff"
+      ],
+      "preconditions": [
+        "Người dùng đã đăng nhập với vai trò Staff."
+      ],
+      "business_rules": [
+        {
+          "id": "BR-LOGIN-015-1",
+          "text": "Staff không được truy cập trang quản lý tài khoản."
+        }
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "AC-LOGIN-015-1",
+          "text": "Staff truy cập trang quản lý tài khoản qua giao diện bị chặn."
+        },
+        {
+          "id": "AC-LOGIN-015-2",
+          "text": "Staff truy cập trực tiếp trang quản lý tài khoản qua URL/API bị chặn [CẦN XÁC NHẬN] theo Q-011."
+        }
+      ],
+      "related_req_ids": [
+        "REQ-LOGIN-002",
+        "REQ-LOGIN-003"
+      ],
+      "ambiguities": [
+        "Spec không nêu kết quả hiển thị khi bị chặn (thông báo, mã lỗi, chuyển hướng hay ẩn menu). Xem Q-011.",
+        "Spec không nêu tên hoặc đường dẫn trang quản lý tài khoản. Xem Q-011.",
+        "Spec không nêu rõ cơ chế chặn truy cập trực tiếp qua URL/API. Xem Q-011."
+      ]
+    },
+    {
+      "id": "REQ-LOGIN-016",
+      "title": "Thời gian phản hồi đăng nhập dưới 2 giây với 200 người dùng đồng thời",
+      "type": "non_functional",
+      "module": "LOGIN",
+      "description": "Chức năng đăng nhập có thời gian phản hồi dưới 2 giây khi có 200 người dùng đồng thời.",
+      "source_refs": [
+        "§LOGIN.4-p1"
+      ],
+      "actors": [
+        "Admin",
+        "Staff"
+      ],
+      "preconditions": [
+        "Hệ thống đang có 200 người dùng đồng thời thao tác đăng nhập [CẦN XÁC NHẬN] theo Q-013."
+      ],
+      "business_rules": [
+        {
+          "id": "BR-LOGIN-016-1",
+          "text": "Thời gian phản hồi đăng nhập phải dưới 2 giây."
+        },
+        {
+          "id": "BR-LOGIN-016-2",
+          "text": "Ngưỡng tải áp dụng là 200 người dùng đồng thời."
+        }
+      ],
+      "acceptance_criteria": [
+        {
+          "id": "AC-LOGIN-016-1",
+          "text": "Với 200 người dùng đồng thời, thời gian phản hồi đăng nhập dưới 2 giây [CẦN XÁC NHẬN] mốc đo và phân vị theo Q-013."
+        }
+      ],
+      "related_req_ids": [
+        "REQ-LOGIN-004"
+      ],
+      "ambiguities": [
+        "'Thời gian phản hồi' không được định nghĩa: điểm bắt đầu và kết thúc, trung bình hay p95/p99. Xem Q-013.",
+        "Chưa rõ '200 người dùng đồng thời' là đăng nhập đồng loạt hay số phiên hoạt động. Xem Q-013.",
+        "Môi trường, cấu hình và dữ liệu kiểm thử tải không được nêu. Xem Q-013."
+      ]
+    }
+  ],
+  "role_matrix": [
+    {
+      "role": "Admin",
+      "allowed_actions": [
+        "Đăng nhập bằng email và mật khẩu (REQ-LOGIN-004 đến REQ-LOGIN-012)",
+        "Chuyển tới Dashboard Admin sau đăng nhập thành công (REQ-LOGIN-012)",
+        "Quản lý tài khoản người dùng (REQ-LOGIN-002)",
+        "Truy cập trang quản lý tài khoản (suy ra từ §LOGIN.3.2-p1, [CẦN XÁC NHẬN] theo Q-011)",
+        "Khóa tài khoản Staff (REQ-LOGIN-013)",
+        "Mở khóa tài khoản Staff (REQ-LOGIN-014)"
+      ],
+      "denied_actions": [
+        "Spec không nêu hành động nào bị cấm đối với Admin. [CẦN XÁC NHẬN] phạm vi quản lý tài khoản, vd khóa Admin khác (Q-010)"
+      ]
+    },
+    {
+      "role": "Staff",
+      "allowed_actions": [
+        "Đăng nhập bằng email và mật khẩu (REQ-LOGIN-004 đến REQ-LOGIN-012)",
+        "Chuyển tới Dashboard Staff sau đăng nhập thành công (REQ-LOGIN-012)",
+        "Xem báo cáo (REQ-LOGIN-003)"
+      ],
+      "denied_actions": [
+        "Truy cập trang quản lý tài khoản (REQ-LOGIN-015)",
+        "Khóa hoặc mở khóa tài khoản (suy ra từ §LOGIN.2-p1 'chỉ xem báo cáo' và §LOGIN.3.2-p1, [CẦN XÁC NHẬN] theo Q-012)",
+        "Mọi thao tác ngoài xem báo cáo, danh sách cụ thể [CẦN XÁC NHẬN] theo Q-012"
+      ]
+    }
+  ],
+  "open_questions": [
+    {
+      "id": "Q-LOGIN-001",
+      "question": "Nội dung và cách hiển thị thông báo lỗi cho các trường hợp: email trống, email sai định dạng, mật khẩu không đạt quy tắc, sai mật khẩu, tài khoản đang bị khóa, mật khẩu vượt quá 32 ký tự, xác nhận thao tác khóa/mở khóa. Spec không nêu nội dung, mã lỗi hay vị trí hiển thị.",
+      "source_refs": [
+        "§LOGIN.3.1-p1",
+        "§LOGIN.3.1-p2",
+        "§LOGIN.3.1-p3",
+        "§LOGIN.3.2-p1"
+      ],
+      "impacted_req_ids": [
+        "REQ-LOGIN-005",
+        "REQ-LOGIN-006",
+        "REQ-LOGIN-007",
+        "REQ-LOGIN-008",
+        "REQ-LOGIN-009",
+        "REQ-LOGIN-010",
+        "REQ-LOGIN-011",
+        "REQ-LOGIN-013",
+        "REQ-LOGIN-014"
+      ]
+    },
+    {
+      "id": "Q-LOGIN-002",
+      "question": "'Định dạng email' là gì? Cần xác định chuẩn áp dụng, ký tự hợp lệ, độ dài tối đa, có chấp nhận ký tự Unicode/tiếng Việt có dấu không, email có phân biệt hoa/thường và có tự cắt khoảng trắng đầu/cuối không.",
+      "source_refs": [
+        "§LOGIN.3.1-p1"
+      ],
+      "impacted_req_ids": [
+        "REQ-LOGIN-005",
+        "REQ-LOGIN-006"
+      ]
+    },
+    {
+      "id": "Q-LOGIN-003",
+      "question": "Mật khẩu có bắt buộc nhập không (spec chỉ nói email bắt buộc)? Chuỗi chỉ có khoảng trắng ở email hoặc mật khẩu có được coi là trống không?",
+      "source_refs": [
+        "§LOGIN.3.1-p1"
+      ],
+      "impacted_req_ids": [
+        "REQ-LOGIN-004",
+        "REQ-LOGIN-005"
+      ]
+    },
+    {
+      "id": "Q-LOGIN-004",
+      "question": "Quy tắc mật khẩu (độ dài 8–32, chữ hoa, chữ số) áp dụng khi đăng nhập, khi tạo mật khẩu, hay khi đổi mật khẩu? Đơn vị đếm ký tự là gì (Unicode/grapheme hay byte)? Mật khẩu có được chứa khoảng trắng và ký tự đặc biệt không? 'Chữ hoa' và 'chữ số' gồm những ký tự nào (có tính chữ có dấu tiếng Việt không)?",
+      "source_refs": [
+        "§LOGIN.3.1-p2"
+      ],
+      "impacted_req_ids": [
+        "REQ-LOGIN-007",
+        "REQ-LOGIN-008",
+        "REQ-LOGIN-009"
+      ]
+    },
+    {
+      "id": "Q-LOGIN-005",
+      "question": "Bộ đếm sai mật khẩu: reset khi nào (đăng nhập đúng xen giữa, sau khi hết thời gian khóa, khi Admin mở khóa)? Đếm theo tài khoản hay theo IP/thiết bị? Nhập sai với email không tồn tại có được đếm không? Nhập sai khi tài khoản đang bị khóa có được tính không?",
+      "source_refs": [
+        "§LOGIN.3.1-p3"
+      ],
+      "impacted_req_ids": [
+        "REQ-LOGIN-010",
+        "REQ-LOGIN-011",
+        "REQ-LOGIN-014"
+      ]
+    },
+    {
+      "id": "Q-LOGIN-006",
+      "question": "Khóa 15 phút: tài khoản có tự mở khóa sau đúng 15 phút không? Mốc 15 phút tính từ lúc nào? Người dùng thử đăng nhập trong lúc bị khóa có làm gia hạn thời gian khóa không? Quy tắc khóa này có áp dụng cho tài khoản Admin không?",
+      "source_refs": [
+        "§LOGIN.3.1-p3"
+      ],
+      "impacted_req_ids": [
+        "REQ-LOGIN-011",
+        "REQ-LOGIN-014"
+      ]
+    },
+    {
+      "id": "Q-LOGIN-007",
+      "question": "Dashboard tương ứng với từng vai trò (Admin, Staff) là trang nào, với tên hoặc đường dẫn nào?",
+      "source_refs": [
+        "§LOGIN.3.1-p4"
+      ],
+      "impacted_req_ids": [
+        "REQ-LOGIN-012"
+      ]
+    },
+    {
+      "id": "Q-LOGIN-008",
+      "question": "Quản lý phiên đăng nhập chưa được spec: thời hạn phiên, đăng xuất, xử lý khi phiên hết hạn giữa chừng, có cho phép đăng nhập đồng thời nhiều phiên không, và hành vi khi truy cập trang nội bộ khi chưa đăng nhập.",
+      "source_refs": [
+        "§LOGIN.3.1-p4"
+      ],
+      "impacted_req_ids": [
+        "REQ-LOGIN-012"
+      ]
+    },
+    {
+      "id": "Q-LOGIN-009",
+      "question": "Khóa/mở khóa thủ công của Admin: có chặn đăng nhập ngay không, có hủy phiên đang hoạt động của Staff không, khóa có thời hạn (15 phút) hay vô thời hạn? Mở khóa áp dụng cho khóa thủ công, khóa tự động, hay cả hai? Mở khóa tài khoản đang không bị khóa thì xử lý thế nào?",
+      "source_refs": [
+        "§LOGIN.3.2-p1"
+      ],
+      "impacted_req_ids": [
+        "REQ-LOGIN-013",
+        "REQ-LOGIN-014"
+      ]
+    },
+    {
+      "id": "Q-LOGIN-010",
+      "question": "Phạm vi quản lý tài khoản của Admin: Admin có khóa/mở khóa được Admin khác không? Admin có được thực hiện các thao tác quản lý tài khoản khác (tạo, sửa, xóa) không? Spec chỉ mô tả khóa/mở khóa Staff.",
+      "source_refs": [
+        "§LOGIN.2-p1",
+        "§LOGIN.3.2-p1"
+      ],
+      "impacted_req_ids": [
+        "REQ-LOGIN-002",
+        "REQ-LOGIN-013"
+      ]
+    },
+    {
+      "id": "Q-LOGIN-011",
+      "question": "Khi Staff truy cập trang quản lý tài khoản, hệ thống hiển thị gì (thông báo, mã lỗi, chuyển hướng, hay ẩn menu)? Tên/đường dẫn trang quản lý tài khoản là gì? Việc chặn có áp dụng cho truy cập trực tiếp qua URL và API không?",
+      "source_refs": [
+        "§LOGIN.3.2-p1"
+      ],
+      "impacted_req_ids": [
+        "REQ-LOGIN-002",
+        "REQ-LOGIN-015"
+      ]
+    },
+    {
+      "id": "Q-LOGIN-012",
+      "question": "'Báo cáo' là gì (loại báo cáo, màn hình)? Ngoài quản lý tài khoản, Staff bị cấm những thao tác cụ thể nào? Spec chỉ nói 'chỉ xem báo cáo' nhưng không liệt kê các thao tác bị cấm.",
+      "source_refs": [
+        "§LOGIN.2-p1"
+      ],
+      "impacted_req_ids": [
+        "REQ-LOGIN-003",
+        "REQ-LOGIN-015"
+      ]
+    },
+    {
+      "id": "Q-LOGIN-013",
+      "question": "Phi chức năng 2 giây: 'thời gian phản hồi' đo từ thời điểm nào đến thời điểm nào (bấm nút đến khi chuyển trang, hay đến byte đầu tiên)? Dùng trung bình hay phân vị (p95/p99)? '200 người dùng đồng thời' là đăng nhập đồng loạt hay số phiên hoạt động? Môi trường và dữ liệu kiểm thử tải là gì?",
+      "source_refs": [
+        "§LOGIN.4-p1"
+      ],
+      "impacted_req_ids": [
+        "REQ-LOGIN-016"
+      ]
+    },
+    {
+      "id": "Q-LOGIN-014",
+      "question": "Tài khoản Admin và Staff được tạo và gán vai trò như thế nào? Ai có quyền tạo tài khoản? Spec không nêu quy trình tạo tài khoản.",
+      "source_refs": [
+        "§LOGIN.2-p1"
+      ],
+      "impacted_req_ids": [
+        "REQ-LOGIN-001"
+      ]
+    }
+  ]
+}
