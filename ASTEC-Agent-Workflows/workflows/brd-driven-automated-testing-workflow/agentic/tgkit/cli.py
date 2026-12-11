@@ -1,5 +1,6 @@
 """CLI của tgkit. Mọi lệnh in một object JSON ra stdout để orchestrator đọc.
 
+    tgkit doctor                                   kiểm môi trường (venv, thư viện, plugin, settings, trust)
     tgkit schemas                                  sinh schemas/*.json
     tgkit prepare <spec...> --out <run> [--spec-id X] [--context-file f ...]
     tgkit prepare <project.yaml> --out <run>       chế độ nhiều spec
@@ -48,6 +49,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--config", help="đường dẫn config.yaml (mặc định: config.yaml cạnh gói tgkit)")
     sub = ap.add_subparsers(dest="cmd", required=True)
 
+    sub.add_parser("doctor", help="Kiểm môi trường chạy plugin testgen")
+
     s = sub.add_parser("schemas", help="Sinh JSON Schema cho output của subagent")
     s.add_argument("--out", help="thư mục đích (mặc định: schemas_dir trong config)")
 
@@ -94,6 +97,11 @@ def main(argv: list[str] | None = None) -> int:
     args = ap.parse_args(argv)
     cfg = Config.load(args.config)
     try:
+        if args.cmd == "doctor":
+            from .doctor import doctor
+            res = doctor(cfg)
+            _print(res)
+            return 0 if res["ok"] else 1
         if args.cmd == "schemas":
             out = Path(args.out).resolve() if args.out else cfg.schemas_dir
             _print({"written": [str(x) for x in jsonschema.write_all(out)]})

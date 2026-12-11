@@ -1,11 +1,11 @@
 # Plugin `testgen`
 
 Workflow BRD-driven test design (Phase 1) theo kiến trúc 1 orchestrator + nhiều subagent.
-Kế hoạch: [docs/plans/testgen-agentic-plan.md](../../docs/plans/testgen-agentic-plan.md).
+Hướng dẫn sử dụng: [docs/guides/testgen.md](../../docs/guides/testgen.md). Kế hoạch: [docs/plans/testgen-agentic-plan.md](../../docs/plans/testgen-agentic-plan.md).
 
-**Trạng thái:** chạy được Phase 1 cho một spec hoặc một project nhiều spec, dừng ở cổng duyệt với phiếu duyệt `testcases.xlsx`; QA duyệt qua `tgkit import` / `tgkit approve` (orchestrator chạy giúp khi được yêu cầu). Có eval so với legacy hoặc golden set (`/testgen:eval`, `tgkit compare`). Chưa có: onboarding (Giai đoạn 7).
+**Trạng thái:** chạy được Phase 1 cho một spec hoặc một project nhiều spec, dừng ở cổng duyệt với phiếu duyệt `testcases.xlsx`; QA duyệt qua `tgkit import` / `tgkit approve` (orchestrator chạy giúp khi được yêu cầu). Có eval so với legacy hoặc golden set (`/testgen:eval`, `tgkit compare`).
 
-Yêu cầu: `python` trong PATH (hook), `tgkit` đã cài trong `ASTEC-Agent-Workflows/.venv`, workspace đã được trust để quy tắc `Bash(tgkit:*)` trong `ASTEC-Workspace/.claude/settings.json` có hiệu lực.
+Yêu cầu: `python` trong PATH (hook), `tgkit` đã cài trong `ASTEC-Agent-Workflows/.venv`, workspace đã được trust để quy tắc `Bash(tgkit:*)` trong `ASTEC-Workspace/.claude/settings.json` có hiệu lực. Kiểm bằng `tgkit doctor`.
 
 | Thành phần | Gọi bằng | File |
 |---|---|---|

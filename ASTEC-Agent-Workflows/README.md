@@ -12,7 +12,7 @@ Workflow được thiết kế theo hướng dùng chung cho ASTEC. Các đặc 
 | Thư mục / file | Nội dung |
 |---|---|
 | `CLAUDE.md` | Điểm vào của workflow và hướng dẫn cho Claude |
-| `.claude/skills/` | Claude Code Skills: `context-loader`, `context-extraction`, `context-contribution`, `context-conflict-check`, `requirement-analysis`, `brd-code-review`, `brd-test-design`, `test-automation` |
+| `.claude/skills/` | Skill dùng chung không thuộc workflow nào (hiện trống). Skill của một workflow đặt trong plugin của workflow đó: `plugins/<workflow>/skills/` |
 | `.claude/agents/` | Định nghĩa Subagents |
 | `.claude/rules/` | Quy tắc dùng chung cho MỌI workflow (Claude Code tự nạp vào mọi phiên, nên chỉ đặt quy tắc thật sự chung) |
 | `.claude/settings.json` | Cấu hình Claude Code cho dự án |
@@ -23,7 +23,7 @@ Workflow được thiết kế theo hướng dùng chung cho ASTEC. Các đặc 
 | `adapters/` | Adapter riêng cho từng project: `autofocus/`, `tl3-tl4/`, `ai/` |
 | `templates/` | Template dùng chung: review, test case (`testcases/`) và báo cáo |
 | `evaluation/` | Benchmark và đánh giá workflow (`samples/`, `golden/`) |
-| `docs/` | Hướng dẫn sử dụng và best practices |
+| `docs/` | Hướng dẫn sử dụng (`guides/`) và kế hoạch (`plans/`) |
 
 ## Nguyên tắc
 
@@ -33,7 +33,10 @@ Workflow được thiết kế theo hướng dùng chung cho ASTEC. Các đặc 
 
 ## Bắt đầu
 
-Mở Claude Code từ `ASTEC-Workspace/`. File `ASTEC-Workspace/.claude/settings.json` khai báo marketplace `astec`; lần đầu chấp nhận cài plugin khi được hỏi (hoặc chạy `claude plugin install testgen@astec --scope project`). Gọi workflow bằng `/testgen:brd-test-design`.
+Mở Claude Code từ `ASTEC-Workspace/` (trust thư mục, chấp nhận cài plugin khi được hỏi). File `ASTEC-Workspace/.claude/settings.json` khai báo marketplace `astec` và bật các plugin.
 
+| Workflow | Gọi bằng | Hướng dẫn |
+|---|---|---|
+| BRD-driven test design (Phase 1) | `/testgen:brd-test-design <spec...\|project.yaml>` | [docs/guides/testgen.md](docs/guides/testgen.md) |
 
-Xem `CLAUDE.md` để biết điểm vào, `docs/` để biết cách sử dụng, và `workflows/<ten-workflow>/README.md` cho từng workflow cụ thể.
+Xem `workflows/<ten-workflow>/README.md` cho từng workflow cụ thể, `docs/` cho hướng dẫn và kế hoạch.

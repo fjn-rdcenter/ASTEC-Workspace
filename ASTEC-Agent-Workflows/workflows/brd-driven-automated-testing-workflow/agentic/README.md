@@ -2,7 +2,7 @@
 
 Orchestrator (`/testgen:brd-test-design`) gọi `tgkit` để biết bước tiếp theo và để kiểm output của subagent.
 Subagent chỉ làm phần cần phán đoán. Trạng thái, đánh ID, kiểm tra tự động, coverage và gộp kết quả do `tgkit` làm.
-Kế hoạch: [docs/plans/testgen-agentic-plan.md](../../../docs/plans/testgen-agentic-plan.md).
+Hướng dẫn sử dụng: [docs/guides/testgen.md](../../../docs/guides/testgen.md). Kế hoạch: [docs/plans/testgen-agentic-plan.md](../../../docs/plans/testgen-agentic-plan.md).
 
 ## Cài đặt
 
@@ -23,6 +23,7 @@ Mọi lệnh in một object JSON ra stdout.
 | `tgkit accept <run> <task_id>` | Kiểm output của subagent theo schema (không trường thừa) và hợp đồng; đạt thì đánh ID và lưu vào `work/accepted/` |
 | `tgkit prepare <project.yaml> --out <run>` | Chế độ nhiều spec: kiểm project.yaml, chuẩn bị `specs/<ID>/` cho từng spec (mã spec gắn vào mọi ID, context dự án dùng chung) |
 | `tgkit reset <run>` | Xóa bộ đếm lần bị từ chối của mọi task (cả spec con) để thử lại task lỗi |
+| `tgkit doctor` | Kiểm môi trường: venv, thư viện, `python` cho hook, file agent, context, plugin, settings, trust; mục chưa đạt kèm `fix` |
 | `tgkit schemas` | Sinh `schemas/*.json` (`next` tự sinh nếu thiếu) |
 | `tgkit export <run>` | Xuất lại `testcases.xlsx` + `checklist.md`, điền sẵn kết quả duyệt đã import. Excel đã bị sửa sau lần xuất trước thì được sao lưu `testcases.<thời điểm>.bak.xlsx` trước khi ghi đè |
 | `tgkit import <run> [--xlsx f]` | Đọc kết quả duyệt từ Excel vào `review.json` + `reviewed_bundle.json`. Có lỗi thì liệt kê theo dòng và không import gì |

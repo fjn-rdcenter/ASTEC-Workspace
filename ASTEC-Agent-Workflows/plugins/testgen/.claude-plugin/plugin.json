@@ -1,6 +1,6 @@
 {
   "name": "testgen",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "BRD-driven test design (Phase 1): orchestrator + subagent sinh test case có truy vết từ BRD/spec.",
   "author": { "name": "ASTEC" }
 }
