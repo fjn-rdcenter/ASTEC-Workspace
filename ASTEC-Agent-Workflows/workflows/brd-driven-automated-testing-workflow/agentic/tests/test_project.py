@@ -107,6 +107,18 @@ def test_project_full_run(prun, cfg):  # noqa: F811
     again = next_action(Run(prun), cfg)
     assert again["action"] == "await_approval"
 
+    # Cổng duyệt cấp project: Excel gộp mọi spec, chỉ xuất ở thư mục project
+    from openpyxl import load_workbook
+    from tgkit import review
+    res = review.on_await_approval(prun, again)
+    assert "exported" in res and not (prun / "specs" / "LOGIN" / "testcases.xlsx").exists()
+    wb = load_workbook(prun / "testcases.xlsx")
+    req_rows = list(wb["Requirements"].iter_rows(values_only=True))
+    assert req_rows[0][1] == "Spec" and {r[1] for r in req_rows[1:]} == {"LOGIN", "BOOKING"}
+    gap_ids = {r[0] for r in wb["Coverage"].iter_rows(min_row=2, values_only=True)}
+    assert any(g.startswith("GAP-X") for g in gap_ids) and any(g.startswith("GAP-ROLE") for g in gap_ids)
+    assert res["review"]["blockers"][0].startswith("Chưa import")
+
 
 def test_failed_spec_does_not_block_others_and_reset(prun, cfg):  # noqa: F811
     def agent(pack):

@@ -221,6 +221,69 @@ class RunBundle(BaseModel):
         return [tc for d in self.designs for tc in d.test_cases]
 
 
+# ---------- Human Approval ----------
+
+class ReviewStatus(str, Enum):
+    pending = "pending"
+    approved = "approved"
+    rejected = "rejected"
+    needs_change = "needs_change"
+
+
+class GapDecision(str, Enum):
+    none = ""
+    waived = "waived"        # QA chấp nhận bỏ qua (rủi ro được chấp nhận)
+    resolved = "resolved"    # QA đã bổ sung test case
+
+
+class TCReview(BaseModel):
+    status: ReviewStatus = ReviewStatus.pending
+    comment: str = ""
+
+
+class GapReview(BaseModel):
+    decision: GapDecision = GapDecision.none
+    note: str = ""
+
+
+class ReviewState(BaseModel):
+    """Kết quả duyệt đọc từ Excel (`tgkit import`)."""
+    base_bundle_sha256: str              # bundle.json lúc import; khác đi nghĩa là kết quả duyệt đã cũ
+    source_file: str = ""
+    imported_at: str = ""
+    test_cases: dict[str, TCReview] = Field(default_factory=dict)
+    answers: dict[str, str] = Field(default_factory=dict)
+    gaps: dict[str, GapReview] = Field(default_factory=dict)
+
+
+class ApprovedSpec(BaseModel):
+    """Approved Test Specification: đầu vào duy nhất của Phase 2. Không sửa file đã tạo;
+    muốn thay đổi thì duyệt lại để sinh version mới."""
+    version: int
+    approved_by: str
+    approved_at: str
+    base_bundle_sha256: str
+    content_sha256: str
+    specs: list[SpecInfo]
+    analysis: AnalysisResult
+    answers: dict[str, str]
+    test_cases: list[TestCase]
+    coverage: CoverageReport
+    gap_decisions: dict[str, GapReview]
+
+
+# ---------- Eval: chấm độ phủ chéo ----------
+
+class Match(LLMModel):
+    ref_id: str = Field(description="ID test case tham chiếu (lấy nguyên từ data.reference)")
+    covered_by: list[str] = Field(description="ID test case trong data.candidates kiểm CÙNG ý; rỗng nếu không có")
+    note: str = Field(description="Một câu lý do ngắn, nhất là khi covered_by rỗng hoặc chỉ phủ một phần")
+
+
+class JudgeResult(LLMModel):
+    matches: list[Match] = Field(description="Đúng một mục cho MỖI test case trong data.reference, giữ thứ tự")
+
+
 # Output của từng subagent: tên file schema và model kiểm tra
 AGENT_OUTPUT = {
     "requirement-analyst": ("analysis_result.json", AnalysisResult),
@@ -228,4 +291,5 @@ AGENT_OUTPUT = {
     "test-reviewer": ("review_result.json", ReviewResult),
     "coverage-analyst": ("coverage_result.json", CoverageResult),
     "spec-consolidator": ("consolidation_result.json", ConsolidationResult),
+    "eval-judge": ("judge_result.json", JudgeResult),
 }

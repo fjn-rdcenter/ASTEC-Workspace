@@ -249,7 +249,11 @@ def _ensure_tooling(cfg: Config) -> dict[str, Any] | None:
 
 
 def next_action(run: Run, cfg: Config) -> dict[str, Any]:
+    from .evaluate import eval_next, is_eval_run
     from .project import is_project_run
+    if is_eval_run(run):
+        err = _ensure_tooling(cfg)
+        return err or eval_next(run, cfg)
     if is_project_run(run):
         return project_next(run, cfg)
     if not run.is_prepared():
@@ -273,20 +277,9 @@ def next_action(run: Run, cfg: Config) -> dict[str, Any]:
     bundle_path = run.dir / "bundle.json"
     _write_if_changed(bundle_path, bundle.model_dump_json(indent=2))
     m.set(status="awaiting_approval", step="bundle")
-    s = cov.stats
     return {
         "run_dir": str(run.dir), "action": "await_approval", "bundle": str(bundle_path),
-        "summary": {
-            "requirements": len(a.requirements),
-            "test_cases": len(bundle.all_test_cases()),
-            "findings": len(findings),
-            "findings_major": sum(1 for f in findings if f.severity == Severity.major),
-            "criteria_covered": f"{s.criteria_covered}/{s.criteria}",
-            "gaps": len(cov.gaps),
-            "gaps_major": sum(1 for g in cov.gaps if g.severity == Severity.major),
-            "open_questions": len(a.open_questions),
-        },
-        "message": "Phase 1 (AI) xong. Bước duyệt (export Excel / import / approve) sẽ có ở Giai đoạn 5.",
+        "summary": _summary(bundle), "message": "Phase 1 (AI) xong.",
     }
 
 
@@ -355,5 +348,5 @@ def project_next(run: Run, cfg: Config) -> dict[str, Any]:
         "run_dir": str(run.dir), "action": "await_approval", "bundle": str(bundle_path),
         "summary": {**_summary(bundle), "cross_links": len(cons.cross_links)},
         "specs": {sid: _summary(b) for sid, b in bundles.items()},
-        "message": "Phase 1 (AI) xong cho cả project. Bước duyệt (export Excel / import / approve) sẽ có ở Giai đoạn 5.",
+        "message": "Phase 1 (AI) xong cho cả project.",
     }

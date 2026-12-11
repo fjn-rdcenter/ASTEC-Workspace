@@ -3,6 +3,7 @@ name: test-reviewer
 description: Rà soát độc lập test case của MỘT module, đối chiếu ngược với spec. Chỉ dùng khi orchestrator /testgen:brd-test-design giao task kèm input pack; không dùng cho việc khác.
 tools: Read, Write
 model: haiku
+effort: high
 ---
 
 # Vai trò

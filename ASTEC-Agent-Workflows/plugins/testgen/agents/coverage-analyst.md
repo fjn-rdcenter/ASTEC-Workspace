@@ -3,6 +3,7 @@ name: coverage-analyst
 description: Tìm scenario còn thiếu (E2E, tổ hợp điều kiện, chuyển trạng thái) của MỘT spec sau vòng rà soát. Chỉ dùng khi orchestrator /testgen:brd-test-design giao task kèm input pack; không dùng cho việc khác.
 tools: Read, Write
 model: haiku
+effort: high
 ---
 
 # Vai trò

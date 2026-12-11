@@ -3,6 +3,7 @@ name: requirement-analyst
 description: Trích requirement, BR/AC, ma trận vai trò và câu hỏi mở từ MỘT spec. Chỉ dùng khi orchestrator /testgen:brd-test-design giao task kèm input pack; không dùng cho việc khác.
 tools: Read, Write
 model: haiku
+effort: high
 ---
 
 # Vai trò

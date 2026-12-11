@@ -30,6 +30,10 @@ def fingerprint(*parts: Any) -> str:
     return h.hexdigest()
 
 
+def sha256_file(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
 class Manifest:
     def __init__(self, run_dir: Path):
         self.run_dir = run_dir

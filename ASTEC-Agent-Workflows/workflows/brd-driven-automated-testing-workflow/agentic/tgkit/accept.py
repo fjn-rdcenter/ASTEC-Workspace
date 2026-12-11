@@ -19,7 +19,7 @@ from .manifest import now
 from .run import Run
 from .project import normalize_consolidation
 from .schemas import (
-    AGENT_OUTPUT, AnalysisResult, ConsolidationResult, CoverageResult, DesignResult, ReviewResult,
+    AGENT_OUTPUT, AnalysisResult, ConsolidationResult, CoverageResult, DesignResult, JudgeResult, ReviewResult,
 )
 from .state import task_hash
 
@@ -48,6 +48,23 @@ def _contract_errors(agent: str, obj: BaseModel, pack: dict[str, Any]) -> list[s
         no_module = [r.id for r in obj.requirements if not r.module.strip()]
         if no_module:
             errs.append(f"requirement thiếu module: {no_module}")
+    if isinstance(obj, JudgeResult):
+        data = pack.get("data", {})
+        want = [r["id"] for r in data.get("reference", [])]
+        got = [m.ref_id for m in obj.matches]
+        missing = [x for x in want if x not in got]
+        extra = [x for x in got if x not in want]
+        dup = [k for k, n in Counter(got).items() if n > 1]
+        if missing:
+            errs.append(f"Thiếu kết quả cho {len(missing)} test case tham chiếu: {missing[:30]}")
+        if extra:
+            errs.append(f"ref_id không có trong data.reference: {extra[:30]}")
+        if dup:
+            errs.append(f"ref_id bị lặp: {dup[:30]}")
+        cand = {c["id"] for c in data.get("candidates", [])}
+        bad = sorted({c for m in obj.matches for c in m.covered_by if c not in cand})
+        if bad:
+            errs.append(f"covered_by chứa ID không có trong data.candidates: {bad[:30]}")
     return errs
 
 

@@ -3,6 +3,7 @@ name: test-designer
 description: Thiết kế test case cho MỘT requirement (hoặc làm lại theo finding của reviewer). Chỉ dùng khi orchestrator /testgen:brd-test-design giao task kèm input pack; không dùng cho việc khác.
 tools: Read, Write
 model: haiku
+effort: medium
 ---
 
 # Vai trò

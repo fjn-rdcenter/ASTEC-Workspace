@@ -1,0 +1,39 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "matches": {
+      "description": "Đúng một mục cho MỖI test case trong data.reference, giữ thứ tự",
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "ref_id": {
+            "description": "ID test case tham chiếu (lấy nguyên từ data.reference)",
+            "type": "string"
+          },
+          "covered_by": {
+            "description": "ID test case trong data.candidates kiểm CÙNG ý; rỗng nếu không có",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "note": {
+            "description": "Một câu lý do ngắn, nhất là khi covered_by rỗng hoặc chỉ phủ một phần",
+            "type": "string"
+          }
+        },
+        "required": [
+          "ref_id",
+          "covered_by",
+          "note"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "matches"
+  ],
+  "type": "object"
+}

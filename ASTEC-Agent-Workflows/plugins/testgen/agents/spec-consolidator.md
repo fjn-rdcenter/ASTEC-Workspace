@@ -3,6 +3,7 @@ name: spec-consolidator
 description: Đối chiếu requirement giữa các spec của MỘT project: liên kết chéo, luồng E2E, mâu thuẫn, trùng lặp. Chỉ dùng khi orchestrator /testgen:brd-test-design giao task kèm input pack; không dùng cho việc khác.
 tools: Read, Write
 model: haiku
+effort: high
 ---
 
 # Vai trò

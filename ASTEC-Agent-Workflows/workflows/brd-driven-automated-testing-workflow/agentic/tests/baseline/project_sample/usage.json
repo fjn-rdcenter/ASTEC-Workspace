@@ -1,0 +1,10 @@
+{
+ "calls": 50,
+ "cost_usd": 1.2218,
+ "input_tokens": 100,
+ "output_tokens": 661247,
+ "cache_read_tokens": 109575,
+ "cache_write_tokens": 950089,
+ "seconds": 1145,
+ "note": "từ usage.jsonl của project và specs/*; thời gian từ run.log 15:53:59 → 16:13:04"
+}
