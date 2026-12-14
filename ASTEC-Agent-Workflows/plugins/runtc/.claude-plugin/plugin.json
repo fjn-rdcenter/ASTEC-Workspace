@@ -1,0 +1,6 @@
+{
+  "name": "runtc",
+  "version": "0.1.0",
+  "description": "Chạy test case ngôn ngữ tự nhiên trên app thật: Claude khám phá bằng Windows-MCP lần đầu, sinh script Robot Framework để replay không cần LLM, tự heal khi script gãy.",
+  "author": { "name": "ASTEC" }
+}
