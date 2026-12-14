@@ -47,7 +47,7 @@ flowchart TB
 ### Một spec
 
 ```mermaid
-flowchart TD
+flowchart LR
     P["tgkit prepare<br/>gắn ID đoạn, tạo context"] --> AN["analysis<br/>requirement-analyst"]
     AN --> D0["design r0<br/>test-designer, mỗi requirement một task"]
     D0 --> R0{"review r0<br/>test-reviewer theo module<br/>+ kiểm tự động"}
@@ -72,7 +72,7 @@ Màu xanh là bước có subagent (LLM). Màu cam là bước do code (`tgkit`)
 ### Project nhiều spec
 
 ```mermaid
-flowchart TD
+flowchart LR
     Y["project.yaml"] --> S1["spec LOGIN<br/>luồng một spec"]
     Y --> S2["spec BOOKING<br/>luồng một spec"]
     S1 --> W{"mọi spec xong?"}
@@ -95,7 +95,7 @@ Các spec chạy song song; task của mọi spec gom chung và không quá `max
 ### Cổng duyệt (QA)
 
 ```mermaid
-flowchart TD
+flowchart LR
     X["testcases.xlsx<br/>QA điền cột màu vàng"] --> IM["tgkit import<br/>đọc kết quả duyệt"]
     IM -- "lỗi theo dòng" --> X
     IM --> CK{"tgkit approve --check<br/>6 điều kiện duyệt"}
