@@ -1,0 +1,52 @@
+{
+	"ctxpack": 1,
+	"project": "ASTEC",
+	"profile": "astec",
+	"shared_prefix": "SH",
+	"default_codeowners": [
+		"@team-leads"
+	],
+	"always_read": [
+		"README.md",
+		"shared/README.md",
+		"shared/rules/ai-policy.md",
+		"shared/knowledge/glossary/core.md"
+	],
+	"limits": {
+		"default": 400,
+		"files": {
+			"shared/rules/ai-policy.md": 150,
+			"shared/knowledge/glossary/core.md": 100
+		}
+	},
+	"scopes": {
+		"tl4": {
+			"prefix": "TL4",
+			"owner": "Khối 3 (app, UI) + AIIC (XYZ motor, image processing), split by function",
+			"leader": "quan-nm2",
+			"repos": "TL-4 CCM CHRONOS",
+			"codeowners": []
+		},
+		"image-intelligence": {
+			"prefix": "IMG",
+			"owner": "Viewer: Khối 3. Other parts not confirmed",
+			"leader": "huy-nv2",
+			"repos": "Viewer, Engine, Transfer, EMR API, Installer",
+			"codeowners": []
+		},
+		"lifewhisperer": {
+			"prefix": "LW",
+			"owner": "AIIC",
+			"leader": "huy-nv2",
+			"repos": "lifewhisperer-module",
+			"codeowners": []
+		},
+		"astec-ai": {
+			"prefix": "AAI",
+			"owner": "AIIC",
+			"leader": "hoc-nt",
+			"repos": "astec-ai-rd-adapter",
+			"codeowners": []
+		}
+	}
+}

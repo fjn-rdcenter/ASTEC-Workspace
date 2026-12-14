@@ -1,0 +1,10 @@
+*                @team-leads
+/shared/         @team-leads
+/ctxpack.json    @team-leads
+
+# ctxpack:scopes:start
+/astec-ai/                  @team-leads
+/image-intelligence/        @team-leads
+/lifewhisperer/             @team-leads
+/tl4/                       @team-leads
+# ctxpack:scopes:end
