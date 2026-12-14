@@ -1,0 +1,224 @@
+{
+  "req_id": "REQ-LOGIN-010",
+  "test_cases": [
+    {
+      "id": "TC-LOGIN-010-01",
+      "title": "Admin đăng nhập thành công được chuyển tới Dashboard dành cho Admin",
+      "req_ids": ["REQ-LOGIN-010"],
+      "covers": ["BR-LOGIN-010-1", "BR-LOGIN-010-2", "AC-LOGIN-010-1"],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Phân vùng tương đương (lớp vai trò Admin, đăng nhập hợp lệ)",
+      "preconditions": [
+        "Tài khoản Admin đã tồn tại, có vai trò Admin và không bị khóa",
+        "Người dùng chưa đăng nhập"
+      ],
+      "test_data": [
+        "Email: admin.qa@example.com",
+        "Mật khẩu: Admin1234 (8 ký tự, có chữ hoa và chữ số)"
+      ],
+      "steps": [
+        {
+          "action": "Mở màn hình đăng nhập.",
+          "expected": "Màn hình đăng nhập hiển thị ô Email và ô Mật khẩu."
+        },
+        {
+          "action": "Nhập Email admin.qa@example.com, Mật khẩu Admin1234 và bấm Đăng nhập.",
+          "expected": "Đăng nhập thành công và hệ thống chuyển trang."
+        },
+        {
+          "action": "Quan sát trang sau khi đăng nhập.",
+          "expected": "Trang hiển thị là Dashboard dành cho Admin. [CẦN XÁC NHẬN] Tên, đường dẫn và nội dung Dashboard Admin (Q-LOGIN-008)."
+        }
+      ],
+      "expected_result": "Hệ thống chuyển người dùng tới Dashboard dành cho vai trò Admin. [CẦN XÁC NHẬN] Tên, đường dẫn và nội dung Dashboard Admin (Q-LOGIN-008).",
+      "source_refs": ["§LOGIN.3.1-p1", "§LOGIN.3.1-p4", "§LOGIN.2-p1"]
+    },
+    {
+      "id": "TC-LOGIN-010-02",
+      "title": "Staff đăng nhập thành công được chuyển tới Dashboard dành cho Staff",
+      "req_ids": ["REQ-LOGIN-010"],
+      "covers": ["BR-LOGIN-010-1", "BR-LOGIN-010-2", "AC-LOGIN-010-2"],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Phân vùng tương đương (lớp vai trò Staff, đăng nhập hợp lệ)",
+      "preconditions": [
+        "Tài khoản Staff đã tồn tại, có vai trò Staff và không bị khóa",
+        "Người dùng chưa đăng nhập"
+      ],
+      "test_data": [
+        "Email: staff.qa@example.com",
+        "Mật khẩu: Staff1234 (8 ký tự, có chữ hoa và chữ số)"
+      ],
+      "steps": [
+        {
+          "action": "Mở màn hình đăng nhập.",
+          "expected": "Màn hình đăng nhập hiển thị ô Email và ô Mật khẩu."
+        },
+        {
+          "action": "Nhập Email staff.qa@example.com, Mật khẩu Staff1234 và bấm Đăng nhập.",
+          "expected": "Đăng nhập thành công và hệ thống chuyển trang."
+        },
+        {
+          "action": "Quan sát trang sau khi đăng nhập.",
+          "expected": "Trang hiển thị là Dashboard dành cho Staff. [CẦN XÁC NHẬN] Tên, đường dẫn và nội dung Dashboard Staff (Q-LOGIN-008)."
+        }
+      ],
+      "expected_result": "Hệ thống chuyển người dùng tới Dashboard dành cho vai trò Staff. [CẦN XÁC NHẬN] Tên, đường dẫn và nội dung Dashboard Staff (Q-LOGIN-008).",
+      "source_refs": ["§LOGIN.3.1-p1", "§LOGIN.3.1-p4", "§LOGIN.2-p1"]
+    },
+    {
+      "id": "TC-LOGIN-010-03",
+      "title": "Đăng nhập sai mật khẩu không chuyển tới bất kỳ Dashboard nào",
+      "req_ids": ["REQ-LOGIN-010"],
+      "covers": ["BR-LOGIN-010-1"],
+      "type": "negative",
+      "priority": "high",
+      "technique": "Phân vùng tương đương (đăng nhập không hợp lệ) và đoán lỗi",
+      "preconditions": [
+        "Tài khoản Admin admin.qa@example.com đã tồn tại và không bị khóa",
+        "Người dùng chưa đăng nhập"
+      ],
+      "test_data": [
+        "Email: admin.qa@example.com",
+        "Mật khẩu: Wrong1234 (sai, nhưng vẫn đúng định dạng 8-32 ký tự, có chữ hoa và chữ số)"
+      ],
+      "steps": [
+        {
+          "action": "Mở màn hình đăng nhập và nhập Email admin.qa@example.com, Mật khẩu Wrong1234.",
+          "expected": ""
+        },
+        {
+          "action": "Bấm Đăng nhập.",
+          "expected": "Đăng nhập không thành công. [CẦN XÁC NHẬN] Nội dung thông báo lỗi."
+        },
+        {
+          "action": "Quan sát địa chỉ và nội dung màn hình sau khi bấm Đăng nhập.",
+          "expected": "Người dùng vẫn ở màn hình đăng nhập, không mở Dashboard Admin hay Dashboard Staff."
+        }
+      ],
+      "expected_result": "Người dùng vẫn ở màn hình đăng nhập và không được chuyển tới Dashboard nào. [CẦN XÁC NHẬN] Nội dung thông báo lỗi.",
+      "source_refs": ["§LOGIN.3.1-p1", "§LOGIN.3.1-p4"]
+    },
+    {
+      "id": "TC-LOGIN-010-04",
+      "title": "Admin sau khi vào Dashboard truy cập được trang quản lý tài khoản người dùng",
+      "req_ids": ["REQ-LOGIN-010", "REQ-LOGIN-001"],
+      "covers": ["AC-LOGIN-001-2"],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Phân quyền (vai trò Admin được phép)",
+      "preconditions": [
+        "Người dùng đã đăng nhập bằng tài khoản Admin và đang ở Dashboard Admin (theo TC-LOGIN-010-01)"
+      ],
+      "test_data": [
+        "Tài khoản: admin.qa@example.com (vai trò Admin)"
+      ],
+      "steps": [
+        {
+          "action": "Từ Dashboard Admin, mở mục quản lý tài khoản người dùng.",
+          "expected": "Trang quản lý tài khoản người dùng được mở."
+        },
+        {
+          "action": "Quan sát các thao tác trên trang quản lý tài khoản.",
+          "expected": "Thao tác khóa và mở khóa tài khoản Staff hiển thị và thực hiện được."
+        }
+      ],
+      "expected_result": "Admin truy cập được trang quản lý tài khoản người dùng và thực hiện được thao tác quản lý tài khoản.",
+      "source_refs": ["§LOGIN.2-p1", "§LOGIN.3.2-p1"]
+    },
+    {
+      "id": "TC-LOGIN-010-05",
+      "title": "Staff bị chặn khi truy cập trực tiếp trang quản lý tài khoản sau khi đăng nhập",
+      "req_ids": ["REQ-LOGIN-010", "REQ-LOGIN-001"],
+      "covers": ["AC-LOGIN-001-1"],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Phân quyền (vai trò Staff bị cấm, truy cập trực tiếp qua URL)",
+      "preconditions": [
+        "Người dùng đã đăng nhập bằng tài khoản Staff và đang ở Dashboard Staff (theo TC-LOGIN-010-02)",
+        "Đường dẫn trang quản lý tài khoản đã được xác định [CẦN XÁC NHẬN]"
+      ],
+      "test_data": [
+        "Tài khoản: staff.qa@example.com (vai trò Staff)",
+        "Đường dẫn truy cập trực tiếp: đường dẫn trang quản lý tài khoản [CẦN XÁC NHẬN]"
+      ],
+      "steps": [
+        {
+          "action": "Nhập trực tiếp đường dẫn trang quản lý tài khoản vào thanh địa chỉ trình duyệt.",
+          "expected": "Trang quản lý tài khoản không hiển thị cho Staff."
+        },
+        {
+          "action": "Quan sát kết quả truy cập.",
+          "expected": "Hệ thống chặn truy cập. [CẦN XÁC NHẬN] Thông báo hoặc trang chuyển hướng khi bị chặn."
+        }
+      ],
+      "expected_result": "Staff không truy cập được trang quản lý tài khoản; hệ thống chặn truy cập. [CẦN XÁC NHẬN] Thông báo hoặc trang chuyển hướng khi bị chặn.",
+      "source_refs": ["§LOGIN.2-p1", "§LOGIN.3.2-p1"]
+    },
+    {
+      "id": "TC-LOGIN-010-06",
+      "title": "Đăng nhập thành công nhưng Dashboard không tải được do dịch vụ không phản hồi",
+      "req_ids": ["REQ-LOGIN-010"],
+      "covers": ["BR-LOGIN-010-1"],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "Đoán lỗi (lỗi tích hợp: dịch vụ Dashboard không phản hồi, timeout)",
+      "preconditions": [
+        "Tài khoản Admin admin.qa@example.com hợp lệ, không bị khóa",
+        "Dịch vụ Dashboard tạm thời không phản hồi (mô phỏng bằng cách chặn phản hồi của máy chủ Dashboard)"
+      ],
+      "test_data": [
+        "Email: admin.qa@example.com",
+        "Mật khẩu: Admin1234"
+      ],
+      "steps": [
+        {
+          "action": "Nhập Email và Mật khẩu hợp lệ rồi bấm Đăng nhập.",
+          "expected": "Xác thực thành công; hệ thống bắt đầu chuyển tới Dashboard."
+        },
+        {
+          "action": "Quan sát màn hình khi Dashboard không phản hồi cho tới khi hết thời gian chờ.",
+          "expected": "[CẦN XÁC NHẬN] Hành vi hiển thị khi Dashboard không tải được và thông báo lỗi."
+        }
+      ],
+      "expected_result": "[CẦN XÁC NHẬN] Hành vi hệ thống khi đăng nhập thành công nhưng Dashboard không tải được (thông báo, thử lại hay giữ ở màn hình đăng nhập; thời gian chờ tối đa).",
+      "source_refs": ["§LOGIN.3.1-p4"]
+    },
+    {
+      "id": "TC-LOGIN-010-07",
+      "title": "Tài khoản đúng mật khẩu nhưng chưa có vai trò Admin hoặc Staff không được chuyển tới Dashboard",
+      "req_ids": ["REQ-LOGIN-010"],
+      "covers": ["BR-LOGIN-010-2"],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "Đoán lỗi (trạng thái không hợp lệ: tài khoản không có vai trò hợp lệ)",
+      "preconditions": [
+        "Tài khoản noscope.qa@example.com tồn tại, đúng mật khẩu, chưa được gán vai trò Admin hoặc Staff",
+        "Người dùng chưa đăng nhập"
+      ],
+      "test_data": [
+        "Email: noscope.qa@example.com",
+        "Mật khẩu: NoRole1234 (8 ký tự, có chữ hoa và chữ số)"
+      ],
+      "steps": [
+        {
+          "action": "Nhập Email noscope.qa@example.com, Mật khẩu NoRole1234 và bấm Đăng nhập.",
+          "expected": "[CẦN XÁC NHẬN] Kết quả xác thực và thông báo cho tài khoản không có vai trò hợp lệ."
+        },
+        {
+          "action": "Quan sát trang sau khi bấm Đăng nhập.",
+          "expected": "Không mở Dashboard Admin và không mở Dashboard Staff."
+        }
+      ],
+      "expected_result": "Hệ thống không chuyển tới Dashboard Admin hay Dashboard Staff. [CẦN XÁC NHẬN] Kết quả xác thực và thông báo hiển thị cho tài khoản không có vai trò hợp lệ.",
+      "source_refs": ["§LOGIN.2-p1", "§LOGIN.3.1-p4"]
+    }
+  ],
+  "not_applicable": [
+    {
+      "type": "boundary",
+      "reason": "Các BR của REQ-LOGIN-010 (BR-LOGIN-010-1, BR-LOGIN-010-2) không chứa giới hạn số, độ dài hay thời gian nào. Các giới hạn về mật khẩu và số lần nhập sai thuộc REQ-LOGIN-002 và REQ-LOGIN-008, không thuộc phạm vi requirement này."
+    }
+  ]
+}

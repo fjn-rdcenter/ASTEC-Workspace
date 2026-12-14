@@ -1,0 +1,397 @@
+{
+  "findings": [
+    {
+      "id": "",
+      "kind": "ambiguous",
+      "severity": "major",
+      "req_id": "REQ-BOOKING-006",
+      "tc_ids": [
+        "TC-BOOKING-001-01",
+        "TC-BOOKING-001-17",
+        "TC-BOOKING-002-01",
+        "TC-BOOKING-002-12",
+        "TC-BOOKING-002-13",
+        "TC-BOOKING-002-16",
+        "TC-BOOKING-003-01",
+        "TC-BOOKING-003-05",
+        "TC-BOOKING-003-06",
+        "TC-BOOKING-004-10",
+        "TC-BOOKING-004-13",
+        "TC-BOOKING-005-01",
+        "TC-BOOKING-005-04",
+        "TC-BOOKING-005-06",
+        "TC-BOOKING-006-01",
+        "TC-BOOKING-007-01",
+        "TC-BOOKING-007-02",
+        "TC-BOOKING-007-04"
+      ],
+      "detail": "Nhiều case dùng chung một SĐT (0912345678) và cùng một ngày hẹn (2026-12-12, 2026-12-15, 2026-12-18, 2026-12-20). Theo BR-BOOKING-006-1, mỗi số điện thoại chỉ được đặt tối đa 3 lịch cho cùng một ngày, nên lịch thứ 4 bị từ chối. Tuy nhiên các case 001-01, 001-17, 002-01, 002-12, 002-13, 002-16, 003-01, 003-05, 003-06, 005-01, 005-04, 005-06, 007-01, 007-04 đều kỳ vọng đặt lịch hoặc gửi form thành công trên cùng cặp SĐT và ngày, không tính đến số lịch đã tạo bởi các case khác. Khi chạy chung, các case sau lần đặt thứ 3 sẽ sai kỳ vọng (fail giả). Các precondition cũng mâu thuẫn: 004-10 và 004-12 yêu cầu 'chưa có lịch cho 0912345678 ngày 2026-12-20', trong khi 004-13 yêu cầu 'đã có 3 lịch' cho đúng ngày đó; 007-01 và 007-04 yêu cầu 'chưa có lịch ngày 2026-12-12', trong khi 007-02 yêu cầu 3 lịch ngày đó; 006-01 yêu cầu 'chưa có lịch ngày 2026-12-15' nhưng 005-01 và 005-06 đã đặt cho cùng SĐT và ngày đó. Kết quả vì vậy phụ thuộc thứ tự chạy, không được ghi trong spec hay case.",
+      "suggestion": "Gán SĐT và ngày hẹn riêng cho từng case (ví dụ mỗi nhóm một dải SĐT và ngày khác nhau), hoặc thêm bước dọn dữ liệu (hủy các lịch test) trước mỗi case. Ghi số lịch hiện có của cặp SĐT + ngày hẹn vào precondition. Sửa 004-13 dùng SĐT hoặc ngày khác để không mâu thuẫn với 004-10 và 004-12. Nếu chuỗi 006-01 đến 006-04 bắt buộc chạy tuần tự, ghi rõ thứ tự chạy và phụ thuộc vào case trước trong precondition.",
+      "source_refs": [
+        "§BOOKING.1.2-p1",
+        "§BOOKING.1.1-p2"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-BOOKING-003",
+      "tc_ids": [
+        "TC-BOOKING-001-02",
+        "TC-BOOKING-002-02",
+        "TC-BOOKING-003-02",
+        "TC-BOOKING-001-03",
+        "TC-BOOKING-002-05",
+        "TC-BOOKING-003-03"
+      ],
+      "detail": "Cùng lớp tương đương được kiểm lặp ở ba requirement: họ tên để trống (001-02, 002-02, 003-02) và họ tên chỉ có khoảng trắng (001-03, 002-05, 003-03). Các case có cùng dữ liệu và cùng kỳ vọng (từ chối, hiển thị lỗi tại trường họ tên). Chỉ 002-02 có thêm mục tiêu kiểm form nhập đủ ba trường (AC-BOOKING-002-1), phần đó không cần lặp lại ở 001 và 003.",
+      "suggestion": "Giữ 003-02 và 003-03 làm bộ chính của BR-BOOKING-003-1. Xóa 001-02, 001-03 và 002-05; với 002-02 chỉ giữ phần kiểm form đủ ba trường và bỏ phần kiểm họ tên để trống.",
+      "source_refs": [
+        "§BOOKING.1.1-p1"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-BOOKING-003",
+      "tc_ids": [
+        "TC-BOOKING-001-08",
+        "TC-BOOKING-002-11",
+        "TC-BOOKING-003-04",
+        "TC-BOOKING-001-09",
+        "TC-BOOKING-002-12",
+        "TC-BOOKING-003-05",
+        "TC-BOOKING-001-10",
+        "TC-BOOKING-002-13",
+        "TC-BOOKING-003-06",
+        "TC-BOOKING-001-11",
+        "TC-BOOKING-002-14",
+        "TC-BOOKING-003-07"
+      ],
+      "detail": "Bốn giá trị biên của họ tên (1, 2, 50, 51 ký tự) được kiểm ba lần: REQ-001 (001-08 đến 001-11), REQ-002 (002-11 đến 002-14), REQ-003 (003-04 đến 003-07). Cùng dữ liệu, cùng kỳ vọng, cùng BR-BOOKING-003-2.",
+      "suggestion": "Giữ bộ BVA 003-04 đến 003-07 làm bộ chính. Xóa 001-08, 001-10, 001-11, 002-11, 002-13 và 002-14, hoặc gỡ phần kiểm độ dài họ tên khỏi các case này. Giữ 001-09 nếu cần một case đại diện cho luồng đặt lịch thành công với tên biên dưới, và ghi rõ là khác 003-05 ở điểm nào.",
+      "source_refs": [
+        "§BOOKING.1.1-p1"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-BOOKING-004",
+      "tc_ids": [
+        "TC-BOOKING-001-04",
+        "TC-BOOKING-002-03",
+        "TC-BOOKING-004-02",
+        "TC-BOOKING-001-05",
+        "TC-BOOKING-002-06",
+        "TC-BOOKING-004-08",
+        "TC-BOOKING-001-06",
+        "TC-BOOKING-002-07",
+        "TC-BOOKING-004-04"
+      ],
+      "detail": "Ba lớp không hợp lệ của số điện thoại được kiểm lặp ở REQ-001, REQ-002 và REQ-004: để trống (001-04, 002-03, 004-02), chứa chữ cái (001-05, 002-06, 004-08), 10 chữ số nhưng không bắt đầu bằng 0 (001-06, 002-07, 004-04). Cùng dữ liệu và cùng kỳ vọng.",
+      "suggestion": "Giữ bộ ở REQ-BOOKING-004 (004-02, 004-04, 004-08) làm chính. Xóa 001-04, 001-05, 001-06, 002-03, 002-06 và 002-07, hoặc gỡ phần kiểm SĐT khỏi các case này.",
+      "source_refs": [
+        "§BOOKING.1.1-p2"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-BOOKING-004",
+      "tc_ids": [
+        "TC-BOOKING-001-12",
+        "TC-BOOKING-002-15",
+        "TC-BOOKING-004-05",
+        "TC-BOOKING-001-13",
+        "TC-BOOKING-002-16",
+        "TC-BOOKING-004-01",
+        "TC-BOOKING-004-06",
+        "TC-BOOKING-001-14",
+        "TC-BOOKING-002-17",
+        "TC-BOOKING-004-07"
+      ],
+      "detail": "Các biên độ dài của số điện thoại (9, 10, 11 chữ số) được kiểm ở REQ-001, REQ-002 và REQ-004 với cùng dữ liệu và kỳ vọng. 002-16 và 004-01 đều dùng cùng SĐT 0912345678 hợp lệ; 001-13 và 004-06 đều dùng 0123456789.",
+      "suggestion": "Giữ 004-05, 004-06 và 004-07 làm bộ BVA chính của BR-BOOKING-004-2. Xóa 001-12, 001-13, 001-14, 002-15, 002-16 và 002-17 hoặc gỡ phần kiểm SĐT khỏi các case này. Giữ một trong hai case 002-16 và 004-01 nếu cần một case happy path cho SĐT.",
+      "source_refs": [
+        "§BOOKING.1.1-p2"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-BOOKING-005",
+      "tc_ids": [
+        "TC-BOOKING-001-15",
+        "TC-BOOKING-002-10",
+        "TC-BOOKING-005-03",
+        "TC-BOOKING-001-16",
+        "TC-BOOKING-002-09",
+        "TC-BOOKING-005-02",
+        "TC-BOOKING-001-07",
+        "TC-BOOKING-002-04",
+        "TC-BOOKING-002-22",
+        "TC-BOOKING-005-05"
+      ],
+      "detail": "Biên ngày hẹn bị kiểm lặp: hôm nay (001-15, 002-10, 005-03), hôm qua (001-16, 002-09, 005-02), ngày trống (001-07, 002-04), và ngày quá khứ gửi trực tiếp qua API (002-22, 005-05). Các case cùng lớp tương đương và cùng kỳ vọng; 001-07 và 002-04 đều chỉ có [CẦN XÁC NHẬN] về việc ngày trống có bắt buộc hay không (Q-BOOKING-003 hoặc chưa nêu).",
+      "suggestion": "Giữ 005-02 và 005-03 làm bộ chính cho hôm qua và hôm nay (BR-BOOKING-005-1), giữ 005-05 cho API. Xóa 001-15, 001-16, 002-09, 002-10 và 002-22, hoặc gỡ phần kiểm ngày khỏi các case này. Gộp 001-07 và 002-04 thành một case ngày trống, ghi [CẦN XÁC NHẬN] một lần.",
+      "source_refs": [
+        "§BOOKING.1.1-p3"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-BOOKING-001",
+      "tc_ids": [
+        "TC-BOOKING-001-17",
+        "TC-BOOKING-002-18",
+        "TC-BOOKING-003-10",
+        "TC-BOOKING-004-10",
+        "TC-BOOKING-005-06"
+      ],
+      "detail": "Năm case cùng kiểm 'vai trò Khách hàng được phép đặt lịch qua trang web' ở REQ-001 đến REQ-005, với cùng vai trò và cùng luồng đặt lịch. Phần kiểm danh sách lịch của chính khách trong 004-10 thuộc REQ-BOOKING-008 và đã có 008-01.",
+      "suggestion": "Giữ 001-17 làm case phân quyền chính cho đặt lịch. Xóa 002-18, 003-10 và 005-06. Với 004-10, bỏ phần kiểm danh sách lịch của khách và giữ case đặt lịch thành công nếu cần.",
+      "source_refs": [
+        "§BOOKING.1-p1",
+        "§BOOKING.1.1-p1"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-BOOKING-001",
+      "tc_ids": [
+        "TC-BOOKING-001-18",
+        "TC-BOOKING-002-19",
+        "TC-BOOKING-003-11",
+        "TC-BOOKING-004-11",
+        "TC-BOOKING-001-19",
+        "TC-BOOKING-002-20",
+        "TC-BOOKING-004-12"
+      ],
+      "detail": "Lỗi 'mất kết nối khi đang lưu đặt lịch' lặp ở REQ-001 (001-18), REQ-002 (002-19), REQ-003 (003-11) và REQ-004 (004-11). Lỗi 'bấm đặt lịch hai lần liên tiếp' lặp ở 001-19, 002-20 và 004-12. Tất cả đều kỳ vọng [CẦN XÁC NHẬN] cùng một điểm chưa được spec nêu, nên không cho thêm thông tin mới.",
+      "suggestion": "Giữ 001-18 (mất mạng) và 001-19 (bấm hai lần) làm bộ chính cho luồng đặt lịch. Xóa 002-19, 003-11, 004-11, 002-20 và 004-12, hoặc đổi chúng thành điều kiện khác có kết quả khác biệt và được spec hỗ trợ.",
+      "source_refs": [
+        "§BOOKING.1.1-p1",
+        "§BOOKING.1.1-p2"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-BOOKING-006",
+      "tc_ids": [
+        "TC-BOOKING-004-13",
+        "TC-BOOKING-006-04",
+        "TC-BOOKING-006-09"
+      ],
+      "detail": "Việc lịch thứ 4 bị từ chối và hiển thị thông báo 'Bạn đã đạt giới hạn lịch hẹn trong ngày' được kiểm ở 006-04, 006-09 và 004-13. 004-13 không kiểm gì mới so với 006-04 và 006-09; thêm phần SĐT đúng định dạng không thay đổi kết quả kiểm tra.",
+      "suggestion": "Xóa TC-BOOKING-004-13, vì 006-04 và 006-09 đã phủ đầy đủ AC-BOOKING-006-1 và AC-BOOKING-006-2. Nếu cần giữ case, đổi thành một kiểm tra khác biệt (ví dụ SĐT khác có 0 lịch vẫn đặt được).",
+      "source_refs": [
+        "§BOOKING.1.2-p1"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-BOOKING-011",
+      "tc_ids": [
+        "TC-BOOKING-010-03",
+        "TC-BOOKING-011-03",
+        "TC-BOOKING-010-04",
+        "TC-BOOKING-011-04",
+        "TC-BOOKING-010-01",
+        "TC-BOOKING-011-05",
+        "TC-BOOKING-011-01"
+      ],
+      "detail": "Hai nhóm trùng. (a) Chặn lễ tân hủy lịch đã xác nhận qua giao diện (010-03 và 011-03) và qua API (010-04 và 011-04), cùng BR-BOOKING-011-1; 010-03 và 010-04 không khai báo covers nên không liên kết với BR/AC nào. (b) Lễ tân xem lịch của khách khác (010-01, 011-05) thuộc AC-BOOKING-010-1; 011-01 cũng kiểm lễ tân xem lịch đã xác nhận, nhưng được đặt ở REQ-011 với covers rỗng.",
+      "suggestion": "Giữ 011-03 và 011-04 (đã khai báo BR-BOOKING-011-1 và AC-BOOKING-011-1) và xóa 010-03 và 010-04. Gộp 011-01 và 011-05 vào 010-01 hoặc chuyển về REQ-BOOKING-010, tránh có hai bộ kiểm xem lịch.",
+      "source_refs": [
+        "§BOOKING.2-p1"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-BOOKING-001",
+      "tc_ids": [
+        "TC-BOOKING-001-01",
+        "TC-BOOKING-002-01"
+      ],
+      "detail": "Cùng luồng đặt lịch thành công với đủ ba thông tin hợp lệ: 001-01 (Nguyễn Thị Hương, 2026-12-18) và 002-01 (Nguyễn Văn An, 2026-12-12). Cùng lớp tương đương; 002-01 chỉ thêm bước kiểm form hiển thị đủ ba trường.",
+      "suggestion": "Giữ 001-01 làm luồng chính. Đổi 002-01 thành case chỉ kiểm bước mở form hiển thị đủ ba trường (AC-BOOKING-002-1), bỏ bước đặt lịch thành công để không trùng.",
+      "source_refs": [
+        "§BOOKING.1.1-p1"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "ambiguous",
+      "severity": "minor",
+      "req_id": "REQ-BOOKING-001",
+      "tc_ids": [
+        "TC-BOOKING-001-01",
+        "TC-BOOKING-002-01"
+      ],
+      "detail": "Ngày hẹn được ghi cố định là 2026-12-18 nhưng mô tả là 'hôm nay + 7 ngày' (001-01), còn 2026-12-12 được ghi là 'ngày mai so với 2026-12-11' (002-01). Mô tả tương đối và ngày cố định mâu thuẫn nhau. Nếu chạy vào ngày khác 2026-12-11, 002-01 sẽ thành ngày quá khứ và case fail vì lý do dữ liệu, không vì logic. Precondition 'Hôm nay là 2026-12-11' chỉ có ở một số case khác, không có ở 001-01 và 002-01.",
+      "suggestion": "Tính ngày hẹn theo ngày chạy ở mọi case (ví dụ 'ngày chạy + 7') hoặc ghi ngày chạy cố định vào precondition của cả bộ REQ-001 và REQ-002.",
+      "source_refs": [
+        "§BOOKING.1.1-p3"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "ambiguous",
+      "severity": "minor",
+      "req_id": "REQ-BOOKING-009",
+      "tc_ids": [
+        "TC-BOOKING-009-04"
+      ],
+      "detail": "Bước 2 ghi 'Khách A thử hủy lịch hẹn BK-B-001 qua giao diện (nếu có thao tác hiển thị)'. Nếu giao diện không có nút hủy cho lịch của người khác, bước này không được thực hiện nhưng case vẫn có thể pass mà không kiểm gì. Điều kiện này làm expected không xác định.",
+      "suggestion": "Tách thành hai nhánh rõ ràng: nếu không có nút hủy thì kiểm 'không có nút hủy cho BK-B-001'; nếu có nút thì kiểm 'bấm hủy bị chặn, thông báo [CẦN XÁC NHẬN]'. Bỏ điều kiện trong ngoặc.",
+      "source_refs": [
+        "§BOOKING.2-p1"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "ambiguous",
+      "severity": "minor",
+      "req_id": "REQ-BOOKING-008",
+      "tc_ids": [
+        "TC-BOOKING-008-07"
+      ],
+      "detail": "Expected 'Không hiển thị dữ liệu lịch hẹn của Khách A hoặc của người khác ở trạng thái không hợp lệ' và expected_result 'không hiển thị dữ liệu không đầy đủ' không đo được: không rõ 'trạng thái không hợp lệ' là danh sách rỗng, danh sách cũ, hay danh sách một phần.",
+      "suggestion": "Viết expected cụ thể, ví dụ: 'màn hình không hiển thị dòng lịch hẹn nào; có thông báo lỗi tải dữ liệu [CẦN XÁC NHẬN nội dung]'.",
+      "source_refs": [
+        "§BOOKING.2-p1"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "ambiguous",
+      "severity": "minor",
+      "req_id": "REQ-BOOKING-004",
+      "tc_ids": [
+        "TC-BOOKING-004-12"
+      ],
+      "detail": "expected_result 'Nếu theo chuẩn nhóm thì chỉ có đúng 1 lịch hẹn' dựa vào một 'chuẩn nhóm' không có trong spec và không được định nghĩa. Vế điều kiện làm kết quả mong đợi không xác định.",
+      "suggestion": "Bỏ vế 'theo chuẩn nhóm'. Ghi '[CẦN XÁC NHẬN] kỳ vọng đề xuất: 1 lịch hẹn; spec chưa nêu', như 002-20 đã làm.",
+      "source_refs": [
+        "§BOOKING.1.1-p2"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "ambiguous",
+      "severity": "minor",
+      "req_id": "REQ-BOOKING-010",
+      "tc_ids": [
+        "TC-BOOKING-010-03",
+        "TC-BOOKING-010-04"
+      ],
+      "detail": "Precondition 'Có lịch hẹn ở trạng thái đã xác nhận' không có cờ [CẦN XÁC NHẬN], trong khi trạng thái 'đã xác nhận' chưa được spec định nghĩa (Q-BOOKING-008, nêu trong ambiguities của REQ-BOOKING-011). Các case 011-03 và 011-04 đã gắn cờ này; hai case REQ-010 thì không.",
+      "suggestion": "Thêm '[CẦN XÁC NHẬN] cách tạo trạng thái đã xác nhận (Q-BOOKING-008)' vào precondition như 011-03, hoặc gộp hai case này vào REQ-BOOKING-011 theo finding trùng.",
+      "source_refs": [
+        "§BOOKING.2-p1"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "not_traceable",
+      "severity": "minor",
+      "req_id": "REQ-BOOKING-004",
+      "tc_ids": [
+        "TC-BOOKING-004-01"
+      ],
+      "detail": "Bước 2 'Chuyển sang bước tiếp theo của form đặt lịch' và expected 'Form cho phép đi tiếp, không bị chặn bởi trường Số điện thoại' giả định form có nhiều bước. §BOOKING.1.1 chỉ mô tả một form có ba trường (họ tên, số điện thoại, ngày hẹn), không nêu bước tiếp theo.",
+      "suggestion": "Bỏ bước 2 và thay bằng 'Bấm nút đặt lịch và kiểm không có lỗi tại ô Số điện thoại', đúng với expected của 004-06.",
+      "source_refs": [
+        "§BOOKING.1.1-p2"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "not_traceable",
+      "severity": "minor",
+      "req_id": "REQ-BOOKING-008",
+      "tc_ids": [
+        "TC-BOOKING-008-06"
+      ],
+      "detail": "Case giả định có 'ô tìm lịch hẹn' và nút tìm; spec không nêu chức năng tìm kiếm. Case kiểm mã không tồn tại, không kiểm việc khách xem lịch của người khác, nhưng covers vẫn khai báo AC-BOOKING-008-2 ('không xem được lịch hẹn của người khác'). Covers vì vậy không đúng với nội dung kiểm tra.",
+      "suggestion": "Bỏ AC-BOOKING-008-2 khỏi covers. Nếu giữ case, ghi chức năng tìm kiếm là [CẦN XÁC NHẬN] và tách rõ phạm vi. Hoặc bỏ case, vì việc khách xem lịch của người khác đã có 008-02 và 008-03.",
+      "source_refs": [
+        "§BOOKING.2-p1"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "not_traceable",
+      "severity": "minor",
+      "req_id": "REQ-BOOKING-011",
+      "tc_ids": [
+        "TC-BOOKING-011-02"
+      ],
+      "detail": "source_refs gồm §BOOKING.1.2-p2 (gửi tin nhắn xác nhận), không liên quan đến việc hủy lịch chưa xác nhận. Căn cứ đúng chỉ là §BOOKING.2-p1; việc chưa rõ quy tắc này đã được gắn cờ Q-BOOKING-008 trong expected.",
+      "suggestion": "Bỏ §BOOKING.1.2-p2 khỏi source_refs và giữ §BOOKING.2-p1.",
+      "source_refs": [
+        "§BOOKING.2-p1",
+        "§BOOKING.1.2-p2"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "not_traceable",
+      "severity": "minor",
+      "req_id": "REQ-BOOKING-004",
+      "tc_ids": [
+        "TC-BOOKING-004-13"
+      ],
+      "detail": "covers khai báo AC-BOOKING-004-2 ('SĐT đúng 10 chữ số, bắt đầu bằng 0 thì hợp lệ'), nhưng expected chỉ kiểm lịch thứ 4 bị từ chối và số lịch vẫn là 3. Không có bước nào kiểm SĐT được chấp nhận, nên case không kiểm AC-BOOKING-004-2.",
+      "suggestion": "Bỏ AC-BOOKING-004-2 khỏi covers của 004-13, hoặc thêm bước kiểm ô Số điện thoại không báo lỗi. Xem thêm finding trùng về 004-13.",
+      "source_refs": [
+        "§BOOKING.1.1-p2",
+        "§BOOKING.1.2-p1"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "wrong_expected",
+      "severity": "minor",
+      "req_id": "REQ-BOOKING-009",
+      "tc_ids": [
+        "TC-BOOKING-009-02"
+      ],
+      "detail": "expected_result 'Yêu cầu hủy với mã không tồn tại bị từ chối' không có căn cứ trong spec: §BOOKING.2-p1 chỉ quy định khách hủy được lịch của chính mình, không nêu cách xử lý mã không tồn tại. Vế này không có cờ [CẦN XÁC NHẬN], chỉ phần nội dung thông báo lỗi có cờ. covers rỗng.",
+      "suggestion": "Gắn [CẦN XÁC NHẬN] cho việc từ chối yêu cầu với mã không tồn tại ('spec không nêu cách xử lý mã không hợp lệ'), hoặc bỏ case này.",
+      "source_refs": [
+        "§BOOKING.2-p1"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "other",
+      "severity": "minor",
+      "req_id": "REQ-BOOKING-007",
+      "tc_ids": [
+        "TC-BOOKING-007-01"
+      ],
+      "detail": "Test data ghi 'Họ tên: Nguyễn Văn An (10 ký tự, hợp lệ theo §BOOKING.1.1-p1)'. 'Nguyễn Văn An' có 13 ký tự, không phải 10. Kết luận hợp lệ (2 đến 50 ký tự) vẫn đúng, nhưng mô tả dữ liệu sai.",
+      "suggestion": "Sửa mô tả thành '(13 ký tự, nằm trong khoảng 2 đến 50)'.",
+      "source_refs": [
+        "§BOOKING.1.1-p1"
+      ]
+    }
+  ]
+}

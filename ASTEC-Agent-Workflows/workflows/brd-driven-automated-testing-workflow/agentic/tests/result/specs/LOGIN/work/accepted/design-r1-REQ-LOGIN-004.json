@@ -1,0 +1,367 @@
+{
+  "req_id": "REQ-LOGIN-004",
+  "test_cases": [
+    {
+      "id": "TC-LOGIN-004-01",
+      "title": "Đăng nhập thành công với email đúng định dạng và mật khẩu hợp lệ (Admin)",
+      "req_ids": [
+        "REQ-LOGIN-004"
+      ],
+      "covers": [
+        "BR-LOGIN-004-1"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "EP - lớp hợp lệ",
+      "preconditions": [
+        "Có tài khoản Admin đang hoạt động với email quan.tri@astec.vn và mật khẩu Abcdef12",
+        "Người dùng đang ở màn hình đăng nhập"
+      ],
+      "test_data": [
+        "Email: quan.tri@astec.vn",
+        "Mật khẩu: Abcdef12"
+      ],
+      "steps": [
+        {
+          "action": "Nhập email quan.tri@astec.vn vào trường email",
+          "expected": "Không hiển thị thông báo lỗi định dạng email"
+        },
+        {
+          "action": "Nhập mật khẩu Abcdef12 và bấm Đăng nhập",
+          "expected": ""
+        }
+      ],
+      "expected_result": "Hệ thống chấp nhận định dạng email và đăng nhập thành công, chuyển tới Dashboard tương ứng vai trò Admin.",
+      "source_refs": [
+        "§LOGIN.3.1-p1",
+        "§LOGIN.3.1-p4"
+      ]
+    },
+    {
+      "id": "TC-LOGIN-004-02",
+      "title": "Không đăng nhập được khi email thiếu ký tự @",
+      "req_ids": [
+        "REQ-LOGIN-004"
+      ],
+      "covers": [
+        "BR-LOGIN-004-1",
+        "AC-LOGIN-004-1"
+      ],
+      "type": "negative",
+      "priority": "high",
+      "technique": "EP - lớp không hợp lệ (thiếu @)",
+      "preconditions": [
+        "Người dùng đang ở màn hình đăng nhập"
+      ],
+      "test_data": [
+        "Email: quantri.astec.vn",
+        "Mật khẩu: Abcdef12"
+      ],
+      "steps": [
+        {
+          "action": "Nhập email quantri.astec.vn vào trường email",
+          "expected": ""
+        },
+        {
+          "action": "Nhập mật khẩu Abcdef12 và bấm Đăng nhập",
+          "expected": "[CẦN XÁC NHẬN] Nội dung và vị trí thông báo lỗi định dạng email (Q-LOGIN-001)"
+        }
+      ],
+      "expected_result": "Đăng nhập không hoàn tất: hệ thống không chuyển tới Dashboard. [CẦN XÁC NHẬN] Nội dung và cách hiển thị thông báo lỗi định dạng email (Q-LOGIN-001).",
+      "source_refs": [
+        "§LOGIN.3.1-p1"
+      ]
+    },
+    {
+      "id": "TC-LOGIN-004-03",
+      "title": "Không đăng nhập được khi email thiếu phần tên trước ký tự @",
+      "req_ids": [
+        "REQ-LOGIN-004"
+      ],
+      "covers": [
+        "BR-LOGIN-004-1",
+        "AC-LOGIN-004-1"
+      ],
+      "type": "negative",
+      "priority": "medium",
+      "technique": "EP - lớp không hợp lệ (thiếu phần local-part)",
+      "preconditions": [
+        "Người dùng đang ở màn hình đăng nhập"
+      ],
+      "test_data": [
+        "Email: @astec.vn",
+        "Mật khẩu: Abcdef12"
+      ],
+      "steps": [
+        {
+          "action": "Nhập email @astec.vn vào trường email",
+          "expected": ""
+        },
+        {
+          "action": "Nhập mật khẩu Abcdef12 và bấm Đăng nhập",
+          "expected": "[CẦN XÁC NHẬN] Nội dung và vị trí thông báo lỗi định dạng email (Q-LOGIN-001)"
+        }
+      ],
+      "expected_result": "Đăng nhập không hoàn tất: hệ thống không chuyển tới Dashboard. [CẦN XÁC NHẬN] Nội dung thông báo lỗi định dạng email (Q-LOGIN-001).",
+      "source_refs": [
+        "§LOGIN.3.1-p1"
+      ]
+    },
+    {
+      "id": "TC-LOGIN-004-04",
+      "title": "Không đăng nhập được khi email chứa khoảng trắng ở giữa",
+      "req_ids": [
+        "REQ-LOGIN-004"
+      ],
+      "covers": [
+        "BR-LOGIN-004-1",
+        "AC-LOGIN-004-1"
+      ],
+      "type": "negative",
+      "priority": "medium",
+      "technique": "EP - lớp không hợp lệ (ký tự trắng trong email)",
+      "preconditions": [
+        "Người dùng đang ở màn hình đăng nhập"
+      ],
+      "test_data": [
+        "Email: quan tri@astec.vn",
+        "Mật khẩu: Abcdef12"
+      ],
+      "steps": [
+        {
+          "action": "Nhập email quan tri@astec.vn vào trường email",
+          "expected": ""
+        },
+        {
+          "action": "Nhập mật khẩu Abcdef12 và bấm Đăng nhập",
+          "expected": "[CẦN XÁC NHẬN] Nội dung và vị trí thông báo lỗi định dạng email (Q-LOGIN-001)"
+        }
+      ],
+      "expected_result": "Đăng nhập không hoàn tất: hệ thống không chuyển tới Dashboard. [CẦN XÁC NHẬN] Nội dung thông báo lỗi định dạng email (Q-LOGIN-001).",
+      "source_refs": [
+        "§LOGIN.3.1-p1"
+      ]
+    },
+    {
+      "id": "TC-LOGIN-004-05",
+      "title": "Không đăng nhập được khi email chỉ gồm khoảng trắng",
+      "req_ids": [
+        "REQ-LOGIN-004"
+      ],
+      "covers": [
+        "BR-LOGIN-004-1",
+        "AC-LOGIN-004-1"
+      ],
+      "type": "negative",
+      "priority": "medium",
+      "technique": "Error guessing - chuỗi chỉ có khoảng trắng",
+      "preconditions": [
+        "Người dùng đang ở màn hình đăng nhập"
+      ],
+      "test_data": [
+        "Email: 3 ký tự khoảng trắng (\"   \")",
+        "Mật khẩu: Abcdef12"
+      ],
+      "steps": [
+        {
+          "action": "Nhập 3 ký tự khoảng trắng vào trường email",
+          "expected": ""
+        },
+        {
+          "action": "Nhập mật khẩu Abcdef12 và bấm Đăng nhập",
+          "expected": "[CẦN XÁC NHẬN] Loại thông báo lỗi: spec chưa nói chuỗi chỉ có khoảng trắng báo lỗi bắt buộc (REQ-LOGIN-003) hay lỗi định dạng (Q-LOGIN-001)"
+        }
+      ],
+      "expected_result": "Đăng nhập không hoàn tất: hệ thống không chuyển tới Dashboard. [CẦN XÁC NHẬN] Nội dung thông báo lỗi và cách phân loại chuỗi chỉ có khoảng trắng (Q-LOGIN-001, REQ-LOGIN-003).",
+      "source_refs": [
+        "§LOGIN.3.1-p1"
+      ]
+    },
+    {
+      "id": "TC-LOGIN-004-06",
+      "title": "Email có ký tự tiếng Việt có dấu ở phần trước @",
+      "req_ids": [
+        "REQ-LOGIN-004"
+      ],
+      "covers": [
+        "BR-LOGIN-004-1"
+      ],
+      "type": "negative",
+      "priority": "medium",
+      "technique": "Error guessing - Unicode tiếng Việt có dấu",
+      "preconditions": [
+        "Người dùng đang ở màn hình đăng nhập"
+      ],
+      "test_data": [
+        "Email: quản trị@astec.vn",
+        "Mật khẩu: Abcdef12"
+      ],
+      "steps": [
+        {
+          "action": "Nhập email quản trị@astec.vn vào trường email",
+          "expected": ""
+        },
+        {
+          "action": "Nhập mật khẩu Abcdef12 và bấm Đăng nhập",
+          "expected": "[CẦN XÁC NHẬN] Kết quả: email có dấu được chấp nhận hay bị từ chối (Q-LOGIN-002)"
+        }
+      ],
+      "expected_result": "[CẦN XÁC NHẬN] Spec chưa nêu email có ký tự tiếng Việt có dấu có đúng định dạng hay không (Q-LOGIN-002). Nếu bị từ chối: đăng nhập không hoàn tất và không chuyển tới Dashboard.",
+      "source_refs": [
+        "§LOGIN.3.1-p1"
+      ]
+    },
+    {
+      "id": "TC-LOGIN-004-07",
+      "title": "Vai trò Staff đăng nhập thành công với email đúng định dạng",
+      "req_ids": [
+        "REQ-LOGIN-004"
+      ],
+      "covers": [
+        "BR-LOGIN-004-1"
+      ],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Phân quyền - vai trò được phép",
+      "preconditions": [
+        "Có tài khoản Staff đang hoạt động với email staff.test@astec.vn và mật khẩu Abcdef12",
+        "Người dùng đang ở màn hình đăng nhập"
+      ],
+      "test_data": [
+        "Email: staff.test@astec.vn",
+        "Mật khẩu: Abcdef12"
+      ],
+      "steps": [
+        {
+          "action": "Nhập email staff.test@astec.vn vào trường email",
+          "expected": "Không hiển thị thông báo lỗi định dạng email"
+        },
+        {
+          "action": "Nhập mật khẩu Abcdef12 và bấm Đăng nhập",
+          "expected": ""
+        }
+      ],
+      "expected_result": "Hệ thống chấp nhận định dạng email và đăng nhập thành công, chuyển tới Dashboard tương ứng vai trò Staff.",
+      "source_refs": [
+        "§LOGIN.2-p1",
+        "§LOGIN.3.1-p1",
+        "§LOGIN.3.1-p4"
+      ]
+    },
+    {
+      "id": "TC-LOGIN-004-08",
+      "title": "Vai trò Staff bị chặn đăng nhập khi email thiếu ký tự @",
+      "req_ids": [
+        "REQ-LOGIN-004"
+      ],
+      "covers": [
+        "BR-LOGIN-004-1",
+        "AC-LOGIN-004-1"
+      ],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Phân quyền - vai trò bị chặn bởi kiểm tra định dạng (thiếu @)",
+      "preconditions": [
+        "Có tài khoản Staff đang hoạt động với email staff.test@astec.vn và mật khẩu Abcdef12",
+        "Người dùng đang ở màn hình đăng nhập"
+      ],
+      "test_data": [
+        "Email: staff.testastec.vn",
+        "Mật khẩu: Abcdef12"
+      ],
+      "steps": [
+        {
+          "action": "Nhập email staff.testastec.vn vào trường email",
+          "expected": ""
+        },
+        {
+          "action": "Nhập mật khẩu Abcdef12 và bấm Đăng nhập",
+          "expected": "[CẦN XÁC NHẬN] Nội dung và vị trí thông báo lỗi định dạng email (Q-LOGIN-001)"
+        }
+      ],
+      "expected_result": "Đăng nhập không hoàn tất: tài khoản Staff không vào được Dashboard. [CẦN XÁC NHẬN] Nội dung thông báo lỗi định dạng email (Q-LOGIN-001).",
+      "source_refs": [
+        "§LOGIN.2-p1",
+        "§LOGIN.3.1-p1"
+      ]
+    },
+    {
+      "id": "TC-LOGIN-004-09",
+      "title": "Bấm Đăng nhập hai lần liên tiếp khi email sai định dạng không tạo đăng nhập",
+      "req_ids": [
+        "REQ-LOGIN-004"
+      ],
+      "covers": [
+        "AC-LOGIN-004-1"
+      ],
+      "type": "exception",
+      "priority": "high",
+      "technique": "Error guessing - thao tác lặp (double-click submit)",
+      "preconditions": [
+        "Người dùng đang ở màn hình đăng nhập"
+      ],
+      "test_data": [
+        "Email: quantri.astec.vn",
+        "Mật khẩu: Abcdef12"
+      ],
+      "steps": [
+        {
+          "action": "Nhập email quantri.astec.vn và mật khẩu Abcdef12",
+          "expected": ""
+        },
+        {
+          "action": "Bấm nhanh hai lần nút Đăng nhập",
+          "expected": "[CẦN XÁC NHẬN] Thông báo lỗi định dạng email (Q-LOGIN-001)"
+        }
+      ],
+      "expected_result": "Cả hai lần bấm đều không tạo đăng nhập thành công; hệ thống không chuyển tới Dashboard và không hiển thị hai lần đăng nhập thành công. [CẦN XÁC NHẬN] Nội dung thông báo lỗi (Q-LOGIN-001).",
+      "source_refs": [
+        "§LOGIN.3.1-p1"
+      ]
+    },
+    {
+      "id": "TC-LOGIN-004-10",
+      "title": "Sửa email sai thành đúng định dạng trong cùng phiên thì đăng nhập được",
+      "req_ids": [
+        "REQ-LOGIN-004"
+      ],
+      "covers": [
+        "BR-LOGIN-004-1",
+        "AC-LOGIN-004-1"
+      ],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "State transition - từ trạng thái lỗi sang hợp lệ",
+      "preconditions": [
+        "Có tài khoản Admin đang hoạt động với email quan.tri@astec.vn và mật khẩu Abcdef12",
+        "Người dùng vừa đăng nhập thất bại do email quantri.astec.vn và vẫn ở màn hình đăng nhập"
+      ],
+      "test_data": [
+        "Email sai ban đầu: quantri.astec.vn",
+        "Email đã sửa: quan.tri@astec.vn",
+        "Mật khẩu: Abcdef12"
+      ],
+      "steps": [
+        {
+          "action": "Sửa trường email thành quan.tri@astec.vn",
+          "expected": "Không hiển thị thông báo lỗi định dạng email"
+        },
+        {
+          "action": "Bấm Đăng nhập",
+          "expected": ""
+        }
+      ],
+      "expected_result": "Đăng nhập thành công, chuyển tới Dashboard tương ứng vai trò Admin; email sai trước đó không còn chặn đăng nhập.",
+      "source_refs": [
+        "§LOGIN.3.1-p1",
+        "§LOGIN.3.1-p4"
+      ]
+    }
+  ],
+  "not_applicable": [
+    {
+      "type": "boundary",
+      "reason": "BR-LOGIN-004-1 chỉ quy định đúng định dạng email, không có giới hạn số, độ dài hay thời gian. Độ dài tối đa của email và cấu trúc định dạng chưa được spec định nghĩa (Q-LOGIN-002), nên chưa thể thiết kế case biên. Cần bổ sung khi Q-LOGIN-002 được trả lời."
+    }
+  ]
+}

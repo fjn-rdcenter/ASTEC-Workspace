@@ -1,0 +1,254 @@
+{
+  "findings": [
+    {
+      "id": "",
+      "kind": "missing_coverage",
+      "severity": "major",
+      "req_id": "REQ-LOGIN-002",
+      "tc_ids": [],
+      "detail": "Không có case nào kiểm đăng nhập bằng email đúng định dạng nhưng chưa có tài khoản trong hệ thống, hoặc cặp email-mật khẩu không khớp tài khoản nào. Spec chỉ nêu đăng nhập bằng email và mật khẩu (§LOGIN.3.1-p1) và chuyển Dashboard khi đăng nhập thành công (§LOGIN.3.1-p4). Mọi case hiện tại đều dùng tài khoản tồn tại. REQ-LOGIN-002 không có ambiguity nào về trường hợp này nên không có lý do để bỏ qua.",
+      "suggestion": "Thêm case negative: nhập email đúng định dạng chưa đăng ký kèm mật khẩu đạt quy tắc, bấm Đăng nhập; expected là không đăng nhập được và không chuyển tới Dashboard. Nội dung thông báo để [CẦN XÁC NHẬN]. Nếu spec chưa nói thông báo có phân biệt sai email với sai mật khẩu hay không, bổ sung câu hỏi mở vào ambiguities của REQ-LOGIN-002.",
+      "source_refs": ["§LOGIN.3.1-p1", "§LOGIN.3.1-p4"]
+    },
+    {
+      "id": "",
+      "kind": "ambiguous",
+      "severity": "major",
+      "req_id": "REQ-LOGIN-005",
+      "tc_ids": ["TC-LOGIN-005-02", "TC-LOGIN-005-07"],
+      "detail": "Hai case khẳng định mật khẩu 7 ký tự và 33 ký tự 'không được chấp nhận' và đăng nhập không thành công, như thể quy tắc độ dài luôn áp dụng tại màn hình đăng nhập. Spec không nói điều này (§LOGIN.3.1-p2 nằm trong mục Đăng nhập nhưng không nói rõ áp dụng khi đăng nhập hay khi tạo/đổi mật khẩu), và REQ-LOGIN-005 đã ghi nhận đây là điểm mơ hồ. Các case khác dùng cùng quy tắc (ví dụ TC-LOGIN-007-02) có ghi chú giả định trong preconditions, còn hai case này thì không.",
+      "suggestion": "Thêm vào preconditions của TC-LOGIN-005-02 và TC-LOGIN-005-07 dòng '[CẦN XÁC NHẬN] Q-005: spec chưa nói quy tắc độ dài có áp dụng khi đăng nhập không; case giả định có áp dụng', giống cách ghi ở TC-LOGIN-007-02. Hoặc đổi expected thành hai nhánh rõ ràng.",
+      "source_refs": ["§LOGIN.3.1-p2", "§LOGIN.3.1-p3"]
+    },
+    {
+      "id": "",
+      "kind": "wrong_expected",
+      "severity": "major",
+      "req_id": "REQ-LOGIN-004",
+      "tc_ids": ["TC-LOGIN-004-08"],
+      "detail": "Email 'staff.test@astec' (thiếu phần miền cấp cao) được kỳ vọng bị từ chối với kết quả 'Đăng nhập không hoàn tất' không có tiền tố [CẦN XÁC NHẬN]. Spec không định nghĩa định dạng email hợp lệ (REQ-LOGIN-004 ghi nhận điểm mơ hồ Q-002), nên việc email này có hợp lệ hay không chưa được xác định. Kỳ vọng từ chối là tự suy ra, không có trong spec.",
+      "suggestion": "Thêm tiền tố [CẦN XÁC NHẬN] phụ thuộc Q-002 vào expected_result, hoặc đổi sang input sai định dạng rõ ràng đã có sẵn ở TC-LOGIN-004-02 (thiếu @) hoặc TC-LOGIN-004-04 (có khoảng trắng) để case không phụ thuộc vào quyết định còn mở.",
+      "source_refs": ["§LOGIN.3.1-p1"]
+    },
+    {
+      "id": "",
+      "kind": "ambiguous",
+      "severity": "major",
+      "req_id": "REQ-LOGIN-009",
+      "tc_ids": ["TC-LOGIN-009-03", "TC-LOGIN-009-04", "TC-LOGIN-009-12"],
+      "detail": "Ở các bước kiểm tra thời điểm 15 phút và khởi động lại, expected chỉ là 'Ghi nhận kết quả thực tế' hoặc tương đương, không có tiêu chí đạt/không đạt. Case không thể thất bại, nên không bắt được lỗi ở đúng biên thời gian khóa (BR-LOGIN-009-1), là phần quan trọng nhất của REQ-LOGIN-009. TC-LOGIN-009-03 và 009-04 là các case biên của chính BR này.",
+      "suggestion": "Viết expected theo hai nhánh có tiêu chí rõ, như TC-LOGIN-008-04 đã làm: nếu spec xác nhận tài khoản hết khóa đúng mốc 15 phút thì đăng nhập được (hoặc bị chặn); nhánh chưa xác nhận giữ [CẦN XÁC NHẬN] và gắn Q-LOGIN-007a/007c. Với TC-LOGIN-009-12, ghi rõ kỳ vọng theo hai nhánh giữ khóa hoặc không giữ khóa qua khởi động lại.",
+      "source_refs": ["§LOGIN.3.1-p3"]
+    },
+    {
+      "id": "",
+      "kind": "not_traceable",
+      "severity": "major",
+      "req_id": "REQ-LOGIN-013",
+      "tc_ids": ["TC-LOGIN-013-06"],
+      "detail": "Case khẳng định 'Phiên hết hạn; hệ thống không còn xác thực phiên cũ' như kết quả đã biết, nhưng spec không có quy định nào về thời gian hết hạn phiên hay hành vi khi phiên hết hạn (§LOGIN không có mục nào về việc này). Precondition ghi [CẦN XÁC NHẬN] thời gian hết hạn, còn expected của bước 1 thì không có ghi chú. Đây là giả định về một tính năng chưa có trong spec.",
+      "suggestion": "Đưa việc phiên hết hạn vào ambiguities hoặc một câu hỏi mở riêng, rồi đánh dấu toàn bộ expected là [CẦN XÁC NHẬN]. Hoặc chuyển trường hợp này sang not_applicable kèm lý do 'spec không có quy định về hết hạn phiên'. Bỏ kỳ vọng 'Phiên hết hạn' khỏi bước 1 nếu giữ case.",
+      "source_refs": ["§LOGIN.3.2-p1"]
+    },
+    {
+      "id": "",
+      "kind": "missing_coverage",
+      "severity": "minor",
+      "req_id": "REQ-LOGIN-006",
+      "tc_ids": [],
+      "detail": "not_applicable (type authorization) của REQ-LOGIN-006 viện dẫn lý do 'quy tắc chữ hoa không gắn với vai trò cụ thể'. Cách xử lý này không nhất quán với REQ-LOGIN-003 (TC-LOGIN-003-04 và 003-05 kiểm cho cả Admin và Staff) và REQ-LOGIN-007 (TC-LOGIN-007-06 và 007-07). Quy tắc mật khẩu §LOGIN.3.1-p2 nằm trong mục Đăng nhập, áp dụng cho mọi người dùng đăng nhập, nên việc không kiểm theo vai trò là khoảng trống.",
+      "suggestion": "Thêm một case cho Admin và một case cho Staff với mật khẩu không có chữ hoa (ví dụ abcdefg1), kỳ vọng bị từ chối; hoặc viết lại lý do not_applicable theo cùng cách như REQ-LOGIN-003, tức quy tắc áp dụng đồng nhất cho mọi vai trò nên chỉ kiểm bằng một vai trò.",
+      "source_refs": ["§LOGIN.3.1-p2", "§LOGIN.2-p1"]
+    },
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-LOGIN-010",
+      "tc_ids": ["TC-LOGIN-002-02", "TC-LOGIN-003-01", "TC-LOGIN-004-01", "TC-LOGIN-010-01"],
+      "detail": "Bốn case cùng kiểm một lớp tương đương: Admin đăng nhập hợp lệ rồi được chuyển tới Dashboard Admin. TC-LOGIN-010-01 là case chuyên cho REQ-LOGIN-010, còn ba case kia cũng có bước này và covers BR-LOGIN-010-x hoặc AC-LOGIN-010-1.",
+      "suggestion": "Giữ TC-LOGIN-010-01 làm case chuẩn cho chuyển hướng Dashboard Admin. Ở TC-LOGIN-002-02, TC-LOGIN-003-01 và TC-LOGIN-004-01, bỏ bước chuyển Dashboard và bỏ covers BR-LOGIN-010-x, chỉ giữ phần kiểm riêng của requirement đó (đăng nhập bằng email, email không rỗng, định dạng email).",
+      "source_refs": ["§LOGIN.3.1-p1", "§LOGIN.3.1-p4", "§LOGIN.2-p1"]
+    },
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-LOGIN-010",
+      "tc_ids": ["TC-LOGIN-002-07", "TC-LOGIN-010-02", "TC-LOGIN-001-03", "TC-LOGIN-004-07"],
+      "detail": "Bốn case cùng kiểm một lớp tương đương: Staff đăng nhập hợp lệ rồi được chuyển tới Dashboard Staff. TC-LOGIN-010-02 là case chuyên cho REQ-LOGIN-010; ba case còn lại cũng có bước này.",
+      "suggestion": "Giữ TC-LOGIN-010-02 làm case chuẩn. Ở TC-LOGIN-002-07, TC-LOGIN-001-03 và TC-LOGIN-004-07, bỏ bước chuyển Dashboard và bỏ các covers liên quan tới chuyển hướng, chỉ giữ phần kiểm riêng của requirement đó.",
+      "source_refs": ["§LOGIN.3.1-p1", "§LOGIN.3.1-p4", "§LOGIN.2-p1"]
+    },
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-LOGIN-001",
+      "tc_ids": ["TC-LOGIN-001-05", "TC-LOGIN-002-08", "TC-LOGIN-010-04", "TC-LOGIN-013-05"],
+      "detail": "Bốn case cùng kiểm một ý: Admin đăng nhập rồi truy cập được trang quản lý tài khoản. Đây là cùng lớp tương đương với các case trong REQ-LOGIN-001, REQ-LOGIN-002, REQ-LOGIN-010 và REQ-LOGIN-013.",
+      "suggestion": "Giữ một case chuẩn (đề xuất TC-LOGIN-001-05, vì đây là REQ sở hữu quyền Admin). Ba case còn lại bỏ hoặc chỉ giữ như bước điều kiện trong case khác. TC-LOGIN-002-08 đang có covers rỗng nên không đóng góp gì cho ma trận phủ.",
+      "source_refs": ["§LOGIN.2-p1", "§LOGIN.3.2-p1"]
+    },
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-LOGIN-013",
+      "tc_ids": ["TC-LOGIN-013-02", "TC-LOGIN-001-06", "TC-LOGIN-002-09", "TC-LOGIN-013-01", "TC-LOGIN-010-05", "TC-LOGIN-009-07", "TC-LOGIN-011-06", "TC-LOGIN-012-07", "TC-LOGIN-008-06", "TC-LOGIN-005-14", "TC-LOGIN-014-11"],
+      "detail": "Có khoảng 11 case cùng kiểm một ý: Staff bị chặn khi truy cập trang quản lý tài khoản qua menu hoặc URL, nằm rải rác trong REQ-001, REQ-002, REQ-005, REQ-008, REQ-009, REQ-010, REQ-011, REQ-012, REQ-013 và REQ-014. Quy tắc thiết kế yêu cầu kiểm truy cập trực tiếp, nhưng không cần lặp ở từng requirement. Một số case như TC-LOGIN-012-07 và TC-LOGIN-011-06 còn kiểm thêm việc mở khóa hoặc khóa, nên có thể giữ phần đó nếu cần.",
+      "suggestion": "Giữ TC-LOGIN-013-02 (truy cập URL) và TC-LOGIN-013-01 (menu) làm case chuẩn. Các case còn lại bỏ bước chặn truy cập, chỉ giữ khi kiểm thêm điều kiện riêng, ví dụ TC-LOGIN-014-11 dưới tải 200 người dùng. Bỏ các covers BR-LOGIN-013-1 và AC-LOGIN-013-1 khỏi case không kiểm chúng.",
+      "source_refs": ["§LOGIN.3.2-p1", "§LOGIN.2-p1"]
+    },
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-LOGIN-001",
+      "tc_ids": ["TC-LOGIN-001-04", "TC-LOGIN-002-10", "TC-LOGIN-005-13", "TC-LOGIN-009-09", "TC-LOGIN-013-03"],
+      "detail": "Năm case cùng kiểm Staff xem được báo cáo. TC-LOGIN-013-03 nằm trong REQ-LOGIN-013 nhưng không kiểm hành vi chặn của REQ-013. TC-LOGIN-009-09 nằm trong REQ-LOGIN-009 không liên quan đến khóa tài khoản. Hai case này có covers rỗng hoặc covers không đúng requirement.",
+      "suggestion": "Giữ TC-LOGIN-001-04 làm case chuẩn cho quyền xem báo cáo. Bỏ TC-LOGIN-013-03 khỏi REQ-LOGIN-013 và TC-LOGIN-009-09 khỏi REQ-LOGIN-009. Giữ TC-LOGIN-005-13 chỉ nếu mục đích là kiểm đăng nhập với mật khẩu có chữ số.",
+      "source_refs": ["§LOGIN.2-p1"]
+    },
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-LOGIN-011",
+      "tc_ids": ["TC-LOGIN-001-01", "TC-LOGIN-011-01", "TC-LOGIN-001-02", "TC-LOGIN-012-01", "TC-LOGIN-001-09", "TC-LOGIN-011-09"],
+      "detail": "Các case khóa và mở khóa Staff thành công bị lặp ở hai requirement. TC-LOGIN-001-01 và TC-LOGIN-011-01 cùng kiểm Admin khóa Staff đang hoạt động. TC-LOGIN-001-02 và TC-LOGIN-012-01 cùng kiểm Admin mở khóa Staff đang bị khóa. TC-LOGIN-001-09 và TC-LOGIN-011-09 cùng kiểm hai Admin khóa đồng thời một Staff.",
+      "suggestion": "Chọn một requirement sở hữu cho từng thao tác: REQ-LOGIN-011 cho khóa, REQ-LOGIN-012 cho mở khóa. Giữ TC-LOGIN-011-01, TC-LOGIN-012-01 và TC-LOGIN-011-09. Bỏ TC-LOGIN-001-01, TC-LOGIN-001-02 và TC-LOGIN-001-09 khỏi REQ-LOGIN-001, hoặc để chúng chỉ kiểm quyền Admin ở mức cao.",
+      "source_refs": ["§LOGIN.3.2-p1", "§LOGIN.2-p1"]
+    },
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-LOGIN-011",
+      "tc_ids": ["TC-LOGIN-011-07", "TC-LOGIN-001-07", "TC-LOGIN-013-04"],
+      "detail": "Ba case cùng kiểm Staff gửi trực tiếp yêu cầu khóa tài khoản Staff khác bị từ chối. Đây là cùng lớp tương đương.",
+      "suggestion": "Giữ TC-LOGIN-011-07 làm case chuẩn. Bỏ TC-LOGIN-001-07 và TC-LOGIN-013-04, hoặc chỉ giữ TC-LOGIN-013-04 nếu muốn kiểm thao tác qua giao diện chứ không qua API.",
+      "source_refs": ["§LOGIN.3.2-p1", "§LOGIN.2-p1"]
+    },
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-LOGIN-009",
+      "tc_ids": ["TC-LOGIN-009-01", "TC-LOGIN-008-09", "TC-LOGIN-011-02"],
+      "detail": "TC-LOGIN-009-01 và TC-LOGIN-008-09 gần như trùng hoàn toàn: tài khoản đang bị khóa, nhập đúng mật khẩu thì không đăng nhập được. TC-LOGIN-011-02 cùng lớp nhưng nguồn khóa là Admin khóa thủ công, nên có thể giữ nếu muốn kiểm nguồn khóa khác.",
+      "suggestion": "Giữ TC-LOGIN-009-01 làm case chuẩn. Bỏ TC-LOGIN-008-09 khỏi REQ-LOGIN-008 vì trùng nội dung. Giữ TC-LOGIN-011-02 chỉ nếu case được ghi rõ là kiểm trạng thái khóa do Admin.",
+      "source_refs": ["§LOGIN.3.1-p3", "§LOGIN.3.2-p1"]
+    },
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-LOGIN-003",
+      "tc_ids": ["TC-LOGIN-002-03", "TC-LOGIN-003-02", "TC-LOGIN-003-04"],
+      "detail": "Ba case cùng kiểm email để trống và đăng nhập không hoàn tất. TC-LOGIN-003-04 gần như trùng TC-LOGIN-003-02 chỉ khác vai trò Admin, và cả hai đều dùng cùng tài khoản admin.qa@example.com. TC-LOGIN-002-03 dùng mật khẩu khác nhưng cùng lớp tương đương.",
+      "suggestion": "Giữ TC-LOGIN-003-02 làm case chuẩn cho email để trống. Giữ TC-LOGIN-003-05 cho vai trò Staff. Bỏ TC-LOGIN-003-04 và TC-LOGIN-002-03, vì các case đó không bổ sung phân vùng mới.",
+      "source_refs": ["§LOGIN.3.1-p1"]
+    },
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-LOGIN-003",
+      "tc_ids": ["TC-LOGIN-003-03", "TC-LOGIN-002-04", "TC-LOGIN-004-05"],
+      "detail": "Ba case cùng kiểm email chỉ có khoảng trắng. Cùng một câu hỏi mở Q-001 được đặt ở ba nơi, và cả ba đều có expected không xác định.",
+      "suggestion": "Giữ TC-LOGIN-003-03 làm case chuẩn cho câu hỏi Q-001, vì đây là requirement sở hữu quy tắc email bắt buộc. Bỏ TC-LOGIN-002-04 và TC-LOGIN-004-05, hoặc ghi chú rằng câu hỏi này đã được kiểm ở REQ-LOGIN-003.",
+      "source_refs": ["§LOGIN.3.1-p1"]
+    },
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-LOGIN-008",
+      "tc_ids": ["TC-LOGIN-008-03", "TC-LOGIN-008-08", "TC-LOGIN-008-07"],
+      "detail": "TC-LOGIN-008-08 có các bước gần như giống hệt TC-LOGIN-008-03, chỉ khác tên vai trò Staff trong mô tả. TC-LOGIN-008-07 là bản Admin của cùng kiểm tra. Quy tắc khóa áp dụng như nhau cho mọi vai trò, nên có thể gộp thành một case có tham số vai trò.",
+      "suggestion": "Giữ TC-LOGIN-008-03 làm case chuẩn. Gộp TC-LOGIN-008-07 và TC-LOGIN-008-08 thành một case có tham số vai trò (Admin hoặc Staff), hoặc bỏ TC-LOGIN-008-08 nếu chỉ giữ một vai trò.",
+      "source_refs": ["§LOGIN.3.1-p3", "§LOGIN.2-p1"]
+    },
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-LOGIN-008",
+      "tc_ids": ["TC-LOGIN-005-11", "TC-LOGIN-006-06", "TC-LOGIN-007-09"],
+      "detail": "Ba case cùng đặt một câu hỏi: lần nhập mật khẩu không đạt quy tắc (độ dài, chữ hoa, chữ số) có được tính là một lần nhập sai để khóa tài khoản hay không. Câu hỏi này thuộc Q-005 và Q-006 nhưng bị lặp ở ba REQ. Spec chưa trả lời nên việc lặp không giúp phát hiện thêm lỗi.",
+      "suggestion": "Giữ một case (đề xuất TC-LOGIN-007-09) để hỏi câu này một lần, với expected [CẦN XÁC NHẬN] rõ ràng. Hai case còn lại bỏ hoặc gộp thành ghi chú trong REQ-LOGIN-005 và REQ-LOGIN-006.",
+      "source_refs": ["§LOGIN.3.1-p2", "§LOGIN.3.1-p3"]
+    },
+    {
+      "id": "",
+      "kind": "ambiguous",
+      "severity": "minor",
+      "req_id": "REQ-LOGIN-006",
+      "tc_ids": ["TC-LOGIN-006-03"],
+      "detail": "Dữ liệu mô tả không khớp chuỗi thực tế. 'abcdefgH1' có 9 ký tự, không phải 8 như ghi trong test_data. Chữ hoa 'H' nằm ở vị trí 8, không ở cuối chuỗi như title và precondition nêu, vì sau H còn chữ số '1'. Kết quả kỳ vọng vẫn đúng với chuỗi thực tế, nhưng mô tả dữ liệu sẽ làm người thực thi hiểu sai.",
+      "suggestion": "Sửa mô tả thành 9 ký tự, chữ hoa 'H' ở vị trí 8, và bỏ cụm 'ở cuối chuỗi' trong title. Nếu muốn kiểm chữ hoa ở cuối chuỗi thì đổi mật khẩu thành chuỗi có H ở vị trí cuối.",
+      "source_refs": ["§LOGIN.3.1-p2"]
+    },
+    {
+      "id": "",
+      "kind": "not_traceable",
+      "severity": "minor",
+      "req_id": "REQ-LOGIN-007",
+      "tc_ids": ["TC-LOGIN-007-08"],
+      "detail": "Bước 2 giả định trang quản lý tài khoản có chức năng đặt mật khẩu cho tài khoản khác bằng giao diện hoặc API. Spec §LOGIN.3.2-p1 chỉ nêu khóa và mở khóa tài khoản Staff, không nêu đặt mật khẩu. covers rỗng nên case này không được tính vào phủ, nhưng nội dung vẫn dựa trên chức năng không có trong spec.",
+      "suggestion": "Thay bước 2 bằng thao tác khóa hoặc mở khóa tài khoản đã có trong spec, hoặc bỏ bước 2 và giữ bước 1 kiểm chặn truy cập trực tiếp. Đồng thời xóa mô tả về đặt mật khẩu trong test_data và expected_result.",
+      "source_refs": ["§LOGIN.3.2-p1", "§LOGIN.2-p1"]
+    },
+    {
+      "id": "",
+      "kind": "not_traceable",
+      "severity": "minor",
+      "req_id": "REQ-LOGIN-007",
+      "tc_ids": ["TC-LOGIN-007-10"],
+      "detail": "covers khai báo BR-LOGIN-007-1 (mật khẩu phải có chữ số) nhưng case thực tế kiểm việc mất kết nối khi gửi mật khẩu đúng quy tắc, không kiểm quy tắc chữ số. Mục tiêu kiểm thực tế thuộc về luồng đăng nhập và mất kết nối (REQ-LOGIN-002, TC-LOGIN-002-11).",
+      "suggestion": "Đổi covers thành BR-LOGIN-002-1 hoặc để rỗng, và đổi req_ids cho phù hợp. Nếu muốn giữ nội dung mất kết nối, trùng với TC-LOGIN-002-11 nên cân nhắc bỏ.",
+      "source_refs": ["§LOGIN.3.1-p2", "§LOGIN.3.1-p4"]
+    },
+    {
+      "id": "",
+      "kind": "not_traceable",
+      "severity": "minor",
+      "req_id": "REQ-LOGIN-009",
+      "tc_ids": ["TC-LOGIN-009-06"],
+      "detail": "covers khai báo AC-LOGIN-009-1 (tài khoản bị khóa không đăng nhập được) nhưng case thực tế kiểm Admin mở khóa tài khoản Staff, tức là hành vi của REQ-LOGIN-012 (AC-LOGIN-012-1). Case không kiểm AC-LOGIN-009-1.",
+      "suggestion": "Đổi covers thành AC-LOGIN-012-1 hoặc bỏ AC-LOGIN-009-1 khỏi covers. Nếu muốn kiểm mở khóa trong lúc khóa 15 phút, đặt case này trong REQ-LOGIN-012 để tránh trùng TC-LOGIN-012-04.",
+      "source_refs": ["§LOGIN.3.2-p1", "§LOGIN.2-p1"]
+    },
+    {
+      "id": "",
+      "kind": "not_traceable",
+      "severity": "minor",
+      "req_id": "REQ-LOGIN-012",
+      "tc_ids": ["TC-LOGIN-012-10"],
+      "detail": "Expected 'Thao tác không được ghi nhận khi phiên đã hết hạn' là khẳng định không có trong spec (§LOGIN.3.2-p1 không nói về hết hạn phiên). Chỉ một phần expected được gắn [CẦN XÁC NHẬN], phần khẳng định vẫn lấy giả định về hết hạn phiên. Cùng vấn đề với TC-LOGIN-013-06.",
+      "suggestion": "Đánh dấu [CẦN XÁC NHẬN] cho toàn bộ phần expected về hết hạn phiên, và gắn vào cùng câu hỏi mở đã dùng cho TC-LOGIN-013-06.",
+      "source_refs": ["§LOGIN.3.2-p1"]
+    },
+    {
+      "id": "",
+      "kind": "ambiguous",
+      "severity": "minor",
+      "req_id": "REQ-LOGIN-014",
+      "tc_ids": ["TC-LOGIN-014-07"],
+      "detail": "Bước 1 expected 'Các phiên không có độ trễ hoàn tất đăng nhập' không rõ ràng và không kiểm được. Expected của kết quả nói 'Hệ thống báo cáo đúng 5 phiên vượt ngưỡng', nhưng spec không yêu cầu hệ thống tự báo cáo thời gian phản hồi (§LOGIN.4-p1). Đây là kết quả của công cụ đo, không phải hành vi nghiệp vụ.",
+      "suggestion": "Viết lại bước 1 expected thành 'Cả 200 yêu cầu được gửi; 5 phiên bị trễ 5 giây theo cấu hình giả lập'. Viết lại expected kết quả thành 'Bộ đo ghi nhận đúng 5 phiên có thời gian phản hồi từ 2 giây trở lên, nên AC-LOGIN-014-1 không đạt'.",
+      "source_refs": ["§LOGIN.4-p1"]
+    },
+    {
+      "id": "",
+      "kind": "ambiguous",
+      "severity": "minor",
+      "req_id": "REQ-LOGIN-014",
+      "tc_ids": ["TC-LOGIN-014-04", "TC-LOGIN-014-05"],
+      "detail": "Hai case BVA 199 và 201 người dùng đồng thời có expected không xác định, chỉ là [CẦN XÁC NHẬN]. Spec đặt điều kiện tải 200 người dùng (BR-LOGIN-014-2) nhưng không đặt cận trên hay cận dưới, nên không có giá trị biên để kiểm. Hai case này không tạo ra tiêu chí đạt/không đạt.",
+      "suggestion": "Bỏ hai case khỏi bộ test thực thi và chuyển câu hỏi về tải 199 và 201 vào Q-012. Nếu cần giữ, viết expected hai nhánh (đạt hoặc không đạt) theo cùng tiêu chí dưới 2 giây.",
+      "source_refs": ["§LOGIN.4-p1"]
+    }
+  ]
+}

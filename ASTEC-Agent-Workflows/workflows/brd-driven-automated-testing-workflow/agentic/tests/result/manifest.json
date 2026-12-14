@@ -1,0 +1,37 @@
+{
+  "status": "awaiting_approval",
+  "steps": {},
+  "tasks": {
+    "consolidation": {
+      "failures": 0,
+      "accepted_hash": "d0675ef1dfc961dbefacc700a840841a24727d23733a7738c43f869d7c1ca4b9",
+      "accepted_at": "2026-12-11T10:18:20+07:00",
+      "last_errors": []
+    }
+  },
+  "mode": "project",
+  "project": "sample-portal",
+  "project_file": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\evaluation\\samples\\project_sample.yaml",
+  "specs": [
+    {
+      "id": "LOGIN",
+      "files": [
+        "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\evaluation\\samples\\login_spec.md"
+      ],
+      "depends_on": []
+    },
+    {
+      "id": "BOOKING",
+      "files": [
+        "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\evaluation\\samples\\booking_short.md"
+      ],
+      "depends_on": [
+        "LOGIN"
+      ]
+    }
+  ],
+  "updated_at": "2026-12-11T10:18:24+07:00",
+  "step": "bundle",
+  "exported_mtime": 1796959104.9181893,
+  "exported_bundle_sha256": "76d1048ee6aae2ba24b8ac1df2eaaa458416224b03b46f63e39f3f6c547cf08a"
+}

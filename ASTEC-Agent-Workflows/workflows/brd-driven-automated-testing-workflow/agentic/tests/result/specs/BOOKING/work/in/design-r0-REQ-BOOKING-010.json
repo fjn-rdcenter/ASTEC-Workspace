@@ -1,0 +1,86 @@
+{
+ "task_id": "design-r0-REQ-BOOKING-010",
+ "agent": "testgen:test-designer",
+ "run_dir": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\runs\\p6b-effort\\specs\\BOOKING",
+ "output": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\runs\\p6b-effort\\specs\\BOOKING\\work\\out\\design-r0-REQ-BOOKING-010.json",
+ "schema": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\schemas\\design_result.json",
+ "read": [
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\runs\\p6b-effort\\specs\\BOOKING\\context\\shared.md",
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\runs\\p6b-effort\\specs\\BOOKING\\spec_tagged.md"
+ ],
+ "spec_id": "BOOKING",
+ "context_hash": "cbf289ca92eff8df150412bd2483f9e5d3f9dd4193108421757cb46aa4de3b85",
+ "extra_hash": "",
+ "data": {
+  "requirement": {
+   "id": "REQ-BOOKING-010",
+   "title": "Nhân viên lễ tân xem mọi lịch hẹn",
+   "type": "functional",
+   "module": "BOOKING",
+   "description": "Nhân viên lễ tân xem được mọi lịch hẹn.",
+   "source_refs": [
+    "§BOOKING.2-p1"
+   ],
+   "actors": [
+    "Nhân viên lễ tân"
+   ],
+   "preconditions": [],
+   "business_rules": [],
+   "acceptance_criteria": [
+    {
+     "id": "AC-BOOKING-010-1",
+     "text": "Nhân viên lễ tân xem được mọi lịch hẹn."
+    }
+   ],
+   "related_req_ids": [
+    "REQ-BOOKING-008"
+   ],
+   "ambiguities": []
+  },
+  "related_requirements": [
+   {
+    "id": "REQ-BOOKING-008",
+    "title": "Khách hàng xem lịch hẹn của chính mình",
+    "type": "functional",
+    "module": "BOOKING",
+    "description": "Khách hàng chỉ xem lịch hẹn của chính mình.",
+    "source_refs": [
+     "§BOOKING.2-p1"
+    ],
+    "actors": [
+     "Khách hàng"
+    ],
+    "preconditions": [],
+    "business_rules": [],
+    "acceptance_criteria": [
+     {
+      "id": "AC-BOOKING-008-1",
+      "text": "Khách hàng xem được lịch hẹn của chính mình."
+     },
+     {
+      "id": "AC-BOOKING-008-2",
+      "text": "Khách hàng không xem được lịch hẹn của người khác."
+     }
+    ],
+    "related_req_ids": [
+     "REQ-BOOKING-010"
+    ],
+    "ambiguities": [
+     "Cách hệ thống xác định lịch hẹn nào thuộc về khách hàng (tài khoản đăng nhập hay số điện thoại) không được nêu. Xem Q-006."
+    ]
+   }
+  ],
+  "role_matrix": [
+   {
+    "role": "Nhân viên lễ tân",
+    "allowed_actions": [
+     "Xem mọi lịch hẹn"
+    ],
+    "denied_actions": [
+     "Hủy lịch hẹn đã xác nhận"
+    ]
+   }
+  ],
+  "open_questions": []
+ }
+}

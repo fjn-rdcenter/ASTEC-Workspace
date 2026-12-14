@@ -1,0 +1,394 @@
+{
+  "requirements": [
+    {
+      "id": "REQ-LOGIN-001",
+      "title": "Hai vai trò Admin và Staff với phạm vi quyền khác nhau",
+      "type": "functional",
+      "module": "LOGIN",
+      "description": "Hệ thống có hai vai trò Admin và Staff. Admin được quản lý tài khoản người dùng; Staff chỉ xem báo cáo.",
+      "source_refs": ["§LOGIN.2-p1"],
+      "actors": ["Admin", "Staff"],
+      "preconditions": [],
+      "business_rules": [
+        {"id": "", "text": "Hệ thống có hai vai trò: Admin và Staff."},
+        {"id": "", "text": "Admin được quản lý tài khoản người dùng."},
+        {"id": "", "text": "Staff chỉ xem báo cáo."}
+      ],
+      "acceptance_criteria": [
+        {"id": "", "text": "Tài khoản có vai trò Staff chỉ được xem báo cáo, không thực hiện được thao tác quản lý tài khoản."},
+        {"id": "", "text": "Tài khoản có vai trò Admin thực hiện được thao tác quản lý tài khoản người dùng."}
+      ],
+      "related_req_ids": ["REQ-LOGIN-011", "REQ-LOGIN-012", "REQ-LOGIN-013"],
+      "ambiguities": [
+        "Spec không liệt kê đầy đủ quyền của Admin ngoài việc khóa và mở khóa tài khoản Staff, và không nêu báo cáo nào Staff được xem (xem Q-009)."
+      ]
+    },
+    {
+      "id": "REQ-LOGIN-002",
+      "title": "Người dùng nhập email và mật khẩu để đăng nhập",
+      "type": "functional",
+      "module": "LOGIN",
+      "description": "Người dùng nhập email và mật khẩu để đăng nhập.",
+      "source_refs": ["§LOGIN.3.1-p1"],
+      "actors": ["Người dùng"],
+      "preconditions": [],
+      "business_rules": [
+        {"id": "", "text": "Đăng nhập bằng email và mật khẩu."}
+      ],
+      "acceptance_criteria": [
+        {"id": "", "text": "Màn hình đăng nhập cho phép người dùng nhập email và mật khẩu."}
+      ],
+      "related_req_ids": ["REQ-LOGIN-003", "REQ-LOGIN-004", "REQ-LOGIN-005", "REQ-LOGIN-010"],
+      "ambiguities": []
+    },
+    {
+      "id": "REQ-LOGIN-003",
+      "title": "Email bắt buộc khi đăng nhập",
+      "type": "functional",
+      "module": "LOGIN",
+      "description": "Email là trường bắt buộc khi đăng nhập.",
+      "source_refs": ["§LOGIN.3.1-p1"],
+      "actors": ["Người dùng"],
+      "preconditions": [],
+      "business_rules": [
+        {"id": "", "text": "Email là bắt buộc."}
+      ],
+      "acceptance_criteria": [
+        {"id": "", "text": "Khi email để trống, người dùng không thể hoàn tất đăng nhập."}
+      ],
+      "related_req_ids": ["REQ-LOGIN-002", "REQ-LOGIN-004"],
+      "ambiguities": [
+        "Spec không nêu thông báo lỗi khi email để trống và không nói chuỗi chỉ có khoảng trắng có được coi là để trống hay không (xem Q-001)."
+      ]
+    },
+    {
+      "id": "REQ-LOGIN-004",
+      "title": "Email phải đúng định dạng email",
+      "type": "functional",
+      "module": "LOGIN",
+      "description": "Email nhập vào khi đăng nhập phải đúng định dạng email.",
+      "source_refs": ["§LOGIN.3.1-p1"],
+      "actors": ["Người dùng"],
+      "preconditions": [],
+      "business_rules": [
+        {"id": "", "text": "Email phải đúng định dạng email."}
+      ],
+      "acceptance_criteria": [
+        {"id": "", "text": "Email sai định dạng thì người dùng không thể hoàn tất đăng nhập."}
+      ],
+      "related_req_ids": ["REQ-LOGIN-002", "REQ-LOGIN-003"],
+      "ambiguities": [
+        "Spec không định nghĩa định dạng email hợp lệ (xem Q-002).",
+        "Spec không nêu thông báo lỗi khi email sai định dạng (xem Q-001)."
+      ]
+    },
+    {
+      "id": "REQ-LOGIN-005",
+      "title": "Mật khẩu dài từ 8 đến 32 ký tự",
+      "type": "functional",
+      "module": "LOGIN",
+      "description": "Mật khẩu khi đăng nhập phải có độ dài từ 8 đến 32 ký tự.",
+      "source_refs": ["§LOGIN.3.1-p2"],
+      "actors": ["Người dùng"],
+      "preconditions": [],
+      "business_rules": [
+        {"id": "", "text": "Mật khẩu dài từ 8 đến 32 ký tự."}
+      ],
+      "acceptance_criteria": [
+        {"id": "", "text": "Mật khẩu có độ dài nằm ngoài khoảng 8 đến 32 ký tự không được chấp nhận."}
+      ],
+      "related_req_ids": ["REQ-LOGIN-006", "REQ-LOGIN-007"],
+      "ambiguities": [
+        "Spec không nói độ dài tính theo đơn vị nào (ký tự Unicode, khoảng trắng) và không nói 8 và 32 có thuộc khoảng hợp lệ hay không (xem Q-003).",
+        "Quy tắc nằm trong mục Đăng nhập nhưng spec không nói áp dụng khi đăng nhập hay chỉ khi tạo hoặc đổi mật khẩu (xem Q-005).",
+        "Spec không nêu thông báo lỗi khi mật khẩu không đạt quy tắc (xem Q-001)."
+      ]
+    },
+    {
+      "id": "REQ-LOGIN-006",
+      "title": "Mật khẩu có ít nhất một chữ hoa",
+      "type": "functional",
+      "module": "LOGIN",
+      "description": "Mật khẩu phải có ít nhất một chữ hoa.",
+      "source_refs": ["§LOGIN.3.1-p2"],
+      "actors": ["Người dùng"],
+      "preconditions": [],
+      "business_rules": [
+        {"id": "", "text": "Mật khẩu phải có ít nhất một chữ hoa."}
+      ],
+      "acceptance_criteria": [
+        {"id": "", "text": "Mật khẩu không có chữ hoa nào không được chấp nhận."}
+      ],
+      "related_req_ids": ["REQ-LOGIN-005", "REQ-LOGIN-007"],
+      "ambiguities": [
+        "Spec không nói tập ký tự nào được coi là chữ hoa, ví dụ chữ có dấu tiếng Việt (xem Q-004).",
+        "Spec không nói quy tắc này áp dụng khi đăng nhập hay chỉ khi tạo hoặc đổi mật khẩu (xem Q-005).",
+        "Spec không nêu thông báo lỗi khi mật khẩu không đạt quy tắc (xem Q-001)."
+      ]
+    },
+    {
+      "id": "REQ-LOGIN-007",
+      "title": "Mật khẩu có ít nhất một chữ số",
+      "type": "functional",
+      "module": "LOGIN",
+      "description": "Mật khẩu phải có ít nhất một chữ số.",
+      "source_refs": ["§LOGIN.3.1-p2"],
+      "actors": ["Người dùng"],
+      "preconditions": [],
+      "business_rules": [
+        {"id": "", "text": "Mật khẩu phải có ít nhất một chữ số."}
+      ],
+      "acceptance_criteria": [
+        {"id": "", "text": "Mật khẩu không có chữ số nào không được chấp nhận."}
+      ],
+      "related_req_ids": ["REQ-LOGIN-005", "REQ-LOGIN-006"],
+      "ambiguities": [
+        "Spec không nói tập ký tự nào được coi là chữ số, ví dụ chữ số Unicode khác (xem Q-004).",
+        "Spec không nói quy tắc này áp dụng khi đăng nhập hay chỉ khi tạo hoặc đổi mật khẩu (xem Q-005).",
+        "Spec không nêu thông báo lỗi khi mật khẩu không đạt quy tắc (xem Q-001)."
+      ]
+    },
+    {
+      "id": "REQ-LOGIN-008",
+      "title": "Nhập sai mật khẩu 5 lần liên tiếp thì tài khoản bị khóa",
+      "type": "functional",
+      "module": "LOGIN",
+      "description": "Khi người dùng nhập sai mật khẩu 5 lần liên tiếp, tài khoản bị khóa.",
+      "source_refs": ["§LOGIN.3.1-p3"],
+      "actors": ["Người dùng"],
+      "preconditions": [],
+      "business_rules": [
+        {"id": "", "text": "Ngưỡng khóa: nhập sai mật khẩu 5 lần liên tiếp."},
+        {"id": "", "text": "Hậu quả: tài khoản bị khóa."}
+      ],
+      "acceptance_criteria": [
+        {"id": "", "text": "Sau lần nhập sai mật khẩu thứ 5 liên tiếp, tài khoản bị khóa."},
+        {"id": "", "text": "Nhập sai mật khẩu chưa đủ 5 lần liên tiếp thì tài khoản không bị khóa."}
+      ],
+      "related_req_ids": ["REQ-LOGIN-009", "REQ-LOGIN-010"],
+      "ambiguities": [
+        "Spec không nêu số đếm có được đặt lại khi đăng nhập thành công hay không, lần nhập sai có email không đúng định dạng hoặc tài khoản không tồn tại có được tính hay không, và đếm theo từng tài khoản hay theo nguồn truy cập (xem Q-006)."
+      ]
+    },
+    {
+      "id": "REQ-LOGIN-009",
+      "title": "Tài khoản bị khóa trong 15 phút",
+      "type": "functional",
+      "module": "LOGIN",
+      "description": "Tài khoản bị khóa trong 15 phút sau khi nhập sai mật khẩu 5 lần liên tiếp.",
+      "source_refs": ["§LOGIN.3.1-p3"],
+      "actors": ["Người dùng"],
+      "preconditions": [],
+      "business_rules": [
+        {"id": "", "text": "Thời gian khóa tài khoản là 15 phút."}
+      ],
+      "acceptance_criteria": [
+        {"id": "", "text": "Trong thời gian khóa 15 phút, tài khoản bị khóa không đăng nhập được."}
+      ],
+      "related_req_ids": ["REQ-LOGIN-008"],
+      "ambiguities": [
+        "Spec không nêu cách tài khoản được mở lại sau 15 phút (tự động hay bằng thao tác khác), thông báo khi người dùng đăng nhập trong thời gian khóa, và mốc bắt đầu tính 15 phút (xem Q-007)."
+      ]
+    },
+    {
+      "id": "REQ-LOGIN-010",
+      "title": "Đăng nhập thành công chuyển tới Dashboard tương ứng vai trò",
+      "type": "functional",
+      "module": "LOGIN",
+      "description": "Khi đăng nhập thành công, hệ thống chuyển người dùng tới trang Dashboard tương ứng với vai trò của tài khoản.",
+      "source_refs": ["§LOGIN.3.1-p4", "§LOGIN.2-p1"],
+      "actors": ["Admin", "Staff"],
+      "preconditions": [],
+      "business_rules": [
+        {"id": "", "text": "Đăng nhập thành công thì chuyển tới trang Dashboard."},
+        {"id": "", "text": "Trang Dashboard tương ứng với vai trò của tài khoản (Admin hoặc Staff)."}
+      ],
+      "acceptance_criteria": [
+        {"id": "", "text": "Tài khoản Admin đăng nhập thành công được chuyển tới Dashboard dành cho Admin."},
+        {"id": "", "text": "Tài khoản Staff đăng nhập thành công được chuyển tới Dashboard dành cho Staff."}
+      ],
+      "related_req_ids": ["REQ-LOGIN-001", "REQ-LOGIN-002", "REQ-LOGIN-008"],
+      "ambiguities": [
+        "Spec không nêu tên, đường dẫn và nội dung của Dashboard cho từng vai trò (xem Q-008)."
+      ]
+    },
+    {
+      "id": "REQ-LOGIN-011",
+      "title": "Admin khóa tài khoản Staff",
+      "type": "functional",
+      "module": "LOGIN",
+      "description": "Admin có thể khóa tài khoản Staff.",
+      "source_refs": ["§LOGIN.3.2-p1", "§LOGIN.2-p1"],
+      "actors": ["Admin"],
+      "preconditions": [],
+      "business_rules": [
+        {"id": "", "text": "Admin có thể khóa tài khoản Staff."}
+      ],
+      "acceptance_criteria": [
+        {"id": "", "text": "Admin khóa thành công một tài khoản Staff."},
+        {"id": "", "text": "Tài khoản Staff đã bị khóa không đăng nhập được."}
+      ],
+      "related_req_ids": ["REQ-LOGIN-012", "REQ-LOGIN-013", "REQ-LOGIN-001"],
+      "ambiguities": [
+        "Spec không nêu Admin có khóa được tài khoản Admin khác hoặc chính mình không, khóa thủ công có thời hạn hay không, và khi khóa thì phiên đang đăng nhập của Staff có bị hủy không (xem Q-010)."
+      ]
+    },
+    {
+      "id": "REQ-LOGIN-012",
+      "title": "Admin mở khóa tài khoản Staff",
+      "type": "functional",
+      "module": "LOGIN",
+      "description": "Admin có thể mở khóa tài khoản Staff đang bị khóa.",
+      "source_refs": ["§LOGIN.3.2-p1", "§LOGIN.2-p1"],
+      "actors": ["Admin"],
+      "preconditions": [],
+      "business_rules": [
+        {"id": "", "text": "Admin có thể mở khóa tài khoản Staff."}
+      ],
+      "acceptance_criteria": [
+        {"id": "", "text": "Admin mở khóa thành công một tài khoản Staff đang bị khóa."},
+        {"id": "", "text": "Sau khi được mở khóa, tài khoản Staff đăng nhập lại được."}
+      ],
+      "related_req_ids": ["REQ-LOGIN-011", "REQ-LOGIN-013", "REQ-LOGIN-001"],
+      "ambiguities": [
+        "Spec không nêu Admin có mở khóa được tài khoản Admin khác hay không, và có mở khóa được tài khoản đang bị khóa 15 phút do nhập sai mật khẩu hay không (xem Q-010)."
+      ]
+    },
+    {
+      "id": "REQ-LOGIN-013",
+      "title": "Staff không truy cập được trang quản lý tài khoản",
+      "type": "functional",
+      "module": "LOGIN",
+      "description": "Staff không truy cập được trang quản lý tài khoản.",
+      "source_refs": ["§LOGIN.3.2-p1"],
+      "actors": ["Staff"],
+      "preconditions": [],
+      "business_rules": [
+        {"id": "", "text": "Staff không được truy cập trang quản lý tài khoản."}
+      ],
+      "acceptance_criteria": [
+        {"id": "", "text": "Tài khoản Staff không truy cập được trang quản lý tài khoản."}
+      ],
+      "related_req_ids": ["REQ-LOGIN-001", "REQ-LOGIN-011", "REQ-LOGIN-012"],
+      "ambiguities": [
+        "Spec không nêu hành vi hệ thống khi Staff cố truy cập trang quản lý tài khoản, ví dụ thông báo, chuyển hướng hay mã phản hồi (xem Q-011)."
+      ]
+    },
+    {
+      "id": "REQ-LOGIN-014",
+      "title": "Thời gian phản hồi đăng nhập dưới 2 giây với 200 người dùng đồng thời",
+      "type": "non_functional",
+      "module": "LOGIN",
+      "description": "Thời gian phản hồi đăng nhập dưới 2 giây khi có 200 người dùng đồng thời.",
+      "source_refs": ["§LOGIN.4-p1"],
+      "actors": ["Người dùng"],
+      "preconditions": [],
+      "business_rules": [
+        {"id": "", "text": "Thời gian phản hồi đăng nhập dưới 2 giây."},
+        {"id": "", "text": "Điều kiện tải: 200 người dùng đồng thời."}
+      ],
+      "acceptance_criteria": [
+        {"id": "", "text": "Khi 200 người dùng đồng thời đăng nhập, thời gian phản hồi đăng nhập dưới 2 giây."}
+      ],
+      "related_req_ids": ["REQ-LOGIN-002", "REQ-LOGIN-010"],
+      "ambiguities": [
+        "Spec không nêu thời gian phản hồi đo từ thời điểm nào đến thời điểm nào, áp dụng cho giá trị trung bình, phân vị hay mọi yêu cầu, và không nêu cách tạo tải 200 người dùng đồng thời (xem Q-012)."
+      ]
+    }
+  ],
+  "role_matrix": [
+    {
+      "role": "Admin",
+      "allowed_actions": [
+        "Quản lý tài khoản người dùng (§LOGIN.2-p1)",
+        "Khóa tài khoản Staff (§LOGIN.3.2-p1)",
+        "Mở khóa tài khoản Staff (§LOGIN.3.2-p1)"
+      ],
+      "denied_actions": []
+    },
+    {
+      "role": "Staff",
+      "allowed_actions": [
+        "Xem báo cáo (§LOGIN.2-p1)"
+      ],
+      "denied_actions": [
+        "Truy cập trang quản lý tài khoản (§LOGIN.3.2-p1)",
+        "Thực hiện thao tác khác ngoài việc xem báo cáo (§LOGIN.2-p1)"
+      ]
+    }
+  ],
+  "open_questions": [
+    {
+      "id": "Q-001",
+      "question": "Spec không quy định thông báo lỗi và cách hiển thị khi: email để trống; chuỗi chỉ có khoảng trắng có được coi là để trống hay không; email sai định dạng; mật khẩu không đạt quy tắc; thông tin đăng nhập không khớp.",
+      "source_refs": ["§LOGIN.3.1-p1", "§LOGIN.3.1-p2"],
+      "impacted_req_ids": ["REQ-LOGIN-003", "REQ-LOGIN-004", "REQ-LOGIN-005", "REQ-LOGIN-006", "REQ-LOGIN-007"]
+    },
+    {
+      "id": "Q-002",
+      "question": "Spec không định nghĩa định dạng email hợp lệ (ví dụ cấu trúc phần trước ký tự @, phần tên miền, độ dài tối đa). Cần quy tắc cụ thể để kiểm thử.",
+      "source_refs": ["§LOGIN.3.1-p1"],
+      "impacted_req_ids": ["REQ-LOGIN-004"]
+    },
+    {
+      "id": "Q-003",
+      "question": "Spec không nói độ dài mật khẩu tính theo đơn vị nào (ký tự Unicode, khoảng trắng có được tính hay không) và không nói rõ 8 và 32 có thuộc khoảng hợp lệ hay không.",
+      "source_refs": ["§LOGIN.3.1-p2"],
+      "impacted_req_ids": ["REQ-LOGIN-005"]
+    },
+    {
+      "id": "Q-004",
+      "question": "Spec không nói tập ký tự nào được coi là chữ hoa và chữ số, ví dụ chữ có dấu tiếng Việt, chữ số Unicode hoặc ký tự không phải chữ cái Latin.",
+      "source_refs": ["§LOGIN.3.1-p2"],
+      "impacted_req_ids": ["REQ-LOGIN-006", "REQ-LOGIN-007"]
+    },
+    {
+      "id": "Q-005",
+      "question": "Quy tắc mật khẩu (8 đến 32 ký tự, có chữ hoa, có chữ số) nằm trong mục Đăng nhập nhưng spec không nói áp dụng khi người dùng đăng nhập (kiểm tra trước khi xác thực) hay chỉ khi tạo hoặc đổi mật khẩu. Cũng chưa nêu mật khẩu không đạt quy tắc có được tính là một lần nhập sai hay không.",
+      "source_refs": ["§LOGIN.3.1-p2", "§LOGIN.3.1-p3"],
+      "impacted_req_ids": ["REQ-LOGIN-005", "REQ-LOGIN-006", "REQ-LOGIN-007"]
+    },
+    {
+      "id": "Q-006",
+      "question": "Khi đếm 5 lần nhập sai liên tiếp: (a) số đếm có được đặt lại sau đăng nhập thành công không; (b) lần nhập sai với email không đúng định dạng hoặc tài khoản không tồn tại có được tính không; (c) đếm theo từng tài khoản hay theo nguồn truy cập.",
+      "source_refs": ["§LOGIN.3.1-p3"],
+      "impacted_req_ids": ["REQ-LOGIN-008"]
+    },
+    {
+      "id": "Q-007",
+      "question": "Khi tài khoản bị khóa 15 phút: (a) tài khoản tự mở sau 15 phút hay cần thao tác khác; (b) thông báo và phản hồi khi người dùng đăng nhập trong thời gian khóa; (c) mốc bắt đầu tính 15 phút (từ lần sai thứ 5 hay từ lúc khóa).",
+      "source_refs": ["§LOGIN.3.1-p3"],
+      "impacted_req_ids": ["REQ-LOGIN-009"]
+    },
+    {
+      "id": "Q-008",
+      "question": "Spec không nêu tên, đường dẫn và nội dung của trang Dashboard cho vai trò Admin và vai trò Staff.",
+      "source_refs": ["§LOGIN.3.1-p4", "§LOGIN.2-p1"],
+      "impacted_req_ids": ["REQ-LOGIN-010"]
+    },
+    {
+      "id": "Q-009",
+      "question": "Spec không nêu rõ (a) phạm vi quyền quản lý tài khoản người dùng của Admin ngoài việc khóa và mở khóa Staff, ví dụ tạo, sửa, xóa tài khoản; (b) Staff được xem những báo cáo nào.",
+      "source_refs": ["§LOGIN.2-p1"],
+      "impacted_req_ids": ["REQ-LOGIN-001"]
+    },
+    {
+      "id": "Q-010",
+      "question": "Về khóa và mở khóa tài khoản Staff, spec không nêu: (a) Admin có khóa hoặc mở khóa tài khoản Admin khác hoặc chính mình không; (b) khóa thủ công có thời hạn hay không; (c) khi bị khóa, phiên đang đăng nhập của Staff có bị hủy không; (d) Admin có mở khóa được tài khoản đang bị khóa 15 phút do nhập sai mật khẩu không.",
+      "source_refs": ["§LOGIN.3.2-p1"],
+      "impacted_req_ids": ["REQ-LOGIN-011", "REQ-LOGIN-012"]
+    },
+    {
+      "id": "Q-011",
+      "question": "Khi Staff cố truy cập trang quản lý tài khoản (kể cả gõ trực tiếp đường dẫn), hệ thống phản hồi thế nào: hiển thị thông báo, chuyển hướng hay trả mã lỗi? Spec không nêu.",
+      "source_refs": ["§LOGIN.3.2-p1"],
+      "impacted_req_ids": ["REQ-LOGIN-013"]
+    },
+    {
+      "id": "Q-012",
+      "question": "Về yêu cầu 'thời gian phản hồi dưới 2 giây với 200 người dùng đồng thời', spec không nêu: (a) thời gian được đo từ thời điểm nào đến thời điểm nào; (b) ngưỡng áp dụng cho giá trị trung bình, phân vị hay mọi yêu cầu; (c) cách tạo tải 200 người dùng đồng thời và tiêu chí chấp nhận khi có lỗi.",
+      "source_refs": ["§LOGIN.4-p1"],
+      "impacted_req_ids": ["REQ-LOGIN-014"]
+    }
+  ]
+}

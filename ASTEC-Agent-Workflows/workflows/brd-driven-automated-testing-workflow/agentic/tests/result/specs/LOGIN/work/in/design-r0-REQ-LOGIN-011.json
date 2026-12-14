@@ -1,0 +1,201 @@
+{
+ "task_id": "design-r0-REQ-LOGIN-011",
+ "agent": "testgen:test-designer",
+ "run_dir": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\runs\\p6b-effort\\specs\\LOGIN",
+ "output": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\runs\\p6b-effort\\specs\\LOGIN\\work\\out\\design-r0-REQ-LOGIN-011.json",
+ "schema": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\schemas\\design_result.json",
+ "read": [
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\runs\\p6b-effort\\specs\\LOGIN\\context\\shared.md",
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\runs\\p6b-effort\\specs\\LOGIN\\spec_tagged.md"
+ ],
+ "spec_id": "LOGIN",
+ "context_hash": "279b5f3ea79ca8d070c03017ed73d1c4b582ae0c36a3eb2882aeb49888af4e65",
+ "extra_hash": "",
+ "data": {
+  "requirement": {
+   "id": "REQ-LOGIN-011",
+   "title": "Admin khóa tài khoản Staff",
+   "type": "functional",
+   "module": "LOGIN",
+   "description": "Admin có thể khóa tài khoản Staff.",
+   "source_refs": [
+    "§LOGIN.3.2-p1",
+    "§LOGIN.2-p1"
+   ],
+   "actors": [
+    "Admin"
+   ],
+   "preconditions": [],
+   "business_rules": [
+    {
+     "id": "BR-LOGIN-011-1",
+     "text": "Admin có thể khóa tài khoản Staff."
+    }
+   ],
+   "acceptance_criteria": [
+    {
+     "id": "AC-LOGIN-011-1",
+     "text": "Admin khóa thành công một tài khoản Staff."
+    },
+    {
+     "id": "AC-LOGIN-011-2",
+     "text": "Tài khoản Staff đã bị khóa không đăng nhập được."
+    }
+   ],
+   "related_req_ids": [
+    "REQ-LOGIN-012",
+    "REQ-LOGIN-013",
+    "REQ-LOGIN-001"
+   ],
+   "ambiguities": [
+    "Spec không nêu Admin có khóa được tài khoản Admin khác hoặc chính mình không, khóa thủ công có thời hạn hay không, và khi khóa thì phiên đang đăng nhập của Staff có bị hủy không (xem Q-010)."
+   ]
+  },
+  "related_requirements": [
+   {
+    "id": "REQ-LOGIN-012",
+    "title": "Admin mở khóa tài khoản Staff",
+    "type": "functional",
+    "module": "LOGIN",
+    "description": "Admin có thể mở khóa tài khoản Staff đang bị khóa.",
+    "source_refs": [
+     "§LOGIN.3.2-p1",
+     "§LOGIN.2-p1"
+    ],
+    "actors": [
+     "Admin"
+    ],
+    "preconditions": [],
+    "business_rules": [
+     {
+      "id": "BR-LOGIN-012-1",
+      "text": "Admin có thể mở khóa tài khoản Staff."
+     }
+    ],
+    "acceptance_criteria": [
+     {
+      "id": "AC-LOGIN-012-1",
+      "text": "Admin mở khóa thành công một tài khoản Staff đang bị khóa."
+     },
+     {
+      "id": "AC-LOGIN-012-2",
+      "text": "Sau khi được mở khóa, tài khoản Staff đăng nhập lại được."
+     }
+    ],
+    "related_req_ids": [
+     "REQ-LOGIN-011",
+     "REQ-LOGIN-013",
+     "REQ-LOGIN-001"
+    ],
+    "ambiguities": [
+     "Spec không nêu Admin có mở khóa được tài khoản Admin khác hay không, và có mở khóa được tài khoản đang bị khóa 15 phút do nhập sai mật khẩu hay không (xem Q-010)."
+    ]
+   },
+   {
+    "id": "REQ-LOGIN-013",
+    "title": "Staff không truy cập được trang quản lý tài khoản",
+    "type": "functional",
+    "module": "LOGIN",
+    "description": "Staff không truy cập được trang quản lý tài khoản.",
+    "source_refs": [
+     "§LOGIN.3.2-p1"
+    ],
+    "actors": [
+     "Staff"
+    ],
+    "preconditions": [],
+    "business_rules": [
+     {
+      "id": "BR-LOGIN-013-1",
+      "text": "Staff không được truy cập trang quản lý tài khoản."
+     }
+    ],
+    "acceptance_criteria": [
+     {
+      "id": "AC-LOGIN-013-1",
+      "text": "Tài khoản Staff không truy cập được trang quản lý tài khoản."
+     }
+    ],
+    "related_req_ids": [
+     "REQ-LOGIN-001",
+     "REQ-LOGIN-011",
+     "REQ-LOGIN-012"
+    ],
+    "ambiguities": [
+     "Spec không nêu hành vi hệ thống khi Staff cố truy cập trang quản lý tài khoản, ví dụ thông báo, chuyển hướng hay mã phản hồi (xem Q-011)."
+    ]
+   },
+   {
+    "id": "REQ-LOGIN-001",
+    "title": "Hai vai trò Admin và Staff với phạm vi quyền khác nhau",
+    "type": "functional",
+    "module": "LOGIN",
+    "description": "Hệ thống có hai vai trò Admin và Staff. Admin được quản lý tài khoản người dùng; Staff chỉ xem báo cáo.",
+    "source_refs": [
+     "§LOGIN.2-p1"
+    ],
+    "actors": [
+     "Admin",
+     "Staff"
+    ],
+    "preconditions": [],
+    "business_rules": [
+     {
+      "id": "BR-LOGIN-001-1",
+      "text": "Hệ thống có hai vai trò: Admin và Staff."
+     },
+     {
+      "id": "BR-LOGIN-001-2",
+      "text": "Admin được quản lý tài khoản người dùng."
+     },
+     {
+      "id": "BR-LOGIN-001-3",
+      "text": "Staff chỉ xem báo cáo."
+     }
+    ],
+    "acceptance_criteria": [
+     {
+      "id": "AC-LOGIN-001-1",
+      "text": "Tài khoản có vai trò Staff chỉ được xem báo cáo, không thực hiện được thao tác quản lý tài khoản."
+     },
+     {
+      "id": "AC-LOGIN-001-2",
+      "text": "Tài khoản có vai trò Admin thực hiện được thao tác quản lý tài khoản người dùng."
+     }
+    ],
+    "related_req_ids": [
+     "REQ-LOGIN-011",
+     "REQ-LOGIN-012",
+     "REQ-LOGIN-013"
+    ],
+    "ambiguities": [
+     "Spec không liệt kê đầy đủ quyền của Admin ngoài việc khóa và mở khóa tài khoản Staff, và không nêu báo cáo nào Staff được xem (xem Q-009)."
+    ]
+   }
+  ],
+  "role_matrix": [
+   {
+    "role": "Admin",
+    "allowed_actions": [
+     "Quản lý tài khoản người dùng (§LOGIN.2-p1)",
+     "Khóa tài khoản Staff (§LOGIN.3.2-p1)",
+     "Mở khóa tài khoản Staff (§LOGIN.3.2-p1)"
+    ],
+    "denied_actions": []
+   }
+  ],
+  "open_questions": [
+   {
+    "id": "Q-LOGIN-010",
+    "question": "Về khóa và mở khóa tài khoản Staff, spec không nêu: (a) Admin có khóa hoặc mở khóa tài khoản Admin khác hoặc chính mình không; (b) khóa thủ công có thời hạn hay không; (c) khi bị khóa, phiên đang đăng nhập của Staff có bị hủy không; (d) Admin có mở khóa được tài khoản đang bị khóa 15 phút do nhập sai mật khẩu không.",
+    "source_refs": [
+     "§LOGIN.3.2-p1"
+    ],
+    "impacted_req_ids": [
+     "REQ-LOGIN-011",
+     "REQ-LOGIN-012"
+    ]
+   }
+  ]
+ }
+}

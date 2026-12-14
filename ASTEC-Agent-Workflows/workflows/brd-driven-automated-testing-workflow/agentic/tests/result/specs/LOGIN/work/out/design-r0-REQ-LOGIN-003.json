@@ -1,0 +1,201 @@
+{
+  "req_id": "REQ-LOGIN-003",
+  "test_cases": [
+    {
+      "id": "TC-LOGIN-003-01",
+      "title": "Đăng nhập thành công khi email được nhập đầy đủ và hợp lệ",
+      "req_ids": ["REQ-LOGIN-003", "REQ-LOGIN-002"],
+      "covers": ["BR-LOGIN-003-1"],
+      "type": "happy",
+      "priority": "high",
+      "technique": "EP (lớp hợp lệ: email không trống)",
+      "preconditions": [
+        "Tài khoản Admin 'admin.qa@example.com' tồn tại và đang ở trạng thái hoạt động"
+      ],
+      "test_data": [
+        "email: admin.qa@example.com",
+        "mật khẩu: QaPass123 (9 ký tự, có chữ hoa 'Q' và chữ số, đạt §LOGIN.3.1-p2)"
+      ],
+      "steps": [
+        {
+          "action": "Mở màn hình đăng nhập.",
+          "expected": "Màn hình hiển thị trường email và trường mật khẩu."
+        },
+        {
+          "action": "Nhập email 'admin.qa@example.com' và mật khẩu 'QaPass123', sau đó bấm nút đăng nhập.",
+          "expected": "Hệ thống không hiển thị thông báo email bắt buộc và tiếp tục xử lý đăng nhập."
+        }
+      ],
+      "expected_result": "Đăng nhập thành công và người dùng được chuyển tới trang Dashboard tương ứng vai trò Admin (§LOGIN.3.1-p4).",
+      "source_refs": ["§LOGIN.3.1-p1", "§LOGIN.3.1-p4"]
+    },
+    {
+      "id": "TC-LOGIN-003-02",
+      "title": "Không hoàn tất đăng nhập khi email để trống",
+      "req_ids": ["REQ-LOGIN-003"],
+      "covers": ["BR-LOGIN-003-1", "AC-LOGIN-003-1"],
+      "type": "negative",
+      "priority": "high",
+      "technique": "EP (lớp không hợp lệ: email rỗng)",
+      "preconditions": [
+        "Tài khoản Admin 'admin.qa@example.com' tồn tại và đang ở trạng thái hoạt động"
+      ],
+      "test_data": [
+        "email: '' (chuỗi rỗng, không nhập ký tự nào)",
+        "mật khẩu: QaPass123"
+      ],
+      "steps": [
+        {
+          "action": "Mở màn hình đăng nhập.",
+          "expected": "Màn hình hiển thị trường email và trường mật khẩu."
+        },
+        {
+          "action": "Để trống trường email, nhập mật khẩu 'QaPass123', sau đó bấm nút đăng nhập.",
+          "expected": "Người dùng không đăng nhập được; hệ thống hiển thị thông báo lỗi liên quan đến trường email [CẦN XÁC NHẬN] nội dung thông báo và vị trí hiển thị (Q-LOGIN-001)."
+        },
+        {
+          "action": "Quan sát màn hình sau khi bấm nút đăng nhập.",
+          "expected": "Hệ thống không chuyển tới trang Dashboard."
+        }
+      ],
+      "expected_result": "Người dùng không thể hoàn tất đăng nhập, hệ thống không chuyển tới Dashboard. [CẦN XÁC NHẬN] nội dung và vị trí thông báo lỗi email bắt buộc (Q-LOGIN-001).",
+      "source_refs": ["§LOGIN.3.1-p1"]
+    },
+    {
+      "id": "TC-LOGIN-003-03",
+      "title": "Chuỗi chỉ có khoảng trắng trong trường email",
+      "req_ids": ["REQ-LOGIN-003"],
+      "covers": ["BR-LOGIN-003-1"],
+      "type": "negative",
+      "priority": "high",
+      "technique": "Error guessing (chuỗi chỉ có khoảng trắng, điểm mơ hồ Q-LOGIN-001)",
+      "preconditions": [
+        "Tài khoản Admin 'admin.qa@example.com' tồn tại và đang ở trạng thái hoạt động"
+      ],
+      "test_data": [
+        "email: '   ' (ba ký tự khoảng trắng)",
+        "mật khẩu: QaPass123"
+      ],
+      "steps": [
+        {
+          "action": "Nhập ba khoảng trắng vào trường email, nhập mật khẩu 'QaPass123', sau đó bấm nút đăng nhập.",
+          "expected": "[CẦN XÁC NHẬN] Spec chưa quy định chuỗi chỉ có khoảng trắng có được coi là để trống hay không (Q-LOGIN-001). Nếu được coi là để trống: kết quả như TC-LOGIN-003-02. Nếu không: hệ thống chuyển sang kiểm tra định dạng email (REQ-LOGIN-004)."
+        }
+      ],
+      "expected_result": "[CẦN XÁC NHẬN] Kết quả với email chỉ có khoảng trắng: coi là để trống (không đăng nhập được, như TC-LOGIN-003-02) hay coi là giá trị sai định dạng (REQ-LOGIN-004). Cần QA lead xác nhận trước khi chạy (Q-LOGIN-001).",
+      "source_refs": ["§LOGIN.3.1-p1"]
+    },
+    {
+      "id": "TC-LOGIN-003-04",
+      "title": "Vai trò Admin không đăng nhập được khi email để trống",
+      "req_ids": ["REQ-LOGIN-003"],
+      "covers": ["BR-LOGIN-003-1", "AC-LOGIN-003-1"],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Phân quyền (vai trò Admin trong ma trận vai trò; quy tắc áp dụng đồng nhất cho mọi vai trò)",
+      "preconditions": [
+        "Tài khoản Admin 'admin.qa@example.com' tồn tại và đang ở trạng thái hoạt động"
+      ],
+      "test_data": [
+        "vai trò: Admin",
+        "email: '' (chuỗi rỗng)",
+        "mật khẩu: QaPass123"
+      ],
+      "steps": [
+        {
+          "action": "Mở màn hình đăng nhập, để trống email, nhập mật khẩu 'QaPass123', sau đó bấm nút đăng nhập.",
+          "expected": "Hệ thống không cho đăng nhập và hiển thị lỗi liên quan đến trường email [CẦN XÁC NHẬN] nội dung thông báo (Q-LOGIN-001)."
+        }
+      ],
+      "expected_result": "Tài khoản Admin không hoàn tất đăng nhập khi email để trống; không chuyển tới Dashboard Admin.",
+      "source_refs": ["§LOGIN.3.1-p1", "§LOGIN.2-p1"]
+    },
+    {
+      "id": "TC-LOGIN-003-05",
+      "title": "Vai trò Staff không đăng nhập được khi email để trống",
+      "req_ids": ["REQ-LOGIN-003"],
+      "covers": ["BR-LOGIN-003-1", "AC-LOGIN-003-1"],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Phân quyền (vai trò Staff trong ma trận vai trò; quy tắc áp dụng đồng nhất cho mọi vai trò)",
+      "preconditions": [
+        "Tài khoản Staff 'staff.qa@example.com' tồn tại và đang ở trạng thái hoạt động"
+      ],
+      "test_data": [
+        "vai trò: Staff",
+        "email: '' (chuỗi rỗng)",
+        "mật khẩu: QaPass123"
+      ],
+      "steps": [
+        {
+          "action": "Mở màn hình đăng nhập, để trống email, nhập mật khẩu 'QaPass123', sau đó bấm nút đăng nhập.",
+          "expected": "Hệ thống không cho đăng nhập và hiển thị lỗi liên quan đến trường email [CẦN XÁC NHẬN] nội dung thông báo (Q-LOGIN-001)."
+        }
+      ],
+      "expected_result": "Tài khoản Staff không hoàn tất đăng nhập khi email để trống; không chuyển tới Dashboard Staff.",
+      "source_refs": ["§LOGIN.3.1-p1", "§LOGIN.2-p1"]
+    },
+    {
+      "id": "TC-LOGIN-003-06",
+      "title": "Yêu cầu đăng nhập gửi trực tiếp qua API không có trường email bị từ chối",
+      "req_ids": ["REQ-LOGIN-003"],
+      "covers": ["BR-LOGIN-003-1", "AC-LOGIN-003-1"],
+      "type": "exception",
+      "priority": "high",
+      "technique": "Error guessing (bỏ qua kiểm tra phía giao diện, gọi trực tiếp API)",
+      "preconditions": [
+        "Tài khoản Admin 'admin.qa@example.com' tồn tại và đang ở trạng thái hoạt động",
+        "Có công cụ gọi API đăng nhập (ví dụ Postman) để gửi yêu cầu trực tiếp"
+      ],
+      "test_data": [
+        "Body yêu cầu: chỉ có trường mật khẩu 'QaPass123', không có trường email"
+      ],
+      "steps": [
+        {
+          "action": "Gửi yêu cầu đăng nhập trực tiếp tới API với body chỉ có mật khẩu 'QaPass123', không có trường email.",
+          "expected": "[CẦN XÁC NHẬN] Mã HTTP và nội dung phản hồi khi thiếu email."
+        },
+        {
+          "action": "Kiểm tra phản hồi và trạng thái phiên đăng nhập của yêu cầu.",
+          "expected": "Hệ thống không tạo phiên đăng nhập và không trả về thông tin đăng nhập thành công."
+        }
+      ],
+      "expected_result": "Máy chủ từ chối yêu cầu thiếu email, không tạo phiên đăng nhập. [CẦN XÁC NHẬN] mã HTTP và nội dung phản hồi.",
+      "source_refs": ["§LOGIN.3.1-p1"]
+    },
+    {
+      "id": "TC-LOGIN-003-07",
+      "title": "Nhấn gửi nhiều lần khi email để trống không tạo đăng nhập",
+      "req_ids": ["REQ-LOGIN-003"],
+      "covers": ["BR-LOGIN-003-1", "AC-LOGIN-003-1"],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "Error guessing (thao tác lặp: nhấn đúp nút đăng nhập)",
+      "preconditions": [
+        "Tài khoản Admin 'admin.qa@example.com' tồn tại và đang ở trạng thái hoạt động"
+      ],
+      "test_data": [
+        "email: '' (chuỗi rỗng)",
+        "mật khẩu: QaPass123"
+      ],
+      "steps": [
+        {
+          "action": "Để trống email, nhập mật khẩu 'QaPass123', rồi nhấn đúp nhanh vào nút đăng nhập.",
+          "expected": "Người dùng không đăng nhập được ở cả hai lần nhấn; hệ thống không chuyển tới Dashboard."
+        },
+        {
+          "action": "Quan sát số lượng thông báo lỗi hiển thị trên màn hình.",
+          "expected": "[CẦN XÁC NHẬN] Số lượng và cách hiển thị thông báo lỗi khi nhấn nhiều lần (Q-LOGIN-001)."
+        }
+      ],
+      "expected_result": "Nhấn đúp nút đăng nhập khi email trống không tạo phiên đăng nhập và không chuyển tới Dashboard. [CẦN XÁC NHẬN] cách hiển thị thông báo lỗi.",
+      "source_refs": ["§LOGIN.3.1-p1"]
+    }
+  ],
+  "not_applicable": [
+    {
+      "type": "boundary",
+      "reason": "BR-LOGIN-003-1 và AC-LOGIN-003-1 không nêu giới hạn số, độ dài hoặc thời gian nào cho trường email. §LOGIN.3.1-p1 chỉ nêu email bắt buộc và đúng định dạng; định dạng thuộc REQ-LOGIN-004 và không có giá trị biên trong phạm vi requirement này."
+    }
+  ]
+}

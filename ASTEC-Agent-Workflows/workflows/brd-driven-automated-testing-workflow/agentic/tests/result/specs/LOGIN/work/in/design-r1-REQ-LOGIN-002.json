@@ -1,0 +1,701 @@
+{
+ "task_id": "design-r1-REQ-LOGIN-002",
+ "agent": "testgen:test-designer",
+ "run_dir": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\runs\\p6b-effort\\specs\\LOGIN",
+ "output": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\runs\\p6b-effort\\specs\\LOGIN\\work\\out\\design-r1-REQ-LOGIN-002.json",
+ "schema": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\schemas\\design_result.json",
+ "read": [
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\runs\\p6b-effort\\specs\\LOGIN\\context\\shared.md",
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\runs\\p6b-effort\\specs\\LOGIN\\spec_tagged.md"
+ ],
+ "spec_id": "LOGIN",
+ "context_hash": "279b5f3ea79ca8d070c03017ed73d1c4b582ae0c36a3eb2882aeb49888af4e65",
+ "extra_hash": "",
+ "data": {
+  "requirement": {
+   "id": "REQ-LOGIN-002",
+   "title": "Người dùng nhập email và mật khẩu để đăng nhập",
+   "type": "functional",
+   "module": "LOGIN",
+   "description": "Người dùng nhập email và mật khẩu để đăng nhập.",
+   "source_refs": [
+    "§LOGIN.3.1-p1"
+   ],
+   "actors": [
+    "Người dùng"
+   ],
+   "preconditions": [],
+   "business_rules": [
+    {
+     "id": "BR-LOGIN-002-1",
+     "text": "Đăng nhập bằng email và mật khẩu."
+    }
+   ],
+   "acceptance_criteria": [
+    {
+     "id": "AC-LOGIN-002-1",
+     "text": "Màn hình đăng nhập cho phép người dùng nhập email và mật khẩu."
+    }
+   ],
+   "related_req_ids": [
+    "REQ-LOGIN-003",
+    "REQ-LOGIN-004",
+    "REQ-LOGIN-005",
+    "REQ-LOGIN-010"
+   ],
+   "ambiguities": []
+  },
+  "related_requirements": [
+   {
+    "id": "REQ-LOGIN-003",
+    "title": "Email bắt buộc khi đăng nhập",
+    "type": "functional",
+    "module": "LOGIN",
+    "description": "Email là trường bắt buộc khi đăng nhập.",
+    "source_refs": [
+     "§LOGIN.3.1-p1"
+    ],
+    "actors": [
+     "Người dùng"
+    ],
+    "preconditions": [],
+    "business_rules": [
+     {
+      "id": "BR-LOGIN-003-1",
+      "text": "Email là bắt buộc."
+     }
+    ],
+    "acceptance_criteria": [
+     {
+      "id": "AC-LOGIN-003-1",
+      "text": "Khi email để trống, người dùng không thể hoàn tất đăng nhập."
+     }
+    ],
+    "related_req_ids": [
+     "REQ-LOGIN-002",
+     "REQ-LOGIN-004"
+    ],
+    "ambiguities": [
+     "Spec không nêu thông báo lỗi khi email để trống và không nói chuỗi chỉ có khoảng trắng có được coi là để trống hay không (xem Q-001)."
+    ]
+   },
+   {
+    "id": "REQ-LOGIN-004",
+    "title": "Email phải đúng định dạng email",
+    "type": "functional",
+    "module": "LOGIN",
+    "description": "Email nhập vào khi đăng nhập phải đúng định dạng email.",
+    "source_refs": [
+     "§LOGIN.3.1-p1"
+    ],
+    "actors": [
+     "Người dùng"
+    ],
+    "preconditions": [],
+    "business_rules": [
+     {
+      "id": "BR-LOGIN-004-1",
+      "text": "Email phải đúng định dạng email."
+     }
+    ],
+    "acceptance_criteria": [
+     {
+      "id": "AC-LOGIN-004-1",
+      "text": "Email sai định dạng thì người dùng không thể hoàn tất đăng nhập."
+     }
+    ],
+    "related_req_ids": [
+     "REQ-LOGIN-002",
+     "REQ-LOGIN-003"
+    ],
+    "ambiguities": [
+     "Spec không định nghĩa định dạng email hợp lệ (xem Q-002).",
+     "Spec không nêu thông báo lỗi khi email sai định dạng (xem Q-001)."
+    ]
+   },
+   {
+    "id": "REQ-LOGIN-005",
+    "title": "Mật khẩu dài từ 8 đến 32 ký tự",
+    "type": "functional",
+    "module": "LOGIN",
+    "description": "Mật khẩu khi đăng nhập phải có độ dài từ 8 đến 32 ký tự.",
+    "source_refs": [
+     "§LOGIN.3.1-p2"
+    ],
+    "actors": [
+     "Người dùng"
+    ],
+    "preconditions": [],
+    "business_rules": [
+     {
+      "id": "BR-LOGIN-005-1",
+      "text": "Mật khẩu dài từ 8 đến 32 ký tự."
+     }
+    ],
+    "acceptance_criteria": [
+     {
+      "id": "AC-LOGIN-005-1",
+      "text": "Mật khẩu có độ dài nằm ngoài khoảng 8 đến 32 ký tự không được chấp nhận."
+     }
+    ],
+    "related_req_ids": [
+     "REQ-LOGIN-006",
+     "REQ-LOGIN-007"
+    ],
+    "ambiguities": [
+     "Spec không nói độ dài tính theo đơn vị nào (ký tự Unicode, khoảng trắng) và không nói 8 và 32 có thuộc khoảng hợp lệ hay không (xem Q-003).",
+     "Quy tắc nằm trong mục Đăng nhập nhưng spec không nói áp dụng khi đăng nhập hay chỉ khi tạo hoặc đổi mật khẩu (xem Q-005).",
+     "Spec không nêu thông báo lỗi khi mật khẩu không đạt quy tắc (xem Q-001)."
+    ]
+   },
+   {
+    "id": "REQ-LOGIN-010",
+    "title": "Đăng nhập thành công chuyển tới Dashboard tương ứng vai trò",
+    "type": "functional",
+    "module": "LOGIN",
+    "description": "Khi đăng nhập thành công, hệ thống chuyển người dùng tới trang Dashboard tương ứng với vai trò của tài khoản.",
+    "source_refs": [
+     "§LOGIN.3.1-p4",
+     "§LOGIN.2-p1"
+    ],
+    "actors": [
+     "Admin",
+     "Staff"
+    ],
+    "preconditions": [],
+    "business_rules": [
+     {
+      "id": "BR-LOGIN-010-1",
+      "text": "Đăng nhập thành công thì chuyển tới trang Dashboard."
+     },
+     {
+      "id": "BR-LOGIN-010-2",
+      "text": "Trang Dashboard tương ứng với vai trò của tài khoản (Admin hoặc Staff)."
+     }
+    ],
+    "acceptance_criteria": [
+     {
+      "id": "AC-LOGIN-010-1",
+      "text": "Tài khoản Admin đăng nhập thành công được chuyển tới Dashboard dành cho Admin."
+     },
+     {
+      "id": "AC-LOGIN-010-2",
+      "text": "Tài khoản Staff đăng nhập thành công được chuyển tới Dashboard dành cho Staff."
+     }
+    ],
+    "related_req_ids": [
+     "REQ-LOGIN-001",
+     "REQ-LOGIN-002",
+     "REQ-LOGIN-008"
+    ],
+    "ambiguities": [
+     "Spec không nêu tên, đường dẫn và nội dung của Dashboard cho từng vai trò (xem Q-008)."
+    ]
+   }
+  ],
+  "role_matrix": [
+   {
+    "role": "Admin",
+    "allowed_actions": [
+     "Quản lý tài khoản người dùng (§LOGIN.2-p1)",
+     "Khóa tài khoản Staff (§LOGIN.3.2-p1)",
+     "Mở khóa tài khoản Staff (§LOGIN.3.2-p1)"
+    ],
+    "denied_actions": []
+   },
+   {
+    "role": "Staff",
+    "allowed_actions": [
+     "Xem báo cáo (§LOGIN.2-p1)"
+    ],
+    "denied_actions": [
+     "Truy cập trang quản lý tài khoản (§LOGIN.3.2-p1)",
+     "Thực hiện thao tác khác ngoài việc xem báo cáo (§LOGIN.2-p1)"
+    ]
+   }
+  ],
+  "open_questions": [],
+  "rework": {
+   "current_design": {
+    "req_id": "REQ-LOGIN-002",
+    "test_cases": [
+     {
+      "id": "TC-LOGIN-002-01",
+      "title": "Màn hình đăng nhập hiển thị ô nhập email và ô nhập mật khẩu",
+      "req_ids": [
+       "REQ-LOGIN-002"
+      ],
+      "covers": [
+       "AC-LOGIN-002-1"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Kiểm tra theo tiêu chí chấp nhận",
+      "preconditions": [
+       "Người dùng chưa đăng nhập",
+       "Người dùng đang ở màn hình đăng nhập"
+      ],
+      "test_data": [
+       "Email: admin.test@example.com",
+       "Mật khẩu: Admin1234"
+      ],
+      "steps": [
+       {
+        "action": "Mở màn hình đăng nhập.",
+        "expected": "Màn hình đăng nhập được hiển thị."
+       },
+       {
+        "action": "Quan sát các trường nhập liệu trên màn hình.",
+        "expected": "Có ô nhập email và ô nhập mật khẩu."
+       },
+       {
+        "action": "Nhập 'admin.test@example.com' vào ô email, nhập 'Admin1234' vào ô mật khẩu.",
+        "expected": "Giá trị được hiển thị trong đúng ô tương ứng."
+       }
+      ],
+      "expected_result": "Màn hình đăng nhập có ô nhập email và ô nhập mật khẩu, người dùng nhập được giá trị vào cả hai ô (§LOGIN.3.1-p1).",
+      "source_refs": [
+       "§LOGIN.3.1-p1"
+      ]
+     },
+     {
+      "id": "TC-LOGIN-002-02",
+      "title": "Tài khoản Admin đăng nhập bằng email và mật khẩu hợp lệ được chuyển tới Dashboard Admin",
+      "req_ids": [
+       "REQ-LOGIN-002",
+       "REQ-LOGIN-010"
+      ],
+      "covers": [
+       "BR-LOGIN-002-1",
+       "BR-LOGIN-010-1",
+       "BR-LOGIN-010-2",
+       "AC-LOGIN-010-1"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Luồng chính (happy path)",
+      "preconditions": [
+       "Tài khoản Admin test đang ở trạng thái hoạt động",
+       "Người dùng đang ở màn hình đăng nhập"
+      ],
+      "test_data": [
+       "Email: admin.test@example.com",
+       "Mật khẩu: Admin1234"
+      ],
+      "steps": [
+       {
+        "action": "Nhập email 'admin.test@example.com' vào ô email.",
+        "expected": ""
+       },
+       {
+        "action": "Nhập mật khẩu 'Admin1234' vào ô mật khẩu.",
+        "expected": ""
+       },
+       {
+        "action": "Nhấn nút đăng nhập.",
+        "expected": "Hệ thống chuyển tới trang Dashboard dành cho Admin."
+       }
+      ],
+      "expected_result": "Đăng nhập thành công bằng email và mật khẩu, hệ thống chuyển người dùng tới trang Dashboard dành cho Admin (§LOGIN.3.1-p4).",
+      "source_refs": [
+       "§LOGIN.3.1-p1",
+       "§LOGIN.3.1-p4",
+       "§LOGIN.2-p1"
+      ]
+     },
+     {
+      "id": "TC-LOGIN-002-03",
+      "title": "Đăng nhập bị chặn khi email để trống",
+      "req_ids": [
+       "REQ-LOGIN-002",
+       "REQ-LOGIN-003"
+      ],
+      "covers": [
+       "BR-LOGIN-002-1",
+       "BR-LOGIN-003-1",
+       "AC-LOGIN-003-1"
+      ],
+      "type": "negative",
+      "priority": "high",
+      "technique": "Phân vùng tương đương (lớp không hợp lệ: email rỗng)",
+      "preconditions": [
+       "Người dùng chưa đăng nhập",
+       "Người dùng đang ở màn hình đăng nhập"
+      ],
+      "test_data": [
+       "Email: '' (để trống)",
+       "Mật khẩu: Admin1234"
+      ],
+      "steps": [
+       {
+        "action": "Để trống ô email.",
+        "expected": ""
+       },
+       {
+        "action": "Nhập mật khẩu 'Admin1234' vào ô mật khẩu.",
+        "expected": ""
+       },
+       {
+        "action": "Nhấn nút đăng nhập.",
+        "expected": "[CẦN XÁC NHẬN] Thông báo lỗi hiển thị khi email để trống; spec không nêu nội dung (Q-001)."
+       }
+      ],
+      "expected_result": "Người dùng không thể hoàn tất đăng nhập khi email để trống (§LOGIN.3.1-p1). [CẦN XÁC NHẬN] Nội dung thông báo lỗi hiển thị (Q-001).",
+      "source_refs": [
+       "§LOGIN.3.1-p1"
+      ]
+     },
+     {
+      "id": "TC-LOGIN-002-04",
+      "title": "Email chỉ chứa khoảng trắng: cần xác nhận có được coi là để trống hay không",
+      "req_ids": [
+       "REQ-LOGIN-002",
+       "REQ-LOGIN-003"
+      ],
+      "covers": [
+       "BR-LOGIN-003-1"
+      ],
+      "type": "negative",
+      "priority": "medium",
+      "technique": "Phân vùng tương đương (lớp không hợp lệ: chỉ có khoảng trắng)",
+      "preconditions": [
+       "Người dùng chưa đăng nhập",
+       "Người dùng đang ở màn hình đăng nhập"
+      ],
+      "test_data": [
+       "Email: '   ' (3 ký tự khoảng trắng)",
+       "Mật khẩu: Admin1234"
+      ],
+      "steps": [
+       {
+        "action": "Nhập 3 khoảng trắng vào ô email.",
+        "expected": ""
+       },
+       {
+        "action": "Nhập mật khẩu 'Admin1234' vào ô mật khẩu.",
+        "expected": ""
+       },
+       {
+        "action": "Nhấn nút đăng nhập.",
+        "expected": "[CẦN XÁC NHẬN] Hệ thống chặn hoặc không chặn đăng nhập; spec chưa nói khoảng trắng có được coi là để trống (Q-001)."
+       }
+      ],
+      "expected_result": "[CẦN XÁC NHẬN] Spec không nói email chỉ có khoảng trắng có được coi là để trống hay không; cần xác nhận hệ thống có chặn đăng nhập và thông báo nào (Q-001).",
+      "source_refs": [
+       "§LOGIN.3.1-p1"
+      ]
+     },
+     {
+      "id": "TC-LOGIN-002-05",
+      "title": "Đăng nhập bị chặn khi email sai định dạng",
+      "req_ids": [
+       "REQ-LOGIN-002",
+       "REQ-LOGIN-004"
+      ],
+      "covers": [
+       "BR-LOGIN-004-1",
+       "AC-LOGIN-004-1"
+      ],
+      "type": "negative",
+      "priority": "high",
+      "technique": "Phân vùng tương đương (lớp không hợp lệ: thiếu ký tự @ và miền)",
+      "preconditions": [
+       "Người dùng chưa đăng nhập",
+       "Người dùng đang ở màn hình đăng nhập"
+      ],
+      "test_data": [
+       "Email: nguoidung.example.com",
+       "Mật khẩu: Admin1234"
+      ],
+      "steps": [
+       {
+        "action": "Nhập 'nguoidung.example.com' vào ô email.",
+        "expected": ""
+       },
+       {
+        "action": "Nhập mật khẩu 'Admin1234' vào ô mật khẩu.",
+        "expected": ""
+       },
+       {
+        "action": "Nhấn nút đăng nhập.",
+        "expected": "[CẦN XÁC NHẬN] Thông báo lỗi định dạng email; spec không nêu nội dung (Q-001) và chưa định nghĩa định dạng hợp lệ (Q-002)."
+       }
+      ],
+      "expected_result": "Email sai định dạng thì người dùng không thể hoàn tất đăng nhập (§LOGIN.3.1-p1). [CẦN XÁC NHẬN] Nội dung thông báo lỗi và tiêu chuẩn định dạng email (Q-001, Q-002).",
+      "source_refs": [
+       "§LOGIN.3.1-p1"
+      ]
+     },
+     {
+      "id": "TC-LOGIN-002-06",
+      "title": "Mật khẩu để trống khi đăng nhập: cần xác nhận hành vi",
+      "req_ids": [
+       "REQ-LOGIN-002"
+      ],
+      "covers": [
+       "BR-LOGIN-002-1"
+      ],
+      "type": "negative",
+      "priority": "high",
+      "technique": "Phân vùng tương đương (lớp không hợp lệ: mật khẩu rỗng)",
+      "preconditions": [
+       "Người dùng chưa đăng nhập",
+       "Người dùng đang ở màn hình đăng nhập"
+      ],
+      "test_data": [
+       "Email: admin.test@example.com",
+       "Mật khẩu: '' (để trống)"
+      ],
+      "steps": [
+       {
+        "action": "Nhập 'admin.test@example.com' vào ô email.",
+        "expected": ""
+       },
+       {
+        "action": "Để trống ô mật khẩu.",
+        "expected": ""
+       },
+       {
+        "action": "Nhấn nút đăng nhập.",
+        "expected": "[CẦN XÁC NHẬN] Hệ thống chặn đăng nhập và hiển thị thông báo; spec không nêu mật khẩu có bắt buộc khi đăng nhập hay không."
+       }
+      ],
+      "expected_result": "[CẦN XÁC NHẬN] Spec không nêu việc mật khẩu để trống có chặn đăng nhập hay không và thông báo hiển thị là gì (Q-001, Q-005).",
+      "source_refs": [
+       "§LOGIN.3.1-p1"
+      ]
+     },
+     {
+      "id": "TC-LOGIN-002-07",
+      "title": "Tài khoản Staff đăng nhập bằng email và mật khẩu hợp lệ được chuyển tới Dashboard Staff",
+      "req_ids": [
+       "REQ-LOGIN-002",
+       "REQ-LOGIN-010"
+      ],
+      "covers": [
+       "BR-LOGIN-002-1",
+       "BR-LOGIN-010-2",
+       "AC-LOGIN-010-2"
+      ],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Phân quyền (vai trò Staff được phép đăng nhập)",
+      "preconditions": [
+       "Tài khoản Staff test đang ở trạng thái hoạt động",
+       "Người dùng đang ở màn hình đăng nhập"
+      ],
+      "test_data": [
+       "Email: staff.test@example.com",
+       "Mật khẩu: Staff1234"
+      ],
+      "steps": [
+       {
+        "action": "Nhập email 'staff.test@example.com' vào ô email.",
+        "expected": ""
+       },
+       {
+        "action": "Nhập mật khẩu 'Staff1234' vào ô mật khẩu.",
+        "expected": ""
+       },
+       {
+        "action": "Nhấn nút đăng nhập.",
+        "expected": "Hệ thống chuyển tới trang Dashboard dành cho Staff."
+       }
+      ],
+      "expected_result": "Tài khoản Staff đăng nhập thành công và được chuyển tới trang Dashboard dành cho Staff (§LOGIN.3.1-p4, §LOGIN.2-p1).",
+      "source_refs": [
+       "§LOGIN.3.1-p1",
+       "§LOGIN.3.1-p4",
+       "§LOGIN.2-p1"
+      ]
+     },
+     {
+      "id": "TC-LOGIN-002-08",
+      "title": "Admin được phép truy cập trang quản lý tài khoản sau khi đăng nhập",
+      "req_ids": [
+       "REQ-LOGIN-002"
+      ],
+      "covers": [],
+      "type": "authorization",
+      "priority": "medium",
+      "technique": "Phân quyền (vai trò Admin được phép)",
+      "preconditions": [
+       "Admin đã đăng nhập thành công bằng tài khoản admin.test@example.com",
+       "Đang ở trang Dashboard Admin"
+      ],
+      "test_data": [
+       "Tài khoản: admin.test@example.com",
+       "Trang đích: trang quản lý tài khoản người dùng"
+      ],
+      "steps": [
+       {
+        "action": "Từ Dashboard Admin, mở trang quản lý tài khoản người dùng.",
+        "expected": "Trang quản lý tài khoản được hiển thị."
+       }
+      ],
+      "expected_result": "Admin truy cập được trang quản lý tài khoản người dùng (§LOGIN.2-p1, §LOGIN.3.2-p1).",
+      "source_refs": [
+       "§LOGIN.2-p1",
+       "§LOGIN.3.2-p1"
+      ]
+     },
+     {
+      "id": "TC-LOGIN-002-09",
+      "title": "Staff bị chặn khi truy cập trực tiếp trang quản lý tài khoản",
+      "req_ids": [
+       "REQ-LOGIN-002"
+      ],
+      "covers": [],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Phân quyền (vai trò Staff bị cấm; kiểm tra truy cập trực tiếp qua URL)",
+      "preconditions": [
+       "Staff đã đăng nhập thành công bằng tài khoản staff.test@example.com",
+       "Đang ở trang Dashboard Staff"
+      ],
+      "test_data": [
+       "Tài khoản: staff.test@example.com",
+       "Địa chỉ trang quản lý tài khoản: [CẦN XÁC NHẬN] đường dẫn chính xác"
+      ],
+      "steps": [
+       {
+        "action": "Nhập trực tiếp địa chỉ trang quản lý tài khoản vào thanh địa chỉ trình duyệt.",
+        "expected": "[CẦN XÁC NHẬN] Hành vi chặn (thông báo hoặc chuyển hướng) chưa được spec nêu."
+       }
+      ],
+      "expected_result": "Staff không truy cập được trang quản lý tài khoản, kể cả khi truy cập trực tiếp qua địa chỉ (§LOGIN.3.2-p1). [CẦN XÁC NHẬN] Thông báo hoặc trang chuyển hướng khi bị chặn.",
+      "source_refs": [
+       "§LOGIN.3.2-p1",
+       "§LOGIN.2-p1"
+      ]
+     },
+     {
+      "id": "TC-LOGIN-002-10",
+      "title": "Staff được phép xem báo cáo sau khi đăng nhập",
+      "req_ids": [
+       "REQ-LOGIN-002"
+      ],
+      "covers": [],
+      "type": "authorization",
+      "priority": "medium",
+      "technique": "Phân quyền (vai trò Staff được phép)",
+      "preconditions": [
+       "Staff đã đăng nhập thành công bằng tài khoản staff.test@example.com",
+       "Đang ở trang Dashboard Staff"
+      ],
+      "test_data": [
+       "Tài khoản: staff.test@example.com"
+      ],
+      "steps": [
+       {
+        "action": "Từ Dashboard Staff, mở trang báo cáo.",
+        "expected": "[CẦN XÁC NHẬN] Tên và đường dẫn trang báo cáo chưa được spec nêu; trang báo cáo được hiển thị."
+       }
+      ],
+      "expected_result": "Staff xem được báo cáo (§LOGIN.2-p1). [CẦN XÁC NHẬN] Tên và vị trí trang báo cáo.",
+      "source_refs": [
+       "§LOGIN.2-p1"
+      ]
+     },
+     {
+      "id": "TC-LOGIN-002-11",
+      "title": "Mất kết nối khi nhấn đăng nhập: cần xác nhận hành vi hệ thống",
+      "req_ids": [
+       "REQ-LOGIN-002"
+      ],
+      "covers": [
+       "BR-LOGIN-002-1"
+      ],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "Error guessing (mất mạng khi gửi form)",
+      "preconditions": [
+       "Người dùng đang ở màn hình đăng nhập",
+       "Đã nhập đủ email và mật khẩu hợp lệ"
+      ],
+      "test_data": [
+       "Email: admin.test@example.com",
+       "Mật khẩu: Admin1234",
+       "Trạng thái mạng: ngắt kết nối ngay trước khi nhấn đăng nhập"
+      ],
+      "steps": [
+       {
+        "action": "Nhập email và mật khẩu hợp lệ.",
+        "expected": ""
+       },
+       {
+        "action": "Ngắt kết nối mạng.",
+        "expected": ""
+       },
+       {
+        "action": "Nhấn nút đăng nhập.",
+        "expected": "[CẦN XÁC NHẬN] Hệ thống hiển thị thông báo lỗi kết nối; spec không nêu hành vi khi mất mạng."
+       }
+      ],
+      "expected_result": "[CẦN XÁC NHẬN] Spec không nêu hành vi khi mất kết nối trong lúc đăng nhập; cần xác nhận thông báo hiển thị và trạng thái đăng nhập.",
+      "source_refs": [
+       "§LOGIN.3.1-p1"
+      ]
+     },
+     {
+      "id": "TC-LOGIN-002-12",
+      "title": "Nhấn đăng nhập nhiều lần liên tiếp: cần xác nhận hành vi",
+      "req_ids": [
+       "REQ-LOGIN-002"
+      ],
+      "covers": [
+       "BR-LOGIN-002-1"
+      ],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "Error guessing (thao tác lặp, double-click submit)",
+      "preconditions": [
+       "Người dùng đang ở màn hình đăng nhập",
+       "Đã nhập đủ email và mật khẩu hợp lệ"
+      ],
+      "test_data": [
+       "Email: admin.test@example.com",
+       "Mật khẩu: Admin1234",
+       "Số lần nhấn: 3 lần liên tiếp trong 1 giây"
+      ],
+      "steps": [
+       {
+        "action": "Nhập email và mật khẩu hợp lệ.",
+        "expected": ""
+       },
+       {
+        "action": "Nhấn nút đăng nhập 3 lần liên tiếp trong 1 giây.",
+        "expected": "[CẦN XÁC NHẬN] Số lần xử lý yêu cầu đăng nhập; spec không nêu hành vi khi gửi lặp."
+       }
+      ],
+      "expected_result": "[CẦN XÁC NHẬN] Spec không nêu hành vi khi người dùng gửi lặp yêu cầu đăng nhập; cần xác nhận chỉ xử lý một yêu cầu và không tạo nhiều phiên đăng nhập.",
+      "source_refs": [
+       "§LOGIN.3.1-p1"
+      ]
+     }
+    ],
+    "not_applicable": [
+     {
+      "type": "boundary",
+      "reason": "BR-LOGIN-002-1 (Đăng nhập bằng email và mật khẩu) không có giới hạn số, độ dài hay thời gian. Giới hạn độ dài mật khẩu 8-32 ký tự thuộc REQ-LOGIN-005 và sẽ được thiết kế boundary tại requirement đó để tránh trùng lặp."
+     }
+    ]
+   },
+   "findings": [
+    {
+     "id": "F-LOGIN-001",
+     "kind": "missing_coverage",
+     "severity": "major",
+     "req_id": "REQ-LOGIN-002",
+     "tc_ids": [],
+     "detail": "Không có case nào kiểm đăng nhập bằng email đúng định dạng nhưng chưa có tài khoản trong hệ thống, hoặc cặp email-mật khẩu không khớp tài khoản nào. Spec chỉ nêu đăng nhập bằng email và mật khẩu (§LOGIN.3.1-p1) và chuyển Dashboard khi đăng nhập thành công (§LOGIN.3.1-p4). Mọi case hiện tại đều dùng tài khoản tồn tại. REQ-LOGIN-002 không có ambiguity nào về trường hợp này nên không có lý do để bỏ qua.",
+     "suggestion": "Thêm case negative: nhập email đúng định dạng chưa đăng ký kèm mật khẩu đạt quy tắc, bấm Đăng nhập; expected là không đăng nhập được và không chuyển tới Dashboard. Nội dung thông báo để [CẦN XÁC NHẬN]. Nếu spec chưa nói thông báo có phân biệt sai email với sai mật khẩu hay không, bổ sung câu hỏi mở vào ambiguities của REQ-LOGIN-002.",
+     "source_refs": [
+      "§LOGIN.3.1-p1",
+      "§LOGIN.3.1-p4"
+     ]
+    }
+   ]
+  }
+ }
+}

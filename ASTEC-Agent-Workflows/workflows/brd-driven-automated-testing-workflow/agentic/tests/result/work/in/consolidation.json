@@ -1,0 +1,590 @@
+{
+ "task_id": "consolidation",
+ "agent": "testgen:spec-consolidator",
+ "run_dir": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\runs\\p6b-effort",
+ "output": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\runs\\p6b-effort\\work\\out\\consolidation.json",
+ "schema": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\schemas\\consolidation_result.json",
+ "read": [
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\runs\\p6b-effort\\context\\shared.md"
+ ],
+ "spec_id": "",
+ "context_hash": "0bcd695e8d60ad725691bb1d55ead956af44faa7d04ad647957a7f1e1520f5e3",
+ "extra_hash": "",
+ "data": {
+  "specs": [
+   {
+    "spec_id": "LOGIN",
+    "role_matrix": [
+     {
+      "role": "Admin",
+      "allowed_actions": [
+       "Quản lý tài khoản người dùng (§LOGIN.2-p1)",
+       "Khóa tài khoản Staff (§LOGIN.3.2-p1)",
+       "Mở khóa tài khoản Staff (§LOGIN.3.2-p1)"
+      ],
+      "denied_actions": []
+     },
+     {
+      "role": "Staff",
+      "allowed_actions": [
+       "Xem báo cáo (§LOGIN.2-p1)"
+      ],
+      "denied_actions": [
+       "Truy cập trang quản lý tài khoản (§LOGIN.3.2-p1)",
+       "Thực hiện thao tác khác ngoài việc xem báo cáo (§LOGIN.2-p1)"
+      ]
+     }
+    ],
+    "requirements": [
+     {
+      "id": "REQ-LOGIN-001",
+      "module": "LOGIN",
+      "type": "functional",
+      "title": "Hai vai trò Admin và Staff với phạm vi quyền khác nhau",
+      "description": "Hệ thống có hai vai trò Admin và Staff. Admin được quản lý tài khoản người dùng; Staff chỉ xem báo cáo.",
+      "actors": [
+       "Admin",
+       "Staff"
+      ],
+      "business_rules": [
+       "Hệ thống có hai vai trò: Admin và Staff.",
+       "Admin được quản lý tài khoản người dùng.",
+       "Staff chỉ xem báo cáo."
+      ],
+      "acceptance_criteria": [
+       "Tài khoản có vai trò Staff chỉ được xem báo cáo, không thực hiện được thao tác quản lý tài khoản.",
+       "Tài khoản có vai trò Admin thực hiện được thao tác quản lý tài khoản người dùng."
+      ],
+      "source_refs": [
+       "§LOGIN.2-p1"
+      ],
+      "test_cases": 9
+     },
+     {
+      "id": "REQ-LOGIN-002",
+      "module": "LOGIN",
+      "type": "functional",
+      "title": "Người dùng nhập email và mật khẩu để đăng nhập",
+      "description": "Người dùng nhập email và mật khẩu để đăng nhập.",
+      "actors": [
+       "Người dùng"
+      ],
+      "business_rules": [
+       "Đăng nhập bằng email và mật khẩu."
+      ],
+      "acceptance_criteria": [
+       "Màn hình đăng nhập cho phép người dùng nhập email và mật khẩu."
+      ],
+      "source_refs": [
+       "§LOGIN.3.1-p1"
+      ],
+      "test_cases": 14
+     },
+     {
+      "id": "REQ-LOGIN-003",
+      "module": "LOGIN",
+      "type": "functional",
+      "title": "Email bắt buộc khi đăng nhập",
+      "description": "Email là trường bắt buộc khi đăng nhập.",
+      "actors": [
+       "Người dùng"
+      ],
+      "business_rules": [
+       "Email là bắt buộc."
+      ],
+      "acceptance_criteria": [
+       "Khi email để trống, người dùng không thể hoàn tất đăng nhập."
+      ],
+      "source_refs": [
+       "§LOGIN.3.1-p1"
+      ],
+      "test_cases": 7
+     },
+     {
+      "id": "REQ-LOGIN-004",
+      "module": "LOGIN",
+      "type": "functional",
+      "title": "Email phải đúng định dạng email",
+      "description": "Email nhập vào khi đăng nhập phải đúng định dạng email.",
+      "actors": [
+       "Người dùng"
+      ],
+      "business_rules": [
+       "Email phải đúng định dạng email."
+      ],
+      "acceptance_criteria": [
+       "Email sai định dạng thì người dùng không thể hoàn tất đăng nhập."
+      ],
+      "source_refs": [
+       "§LOGIN.3.1-p1"
+      ],
+      "test_cases": 10
+     },
+     {
+      "id": "REQ-LOGIN-005",
+      "module": "LOGIN",
+      "type": "functional",
+      "title": "Mật khẩu dài từ 8 đến 32 ký tự",
+      "description": "Mật khẩu khi đăng nhập phải có độ dài từ 8 đến 32 ký tự.",
+      "actors": [
+       "Người dùng"
+      ],
+      "business_rules": [
+       "Mật khẩu dài từ 8 đến 32 ký tự."
+      ],
+      "acceptance_criteria": [
+       "Mật khẩu có độ dài nằm ngoài khoảng 8 đến 32 ký tự không được chấp nhận."
+      ],
+      "source_refs": [
+       "§LOGIN.3.1-p2"
+      ],
+      "test_cases": 14
+     },
+     {
+      "id": "REQ-LOGIN-006",
+      "module": "LOGIN",
+      "type": "functional",
+      "title": "Mật khẩu có ít nhất một chữ hoa",
+      "description": "Mật khẩu phải có ít nhất một chữ hoa.",
+      "actors": [
+       "Người dùng"
+      ],
+      "business_rules": [
+       "Mật khẩu phải có ít nhất một chữ hoa."
+      ],
+      "acceptance_criteria": [
+       "Mật khẩu không có chữ hoa nào không được chấp nhận."
+      ],
+      "source_refs": [
+       "§LOGIN.3.1-p2"
+      ],
+      "test_cases": 6
+     },
+     {
+      "id": "REQ-LOGIN-007",
+      "module": "LOGIN",
+      "type": "functional",
+      "title": "Mật khẩu có ít nhất một chữ số",
+      "description": "Mật khẩu phải có ít nhất một chữ số.",
+      "actors": [
+       "Người dùng"
+      ],
+      "business_rules": [
+       "Mật khẩu phải có ít nhất một chữ số."
+      ],
+      "acceptance_criteria": [
+       "Mật khẩu không có chữ số nào không được chấp nhận."
+      ],
+      "source_refs": [
+       "§LOGIN.3.1-p2"
+      ],
+      "test_cases": 10
+     },
+     {
+      "id": "REQ-LOGIN-008",
+      "module": "LOGIN",
+      "type": "functional",
+      "title": "Nhập sai mật khẩu 5 lần liên tiếp thì tài khoản bị khóa",
+      "description": "Khi người dùng nhập sai mật khẩu 5 lần liên tiếp, tài khoản bị khóa.",
+      "actors": [
+       "Người dùng"
+      ],
+      "business_rules": [
+       "Ngưỡng khóa: nhập sai mật khẩu 5 lần liên tiếp.",
+       "Hậu quả: tài khoản bị khóa."
+      ],
+      "acceptance_criteria": [
+       "Sau lần nhập sai mật khẩu thứ 5 liên tiếp, tài khoản bị khóa.",
+       "Nhập sai mật khẩu chưa đủ 5 lần liên tiếp thì tài khoản không bị khóa."
+      ],
+      "source_refs": [
+       "§LOGIN.3.1-p3"
+      ],
+      "test_cases": 11
+     },
+     {
+      "id": "REQ-LOGIN-009",
+      "module": "LOGIN",
+      "type": "functional",
+      "title": "Tài khoản bị khóa trong 15 phút",
+      "description": "Tài khoản bị khóa trong 15 phút sau khi nhập sai mật khẩu 5 lần liên tiếp.",
+      "actors": [
+       "Người dùng"
+      ],
+      "business_rules": [
+       "Thời gian khóa tài khoản là 15 phút."
+      ],
+      "acceptance_criteria": [
+       "Trong thời gian khóa 15 phút, tài khoản bị khóa không đăng nhập được."
+      ],
+      "source_refs": [
+       "§LOGIN.3.1-p3"
+      ],
+      "test_cases": 12
+     },
+     {
+      "id": "REQ-LOGIN-010",
+      "module": "LOGIN",
+      "type": "functional",
+      "title": "Đăng nhập thành công chuyển tới Dashboard tương ứng vai trò",
+      "description": "Khi đăng nhập thành công, hệ thống chuyển người dùng tới trang Dashboard tương ứng với vai trò của tài khoản.",
+      "actors": [
+       "Admin",
+       "Staff"
+      ],
+      "business_rules": [
+       "Đăng nhập thành công thì chuyển tới trang Dashboard.",
+       "Trang Dashboard tương ứng với vai trò của tài khoản (Admin hoặc Staff)."
+      ],
+      "acceptance_criteria": [
+       "Tài khoản Admin đăng nhập thành công được chuyển tới Dashboard dành cho Admin.",
+       "Tài khoản Staff đăng nhập thành công được chuyển tới Dashboard dành cho Staff."
+      ],
+      "source_refs": [
+       "§LOGIN.3.1-p4",
+       "§LOGIN.2-p1"
+      ],
+      "test_cases": 7
+     },
+     {
+      "id": "REQ-LOGIN-011",
+      "module": "LOGIN",
+      "type": "functional",
+      "title": "Admin khóa tài khoản Staff",
+      "description": "Admin có thể khóa tài khoản Staff.",
+      "actors": [
+       "Admin"
+      ],
+      "business_rules": [
+       "Admin có thể khóa tài khoản Staff."
+      ],
+      "acceptance_criteria": [
+       "Admin khóa thành công một tài khoản Staff.",
+       "Tài khoản Staff đã bị khóa không đăng nhập được."
+      ],
+      "source_refs": [
+       "§LOGIN.3.2-p1",
+       "§LOGIN.2-p1"
+      ],
+      "test_cases": 10
+     },
+     {
+      "id": "REQ-LOGIN-012",
+      "module": "LOGIN",
+      "type": "functional",
+      "title": "Admin mở khóa tài khoản Staff",
+      "description": "Admin có thể mở khóa tài khoản Staff đang bị khóa.",
+      "actors": [
+       "Admin"
+      ],
+      "business_rules": [
+       "Admin có thể mở khóa tài khoản Staff."
+      ],
+      "acceptance_criteria": [
+       "Admin mở khóa thành công một tài khoản Staff đang bị khóa.",
+       "Sau khi được mở khóa, tài khoản Staff đăng nhập lại được."
+      ],
+      "source_refs": [
+       "§LOGIN.3.2-p1",
+       "§LOGIN.2-p1"
+      ],
+      "test_cases": 10
+     },
+     {
+      "id": "REQ-LOGIN-013",
+      "module": "LOGIN",
+      "type": "functional",
+      "title": "Staff không truy cập được trang quản lý tài khoản",
+      "description": "Staff không truy cập được trang quản lý tài khoản.",
+      "actors": [
+       "Staff"
+      ],
+      "business_rules": [
+       "Staff không được truy cập trang quản lý tài khoản."
+      ],
+      "acceptance_criteria": [
+       "Tài khoản Staff không truy cập được trang quản lý tài khoản."
+      ],
+      "source_refs": [
+       "§LOGIN.3.2-p1"
+      ],
+      "test_cases": 6
+     },
+     {
+      "id": "REQ-LOGIN-014",
+      "module": "LOGIN",
+      "type": "non_functional",
+      "title": "Thời gian phản hồi đăng nhập dưới 2 giây với 200 người dùng đồng thời",
+      "description": "Thời gian phản hồi đăng nhập dưới 2 giây khi có 200 người dùng đồng thời.",
+      "actors": [
+       "Người dùng"
+      ],
+      "business_rules": [
+       "Thời gian phản hồi đăng nhập dưới 2 giây.",
+       "Điều kiện tải: 200 người dùng đồng thời."
+      ],
+      "acceptance_criteria": [
+       "Khi 200 người dùng đồng thời đăng nhập, thời gian phản hồi đăng nhập dưới 2 giây."
+      ],
+      "source_refs": [
+       "§LOGIN.4-p1"
+      ],
+      "test_cases": 9
+     }
+    ]
+   },
+   {
+    "spec_id": "BOOKING",
+    "role_matrix": [
+     {
+      "role": "Khách hàng",
+      "allowed_actions": [
+       "Đặt lịch hẹn khám qua trang web",
+       "Xem lịch hẹn của chính mình",
+       "Hủy lịch hẹn của chính mình"
+      ],
+      "denied_actions": [
+       "Xem lịch hẹn của người khác",
+       "Hủy lịch hẹn của người khác"
+      ]
+     },
+     {
+      "role": "Nhân viên lễ tân",
+      "allowed_actions": [
+       "Xem mọi lịch hẹn"
+      ],
+      "denied_actions": [
+       "Hủy lịch hẹn đã xác nhận"
+      ]
+     }
+    ],
+    "requirements": [
+     {
+      "id": "REQ-BOOKING-001",
+      "module": "BOOKING",
+      "type": "functional",
+      "title": "Đặt lịch hẹn khám qua trang web",
+      "description": "Khách hàng đặt lịch hẹn khám qua trang web.",
+      "actors": [
+       "Khách hàng"
+      ],
+      "business_rules": [],
+      "acceptance_criteria": [
+       "Khách hàng đặt được lịch hẹn khám qua trang web."
+      ],
+      "source_refs": [
+       "§BOOKING.1-p1"
+      ],
+      "test_cases": 20
+     },
+     {
+      "id": "REQ-BOOKING-002",
+      "module": "BOOKING",
+      "type": "functional",
+      "title": "Form đặt lịch gồm họ tên, số điện thoại và ngày hẹn",
+      "description": "Khách nhập họ tên, số điện thoại và ngày hẹn khi đặt lịch hẹn.",
+      "actors": [
+       "Khách hàng"
+      ],
+      "business_rules": [],
+      "acceptance_criteria": [
+       "Khi đặt lịch, khách nhập được đủ ba thông tin: họ tên, số điện thoại, ngày hẹn."
+      ],
+      "source_refs": [
+       "§BOOKING.1.1-p1"
+      ],
+      "test_cases": 22
+     },
+     {
+      "id": "REQ-BOOKING-003",
+      "module": "BOOKING",
+      "type": "functional",
+      "title": "Họ tên bắt buộc, từ 2 đến 50 ký tự",
+      "description": "Họ tên là trường bắt buộc, độ dài từ 2 đến 50 ký tự.",
+      "actors": [
+       "Khách hàng"
+      ],
+      "business_rules": [
+       "Họ tên là trường bắt buộc.",
+       "Họ tên có độ dài từ 2 đến 50 ký tự."
+      ],
+      "acceptance_criteria": [
+       "Họ tên để trống thì không hợp lệ.",
+       "Họ tên có từ 2 đến 50 ký tự thì hợp lệ.",
+       "Họ tên có độ dài ngoài khoảng 2 đến 50 ký tự thì không hợp lệ."
+      ],
+      "source_refs": [
+       "§BOOKING.1.1-p1"
+      ],
+      "test_cases": 11
+     },
+     {
+      "id": "REQ-BOOKING-004",
+      "module": "BOOKING",
+      "type": "functional",
+      "title": "Số điện thoại bắt buộc, gồm 10 chữ số và bắt đầu bằng 0",
+      "description": "Số điện thoại là trường bắt buộc, gồm đúng 10 chữ số và bắt đầu bằng số 0.",
+      "actors": [
+       "Khách hàng"
+      ],
+      "business_rules": [
+       "Số điện thoại là trường bắt buộc.",
+       "Số điện thoại gồm đúng 10 chữ số.",
+       "Số điện thoại bắt đầu bằng số 0."
+      ],
+      "acceptance_criteria": [
+       "Số điện thoại để trống thì không hợp lệ.",
+       "Số điện thoại gồm đúng 10 chữ số và bắt đầu bằng số 0 thì hợp lệ.",
+       "Số điện thoại không đủ hoặc vượt quá 10 chữ số, hoặc không bắt đầu bằng số 0, thì không hợp lệ."
+      ],
+      "source_refs": [
+       "§BOOKING.1.1-p2"
+      ],
+      "test_cases": 13
+     },
+     {
+      "id": "REQ-BOOKING-005",
+      "module": "BOOKING",
+      "type": "functional",
+      "title": "Ngày hẹn từ hôm nay trở đi",
+      "description": "Ngày hẹn phải từ hôm nay trở đi; không được chọn ngày trong quá khứ.",
+      "actors": [
+       "Khách hàng"
+      ],
+      "business_rules": [
+       "Ngày hẹn phải từ hôm nay trở đi; không được chọn ngày trong quá khứ."
+      ],
+      "acceptance_criteria": [
+       "Chọn ngày hẹn trong quá khứ thì không được chấp nhận.",
+       "Chọn ngày hẹn là hôm nay hoặc sau hôm nay thì được chấp nhận."
+      ],
+      "source_refs": [
+       "§BOOKING.1.1-p3"
+      ],
+      "test_cases": 8
+     },
+     {
+      "id": "REQ-BOOKING-006",
+      "module": "BOOKING",
+      "type": "functional",
+      "title": "Tối đa 3 lịch hẹn mỗi số điện thoại trong một ngày",
+      "description": "Mỗi số điện thoại được đặt tối đa 3 lịch hẹn cho cùng một ngày. Lịch thứ 4 bị từ chối với thông báo \"Bạn đã đạt giới hạn lịch hẹn trong ngày\".",
+      "actors": [
+       "Khách hàng"
+      ],
+      "business_rules": [
+       "Mỗi số điện thoại được đặt tối đa 3 lịch hẹn cho cùng một ngày."
+      ],
+      "acceptance_criteria": [
+       "Lịch hẹn thứ 4 của cùng một số điện thoại trong cùng một ngày bị từ chối.",
+       "Khi lịch thứ 4 bị từ chối, hệ thống hiển thị thông báo \"Bạn đã đạt giới hạn lịch hẹn trong ngày\"."
+      ],
+      "source_refs": [
+       "§BOOKING.1.2-p1"
+      ],
+      "test_cases": 13
+     },
+     {
+      "id": "REQ-BOOKING-007",
+      "module": "BOOKING",
+      "type": "functional",
+      "title": "Gửi tin nhắn xác nhận sau khi đặt lịch thành công",
+      "description": "Hệ thống gửi tin nhắn xác nhận sau khi đặt lịch thành công.",
+      "actors": [
+       "Khách hàng"
+      ],
+      "business_rules": [],
+      "acceptance_criteria": [
+       "Sau khi đặt lịch thành công, hệ thống gửi tin nhắn xác nhận."
+      ],
+      "source_refs": [
+       "§BOOKING.1.2-p2"
+      ],
+      "test_cases": 6
+     },
+     {
+      "id": "REQ-BOOKING-008",
+      "module": "BOOKING",
+      "type": "functional",
+      "title": "Khách hàng xem lịch hẹn của chính mình",
+      "description": "Khách hàng chỉ xem lịch hẹn của chính mình.",
+      "actors": [
+       "Khách hàng"
+      ],
+      "business_rules": [],
+      "acceptance_criteria": [
+       "Khách hàng xem được lịch hẹn của chính mình.",
+       "Khách hàng không xem được lịch hẹn của người khác."
+      ],
+      "source_refs": [
+       "§BOOKING.2-p1"
+      ],
+      "test_cases": 8
+     },
+     {
+      "id": "REQ-BOOKING-009",
+      "module": "BOOKING",
+      "type": "functional",
+      "title": "Khách hàng hủy lịch hẹn của chính mình",
+      "description": "Khách hàng chỉ hủy lịch hẹn của chính mình.",
+      "actors": [
+       "Khách hàng"
+      ],
+      "business_rules": [],
+      "acceptance_criteria": [
+       "Khách hàng hủy được lịch hẹn của chính mình.",
+       "Khách hàng không hủy được lịch hẹn của người khác."
+      ],
+      "source_refs": [
+       "§BOOKING.2-p1"
+      ],
+      "test_cases": 8
+     },
+     {
+      "id": "REQ-BOOKING-010",
+      "module": "BOOKING",
+      "type": "functional",
+      "title": "Nhân viên lễ tân xem mọi lịch hẹn",
+      "description": "Nhân viên lễ tân xem được mọi lịch hẹn.",
+      "actors": [
+       "Nhân viên lễ tân"
+      ],
+      "business_rules": [],
+      "acceptance_criteria": [
+       "Nhân viên lễ tân xem được mọi lịch hẹn."
+      ],
+      "source_refs": [
+       "§BOOKING.2-p1"
+      ],
+      "test_cases": 9
+     },
+     {
+      "id": "REQ-BOOKING-011",
+      "module": "BOOKING",
+      "type": "functional",
+      "title": "Nhân viên lễ tân không hủy lịch đã xác nhận",
+      "description": "Nhân viên lễ tân không được hủy lịch hẹn đã xác nhận.",
+      "actors": [
+       "Nhân viên lễ tân"
+      ],
+      "business_rules": [
+       "Nhân viên lễ tân không được hủy lịch hẹn đã xác nhận."
+      ],
+      "acceptance_criteria": [
+       "Thao tác hủy lịch hẹn đã xác nhận của nhân viên lễ tân bị chặn."
+      ],
+      "source_refs": [
+       "§BOOKING.2-p1"
+      ],
+      "test_cases": 6
+     }
+    ]
+   }
+  ],
+  "depends_on": {
+   "BOOKING": [
+    "LOGIN"
+   ]
+  }
+ }
+}

@@ -1,0 +1,355 @@
+{
+  "findings": [
+    {
+      "id": "",
+      "kind": "wrong_expected",
+      "severity": "major",
+      "req_id": "REQ-LOGIN-005",
+      "tc_ids": [
+        "TC-LOGIN-005-02",
+        "TC-LOGIN-005-04",
+        "TC-LOGIN-005-05",
+        "TC-LOGIN-005-06",
+        "TC-LOGIN-005-07",
+        "TC-LOGIN-005-10",
+        "TC-LOGIN-006-03",
+        "TC-LOGIN-007-01",
+        "TC-LOGIN-007-02",
+        "TC-LOGIN-007-03",
+        "TC-LOGIN-007-06",
+        "TC-LOGIN-007-07"
+      ],
+      "detail": "Quy tắc độ dài, chữ hoa, chữ số nằm trong mục '3.1 Đăng nhập' nhưng Q-LOGIN-005 (REQ-LOGIN-005) chưa trả lời việc quy tắc có áp dụng khi đăng nhập hay chỉ khi tạo/đổi mật khẩu. Các case trên khẳng định kết quả chấp nhận/từ chối khi đăng nhập như đã xác nhận trong expected. Một số chỉ ghi giả định ở precondition (005-02, 005-07, 007-01 đến 007-07), một số không ghi gì về Q-LOGIN-005 (005-04, 005-05, 005-06, 005-10, 006-03). Nếu quyết định của QA lead khác giả định thì expected sai.",
+      "suggestion": "Với mọi case phụ thuộc Q-LOGIN-005, thêm [CẦN XÁC NHẬN] (Q-LOGIN-005) vào expected_result chứ không chỉ ở precondition; bổ sung Q-LOGIN-005 vào precondition của TC-LOGIN-005-04, 005-05, 005-06, 005-10, 006-03. Hoặc tách một case xác nhận phạm vi quy tắc và chỉ giữ các case BVA sau khi Q-LOGIN-005 được trả lời.",
+      "source_refs": [
+        "§LOGIN.3.1-p2"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "wrong_expected",
+      "severity": "major",
+      "req_id": "REQ-LOGIN-007",
+      "tc_ids": [
+        "TC-LOGIN-007-08"
+      ],
+      "detail": "Case yêu cầu Staff thử 'đặt mật khẩu cho một tài khoản khác' qua giao diện hoặc API và kỳ vọng 'không đặt được mật khẩu cho tài khoản khác', ghi căn cứ §LOGIN.3.2-p1 và §LOGIN.2-p1. Spec không có chức năng đặt/đổi mật khẩu cho tài khoản khác; §LOGIN.3.2-p1 chỉ nêu khóa và mở khóa. Expected này tự bịa so với spec. Case cũng không liên quan tới quy tắc chữ số của REQ-LOGIN-007, và covers đang rỗng.",
+      "suggestion": "Bỏ bước 2 và expected về đặt mật khẩu. Phần chặn truy cập trang quản lý đã được kiểm ở TC-LOGIN-001-06 và TC-LOGIN-013-02, nên có thể gỡ case này. Nếu muốn kiểm việc đặt mật khẩu cho tài khoản khác, cần có yêu cầu trong spec trước.",
+      "source_refs": [
+        "§LOGIN.3.2-p1",
+        "§LOGIN.2-p1"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "ambiguous",
+      "severity": "minor",
+      "req_id": "REQ-LOGIN-006",
+      "tc_ids": [
+        "TC-LOGIN-006-03"
+      ],
+      "detail": "Test data ghi mật khẩu 'abcdefgH1' là 8 ký tự, nhưng chuỗi này có 9 ký tự (a-b-c-d-e-f-g-H-1). Chữ hoa 'H' nằm ở vị trí 8, không phải 'ở cuối chuỗi' như title ghi. Case vì vậy không kiểm đúng biên 8 ký tự mà mô tả, và độ dài thực tế không khớp mô tả.",
+      "suggestion": "Đổi mật khẩu thành 'abcdef1H' (8 ký tự, đúng 1 chữ hoa ở cuối, có chữ số) để khớp title, precondition và expected.",
+      "source_refs": [
+        "§LOGIN.3.1-p2"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-LOGIN-013",
+      "tc_ids": [
+        "TC-LOGIN-001-06",
+        "TC-LOGIN-002-09",
+        "TC-LOGIN-005-14",
+        "TC-LOGIN-008-06",
+        "TC-LOGIN-009-07",
+        "TC-LOGIN-010-05",
+        "TC-LOGIN-011-06",
+        "TC-LOGIN-013-01",
+        "TC-LOGIN-013-02"
+      ],
+      "detail": "Cùng kiểm một ý: Staff bị chặn truy cập trang quản lý tài khoản (§LOGIN.3.2-p1). Các case lặp lại cùng điều kiện (Staff đã đăng nhập, truy cập qua menu hoặc gõ URL trực tiếp). Nhiều case được đặt dưới requirement khác (REQ-LOGIN-002, -005, -008, -009, -010, -011) thay vì REQ-LOGIN-013 mà nội dung thực sự kiểm, nên làm sai thống kê coverage theo requirement.",
+      "suggestion": "Giữ tối đa một case cho mỗi phương thức truy cập: TC-LOGIN-013-01 (qua menu) và TC-LOGIN-013-02 (gõ URL trực tiếp), có thể giữ thêm TC-LOGIN-001-06 vì case này gắn cả BR-LOGIN-001-3. Gỡ các case còn lại, hoặc gộp điều kiện phụ vào case đã giữ. Case nào được giữ thì đặt req_ids đúng requirement mà nó kiểm.",
+      "source_refs": [
+        "§LOGIN.3.2-p1",
+        "§LOGIN.2-p1"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-LOGIN-001",
+      "tc_ids": [
+        "TC-LOGIN-001-04",
+        "TC-LOGIN-002-10",
+        "TC-LOGIN-005-13",
+        "TC-LOGIN-009-09",
+        "TC-LOGIN-013-03"
+      ],
+      "detail": "Cùng kiểm Staff mở và xem được báo cáo (§LOGIN.2-p1). Năm case lặp lại cùng một lớp (vai trò Staff, thao tác được phép). TC-LOGIN-002-10 và TC-LOGIN-009-09 có covers rỗng, và TC-LOGIN-009-09 đặt dưới REQ-LOGIN-009 dù REQ-LOGIN-009 không nói về báo cáo.",
+      "suggestion": "Giữ TC-LOGIN-001-04 (case đã ghi rõ mục báo cáo cần QA lead xác nhận) và gỡ các case còn lại. Nếu cần kiểm thêm phạm vi báo cáo, bổ sung vào case đó thay vì tạo case mới.",
+      "source_refs": [
+        "§LOGIN.2-p1"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-LOGIN-001",
+      "tc_ids": [
+        "TC-LOGIN-001-05",
+        "TC-LOGIN-002-08",
+        "TC-LOGIN-005-12",
+        "TC-LOGIN-010-04",
+        "TC-LOGIN-013-05"
+      ],
+      "detail": "Cùng kiểm Admin truy cập được trang quản lý tài khoản và thực hiện thao tác quản lý (§LOGIN.2-p1, §LOGIN.3.2-p1). Năm case lặp lại cùng lớp (Admin, thao tác được phép). TC-LOGIN-002-08 có covers rỗng; TC-LOGIN-005-12 đặt dưới REQ-LOGIN-005 nhưng không kiểm quy tắc độ dài.",
+      "suggestion": "Giữ TC-LOGIN-001-05 và gỡ các case còn lại. Phần đối chứng với Staff đã có TC-LOGIN-001-06.",
+      "source_refs": [
+        "§LOGIN.2-p1",
+        "§LOGIN.3.2-p1"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-LOGIN-010",
+      "tc_ids": [
+        "TC-LOGIN-002-02",
+        "TC-LOGIN-010-01",
+        "TC-LOGIN-004-01",
+        "TC-LOGIN-002-07",
+        "TC-LOGIN-010-02",
+        "TC-LOGIN-001-03",
+        "TC-LOGIN-004-07"
+      ],
+      "detail": "Cùng kiểm đăng nhập hợp lệ rồi chuyển tới Dashboard theo vai trò (§LOGIN.3.1-p4). Với Admin: TC-LOGIN-002-02, 010-01 và 004-01 cùng kỳ vọng Dashboard Admin. Với Staff: TC-LOGIN-002-07, 010-02, 001-03 và 004-07 cùng kỳ vọng Dashboard Staff. Các case dùng cùng luồng và cùng expected, chỉ khác dữ liệu nhưng không khác lớp tương đương.",
+      "suggestion": "Giữ TC-LOGIN-010-01 (Admin) và TC-LOGIN-010-02 (Staff) vì chúng gắn AC-LOGIN-010-1 và AC-LOGIN-010-2. Gỡ hoặc gộp các case còn lại vào một case hồi quy đăng nhập chung.",
+      "source_refs": [
+        "§LOGIN.3.1-p4",
+        "§LOGIN.2-p1"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-LOGIN-003",
+      "tc_ids": [
+        "TC-LOGIN-002-03",
+        "TC-LOGIN-003-02",
+        "TC-LOGIN-003-04",
+        "TC-LOGIN-003-05",
+        "TC-LOGIN-002-04",
+        "TC-LOGIN-003-03",
+        "TC-LOGIN-004-05"
+      ],
+      "detail": "Hai nhóm trùng: (a) email rỗng: TC-LOGIN-002-03, 003-02, 003-04, 003-05 cùng điều kiện, chỉ khác vai trò; (b) email chỉ khoảng trắng: TC-LOGIN-002-04, 003-03, 004-05 cùng điều kiện và cùng phụ thuộc Q-LOGIN-001. Quy tắc 'email bắt buộc' (§LOGIN.3.1-p1) không phụ thuộc vai trò, nên các bản sao theo vai trò không thêm lớp tương đương mới.",
+      "suggestion": "Giữ một case email rỗng (TC-LOGIN-003-02) và một case chỉ khoảng trắng (TC-LOGIN-003-03). Gỡ các bản còn lại. Nếu cần kiểm trên cả hai vai trò, gộp vào một case có bảng dữ liệu.",
+      "source_refs": [
+        "§LOGIN.3.1-p1"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-LOGIN-004",
+      "tc_ids": [
+        "TC-LOGIN-004-02",
+        "TC-LOGIN-004-08"
+      ],
+      "detail": "TC-LOGIN-004-08 (Staff, email thiếu @) và TC-LOGIN-004-02 (Admin, email thiếu @) cùng lớp tương đương 'thiếu @'. Quy tắc định dạng email không phân biệt vai trò (§LOGIN.3.1-p1), nên bản sao theo vai trò không kiểm thêm điều gì.",
+      "suggestion": "Gỡ TC-LOGIN-004-08. Nếu cần xác nhận Staff cũng bị chặn, gộp bước đăng nhập Staff vào TC-LOGIN-004-02.",
+      "source_refs": [
+        "§LOGIN.3.1-p1",
+        "§LOGIN.2-p1"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-LOGIN-005",
+      "tc_ids": [
+        "TC-LOGIN-005-11",
+        "TC-LOGIN-006-06",
+        "TC-LOGIN-007-09"
+      ],
+      "detail": "Ba case cùng trả lời một câu hỏi: nhập mật khẩu không đạt quy tắc 5 lần liên tiếp có được tính vào số lần sai để khóa 15 phút không (§LOGIN.3.1-p3; Q-LOGIN-005). Chỉ khác loại quy tắc bị vi phạm (độ dài, chữ hoa, chữ số). Ngoài ra covers không khớp: cả ba đều kiểm cơ chế khóa (BR-LOGIN-008-1) nhưng khai báo BR/AC về mật khẩu, và TC-LOGIN-006-06 có covers rỗng.",
+      "suggestion": "Giữ một case (ví dụ TC-LOGIN-005-11), chuyển câu hỏi đếm lần sai vào REQ-LOGIN-008 và gắn BR-LOGIN-008-1 vào covers. Hai case còn lại gỡ, hoặc giữ nếu QA lead muốn kiểm từng loại quy tắc sau khi Q-LOGIN-005 được trả lời.",
+      "source_refs": [
+        "§LOGIN.3.1-p2",
+        "§LOGIN.3.1-p3"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-LOGIN-012",
+      "tc_ids": [
+        "TC-LOGIN-001-02",
+        "TC-LOGIN-009-06",
+        "TC-LOGIN-012-01",
+        "TC-LOGIN-012-06"
+      ],
+      "detail": "Cùng kiểm Admin mở khóa một Staff đang bị khóa và thao tác thành công (§LOGIN.3.2-p1). TC-LOGIN-001-02 (khóa do Admin), TC-LOGIN-009-06 (khóa do sai mật khẩu), TC-LOGIN-012-01 (luồng chính) và TC-LOGIN-012-06 (kiểm thêm truy cập trang) cùng lớp 'mở khóa thành công'. TC-LOGIN-009-06 có covers rỗng và đặt dưới REQ-LOGIN-009.",
+      "suggestion": "Giữ TC-LOGIN-012-01 cho luồng mở khóa thành công. Nếu cần biến thể 'khóa do sai mật khẩu', dùng TC-LOGIN-012-04 (đang chờ Q-LOGIN-010). Gỡ TC-LOGIN-001-02, TC-LOGIN-009-06 và TC-LOGIN-012-06 hoặc gộp vào case đã giữ.",
+      "source_refs": [
+        "§LOGIN.3.2-p1"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-LOGIN-011",
+      "tc_ids": [
+        "TC-LOGIN-001-01",
+        "TC-LOGIN-011-01",
+        "TC-LOGIN-001-07",
+        "TC-LOGIN-011-07",
+        "TC-LOGIN-013-04",
+        "TC-LOGIN-001-08",
+        "TC-LOGIN-011-08",
+        "TC-LOGIN-012-09",
+        "TC-LOGIN-001-09",
+        "TC-LOGIN-011-09"
+      ],
+      "detail": "Một số bộ case cùng kiểm một ý, khác requirement: (a) Admin khóa Staff thành công: TC-LOGIN-001-01 và 011-01; (b) Staff gọi trực tiếp thao tác khóa bị chặn: TC-LOGIN-001-07, 011-07, 013-04; (c) mất kết nối khi khóa hoặc mở khóa: TC-LOGIN-001-08, 011-08, 012-09; (d) hai Admin khóa đồng thời cùng một Staff: TC-LOGIN-001-09 và 011-09.",
+      "suggestion": "Giữ TC-LOGIN-011-01, 011-07, 011-08, 011-09 và gỡ bản tương ứng ở REQ-LOGIN-001 (001-01, 001-07, 001-08, 001-09) và TC-LOGIN-013-04. TC-LOGIN-012-09 giữ như biến thể riêng của thao tác mở khóa.",
+      "source_refs": [
+        "§LOGIN.3.2-p1",
+        "§LOGIN.2-p1"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-LOGIN-009",
+      "tc_ids": [
+        "TC-LOGIN-008-09",
+        "TC-LOGIN-009-01"
+      ],
+      "detail": "Cùng kiểm: tài khoản đang bị khóa do 5 lần sai, nhập đúng mật khẩu vẫn không đăng nhập được (§LOGIN.3.1-p3). TC-LOGIN-009-01 thêm mốc thời gian 10:05 nhưng cùng expected và cùng lớp.",
+      "suggestion": "Giữ TC-LOGIN-009-01 (có mốc thời gian, gắn AC-LOGIN-009-1) và gỡ TC-LOGIN-008-09. Biến thể khóa do Admin đã có ở TC-LOGIN-011-02.",
+      "source_refs": [
+        "§LOGIN.3.1-p3"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-LOGIN-002",
+      "tc_ids": [
+        "TC-LOGIN-002-11",
+        "TC-LOGIN-007-10"
+      ],
+      "detail": "Cùng kiểm mất mạng khi bấm đăng nhập với thông tin hợp lệ, expected đều để [CẦN XÁC NHẬN] về thông báo (§LOGIN.3.1-p1). TC-LOGIN-007-10 đặt dưới REQ-LOGIN-007 nhưng không kiểm quy tắc chữ số.",
+      "suggestion": "Giữ TC-LOGIN-002-11 và gỡ TC-LOGIN-007-10.",
+      "source_refs": [
+        "§LOGIN.3.1-p1"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-LOGIN-010",
+      "tc_ids": [
+        "TC-LOGIN-010-03",
+        "TC-LOGIN-002-14"
+      ],
+      "detail": "TC-LOGIN-010-03 và TC-LOGIN-002-14 cùng kiểm 'email tồn tại nhưng mật khẩu sai thì không đăng nhập và không chuyển tới Dashboard' (§LOGIN.3.1-p1, §LOGIN.3.1-p4). Khác nhau chỉ ở tài khoản dùng để thử.",
+      "suggestion": "Gỡ TC-LOGIN-010-03 và giữ TC-LOGIN-002-14. Nếu muốn nhấn mạnh 'không chuyển tới Dashboard nào', bổ sung câu đó vào expected của TC-LOGIN-002-14.",
+      "source_refs": [
+        "§LOGIN.3.1-p1",
+        "§LOGIN.3.1-p4"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-LOGIN-008",
+      "tc_ids": [
+        "TC-LOGIN-008-03",
+        "TC-LOGIN-008-07",
+        "TC-LOGIN-008-08"
+      ],
+      "detail": "TC-LOGIN-008-07 (Admin) và TC-LOGIN-008-08 (Staff) lặp lại TC-LOGIN-008-03 (5 lần sai thì bị khóa) chỉ với vai trò thay đổi. Quy tắc khóa được nêu chung cho tài khoản (§LOGIN.3.1-p3), không phân theo vai trò.",
+      "suggestion": "Giữ TC-LOGIN-008-03 và gỡ TC-LOGIN-008-07 và 008-08, hoặc đưa vai trò vào bảng dữ liệu của TC-LOGIN-008-03.",
+      "source_refs": [
+        "§LOGIN.3.1-p3",
+        "§LOGIN.2-p1"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "not_traceable",
+      "severity": "minor",
+      "req_id": "REQ-LOGIN-013",
+      "tc_ids": [
+        "TC-LOGIN-002-08",
+        "TC-LOGIN-002-09",
+        "TC-LOGIN-002-10",
+        "TC-LOGIN-005-14",
+        "TC-LOGIN-006-06",
+        "TC-LOGIN-008-06",
+        "TC-LOGIN-008-11",
+        "TC-LOGIN-009-06",
+        "TC-LOGIN-009-07",
+        "TC-LOGIN-009-09",
+        "TC-LOGIN-014-11"
+      ],
+      "detail": "Các case này có covers rỗng dù kiểm trực tiếp một BR/AC cụ thể. Ví dụ TC-LOGIN-002-09 và TC-LOGIN-005-14 kiểm BR-LOGIN-013-1; TC-LOGIN-009-06 kiểm BR-LOGIN-012-1; TC-LOGIN-008-11 kiểm BR-LOGIN-008-1; TC-LOGIN-006-06 kiểm việc đếm lần sai (BR-LOGIN-008-1). Vì covers rỗng, ma trận coverage sẽ báo các BR này chưa được kiểm trong khi thực tế đã có case. Một số case (TC-LOGIN-009-06, 009-07, 009-09, 014-11) còn đặt req_ids không khớp nội dung kiểm.",
+      "suggestion": "Điền covers theo BR/AC thực tế (ví dụ TC-LOGIN-002-09 gắn BR-LOGIN-013-1 và AC-LOGIN-013-1; TC-LOGIN-009-06 gắn BR-LOGIN-012-1 và AC-LOGIN-012-1; TC-LOGIN-008-11 gắn BR-LOGIN-008-1) và đặt req_ids đúng REQ được kiểm.",
+      "source_refs": [
+        "§LOGIN.3.2-p1",
+        "§LOGIN.2-p1",
+        "§LOGIN.3.1-p3"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "ambiguous",
+      "severity": "minor",
+      "req_id": "REQ-LOGIN-008",
+      "tc_ids": [
+        "TC-LOGIN-008-03",
+        "TC-LOGIN-008-04",
+        "TC-LOGIN-008-05"
+      ],
+      "detail": "Một số bước có expected không quan sát được: TC-LOGIN-008-03 bước 1 ghi 'Lần thứ 5 được ghi nhận là lần sai thứ 5 liên tiếp' (không có dấu hiệu nào để kiểm); TC-LOGIN-008-04 bước 3 và TC-LOGIN-008-05 bước 2 viết dưới dạng câu hỏi ('Tài khoản có bị khóa hay không', 'Lần nhập này có được tính hay không') thay vì kết quả mong đợi. Đây là câu hỏi mở của Q-LOGIN-006, nên cần tách khỏi expected.",
+      "suggestion": "Viết expected quan sát được: ví dụ TC-LOGIN-008-03 bước 1 'Hệ thống từ chối lần thứ 5 và hiển thị thông báo [CẦN XÁC NHẬN] nội dung'. Với TC-LOGIN-008-04 và 008-05, để expected từng bước là kết quả quan sát được (đăng nhập bị từ chối) và đưa câu hỏi về số đếm vào expected_result với tag [CẦN XÁC NHẬN] (Q-LOGIN-006a, 006b).",
+      "source_refs": [
+        "§LOGIN.3.1-p3",
+        "§LOGIN.3.1-p1"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "ambiguous",
+      "severity": "minor",
+      "req_id": "REQ-LOGIN-009",
+      "tc_ids": [
+        "TC-LOGIN-009-03",
+        "TC-LOGIN-009-04",
+        "TC-LOGIN-009-12"
+      ],
+      "detail": "Expected của các bước này chứa hai nhánh (A và B) tuỳ vào câu trả lời của Q-LOGIN-007a/c. Khi chưa có câu trả lời, người chạy test không biết kết quả nào là Pass hay Fail, nên các case này chưa đo được. TC-LOGIN-009-12 có cùng vấn đề với tình huống khởi động lại.",
+      "suggestion": "Tách mỗi case thành hai case (nhánh A, nhánh B), mỗi case có tag [CẦN XÁC NHẬN] rõ ràng và điều kiện chờ câu trả lời Q-LOGIN-007. Hoặc giữ một case với trạng thái 'blocked: chờ Q-LOGIN-007' thay vì hai expected trong một bước.",
+      "source_refs": [
+        "§LOGIN.3.1-p3"
+      ]
+    }
+  ]
+}

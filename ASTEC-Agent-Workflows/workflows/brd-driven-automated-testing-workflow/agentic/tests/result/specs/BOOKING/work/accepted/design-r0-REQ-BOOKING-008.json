@@ -1,0 +1,285 @@
+{
+  "req_id": "REQ-BOOKING-008",
+  "test_cases": [
+    {
+      "id": "TC-BOOKING-008-01",
+      "title": "Khách hàng xem được danh sách lịch hẹn của chính mình",
+      "req_ids": [
+        "REQ-BOOKING-008"
+      ],
+      "covers": [
+        "AC-BOOKING-008-1"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "EP (lớp: lịch hẹn thuộc chính khách đăng nhập)",
+      "preconditions": [
+        "Khách A (Nguyễn Văn An, tài khoản kh_an01, SĐT 0901000001) đã đăng nhập trên trang web.",
+        "Khách A có lịch hẹn LH-000101, ngày hẹn 15/01/2027.",
+        "[CẦN XÁC NHẬN] Q-BOOKING-006: hệ thống xác định lịch hẹn thuộc khách bằng tài khoản đăng nhập hay số điện thoại chưa được nêu trong spec."
+      ],
+      "test_data": [
+        "Tài khoản: kh_an01; SĐT: 0901000001; Mã lịch của chính khách: LH-000101"
+      ],
+      "steps": [
+        {
+          "action": "Khách A truy cập mục xem lịch hẹn của mình.",
+          "expected": "Trang hiển thị danh sách lịch hẹn."
+        },
+        {
+          "action": "Kiểm tra danh sách có chứa LH-000101.",
+          "expected": "Danh sách có LH-000101 với ngày hẹn 15/01/2027."
+        }
+      ],
+      "expected_result": "Khách A xem được lịch hẹn LH-000101 của chính mình trong danh sách.",
+      "source_refs": [
+        "§BOOKING.2-p1"
+      ]
+    },
+    {
+      "id": "TC-BOOKING-008-02",
+      "title": "Khách hàng bị chặn khi mở lịch hẹn của người khác qua giao diện",
+      "req_ids": [
+        "REQ-BOOKING-008"
+      ],
+      "covers": [
+        "AC-BOOKING-008-2"
+      ],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Phân quyền (vai trò Khách hàng × hành động Xem lịch hẹn của người khác)",
+      "preconditions": [
+        "Khách A (tài khoản kh_an01) đã đăng nhập.",
+        "Khách B (Trần Thị Bình, tài khoản kh_binh02, SĐT 0901000002) có lịch hẹn LH-000202, ngày hẹn 16/01/2027.",
+        "[CẦN XÁC NHẬN] Q-BOOKING-006: cơ chế xác định chủ lịch hẹn chưa được nêu."
+      ],
+      "test_data": [
+        "Tài khoản khách đang đăng nhập: kh_an01; Mã lịch của khách khác: LH-000202"
+      ],
+      "steps": [
+        {
+          "action": "Khách A đang ở trang danh sách lịch hẹn của mình.",
+          "expected": ""
+        },
+        {
+          "action": "Khách A thay đổi mã lịch trên liên kết/URL chi tiết thành LH-000202 và nhấn xem.",
+          "expected": "Hệ thống không hiển thị thông tin của LH-000202."
+        },
+        {
+          "action": "Kiểm tra màn hình sau thao tác.",
+          "expected": "Không có họ tên, SĐT hay ngày hẹn của Khách B; hiển thị [CẦN XÁC NHẬN] thông báo từ chối truy cập."
+        }
+      ],
+      "expected_result": "Khách A không xem được lịch hẹn LH-000202 của Khách B; không có dữ liệu của Khách B hiển thị. [CẦN XÁC NHẬN] nội dung thông báo từ chối.",
+      "source_refs": [
+        "§BOOKING.2-p1"
+      ]
+    },
+    {
+      "id": "TC-BOOKING-008-03",
+      "title": "Khách hàng bị chặn khi gọi trực tiếp API lấy lịch hẹn của người khác",
+      "req_ids": [
+        "REQ-BOOKING-008"
+      ],
+      "covers": [
+        "AC-BOOKING-008-2"
+      ],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Phân quyền - truy cập trực tiếp qua API (error guessing)",
+      "preconditions": [
+        "Khách A (tài khoản kh_an01) đã đăng nhập và có phiên hợp lệ (token của Khách A).",
+        "Lịch hẹn LH-000202 thuộc Khách B."
+      ],
+      "test_data": [
+        "Token phiên của Khách A; Mã lịch: LH-000202"
+      ],
+      "steps": [
+        {
+          "action": "Dùng token của Khách A gọi trực tiếp API lấy chi tiết lịch hẹn LH-000202, bỏ qua giao diện.",
+          "expected": "[CẦN XÁC NHẬN] mã phản hồi của API (spec không nêu)."
+        },
+        {
+          "action": "Kiểm tra nội dung phản hồi.",
+          "expected": "Nội dung phản hồi không chứa thông tin lịch hẹn LH-000202 của Khách B."
+        }
+      ],
+      "expected_result": "API không trả về thông tin lịch hẹn LH-000202 của Khách B cho Khách A. [CẦN XÁC NHẬN] mã và nội dung phản hồi lỗi.",
+      "source_refs": [
+        "§BOOKING.2-p1"
+      ]
+    },
+    {
+      "id": "TC-BOOKING-008-04",
+      "title": "Khách hàng không có lịch hẹn không thấy lịch hẹn của khách khác",
+      "req_ids": [
+        "REQ-BOOKING-008"
+      ],
+      "covers": [
+        "AC-BOOKING-008-2"
+      ],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "EP (lớp: khách có 0 lịch hẹn) × Phân quyền",
+      "preconditions": [
+        "Khách C (tài khoản kh_cuong03) đã đăng nhập và chưa có lịch hẹn nào.",
+        "Khách A có lịch hẹn LH-000101."
+      ],
+      "test_data": [
+        "Tài khoản: kh_cuong03; Số lịch của khách: 0; Lịch của khách khác: LH-000101"
+      ],
+      "steps": [
+        {
+          "action": "Khách C truy cập mục xem lịch hẹn của mình.",
+          "expected": "Trang hiển thị danh sách lịch hẹn của Khách C."
+        },
+        {
+          "action": "Kiểm tra danh sách.",
+          "expected": "Danh sách không chứa LH-000101 của Khách A."
+        }
+      ],
+      "expected_result": "Danh sách của Khách C không hiển thị lịch hẹn LH-000101 của Khách A. [CẦN XÁC NHẬN] nội dung hiển thị khi danh sách rỗng.",
+      "source_refs": [
+        "§BOOKING.2-p1"
+      ]
+    },
+    {
+      "id": "TC-BOOKING-008-05",
+      "title": "Truy cập xem lịch hẹn khi chưa đăng nhập bị từ chối",
+      "req_ids": [
+        "REQ-BOOKING-008"
+      ],
+      "covers": [
+        "AC-BOOKING-008-2"
+      ],
+      "type": "negative",
+      "priority": "medium",
+      "technique": "Error guessing (thiếu xác thực)",
+      "preconditions": [
+        "Trình duyệt không có phiên đăng nhập nào.",
+        "Lịch hẹn LH-000101 tồn tại trong hệ thống."
+      ],
+      "test_data": [
+        "Không có tài khoản đăng nhập; Mã lịch: LH-000101"
+      ],
+      "steps": [
+        {
+          "action": "Mở trực tiếp liên kết chi tiết lịch hẹn LH-000101 khi chưa đăng nhập.",
+          "expected": "Hệ thống không hiển thị thông tin lịch hẹn."
+        },
+        {
+          "action": "Kiểm tra màn hình sau thao tác.",
+          "expected": "[CẦN XÁC NHẬN] chuyển đến trang đăng nhập hoặc hiển thị thông báo lỗi."
+        }
+      ],
+      "expected_result": "Khi chưa đăng nhập, không có thông tin lịch hẹn LH-000101 nào được hiển thị. [CẦN XÁC NHẬN] hành vi chuyển hướng và nội dung thông báo.",
+      "source_refs": [
+        "§BOOKING.2-p1"
+      ]
+    },
+    {
+      "id": "TC-BOOKING-008-06",
+      "title": "Nhập mã lịch hẹn không tồn tại không hiển thị dữ liệu",
+      "req_ids": [
+        "REQ-BOOKING-008"
+      ],
+      "covers": [
+        "AC-BOOKING-008-2"
+      ],
+      "type": "negative",
+      "priority": "medium",
+      "technique": "EP (lớp không hợp lệ: mã lịch không tồn tại)",
+      "preconditions": [
+        "Khách A (tài khoản kh_an01) đã đăng nhập.",
+        "Mã LH-999999 không tồn tại trong hệ thống."
+      ],
+      "test_data": [
+        "Tài khoản: kh_an01; Mã lịch không tồn tại: LH-999999"
+      ],
+      "steps": [
+        {
+          "action": "Khách A nhập mã LH-999999 vào ô tìm lịch hẹn và nhấn tìm.",
+          "expected": "Hệ thống không hiển thị dữ liệu lịch hẹn nào."
+        },
+        {
+          "action": "Kiểm tra thông báo trên màn hình.",
+          "expected": "[CẦN XÁC NHẬN] nội dung thông báo không tìm thấy lịch hẹn."
+        }
+      ],
+      "expected_result": "Không có dữ liệu lịch hẹn nào được hiển thị cho mã LH-999999. [CẦN XÁC NHẬN] nội dung thông báo.",
+      "source_refs": [
+        "§BOOKING.2-p1"
+      ]
+    },
+    {
+      "id": "TC-BOOKING-008-07",
+      "title": "Mất kết nối khi đang tải danh sách lịch hẹn hiển thị thông báo lỗi",
+      "req_ids": [
+        "REQ-BOOKING-008"
+      ],
+      "covers": [],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "Error guessing (mất mạng khi đang tải dữ liệu)",
+      "preconditions": [
+        "Khách A (tài khoản kh_an01) đã đăng nhập.",
+        "Khách A đang ở trang danh sách lịch hẹn của mình."
+      ],
+      "test_data": [
+        "Tài khoản: kh_an01; Thao tác ngắt mạng khi đang tải danh sách"
+      ],
+      "steps": [
+        {
+          "action": "Ngắt kết nối mạng của thiết bị Khách A rồi làm mới danh sách lịch hẹn.",
+          "expected": "Hệ thống báo lỗi tải dữ liệu."
+        },
+        {
+          "action": "Kiểm tra dữ liệu trên màn hình.",
+          "expected": "Không hiển thị dữ liệu lịch hẹn của Khách A hoặc của người khác ở trạng thái không hợp lệ."
+        }
+      ],
+      "expected_result": "Khi mất kết nối, hệ thống không hiển thị dữ liệu lịch hẹn không đầy đủ và báo lỗi. [CẦN XÁC NHẬN] nội dung thông báo lỗi.",
+      "source_refs": [
+        "§BOOKING.2-p1"
+      ]
+    },
+    {
+      "id": "TC-BOOKING-008-08",
+      "title": "Phiên đăng nhập hết hạn khi đang xem lịch hẹn không tiếp tục hiển thị dữ liệu",
+      "req_ids": [
+        "REQ-BOOKING-008"
+      ],
+      "covers": [],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "Error guessing (phiên hết hạn giữa chừng)",
+      "preconditions": [
+        "Khách A (tài khoản kh_an01) đã đăng nhập và đang xem danh sách lịch hẹn.",
+        "Phiên đăng nhập của Khách A hết hạn khi đang thao tác."
+      ],
+      "test_data": [
+        "Tài khoản: kh_an01; Phiên hết hạn sau khi đã tải trang"
+      ],
+      "steps": [
+        {
+          "action": "Khi Khách A đang xem danh sách, để phiên đăng nhập hết hạn, sau đó mở chi tiết lịch LH-000101.",
+          "expected": "Hệ thống không hiển thị chi tiết lịch hẹn khi phiên đã hết hạn."
+        },
+        {
+          "action": "Kiểm tra trạng thái hiển thị.",
+          "expected": "[CẦN XÁC NHẬN] hệ thống yêu cầu đăng nhập lại và nội dung thông báo."
+        }
+      ],
+      "expected_result": "Sau khi phiên hết hạn, Khách A không xem được chi tiết lịch hẹn LH-000101. [CẦN XÁC NHẬN] hành vi yêu cầu đăng nhập lại và nội dung thông báo.",
+      "source_refs": [
+        "§BOOKING.2-p1"
+      ]
+    }
+  ],
+  "not_applicable": [
+    {
+      "type": "boundary",
+      "reason": "REQ-BOOKING-008 không có business_rules nào chứa giới hạn số, độ dài hay thời gian (business_rules rỗng); chỉ có quy tắc phân quyền xem lịch của chính mình. Điểm mơ hồ về cách xác định chủ lịch hẹn được theo dõi qua Q-BOOKING-006."
+    }
+  ]
+}

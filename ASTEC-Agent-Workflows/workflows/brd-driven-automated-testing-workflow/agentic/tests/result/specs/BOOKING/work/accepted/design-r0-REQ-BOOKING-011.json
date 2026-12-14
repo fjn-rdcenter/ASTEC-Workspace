@@ -1,0 +1,227 @@
+{
+  "req_id": "REQ-BOOKING-011",
+  "test_cases": [
+    {
+      "id": "TC-BOOKING-011-01",
+      "title": "Nhân viên lễ tân xem lịch hẹn đã xác nhận trong danh sách lịch hẹn (luồng chính)",
+      "req_ids": [
+        "REQ-BOOKING-011"
+      ],
+      "covers": [],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Luồng chính",
+      "preconditions": [
+        "Nhân viên lễ tân 'letan01' (vai trò Nhân viên lễ tân) đã đăng nhập",
+        "Lịch hẹn LH-001 ở trạng thái 'đã xác nhận' [CẦN XÁC NHẬN] cách tạo trạng thái này chưa được nêu (Q-BOOKING-008)"
+      ],
+      "test_data": [
+        "Lịch hẹn LH-001: khách 'Nguyễn Văn An', SĐT 0912345678, ngày hẹn 15/01/2027, trạng thái 'đã xác nhận'"
+      ],
+      "steps": [
+        {
+          "action": "Đăng nhập bằng tài khoản 'letan01' và mở trang danh sách lịch hẹn.",
+          "expected": "Trang danh sách lịch hẹn hiển thị."
+        },
+        {
+          "action": "Tìm lịch hẹn LH-001 trong danh sách.",
+          "expected": "LH-001 xuất hiện với trạng thái 'đã xác nhận'."
+        },
+        {
+          "action": "Mở chi tiết lịch hẹn LH-001.",
+          "expected": "Chi tiết hiển thị đầy đủ thông tin khách, SĐT, ngày hẹn và trạng thái 'đã xác nhận'."
+        }
+      ],
+      "expected_result": "Nhân viên lễ tân xem được lịch hẹn LH-001 ở trạng thái 'đã xác nhận' và thông tin chi tiết của lịch hẹn.",
+      "source_refs": [
+        "§BOOKING.2-p1"
+      ]
+    },
+    {
+      "id": "TC-BOOKING-011-02",
+      "title": "Nhân viên lễ tân thao tác hủy lịch hẹn chưa xác nhận (ngoài phạm vi quy tắc đã nêu)",
+      "req_ids": [
+        "REQ-BOOKING-011"
+      ],
+      "covers": [],
+      "type": "negative",
+      "priority": "medium",
+      "technique": "EP - lớp trạng thái không thuộc 'đã xác nhận'",
+      "preconditions": [
+        "Nhân viên lễ tân 'letan01' đã đăng nhập",
+        "Lịch hẹn LH-003 ở trạng thái 'chưa xác nhận'"
+      ],
+      "test_data": [
+        "Lịch hẹn LH-003: khách 'Lê Minh Châu', SĐT 0901234567, ngày hẹn 20/01/2027, trạng thái 'chưa xác nhận'"
+      ],
+      "steps": [
+        {
+          "action": "Đăng nhập bằng tài khoản 'letan01' và mở chi tiết lịch hẹn LH-003.",
+          "expected": "Chi tiết LH-003 hiển thị trạng thái 'chưa xác nhận'."
+        },
+        {
+          "action": "Chọn thao tác hủy lịch hẹn LH-003 và xác nhận hủy.",
+          "expected": "[CẦN XÁC NHẬN] Kết quả hệ thống chưa được nêu: spec chỉ cấm hủy lịch đã xác nhận, chưa nói nhân viên lễ tân có được hủy lịch chưa xác nhận hay không (Q-BOOKING-008)."
+        }
+      ],
+      "expected_result": "[CẦN XÁC NHẬN] Hành vi khi nhân viên lễ tân hủy lịch hẹn 'chưa xác nhận' (cho phép hay bị chặn, thông báo nào) chưa có trong spec. Chưa ghi nhận kết quả cho đến khi QA lead xác nhận Q-BOOKING-008.",
+      "source_refs": [
+        "§BOOKING.2-p1",
+        "§BOOKING.1.2-p2"
+      ]
+    },
+    {
+      "id": "TC-BOOKING-011-03",
+      "title": "Nhân viên lễ tân bị chặn khi hủy lịch hẹn đã xác nhận qua giao diện",
+      "req_ids": [
+        "REQ-BOOKING-011"
+      ],
+      "covers": [
+        "BR-BOOKING-011-1",
+        "AC-BOOKING-011-1"
+      ],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Phân quyền (ma trận vai trò: Nhân viên lễ tân - Hủy lịch hẹn đã xác nhận: bị cấm)",
+      "preconditions": [
+        "Nhân viên lễ tân 'letan01' đã đăng nhập",
+        "Lịch hẹn LH-001 ở trạng thái 'đã xác nhận' [CẦN XÁC NHẬN] cách tạo trạng thái này chưa được nêu (Q-BOOKING-008)"
+      ],
+      "test_data": [
+        "Lịch hẹn LH-001: khách 'Nguyễn Văn An', SĐT 0912345678, ngày hẹn 15/01/2027, trạng thái 'đã xác nhận'"
+      ],
+      "steps": [
+        {
+          "action": "Mở chi tiết lịch hẹn LH-001 bằng tài khoản 'letan01'.",
+          "expected": "Chi tiết LH-001 hiển thị, trạng thái 'đã xác nhận'."
+        },
+        {
+          "action": "Chọn thao tác hủy lịch hẹn LH-001.",
+          "expected": "[CẦN XÁC NHẬN] Cách hiển thị chặn (nút hủy ẩn, nút vô hiệu hóa hay thông báo lỗi) và nội dung thông báo chưa được nêu trong spec."
+        },
+        {
+          "action": "Tải lại trang chi tiết LH-001 và kiểm tra trạng thái.",
+          "expected": "LH-001 vẫn ở trạng thái 'đã xác nhận'; không có thay đổi nào được ghi nhận."
+        }
+      ],
+      "expected_result": "Thao tác hủy lịch hẹn đã xác nhận của nhân viên lễ tân bị chặn: lịch hẹn LH-001 vẫn ở trạng thái 'đã xác nhận'. [CẦN XÁC NHẬN] cách hiển thị chặn và nội dung thông báo.",
+      "source_refs": [
+        "§BOOKING.2-p1"
+      ]
+    },
+    {
+      "id": "TC-BOOKING-011-04",
+      "title": "Nhân viên lễ tân bị chặn khi gọi trực tiếp API hủy lịch hẹn đã xác nhận",
+      "req_ids": [
+        "REQ-BOOKING-011"
+      ],
+      "covers": [
+        "BR-BOOKING-011-1",
+        "AC-BOOKING-011-1"
+      ],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Phân quyền - truy cập trực tiếp qua API (bỏ qua giao diện)",
+      "preconditions": [
+        "Phiên đăng nhập của nhân viên lễ tân 'letan01' còn hiệu lực, lấy được token phiên",
+        "Lịch hẹn LH-001 ở trạng thái 'đã xác nhận' [CẦN XÁC NHẬN] cách tạo trạng thái này chưa được nêu (Q-BOOKING-008)"
+      ],
+      "test_data": [
+        "Token phiên của 'letan01'",
+        "Mã lịch hẹn LH-001 (trạng thái 'đã xác nhận')"
+      ],
+      "steps": [
+        {
+          "action": "Gửi yêu cầu hủy lịch hẹn LH-001 tới endpoint hủy lịch hẹn với token phiên của 'letan01', không qua giao diện.",
+          "expected": "[CẦN XÁC NHẬN] Mã phản hồi và nội dung lỗi khi bị chặn chưa được nêu trong spec."
+        },
+        {
+          "action": "Tra cứu lại LH-001 qua API xem chi tiết lịch hẹn.",
+          "expected": "LH-001 vẫn ở trạng thái 'đã xác nhận'."
+        }
+      ],
+      "expected_result": "Yêu cầu hủy lịch hẹn đã xác nhận của nhân viên lễ tân qua API bị từ chối: LH-001 vẫn ở trạng thái 'đã xác nhận'. [CẦN XÁC NHẬN] mã phản hồi và nội dung lỗi.",
+      "source_refs": [
+        "§BOOKING.2-p1"
+      ]
+    },
+    {
+      "id": "TC-BOOKING-011-05",
+      "title": "Nhân viên lễ tân xem được lịch hẹn đã xác nhận của khách hàng khác (phạm vi 'mọi lịch hẹn')",
+      "req_ids": [
+        "REQ-BOOKING-011"
+      ],
+      "covers": [],
+      "type": "authorization",
+      "priority": "medium",
+      "technique": "Phân quyền (ma trận vai trò: Nhân viên lễ tân - Xem mọi lịch hẹn: được phép)",
+      "preconditions": [
+        "Nhân viên lễ tân 'letan01' đã đăng nhập",
+        "Lịch hẹn LH-002 của khách khác ở trạng thái 'đã xác nhận' [CẦN XÁC NHẬN] cách tạo trạng thái này chưa được nêu (Q-BOOKING-008)"
+      ],
+      "test_data": [
+        "Lịch hẹn LH-002: khách 'Trần Thị Bình', SĐT 0987654321, ngày hẹn 16/01/2027, trạng thái 'đã xác nhận'"
+      ],
+      "steps": [
+        {
+          "action": "Đăng nhập bằng tài khoản 'letan01' và tìm lịch hẹn LH-002 của khách 'Trần Thị Bình'.",
+          "expected": "LH-002 xuất hiện trong kết quả tìm kiếm."
+        },
+        {
+          "action": "Mở chi tiết lịch hẹn LH-002.",
+          "expected": "Chi tiết LH-002 hiển thị đầy đủ thông tin và trạng thái 'đã xác nhận'."
+        }
+      ],
+      "expected_result": "Nhân viên lễ tân xem được lịch hẹn LH-002 đã xác nhận của khách hàng khác, đúng với quyền 'Xem mọi lịch hẹn'.",
+      "source_refs": [
+        "§BOOKING.2-p1"
+      ]
+    },
+    {
+      "id": "TC-BOOKING-011-06",
+      "title": "Mất kết nối khi nhân viên lễ tân gửi yêu cầu hủy lịch hẹn đã xác nhận",
+      "req_ids": [
+        "REQ-BOOKING-011"
+      ],
+      "covers": [
+        "BR-BOOKING-011-1",
+        "AC-BOOKING-011-1"
+      ],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "Error guessing - mất kết nối giữa chừng",
+      "preconditions": [
+        "Nhân viên lễ tân 'letan01' đã đăng nhập trên thiết bị có thể ngắt mạng",
+        "Lịch hẹn LH-001 ở trạng thái 'đã xác nhận' [CẦN XÁC NHẬN] cách tạo trạng thái này chưa được nêu (Q-BOOKING-008)"
+      ],
+      "test_data": [
+        "Lịch hẹn LH-001: khách 'Nguyễn Văn An', SĐT 0912345678, ngày hẹn 15/01/2027, trạng thái 'đã xác nhận'",
+        "Ngắt mạng thiết bị ngay sau khi nhấn hủy (tắt Wi-Fi hoặc dùng công cụ giả lập offline)"
+      ],
+      "steps": [
+        {
+          "action": "Mở chi tiết lịch hẹn LH-001 và nhấn thao tác hủy.",
+          "expected": "Thao tác hủy bị chặn theo quy tắc; [CẦN XÁC NHẬN] cách hiển thị."
+        },
+        {
+          "action": "Ngắt mạng ngay sau khi nhấn hủy, trước khi nhận phản hồi.",
+          "expected": "[CẦN XÁC NHẬN] Thông báo mất kết nối chưa được nêu trong spec."
+        },
+        {
+          "action": "Khôi phục kết nối, tải lại trang và mở lại LH-001.",
+          "expected": "LH-001 vẫn ở trạng thái 'đã xác nhận'."
+        }
+      ],
+      "expected_result": "Sau khi mất kết nối và khôi phục mạng, lịch hẹn LH-001 vẫn ở trạng thái 'đã xác nhận', không bị hủy. [CẦN XÁC NHẬN] thông báo hiển thị khi mất kết nối.",
+      "source_refs": [
+        "§BOOKING.2-p1"
+      ]
+    }
+  ],
+  "not_applicable": [
+    {
+      "type": "boundary",
+      "reason": "BR-BOOKING-011-1 chỉ cấm một hành động, không có giới hạn số, độ dài hay thời gian nào để áp dụng phân tích giá trị biên. Thời hạn hủy của khách hàng thuộc Q-BOOKING-007, thuộc REQ-BOOKING-009, không thuộc requirement này."
+    }
+  ]
+}

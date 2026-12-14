@@ -1,0 +1,119 @@
+{
+ "task_id": "design-r0-REQ-BOOKING-003",
+ "agent": "testgen:test-designer",
+ "run_dir": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\runs\\p6b-effort\\specs\\BOOKING",
+ "output": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\runs\\p6b-effort\\specs\\BOOKING\\work\\out\\design-r0-REQ-BOOKING-003.json",
+ "schema": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\schemas\\design_result.json",
+ "read": [
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\runs\\p6b-effort\\specs\\BOOKING\\context\\shared.md",
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\runs\\p6b-effort\\specs\\BOOKING\\spec_tagged.md"
+ ],
+ "spec_id": "BOOKING",
+ "context_hash": "cbf289ca92eff8df150412bd2483f9e5d3f9dd4193108421757cb46aa4de3b85",
+ "extra_hash": "",
+ "data": {
+  "requirement": {
+   "id": "REQ-BOOKING-003",
+   "title": "Họ tên bắt buộc, từ 2 đến 50 ký tự",
+   "type": "functional",
+   "module": "BOOKING",
+   "description": "Họ tên là trường bắt buộc, độ dài từ 2 đến 50 ký tự.",
+   "source_refs": [
+    "§BOOKING.1.1-p1"
+   ],
+   "actors": [
+    "Khách hàng"
+   ],
+   "preconditions": [
+    "Khách hàng đang nhập thông tin đặt lịch hẹn"
+   ],
+   "business_rules": [
+    {
+     "id": "BR-BOOKING-003-1",
+     "text": "Họ tên là trường bắt buộc."
+    },
+    {
+     "id": "BR-BOOKING-003-2",
+     "text": "Họ tên có độ dài từ 2 đến 50 ký tự."
+    }
+   ],
+   "acceptance_criteria": [
+    {
+     "id": "AC-BOOKING-003-1",
+     "text": "Họ tên để trống thì không hợp lệ."
+    },
+    {
+     "id": "AC-BOOKING-003-2",
+     "text": "Họ tên có từ 2 đến 50 ký tự thì hợp lệ."
+    },
+    {
+     "id": "AC-BOOKING-003-3",
+     "text": "Họ tên có độ dài ngoài khoảng 2 đến 50 ký tự thì không hợp lệ."
+    }
+   ],
+   "related_req_ids": [
+    "REQ-BOOKING-002"
+   ],
+   "ambiguities": [
+    "Cách đếm 2 đến 50 ký tự (khoảng trắng đầu/cuối, ký tự có dấu tiếng Việt, số hoặc ký tự đặc biệt) và thông báo lỗi khi vi phạm không được nêu. Xem Q-001."
+   ]
+  },
+  "related_requirements": [
+   {
+    "id": "REQ-BOOKING-002",
+    "title": "Form đặt lịch gồm họ tên, số điện thoại và ngày hẹn",
+    "type": "functional",
+    "module": "BOOKING",
+    "description": "Khách nhập họ tên, số điện thoại và ngày hẹn khi đặt lịch hẹn.",
+    "source_refs": [
+     "§BOOKING.1.1-p1"
+    ],
+    "actors": [
+     "Khách hàng"
+    ],
+    "preconditions": [
+     "Khách hàng đang đặt lịch hẹn"
+    ],
+    "business_rules": [],
+    "acceptance_criteria": [
+     {
+      "id": "AC-BOOKING-002-1",
+      "text": "Khi đặt lịch, khách nhập được đủ ba thông tin: họ tên, số điện thoại, ngày hẹn."
+     }
+    ],
+    "related_req_ids": [
+     "REQ-BOOKING-003",
+     "REQ-BOOKING-004",
+     "REQ-BOOKING-005"
+    ],
+    "ambiguities": []
+   }
+  ],
+  "role_matrix": [
+   {
+    "role": "Khách hàng",
+    "allowed_actions": [
+     "Đặt lịch hẹn khám qua trang web",
+     "Xem lịch hẹn của chính mình",
+     "Hủy lịch hẹn của chính mình"
+    ],
+    "denied_actions": [
+     "Xem lịch hẹn của người khác",
+     "Hủy lịch hẹn của người khác"
+    ]
+   }
+  ],
+  "open_questions": [
+   {
+    "id": "Q-BOOKING-001",
+    "question": "Họ tên: cách đếm 2 đến 50 ký tự (có tính khoảng trắng đầu/cuối không, ký tự có dấu tiếng Việt, số hoặc ký tự đặc biệt có được chấp nhận không) và thông báo lỗi khi để trống hoặc sai độ dài là gì?",
+    "source_refs": [
+     "§BOOKING.1.1-p1"
+    ],
+    "impacted_req_ids": [
+     "REQ-BOOKING-003"
+    ]
+   }
+  ]
+ }
+}

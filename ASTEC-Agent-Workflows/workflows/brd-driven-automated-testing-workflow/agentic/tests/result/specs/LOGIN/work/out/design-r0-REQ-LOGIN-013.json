@@ -1,0 +1,200 @@
+{
+  "req_id": "REQ-LOGIN-013",
+  "test_cases": [
+    {
+      "id": "TC-LOGIN-013-01",
+      "title": "Staff truy cập trang quản lý tài khoản qua giao diện bị chặn",
+      "req_ids": ["REQ-LOGIN-013"],
+      "covers": ["BR-LOGIN-013-1", "AC-LOGIN-013-1"],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Phân quyền (vai trò × chức năng)",
+      "preconditions": [
+        "Tài khoản Staff staff01@example.vn đang hoạt động (chưa bị khóa)",
+        "Staff đã đăng nhập thành công và đang ở Dashboard của vai trò Staff"
+      ],
+      "test_data": [
+        "Tài khoản Staff: staff01@example.vn / mật khẩu Staff2026 (đúng quy tắc §LOGIN.3.1-p2)",
+        "Trang quản lý tài khoản: [CẦN XÁC NHẬN] tên/đường dẫn cụ thể theo môi trường kiểm thử"
+      ],
+      "steps": [
+        {
+          "action": "Đăng nhập bằng tài khoản staff01@example.vn / Staff2026.",
+          "expected": "Hệ thống chuyển tới Dashboard của vai trò Staff (§LOGIN.3.1-p4)."
+        },
+        {
+          "action": "Thực hiện điều hướng tới trang quản lý tài khoản từ giao diện (menu hoặc liên kết, nếu có).",
+          "expected": "Nội dung quản lý tài khoản (danh sách tài khoản, nút khóa/mở khóa) không hiển thị cho Staff."
+        },
+        {
+          "action": "Quan sát thông báo, chuyển hướng hoặc mã phản hồi của hệ thống.",
+          "expected": "[CẦN XÁC NHẬN] Thông báo, trang chuyển hướng hoặc mã phản hồi cụ thể khi bị chặn (Q-LOGIN-011)."
+        }
+      ],
+      "expected_result": "Staff không truy cập được trang quản lý tài khoản: nội dung quản lý tài khoản không hiển thị. [CẦN XÁC NHẬN] thông báo hoặc chuyển hướng cụ thể (Q-LOGIN-011).",
+      "source_refs": ["§LOGIN.3.2-p1", "§LOGIN.2-p1", "§LOGIN.3.1-p4"]
+    },
+    {
+      "id": "TC-LOGIN-013-02",
+      "title": "Staff gõ trực tiếp đường dẫn trang quản lý tài khoản bị chặn",
+      "req_ids": ["REQ-LOGIN-013"],
+      "covers": ["BR-LOGIN-013-1", "AC-LOGIN-013-1"],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Phân quyền (truy cập trực tiếp qua URL)",
+      "preconditions": [
+        "Tài khoản Staff staff01@example.vn đang hoạt động (chưa bị khóa)",
+        "Staff đã đăng nhập thành công; trình duyệt không có liên kết nào tới trang quản lý tài khoản"
+      ],
+      "test_data": [
+        "Tài khoản Staff: staff01@example.vn / mật khẩu Staff2026",
+        "Đường dẫn trang quản lý tài khoản: [CẦN XÁC NHẬN] URL cụ thể theo môi trường kiểm thử"
+      ],
+      "steps": [
+        {
+          "action": "Đăng nhập bằng tài khoản staff01@example.vn / Staff2026.",
+          "expected": "Hệ thống chuyển tới Dashboard của vai trò Staff (§LOGIN.3.1-p4)."
+        },
+        {
+          "action": "Gõ trực tiếp đường dẫn trang quản lý tài khoản vào thanh địa chỉ trình duyệt và nhấn Enter.",
+          "expected": "Nội dung quản lý tài khoản không hiển thị cho Staff."
+        },
+        {
+          "action": "Quan sát thông báo, chuyển hướng hoặc mã phản hồi của hệ thống.",
+          "expected": "[CẦN XÁC NHẬN] Thông báo, trang chuyển hướng hoặc mã phản hồi cụ thể khi bị chặn (Q-LOGIN-011)."
+        }
+      ],
+      "expected_result": "Khi Staff gõ trực tiếp đường dẫn trang quản lý tài khoản, nội dung quản lý tài khoản không hiển thị. [CẦN XÁC NHẬN] thông báo, chuyển hướng hoặc mã phản hồi cụ thể (Q-LOGIN-011).",
+      "source_refs": ["§LOGIN.3.2-p1", "§LOGIN.3.1-p4"]
+    },
+    {
+      "id": "TC-LOGIN-013-03",
+      "title": "Staff xem được báo cáo (thao tác được phép duy nhất)",
+      "req_ids": ["REQ-LOGIN-013", "REQ-LOGIN-001"],
+      "covers": ["BR-LOGIN-001-3", "AC-LOGIN-001-1"],
+      "type": "authorization",
+      "priority": "medium",
+      "technique": "Phân quyền (vai trò được phép)",
+      "preconditions": [
+        "Tài khoản Staff staff01@example.vn đang hoạt động",
+        "Có ít nhất một báo cáo mà Staff được phép xem: [CẦN XÁC NHẬN] tên báo cáo"
+      ],
+      "test_data": [
+        "Tài khoản Staff: staff01@example.vn / mật khẩu Staff2026",
+        "Báo cáo: [CẦN XÁC NHẬN] tên báo cáo Staff được xem"
+      ],
+      "steps": [
+        {
+          "action": "Đăng nhập bằng tài khoản staff01@example.vn / Staff2026.",
+          "expected": "Hệ thống chuyển tới Dashboard của vai trò Staff (§LOGIN.3.1-p4)."
+        },
+        {
+          "action": "Mở báo cáo [CẦN XÁC NHẬN] tên báo cáo.",
+          "expected": "Báo cáo được hiển thị đầy đủ, không có thông báo từ chối quyền."
+        }
+      ],
+      "expected_result": "Staff mở và xem được báo cáo, không bị từ chối quyền. Đây là thao tác duy nhất Staff được phép thực hiện (§LOGIN.2-p1).",
+      "source_refs": ["§LOGIN.2-p1"]
+    },
+    {
+      "id": "TC-LOGIN-013-04",
+      "title": "Staff không thực hiện được thao tác khóa tài khoản Staff khác",
+      "req_ids": ["REQ-LOGIN-013", "REQ-LOGIN-011"],
+      "covers": ["AC-LOGIN-001-1"],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Phân quyền (vai trò bị cấm)",
+      "preconditions": [
+        "Tài khoản Staff staff01@example.vn đang hoạt động",
+        "Tài khoản Staff staff02@example.vn đang hoạt động (chưa bị khóa)"
+      ],
+      "test_data": [
+        "Tài khoản Staff thực hiện: staff01@example.vn / mật khẩu Staff2026",
+        "Tài khoản Staff mục tiêu: staff02@example.vn"
+      ],
+      "steps": [
+        {
+          "action": "Đăng nhập bằng tài khoản staff01@example.vn / Staff2026.",
+          "expected": "Hệ thống chuyển tới Dashboard của vai trò Staff (§LOGIN.3.1-p4)."
+        },
+        {
+          "action": "Thử thực hiện thao tác khóa tài khoản staff02@example.vn (qua trang quản lý tài khoản).",
+          "expected": "Thao tác không thực hiện được; không có nút khóa/mở khóa nào khả dụng cho Staff."
+        },
+        {
+          "action": "Đăng nhập bằng staff02@example.vn / Staff2026 sau khi thử khóa ở bước trên.",
+          "expected": "Đăng nhập thành công, tài khoản staff02@example.vn không bị khóa."
+        }
+      ],
+      "expected_result": "Staff staff01 không thực hiện được thao tác khóa tài khoản staff02; tài khoản staff02 vẫn đăng nhập được. [CẦN XÁC NHẬN] thông báo cụ thể khi bị từ chối.",
+      "source_refs": ["§LOGIN.2-p1", "§LOGIN.3.2-p1"]
+    },
+    {
+      "id": "TC-LOGIN-013-05",
+      "title": "Admin truy cập trang quản lý tài khoản thành công",
+      "req_ids": ["REQ-LOGIN-013", "REQ-LOGIN-001"],
+      "covers": ["BR-LOGIN-001-2", "AC-LOGIN-001-2"],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Luồng chính (đối chứng với vai trò bị cấm)",
+      "preconditions": [
+        "Tài khoản Admin admin01@example.vn đang hoạt động"
+      ],
+      "test_data": [
+        "Tài khoản Admin: admin01@example.vn / mật khẩu Admin2026",
+        "Tài khoản Staff mục tiêu để kiểm tra: staff01@example.vn"
+      ],
+      "steps": [
+        {
+          "action": "Đăng nhập bằng tài khoản admin01@example.vn / Admin2026.",
+          "expected": "Hệ thống chuyển tới Dashboard của vai trò Admin (§LOGIN.3.1-p4)."
+        },
+        {
+          "action": "Mở trang quản lý tài khoản.",
+          "expected": "Trang quản lý tài khoản hiển thị; Admin thấy danh sách tài khoản và chức năng khóa/mở khóa tài khoản Staff."
+        }
+      ],
+      "expected_result": "Admin truy cập được trang quản lý tài khoản và thấy chức năng khóa/mở khóa tài khoản Staff, trong khi Staff bị chặn (TC-LOGIN-013-01).",
+      "source_refs": ["§LOGIN.2-p1", "§LOGIN.3.2-p1", "§LOGIN.3.1-p4"]
+    },
+    {
+      "id": "TC-LOGIN-013-06",
+      "title": "Staff truy cập trang quản lý tài khoản khi phiên đã hết hạn",
+      "req_ids": ["REQ-LOGIN-013"],
+      "covers": ["BR-LOGIN-013-1"],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "Error guessing (trạng thái phiên không hợp lệ)",
+      "preconditions": [
+        "Staff staff01@example.vn đã đăng nhập trước đó",
+        "Phiên đăng nhập đã hết hạn: [CẦN XÁC NHẬN] thời gian hết hạn phiên (spec chưa nêu)"
+      ],
+      "test_data": [
+        "Tài khoản Staff: staff01@example.vn / mật khẩu Staff2026",
+        "Đường dẫn trang quản lý tài khoản: [CẦN XÁC NHẬN] URL cụ thể theo môi trường kiểm thử"
+      ],
+      "steps": [
+        {
+          "action": "Đăng nhập bằng staff01@example.vn / Staff2026, sau đó chờ phiên hết hạn theo [CẦN XÁC NHẬN] thời gian quy định.",
+          "expected": "Phiên hết hạn; hệ thống không còn xác thực phiên cũ."
+        },
+        {
+          "action": "Gõ trực tiếp đường dẫn trang quản lý tài khoản và nhấn Enter.",
+          "expected": "Nội dung quản lý tài khoản không hiển thị; [CẦN XÁC NHẬN] hệ thống yêu cầu đăng nhập lại hoặc hiển thị thông báo."
+        }
+      ],
+      "expected_result": "Với phiên đã hết hạn, Staff không xem được nội dung trang quản lý tài khoản. [CẦN XÁC NHẬN] hành vi cụ thể (yêu cầu đăng nhập lại, thông báo hoặc chuyển hướng) và thời gian hết hạn phiên.",
+      "source_refs": ["§LOGIN.3.2-p1"]
+    }
+  ],
+  "not_applicable": [
+    {
+      "type": "negative",
+      "reason": "REQ-LOGIN-013 không có dữ liệu đầu vào, trường bắt buộc hay định dạng nào; hành vi thao tác không hợp lệ của Staff đã được kiểm ở nhóm authorization (TC-LOGIN-013-01, 02, 04)."
+    },
+    {
+      "type": "boundary",
+      "reason": "Không có giới hạn số, độ dài hay thời gian nào trong business_rules hoặc acceptance_criteria của REQ-LOGIN-013 (§LOGIN.3.2-p1)."
+    }
+  ]
+}

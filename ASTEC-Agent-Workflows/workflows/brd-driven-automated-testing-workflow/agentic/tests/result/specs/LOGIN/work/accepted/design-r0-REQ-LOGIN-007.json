@@ -1,0 +1,351 @@
+{
+  "req_id": "REQ-LOGIN-007",
+  "test_cases": [
+    {
+      "id": "TC-LOGIN-007-01",
+      "title": "Đăng nhập với mật khẩu có nhiều chữ số và đúng quy tắc được hệ thống chấp nhận",
+      "req_ids": [
+        "REQ-LOGIN-007"
+      ],
+      "covers": [
+        "BR-LOGIN-007-1"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "EP (lớp hợp lệ)",
+      "preconditions": [
+        "Tài khoản qa.user01@example.com tồn tại với mật khẩu Matkhau2026 và không bị khóa (§LOGIN.3.1-p1).",
+        "[CẦN XÁC NHẬN] Q-LOGIN-005: spec chưa nói quy tắc chữ số áp dụng khi đăng nhập hay khi tạo/đổi mật khẩu. Case giả định áp dụng tại bước nhập mật khẩu của đăng nhập."
+      ],
+      "test_data": [
+        "Email: qa.user01@example.com",
+        "Mật khẩu: Matkhau2026 (11 ký tự, có chữ hoa M, có 4 chữ số 2, 0, 2, 6)"
+      ],
+      "steps": [
+        {
+          "action": "Mở màn hình đăng nhập và nhập email qa.user01@example.com.",
+          "expected": "Email hiển thị đúng trong ô email và không có thông báo lỗi định dạng email."
+        },
+        {
+          "action": "Nhập mật khẩu Matkhau2026 và nhấn Đăng nhập.",
+          "expected": "Không có thông báo lỗi nào liên quan đến chữ số trong mật khẩu."
+        }
+      ],
+      "expected_result": "Hệ thống không báo lỗi về chữ số trong mật khẩu; đăng nhập thành công và chuyển tới Dashboard tương ứng vai trò của tài khoản (§LOGIN.3.1-p4).",
+      "source_refs": [
+        "§LOGIN.3.1-p1",
+        "§LOGIN.3.1-p2",
+        "§LOGIN.3.1-p4"
+      ]
+    },
+    {
+      "id": "TC-LOGIN-007-02",
+      "title": "Mật khẩu 8 ký tự không có chữ số nào bị từ chối (giá trị biên min-1 số chữ số)",
+      "req_ids": [
+        "REQ-LOGIN-007"
+      ],
+      "covers": [
+        "AC-LOGIN-007-1",
+        "BR-LOGIN-007-1"
+      ],
+      "type": "boundary",
+      "priority": "high",
+      "technique": "BVA (0 chữ số, ngay dưới ngưỡng tối thiểu 1 chữ số)",
+      "preconditions": [
+        "Người dùng ở màn hình đăng nhập (§LOGIN.3.1-p1).",
+        "[CẦN XÁC NHẬN] Q-LOGIN-005: spec chưa nói quy tắc chữ số áp dụng khi đăng nhập hay khi tạo/đổi mật khẩu. Case giả định áp dụng tại bước nhập mật khẩu của đăng nhập."
+      ],
+      "test_data": [
+        "Email: qa.user01@example.com",
+        "Mật khẩu: Abcdefgh (8 ký tự, có chữ hoa A, không có chữ số)"
+      ],
+      "steps": [
+        {
+          "action": "Nhập email qa.user01@example.com và mật khẩu Abcdefgh, sau đó nhấn Đăng nhập.",
+          "expected": "Hệ thống không cho đăng nhập với mật khẩu này."
+        },
+        {
+          "action": "Quan sát màn hình sau khi nhấn Đăng nhập.",
+          "expected": "[CẦN XÁC NHẬN] Nội dung và vị trí thông báo lỗi khi mật khẩu không có chữ số (Q-LOGIN-001)."
+        }
+      ],
+      "expected_result": "Hệ thống từ chối mật khẩu Abcdefgh vì không có chữ số; không chuyển tới Dashboard (§LOGIN.3.1-p4). [CẦN XÁC NHẬN] Nội dung thông báo lỗi (Q-LOGIN-001).",
+      "source_refs": [
+        "§LOGIN.3.1-p2",
+        "§LOGIN.3.1-p4"
+      ]
+    },
+    {
+      "id": "TC-LOGIN-007-03",
+      "title": "Mật khẩu 8 ký tự có đúng một chữ số được chấp nhận (giá trị biên min)",
+      "req_ids": [
+        "REQ-LOGIN-007"
+      ],
+      "covers": [
+        "BR-LOGIN-007-1"
+      ],
+      "type": "boundary",
+      "priority": "high",
+      "technique": "BVA (đúng ngưỡng tối thiểu 1 chữ số, độ dài ở biên dưới 8 ký tự)",
+      "preconditions": [
+        "Tài khoản qa.user02@example.com tồn tại với mật khẩu Abcdefg1 và không bị khóa.",
+        "[CẦN XÁC NHẬN] Q-LOGIN-005: spec chưa nói quy tắc chữ số áp dụng khi đăng nhập hay khi tạo/đổi mật khẩu. Case giả định áp dụng tại bước nhập mật khẩu của đăng nhập."
+      ],
+      "test_data": [
+        "Email: qa.user02@example.com",
+        "Mật khẩu: Abcdefg1 (8 ký tự, có chữ hoa A, có đúng 1 chữ số 1 ở cuối)"
+      ],
+      "steps": [
+        {
+          "action": "Nhập email qa.user02@example.com và mật khẩu Abcdefg1, sau đó nhấn Đăng nhập.",
+          "expected": "Không có thông báo lỗi nào liên quan đến chữ số trong mật khẩu."
+        }
+      ],
+      "expected_result": "Hệ thống chấp nhận mật khẩu về quy tắc chữ số; đăng nhập thành công và chuyển tới Dashboard tương ứng vai trò (§LOGIN.3.1-p4).",
+      "source_refs": [
+        "§LOGIN.3.1-p2",
+        "§LOGIN.3.1-p4"
+      ]
+    },
+    {
+      "id": "TC-LOGIN-007-04",
+      "title": "Chữ số chỉ có trong ô email không thỏa quy tắc chữ số của mật khẩu",
+      "req_ids": [
+        "REQ-LOGIN-007"
+      ],
+      "covers": [
+        "AC-LOGIN-007-1",
+        "BR-LOGIN-007-1"
+      ],
+      "type": "negative",
+      "priority": "medium",
+      "technique": "Error guessing (chữ số ở sai trường dữ liệu)",
+      "preconditions": [
+        "Người dùng ở màn hình đăng nhập (§LOGIN.3.1-p1).",
+        "[CẦN XÁC NHẬN] Q-LOGIN-005: spec chưa nói quy tắc chữ số áp dụng khi đăng nhập hay khi tạo/đổi mật khẩu. Case giả định áp dụng tại bước nhập mật khẩu của đăng nhập."
+      ],
+      "test_data": [
+        "Email: user2026@example.com (có chữ số trong email)",
+        "Mật khẩu: Abcdefgh (không có chữ số)"
+      ],
+      "steps": [
+        {
+          "action": "Nhập email user2026@example.com và mật khẩu Abcdefgh, sau đó nhấn Đăng nhập.",
+          "expected": "[CẦN XÁC NHẬN] Thông báo lỗi hiển thị cho mật khẩu không đạt quy tắc (Q-LOGIN-001)."
+        }
+      ],
+      "expected_result": "Hệ thống từ chối mật khẩu Abcdefgh; chữ số trong email không được tính là chữ số của mật khẩu; không chuyển tới Dashboard (§LOGIN.3.1-p4). [CẦN XÁC NHẬN] Nội dung thông báo lỗi (Q-LOGIN-001).",
+      "source_refs": [
+        "§LOGIN.3.1-p1",
+        "§LOGIN.3.1-p2",
+        "§LOGIN.3.1-p4"
+      ]
+    },
+    {
+      "id": "TC-LOGIN-007-05",
+      "title": "Ký tự số ngoài bộ chữ số ASCII trong mật khẩu được xử lý theo quyết định còn mở",
+      "req_ids": [
+        "REQ-LOGIN-007"
+      ],
+      "covers": [
+        "BR-LOGIN-007-1"
+      ],
+      "type": "negative",
+      "priority": "medium",
+      "technique": "EP (lớp ký tự không rõ thuộc chữ số) / error guessing",
+      "preconditions": [
+        "Người dùng ở màn hình đăng nhập (§LOGIN.3.1-p1).",
+        "[CẦN XÁC NHẬN] Q-LOGIN-004: spec chưa nói tập ký tự nào được coi là chữ số."
+      ],
+      "test_data": [
+        "Email: qa.user01@example.com",
+        "Mật khẩu: Abcdefg٣ (8 ký tự, chữ số cuối là chữ số Ả Rập-Ấn U+0663, không phải chữ số ASCII 0-9)"
+      ],
+      "steps": [
+        {
+          "action": "Nhập email qa.user01@example.com và mật khẩu Abcdefg٣, sau đó nhấn Đăng nhập.",
+          "expected": "[CẦN XÁC NHẬN] Mật khẩu được chấp nhận hay bị từ chối về quy tắc chữ số (Q-LOGIN-004)."
+        }
+      ],
+      "expected_result": "[CẦN XÁC NHẬN] Kết quả chưa xác định theo spec: chưa rõ ký tự '٣' có được coi là chữ số hay không (Q-LOGIN-004). Kết quả đúng phụ thuộc quyết định này.",
+      "source_refs": [
+        "§LOGIN.3.1-p2"
+      ]
+    },
+    {
+      "id": "TC-LOGIN-007-06",
+      "title": "Admin đăng nhập với mật khẩu có chữ số hợp lệ được chấp nhận",
+      "req_ids": [
+        "REQ-LOGIN-007"
+      ],
+      "covers": [
+        "BR-LOGIN-007-1"
+      ],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Phân quyền (vai trò được phép)",
+      "preconditions": [
+        "Tài khoản Admin admin01@example.com tồn tại với mật khẩu Admin2026 và không bị khóa.",
+        "[CẦN XÁC NHẬN] Q-LOGIN-005: spec chưa nói quy tắc chữ số áp dụng khi đăng nhập hay khi tạo/đổi mật khẩu. Case giả định áp dụng tại bước nhập mật khẩu của đăng nhập."
+      ],
+      "test_data": [
+        "Email: admin01@example.com (vai trò Admin)",
+        "Mật khẩu: Admin2026 (có chữ hoa A, có chữ số 2026)"
+      ],
+      "steps": [
+        {
+          "action": "Nhập email admin01@example.com và mật khẩu Admin2026, sau đó nhấn Đăng nhập.",
+          "expected": "Không có thông báo lỗi nào liên quan đến chữ số trong mật khẩu."
+        }
+      ],
+      "expected_result": "Admin đăng nhập thành công với mật khẩu có chữ số và được chuyển tới Dashboard của vai trò Admin (§LOGIN.3.1-p4, §LOGIN.2-p1).",
+      "source_refs": [
+        "§LOGIN.2-p1",
+        "§LOGIN.3.1-p2",
+        "§LOGIN.3.1-p4"
+      ]
+    },
+    {
+      "id": "TC-LOGIN-007-07",
+      "title": "Staff đăng nhập với mật khẩu có chữ số hợp lệ được chấp nhận",
+      "req_ids": [
+        "REQ-LOGIN-007"
+      ],
+      "covers": [
+        "BR-LOGIN-007-1"
+      ],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Phân quyền (vai trò được phép)",
+      "preconditions": [
+        "Tài khoản Staff staff01@example.com tồn tại với mật khẩu Staff2026 và không bị khóa.",
+        "[CẦN XÁC NHẬN] Q-LOGIN-005: spec chưa nói quy tắc chữ số áp dụng khi đăng nhập hay khi tạo/đổi mật khẩu. Case giả định áp dụng tại bước nhập mật khẩu của đăng nhập."
+      ],
+      "test_data": [
+        "Email: staff01@example.com (vai trò Staff)",
+        "Mật khẩu: Staff2026 (có chữ hoa S, có chữ số 2026)"
+      ],
+      "steps": [
+        {
+          "action": "Nhập email staff01@example.com và mật khẩu Staff2026, sau đó nhấn Đăng nhập.",
+          "expected": "Không có thông báo lỗi nào liên quan đến chữ số trong mật khẩu."
+        }
+      ],
+      "expected_result": "Staff đăng nhập thành công với mật khẩu có chữ số và được chuyển tới Dashboard của vai trò Staff (§LOGIN.3.1-p4, §LOGIN.2-p1).",
+      "source_refs": [
+        "§LOGIN.2-p1",
+        "§LOGIN.3.1-p2",
+        "§LOGIN.3.1-p4"
+      ]
+    },
+    {
+      "id": "TC-LOGIN-007-08",
+      "title": "Staff bị chặn khi truy cập trực tiếp trang quản lý tài khoản để đặt mật khẩu",
+      "req_ids": [
+        "REQ-LOGIN-007"
+      ],
+      "covers": [],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Phân quyền (vai trò bị cấm, truy cập trực tiếp qua URL)",
+      "preconditions": [
+        "Staff staff01@example.com đã đăng nhập thành công (§LOGIN.3.1-p4).",
+        "Đã biết URL trực tiếp của trang quản lý tài khoản (lấy từ tài khoản Admin)."
+      ],
+      "test_data": [
+        "Tài khoản Staff: staff01@example.com",
+        "URL trực tiếp của trang quản lý tài khoản",
+        "Mật khẩu mới định đặt cho một tài khoản khác: Abcdefgh (không có chữ số)"
+      ],
+      "steps": [
+        {
+          "action": "Trong phiên của Staff, nhập trực tiếp URL của trang quản lý tài khoản vào trình duyệt.",
+          "expected": "Trang quản lý tài khoản không hiển thị; hệ thống chặn truy cập."
+        },
+        {
+          "action": "Thử gửi yêu cầu đặt mật khẩu Abcdefgh cho một tài khoản khác qua giao diện hoặc API của trang quản lý tài khoản.",
+          "expected": "Yêu cầu bị từ chối; mật khẩu của tài khoản khác không thay đổi."
+        }
+      ],
+      "expected_result": "Staff không truy cập được trang quản lý tài khoản và không đặt được mật khẩu cho tài khoản khác (§LOGIN.3.2-p1, §LOGIN.2-p1). [CẦN XÁC NHẬN] Nội dung thông báo hoặc mã lỗi khi bị chặn.",
+      "source_refs": [
+        "§LOGIN.2-p1",
+        "§LOGIN.3.2-p1"
+      ]
+    },
+    {
+      "id": "TC-LOGIN-007-09",
+      "title": "Nhập 5 lần liên tiếp mật khẩu không có chữ số có được tính vào số lần sai để khóa tài khoản hay không",
+      "req_ids": [
+        "REQ-LOGIN-007"
+      ],
+      "covers": [
+        "BR-LOGIN-007-1"
+      ],
+      "type": "exception",
+      "priority": "high",
+      "technique": "Error guessing (tương tác với quy tắc khóa tài khoản)",
+      "preconditions": [
+        "Tài khoản qa.user01@example.com tồn tại, đang không bị khóa và chưa có lần sai nào trước đó.",
+        "[CẦN XÁC NHẬN] Q-LOGIN-005: spec chưa nói quy tắc chữ số áp dụng khi đăng nhập và chưa nói lần nhập không đạt quy tắc có được tính là một lần sai hay không."
+      ],
+      "test_data": [
+        "Email: qa.user01@example.com",
+        "Mật khẩu sai: Abcdefgh (không có chữ số), nhập 5 lần liên tiếp"
+      ],
+      "steps": [
+        {
+          "action": "Nhập email qa.user01@example.com và mật khẩu Abcdefgh rồi nhấn Đăng nhập; lặp lại 4 lần, tổng cộng 5 lần liên tiếp.",
+          "expected": "Mỗi lần đều bị từ chối; hệ thống không cho đăng nhập."
+        },
+        {
+          "action": "Sau lần nhập thứ 5, thử đăng nhập bằng mật khẩu Matkhau2026 đúng quy tắc.",
+          "expected": "[CẦN XÁC NHẬN] Tài khoản có bị khóa 15 phút hay không (phụ thuộc Q-LOGIN-005)."
+        }
+      ],
+      "expected_result": "[CẦN XÁC NHẬN] Spec chưa nói lần nhập mật khẩu không có chữ số có được tính vào 5 lần sai liên tiếp để khóa tài khoản 15 phút (§LOGIN.3.1-p3) hay không (Q-LOGIN-005).",
+      "source_refs": [
+        "§LOGIN.3.1-p2",
+        "§LOGIN.3.1-p3"
+      ]
+    },
+    {
+      "id": "TC-LOGIN-007-10",
+      "title": "Mất kết nối khi gửi mật khẩu có chữ số hợp lệ không làm hệ thống chuyển tới Dashboard",
+      "req_ids": [
+        "REQ-LOGIN-007"
+      ],
+      "covers": [
+        "BR-LOGIN-007-1"
+      ],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "Error guessing (mất kết nối giữa chừng)",
+      "preconditions": [
+        "Người dùng ở màn hình đăng nhập và đã nhập đủ email, mật khẩu hợp lệ.",
+        "Tài khoản qa.user01@example.com tồn tại với mật khẩu Matkhau2026."
+      ],
+      "test_data": [
+        "Email: qa.user01@example.com",
+        "Mật khẩu: Matkhau2026",
+        "Ngắt kết nối mạng ngay sau khi nhấn Đăng nhập (trước khi nhận phản hồi)"
+      ],
+      "steps": [
+        {
+          "action": "Nhập email và mật khẩu Matkhau2026, ngắt kết nối mạng, sau đó nhấn Đăng nhập.",
+          "expected": "[CẦN XÁC NHẬN] Thông báo hiển thị khi mất kết nối (Q-LOGIN-001)."
+        },
+        {
+          "action": "Khôi phục kết nối mạng và kiểm tra trạng thái đăng nhập.",
+          "expected": "Hệ thống không hiển thị Dashboard của phiên đăng nhập chưa hoàn tất."
+        }
+      ],
+      "expected_result": "Khi mất kết nối, hệ thống không chuyển tới Dashboard (§LOGIN.3.1-p4 chỉ áp dụng khi đăng nhập thành công). [CẦN XÁC NHẬN] Thông báo và trạng thái hiển thị khi mất kết nối (Q-LOGIN-001).",
+      "source_refs": [
+        "§LOGIN.3.1-p2",
+        "§LOGIN.3.1-p4"
+      ]
+    }
+  ],
+  "not_applicable": []
+}

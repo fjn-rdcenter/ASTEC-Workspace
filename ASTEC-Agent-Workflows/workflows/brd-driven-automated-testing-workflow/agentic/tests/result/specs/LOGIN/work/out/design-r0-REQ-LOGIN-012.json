@@ -1,0 +1,244 @@
+{
+  "req_id": "REQ-LOGIN-012",
+  "test_cases": [
+    {
+      "id": "TC-LOGIN-012-01",
+      "title": "Admin mở khóa thành công tài khoản Staff đang bị khóa",
+      "req_ids": ["REQ-LOGIN-012"],
+      "covers": ["BR-LOGIN-012-1", "AC-LOGIN-012-1"],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Chuyển trạng thái (Bị khóa -> Không bị khóa) - luồng chính",
+      "preconditions": [
+        "Tài khoản Admin đang hoạt động",
+        "Tài khoản Staff đang ở trạng thái bị khóa bởi Admin (REQ-LOGIN-011)"
+      ],
+      "test_data": [
+        "Admin: admin.qa01@test.local / Admin2026Pass",
+        "Staff: staff.qa01@test.local / Staff2026Pass (trạng thái: bị khóa)"
+      ],
+      "steps": [
+        {"action": "Đăng nhập bằng tài khoản admin.qa01@test.local", "expected": "Hệ thống chuyển tới Dashboard của vai trò Admin"},
+        {"action": "Mở trang quản lý tài khoản và tìm tài khoản staff.qa01@test.local", "expected": ""},
+        {"action": "Chọn thao tác mở khóa cho tài khoản staff.qa01@test.local và xác nhận", "expected": "[CẦN XÁC NHẬN] Nội dung thông báo mở khóa thành công"}
+      ],
+      "expected_result": "Trạng thái tài khoản staff.qa01@test.local chuyển từ bị khóa sang không bị khóa. [CẦN XÁC NHẬN] Nội dung thông báo thành công.",
+      "source_refs": ["§LOGIN.3.2-p1", "§LOGIN.2-p1"]
+    },
+    {
+      "id": "TC-LOGIN-012-02",
+      "title": "Staff đăng nhập lại được sau khi Admin mở khóa tài khoản",
+      "req_ids": ["REQ-LOGIN-012"],
+      "covers": ["AC-LOGIN-012-2"],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Luồng chính - kiểm chứng hậu điều kiện",
+      "preconditions": [
+        "TC-LOGIN-012-01 đã thực hiện thành công: tài khoản staff.qa01@test.local đã được mở khóa",
+        "Người dùng đang ở màn hình đăng nhập"
+      ],
+      "test_data": [
+        "Staff: staff.qa01@test.local / Staff2026Pass (đúng mật khẩu)"
+      ],
+      "steps": [
+        {"action": "Nhập email staff.qa01@test.local và mật khẩu Staff2026Pass, bấm đăng nhập", "expected": "Đăng nhập thành công, hệ thống chuyển tới Dashboard của vai trò Staff"}
+      ],
+      "expected_result": "Tài khoản staff.qa01@test.local đăng nhập thành công và được chuyển tới Dashboard của vai trò Staff.",
+      "source_refs": ["§LOGIN.3.2-p1", "§LOGIN.3.1-p1", "§LOGIN.3.1-p4"]
+    },
+    {
+      "id": "TC-LOGIN-012-03",
+      "title": "Admin mở khóa tài khoản Staff đang không bị khóa",
+      "req_ids": ["REQ-LOGIN-012"],
+      "covers": ["BR-LOGIN-012-1"],
+      "type": "negative",
+      "priority": "medium",
+      "technique": "Chuyển trạng thái không hợp lệ (Không bị khóa -> mở khóa)",
+      "preconditions": [
+        "Tài khoản Admin đang hoạt động",
+        "Tài khoản Staff đang ở trạng thái không bị khóa"
+      ],
+      "test_data": [
+        "Admin: admin.qa01@test.local / Admin2026Pass",
+        "Staff: staff.qa02@test.local / Staff2026Pass (trạng thái: không bị khóa)"
+      ],
+      "steps": [
+        {"action": "Đăng nhập bằng tài khoản admin.qa01@test.local", "expected": ""},
+        {"action": "Chọn thao tác mở khóa cho tài khoản staff.qa02@test.local và xác nhận", "expected": "[CẦN XÁC NHẬN] Thông báo hoặc phản hồi của hệ thống"}
+      ],
+      "expected_result": "[CẦN XÁC NHẬN] Hệ thống phản hồi thế nào khi mở khóa tài khoản Staff không bị khóa, và trạng thái tài khoản staff.qa02@test.local giữ nguyên (spec không nêu).",
+      "source_refs": ["§LOGIN.3.2-p1"]
+    },
+    {
+      "id": "TC-LOGIN-012-04",
+      "title": "Admin mở khóa tài khoản Staff đang bị khóa 15 phút do nhập sai mật khẩu",
+      "req_ids": ["REQ-LOGIN-012", "REQ-LOGIN-011"],
+      "covers": ["BR-LOGIN-012-1"],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "Chuyển trạng thái - khóa tự động; điểm mơ hồ Q-LOGIN-010 (d)",
+      "preconditions": [
+        "Tài khoản Admin đang hoạt động",
+        "Tài khoản Staff bị khóa tự động 15 phút do nhập sai mật khẩu 5 lần liên tiếp và chưa hết thời gian khóa"
+      ],
+      "test_data": [
+        "Admin: admin.qa01@test.local / Admin2026Pass",
+        "Staff: staff.qa03@test.local (bị khóa 15 phút do sai mật khẩu 5 lần)"
+      ],
+      "steps": [
+        {"action": "Đăng nhập bằng tài khoản admin.qa01@test.local", "expected": ""},
+        {"action": "Chọn thao tác mở khóa cho tài khoản staff.qa03@test.local và xác nhận", "expected": "[CẦN XÁC NHẬN] Hệ thống có cho phép mở khóa không và thông báo hiển thị"}
+      ],
+      "expected_result": "[CẦN XÁC NHẬN] Spec không nêu Admin có mở khóa được tài khoản đang bị khóa tự động 15 phút hay không (xem Q-LOGIN-010 d). Cần xác nhận kết quả và trạng thái tài khoản staff.qa03@test.local sau thao tác.",
+      "source_refs": ["§LOGIN.3.2-p1", "§LOGIN.3.1-p3"]
+    },
+    {
+      "id": "TC-LOGIN-012-05",
+      "title": "Admin mở khóa tài khoản Admin khác",
+      "req_ids": ["REQ-LOGIN-012", "REQ-LOGIN-001"],
+      "covers": ["BR-LOGIN-012-1"],
+      "type": "negative",
+      "priority": "medium",
+      "technique": "Phân quyền - đối tượng không thuộc phạm vi (điểm mơ hồ Q-LOGIN-010 a)",
+      "preconditions": [
+        "Tài khoản Admin admin.qa01@test.local đang hoạt động",
+        "Tài khoản Admin admin.qa02@test.local đang ở trạng thái bị khóa [CẦN XÁC NHẬN] Spec không nêu có khóa được tài khoản Admin hay không"
+      ],
+      "test_data": [
+        "Admin thao tác: admin.qa01@test.local / Admin2026Pass",
+        "Admin đích: admin.qa02@test.local (trạng thái: bị khóa)"
+      ],
+      "steps": [
+        {"action": "Đăng nhập bằng tài khoản admin.qa01@test.local", "expected": ""},
+        {"action": "Chọn thao tác mở khóa cho tài khoản admin.qa02@test.local và xác nhận", "expected": "[CẦN XÁC NHẬN] Hệ thống cho phép hoặc chặn thao tác và thông báo tương ứng"}
+      ],
+      "expected_result": "[CẦN XÁC NHẬN] Spec không nêu Admin có mở khóa được tài khoản Admin khác hay không (xem Q-LOGIN-010 a). Cần xác nhận kết quả thao tác và trạng thái tài khoản admin.qa02@test.local.",
+      "source_refs": ["§LOGIN.3.2-p1", "§LOGIN.2-p1"]
+    },
+    {
+      "id": "TC-LOGIN-012-06",
+      "title": "Admin có quyền mở khóa tài khoản Staff trên trang quản lý tài khoản",
+      "req_ids": ["REQ-LOGIN-012", "REQ-LOGIN-001"],
+      "covers": ["BR-LOGIN-001-2", "AC-LOGIN-001-2", "BR-LOGIN-012-1"],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Phân quyền (ma trận vai trò) - vai trò được phép",
+      "preconditions": [
+        "Tài khoản Admin đang hoạt động",
+        "Tài khoản Staff staff.qa01@test.local đang bị khóa"
+      ],
+      "test_data": [
+        "Admin: admin.qa01@test.local / Admin2026Pass",
+        "Staff: staff.qa01@test.local (bị khóa)"
+      ],
+      "steps": [
+        {"action": "Đăng nhập bằng tài khoản admin.qa01@test.local", "expected": "Hệ thống chuyển tới Dashboard của vai trò Admin"},
+        {"action": "Truy cập trang quản lý tài khoản", "expected": "Trang quản lý tài khoản được mở, Admin thấy thao tác mở khóa đối với tài khoản Staff"}
+      ],
+      "expected_result": "Admin truy cập được trang quản lý tài khoản và thực hiện được thao tác mở khóa tài khoản Staff.",
+      "source_refs": ["§LOGIN.2-p1", "§LOGIN.3.2-p1"]
+    },
+    {
+      "id": "TC-LOGIN-012-07",
+      "title": "Staff không thể mở khóa tài khoản và bị chặn khi truy cập trang quản lý tài khoản",
+      "req_ids": ["REQ-LOGIN-012", "REQ-LOGIN-001", "REQ-LOGIN-013"],
+      "covers": ["BR-LOGIN-001-3", "AC-LOGIN-001-1", "BR-LOGIN-013-1", "AC-LOGIN-013-1"],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Phân quyền (ma trận vai trò) - truy cập trực tiếp qua URL",
+      "preconditions": [
+        "Tài khoản Staff staff.qa02@test.local đang hoạt động",
+        "Tài khoản Staff staff.qa01@test.local đang bị khóa"
+      ],
+      "test_data": [
+        "Staff: staff.qa02@test.local / Staff2026Pass",
+        "URL trang quản lý tài khoản: [CẦN XÁC NHẬN] đường dẫn cụ thể của trang"
+      ],
+      "steps": [
+        {"action": "Đăng nhập bằng tài khoản staff.qa02@test.local", "expected": "Hệ thống chuyển tới Dashboard của vai trò Staff"},
+        {"action": "Nhập trực tiếp URL trang quản lý tài khoản trên thanh địa chỉ", "expected": "Trang quản lý tài khoản không được hiển thị; [CẦN XÁC NHẬN] thông báo, chuyển hướng hoặc mã phản hồi"}
+      ],
+      "expected_result": "Staff không truy cập được trang quản lý tài khoản và không thực hiện được thao tác mở khóa. [CẦN XÁC NHẬN] Thông báo, chuyển hướng hoặc mã phản hồi cụ thể (xem Q-011).",
+      "source_refs": ["§LOGIN.3.2-p1", "§LOGIN.2-p1"]
+    },
+    {
+      "id": "TC-LOGIN-012-08",
+      "title": "Admin bấm mở khóa liên tiếp hai lần cho cùng một tài khoản Staff",
+      "req_ids": ["REQ-LOGIN-012"],
+      "covers": ["AC-LOGIN-012-1"],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "Error guessing - thao tác lặp (double-click)",
+      "preconditions": [
+        "Tài khoản Admin đang hoạt động",
+        "Tài khoản Staff staff.qa01@test.local đang bị khóa"
+      ],
+      "test_data": [
+        "Admin: admin.qa01@test.local / Admin2026Pass",
+        "Staff: staff.qa01@test.local (bị khóa)"
+      ],
+      "steps": [
+        {"action": "Đăng nhập bằng tài khoản admin.qa01@test.local", "expected": ""},
+        {"action": "Trên trang quản lý tài khoản, bấm nhanh hai lần thao tác mở khóa cho staff.qa01@test.local", "expected": "[CẦN XÁC NHẬN] Hệ thống chỉ xử lý một lần và thông báo tương ứng"}
+      ],
+      "expected_result": "Tài khoản staff.qa01@test.local được mở khóa đúng một lần và ở trạng thái không bị khóa; không phát sinh trạng thái sai do thao tác lặp. [CẦN XÁC NHẬN] Thông báo hiển thị khi thao tác lặp.",
+      "source_refs": ["§LOGIN.3.2-p1"]
+    },
+    {
+      "id": "TC-LOGIN-012-09",
+      "title": "Mất kết nối khi Admin đang gửi yêu cầu mở khóa tài khoản Staff",
+      "req_ids": ["REQ-LOGIN-012"],
+      "covers": ["AC-LOGIN-012-1"],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "Error guessing - mất mạng khi đang lưu",
+      "preconditions": [
+        "Tài khoản Admin đang hoạt động và đang ở trang quản lý tài khoản",
+        "Tài khoản Staff staff.qa01@test.local đang bị khóa"
+      ],
+      "test_data": [
+        "Admin: admin.qa01@test.local / Admin2026Pass",
+        "Staff: staff.qa01@test.local (bị khóa)",
+        "Điều kiện mạng: ngắt kết nối mạng của máy Admin ngay sau khi bấm xác nhận"
+      ],
+      "steps": [
+        {"action": "Đăng nhập bằng tài khoản admin.qa01@test.local", "expected": ""},
+        {"action": "Chọn mở khóa staff.qa01@test.local, bấm xác nhận rồi ngắt kết nối mạng trước khi nhận phản hồi", "expected": "[CẦN XÁC NHẬN] Thông báo lỗi hiển thị cho Admin"},
+        {"action": "Khôi phục kết nối và kiểm tra trạng thái tài khoản staff.qa01@test.local", "expected": "[CẦN XÁC NHẬN] Trạng thái tài khoản sau sự cố"}
+      ],
+      "expected_result": "[CẦN XÁC NHẬN] Spec không nêu hành vi khi mất kết nối trong lúc mở khóa. Cần xác nhận thông báo hiển thị cho Admin và trạng thái tài khoản staff.qa01@test.local sau khi khôi phục kết nối.",
+      "source_refs": ["§LOGIN.3.2-p1"]
+    },
+    {
+      "id": "TC-LOGIN-012-10",
+      "title": "Phiên Admin hết hạn trước khi xác nhận mở khóa tài khoản Staff",
+      "req_ids": ["REQ-LOGIN-012"],
+      "covers": ["AC-LOGIN-012-1"],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "Error guessing - phiên hết hạn giữa chừng",
+      "preconditions": [
+        "Tài khoản Admin đã đăng nhập và đang mở màn hình xác nhận mở khóa",
+        "Tài khoản Staff staff.qa01@test.local đang bị khóa"
+      ],
+      "test_data": [
+        "Admin: admin.qa01@test.local / Admin2026Pass",
+        "Staff: staff.qa01@test.local (bị khóa)",
+        "Điều kiện: phiên đăng nhập của Admin hết hạn trước khi bấm xác nhận"
+      ],
+      "steps": [
+        {"action": "Đăng nhập bằng tài khoản admin.qa01@test.local và mở màn hình xác nhận mở khóa staff.qa01@test.local", "expected": ""},
+        {"action": "Chờ phiên đăng nhập hết hạn, sau đó bấm xác nhận mở khóa", "expected": "[CẦN XÁC NHẬN] Hệ thống chuyển tới màn hình đăng nhập và thông báo"},
+        {"action": "Đăng nhập lại bằng admin.qa01@test.local và kiểm tra trạng thái tài khoản staff.qa01@test.local", "expected": "[CẦN XÁC NHẬN] Trạng thái tài khoản"}
+      ],
+      "expected_result": "[CẦN XÁC NHẬN] Spec không nêu hành vi khi phiên Admin hết hạn trước khi mở khóa. Thao tác không được ghi nhận khi phiên đã hết hạn, và trạng thái tài khoản staff.qa01@test.local cần được xác nhận.",
+      "source_refs": ["§LOGIN.3.2-p1"]
+    }
+  ],
+  "not_applicable": [
+    {
+      "type": "boundary",
+      "reason": "BR-LOGIN-012-1 và AC-LOGIN-012-1/2 không có giới hạn số, độ dài hay thời gian. Ngưỡng 5 lần sai mật khẩu và 15 phút khóa thuộc §LOGIN.3.1-p3 (REQ khác) và chỉ được đưa vào như điều kiện trạng thái tại TC-LOGIN-012-04."
+    }
+  ]
+}

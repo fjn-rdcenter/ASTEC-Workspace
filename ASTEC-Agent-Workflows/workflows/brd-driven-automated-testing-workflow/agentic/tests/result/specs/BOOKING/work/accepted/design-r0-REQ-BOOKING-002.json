@@ -1,0 +1,910 @@
+{
+  "req_id": "REQ-BOOKING-002",
+  "test_cases": [
+    {
+      "id": "TC-BOOKING-002-01",
+      "title": "Đặt lịch thành công khi nhập đủ ba thông tin hợp lệ",
+      "req_ids": [
+        "REQ-BOOKING-002"
+      ],
+      "covers": [
+        "AC-BOOKING-002-1"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "EP (lớp hợp lệ)",
+      "preconditions": [
+        "Khách hàng đang đặt lịch hẹn qua trang web",
+        "Form đặt lịch đang ở trạng thái trống"
+      ],
+      "test_data": [
+        "Họ tên: 'Nguyễn Văn An'",
+        "Số điện thoại: '0912345678'",
+        "Ngày hẹn: '2026-12-12' (ngày mai so với ngày 2026-12-11)"
+      ],
+      "steps": [
+        {
+          "action": "Mở form đặt lịch hẹn trên trang web.",
+          "expected": "Form hiển thị đủ ba trường: họ tên, số điện thoại, ngày hẹn."
+        },
+        {
+          "action": "Nhập họ tên 'Nguyễn Văn An'.",
+          "expected": ""
+        },
+        {
+          "action": "Nhập số điện thoại '0912345678'.",
+          "expected": ""
+        },
+        {
+          "action": "Chọn ngày hẹn '2026-12-12'.",
+          "expected": ""
+        },
+        {
+          "action": "Bấm nút đặt lịch.",
+          "expected": "[CẦN XÁC NHẬN] Nội dung thông báo đặt lịch thành công chưa được nêu trong spec."
+        }
+      ],
+      "expected_result": "Form nhận đủ ba thông tin và lịch hẹn được ghi nhận với họ tên 'Nguyễn Văn An', số điện thoại '0912345678', ngày hẹn 2026-12-12.",
+      "source_refs": [
+        "§BOOKING.1.1-p1"
+      ]
+    },
+    {
+      "id": "TC-BOOKING-002-02",
+      "title": "Không đặt được lịch khi bỏ trống họ tên",
+      "req_ids": [
+        "REQ-BOOKING-002",
+        "REQ-BOOKING-003"
+      ],
+      "covers": [
+        "AC-BOOKING-002-1",
+        "BR-BOOKING-003-1",
+        "AC-BOOKING-003-1"
+      ],
+      "type": "negative",
+      "priority": "high",
+      "technique": "EP (lớp không hợp lệ: thiếu trường bắt buộc)",
+      "preconditions": [
+        "Khách hàng đang đặt lịch hẹn qua trang web"
+      ],
+      "test_data": [
+        "Họ tên: để trống",
+        "Số điện thoại: '0912345678'",
+        "Ngày hẹn: '2026-12-12'"
+      ],
+      "steps": [
+        {
+          "action": "Mở form đặt lịch hẹn.",
+          "expected": ""
+        },
+        {
+          "action": "Để trống trường họ tên.",
+          "expected": ""
+        },
+        {
+          "action": "Nhập số điện thoại '0912345678' và chọn ngày hẹn '2026-12-12'.",
+          "expected": ""
+        },
+        {
+          "action": "Bấm nút đặt lịch.",
+          "expected": "Form không ghi nhận lịch hẹn và hiển thị thông báo lỗi tại trường họ tên."
+        }
+      ],
+      "expected_result": "Lịch hẹn không được ghi nhận; thông báo lỗi tại trường họ tên là [CẦN XÁC NHẬN] (nội dung chưa nêu trong spec, xem Q-001).",
+      "source_refs": [
+        "§BOOKING.1.1-p1"
+      ]
+    },
+    {
+      "id": "TC-BOOKING-002-03",
+      "title": "Không đặt được lịch khi bỏ trống số điện thoại",
+      "req_ids": [
+        "REQ-BOOKING-002",
+        "REQ-BOOKING-004"
+      ],
+      "covers": [
+        "AC-BOOKING-002-1",
+        "BR-BOOKING-004-1",
+        "AC-BOOKING-004-1"
+      ],
+      "type": "negative",
+      "priority": "high",
+      "technique": "EP (lớp không hợp lệ: thiếu trường bắt buộc)",
+      "preconditions": [
+        "Khách hàng đang đặt lịch hẹn qua trang web"
+      ],
+      "test_data": [
+        "Họ tên: 'Nguyễn Văn An'",
+        "Số điện thoại: để trống",
+        "Ngày hẹn: '2026-12-12'"
+      ],
+      "steps": [
+        {
+          "action": "Mở form đặt lịch hẹn.",
+          "expected": ""
+        },
+        {
+          "action": "Nhập họ tên 'Nguyễn Văn An' và chọn ngày hẹn '2026-12-12'.",
+          "expected": ""
+        },
+        {
+          "action": "Để trống trường số điện thoại.",
+          "expected": ""
+        },
+        {
+          "action": "Bấm nút đặt lịch.",
+          "expected": "Form không ghi nhận lịch hẹn và hiển thị thông báo lỗi tại trường số điện thoại."
+        }
+      ],
+      "expected_result": "Lịch hẹn không được ghi nhận; thông báo lỗi tại trường số điện thoại là [CẦN XÁC NHẬN] (nội dung chưa nêu trong spec).",
+      "source_refs": [
+        "§BOOKING.1.1-p2"
+      ]
+    },
+    {
+      "id": "TC-BOOKING-002-04",
+      "title": "Chưa rõ hành vi khi bỏ trống ngày hẹn",
+      "req_ids": [
+        "REQ-BOOKING-002"
+      ],
+      "covers": [
+        "AC-BOOKING-002-1"
+      ],
+      "type": "negative",
+      "priority": "medium",
+      "technique": "EP (lớp không hợp lệ: thiếu dữ liệu)",
+      "preconditions": [
+        "Khách hàng đang đặt lịch hẹn qua trang web"
+      ],
+      "test_data": [
+        "Họ tên: 'Nguyễn Văn An'",
+        "Số điện thoại: '0912345678'",
+        "Ngày hẹn: để trống"
+      ],
+      "steps": [
+        {
+          "action": "Mở form đặt lịch hẹn.",
+          "expected": ""
+        },
+        {
+          "action": "Nhập họ tên 'Nguyễn Văn An' và số điện thoại '0912345678'.",
+          "expected": ""
+        },
+        {
+          "action": "Không chọn ngày hẹn và bấm nút đặt lịch.",
+          "expected": "[CẦN XÁC NHẬN] Spec không nêu ngày hẹn có bắt buộc hay không và thông báo khi thiếu."
+        }
+      ],
+      "expected_result": "[CẦN XÁC NHẬN] Spec không nêu ngày hẹn có bắt buộc không. Nếu bắt buộc thì lịch hẹn không được ghi nhận và form hiển thị thông báo lỗi tại trường ngày hẹn (nội dung chưa nêu).",
+      "source_refs": [
+        "§BOOKING.1.1-p3"
+      ]
+    },
+    {
+      "id": "TC-BOOKING-002-05",
+      "title": "Họ tên chỉ gồm khoảng trắng",
+      "req_ids": [
+        "REQ-BOOKING-002",
+        "REQ-BOOKING-003"
+      ],
+      "covers": [
+        "AC-BOOKING-002-1",
+        "BR-BOOKING-003-1"
+      ],
+      "type": "negative",
+      "priority": "medium",
+      "technique": "Error guessing (chuỗi chỉ có khoảng trắng)",
+      "preconditions": [
+        "Khách hàng đang đặt lịch hẹn qua trang web"
+      ],
+      "test_data": [
+        "Họ tên: '   ' (3 khoảng trắng)",
+        "Số điện thoại: '0912345678'",
+        "Ngày hẹn: '2026-12-12'"
+      ],
+      "steps": [
+        {
+          "action": "Mở form đặt lịch hẹn.",
+          "expected": ""
+        },
+        {
+          "action": "Nhập họ tên '   ' (chỉ khoảng trắng), số điện thoại '0912345678' và chọn ngày hẹn '2026-12-12'.",
+          "expected": ""
+        },
+        {
+          "action": "Bấm nút đặt lịch.",
+          "expected": "[CẦN XÁC NHẬN] Spec chưa nêu khoảng trắng có được coi là để trống không (Q-001)."
+        }
+      ],
+      "expected_result": "[CẦN XÁC NHẬN] Nếu khoảng trắng được coi là để trống thì lịch hẹn không được ghi nhận và hiển thị thông báo lỗi tại trường họ tên (nội dung chưa nêu, xem Q-001).",
+      "source_refs": [
+        "§BOOKING.1.1-p1"
+      ]
+    },
+    {
+      "id": "TC-BOOKING-002-06",
+      "title": "Số điện thoại chứa ký tự chữ cái bị từ chối",
+      "req_ids": [
+        "REQ-BOOKING-002",
+        "REQ-BOOKING-004"
+      ],
+      "covers": [
+        "BR-BOOKING-004-2",
+        "AC-BOOKING-004-3"
+      ],
+      "type": "negative",
+      "priority": "medium",
+      "technique": "EP (lớp không hợp lệ: sai định dạng)",
+      "preconditions": [
+        "Khách hàng đang đặt lịch hẹn qua trang web"
+      ],
+      "test_data": [
+        "Họ tên: 'Nguyễn Văn An'",
+        "Số điện thoại: '09123abc89' (không đủ 10 chữ số)",
+        "Ngày hẹn: '2026-12-12'"
+      ],
+      "steps": [
+        {
+          "action": "Mở form đặt lịch hẹn.",
+          "expected": ""
+        },
+        {
+          "action": "Nhập họ tên 'Nguyễn Văn An', số điện thoại '09123abc89' và chọn ngày hẹn '2026-12-12'.",
+          "expected": ""
+        },
+        {
+          "action": "Bấm nút đặt lịch.",
+          "expected": "Form không ghi nhận lịch hẹn và hiển thị thông báo lỗi tại trường số điện thoại."
+        }
+      ],
+      "expected_result": "Lịch hẹn không được ghi nhận; thông báo lỗi tại trường số điện thoại là [CẦN XÁC NHẬN] (nội dung chưa nêu, xem Q-002).",
+      "source_refs": [
+        "§BOOKING.1.1-p2"
+      ]
+    },
+    {
+      "id": "TC-BOOKING-002-07",
+      "title": "Số điện thoại 10 chữ số nhưng không bắt đầu bằng 0 bị từ chối",
+      "req_ids": [
+        "REQ-BOOKING-002",
+        "REQ-BOOKING-004"
+      ],
+      "covers": [
+        "BR-BOOKING-004-3",
+        "AC-BOOKING-004-3"
+      ],
+      "type": "negative",
+      "priority": "medium",
+      "technique": "EP (lớp không hợp lệ: sai tiền tố)",
+      "preconditions": [
+        "Khách hàng đang đặt lịch hẹn qua trang web"
+      ],
+      "test_data": [
+        "Họ tên: 'Nguyễn Văn An'",
+        "Số điện thoại: '1912345678' (10 chữ số, bắt đầu bằng 1)",
+        "Ngày hẹn: '2026-12-12'"
+      ],
+      "steps": [
+        {
+          "action": "Mở form đặt lịch hẹn.",
+          "expected": ""
+        },
+        {
+          "action": "Nhập họ tên 'Nguyễn Văn An', số điện thoại '1912345678' và chọn ngày hẹn '2026-12-12'.",
+          "expected": ""
+        },
+        {
+          "action": "Bấm nút đặt lịch.",
+          "expected": "Form không ghi nhận lịch hẹn và hiển thị thông báo lỗi tại trường số điện thoại."
+        }
+      ],
+      "expected_result": "Lịch hẹn không được ghi nhận; thông báo lỗi tại trường số điện thoại là [CẦN XÁC NHẬN] (nội dung chưa nêu trong spec).",
+      "source_refs": [
+        "§BOOKING.1.1-p2"
+      ]
+    },
+    {
+      "id": "TC-BOOKING-002-08",
+      "title": "Không đặt được lịch khi cả ba trường đều để trống",
+      "req_ids": [
+        "REQ-BOOKING-002",
+        "REQ-BOOKING-003",
+        "REQ-BOOKING-004"
+      ],
+      "covers": [
+        "AC-BOOKING-002-1",
+        "BR-BOOKING-003-1",
+        "BR-BOOKING-004-1"
+      ],
+      "type": "negative",
+      "priority": "high",
+      "technique": "Decision table (cả ba điều kiện bắt buộc cùng sai)",
+      "preconditions": [
+        "Khách hàng đang đặt lịch hẹn qua trang web",
+        "Form đặt lịch đang ở trạng thái trống"
+      ],
+      "test_data": [
+        "Họ tên: để trống",
+        "Số điện thoại: để trống",
+        "Ngày hẹn: để trống"
+      ],
+      "steps": [
+        {
+          "action": "Mở form đặt lịch hẹn.",
+          "expected": "Form hiển thị đủ ba trường, chưa có dữ liệu."
+        },
+        {
+          "action": "Bấm nút đặt lịch khi cả ba trường đều trống.",
+          "expected": "Form không ghi nhận lịch hẹn và hiển thị thông báo lỗi."
+        }
+      ],
+      "expected_result": "Lịch hẹn không được ghi nhận; thông báo lỗi là [CẦN XÁC NHẬN] (nội dung chưa nêu trong spec).",
+      "source_refs": [
+        "§BOOKING.1.1-p1",
+        "§BOOKING.1.1-p2",
+        "§BOOKING.1.1-p3"
+      ]
+    },
+    {
+      "id": "TC-BOOKING-002-09",
+      "title": "Ngày hẹn là hôm qua (ngoài miền hợp lệ, min-1) bị từ chối",
+      "req_ids": [
+        "REQ-BOOKING-002",
+        "REQ-BOOKING-005"
+      ],
+      "covers": [
+        "BR-BOOKING-005-1",
+        "AC-BOOKING-005-1"
+      ],
+      "type": "boundary",
+      "priority": "high",
+      "technique": "BVA (min-1)",
+      "preconditions": [
+        "Khách hàng đang đặt lịch hẹn qua trang web",
+        "Hôm nay là 2026-12-11"
+      ],
+      "test_data": [
+        "Họ tên: 'Nguyễn Văn An'",
+        "Số điện thoại: '0912345678'",
+        "Ngày hẹn: '2026-12-10' (hôm qua; múi giờ tính 'hôm nay' là [CẦN XÁC NHẬN], Q-003)"
+      ],
+      "steps": [
+        {
+          "action": "Mở form đặt lịch hẹn.",
+          "expected": ""
+        },
+        {
+          "action": "Nhập họ tên 'Nguyễn Văn An' và số điện thoại '0912345678'.",
+          "expected": ""
+        },
+        {
+          "action": "Chọn ngày hẹn '2026-12-10'.",
+          "expected": "Ngày 2026-12-10 không được chấp nhận làm ngày hẹn."
+        },
+        {
+          "action": "Bấm nút đặt lịch.",
+          "expected": "Form không ghi nhận lịch hẹn và hiển thị thông báo lỗi tại trường ngày hẹn."
+        }
+      ],
+      "expected_result": "Ngày hẹn 2026-12-10 không được chấp nhận và lịch hẹn không được ghi nhận; thông báo lỗi là [CẦN XÁC NHẬN] (nội dung chưa nêu, xem Q-003).",
+      "source_refs": [
+        "§BOOKING.1.1-p3"
+      ]
+    },
+    {
+      "id": "TC-BOOKING-002-10",
+      "title": "Ngày hẹn là hôm nay (biên dưới hợp lệ) được chấp nhận",
+      "req_ids": [
+        "REQ-BOOKING-002",
+        "REQ-BOOKING-005"
+      ],
+      "covers": [
+        "BR-BOOKING-005-1",
+        "AC-BOOKING-005-2"
+      ],
+      "type": "boundary",
+      "priority": "high",
+      "technique": "BVA (min)",
+      "preconditions": [
+        "Khách hàng đang đặt lịch hẹn qua trang web",
+        "Hôm nay là 2026-12-11"
+      ],
+      "test_data": [
+        "Họ tên: 'Nguyễn Văn An'",
+        "Số điện thoại: '0912345678'",
+        "Ngày hẹn: '2026-12-11' (hôm nay; múi giờ là [CẦN XÁC NHẬN], Q-003)"
+      ],
+      "steps": [
+        {
+          "action": "Mở form đặt lịch hẹn.",
+          "expected": ""
+        },
+        {
+          "action": "Nhập họ tên 'Nguyễn Văn An', số điện thoại '0912345678' và chọn ngày hẹn '2026-12-11'.",
+          "expected": "Ngày hẹn 2026-12-11 được chấp nhận."
+        },
+        {
+          "action": "Bấm nút đặt lịch.",
+          "expected": "[CẦN XÁC NHẬN] Nội dung thông báo đặt lịch thành công chưa được nêu trong spec."
+        }
+      ],
+      "expected_result": "Ngày hẹn 2026-12-11 (hôm nay) được chấp nhận và lịch hẹn được ghi nhận.",
+      "source_refs": [
+        "§BOOKING.1.1-p3"
+      ]
+    },
+    {
+      "id": "TC-BOOKING-002-11",
+      "title": "Họ tên 1 ký tự (min-1) bị từ chối",
+      "req_ids": [
+        "REQ-BOOKING-002",
+        "REQ-BOOKING-003"
+      ],
+      "covers": [
+        "BR-BOOKING-003-2",
+        "AC-BOOKING-003-3"
+      ],
+      "type": "boundary",
+      "priority": "medium",
+      "technique": "BVA (min-1)",
+      "preconditions": [
+        "Khách hàng đang đặt lịch hẹn qua trang web"
+      ],
+      "test_data": [
+        "Họ tên: 'A' (1 ký tự)",
+        "Số điện thoại: '0912345678'",
+        "Ngày hẹn: '2026-12-12'"
+      ],
+      "steps": [
+        {
+          "action": "Mở form đặt lịch hẹn.",
+          "expected": ""
+        },
+        {
+          "action": "Nhập họ tên 'A', số điện thoại '0912345678' và chọn ngày hẹn '2026-12-12'.",
+          "expected": ""
+        },
+        {
+          "action": "Bấm nút đặt lịch.",
+          "expected": "Form không ghi nhận lịch hẹn và hiển thị thông báo lỗi tại trường họ tên."
+        }
+      ],
+      "expected_result": "Lịch hẹn không được ghi nhận; thông báo lỗi tại trường họ tên là [CẦN XÁC NHẬN] (nội dung chưa nêu, xem Q-001).",
+      "source_refs": [
+        "§BOOKING.1.1-p1"
+      ]
+    },
+    {
+      "id": "TC-BOOKING-002-12",
+      "title": "Họ tên 2 ký tự (biên dưới hợp lệ) được chấp nhận",
+      "req_ids": [
+        "REQ-BOOKING-002",
+        "REQ-BOOKING-003"
+      ],
+      "covers": [
+        "BR-BOOKING-003-2",
+        "AC-BOOKING-003-2"
+      ],
+      "type": "boundary",
+      "priority": "medium",
+      "technique": "BVA (min)",
+      "preconditions": [
+        "Khách hàng đang đặt lịch hẹn qua trang web"
+      ],
+      "test_data": [
+        "Họ tên: 'An' (2 ký tự)",
+        "Số điện thoại: '0912345678'",
+        "Ngày hẹn: '2026-12-12'"
+      ],
+      "steps": [
+        {
+          "action": "Mở form đặt lịch hẹn.",
+          "expected": ""
+        },
+        {
+          "action": "Nhập họ tên 'An', số điện thoại '0912345678' và chọn ngày hẹn '2026-12-12'.",
+          "expected": "Họ tên 'An' được chấp nhận."
+        },
+        {
+          "action": "Bấm nút đặt lịch.",
+          "expected": "[CẦN XÁC NHẬN] Nội dung thông báo đặt lịch thành công chưa được nêu trong spec."
+        }
+      ],
+      "expected_result": "Họ tên 2 ký tự 'An' được chấp nhận và lịch hẹn được ghi nhận.",
+      "source_refs": [
+        "§BOOKING.1.1-p1"
+      ]
+    },
+    {
+      "id": "TC-BOOKING-002-13",
+      "title": "Họ tên 50 ký tự (biên trên hợp lệ) được chấp nhận",
+      "req_ids": [
+        "REQ-BOOKING-002",
+        "REQ-BOOKING-003"
+      ],
+      "covers": [
+        "BR-BOOKING-003-2",
+        "AC-BOOKING-003-2"
+      ],
+      "type": "boundary",
+      "priority": "medium",
+      "technique": "BVA (max)",
+      "preconditions": [
+        "Khách hàng đang đặt lịch hẹn qua trang web"
+      ],
+      "test_data": [
+        "Họ tên: chuỗi 'a' lặp lại đúng 50 lần (50 ký tự)",
+        "Số điện thoại: '0912345678'",
+        "Ngày hẹn: '2026-12-12'"
+      ],
+      "steps": [
+        {
+          "action": "Mở form đặt lịch hẹn.",
+          "expected": ""
+        },
+        {
+          "action": "Nhập họ tên gồm đúng 50 ký tự 'a', số điện thoại '0912345678' và chọn ngày hẹn '2026-12-12'.",
+          "expected": "Họ tên 50 ký tự được chấp nhận."
+        },
+        {
+          "action": "Bấm nút đặt lịch.",
+          "expected": "[CẦN XÁC NHẬN] Nội dung thông báo đặt lịch thành công chưa được nêu trong spec."
+        }
+      ],
+      "expected_result": "Họ tên 50 ký tự được chấp nhận và lịch hẹn được ghi nhận.",
+      "source_refs": [
+        "§BOOKING.1.1-p1"
+      ]
+    },
+    {
+      "id": "TC-BOOKING-002-14",
+      "title": "Họ tên 51 ký tự (max+1) bị từ chối",
+      "req_ids": [
+        "REQ-BOOKING-002",
+        "REQ-BOOKING-003"
+      ],
+      "covers": [
+        "BR-BOOKING-003-2",
+        "AC-BOOKING-003-3"
+      ],
+      "type": "boundary",
+      "priority": "medium",
+      "technique": "BVA (max+1)",
+      "preconditions": [
+        "Khách hàng đang đặt lịch hẹn qua trang web"
+      ],
+      "test_data": [
+        "Họ tên: chuỗi 'a' lặp lại đúng 51 lần (51 ký tự)",
+        "Số điện thoại: '0912345678'",
+        "Ngày hẹn: '2026-12-12'"
+      ],
+      "steps": [
+        {
+          "action": "Mở form đặt lịch hẹn.",
+          "expected": ""
+        },
+        {
+          "action": "Nhập họ tên gồm đúng 51 ký tự 'a', số điện thoại '0912345678' và chọn ngày hẹn '2026-12-12'.",
+          "expected": ""
+        },
+        {
+          "action": "Bấm nút đặt lịch.",
+          "expected": "Form không ghi nhận lịch hẹn và hiển thị thông báo lỗi tại trường họ tên."
+        }
+      ],
+      "expected_result": "Lịch hẹn không được ghi nhận; thông báo lỗi tại trường họ tên là [CẦN XÁC NHẬN] (nội dung chưa nêu, xem Q-001).",
+      "source_refs": [
+        "§BOOKING.1.1-p1"
+      ]
+    },
+    {
+      "id": "TC-BOOKING-002-15",
+      "title": "Số điện thoại 9 chữ số (min-1) bị từ chối",
+      "req_ids": [
+        "REQ-BOOKING-002",
+        "REQ-BOOKING-004"
+      ],
+      "covers": [
+        "BR-BOOKING-004-2",
+        "AC-BOOKING-004-3"
+      ],
+      "type": "boundary",
+      "priority": "medium",
+      "technique": "BVA (min-1)",
+      "preconditions": [
+        "Khách hàng đang đặt lịch hẹn qua trang web"
+      ],
+      "test_data": [
+        "Họ tên: 'Nguyễn Văn An'",
+        "Số điện thoại: '091234567' (9 chữ số)",
+        "Ngày hẹn: '2026-12-12'"
+      ],
+      "steps": [
+        {
+          "action": "Mở form đặt lịch hẹn.",
+          "expected": ""
+        },
+        {
+          "action": "Nhập họ tên 'Nguyễn Văn An', số điện thoại '091234567' và chọn ngày hẹn '2026-12-12'.",
+          "expected": ""
+        },
+        {
+          "action": "Bấm nút đặt lịch.",
+          "expected": "Form không ghi nhận lịch hẹn và hiển thị thông báo lỗi tại trường số điện thoại."
+        }
+      ],
+      "expected_result": "Lịch hẹn không được ghi nhận; thông báo lỗi tại trường số điện thoại là [CẦN XÁC NHẬN] (nội dung chưa nêu trong spec).",
+      "source_refs": [
+        "§BOOKING.1.1-p2"
+      ]
+    },
+    {
+      "id": "TC-BOOKING-002-16",
+      "title": "Số điện thoại đúng 10 chữ số (biên hợp lệ) được chấp nhận",
+      "req_ids": [
+        "REQ-BOOKING-002",
+        "REQ-BOOKING-004"
+      ],
+      "covers": [
+        "BR-BOOKING-004-2",
+        "BR-BOOKING-004-3",
+        "AC-BOOKING-004-2"
+      ],
+      "type": "boundary",
+      "priority": "high",
+      "technique": "BVA (min = max)",
+      "preconditions": [
+        "Khách hàng đang đặt lịch hẹn qua trang web"
+      ],
+      "test_data": [
+        "Họ tên: 'Nguyễn Văn An'",
+        "Số điện thoại: '0912345678' (10 chữ số, bắt đầu bằng 0)",
+        "Ngày hẹn: '2026-12-12'"
+      ],
+      "steps": [
+        {
+          "action": "Mở form đặt lịch hẹn.",
+          "expected": ""
+        },
+        {
+          "action": "Nhập họ tên 'Nguyễn Văn An', số điện thoại '0912345678' và chọn ngày hẹn '2026-12-12'.",
+          "expected": "Số điện thoại 10 chữ số được chấp nhận."
+        },
+        {
+          "action": "Bấm nút đặt lịch.",
+          "expected": "[CẦN XÁC NHẬN] Nội dung thông báo đặt lịch thành công chưa được nêu trong spec."
+        }
+      ],
+      "expected_result": "Số điện thoại '0912345678' được chấp nhận và lịch hẹn được ghi nhận.",
+      "source_refs": [
+        "§BOOKING.1.1-p2"
+      ]
+    },
+    {
+      "id": "TC-BOOKING-002-17",
+      "title": "Số điện thoại 11 chữ số (max+1) bị từ chối",
+      "req_ids": [
+        "REQ-BOOKING-002",
+        "REQ-BOOKING-004"
+      ],
+      "covers": [
+        "BR-BOOKING-004-2",
+        "AC-BOOKING-004-3"
+      ],
+      "type": "boundary",
+      "priority": "medium",
+      "technique": "BVA (max+1)",
+      "preconditions": [
+        "Khách hàng đang đặt lịch hẹn qua trang web"
+      ],
+      "test_data": [
+        "Họ tên: 'Nguyễn Văn An'",
+        "Số điện thoại: '09123456789' (11 chữ số)",
+        "Ngày hẹn: '2026-12-12'"
+      ],
+      "steps": [
+        {
+          "action": "Mở form đặt lịch hẹn.",
+          "expected": ""
+        },
+        {
+          "action": "Nhập họ tên 'Nguyễn Văn An', số điện thoại '09123456789' và chọn ngày hẹn '2026-12-12'.",
+          "expected": ""
+        },
+        {
+          "action": "Bấm nút đặt lịch.",
+          "expected": "Form không ghi nhận lịch hẹn và hiển thị thông báo lỗi tại trường số điện thoại."
+        }
+      ],
+      "expected_result": "Lịch hẹn không được ghi nhận; thông báo lỗi tại trường số điện thoại là [CẦN XÁC NHẬN] (nội dung chưa nêu trong spec).",
+      "source_refs": [
+        "§BOOKING.1.1-p2"
+      ]
+    },
+    {
+      "id": "TC-BOOKING-002-18",
+      "title": "Khách hàng được phép đặt lịch qua form",
+      "req_ids": [
+        "REQ-BOOKING-002"
+      ],
+      "covers": [
+        "AC-BOOKING-002-1"
+      ],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Phân quyền (vai trò được phép)",
+      "preconditions": [
+        "Người dùng có vai trò 'Khách hàng' đang đặt lịch hẹn qua trang web"
+      ],
+      "test_data": [
+        "Vai trò: Khách hàng",
+        "Họ tên: 'Nguyễn Văn An'",
+        "Số điện thoại: '0912345678'",
+        "Ngày hẹn: '2026-12-12'"
+      ],
+      "steps": [
+        {
+          "action": "Đăng nhập hoặc truy cập trang đặt lịch với vai trò Khách hàng.",
+          "expected": "[CẦN XÁC NHẬN] Spec không nêu cơ chế đăng nhập để đặt lịch."
+        },
+        {
+          "action": "Nhập đủ ba thông tin họ tên, số điện thoại, ngày hẹn và bấm đặt lịch.",
+          "expected": "Lịch hẹn được ghi nhận."
+        }
+      ],
+      "expected_result": "Vai trò Khách hàng hoàn tất đặt lịch qua form với đủ ba thông tin hợp lệ.",
+      "source_refs": [
+        "§BOOKING.1.1-p1"
+      ]
+    },
+    {
+      "id": "TC-BOOKING-002-19",
+      "title": "Mất kết nối khi đang bấm đặt lịch",
+      "req_ids": [
+        "REQ-BOOKING-002"
+      ],
+      "covers": [],
+      "type": "exception",
+      "priority": "high",
+      "technique": "Error guessing (mất mạng khi đang lưu)",
+      "preconditions": [
+        "Khách hàng đã nhập đủ ba thông tin hợp lệ trên form đặt lịch"
+      ],
+      "test_data": [
+        "Họ tên: 'Nguyễn Văn An'",
+        "Số điện thoại: '0912345678'",
+        "Ngày hẹn: '2026-12-12'",
+        "Điều kiện: ngắt kết nối mạng ngay sau khi bấm đặt lịch"
+      ],
+      "steps": [
+        {
+          "action": "Nhập đủ ba thông tin hợp lệ.",
+          "expected": ""
+        },
+        {
+          "action": "Ngắt kết nối mạng, sau đó bấm nút đặt lịch.",
+          "expected": "[CẦN XÁC NHẬN] Thông báo lỗi khi mất kết nối chưa được nêu trong spec."
+        },
+        {
+          "action": "Khôi phục kết nối và kiểm tra danh sách lịch hẹn của khách.",
+          "expected": "[CẦN XÁC NHẬN] Spec chưa nêu trạng thái lịch sau khi lỗi mạng."
+        }
+      ],
+      "expected_result": "[CẦN XÁC NHẬN] Khi mất kết nối, khách nhận thông báo lỗi và lịch hẹn không được ghi nhận dở dang (nội dung và cách xử lý chưa nêu trong spec).",
+      "source_refs": [
+        "§BOOKING.1.1-p1"
+      ]
+    },
+    {
+      "id": "TC-BOOKING-002-20",
+      "title": "Bấm đặt lịch nhiều lần liên tiếp không tạo trùng lịch",
+      "req_ids": [
+        "REQ-BOOKING-002"
+      ],
+      "covers": [],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "Error guessing (thao tác lặp, double-click)",
+      "preconditions": [
+        "Khách hàng đã nhập đủ ba thông tin hợp lệ trên form đặt lịch"
+      ],
+      "test_data": [
+        "Họ tên: 'Nguyễn Văn An'",
+        "Số điện thoại: '0912345678'",
+        "Ngày hẹn: '2026-12-12'",
+        "Thao tác: bấm nút đặt lịch hai lần liên tiếp"
+      ],
+      "steps": [
+        {
+          "action": "Nhập đủ ba thông tin hợp lệ.",
+          "expected": ""
+        },
+        {
+          "action": "Bấm nút đặt lịch hai lần liên tiếp.",
+          "expected": "[CẦN XÁC NHẬN] Spec chưa nêu hành vi khi bấm lặp."
+        },
+        {
+          "action": "Kiểm tra số lịch hẹn được tạo từ thao tác trên.",
+          "expected": "[CẦN XÁC NHẬN] Số lịch hẹn được tạo kỳ vọng chưa được nêu trong spec."
+        }
+      ],
+      "expected_result": "[CẦN XÁC NHẬN] Số lịch hẹn được tạo từ hai lần bấm (kỳ vọng đề xuất: một lịch; spec chưa nêu).",
+      "source_refs": [
+        "§BOOKING.1.1-p1"
+      ]
+    },
+    {
+      "id": "TC-BOOKING-002-21",
+      "title": "Phiên hết hạn khi đang nhập form đặt lịch",
+      "req_ids": [
+        "REQ-BOOKING-002"
+      ],
+      "covers": [],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "Error guessing (phiên hết hạn giữa chừng)",
+      "preconditions": [
+        "Khách hàng đang nhập dở form đặt lịch hẹn"
+      ],
+      "test_data": [
+        "Họ tên: 'Nguyễn Văn An'",
+        "Số điện thoại: '0912345678'",
+        "Ngày hẹn: '2026-12-12'",
+        "Điều kiện: phiên đăng nhập hết hạn trước khi bấm đặt lịch"
+      ],
+      "steps": [
+        {
+          "action": "Nhập họ tên, số điện thoại và chọn ngày hẹn.",
+          "expected": ""
+        },
+        {
+          "action": "Để phiên hết hạn, sau đó bấm nút đặt lịch.",
+          "expected": "[CẦN XÁC NHẬN] Hành vi khi phiên hết hạn chưa được nêu trong spec."
+        }
+      ],
+      "expected_result": "[CẦN XÁC NHẬN] Khi phiên hết hạn, lịch hẹn không được ghi nhận và khách được thông báo (cách xử lý chưa nêu trong spec).",
+      "source_refs": [
+        "§BOOKING.1.1-p1"
+      ]
+    },
+    {
+      "id": "TC-BOOKING-002-22",
+      "title": "Hệ thống từ chối ngày hẹn trong quá khứ gửi trực tiếp, bỏ qua giao diện",
+      "req_ids": [
+        "REQ-BOOKING-002",
+        "REQ-BOOKING-005"
+      ],
+      "covers": [
+        "BR-BOOKING-005-1",
+        "AC-BOOKING-005-1"
+      ],
+      "type": "exception",
+      "priority": "high",
+      "technique": "Error guessing (trạng thái không hợp lệ, gọi trực tiếp)",
+      "preconditions": [
+        "Hôm nay là 2026-12-11",
+        "Người dùng có thể gửi yêu cầu đặt lịch mà không qua giao diện form"
+      ],
+      "test_data": [
+        "Họ tên: 'Nguyễn Văn An'",
+        "Số điện thoại: '0912345678'",
+        "Ngày hẹn: '2026-12-10' (quá khứ)"
+      ],
+      "steps": [
+        {
+          "action": "Gửi yêu cầu đặt lịch với ngày hẹn '2026-12-10' và đủ hai thông tin còn lại, bỏ qua kiểm tra trên giao diện.",
+          "expected": "Hệ thống không chấp nhận ngày hẹn trong quá khứ."
+        },
+        {
+          "action": "Kiểm tra danh sách lịch hẹn của khách.",
+          "expected": "Không có lịch hẹn mới với ngày 2026-12-10."
+        }
+      ],
+      "expected_result": "Hệ thống từ chối yêu cầu với ngày hẹn 2026-12-10 và không ghi nhận lịch hẹn; mã hoặc thông báo lỗi là [CẦN XÁC NHẬN].",
+      "source_refs": [
+        "§BOOKING.1.1-p3"
+      ]
+    }
+  ],
+  "not_applicable": []
+}

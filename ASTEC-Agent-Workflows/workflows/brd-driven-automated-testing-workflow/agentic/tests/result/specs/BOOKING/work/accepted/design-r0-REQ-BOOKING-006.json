@@ -1,0 +1,453 @@
+{
+  "req_id": "REQ-BOOKING-006",
+  "test_cases": [
+    {
+      "id": "TC-BOOKING-006-01",
+      "title": "Đặt lịch hẹn đầu tiên trong ngày cho số điện thoại chưa có lịch nào được chấp nhận",
+      "req_ids": [
+        "REQ-BOOKING-006"
+      ],
+      "covers": [
+        "BR-BOOKING-006-1"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "EP (lớp hợp lệ: 1 lịch trong ngày)",
+      "preconditions": [
+        "Khách hàng đang đặt lịch hẹn qua trang web",
+        "Số điện thoại 0912345678 chưa có lịch hẹn nào cho ngày 2026-12-15"
+      ],
+      "test_data": [
+        "Họ tên: Nguyễn Văn An",
+        "Số điện thoại: 0912345678",
+        "Ngày hẹn: 2026-12-15"
+      ],
+      "steps": [
+        {
+          "action": "Nhập họ tên, số điện thoại và ngày hẹn theo test data, rồi xác nhận đặt lịch.",
+          "expected": "Lịch hẹn được tạo thành công."
+        },
+        {
+          "action": "Xem số lịch hẹn của số điện thoại 0912345678 cho ngày 2026-12-15.",
+          "expected": "Có đúng 1 lịch hẹn."
+        }
+      ],
+      "expected_result": "Lịch hẹn lần 1 được chấp nhận; số lịch hẹn của 0912345678 trong ngày 2026-12-15 là 1.",
+      "source_refs": [
+        "§BOOKING.1.2-p1"
+      ]
+    },
+    {
+      "id": "TC-BOOKING-006-02",
+      "title": "Lịch hẹn thứ 2 cùng số điện thoại trong ngày (max-1) được chấp nhận",
+      "req_ids": [
+        "REQ-BOOKING-006"
+      ],
+      "covers": [
+        "BR-BOOKING-006-1"
+      ],
+      "type": "boundary",
+      "priority": "medium",
+      "technique": "BVA (max-1 = 2)",
+      "preconditions": [
+        "Số điện thoại 0912345678 đã có 1 lịch hẹn cho ngày 2026-12-15 (từ TC-BOOKING-006-01)"
+      ],
+      "test_data": [
+        "Họ tên: Nguyễn Văn An",
+        "Số điện thoại: 0912345678",
+        "Ngày hẹn: 2026-12-15"
+      ],
+      "steps": [
+        {
+          "action": "Đặt thêm 1 lịch hẹn với test data.",
+          "expected": "Lịch hẹn được tạo thành công."
+        },
+        {
+          "action": "Xem số lịch hẹn của 0912345678 cho ngày 2026-12-15.",
+          "expected": "Có đúng 2 lịch hẹn."
+        }
+      ],
+      "expected_result": "Lịch hẹn thứ 2 được chấp nhận; số lịch hẹn trong ngày là 2.",
+      "source_refs": [
+        "§BOOKING.1.2-p1"
+      ]
+    },
+    {
+      "id": "TC-BOOKING-006-03",
+      "title": "Lịch hẹn thứ 3 (đúng giới hạn tối đa) cùng số điện thoại trong ngày được chấp nhận",
+      "req_ids": [
+        "REQ-BOOKING-006"
+      ],
+      "covers": [
+        "BR-BOOKING-006-1"
+      ],
+      "type": "boundary",
+      "priority": "high",
+      "technique": "BVA (max = 3)",
+      "preconditions": [
+        "Số điện thoại 0912345678 đã có 2 lịch hẹn cho ngày 2026-12-15 (từ TC-BOOKING-006-02)"
+      ],
+      "test_data": [
+        "Họ tên: Nguyễn Văn An",
+        "Số điện thoại: 0912345678",
+        "Ngày hẹn: 2026-12-15"
+      ],
+      "steps": [
+        {
+          "action": "Đặt thêm 1 lịch hẹn với test data.",
+          "expected": "Lịch hẹn được tạo thành công."
+        },
+        {
+          "action": "Xem số lịch hẹn của 0912345678 cho ngày 2026-12-15.",
+          "expected": "Có đúng 3 lịch hẹn."
+        }
+      ],
+      "expected_result": "Lịch hẹn thứ 3 được chấp nhận; số lịch hẹn trong ngày đạt đúng giới hạn 3.",
+      "source_refs": [
+        "§BOOKING.1.2-p1"
+      ]
+    },
+    {
+      "id": "TC-BOOKING-006-04",
+      "title": "Lịch hẹn thứ 4 cùng số điện thoại trong cùng ngày bị từ chối",
+      "req_ids": [
+        "REQ-BOOKING-006"
+      ],
+      "covers": [
+        "BR-BOOKING-006-1",
+        "AC-BOOKING-006-1"
+      ],
+      "type": "boundary",
+      "priority": "high",
+      "technique": "BVA (max+1 = 4)",
+      "preconditions": [
+        "Số điện thoại 0912345678 đã có 3 lịch hẹn cho ngày 2026-12-15 (từ TC-BOOKING-006-03)"
+      ],
+      "test_data": [
+        "Họ tên: Nguyễn Văn An",
+        "Số điện thoại: 0912345678",
+        "Ngày hẹn: 2026-12-15"
+      ],
+      "steps": [
+        {
+          "action": "Đặt thêm lịch hẹn thứ 4 với test data rồi xác nhận.",
+          "expected": "Lịch hẹn bị từ chối, không được tạo."
+        },
+        {
+          "action": "Xem số lịch hẹn của 0912345678 cho ngày 2026-12-15.",
+          "expected": "Vẫn có đúng 3 lịch hẹn."
+        }
+      ],
+      "expected_result": "Lịch hẹn thứ 4 bị từ chối; số lịch hẹn của 0912345678 trong ngày 2026-12-15 vẫn là 3.",
+      "source_refs": [
+        "§BOOKING.1.2-p1"
+      ]
+    },
+    {
+      "id": "TC-BOOKING-006-05",
+      "title": "Lịch hẹn thứ 3 được chấp nhận không hiển thị thông báo giới hạn lịch hẹn trong ngày",
+      "req_ids": [
+        "REQ-BOOKING-006"
+      ],
+      "covers": [
+        "BR-BOOKING-006-1"
+      ],
+      "type": "negative",
+      "priority": "medium",
+      "technique": "Error guessing (từ chối nhầm)",
+      "preconditions": [
+        "Số điện thoại 0912345678 đã có 2 lịch hẹn cho ngày 2026-12-15 (từ TC-BOOKING-006-02)"
+      ],
+      "test_data": [
+        "Họ tên: Nguyễn Văn An",
+        "Số điện thoại: 0912345678",
+        "Ngày hẹn: 2026-12-15"
+      ],
+      "steps": [
+        {
+          "action": "Đặt lịch hẹn thứ 3 với test data rồi xác nhận.",
+          "expected": "Không hiển thị thông báo \"Bạn đã đạt giới hạn lịch hẹn trong ngày\"."
+        },
+        {
+          "action": "Kiểm tra màn hình sau khi đặt lịch.",
+          "expected": "Lịch hẹn được tạo thành công."
+        }
+      ],
+      "expected_result": "Lịch hẹn thứ 3 không bị từ chối nhầm; thông báo \"Bạn đã đạt giới hạn lịch hẹn trong ngày\" không xuất hiện.",
+      "source_refs": [
+        "§BOOKING.1.2-p1"
+      ]
+    },
+    {
+      "id": "TC-BOOKING-006-06",
+      "title": "Giới hạn 3 lịch áp dụng riêng cho từng số điện thoại trong cùng ngày",
+      "req_ids": [
+        "REQ-BOOKING-006"
+      ],
+      "covers": [
+        "BR-BOOKING-006-1"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "EP (phân vùng: số điện thoại khác nhau)",
+      "preconditions": [
+        "Số điện thoại 0912345678 đã có 3 lịch hẹn cho ngày 2026-12-15"
+      ],
+      "test_data": [
+        "Họ tên: Trần Thị Bình",
+        "Số điện thoại: 0987654321",
+        "Ngày hẹn: 2026-12-15"
+      ],
+      "steps": [
+        {
+          "action": "Đặt lịch hẹn với số điện thoại 0987654321 theo test data.",
+          "expected": "Lịch hẹn được tạo thành công."
+        },
+        {
+          "action": "Xem số lịch hẹn của 0987654321 cho ngày 2026-12-15.",
+          "expected": "Có đúng 1 lịch hẹn."
+        }
+      ],
+      "expected_result": "Số điện thoại 0987654321 được đặt lịch bình thường dù số 0912345678 đã đạt 3 lịch trong cùng ngày.",
+      "source_refs": [
+        "§BOOKING.1.2-p1"
+      ]
+    },
+    {
+      "id": "TC-BOOKING-006-07",
+      "title": "Lịch hẹn cho ngày hẹn khác của cùng số điện thoại (phạm vi \"cùng một ngày\")",
+      "req_ids": [
+        "REQ-BOOKING-006"
+      ],
+      "covers": [
+        "BR-BOOKING-006-1"
+      ],
+      "type": "boundary",
+      "priority": "medium",
+      "technique": "EP (phân vùng: ngày hẹn khác nhau)",
+      "preconditions": [
+        "Số điện thoại 0912345678 đã có 3 lịch hẹn cho ngày 2026-12-15"
+      ],
+      "test_data": [
+        "Họ tên: Nguyễn Văn An",
+        "Số điện thoại: 0912345678",
+        "Ngày hẹn: 2026-12-16"
+      ],
+      "steps": [
+        {
+          "action": "Đặt lịch hẹn với ngày hẹn 2026-12-16 cho số điện thoại 0912345678.",
+          "expected": "[CẦN XÁC NHẬN] Q-BOOKING-004: spec chưa nêu \"cùng một ngày\" là ngày hẹn hay ngày đặt lịch. Nếu tính theo ngày hẹn thì lịch được chấp nhận; nếu tính theo ngày đặt thì bị từ chối."
+        }
+      ],
+      "expected_result": "[CẦN XÁC NHẬN] Q-BOOKING-004: kết quả phụ thuộc cách tính giới hạn 3 lịch theo ngày hẹn hay ngày đặt lịch; chưa thể kết luận.",
+      "source_refs": [
+        "§BOOKING.1.2-p1"
+      ]
+    },
+    {
+      "id": "TC-BOOKING-006-08",
+      "title": "Lịch đã hủy có được tính vào giới hạn 3 lịch trong ngày hay không",
+      "req_ids": [
+        "REQ-BOOKING-006"
+      ],
+      "covers": [
+        "BR-BOOKING-006-1"
+      ],
+      "type": "boundary",
+      "priority": "medium",
+      "technique": "EP (phân vùng: trạng thái lịch đã hủy)",
+      "preconditions": [
+        "Số điện thoại 0912345678 có 3 lịch hẹn cho ngày 2026-12-15, trong đó có 1 lịch đã được khách hàng hủy"
+      ],
+      "test_data": [
+        "Họ tên: Nguyễn Văn An",
+        "Số điện thoại: 0912345678",
+        "Ngày hẹn: 2026-12-15"
+      ],
+      "steps": [
+        {
+          "action": "Đặt thêm 1 lịch hẹn với test data rồi xác nhận.",
+          "expected": "[CẦN XÁC NHẬN] Q-BOOKING-004: spec chưa nêu lịch đã hủy có được tính vào giới hạn 3 lịch hay không. Nếu có tính thì lịch bị từ chối; nếu không tính thì lịch được chấp nhận."
+        }
+      ],
+      "expected_result": "[CẦN XÁC NHẬN] Q-BOOKING-004: kết quả phụ thuộc việc lịch đã hủy có được tính vào giới hạn 3 lịch; chưa thể kết luận.",
+      "source_refs": [
+        "§BOOKING.1.2-p1"
+      ]
+    },
+    {
+      "id": "TC-BOOKING-006-09",
+      "title": "Khi lịch thứ 4 bị từ chối, hệ thống hiển thị thông báo \"Bạn đã đạt giới hạn lịch hẹn trong ngày\"",
+      "req_ids": [
+        "REQ-BOOKING-006"
+      ],
+      "covers": [
+        "AC-BOOKING-006-2"
+      ],
+      "type": "negative",
+      "priority": "high",
+      "technique": "Error guessing (kiểm tra thông báo từ chối)",
+      "preconditions": [
+        "Số điện thoại 0912345678 đã có 3 lịch hẹn cho ngày 2026-12-15 (từ TC-BOOKING-006-03)"
+      ],
+      "test_data": [
+        "Họ tên: Nguyễn Văn An",
+        "Số điện thoại: 0912345678",
+        "Ngày hẹn: 2026-12-15"
+      ],
+      "steps": [
+        {
+          "action": "Đặt lịch hẹn thứ 4 với test data rồi xác nhận.",
+          "expected": "Hệ thống hiển thị thông báo \"Bạn đã đạt giới hạn lịch hẹn trong ngày\"."
+        }
+      ],
+      "expected_result": "Thông báo hiển thị đúng nội dung \"Bạn đã đạt giới hạn lịch hẹn trong ngày\".",
+      "source_refs": [
+        "§BOOKING.1.2-p1"
+      ]
+    },
+    {
+      "id": "TC-BOOKING-006-10",
+      "title": "Thao tác nhấn xác nhận lặp (double-click) khi đặt lịch thứ 4 không tạo thêm lịch",
+      "req_ids": [
+        "REQ-BOOKING-006"
+      ],
+      "covers": [
+        "BR-BOOKING-006-1",
+        "AC-BOOKING-006-1"
+      ],
+      "type": "exception",
+      "priority": "high",
+      "technique": "Error guessing (thao tác lặp)",
+      "preconditions": [
+        "Số điện thoại 0912345678 đã có 3 lịch hẹn cho ngày 2026-12-15 (từ TC-BOOKING-006-03)"
+      ],
+      "test_data": [
+        "Họ tên: Nguyễn Văn An",
+        "Số điện thoại: 0912345678",
+        "Ngày hẹn: 2026-12-15"
+      ],
+      "steps": [
+        {
+          "action": "Nhập test data cho lịch thứ 4 rồi nhấn double-click nút xác nhận.",
+          "expected": "Không có lịch hẹn nào được tạo."
+        },
+        {
+          "action": "Xem số lịch hẹn của 0912345678 cho ngày 2026-12-15.",
+          "expected": "Vẫn có đúng 3 lịch hẹn."
+        }
+      ],
+      "expected_result": "Dù nhấn xác nhận nhiều lần, số lịch hẹn của 0912345678 trong ngày 2026-12-15 vẫn là 3; không có bản ghi thứ 4 nào được tạo.",
+      "source_refs": [
+        "§BOOKING.1.2-p1"
+      ]
+    },
+    {
+      "id": "TC-BOOKING-006-11",
+      "title": "Hai yêu cầu đặt lịch đồng thời cho cùng số điện thoại không làm vượt giới hạn 3 lịch",
+      "req_ids": [
+        "REQ-BOOKING-006"
+      ],
+      "covers": [
+        "BR-BOOKING-006-1"
+      ],
+      "type": "exception",
+      "priority": "high",
+      "technique": "Error guessing (dữ liệu đồng thời)",
+      "preconditions": [
+        "Số điện thoại 0912345678 đã có 2 lịch hẹn cho ngày 2026-12-15 (từ TC-BOOKING-006-02)",
+        "Hai phiên trình duyệt cùng đặt lịch cho số 0912345678, ngày 2026-12-15, gần như cùng lúc"
+      ],
+      "test_data": [
+        "Phiên A: Họ tên Nguyễn Văn An, SĐT 0912345678, ngày hẹn 2026-12-15",
+        "Phiên B: Họ tên Nguyễn Văn An, SĐT 0912345678, ngày hẹn 2026-12-15"
+      ],
+      "steps": [
+        {
+          "action": "Phiên A và phiên B cùng nhấn xác nhận đặt lịch gần như đồng thời.",
+          "expected": "[CẦN XÁC NHẬN] Số lịch được chấp nhận và thông báo hiển thị cho từng phiên; spec không nêu cách xử lý đồng thời."
+        },
+        {
+          "action": "Xem số lịch hẹn của 0912345678 cho ngày 2026-12-15.",
+          "expected": "Tổng số lịch hẹn không vượt quá 3."
+        }
+      ],
+      "expected_result": "Tổng số lịch hẹn của 0912345678 trong ngày 2026-12-15 không vượt quá 3; kết quả từng phiên [CẦN XÁC NHẬN].",
+      "source_refs": [
+        "§BOOKING.1.2-p1"
+      ]
+    },
+    {
+      "id": "TC-BOOKING-006-12",
+      "title": "Mất kết nối hoặc timeout khi hệ thống kiểm tra số lịch trong ngày",
+      "req_ids": [
+        "REQ-BOOKING-006"
+      ],
+      "covers": [
+        "BR-BOOKING-006-1"
+      ],
+      "type": "exception",
+      "priority": "high",
+      "technique": "Error guessing (lỗi tích hợp/timeout)",
+      "preconditions": [
+        "Số điện thoại 0912345678 đã có 2 lịch hẹn cho ngày 2026-12-15",
+        "Kết nối đến nơi lưu lịch hẹn bị gián đoạn hoặc timeout khi xử lý yêu cầu đặt lịch"
+      ],
+      "test_data": [
+        "Họ tên: Nguyễn Văn An",
+        "Số điện thoại: 0912345678",
+        "Ngày hẹn: 2026-12-15"
+      ],
+      "steps": [
+        {
+          "action": "Đặt lịch hẹn thứ 3 với test data trong lúc kết nối bị gián đoạn hoặc timeout.",
+          "expected": "[CẦN XÁC NHẬN] Thông báo lỗi hiển thị cho khách hàng; spec không nêu nội dung thông báo."
+        },
+        {
+          "action": "Xem số lịch hẹn của 0912345678 cho ngày 2026-12-15 sau khi kết nối được khôi phục.",
+          "expected": "[CẦN XÁC NHẬN] Spec không nêu trạng thái lịch khi lỗi xảy ra; số lịch không vượt quá 3."
+        }
+      ],
+      "expected_result": "[CẦN XÁC NHẬN] Hành vi hiển thị lỗi và trạng thái lịch khi mất kết nối/timeout chưa được spec nêu; số lịch hẹn trong ngày không được vượt quá 3.",
+      "source_refs": [
+        "§BOOKING.1.2-p1"
+      ]
+    },
+    {
+      "id": "TC-BOOKING-006-13",
+      "title": "Khách hàng gửi yêu cầu đặt lịch thứ 4 trực tiếp qua API (bỏ qua giao diện) bị từ chối",
+      "req_ids": [
+        "REQ-BOOKING-006"
+      ],
+      "covers": [
+        "BR-BOOKING-006-1",
+        "AC-BOOKING-006-1"
+      ],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Phân quyền (truy cập trực tiếp qua API)",
+      "preconditions": [
+        "Khách hàng (vai trò được phép đặt lịch hẹn qua trang web) đã đăng nhập hoặc có quyền đặt lịch",
+        "Số điện thoại 0912345678 đã có 3 lịch hẹn cho ngày 2026-12-15"
+      ],
+      "test_data": [
+        "Yêu cầu API đặt lịch: SĐT 0912345678, ngày hẹn 2026-12-15, họ tên Nguyễn Văn An"
+      ],
+      "steps": [
+        {
+          "action": "Gửi trực tiếp yêu cầu đặt lịch thứ 4 qua API, không đi qua giao diện.",
+          "expected": "[CẦN XÁC NHẬN] Mã và nội dung phản hồi API khi bị từ chối chưa được spec nêu; yêu cầu bị từ chối."
+        },
+        {
+          "action": "Xem số lịch hẹn của 0912345678 cho ngày 2026-12-15.",
+          "expected": "Vẫn có đúng 3 lịch hẹn."
+        }
+      ],
+      "expected_result": "Yêu cầu đặt lịch thứ 4 gửi qua API bị từ chối và không tạo bản ghi; số lịch hẹn vẫn là 3 ([CẦN XÁC NHẬN] nội dung phản hồi API).",
+      "source_refs": [
+        "§BOOKING.1.2-p1"
+      ]
+    }
+  ],
+  "not_applicable": []
+}

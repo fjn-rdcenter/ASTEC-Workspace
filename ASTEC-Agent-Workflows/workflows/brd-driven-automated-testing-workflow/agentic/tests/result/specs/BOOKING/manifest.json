@@ -1,0 +1,121 @@
+{
+  "status": "awaiting_approval",
+  "steps": {},
+  "tasks": {
+    "analysis": {
+      "failures": 0,
+      "accepted_hash": "f8f3456040155235e80f91a20fef0775725bc82e760622f5e7943476239d1c9c",
+      "accepted_at": "2026-12-11T09:38:52+07:00",
+      "last_errors": []
+    },
+    "design-r0-REQ-BOOKING-001": {
+      "failures": 0,
+      "accepted_hash": "2de1b733830f5c49a717703e214ee03f9a3a1fedfb652859bfdfd0bfa6748306",
+      "accepted_at": "2026-12-11T09:45:02+07:00",
+      "last_errors": []
+    },
+    "design-r0-REQ-BOOKING-002": {
+      "failures": 0,
+      "accepted_hash": "e0f61c0ffc319675c6212d837b096b1e3b882843e46332fcbd7eec0e8eea09da",
+      "accepted_at": "2026-12-11T09:45:28+07:00",
+      "last_errors": []
+    },
+    "design-r0-REQ-BOOKING-003": {
+      "failures": 0,
+      "accepted_hash": "fe9c5cbe94b1c8e7b1b24dcd6981dae5286e64c4838d771930d7d8444736ac02",
+      "accepted_at": "2026-12-11T09:46:26+07:00",
+      "last_errors": []
+    },
+    "design-r0-REQ-BOOKING-004": {
+      "failures": 0,
+      "accepted_hash": "6e1ff922e1272a6cbd247b8734c874d113af59d3184d9be1addc21883c8bbf0c",
+      "accepted_at": "2026-12-11T09:46:36+07:00",
+      "last_errors": []
+    },
+    "design-r0-REQ-BOOKING-005": {
+      "failures": 0,
+      "accepted_hash": "1d861f18ff953f53161c8f8acf072540eb8527c0fc8f4fb6bad6dfededa27207",
+      "accepted_at": "2026-12-11T09:46:41+07:00",
+      "last_errors": []
+    },
+    "design-r0-REQ-BOOKING-008": {
+      "failures": 0,
+      "accepted_hash": "031038dbb1f97a0129673a0866954be8d38fc37a5c403e2c8b31ee5646b9e4a2",
+      "accepted_at": "2026-12-11T09:52:10+07:00",
+      "last_errors": []
+    },
+    "design-r0-REQ-BOOKING-007": {
+      "failures": 0,
+      "accepted_hash": "7c125c956a7094d7eddf3f6a2b01d597aec54f2f2993249ce2b09c07f36f7af1",
+      "accepted_at": "2026-12-11T09:52:12+07:00",
+      "last_errors": []
+    },
+    "design-r0-REQ-BOOKING-006": {
+      "failures": 0,
+      "accepted_hash": "22cb7fcae968eda640a7fc8825470f7f4e31a6ba5ca22afdac3a7ec855abc7e7",
+      "accepted_at": "2026-12-11T09:52:28+07:00",
+      "last_errors": []
+    },
+    "design-r0-REQ-BOOKING-011": {
+      "failures": 0,
+      "accepted_hash": "be50c854af80819167decb3941b42c2852a7a1fd405892c75a9ae394cd2dd72a",
+      "accepted_at": "2026-12-11T09:53:25+07:00",
+      "last_errors": []
+    },
+    "design-r0-REQ-BOOKING-010": {
+      "failures": 0,
+      "accepted_hash": "d432092e05ce432093e44ea41dc4812474aa11849f40528cac09c7be4d06366a",
+      "accepted_at": "2026-12-11T09:53:31+07:00",
+      "last_errors": []
+    },
+    "design-r0-REQ-BOOKING-009": {
+      "failures": 0,
+      "accepted_hash": "8cf62ea9746560d8b1200dcf632dc7fed23fb9996662b37917439747122ab113",
+      "accepted_at": "2026-12-11T09:53:54+07:00",
+      "last_errors": []
+    },
+    "review-r0-BOOKING": {
+      "failures": 0,
+      "accepted_hash": "383a590a53a62331d3cf67331337f4bb65deb3c8ad7d9dde77f8d07fda075e7a",
+      "accepted_at": "2026-12-11T10:01:33+07:00",
+      "last_errors": []
+    },
+    "design-r1-REQ-BOOKING-006": {
+      "failures": 0,
+      "accepted_hash": "699c7e2e8cbceb87d05897dbcdb55812c7e329d26b86b298625d49672808eaf6",
+      "accepted_at": "2026-12-11T10:02:34+07:00",
+      "last_errors": []
+    },
+    "review-r1-BOOKING": {
+      "failures": 0,
+      "accepted_hash": "e5ee61123bf2c2e7769688de9c55b9fcaa58932254a34e5d153a5551f9bb889d",
+      "accepted_at": "2026-12-11T10:10:02+07:00",
+      "last_errors": []
+    },
+    "design-r2-REQ-BOOKING-006": {
+      "failures": 0,
+      "accepted_hash": "6839663dd4d66615e13da4fcc6616591865ad4378c330bf8b55cdce41b6b2573",
+      "accepted_at": "2026-12-11T10:11:01+07:00",
+      "last_errors": []
+    },
+    "review-r2-BOOKING": {
+      "failures": 0,
+      "accepted_hash": "f474d2b43e22bdca92aa81da0bcf086cd60ed2e7f404a63f152e74e26c800de6",
+      "accepted_at": "2026-12-11T10:15:54+07:00",
+      "last_errors": []
+    },
+    "coverage": {
+      "failures": 0,
+      "accepted_hash": "71188347608d0e478994da32af75f5e82cb8fd6facf019d08dffa14873611c33",
+      "accepted_at": "2026-12-11T10:17:23+07:00",
+      "last_errors": []
+    }
+  },
+  "spec_id": "BOOKING",
+  "sources": [
+    "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\evaluation\\samples\\booking_short.md"
+  ],
+  "prepared_at": "2026-12-11T09:37:10+07:00",
+  "updated_at": "2026-12-11T10:18:24+07:00",
+  "step": "bundle"
+}

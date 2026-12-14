@@ -1,0 +1,18 @@
+{
+ "task_id": "analysis",
+ "agent": "testgen:requirement-analyst",
+ "run_dir": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\runs\\p6b-effort\\specs\\LOGIN",
+ "output": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\runs\\p6b-effort\\specs\\LOGIN\\work\\out\\analysis.json",
+ "schema": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\schemas\\analysis_result.json",
+ "read": [
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\runs\\p6b-effort\\specs\\LOGIN\\context\\shared.md",
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\runs\\p6b-effort\\specs\\LOGIN\\spec_tagged.md"
+ ],
+ "spec_id": "LOGIN",
+ "context_hash": "279b5f3ea79ca8d070c03017ed73d1c4b582ae0c36a3eb2882aeb49888af4e65",
+ "extra_hash": "",
+ "data": {
+  "paragraph_count": 8,
+  "images": []
+ }
+}

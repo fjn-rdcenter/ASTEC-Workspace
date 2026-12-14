@@ -1,0 +1,169 @@
+{
+  "status": "awaiting_approval",
+  "steps": {},
+  "tasks": {
+    "analysis": {
+      "failures": 0,
+      "accepted_hash": "b0f8da54c23a21d7530cf25da931da5cf3ad8922d49ee53db9a2b8d6e3541795",
+      "accepted_at": "2026-12-11T09:39:18+07:00",
+      "last_errors": []
+    },
+    "design-r0-REQ-LOGIN-003": {
+      "failures": 0,
+      "accepted_hash": "1487a47a331aff040f0eaf05920de494500e474fb40f5619803dc330bb2e196e",
+      "accepted_at": "2026-12-11T09:40:16+07:00",
+      "last_errors": []
+    },
+    "design-r0-REQ-LOGIN-004": {
+      "failures": 0,
+      "accepted_hash": "43ccd512ef0aec461af852e068ec32b331f09cda83033c13bb97876a59e88c73",
+      "accepted_at": "2026-12-11T09:40:29+07:00",
+      "last_errors": []
+    },
+    "design-r0-REQ-LOGIN-002": {
+      "failures": 0,
+      "accepted_hash": "dac883e6afd556ba45b9357897005dc685d8a774fa2be28cc4bc7d7ee1244f78",
+      "accepted_at": "2026-12-11T09:40:34+07:00",
+      "last_errors": []
+    },
+    "design-r0-REQ-LOGIN-001": {
+      "failures": 0,
+      "accepted_hash": "b212978c69026ea27f20e896d019cb94c87910ce321c685b92caa4ef73539ed6",
+      "accepted_at": "2026-12-11T09:40:36+07:00",
+      "last_errors": []
+    },
+    "design-r0-REQ-LOGIN-006": {
+      "failures": 0,
+      "accepted_hash": "0fa3337cdb7c729bb299f4e408cc40cdd409ff2eae6cf51449b3311939e1846f",
+      "accepted_at": "2026-12-11T09:41:42+07:00",
+      "last_errors": []
+    },
+    "design-r0-REQ-LOGIN-008": {
+      "failures": 0,
+      "accepted_hash": "ba50ee7654ec65a861720c020bcd25ec1df9e77051549b95b13e63a3e35b60b2",
+      "accepted_at": "2026-12-11T09:41:54+07:00",
+      "last_errors": []
+    },
+    "design-r0-REQ-LOGIN-005": {
+      "failures": 0,
+      "accepted_hash": "02f2bf7e0b50364c18966ea98024b99f17a2d1369bbbf40f85aeed4f58408673",
+      "accepted_at": "2026-12-11T09:41:55+07:00",
+      "last_errors": []
+    },
+    "design-r0-REQ-LOGIN-007": {
+      "failures": 0,
+      "accepted_hash": "02bf4fa38ae738126cdc93d7306b0147d40aeae8453a5825ad7d4445ae75ab2b",
+      "accepted_at": "2026-12-11T09:42:09+07:00",
+      "last_errors": []
+    },
+    "design-r0-REQ-LOGIN-010": {
+      "failures": 0,
+      "accepted_hash": "b35499f712e744f57d2d0d7edce077b2a38f2d3aae2c6333b16a80e1e5e67783",
+      "accepted_at": "2026-12-11T09:43:09+07:00",
+      "last_errors": []
+    },
+    "design-r0-REQ-LOGIN-011": {
+      "failures": 0,
+      "accepted_hash": "31dbd0a3a5b4a7c17498e8f5f43a67933ff2debe962b5816b4d5c311382fbbc7",
+      "accepted_at": "2026-12-11T09:43:19+07:00",
+      "last_errors": []
+    },
+    "design-r0-REQ-LOGIN-012": {
+      "failures": 0,
+      "accepted_hash": "9ce3880663331205f0034de74000d2bb096071e89412bb3073386b764d0a8b6a",
+      "accepted_at": "2026-12-11T09:43:22+07:00",
+      "last_errors": []
+    },
+    "design-r0-REQ-LOGIN-009": {
+      "failures": 0,
+      "accepted_hash": "e0556656987aba41580f1b5198f972aaae9b6359ead1ceb5ef7661d94508ed9c",
+      "accepted_at": "2026-12-11T09:43:29+07:00",
+      "last_errors": []
+    },
+    "design-r0-REQ-LOGIN-013": {
+      "failures": 0,
+      "accepted_hash": "6efc1f0728621f99c4a8cc39cec1677206a97d451d3a23c87efd4374f2bf493f",
+      "accepted_at": "2026-12-11T09:44:31+07:00",
+      "last_errors": []
+    },
+    "design-r0-REQ-LOGIN-014": {
+      "failures": 0,
+      "accepted_hash": "71a7d67eaa59b2f6267fc74c96801541c4022a3fabb90a65d9b231b7be30bf25",
+      "accepted_at": "2026-12-11T09:44:51+07:00",
+      "last_errors": []
+    },
+    "review-r0-LOGIN": {
+      "failures": 0,
+      "accepted_hash": "b8993f6da6e4be120837bbdbae32d4592ef033aee20d2cfe8d11cacb9dd1f659",
+      "accepted_at": "2026-12-11T09:50:04+07:00",
+      "last_errors": []
+    },
+    "design-r1-REQ-LOGIN-004": {
+      "failures": 0,
+      "accepted_hash": "3f1d40b4f23ccf3c0bf420831332ba487a0dd2a5453242dd3506ba22a5266e01",
+      "accepted_at": "2026-12-11T09:50:49+07:00",
+      "last_errors": []
+    },
+    "design-r1-REQ-LOGIN-005": {
+      "failures": 0,
+      "accepted_hash": "516c535af59dbec1d40ed4a0e8c3ceadb65deb964ab666031011f16dcdff57fa",
+      "accepted_at": "2026-12-11T09:50:56+07:00",
+      "last_errors": []
+    },
+    "design-r1-REQ-LOGIN-002": {
+      "failures": 0,
+      "accepted_hash": "2b3708d20b79f45a09396870cd51bee4f00d329edb8b185c6d48e368d898e65d",
+      "accepted_at": "2026-12-11T09:50:58+07:00",
+      "last_errors": []
+    },
+    "design-r1-REQ-LOGIN-009": {
+      "failures": 0,
+      "accepted_hash": "d5504525e06944b1cec7e3944043c0b59d4044ad1538e6b37267985752f0c6b8",
+      "accepted_at": "2026-12-11T09:51:11+07:00",
+      "last_errors": []
+    },
+    "design-r1-REQ-LOGIN-013": {
+      "failures": 0,
+      "accepted_hash": "5257c1729ff45a27d52e6990d610a2a8911325c2e9e7ca0082eeada8dc5c7d7b",
+      "accepted_at": "2026-12-11T09:51:58+07:00",
+      "last_errors": []
+    },
+    "review-r1-LOGIN": {
+      "failures": 0,
+      "accepted_hash": "90a73461d10b96274bc48c02fb75ee7c19593cecc83b14ad2fc026562eab2d45",
+      "accepted_at": "2026-12-11T09:56:30+07:00",
+      "last_errors": []
+    },
+    "design-r2-REQ-LOGIN-005": {
+      "failures": 0,
+      "accepted_hash": "9681aea2963700af349c4667ae6aa6eb198a3a45fdac20cf16882905c8374189",
+      "accepted_at": "2026-12-11T09:57:20+07:00",
+      "last_errors": []
+    },
+    "design-r2-REQ-LOGIN-014": {
+      "failures": 0,
+      "accepted_hash": "6c23bc083c98e9524a209f1dbbf48db60cff7fd5b16a36da58559a55bb4aea29",
+      "accepted_at": "2026-12-11T09:57:20+07:00",
+      "last_errors": []
+    },
+    "review-r2-LOGIN": {
+      "failures": 0,
+      "accepted_hash": "d9bcad4d0100a707e38c99eed63e55d890b3ef7f7b5f76790aa54dc326e2e94c",
+      "accepted_at": "2026-12-11T10:06:05+07:00",
+      "last_errors": []
+    },
+    "coverage": {
+      "failures": 0,
+      "accepted_hash": "d5285ce7ffb9399a6993af1ac4cf705c127a961210ab839586e46e3ca5f16432",
+      "accepted_at": "2026-12-11T10:08:14+07:00",
+      "last_errors": []
+    }
+  },
+  "spec_id": "LOGIN",
+  "sources": [
+    "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\evaluation\\samples\\login_spec.md"
+  ],
+  "prepared_at": "2026-12-11T09:37:10+07:00",
+  "updated_at": "2026-12-11T10:18:24+07:00",
+  "step": "bundle"
+}

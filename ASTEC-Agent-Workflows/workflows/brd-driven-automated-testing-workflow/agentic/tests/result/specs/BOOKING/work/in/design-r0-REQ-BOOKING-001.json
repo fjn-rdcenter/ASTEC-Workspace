@@ -1,0 +1,142 @@
+{
+ "task_id": "design-r0-REQ-BOOKING-001",
+ "agent": "testgen:test-designer",
+ "run_dir": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\runs\\p6b-effort\\specs\\BOOKING",
+ "output": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\runs\\p6b-effort\\specs\\BOOKING\\work\\out\\design-r0-REQ-BOOKING-001.json",
+ "schema": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\schemas\\design_result.json",
+ "read": [
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\runs\\p6b-effort\\specs\\BOOKING\\context\\shared.md",
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\runs\\p6b-effort\\specs\\BOOKING\\spec_tagged.md"
+ ],
+ "spec_id": "BOOKING",
+ "context_hash": "cbf289ca92eff8df150412bd2483f9e5d3f9dd4193108421757cb46aa4de3b85",
+ "extra_hash": "",
+ "data": {
+  "requirement": {
+   "id": "REQ-BOOKING-001",
+   "title": "Đặt lịch hẹn khám qua trang web",
+   "type": "functional",
+   "module": "BOOKING",
+   "description": "Khách hàng đặt lịch hẹn khám qua trang web.",
+   "source_refs": [
+    "§BOOKING.1-p1"
+   ],
+   "actors": [
+    "Khách hàng"
+   ],
+   "preconditions": [],
+   "business_rules": [],
+   "acceptance_criteria": [
+    {
+     "id": "AC-BOOKING-001-1",
+     "text": "Khách hàng đặt được lịch hẹn khám qua trang web."
+    }
+   ],
+   "related_req_ids": [
+    "REQ-BOOKING-006",
+    "REQ-BOOKING-007"
+   ],
+   "ambiguities": [
+    "Spec không định nghĩa thế nào là đặt lịch thành công (dữ liệu nào được lưu, trạng thái ban đầu của lịch). Xem Q-009."
+   ]
+  },
+  "related_requirements": [
+   {
+    "id": "REQ-BOOKING-006",
+    "title": "Tối đa 3 lịch hẹn mỗi số điện thoại trong một ngày",
+    "type": "functional",
+    "module": "BOOKING",
+    "description": "Mỗi số điện thoại được đặt tối đa 3 lịch hẹn cho cùng một ngày. Lịch thứ 4 bị từ chối với thông báo \"Bạn đã đạt giới hạn lịch hẹn trong ngày\".",
+    "source_refs": [
+     "§BOOKING.1.2-p1"
+    ],
+    "actors": [
+     "Khách hàng"
+    ],
+    "preconditions": [
+     "Khách hàng đang đặt lịch hẹn"
+    ],
+    "business_rules": [
+     {
+      "id": "BR-BOOKING-006-1",
+      "text": "Mỗi số điện thoại được đặt tối đa 3 lịch hẹn cho cùng một ngày."
+     }
+    ],
+    "acceptance_criteria": [
+     {
+      "id": "AC-BOOKING-006-1",
+      "text": "Lịch hẹn thứ 4 của cùng một số điện thoại trong cùng một ngày bị từ chối."
+     },
+     {
+      "id": "AC-BOOKING-006-2",
+      "text": "Khi lịch thứ 4 bị từ chối, hệ thống hiển thị thông báo \"Bạn đã đạt giới hạn lịch hẹn trong ngày\"."
+     }
+    ],
+    "related_req_ids": [
+     "REQ-BOOKING-004",
+     "REQ-BOOKING-005"
+    ],
+    "ambiguities": [
+     "\"Cho cùng một ngày\" tính theo ngày hẹn hay ngày đặt lịch, và lịch đã hủy có được tính vào giới hạn 3 lịch hay không, không được nêu. Xem Q-004."
+    ]
+   },
+   {
+    "id": "REQ-BOOKING-007",
+    "title": "Gửi tin nhắn xác nhận sau khi đặt lịch thành công",
+    "type": "functional",
+    "module": "BOOKING",
+    "description": "Hệ thống gửi tin nhắn xác nhận sau khi đặt lịch thành công.",
+    "source_refs": [
+     "§BOOKING.1.2-p2"
+    ],
+    "actors": [
+     "Khách hàng"
+    ],
+    "preconditions": [
+     "Khách hàng đặt lịch hẹn thành công"
+    ],
+    "business_rules": [],
+    "acceptance_criteria": [
+     {
+      "id": "AC-BOOKING-007-1",
+      "text": "Sau khi đặt lịch thành công, hệ thống gửi tin nhắn xác nhận."
+     }
+    ],
+    "related_req_ids": [
+     "REQ-BOOKING-001"
+    ],
+    "ambiguities": [
+     "Kênh gửi, người nhận, nội dung và thời điểm gửi tin nhắn không được nêu. Cách xử lý khi gửi thất bại cũng không được nêu. Xem Q-005 và Q-009."
+    ]
+   }
+  ],
+  "role_matrix": [
+   {
+    "role": "Khách hàng",
+    "allowed_actions": [
+     "Đặt lịch hẹn khám qua trang web",
+     "Xem lịch hẹn của chính mình",
+     "Hủy lịch hẹn của chính mình"
+    ],
+    "denied_actions": [
+     "Xem lịch hẹn của người khác",
+     "Hủy lịch hẹn của người khác"
+    ]
+   }
+  ],
+  "open_questions": [
+   {
+    "id": "Q-BOOKING-009",
+    "question": "Thế nào là \"đặt lịch thành công\"? Spec không nêu dữ liệu nào được lưu và trạng thái ban đầu của lịch hẹn sau khi đặt.",
+    "source_refs": [
+     "§BOOKING.1-p1",
+     "§BOOKING.1.2-p2"
+    ],
+    "impacted_req_ids": [
+     "REQ-BOOKING-001",
+     "REQ-BOOKING-007"
+    ]
+   }
+  ]
+ }
+}

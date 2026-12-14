@@ -1,0 +1,196 @@
+{
+ "task_id": "design-r0-REQ-BOOKING-002",
+ "agent": "testgen:test-designer",
+ "run_dir": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\runs\\p6b-effort\\specs\\BOOKING",
+ "output": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\runs\\p6b-effort\\specs\\BOOKING\\work\\out\\design-r0-REQ-BOOKING-002.json",
+ "schema": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\schemas\\design_result.json",
+ "read": [
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\runs\\p6b-effort\\specs\\BOOKING\\context\\shared.md",
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\runs\\p6b-effort\\specs\\BOOKING\\spec_tagged.md"
+ ],
+ "spec_id": "BOOKING",
+ "context_hash": "cbf289ca92eff8df150412bd2483f9e5d3f9dd4193108421757cb46aa4de3b85",
+ "extra_hash": "",
+ "data": {
+  "requirement": {
+   "id": "REQ-BOOKING-002",
+   "title": "Form đặt lịch gồm họ tên, số điện thoại và ngày hẹn",
+   "type": "functional",
+   "module": "BOOKING",
+   "description": "Khách nhập họ tên, số điện thoại và ngày hẹn khi đặt lịch hẹn.",
+   "source_refs": [
+    "§BOOKING.1.1-p1"
+   ],
+   "actors": [
+    "Khách hàng"
+   ],
+   "preconditions": [
+    "Khách hàng đang đặt lịch hẹn"
+   ],
+   "business_rules": [],
+   "acceptance_criteria": [
+    {
+     "id": "AC-BOOKING-002-1",
+     "text": "Khi đặt lịch, khách nhập được đủ ba thông tin: họ tên, số điện thoại, ngày hẹn."
+    }
+   ],
+   "related_req_ids": [
+    "REQ-BOOKING-003",
+    "REQ-BOOKING-004",
+    "REQ-BOOKING-005"
+   ],
+   "ambiguities": []
+  },
+  "related_requirements": [
+   {
+    "id": "REQ-BOOKING-003",
+    "title": "Họ tên bắt buộc, từ 2 đến 50 ký tự",
+    "type": "functional",
+    "module": "BOOKING",
+    "description": "Họ tên là trường bắt buộc, độ dài từ 2 đến 50 ký tự.",
+    "source_refs": [
+     "§BOOKING.1.1-p1"
+    ],
+    "actors": [
+     "Khách hàng"
+    ],
+    "preconditions": [
+     "Khách hàng đang nhập thông tin đặt lịch hẹn"
+    ],
+    "business_rules": [
+     {
+      "id": "BR-BOOKING-003-1",
+      "text": "Họ tên là trường bắt buộc."
+     },
+     {
+      "id": "BR-BOOKING-003-2",
+      "text": "Họ tên có độ dài từ 2 đến 50 ký tự."
+     }
+    ],
+    "acceptance_criteria": [
+     {
+      "id": "AC-BOOKING-003-1",
+      "text": "Họ tên để trống thì không hợp lệ."
+     },
+     {
+      "id": "AC-BOOKING-003-2",
+      "text": "Họ tên có từ 2 đến 50 ký tự thì hợp lệ."
+     },
+     {
+      "id": "AC-BOOKING-003-3",
+      "text": "Họ tên có độ dài ngoài khoảng 2 đến 50 ký tự thì không hợp lệ."
+     }
+    ],
+    "related_req_ids": [
+     "REQ-BOOKING-002"
+    ],
+    "ambiguities": [
+     "Cách đếm 2 đến 50 ký tự (khoảng trắng đầu/cuối, ký tự có dấu tiếng Việt, số hoặc ký tự đặc biệt) và thông báo lỗi khi vi phạm không được nêu. Xem Q-001."
+    ]
+   },
+   {
+    "id": "REQ-BOOKING-004",
+    "title": "Số điện thoại bắt buộc, gồm 10 chữ số và bắt đầu bằng 0",
+    "type": "functional",
+    "module": "BOOKING",
+    "description": "Số điện thoại là trường bắt buộc, gồm đúng 10 chữ số và bắt đầu bằng số 0.",
+    "source_refs": [
+     "§BOOKING.1.1-p2"
+    ],
+    "actors": [
+     "Khách hàng"
+    ],
+    "preconditions": [
+     "Khách hàng đang nhập thông tin đặt lịch hẹn"
+    ],
+    "business_rules": [
+     {
+      "id": "BR-BOOKING-004-1",
+      "text": "Số điện thoại là trường bắt buộc."
+     },
+     {
+      "id": "BR-BOOKING-004-2",
+      "text": "Số điện thoại gồm đúng 10 chữ số."
+     },
+     {
+      "id": "BR-BOOKING-004-3",
+      "text": "Số điện thoại bắt đầu bằng số 0."
+     }
+    ],
+    "acceptance_criteria": [
+     {
+      "id": "AC-BOOKING-004-1",
+      "text": "Số điện thoại để trống thì không hợp lệ."
+     },
+     {
+      "id": "AC-BOOKING-004-2",
+      "text": "Số điện thoại gồm đúng 10 chữ số và bắt đầu bằng số 0 thì hợp lệ."
+     },
+     {
+      "id": "AC-BOOKING-004-3",
+      "text": "Số điện thoại không đủ hoặc vượt quá 10 chữ số, hoặc không bắt đầu bằng số 0, thì không hợp lệ."
+     }
+    ],
+    "related_req_ids": [
+     "REQ-BOOKING-006"
+    ],
+    "ambiguities": [
+     "Định dạng nhập (có chấp nhận khoảng trắng, dấu gạch, đầu số quốc gia +84 hay không) và thông báo lỗi khi sai định dạng không được nêu. Xem Q-002."
+    ]
+   },
+   {
+    "id": "REQ-BOOKING-005",
+    "title": "Ngày hẹn từ hôm nay trở đi",
+    "type": "functional",
+    "module": "BOOKING",
+    "description": "Ngày hẹn phải từ hôm nay trở đi; không được chọn ngày trong quá khứ.",
+    "source_refs": [
+     "§BOOKING.1.1-p3"
+    ],
+    "actors": [
+     "Khách hàng"
+    ],
+    "preconditions": [
+     "Khách hàng đang nhập thông tin đặt lịch hẹn"
+    ],
+    "business_rules": [
+     {
+      "id": "BR-BOOKING-005-1",
+      "text": "Ngày hẹn phải từ hôm nay trở đi; không được chọn ngày trong quá khứ."
+     }
+    ],
+    "acceptance_criteria": [
+     {
+      "id": "AC-BOOKING-005-1",
+      "text": "Chọn ngày hẹn trong quá khứ thì không được chấp nhận."
+     },
+     {
+      "id": "AC-BOOKING-005-2",
+      "text": "Chọn ngày hẹn là hôm nay hoặc sau hôm nay thì được chấp nhận."
+     }
+    ],
+    "related_req_ids": [
+     "REQ-BOOKING-006"
+    ],
+    "ambiguities": [
+     "\"Hôm nay\" theo múi giờ nào không được nêu. Spec cũng không nêu giới hạn ngày hẹn tối đa và thông báo lỗi khi chọn ngày sai. Xem Q-003."
+    ]
+   }
+  ],
+  "role_matrix": [
+   {
+    "role": "Khách hàng",
+    "allowed_actions": [
+     "Đặt lịch hẹn khám qua trang web",
+     "Xem lịch hẹn của chính mình",
+     "Hủy lịch hẹn của chính mình"
+    ],
+    "denied_actions": [
+     "Xem lịch hẹn của người khác",
+     "Hủy lịch hẹn của người khác"
+    ]
+   }
+  ],
+  "open_questions": []
+ }
+}
