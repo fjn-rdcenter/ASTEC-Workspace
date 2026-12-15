@@ -1,8 +1,8 @@
 ---
 type: explanation
 owner: quan-nm2
-updated: 2026-12-10
-sources: [doc:astec-kb-image-intelligence-notes, doc:astec-kb-data-flow-tl4-image-intelligence, doc:VI-ASTEC-ApplicationDevelopementReport, user:quan-nm2@2026-11-06, user:quan-nm2@2026-11-12, user:quan-nm2@2026-11-19]
+updated: 2026-12-15
+sources: [doc:astec-kb-image-intelligence-notes, doc:astec-kb-data-flow-tl4-image-intelligence, doc:VI-ASTEC-ApplicationDevelopementReport, user:quan-nm2@2026-11-06, user:quan-nm2@2026-11-12, user:quan-nm2@2026-11-19, doc:astec-kb-image-intelligence-index#components]
 ---
 # image-intelligence: overview
 
@@ -12,12 +12,12 @@ ASTEC Image Intelligence (AII) is the software that reads the time-lapse images 
 
 | Component | Product name | What it does |
 |---|---|---|
-| **Viewer** | "Astec Image Intelligence" (program `Astec image analyzer.exe`) | Crawls the incubator image folders; shows dishes, wells, frames and slices; shows the Engine results and the manual annotations; exports reports, Excel, video and snapshots; feedback on AI results; LifeWhisperer scores; licence; settings. **It has no AI model and runs no analysis** |
-| **Engine** | "Astec Image Intelligence - Engine" | Tray program. Polls the incubator image folders, registers dishes, runs the AI analysis per well and writes result files. Analysis version 1.0 runs inside the Engine; versions 2.0 to 4.2 (default 4.2) run on the Python AI pipelines of the Astec AI scope |
+| **Viewer** | "Astec Image Intelligence" (program `Astec image analyzer.exe`) | Crawls the incubator image folders; shows dishes, wells, frames and slices; shows the Engine results and the manual annotations; exports reports, Excel, video and snapshots; alarm mail; feedback on AI results; LifeWhisperer scores; licence; settings. Qt5 desktop program with its own SQLite database **It has no AI model and runs no analysis** |
+| **Engine** | "Astec Image Intelligence - Engine" | Qt5 tray program. Polls the incubator image folders, registers dishes, runs the AI analysis per well and writes result files. Analysis version 1.0 runs inside the Engine on its own CNTK 2.3 models (24 model files); versions 2.0 to 4.2 (default 4.2) run on the Python AI pipelines of the Astec AI scope |
 | **LifeWhisperer engine** | — | Runs the LifeWhisperer blastocyst scores (viability, genetics, total) on Viewer requests. The oocyte score runs inside the Engine |
-| **Transfer** | "Astec Image Transfer" | Uploads finished dishes (images and feedback) to AWS S3 as `.7z`, restores them, and deletes NAS folders after a set number of days |
-| **EMR API** | "AstecEmrApi" | Web service that gives AI results and reports (JSON, PDF in Japanese or English) to an electronic medical record, and links EMR records to Viewer dishes |
-| **Installer** | — | Installs the components, the AI packages and the Python runtimes |
+| **Transfer** | "Astec Image Transfer" | Qt5 tray program with its own SQLite database. Uploads finished dishes (images and feedback) to AWS S3 as `.7z`, restores them, and deletes NAS folders after a set number of days. Sends status mails and calls a clinic API |
+| **EMR API** | "AstecEmrApi" | Python FastAPI web service with admin pages. Gives AI results and reports (JSON, PDF in Japanese or English) to an electronic medical record, and links EMR records to Viewer dishes. Its API keys are synchronized with the licence server |
+| **Installer** | — | WiX v4 Burn bundle with per-machine MSI packages in en-us and ja-jp, custom actions, and external ZIP files for the Engine. Installs the components, the AI packages and the Python runtimes |
 
 - The Viewer and the Engine are separate programs with separate databases. They meet only through files, request queues on the same PC, and the Viewer starting the Engine ([internal-channels.md](internal-channels.md)).
 - Analysis needs **11 slices per frame**. Otherwise the Engine skips the dish and the Viewer hides the AI results.

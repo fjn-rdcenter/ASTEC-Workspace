@@ -1,7 +1,7 @@
 ---
 type: reference
 owner: quan-nm2
-updated: 2026-12-10
+updated: 2026-12-15
 sources: [doc:embryo-explorer-1.1.1, doc:EE-docs-v0.4]
 ---
 # Embryology knowledge — index (Embryo Explorer content)
@@ -13,7 +13,7 @@ Read this first; open only the pages needed. Four ways in: by day / hour (§ 1),
 
 Fixed frame of every content page (single item per page, or one block per item): **Summary · Recognition features · Figures (numbers) · Differentiate from · Related scenarios · Search keywords (VI / JA / EN) · Sources**, plus "Further detail (source documents)" where the Vietnamese source documents say more than the app records. Lookup pages (this index, quick reference, names, glossary, abbreviations) are tables without the frame.
 
-Limits: **content not yet reviewed by an embryology expert**; EN / JA names are auto-translated by the app, not reviewed by an expert; 11 differences between the source documents and the app YAML are kept on the pages with the flag `conflict` (both values shown, KB does not choose) and listed as OPEN-271 … OPEN-281 in [[conflicts](README.md#conflicts)](README.md#conflicts); about half of the items are ⚠ needs-check in the source; label names for TL4 are proposals of the Embryo project; the domain statements were not reviewed by an embryologist in this workspace.
+Limits: **content not yet reviewed by an embryology expert**; EN / JA names are auto-translated by the app, not reviewed by an expert; 11 differences between the source documents and the app YAML are kept on the pages with the flag `conflict` (both values shown, KB does not choose) and listed as OPEN-271 … OPEN-281 in [conflicts](README.md#conflicts); about half of the items are ⚠ needs-check in the source; label names for TL4 are proposals of the Embryo project; the domain statements were not reviewed by an embryologist in this workspace.
 
 ## 1. By day and hour of culture
 

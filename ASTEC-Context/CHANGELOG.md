@@ -2,6 +2,23 @@
 
 Each version lists its changes with a scope label, `[shared]` or `[<scope>]`. A change that renames, moves, or deletes a file in `always_read` also carries `[BREAKING]`. Newest first.
 
+## Unreleased
+
+- [shared] Add development PC configuration of 5 products (DEV-PC) in knowledge/external-docs; record the TL-4 Qt version conflict (6.9.3 / 6.10.2 / 6.9.1)
+- [shared] Add rule context-changes and template context-change-request: members only read, send requests with [USER] / [DOC] / [CODE] labels to the context leader, who opens the PR
+- [shared] Add Viewer, Engine and Transfer database file names to the cross-system investigation how-to
+- [shared] Update the TL4 AIIC design documents line in system-overview to rev 0.04
+- [shared] Fix a broken link in domain/embryology/index.md
+- [shared] Add editions and dates of TL4 vendor documents, slice imaging and Embryo Pod to the external documents register
+- [tl4] Restore the power-off order and other dropped facts of the TRANSPORT notes
+- [tl4] Update the BD / DD revision history to rev 0.04 (2026-11-26, internal only) in aiic-basic-design, system-overview and C-92, C-93
+- [tl4] Restore the library steps and Copilot environment names in env-setup; rewrite C-55 with all three Qt versions
+- [tl4] Add the internal conflicts of DSD0011 (pressure changeover delay 5 min vs 1 min) with a pointer to C-71; rewrite C-69 and C-70 at behaviour level
+- [tl4] Add back-references to design-vs-software conflicts in 17 external document pages
+- [image-intelligence] Add the database file names (Viewer database.sqlite3, Engine database400.sqlite3, Transfer database_transfer.sqlite3) to internal-channels and engine-settings
+- [image-intelligence] Add the old Viewer build-PC setup guide (VW-INSTALL) as viewer-install-guide-old
+- [image-intelligence] Add component facts from the old index to system-overview (CNTK 2.3, EMR API FastAPI, Transfer mails, WiX v4 installer)
+
 ## 2026.12.10-01 (2026-12-10)
 
 - [shared] Init context repo with profile astec

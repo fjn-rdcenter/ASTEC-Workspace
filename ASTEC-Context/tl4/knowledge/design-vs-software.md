@@ -1,8 +1,8 @@
 ---
 type: reference
 owner: quan-nm2
-updated: 2026-12-10
-sources: [doc:astec-kb-conflicts#C-01-C-93, doc:astec-kb-conflicts#C-103-C-171]
+updated: 2026-12-15
+sources: [doc:astec-kb-conflicts#C-01-C-93, doc:astec-kb-conflicts#C-103-C-171, doc:DEV-PC#4, doc:BD-DD-20261126]
 ---
 # TL4: old design versus delivered software
 
@@ -93,7 +93,7 @@ Document summaries: [external documents](external-docs/README.md). Code-level ev
 | C-52 | TL-4.ini rewrite at exit | installer check expects `MarkE-*` keys | TL-4.ini truncated and rewritten with known keys only at exit (, `:305-308`), no truncation then | open (Inference: re-check would report keys missing) | to decide |
 | C-53 | Installer check list incomplete | `Config.json iniFileChecks` | no entry for or the 4 new `[WellDetectionEx]` keys | open (Inference (medium)) | to decide |
 | C-54 | OpenCV version | DS610 3.8: 4.5.4 · DS652 2.3.1: 「4.5.0 以降」 · PCU-ADJ 2.33 / `Config.json` version list: `opencv_world470.dll` | : OpenCV 4.12 EXACT, deploys `opencv_world4120.dll` | software wins; `Config.json` list looks stale | to decide |
-| C-55 | Qt version | ENV-SETUP, , : 6.10.2 (only its default `BuildDir` name, ; the Qt tools are found from `CMakeCache.txt` Qt6_DIR, then `translations.ini`, `:66-97, 345-355`) · build guide : build machine uses 6.9.1 for all 3 apps | `CMakeLists.txt.user`, `translations.ini`: 6.9.1 | open (release version) | BD §9 "to confirm" (no owner) |
+| C-55 | Qt version | Three versions in the sources: ENV-SETUP setup sheet and the TL4 installer staging default: Qt 6.10.2 · DEV-PC development PC list (2026-11-18): Qt 6.9.3 with Qt Creator 17.0.2 Enterprise ([dev-pc-config.md](../../shared/knowledge/external-docs/dev-pc-config.md)) · TL4 MSI build guide: the build machine uses Qt 6.9.1 for all 3 apps | Local Qt Creator kit and the translation tool settings: 6.9.1 | open (release version) | BD §9 "to confirm" (no owner) |
 | C-56 | Install folder | DS651 1.11, PCU-ADJ 2.27: `C:\Astec\TL-4` | MSI `{installDir}` chosen in the wizard; task XML template `C:\TL-4\…`; data folder `C:\ProgramData\Astec\TL-4` same in both | software wins | — |
 | C-57 | INI folder | DS652 2.2.1 / 2.3.2: `D:¥TL-4Para` · DS651: `C:¥ProgramData\Astec\TL-4` (doc vs doc) | — | closed: code (the PL-BrSE 2026-11-06 "C: đúng") | — |
 | C-58 | NAS folder name | DS651 1.11: `CCM-iBIS` · DS651 4.7, 4.38.1: `CCM-CHRONOS` (doc-internal) | not checked in the KB | open | to decide |
@@ -117,8 +117,8 @@ Document summaries: [external documents](external-docs/README.md). Code-level ev
 
 | ID | Topic | Document says | Delivered software | Status | Who answers |
 |---|---|---|---|---|---|
-| C-69 | Culture-part default values | DSD0011 パラメータ (MD09-DSD0011M-0, 2025.12.10): PID 3.0 / 40.0 / 0.60 / 0.80; CO2 15.0 / −0.8 / 0.04 / 0.07 / 10 / 1; O2 1.0 / 0.04 / 0.07; drawer over / under 0.3 °C; … | : PID 1.0 / 30.0 / 0.1 / 0.1; CO2 16.0 / −0.6 / −0.02 / −0.04 / 3 / 3; O2 0.2 / 0.00 / 0.02; ±0.2 °C (PARAM-DB matches the code) | software wins | to decide |
-| C-70 | HW Ver1 alarm defaults | DSD0011 / DS653 3.1.23.9: Ver1 alarms default OFF until the app supports them | every alarm default ON ; Ver1-only alarms written only when | software wins | — |
+| C-69 | Culture-part default values | DSD0011 パラメータ (MD09-DSD0011M-0, 2025.12.10), firmware defaults: PID 3.0 / 40.0 / 0.60 / 0.80; CO2 15.0 / −0.8 / 0.04 / 0.07 / 10 / 1; O2 1.0 / 0.04 / 0.07; drawer over / under 0.3 °C; CO2 / O2 concentration ±0.5 %, delay 5 min; ADC-reset flow delay 240 s; HW Ver1 pressure changeover delay 5 min | PC-app defaults of the delivered software: PID 1.0 / 30.0 / 0.1 / 0.1 (chamber 2: P 20.0 / I 0.3; surround target 30.0, anti-reset 2.0); CO2 16.0 / −0.6 / −0.02 / −0.04 / 3 / 3; O2 0.2 / 0.00 / 0.02; ±0.2 °C; concentration ±0.2 %, delay 1 min; flow delay 60 s; pressure changeover delay 2 (unit seconds per the software comment, written raw to the board). Same in both: overflow 760 ml/min / 60 s, underflow 60 / 60 s, calibration 60 s, valve resume 180 s, O2 calibration 20.8 %, targets CO2 6.0 / O2 5.0 %, pressure threshold 0.035 MPa (= 35 kPa). PARAM-DB matches the software. Which value ends up on the board depends on what the app writes (not verified) | software wins | to decide |
+| C-70 | HW Ver1 alarm defaults | DSD0011 / DS653 3.1.23.9: Ver1 alarms default OFF until the app supports them | Every alarm defaults to ON in the software defaults; the HW Ver1-only alarms are written to the board only when the culture board reports HW Ver1 | software wins | — |
 | C-71 | DSD0011 / DS653 internal differences | DSD0011 パラメータ vs メモリマップ comments (CO2 cycle 15.0 vs 10.00 s, P-threshold −0.8 vs −0.30 %, output 10 / 1 vs 30 / 10 %, overflow 760 vs 100 ml, pressure delay 5 vs 1 min); DS653 3.1.19 128 KB vs DSD0011 256 KB (doc vs doc) | — | open (doc vs doc) | to decide |
 | C-72 | Pressure sensing device | SYS (2025-04-15): pressure switch ISE10-M5-A-MG, NPN, changeover via the auto-loading board · DE63001 3版 / DS653 3.1.23.4: analog sensor PSE540A-R06 via the A-board ADC, firmware changeover (doc vs doc) | pressure value, threshold, delay, main / spare in `IncubatorMemoryMap`; port names main / spare (SYSREQ: ports 3 / 2 / 1) | software wins (sensor version; switch text superseded) | — |
 | C-73 | UART channel numbers | DS653: SCI0 / SCI2 · DE63001: TXD0 / TXD7 (doc vs doc) | firmware, not in PC code | open (doc vs doc) | to decide |
@@ -150,8 +150,8 @@ Document summaries: [external documents](external-docs/README.md). Code-level ev
 
 | ID | Topic | Document says | Delivered software | Status | Who answers |
 |---|---|---|---|---|---|
-| C-92 | BD / DD baseline | BD rev 0.02, DD rev 0.03 (2026-11-04) on a later source; held there by the PL-BrSE 2026-11-04 ("tạm thời chờ, đợi update nhiều mới update") | code a later source; accumulated impact lists per version (AF value 0 / pitch 2 µm / `[CenterSlice]` 87 keys; ASR well-detection rebuild, AI 0.6, `ArcSpanLo`; STG Z evacuation, Modbus checks, U 0.8; FST Sharpness defaults) | open: when to update the design docs | the PL-BrSE |
-| C-93 | DD-FST source sheets (KB-internal) | `INDEX.md`: DD-FST rev 0.03 built (115 refs, sheet D-FST-05) | : "DD TL4-FST has no sheet set in yet" | open: KB pages disagree; check the task folder | to decide |
+| C-92 | BD / DD baseline | History: BD rev 0.02, DD rev 0.03 (2026-11-04) were held on the software of early November 2026 by the PL-BrSE 2026-11-04 ("tạm thời chờ, đợi update nhiều mới update"). Current: BD + DD-STG / ASR / AF / FST **rev 0.04**, first built 2026-11-18 on 8e7f3a0545, rebuilt 2026-11-26 on the TL4 source of that day (TASK-20261126-04), `*_20261126.xlsx`, 10 files (internal `_NoiBo` + customer edition). Internal only, not sent to ASTEC (user 2026-11-19). Rev 0.03 of 2026-11-16 was an intermediate BD, superseded | Software newer than the source of 2026-11-26 (accumulated impact per version: AF value 0 / pitch 2 µm / `[CenterSlice]` 87 keys; ASR well-detection rebuild, AI 0.6, `ArcSpanLo`; STG Z evacuation, Modbus checks, U 0.8; FST Sharpness defaults) | open: when to update rev 0.04 to newer software, and when to send to ASTEC | the PL-BrSE |
+| C-93 | DD-FST source sheets (KB-internal) | Old KB index: DD-FST was built in rev 0.03 (2026-11-04, sheet D-FST-05) and is part of rev 0.04 (2026-11-18 and 2026-11-26) | BD rev 0.02 text: "DD TL4-FST has no sheet set yet" | answered by the document history: the rev 0.02 sentence is outdated ([aiic-basic-design.md](aiic-basic-design.md)) | — |
 
 ## Design documents read in depth (2026-11-16)
 

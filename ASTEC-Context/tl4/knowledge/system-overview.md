@@ -1,7 +1,7 @@
 ---
 type: explanation
 owner: quan-nm2
-updated: 2026-12-10
+updated: 2026-12-15
 sources: [doc:astec-kb-system-overview, doc:astec-kb-readme#tl4, user:quan-nm2@2026-11-02, user:quan-nm2@2026-11-04]
 ---
 # tl4: overview
@@ -28,7 +28,7 @@ Decided 2026-11-02 by the PL-BrSE: AIIC owns XYZ stage motor control, image proc
 ## Sources and how far to trust them
 
 - The delivered software wins. Then AIIC's old Excel designs ([VN-ImageProc](external-docs/vn-imageproc.md), [VN-MotorXYZ](external-docs/vn-motorxyz.md)). Then the Pulstec / ASTEC customer designs (DS610, DS651, DS652, DS653 …), which describe the earlier processing and are background only. HM-60262E is the main manual for the stage. Differences: [design-vs-software](design-vs-software.md).
-- AIIC design documents: [basic design](aiic-basic-design.md) (rev 0.02) and detail designs per module (rev 0.03), on a source of early November 2026; not moved to newer sources for now (PL-BrSE, 2026-11-04).
+- AIIC design documents: [basic design](aiic-basic-design.md) and detail designs per module, rev 0.04, rebuilt 2026-11-26 (`*_20261126.xlsx`, 10 files). Internal only, not sent to ASTEC (user, 2026-11-19).
 - Decisions and checked facts: [decisions](decisions.md). Ticket facts: [OpenProject Docs / QA](openproject-docs-qa.md).
 
 ## Dependencies on other scopes

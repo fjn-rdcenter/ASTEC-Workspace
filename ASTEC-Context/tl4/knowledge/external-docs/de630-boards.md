@@ -1,7 +1,7 @@
 ---
 type: reference
 owner: quan-nm2
-updated: 2026-12-10
+updated: 2026-12-15
 sources: [doc:DE630-boards]
 authority: customer-old-design
 ---
@@ -65,3 +65,10 @@ Hardware design of the three culture-controller boards of the 新型タイムラ
 ## Open points / not digested
 - Block diagrams, circuit figures, board outlines and the connector pin tables (A p.37–46, B p.29–34, C p.23–28) are images / long tables: not digested. FPGA design (MD09-DE63004M) and register map (MD09-DE63005M) not available.
 - Revision-history author names not copied.
+
+## Conflicts listed in design-vs-software
+
+Differences recorded in [design-vs-software.md](../design-vs-software.md) that involve this document and are not discussed above:
+
+- C-72: Pressure sensing device
+- C-73: UART channel numbers

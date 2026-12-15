@@ -1,7 +1,7 @@
 ---
 type: reference
 owner: AIIC
-updated: 2026-12-10
+updated: 2026-12-15
 sources: [doc:VN-ImageProc]
 authority: AIIC
 ---
@@ -70,3 +70,13 @@ Old AIIC design of AutoSearch and AutoFocus, written mainly from Pulstec docs (D
 
 ## Open points
 - ⚠️ Reference `DG420 - 3.1.1.3` (状態遷移機能, PSS-1.1.3.18) is cited but DG420 is not in `docs/`.
+
+## Conflicts listed in design-vs-software
+
+Differences recorded in [design-vs-software.md](../design-vs-software.md) that involve this document and are not discussed above:
+
+- C-04: Start Z of the embryo AF
+- C-07: `AfCalibSlice` unit and sign
+- C-13: AutoSearch → Manual search after how many failures
+- C-14: AutoSearch flow vs old design
+- C-15: Back on the AutoSearch screen

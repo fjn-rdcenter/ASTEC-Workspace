@@ -1,8 +1,8 @@
 ---
 type: reference
 owner: quan-nm2
-updated: 2026-12-10
-sources: [doc:astec-kb-data-flow-tl4-image-intelligence#4-6, doc:astec-kb-engine-viewer-interface, doc:astec-kb-viewer-engine-interface]
+updated: 2026-12-15
+sources: [doc:astec-kb-data-flow-tl4-image-intelligence#4-6, doc:astec-kb-engine-viewer-interface, doc:astec-kb-viewer-engine-interface, doc:astec-kb-engine-analysis-params#AppParam, doc:astec-kb-image-intelligence-notes]
 ---
 # Channels between the Image Intelligence components
 
@@ -42,7 +42,15 @@ How the Viewer, the Engine, the LifeWhisperer engine, Transfer and the EMR API e
 - **Re-analysis**: one request per dish (image folder, analysis folder, device type). The Engine stops the analysis, deletes the old result files and re-initialises its database for that dish.
 - **LifeWhisperer**: oocyte requests go to the Engine, blastocyst requests (viability, genetics, total) to the LifeWhisperer engine. The Viewer saves a snapshot first, then sends the request. The result line is appended to `NN-lw.txt`, and the Viewer refreshes when the file changes.
 - **Request queues**: the receiver creates each queue (64 MB). If the Viewer cannot reach one, it asks "start the engine?" and runs `<Viewer folder>/../image analyzer engine/start.bat`, which starts the Engine and the LifeWhisperer engine. So requests work only while those programs run, and only on the same PC.
-- **Databases**: the Viewer and the Engine each keep their own local database and their own incubator list (image folder and analysis folder per device). The Viewer never opens the Engine database. Nothing synchronizes the two incubator lists.
+- **Databases**: the Viewer and the Engine each keep their own local SQLite database and their own incubator list (image folder and analysis folder per device). They do **not** share a database. Nothing synchronizes the two incubator lists.
+
+  | Database file | Folder | Owner | Who else reads it |
+  |---|---|---|---|
+  | `database.sqlite3` | `<AppData>/Astec/image analyzer/` (Viewer user folder) | Viewer | Transfer and the EMR API (queries only) |
+  | `database400.sqlite3` | `%APPDATA%/Astec/image analyzer engine/` | Engine | Nobody. The Viewer **never opens** the Engine database |
+  | `database_transfer.sqlite3` | `%APPDATA%/Astec/image transfer/` | Transfer | Viewer (read only) |
+
+  The Engine file name comes from the Engine settings file (`db_file_name`, see [engine-settings.md](engine-settings.md)).
 
 ## Viewer ↔ Transfer
 

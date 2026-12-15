@@ -18,6 +18,7 @@ These files are loaded into every Claude Code session (the list comes from `ctxp
 | When you need | Open |
 |---|---|
 | AI, translation, and document rules | `rules/README.md` |
+| To correct or add to the context (members only read it) | `rules/context-changes.md` |
 | VI, JA, and EN terms | `knowledge/glossary/README.md` |
 | Parties, the AIIC and Khối 3 teams, who owns what | `knowledge/project-overview.md` |
 | System blocks and the TL4 → NAS → Engine → Viewer flow | `knowledge/system-overview.md` |

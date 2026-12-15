@@ -1,7 +1,7 @@
 ---
 type: reference
 owner: quan-nm2
-updated: 2026-12-10
+updated: 2026-12-15
 sources: [doc:PCU-ADJ]
 authority: customer-old-design
 ---
@@ -63,3 +63,12 @@ Procedure for setting up a mass-produced **TL-4 PC unit** (the device PC, Window
 ## Open points
 - ⚠️ Edition: revision table 初版 2024/1/15 vs cover 初版 2024.12.13 vs back page 2024.1.16; document number `xxxxxxx` is a placeholder (暫定版); file/folder dated 2026-05-11.
 - Not read: screenshot-only content (Task Scheduler screens, Device Manager, MEXE02 and FT_Prog screens, checklist file, 『TL-4本体 初期設定手順書.xlsx』 referenced in 2.30). Only INI screenshots (2.38) were viewed.
+
+## Conflicts listed in design-vs-software
+
+Differences recorded in [design-vs-software.md](../design-vs-software.md) that involve this document and are not discussed above:
+
+- C-50: `[JustFocus]BrightnessDifference`, `FittingDataSize`)
+- C-51: Installer / procedure INI values vs code defaults
+- C-54: OpenCV version
+- C-56: Install folder

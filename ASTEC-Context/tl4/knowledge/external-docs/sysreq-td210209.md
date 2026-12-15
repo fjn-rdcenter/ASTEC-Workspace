@@ -1,7 +1,7 @@
 ---
 type: reference
 owner: quan-nm2
-updated: 2026-12-10
+updated: 2026-12-15
 sources: [doc:SYSREQ-TD210209]
 authority: customer-old-design
 ---
@@ -141,3 +141,9 @@ Culture controller watchdog (external IC, clear pulse 100 ms); imaging-controlle
 
 ## Policy findings
 - No class A data and no credentials found. Labels only, no values: dish-in field names 患者名 / 患者ID (SY107059 area, SY111030 folder-structure text box); revision table person names (cover, omitted).
+
+## Conflicts listed in design-vs-software
+
+Differences recorded in [design-vs-software.md](../design-vs-software.md) that involve this document and are not discussed above:
+
+- C-82: System requirement revision cited

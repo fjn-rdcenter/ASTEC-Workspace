@@ -1,7 +1,7 @@
 ---
 type: reference
 owner: quan-nm2
-updated: 2026-12-10
+updated: 2026-12-15
 sources: [doc:MANUAL-CHRONOS]
 authority: customer-old-design
 ---
@@ -78,3 +78,12 @@ Alarm = buzzer + Alarm lamp + alarm screen (blocks other operation until closed)
 - No edition / 管理番号 in the extracted text; date from file name and PDF metadata only (2026-07-29).
 - Images, wiring photos, screen mock-ups were not described; p.22 block diagram, p.37 layout figure, p.170 dimensions are figures only.
 - Pages 8–18 (safety), 124–130 (cleaning / inspection), 160–165 (troubleshooting details) only skimmed.
+
+## Conflicts listed in design-vs-software
+
+Differences recorded in [design-vs-software.md](../design-vs-software.md) that involve this document and are not discussed above:
+
+- C-65: Manual code notation and typos
+- C-78: 150-well limit for 高画質撮影 (KB-internal)
+- C-79: Exposure range
+- C-80: Gas purity

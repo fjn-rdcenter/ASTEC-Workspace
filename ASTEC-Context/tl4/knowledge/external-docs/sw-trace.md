@@ -1,7 +1,7 @@
 ---
 type: reference
 owner: quan-nm2
-updated: 2026-12-10
+updated: 2026-12-15
 sources: [doc:SW-TRACE]
 authority: customer-old-design
 ---
@@ -59,3 +59,9 @@ Old design (Pulstec / ASTEC customer document), information only: the delivered 
 - ⚠️ p.2 bottom-right diagram titled 「リスクコントロールIDが複数…(グレーゾーン)」 shows SYS ID nodes instead of ST(rsk) — likely copy error (SW-TRACE p.2).
 - ⚠️ Meaning of A / P suffix, "→", "作成依頼", "要相談", and the grey cells is not defined in the files.
 - ⚠️ No product, revision, or approval data; status (draft vs agreed) unknown.
+
+## Conflicts listed in design-vs-software
+
+Differences recorded in [design-vs-software.md](../design-vs-software.md) that involve this document and are not discussed above:
+
+- C-88: Trace document meaning

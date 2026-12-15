@@ -1,8 +1,8 @@
 ---
 type: reference
 owner: AIIC
-updated: 2026-12-10
-sources: [doc:astec-kb-tl4-aiic-basic-design]
+updated: 2026-12-15
+sources: [doc:astec-kb-tl4-aiic-basic-design, doc:astec-kb-tl4-index#design-documents, user:quan-nm2@2026-11-04, user:quan-nm2@2026-11-19]
 ---
 # AIIC basic design (BD) of the TL4 modules
 
@@ -13,7 +13,7 @@ This page digests the finished Basic Design (BD) that AIIC wrote for its own TL4
 | Item | Value |
 |---|---|
 | Document | Basic Design of the AIIC modules of TL4, one combined BD for all AIIC modules |
-| Revision | 0.02 (2026-11-04); rev 0.01 = 2026-11-03 |
+| Revision | **0.04** (current set `*_20261126.xlsx`, rebuilt 2026-11-26). History below |
 | Size | 9 sheets (introduction … open items), plus a Reading Guide sheet after Contents |
 | Template | FJS-QMS-FRM-2016-0030 |
 | Project ID | PJ-AST-202511-0001 |
@@ -22,8 +22,22 @@ This page digests the finished Basic Design (BD) that AIIC wrote for its own TL4
 | Related detail designs | DD TL4-STG (stage), DD TL4-ASR (AutoSearch), DD TL4-AF (AutoFocus), DD TL4-FST (focus stacking / tone curve) |
 | Readers | new members, Khối 3, QA and ASTEC (hand-over) |
 
-- Baseline: the BD describes the AIIC software of early November 2026. On 2026-11-04 the PL-BrSE decided to keep the design documents on that baseline and not to move them to each newer source ("tạm thời chờ, đợi update nhiều mới update" = wait, update once many changes have piled up).
-- DD TL4-FST has no Vietnamese sheet set yet; the sample folder holds only a tone-curve data sheet.
+### Revisions and status
+
+| Rev | Date | Set | TL4 source version | Status |
+|---|---|---|---|---|
+| 0.01 | 2026-11-03 | BD | AIIC software of 2026-11-03 | Superseded |
+| 0.02 / 0.03 | 2026-11-04 | BD rev 0.02, DD-STG / ASR / AF / FST rev 0.03 (= rev 0.02 + figures), `*_20261104.xlsx` | AIIC software of early November 2026 | Superseded |
+| 0.03 | 2026-11-16 | BD only, `VN_TL4_AIIC_BasicDesign[_NoiBo]_20261116.xlsx` | — | Intermediate edition, superseded by rev 0.04 |
+| 0.04 | 2026-11-18 | BD + DD-STG / ASR / AF / FST, `*_20261118.xlsx`, 10 files | 8e7f3a0545 (the TL4 delivery version) | First build of rev 0.04, superseded by the rebuild |
+| **0.04** | **2026-11-26** | **BD + DD-STG / ASR / AF / FST, `*_20261126.xlsx`, 10 files** | TL4 source of 2026-11-26 (newer than the delivery version) | **Current** (task TASK-20261126-04) |
+
+- The current set has **10 files**: 5 documents (BD, DD-STG, DD-ASR, DD-AF, DD-FST), each as an internal edition (`_NoiBo`: code references and open items) and a customer edition. The customer editions contain no code references.
+- **Internal only**: the set is kept inside FJS and is **not sent to ASTEC** (user, 2026-11-19: "bd dd chỉ giữ nội bộ, chưa gửi khách hàng"). The customer editions exist but are not delivered. No full QA run.
+- The rebuild of 2026-11-26 took in the impact of the newer TL4 sources (impact items B-1 … B-7 for BD / DD; B-6 only in the KB).
+- Baseline history: on 2026-11-04 the PL-BrSE decided to keep the rev 0.02 / 0.03 documents on the software of early November 2026 and not move them to each newer source ("tạm thời chờ, đợi update nhiều mới update" = wait, update once many changes have piled up). This note no longer applies to rev 0.04, which was rebuilt on the newer sources.
+- File naming, sheet layout and the Reading Guide sheet: [document-production.md](../../shared/rules/document-production.md). Language: Vietnamese; Japanese only on request; English not built.
+- The content digest below is from rev 0.02. Where rev 0.04 changed it, the delivered software and the topic pages win.
 - BD ↔ DD rule (2026-11-03): when a DD is added, update the BD at the same time or list the DD first in BD §1.4 (note "Dự kiến" = planned). Each DD summary ends with "Thiết kế cơ bản liên quan" (related basic design): STG → BD 4.2, 4.3; ASR / AF / FST → BD 4.4.
 
 ## Scope (BD §1)
@@ -220,7 +234,7 @@ Message IDs and texts: [errors-messages.md](errors-messages.md).
 
 - Open: authors and reviewers of the BD.
 - Z-axis hardware model (ZA05A-W2C01-1Q vs ZA07A-W2C02, AZM24AK vs PK544PMB, 2.5 vs 1.25 mm/s): answered by the ASTEC Q&A as ZA05A-W2C01-1Q / AZM24AK / 2.5 mm/s, with a "(?)" in the answer ([design-vs-software.md](design-vs-software.md), C-31).
-- Open: Qt version for release (6.10.2 vs 6.9.1).
+- Open: Qt version for release (6.10.2 in the setup sheet, 6.9.3 in the DEV-PC list, 6.9.1 on the build machine). See [design-vs-software.md](design-vs-software.md) C-55.
 - Open: PC model and OS ([PC spec](external-docs/pc-spec.md)).
 - Open: parameter folder "Param-dev" renamed to "Param" at release?
 - Open: is U = 1 measured on a real unit?

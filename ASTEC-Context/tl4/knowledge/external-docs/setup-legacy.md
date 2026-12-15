@@ -1,7 +1,7 @@
 ---
 type: reference
 owner: quan-nm2
-updated: 2026-12-10
+updated: 2026-12-15
 sources: [doc:SETUP-LEGACY]
 authority: customer-old-design
 ---
@@ -86,3 +86,10 @@ ImageProcessing sections: "基本的に変更する必要はありません" (B6
 - ⚠️ ① switch values (号機 / 終端抵抗 / 機能設定) only in screenshots, not readable.
 - ⚠️ INIT-MAIN 手順7 camera power tool "製作予定"; MAIN powers camera via IncubatorA (`devices-non-stage.md`).
 - ⚠️ `.mxex` motor parameter files (2023-07-13) are on a Pulstec server — not in workspace; compare with current speed settings not possible.
+
+## Conflicts listed in design-vs-software
+
+Differences recorded in [design-vs-software.md](../design-vs-software.md) that involve this document and are not discussed above:
+
+- C-51: Installer / procedure INI values vs code defaults
+- C-62: Other `ImageProcessing.ini` defaults

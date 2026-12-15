@@ -8,6 +8,7 @@
 | `interfaces/` | Contracts between two scopes | The task touches the boundary with another scope |
 | `domain/` | Embryology, annotation methods, clinic data structure, AI R&D process | You need business or scientific background |
 | `howto/` | Shared procedures, such as investigating an issue across parts | You investigate or operate across parts |
+| `external-docs/` | Summaries of external documents that cover several products, such as the development PC configuration | You set up a developer PC or need the tool versions of a product |
 
 ## Source priority
 
