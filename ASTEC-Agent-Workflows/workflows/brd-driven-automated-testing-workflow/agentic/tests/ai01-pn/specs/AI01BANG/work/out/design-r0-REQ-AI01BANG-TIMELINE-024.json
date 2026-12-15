@@ -1,0 +1,271 @@
+{
+  "req_id": "REQ-AI01BANG-TIMELINE-024",
+  "test_cases": [
+    {
+      "id": "TC-AI01BANG-TIMELINE-024-01",
+      "title": "Sau khi click timeline, ←/→ vẫn bước frame toàn ứng dụng",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-024"
+      ],
+      "covers": [
+        "BR-AI01BANG-TIMELINE-024-1",
+        "AC-AI01BANG-TIMELINE-024-1"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "State transition (focus trên timeline sau click, rồi phím tắt toàn ứng dụng)",
+      "preconditions": [
+        "Người dùng (annotator) đã mở AI-01 PN, tab Feedback, sub-tab AI Annotation.",
+        "Well đang mở có ít nhất 3 frame; frame đang xem là 46:11 (slice 51/101)."
+      ],
+      "test_data": [
+        "Frame đang xem: 46:11 (slice 51/101)",
+        "Frame kế tiếp và frame trước đó của well đều tồn tại trong well đang mở"
+      ],
+      "steps": [
+        {
+          "action": "Click một điểm trên timeline trong phạm vi hợp lệ, gần frame 46:11 (không kéo marker).",
+          "expected": "Timeline nhảy tới frame gần nhất; marker hiển thị đúng ở frame đó; ảnh hiển thị frame đó."
+        },
+        {
+          "action": "Nhấn phím → một lần.",
+          "expected": "Frame đang xem chuyển sang frame kế tiếp (HH:MM lớn hơn frame trước); marker di chuyển tới frame mới; slice được giữ nguyên."
+        },
+        {
+          "action": "Nhấn phím ← một lần.",
+          "expected": "Frame đang xem lùi về frame trước đó; marker di chuyển theo."
+        }
+      ],
+      "expected_result": "Sau click timeline, phím → và ← vẫn bước frame theo cơ chế toàn ứng dụng: frame đổi đúng một bước mỗi lần nhấn, marker và ảnh cập nhật theo frame mới, slice không đổi.",
+      "source_refs": [
+        "§AI01BANG.3.1-p4"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-024-02",
+      "title": "Timeline không nhận focus bàn phím riêng",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-024"
+      ],
+      "covers": [
+        "BR-AI01BANG-TIMELINE-024-1"
+      ],
+      "type": "happy",
+      "priority": "medium",
+      "technique": "Error guessing (kiểm tra không có tiêu điểm riêng cho timeline)",
+      "preconditions": [
+        "Người dùng (annotator) đã mở AI-01 PN, tab Feedback; well có ít nhất 3 frame.",
+        "Chưa chọn component / label, chưa có shape dở."
+      ],
+      "test_data": [
+        "Frame đang xem: 46:11",
+        "Thao tác: click timeline, nhấn Tab hai lần"
+      ],
+      "steps": [
+        {
+          "action": "Click một điểm trên timeline trong phạm vi hợp lệ.",
+          "expected": "Timeline không hiển thị khung focus bàn phím riêng (không có viền focus trên timeline)."
+        },
+        {
+          "action": "Nhấn Tab hai lần, quan sát vùng timeline.",
+          "expected": "[CẦN XÁC NHẬN] Spec chỉ nêu timeline không có focus bàn phím riêng, không nêu thứ tự Tab tới các vùng khác; cần xác nhận hành vi Tab cụ thể. Trong mọi trường hợp timeline không nhận phím (không đổi frame do phím Tab)."
+        },
+        {
+          "action": "Nhấn phím → sau khi Tab.",
+          "expected": "[CẦN XÁC NHẬN] Spec không nêu trạng thái focus sau Tab; cần xác nhận → có bước frame toàn ứng dụng ở trạng thái này hay không."
+        }
+      ],
+      "expected_result": "Timeline không có focus bàn phím riêng: không có khung focus trên timeline sau khi click, phím Tab không biến timeline thành điểm nhận phím. [CẦN XÁC NHẬN] Thứ tự Tab và tác động của → sau Tab.",
+      "source_refs": [
+        "§AI01BANG.3.1-p4"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-024-03",
+      "title": "Click vùng mờ trước frame đầu rồi nhấn ← ở frame đầu",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-024"
+      ],
+      "covers": [
+        "BR-AI01BANG-TIMELINE-024-1"
+      ],
+      "type": "negative",
+      "priority": "low",
+      "technique": "Error guessing (thao tác click ngoài phạm vi hợp lệ rồi bước frame)",
+      "preconditions": [
+        "Người dùng (annotator) đã mở AI-01 PN; well có frame đầu tiên và frame cuối cùng.",
+        "Đang xem frame đầu tiên của well."
+      ],
+      "test_data": [
+        "Frame đang xem: frame đầu tiên của well (vùng mờ nằm trước frame đầu trên timeline)",
+        "Thao tác: click vùng mờ trước frame đầu, nhấn phím ←"
+      ],
+      "steps": [
+        {
+          "action": "Click vào vùng mờ trước frame đầu trên timeline.",
+          "expected": "Click bị bỏ qua; frame đang xem không đổi, marker vẫn ở frame đầu."
+        },
+        {
+          "action": "Nhấn phím ← một lần.",
+          "expected": "[CẦN XÁC NHẬN] Spec không nêu kết quả của ← khi đang ở frame đầu tiên; cần xác nhận frame không lùi ra ngoài phạm vi các frame của well."
+        }
+      ],
+      "expected_result": "Click vào vùng mờ bị bỏ qua, frame không đổi. [CẦN XÁC NHẬN] Kết quả cụ thể của phím ← khi đang ở frame đầu tiên.",
+      "source_refs": [
+        "§AI01BANG.3.1-p4"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-024-04",
+      "title": "Nhấn ←/→ khi con trỏ đang ở ô Memo",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-024"
+      ],
+      "covers": [
+        "BR-AI01BANG-TIMELINE-024-1"
+      ],
+      "type": "negative",
+      "priority": "medium",
+      "technique": "Error guessing (phím ←/→ xung đột với ô nhập chữ)",
+      "preconditions": [
+        "Người dùng (annotator) đã mở AI-01 PN; well có ít nhất 3 frame; đang xem frame 46:11.",
+        "Con trỏ đang đặt trong ô Memo (panel trái)."
+      ],
+      "test_data": [
+        "Ô Memo đang có chữ 'abc' với con trỏ sau chữ 'c'",
+        "Thao tác: nhấn phím ← rồi → trong ô Memo"
+      ],
+      "steps": [
+        {
+          "action": "Nhấn phím ← trong ô Memo.",
+          "expected": "[CẦN XÁC NHẬN] Spec không nêu ←/→ có bước frame khi đang nhập trong ô Memo hay không; cần xác nhận. Ô Memo vẫn di chuyển con trỏ như bình thường (không bị mất chữ)."
+        },
+        {
+          "action": "Nhấn phím → trong ô Memo.",
+          "expected": "[CẦN XÁC NHẬN] Cần xác nhận frame có đổi hay không khi con trỏ ở ô Memo."
+        }
+      ],
+      "expected_result": "[CẦN XÁC NHẬN] Hành vi của ←/→ khi con trỏ đang ở ô Memo (có bước frame hay chỉ di chuyển con trỏ chữ). Nội dung chữ trong Memo không bị mất.",
+      "source_refs": [
+        "§AI01BANG.3.1-p4"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-024-05",
+      "title": "Annotator bước frame bằng ←/→ sau khi click timeline",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-024"
+      ],
+      "covers": [
+        "BR-AI01BANG-TIMELINE-024-1",
+        "AC-AI01BANG-TIMELINE-024-1"
+      ],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Phân quyền (vai trò Người dùng (annotator) được phép bước frame bằng phím)",
+      "preconditions": [
+        "Người dùng đăng nhập với vai trò Người dùng (annotator); đã mở AI-01 PN, tab Feedback.",
+        "Well có ít nhất 3 frame; đang xem frame 46:11."
+      ],
+      "test_data": [
+        "Vai trò: Người dùng (annotator) - vai trò duy nhất trong ma trận vai trò của requirement",
+        "Thao tác: click timeline, nhấn → rồi ←"
+      ],
+      "steps": [
+        {
+          "action": "Click timeline trong phạm vi hợp lệ, sau đó nhấn phím →.",
+          "expected": "Frame chuyển sang frame kế tiếp; marker và ảnh cập nhật theo frame mới."
+        },
+        {
+          "action": "Nhấn phím ←.",
+          "expected": "Frame lùi về frame trước đó; marker và ảnh cập nhật theo."
+        }
+      ],
+      "expected_result": "Người dùng (annotator) bước frame bằng ←/→ sau khi click timeline; hành động này được phép, marker và ảnh cập nhật đúng frame mới.",
+      "source_refs": [
+        "§AI01BANG.3.1-p4"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-024-06",
+      "title": "Nhấn ←/→ khi đang kéo marker timeline",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-024",
+        "REQ-AI01BANG-TIMELINE-013"
+      ],
+      "covers": [
+        "BR-AI01BANG-TIMELINE-024-1"
+      ],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "State transition (thao tác phím trong lúc đang kéo, trạng thái drag)",
+      "preconditions": [
+        "Người dùng (annotator) đã mở AI-01 PN; well có ít nhất 3 frame; đang xem frame 46:11.",
+        "Không có shape dở, không ở edit mode."
+      ],
+      "test_data": [
+        "Marker đang ở 46:11; kéo marker sang phải tới frame 48:00 (giữ chuột, chưa thả)",
+        "Thao tác: giữ chuột trên marker, nhấn phím → trong lúc kéo"
+      ],
+      "steps": [
+        {
+          "action": "Nhấn giữ chuột trên marker và kéo sang phải tới frame gần 48:00, giữ chưa thả.",
+          "expected": "Marker theo con trỏ, tooltip 'HH:MM · Frame n/N' hiển thị theo frame đã snap."
+        },
+        {
+          "action": "Trong lúc vẫn giữ chuột, nhấn phím →.",
+          "expected": "Marker không bị kéo nhảy theo phím; drag vẫn thắng cho tới khi thả chuột (marker vẫn ở frame đã snap theo con trỏ)."
+        },
+        {
+          "action": "Thả chuột.",
+          "expected": "Marker dừng ở frame đã snap khi thả chuột; frame đang xem khớp với marker."
+        }
+      ],
+      "expected_result": "Khi đang kéo marker, phím → không làm marker nhảy khỏi vị trí đang kéo; sau khi thả chuột, marker và frame đang xem ở frame đã snap theo con trỏ.",
+      "source_refs": [
+        "§AI01BANG.3.1-p4"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-024-07",
+      "title": "Nhấn ←/→ sau click timeline khi đang có shape dở",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-024"
+      ],
+      "covers": [
+        "BR-AI01BANG-TIMELINE-024-1"
+      ],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "State transition (trạng thái shape dở khi chuyển frame)",
+      "preconditions": [
+        "Người dùng (annotator) đã mở AI-01 PN; chọn Key Point + PN; well có ít nhất 3 frame; đang xem frame 46:11 slice 51/101.",
+        "Đã click 2 đỉnh trên ảnh ở frame 46:11 (shape chưa đóng)."
+      ],
+      "test_data": [
+        "Frame đang xem: 46:11 (slice 51/101) với 2 đỉnh dở",
+        "Thao tác: click timeline gần frame kế tiếp, nhấn ←"
+      ],
+      "steps": [
+        {
+          "action": "Click timeline trong phạm vi hợp lệ tới frame kế tiếp.",
+          "expected": "Frame đổi sang frame kế tiếp; shape dở ở frame 46:11 không được vẽ tiếp trên frame mới."
+        },
+        {
+          "action": "Nhấn phím ← để quay về frame 46:11.",
+          "expected": "Frame quay về 46:11; shape dở (2 đỉnh) quay lại đúng frame của nó; ← vẫn bước frame toàn ứng dụng."
+        }
+      ],
+      "expected_result": "Sau click timeline, phím ← bước frame toàn ứng dụng; khi quay về frame 46:11 shape dở vẫn còn đúng 2 đỉnh và không bị hủy do chuyển frame.",
+      "source_refs": [
+        "§AI01BANG.3.1-p4"
+      ]
+    }
+  ],
+  "not_applicable": [
+    {
+      "type": "boundary",
+      "reason": "BR-AI01BANG-TIMELINE-024-1 và AC-AI01BANG-TIMELINE-024-1 không nêu giới hạn số, độ dài hay thời gian nào, nên không có giá trị biên để phân tích. Giới hạn phạm vi frame đầu / cuối của timeline thuộc quy tắc khác của spec (§AI01BANG.3.1-p4, Valid range), không nằm trong BR đang xử lý."
+    }
+  ]
+}

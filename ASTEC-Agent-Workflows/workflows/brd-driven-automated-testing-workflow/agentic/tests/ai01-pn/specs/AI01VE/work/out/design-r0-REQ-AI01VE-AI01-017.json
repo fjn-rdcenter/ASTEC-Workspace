@@ -1,0 +1,280 @@
+{
+  "req_id": "REQ-AI01VE-AI01-017",
+  "test_cases": [
+    {
+      "id": "TC-AI01VE-AI01-017-01",
+      "title": "Ctrl+C một region rồi Ctrl+V: bản sao có hình và nhãn của nguồn, ID mới",
+      "req_ids": ["REQ-AI01VE-AI01-017", "REQ-AI01VE-AI01-018"],
+      "covers": ["BR-AI01VE-AI01-017-1", "AC-AI01VE-AI01-017-1"],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Error guessing (kiểm nội dung clipboard qua thao tác dán)",
+      "preconditions": [
+        "Đang ở module AI-01, dish và well đã mở, frame 10:00, slice 30.",
+        "Frame + slice có region A: Polygon 4 đỉnh, nhãn PN, Source = Manual, không chồng region khác."
+      ],
+      "test_data": [
+        "Region A: Polygon 4 đỉnh, nhãn PN, Source = Manual, ID hiện có (ví dụ #1).",
+        "Frame 10:00, slice 30 (cùng frame + slice với A)."
+      ],
+      "steps": [
+        {
+          "action": "Click hàng A trong bảng để chọn region A.",
+          "expected": "Region A được chọn (viền trắng, hàng tô sáng)."
+        },
+        {
+          "action": "Nhấn Ctrl+C.",
+          "expected": ""
+        },
+        {
+          "action": "Nhấn Ctrl+V trên cùng frame 10:00, slice 30.",
+          "expected": "Một region mới được tạo có hình (đỉnh) tương ứng A lệch +10 px theo x và y, nhãn PN; ID khác ID của A; thuộc tính được sao chép: [CẦN XÁC NHẬN] danh sách thuộc tính cụ thể (spec không nêu)."
+        }
+      ],
+      "expected_result": "Sau Ctrl+C rồi Ctrl+V, region dán có hình và nhãn PN tương ứng region A (lệch +10 px theo x và y theo REQ-AI01VE-AI01-018), có ID mới khác ID của A; ID của A không được sao chép; thuộc tính sao chép: [CẦN XÁC NHẬN] danh sách thuộc tính cụ thể.",
+      "source_refs": ["§AI01VE.5.4-p1"]
+    },
+    {
+      "id": "TC-AI01VE-AI01-017-02",
+      "title": "Ctrl+C không làm thay đổi region nguồn",
+      "req_ids": ["REQ-AI01VE-AI01-017"],
+      "covers": ["BR-AI01VE-AI01-017-3", "AC-AI01VE-AI01-017-1"],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Error guessing (so sánh trạng thái trước và sau thao tác)",
+      "preconditions": [
+        "Đang ở module AI-01, frame 10:00, slice 30.",
+        "Frame + slice có region A: Polygon 4 đỉnh, nhãn PN, Source = Manual, đang được chọn."
+      ],
+      "test_data": [
+        "Region A: Polygon 4 đỉnh, nhãn PN, Source = Manual, hiện (không ẩn); tọa độ các đỉnh ghi lại trước thao tác."
+      ],
+      "steps": [
+        {
+          "action": "Ghi lại hình (tọa độ các đỉnh), nhãn, Source, trạng thái ẩn/hiện của A và hàng A trong bảng.",
+          "expected": "Ghi nhận được trạng thái ban đầu của A."
+        },
+        {
+          "action": "Nhấn Ctrl+C.",
+          "expected": "A vẫn được chọn."
+        },
+        {
+          "action": "So sánh lại A và hàng A trong bảng với bước 1.",
+          "expected": "Hình, nhãn, Source, ID, trạng thái ẩn/hiện và hàng bảng của A giống hệt bước 1."
+        }
+      ],
+      "expected_result": "Sau Ctrl+C, region A (hình, nhãn, Source, ID, trạng thái ẩn/hiện, hàng bảng) không đổi so với trước thao tác; A vẫn được chọn.",
+      "source_refs": ["§AI01VE.5.4-p1"]
+    },
+    {
+      "id": "TC-AI01VE-AI01-017-03",
+      "title": "Clipboard giữ đúng một polygon: copy region B sau region A thì chỉ còn B",
+      "req_ids": ["REQ-AI01VE-AI01-017", "REQ-AI01VE-AI01-018"],
+      "covers": ["BR-AI01VE-AI01-017-2", "AC-AI01VE-AI01-017-2"],
+      "type": "boundary",
+      "priority": "medium",
+      "technique": "BVA (số polygon trong clipboard của module: 0, 1, rồi vẫn 1 sau khi copy lần 2)",
+      "preconditions": [
+        "Đang ở module AI-01, frame 10:00, slice 30.",
+        "Frame + slice có hai region không chồng nhau: A (Polygon 4 đỉnh, nhãn PN) và B (Polygon 3 đỉnh, nhãn PN, hình khác A), đều Source = Manual."
+      ],
+      "test_data": [
+        "Region A: Polygon 4 đỉnh, nhãn PN.",
+        "Region B: Polygon 3 đỉnh ở vị trí khác A, nhãn PN."
+      ],
+      "steps": [
+        {
+          "action": "Chọn A, nhấn Ctrl+C.",
+          "expected": "Clipboard AI-01 có 1 polygon (A)."
+        },
+        {
+          "action": "Chọn B, nhấn Ctrl+C.",
+          "expected": "Clipboard AI-01 còn đúng 1 polygon (B), A không còn trong clipboard."
+        },
+        {
+          "action": "Nhấn Ctrl+V trên cùng frame + slice.",
+          "expected": "Chỉ một region mới được tạo, có hình của B (lệch +10 px theo REQ-AI01VE-AI01-018), không có hình của A."
+        }
+      ],
+      "expected_result": "Sau khi copy A rồi copy B, clipboard chỉ còn polygon B; Ctrl+V chỉ tạo một region có hình của B, không có hình của A.",
+      "source_refs": ["§AI01VE.5.4-p1"]
+    },
+    {
+      "id": "TC-AI01VE-AI01-017-04",
+      "title": "Ctrl+C khi chưa chọn region nào: không làm gì, không thông báo",
+      "req_ids": ["REQ-AI01VE-AI01-017"],
+      "covers": ["BR-AI01VE-AI01-017-4", "AC-AI01VE-AI01-017-3"],
+      "type": "negative",
+      "priority": "medium",
+      "technique": "Error guessing (thao tác không có đối tượng chọn)",
+      "preconditions": [
+        "Đang ở module AI-01, vừa mở module, chưa copy lần nào trong phiên.",
+        "Frame 10:00 có region A (Polygon, nhãn PN) nhưng không được chọn."
+      ],
+      "test_data": [
+        "Region A không được chọn (click vùng trống trên ảnh để bỏ chọn)."
+      ],
+      "steps": [
+        {
+          "action": "Click vùng trống trên ảnh để bỏ chọn mọi region.",
+          "expected": "Không region nào được chọn."
+        },
+        {
+          "action": "Nhấn Ctrl+C.",
+          "expected": "Không có thông báo, toast hay hint nào xuất hiện."
+        },
+        {
+          "action": "Quan sát ảnh, bảng và timeline.",
+          "expected": "Ảnh, bảng (gồm A) và timeline không thay đổi."
+        }
+      ],
+      "expected_result": "Ctrl+C khi không có region được chọn không hiện thông báo nào (im lặng), không thay đổi ảnh, bảng hay timeline.",
+      "source_refs": ["§AI01VE.5.4-p1"]
+    },
+    {
+      "id": "TC-AI01VE-AI01-017-05",
+      "title": "Người dùng sao chép region do AI sinh (Auto): được phép, nguồn vẫn Auto",
+      "req_ids": ["REQ-AI01VE-AI01-017"],
+      "covers": ["BR-AI01VE-AI01-017-1", "BR-AI01VE-AI01-017-3", "AC-AI01VE-AI01-017-1"],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Phân quyền (vai trò Người dùng được phép; nguồn do vai trò AI sinh)",
+      "preconditions": [
+        "Đang ở module AI-01 với vai trò Người dùng (annotator).",
+        "Frame 10:00, slice 30 có region Auto R do AI sinh: Polygon, nhãn PN, Source = Auto, chưa được sửa."
+      ],
+      "test_data": [
+        "Region R: Source = Auto, nhãn PN, Polygon 4 đỉnh, tại 10:00 slice 30."
+      ],
+      "steps": [
+        {
+          "action": "Click hàng R trong bảng để chọn R, rồi nhấn Ctrl+C.",
+          "expected": "R vẫn được chọn."
+        },
+        {
+          "action": "Kiểm tra hàng R trong bảng và region R trên ảnh.",
+          "expected": "R vẫn có Source = Auto, không chuyển sang Manual; hình, nhãn và ID của R không đổi."
+        }
+      ],
+      "expected_result": "Người dùng sao chép được region Auto (thao tác được phép); sau Ctrl+C, region nguồn R vẫn Source = Auto và không đổi hình, nhãn, ID.",
+      "source_refs": ["§AI01VE.5.4-p1"]
+    },
+    {
+      "id": "TC-AI01VE-AI01-017-06",
+      "title": "Vai trò AI (nguồn Auto): không có quyền sao chép do AI thực hiện",
+      "req_ids": ["REQ-AI01VE-AI01-017"],
+      "covers": [],
+      "type": "authorization",
+      "priority": "low",
+      "technique": "Phân quyền (vai trò AI chỉ có quyền sinh region Auto)",
+      "preconditions": [
+        "Module AI-01 có region Auto do AI sinh trên frame 10:00.",
+        "Ma trận vai trò: vai trò AI chỉ được Sinh region có Source = Auto; không có hành động sao chép trong danh sách được phép."
+      ],
+      "test_data": [
+        "Region Auto do AI sinh tại 10:00 slice 30."
+      ],
+      "steps": [
+        {
+          "action": "Quan sát các thao tác AI thực hiện trên module: sinh region Auto trên frame 10:00.",
+          "expected": "AI sinh region Auto; không có thao tác sao chép do AI thực hiện."
+        },
+        {
+          "action": "Xác nhận vai trò AI có bị chặn thao tác sao chép hay không.",
+          "expected": "[CẦN XÁC NHẬN] Spec không nêu AI có bị chặn thao tác sao chép hay không (denied_actions của vai trò AI rỗng)."
+        }
+      ],
+      "expected_result": "AI chỉ sinh region Auto; không có thao tác sao chép do AI thực hiện. [CẦN XÁC NHẬN] Spec chưa nêu rõ AI có bị chặn sao chép hay không.",
+      "source_refs": ["§AI01VE.5.4-p1"]
+    },
+    {
+      "id": "TC-AI01VE-AI01-017-07",
+      "title": "Clipboard theo từng module: copy ở AI-02 không ghi đè polygon đã copy ở AI-01",
+      "req_ids": ["REQ-AI01VE-AI01-017", "REQ-AI01VE-AI01-018"],
+      "covers": ["BR-AI01VE-AI01-017-2"],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "State transition (chuyển module giữa hai lần copy)",
+      "preconditions": [
+        "Đang ở module AI-01, frame 10:00 slice 30, có region A (Polygon, nhãn PN) và đã copy A.",
+        "Module AI-02 (microPN) có region C (Polygon, nhãn microPN) cùng dish và well."
+      ],
+      "test_data": [
+        "Region A: Polygon 4 đỉnh, nhãn PN (đã copy ở AI-01).",
+        "Region C: Polygon 3 đỉnh, nhãn microPN, ở AI-02."
+      ],
+      "steps": [
+        {
+          "action": "Chuyển sang AI-02, chọn C, nhấn Ctrl+C.",
+          "expected": "C vẫn được chọn ở AI-02."
+        },
+        {
+          "action": "Chuyển lại AI-01, nhấn Ctrl+V trên frame 10:00 slice 30.",
+          "expected": "Region dán có hình của A (nhãn PN), không có hình của C."
+        }
+      ],
+      "expected_result": "Mỗi module giữ một polygon riêng: copy C ở AI-02 không thay thế polygon A đã copy ở AI-01; Ctrl+V ở AI-01 dán polygon A.",
+      "source_refs": ["§AI01VE.5.4-p1"]
+    },
+    {
+      "id": "TC-AI01VE-AI01-017-08",
+      "title": "Xóa region nguồn sau khi copy: clipboard vẫn giữ polygon",
+      "req_ids": ["REQ-AI01VE-AI01-017"],
+      "covers": ["BR-AI01VE-AI01-017-1", "AC-AI01VE-AI01-017-1"],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "State transition (region nguồn bị xóa khi clipboard đang giữ)",
+      "preconditions": [
+        "Đang ở module AI-01, frame 10:00 slice 30, có region A (Polygon 4 đỉnh, nhãn PN, Source = Manual)."
+      ],
+      "test_data": [
+        "Region A: Polygon 4 đỉnh, nhãn PN."
+      ],
+      "steps": [
+        {
+          "action": "Chọn A, nhấn Ctrl+C.",
+          "expected": ""
+        },
+        {
+          "action": "Xóa A bằng phím Delete.",
+          "expected": "A bị xóa khỏi ảnh và bảng."
+        },
+        {
+          "action": "Nhấn Ctrl+V trên cùng frame 10:00 slice 30.",
+          "expected": "[CẦN XÁC NHẬN] Spec không nêu clipboard có còn polygon sau khi region nguồn bị xóa; ghi nhận kết quả thực tế (có region dán hay không)."
+        }
+      ],
+      "expected_result": "[CẦN XÁC NHẬN] Spec không nêu clipboard có còn giữ polygon A sau khi A bị xóa. Ghi nhận hành vi thực tế để QA lead xác nhận.",
+      "source_refs": ["§AI01VE.5.4-p1"]
+    },
+    {
+      "id": "TC-AI01VE-AI01-017-09",
+      "title": "Ctrl+C khi đang vẽ shape dở: hành vi chưa được spec nêu",
+      "req_ids": ["REQ-AI01VE-AI01-017"],
+      "covers": [],
+      "type": "exception",
+      "priority": "low",
+      "technique": "Error guessing (thao tác đồng thời với trạng thái vẽ dở)",
+      "preconditions": [
+        "Đang ở module AI-01, đã chọn Key Point + PN.",
+        "Frame 10:00 có region A (Polygon, nhãn PN) đã hoàn tất; đang vẽ Key Point dở với 2 đỉnh (chưa đóng)."
+      ],
+      "test_data": [
+        "Shape Key Point dở 2 đỉnh, chưa đóng."
+      ],
+      "steps": [
+        {
+          "action": "Nhấn Ctrl+C khi shape Key Point đang dở (2 đỉnh, chưa đóng).",
+          "expected": "[CẦN XÁC NHẬN] Spec không nêu Ctrl+C có được xử lý khi đang vẽ shape dở hay không và kết quả là gì; ghi nhận hành vi thực tế."
+        },
+        {
+          "action": "Nhấn Ctrl+V trên frame 10:00.",
+          "expected": "[CẦN XÁC NHẬN] Clipboard được cập nhật theo kết quả bước 1 hay không; ghi nhận hành vi thực tế."
+        }
+      ],
+      "expected_result": "[CẦN XÁC NHẬN] Spec chưa nêu hành vi Ctrl+C khi đang vẽ shape dở. Không suy đoán kết quả; ghi nhận hành vi thực tế để QA lead xác nhận.",
+      "source_refs": ["§AI01VE.5.4-p1"]
+    }
+  ],
+  "not_applicable": []
+}

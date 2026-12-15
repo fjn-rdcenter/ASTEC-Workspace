@@ -1,0 +1,465 @@
+{
+  "req_id": "REQ-AI01EVAL-FBFILE-004",
+  "test_cases": [
+    {
+      "id": "TC-AI01EVAL-FBFILE-004-01",
+      "title": "Ghi file: key giữ đúng thứ tự file mẫu, không sắp xếp theo bảng chữ cái",
+      "req_ids": ["REQ-AI01EVAL-FBFILE-004"],
+      "covers": ["BR-AI01EVAL-FBFILE-004-1", "AC-AI01EVAL-FBFILE-004-1"],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Error guessing trên định dạng đầu ra (so với file mẫu)",
+      "preconditions": [
+        "Thư mục dish D:\\data astec\\result\\20200414155606\\DISH5 tồn tại, TL3, đã đặt StartTime và InsemiTime.",
+        "Well 01, module AI-01 đang mở, PC hiện tại giữ khóa well.",
+        "Chưa có file 01-ai01-fb.json trong thư mục feedback/."
+      ],
+      "test_data": [
+        "1 region Polygon nhãn PN, 4 đỉnh, frame time 0021530, slice 0, Source Manual."
+      ],
+      "steps": [
+        {
+          "action": "Vẽ region PN trên frame 0021530, chờ autosave (khoảng 1 giây).",
+          "expected": "Xuất hiện file feedback\\01-ai01-fb.json trong thư mục DISH5."
+        },
+        {
+          "action": "Mở 01-ai01-fb.json bằng trình soạn thảo văn bản và đọc thứ tự key.",
+          "expected": "Thứ tự key cấp cao nhất theo file mẫu: aiModuleType trước updatedAt, updatedAt trước image_size, image_size trước number_of_pns; trong mỗi phần tử của annotations[] theo thứ tự time, shot_time, slice, source, type, polygonlabels, points (theo bảng §14.4 và sample-ai01-fb.json)."
+        },
+        {
+          "action": "So sánh với thứ tự key của sample-ai01-fb.json.",
+          "expected": "Thứ tự trùng hoàn toàn với file mẫu; key không bị sắp xếp theo bảng chữ cái (khác với QJsonObject)."
+        }
+      ],
+      "expected_result": "File 01-ai01-fb.json có thứ tự key trùng file mẫu sample-ai01-fb.json (aiModuleType → updatedAt → image_size → number_of_pns; trong annotations[]: time → shot_time → slice → source → type → polygonlabels → points), không sắp xếp theo bảng chữ cái.",
+      "source_refs": ["§AI01EVAL.14.4-p1"]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-004-02",
+      "title": "Ghi file: thụt lề 4 dấu cách và xuống dòng LF",
+      "req_ids": ["REQ-AI01EVAL-FBFILE-004"],
+      "covers": ["BR-AI01EVAL-FBFILE-004-2", "AC-AI01EVAL-FBFILE-004-1"],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Kiểm tra định dạng byte (inspection)",
+      "preconditions": [
+        "File 01-ai01-fb.json đã được ghi bởi TC-AI01EVAL-FBFILE-004-01 (dish DISH5, well 01, AI-01)."
+      ],
+      "test_data": [
+        "File: D:\\data astec\\result\\20200414155606\\DISH5\\feedback\\01-ai01-fb.json"
+      ],
+      "steps": [
+        {
+          "action": "Mở file bằng trình soạn thảo có hiển thị ký tự ẩn (tab, khoảng trắng, ký tự xuống dòng).",
+          "expected": "Mỗi cấp thụt lề là đúng 4 dấu cách; không có ký tự tab trong file."
+        },
+        {
+          "action": "Kiểm tra ký tự kết thúc dòng.",
+          "expected": "Mỗi dòng kết thúc bằng LF (không có CR trước LF, không có CRLF)."
+        }
+      ],
+      "expected_result": "Mọi cấp thụt lề là 4 dấu cách, không có tab; mọi dòng kết thúc bằng LF, không có CRLF.",
+      "source_refs": ["§AI01EVAL.14.4-p1"]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-004-03",
+      "title": "Ghi file: UTF-8 không BOM",
+      "req_ids": ["REQ-AI01EVAL-FBFILE-004"],
+      "covers": ["BR-AI01EVAL-FBFILE-004-2", "AC-AI01EVAL-FBFILE-004-1"],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Kiểm tra byte đầu file (hex)",
+      "preconditions": [
+        "File 01-ai01-fb.json đã được ghi bởi TC-AI01EVAL-FBFILE-004-01."
+      ],
+      "test_data": [
+        "File: D:\\data astec\\result\\20200414155606\\DISH5\\feedback\\01-ai01-fb.json"
+      ],
+      "steps": [
+        {
+          "action": "Xem 3 byte đầu của file ở chế độ hex (ví dụ PowerShell: Format-Hex -Count 3).",
+          "expected": "3 byte đầu không phải EF BB BF (không có BOM); byte đầu tiên là ký tự '{'."
+        },
+        {
+          "action": "Mở file với bộ mã UTF-8 và kiểm tra không báo lỗi giải mã.",
+          "expected": "File đọc được ở mã UTF-8 không lỗi ký tự."
+        }
+      ],
+      "expected_result": "File không có BOM (3 byte đầu không phải EF BB BF), là UTF-8 hợp lệ.",
+      "source_refs": ["§AI01EVAL.14.4-p1"]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-004-04",
+      "title": "Ghi tọa độ luôn có dấu thập phân",
+      "req_ids": ["REQ-AI01EVAL-FBFILE-004"],
+      "covers": ["BR-AI01EVAL-FBFILE-004-3"],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Error guessing trên kiểu số (số nguyên dễ bị ghi thành int)",
+      "preconditions": [
+        "Ảnh gốc TL4 2048 × 2048; region Polygon nhãn PN có đỉnh đầu tại tọa độ gốc (498, 300) sau khi quy đổi từ hiển thị về ảnh gốc.",
+        "Well 01, AI-01, PC giữ khóa well."
+      ],
+      "test_data": [
+        "Đỉnh 1: (498, 300); đỉnh 2: (520, 300); đỉnh 3: (520, 330); đỉnh 4: (498, 330)"
+      ],
+      "steps": [
+        {
+          "action": "Vẽ region với các đỉnh trên, chờ autosave.",
+          "expected": "Autosave ghi 01-ai01-fb.json."
+        },
+        {
+          "action": "Đọc mục points của region trong file.",
+          "expected": "Tọa độ x = 498 được ghi là 498.0; tọa độ y = 300 được ghi là 300.0 (có dấu thập phân, không ghi 498 hay 300)."
+        }
+      ],
+      "expected_result": "Mọi tọa độ trong points có dấu thập phân: 498 ghi thành 498.0, 300 ghi thành 300.0.",
+      "source_refs": ["§AI01EVAL.14.4-p1"]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-004-05",
+      "title": "Ghi lần 2: .bak chứa nội dung của file lần 1",
+      "req_ids": ["REQ-AI01EVAL-FBFILE-004"],
+      "covers": ["BR-AI01EVAL-FBFILE-004-5", "AC-AI01EVAL-FBFILE-004-2"],
+      "type": "happy",
+      "priority": "high",
+      "technique": "State transition (ghi lần 1 → ghi lần 2)",
+      "preconditions": [
+        "Well 01, AI-01, PC giữ khóa well; chưa có 01-ai01-fb.json.bak."
+      ],
+      "test_data": [
+        "Lần 1: 1 region PN, 4 đỉnh (498, 300), (520, 300), (520, 330), (498, 330), frame 0021530.",
+        "Lần 2: thêm 1 region PN thứ hai, frame 0021530, slice 1."
+      ],
+      "steps": [
+        {
+          "action": "Vẽ region lần 1, chờ autosave; ghi lại nội dung file 01-ai01-fb.json (v1).",
+          "expected": "Autosave ghi 01-ai01-fb.json. [CẦN XÁC NHẬN] spec không nêu có tạo file .bak khi chưa có bản cũ hay không."
+        },
+        {
+          "action": "Vẽ thêm region lần 2, chờ autosave.",
+          "expected": "Autosave ghi lại 01-ai01-fb.json (v2) và tạo 01-ai01-fb.json.bak trong thư mục feedback/."
+        },
+        {
+          "action": "So sánh nội dung 01-ai01-fb.json.bak với v1 đã ghi lại ở bước 1.",
+          "expected": "01-ai01-fb.json.bak có nội dung giống hệt v1 (byte khớp); 01-ai01-fb.json có nội dung v2 (có 2 region)."
+        }
+      ],
+      "expected_result": "Sau ghi lần 2, 01-ai01-fb.json.bak chứa đúng nội dung của file lần 1; 01-ai01-fb.json chứa nội dung lần 2.",
+      "source_refs": ["§AI01EVAL.14.4-p1"]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-004-06",
+      "title": "BVA số thế hệ .bak: chỉ giữ một thế hệ sau 3 lần ghi",
+      "req_ids": ["REQ-AI01EVAL-FBFILE-004"],
+      "covers": ["BR-AI01EVAL-FBFILE-004-5", "AC-AI01EVAL-FBFILE-004-2"],
+      "type": "boundary",
+      "priority": "high",
+      "technique": "BVA trên số thế hệ sao lưu (1, 2, 3 lần ghi; giới hạn 1 thế hệ)",
+      "preconditions": [
+        "Well 01, AI-01, PC giữ khóa well; chưa có file 01-ai01-fb.json và .bak trong feedback/."
+      ],
+      "test_data": [
+        "v1: 1 region PN; v2: 2 region PN; v3: 1 region PN (xóa region thứ nhất so với v2)."
+      ],
+      "steps": [
+        {
+          "action": "Tạo v1 và ghi (lần ghi 1). Lưu nội dung v1.",
+          "expected": "01-ai01-fb.json có v1. [CẦN XÁC NHẬN] chưa có bản cũ nên .bak chưa có nội dung v1."
+        },
+        {
+          "action": "Tạo v2 và ghi (lần ghi 2). Lưu nội dung v2.",
+          "expected": "01-ai01-fb.json.bak có nội dung v1; 01-ai01-fb.json có nội dung v2."
+        },
+        {
+          "action": "Tạo v3 và ghi (lần ghi 3).",
+          "expected": "01-ai01-fb.json.bak có nội dung v2 (không còn v1); 01-ai01-fb.json có nội dung v3."
+        },
+        {
+          "action": "Liệt kê các file trong thư mục feedback/.",
+          "expected": "Chỉ có một file sao lưu 01-ai01-fb.json.bak; không có file bản sao thứ hai (ví dụ .bak.1, .bak.2 hoặc .bak cũ được giữ lại)."
+        }
+      ],
+      "expected_result": "Sau lần ghi thứ 3: 01-ai01-fb.json.bak chứa v2, không chứa v1; chỉ tồn tại một thế hệ .bak.",
+      "source_refs": ["§AI01EVAL.14.4-p1"]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-004-07",
+      "title": "Ghi và đọc lại file khi đường dẫn dish có ký tự tiếng Việt có dấu",
+      "req_ids": ["REQ-AI01EVAL-FBFILE-004"],
+      "covers": ["BR-AI01EVAL-FBFILE-004-6", "AC-AI01EVAL-FBFILE-004-4"],
+      "type": "happy",
+      "priority": "high",
+      "technique": "EP: lớp đường dẫn có ký tự Unicode tiếng Việt",
+      "preconditions": [
+        "Thư mục dish tồn tại: D:\\data astec\\Kết quả thí nghiệm\\20200414155606\\DISH5 (TL3, đã đặt StartTime và InsemiTime).",
+        "Well 01, AI-01, PC giữ khóa well."
+      ],
+      "test_data": [
+        "Đường dẫn chứa 'Kết quả thí nghiệm' (có dấu); 1 region PN, 4 đỉnh (498, 300), (520, 300), (520, 330), (498, 330), frame 0021530."
+      ],
+      "steps": [
+        {
+          "action": "Vẽ region PN, chờ autosave.",
+          "expected": "File D:\\data astec\\Kết quả thí nghiệm\\20200414155606\\DISH5\\feedback\\01-ai01-fb.json được tạo; không có thông báo lỗi 'Not saved'."
+        },
+        {
+          "action": "Chọn well khác rồi quay lại well 01 (mở lại well).",
+          "expected": "File được đọc thành công; region PN đã vẽ hiện lại đúng vị trí trên ảnh và trong bảng Feedback table."
+        }
+      ],
+      "expected_result": "Với đường dẫn có ký tự tiếng Việt có dấu, file được ghi thành công vào đúng thư mục và được đọc lại thành công, region hiện lại đúng.",
+      "source_refs": ["§AI01EVAL.14.4-p1"]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-004-08",
+      "title": "Ghi thành công không để lại file tạm",
+      "req_ids": ["REQ-AI01EVAL-FBFILE-004"],
+      "covers": ["BR-AI01EVAL-FBFILE-004-4"],
+      "type": "happy",
+      "priority": "medium",
+      "technique": "Error guessing trên cơ chế file tạm + rename",
+      "preconditions": [
+        "Well 01, AI-01, PC giữ khóa well; đã có 01-ai01-fb.json."
+      ],
+      "test_data": [
+        "1 region PN mới, frame 0021530."
+      ],
+      "steps": [
+        {
+          "action": "Vẽ thêm 1 region, chờ autosave xong.",
+          "expected": "Không có thông báo lỗi; file 01-ai01-fb.json có nội dung mới."
+        },
+        {
+          "action": "Liệt kê thư mục feedback/ ngay sau khi autosave xong.",
+          "expected": "Không còn file tạm nào của lần ghi (không có file dở hoặc file phụ còn sót). [CẦN XÁC NHẬN] tên file tạm theo QSaveFile không được spec nêu."
+        }
+      ],
+      "expected_result": "Sau ghi thành công, 01-ai01-fb.json có nội dung mới và thư mục feedback/ không còn file tạm.",
+      "source_refs": ["§AI01EVAL.14.4-p1"]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-004-09",
+      "title": "Phân quyền: PC giữ khóa well được ghi file khi có thay đổi",
+      "req_ids": ["REQ-AI01EVAL-FBFILE-004"],
+      "covers": ["BR-AI01EVAL-FBFILE-004-4"],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Phân quyền: vai trò Annotator PC giữ khóa (editor) được phép",
+      "preconditions": [
+        "Well 03 đang được PC-LAB1 (user astec) giữ khóa; AI-01; dish DISH5 trong thư mục D:\\data astec\\result\\20200414155606\\DISH5."
+      ],
+      "test_data": [
+        "1 region PN, 4 đỉnh (498, 300), (520, 300), (520, 330), (498, 330), frame 0021530."
+      ],
+      "steps": [
+        {
+          "action": "Trên PC-LAB1 vẽ region PN trên well 03, chờ autosave.",
+          "expected": "Thao tác được chấp nhận; file feedback\\03-ai01-fb.json được ghi."
+        },
+        {
+          "action": "Kiểm tra nội dung 03-ai01-fb.json.",
+          "expected": "File chứa region vừa vẽ, định dạng theo cơ chế ghi an toàn (không có file dở)."
+        }
+      ],
+      "expected_result": "PC giữ khóa well 03 ghi được 03-ai01-fb.json khi có thay đổi.",
+      "source_refs": ["§AI01EVAL.14.4-p1", "§AI01EVAL.14.11-p2"]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-004-10",
+      "title": "Phân quyền: PC chỉ xem không ghi được file, file giữ nguyên",
+      "req_ids": ["REQ-AI01EVAL-FBFILE-004"],
+      "covers": ["BR-AI01EVAL-FBFILE-004-4"],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Phân quyền: vai trò Annotator PC chỉ xem (view only) bị chặn",
+      "preconditions": [
+        "Well 03 đang được PC-LAB2 (user astec) giữ khóa; PC-LAB3 mở well 03 và ở chế độ view only; đã có 03-ai01-fb.json."
+      ],
+      "test_data": [
+        "Thao tác vẽ 1 region PN trên PC-LAB3."
+      ],
+      "steps": [
+        {
+          "action": "Ghi lại thời điểm updatedAt và nội dung 03-ai01-fb.json trước thao tác.",
+          "expected": "Có giá trị ban đầu để so sánh."
+        },
+        {
+          "action": "Trên PC-LAB3 thử vẽ region PN trên well 03.",
+          "expected": "Thao tác bị từ chối với toast 'Well 03 is being edited on PC-LAB2 (user astec) since 10:15 – view only'."
+        },
+        {
+          "action": "So sánh 03-ai01-fb.json với bước 1.",
+          "expected": "File không đổi (nội dung và updatedAt giữ nguyên); không có file mới hoặc file dở trong feedback/."
+        }
+      ],
+      "expected_result": "PC chỉ xem bị chặn khi vẽ, toast nêu PC đang giữ khóa; 03-ai01-fb.json không được ghi lại.",
+      "source_refs": ["§AI01EVAL.14.11-p2", "§AI01EVAL.14.11-p3"]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-004-11",
+      "title": "Phân quyền: PC chỉ xem sau khi Take over được ghi file",
+      "req_ids": ["REQ-AI01EVAL-FBFILE-004"],
+      "covers": ["BR-AI01EVAL-FBFILE-004-4"],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Phân quyền: hành động được phép của view only (Take over) rồi ghi",
+      "preconditions": [
+        "Well 03 đang được PC-LAB2 (user astec) giữ khóa; PC-LAB3 ở chế độ view only; PC-LAB2 không còn thay đổi chưa ghi."
+      ],
+      "test_data": [
+        "Thao tác: Take over well 03 rồi vẽ 1 region PN."
+      ],
+      "steps": [
+        {
+          "action": "Trên PC-LAB3 bấm Take over well 03; ở hộp xác nhận chọn Yes.",
+          "expected": "PC-LAB3 giữ khóa well 03; well hiển thị được chỉnh sửa (toast 'Well 03 is now editable')."
+        },
+        {
+          "action": "Trên PC-LAB3 vẽ 1 region PN trên well 03, chờ autosave.",
+          "expected": "Thao tác được chấp nhận; 03-ai01-fb.json được ghi với region mới."
+        }
+      ],
+      "expected_result": "Sau khi Take over được xác nhận, PC-LAB3 ghi được 03-ai01-fb.json bình thường.",
+      "source_refs": ["§AI01EVAL.14.11-p2", "§AI01EVAL.14.11-p3"]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-004-12",
+      "title": "Dữ liệu đồng thời: mất khóa well, thay đổi chưa ghi bị bỏ, không ghi đè",
+      "req_ids": ["REQ-AI01EVAL-FBFILE-004", "REQ-AI01EVAL-WELLLOCK-002"],
+      "covers": ["BR-AI01EVAL-FBFILE-004-4"],
+      "type": "exception",
+      "priority": "high",
+      "technique": "Error guessing: xung đột ghi giữa hai PC",
+      "preconditions": [
+        "PC-LAB2 đang giữ khóa well 03 và có thay đổi chưa ghi.",
+        "PC-LAB3 đã Take over well 03 (xác nhận Yes) và đã ghi 03-ai01-fb.json."
+      ],
+      "test_data": [
+        "Trên PC-LAB2: 1 region PN mới chưa được ghi."
+      ],
+      "steps": [
+        {
+          "action": "Trên PC-LAB2, thực hiện thay đổi trên well 03 rồi chờ autosave kích hoạt.",
+          "expected": "PC-LAB2 kiểm tra khóa trước khi ghi và phát hiện đã mất khóa."
+        },
+        {
+          "action": "Quan sát thông báo trên PC-LAB2.",
+          "expected": "Toast 'Well 03 was taken over by PC-LAB3 (user astec) – your last changes were not saved'."
+        },
+        {
+          "action": "Kiểm tra 03-ai01-fb.json sau đó.",
+          "expected": "File giữ nội dung do PC-LAB3 ghi; không có nội dung của thay đổi chưa ghi từ PC-LAB2; không có file dở."
+        }
+      ],
+      "expected_result": "Khi PC-LAB2 mất khóa, thay đổi chưa ghi bị bỏ, toast báo rõ, file của PC-LAB3 không bị ghi đè.",
+      "source_refs": ["§AI01EVAL.14.11-p2", "§AI01EVAL.14.11-p3"]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-004-13",
+      "title": "Mô phỏng crash giữa chừng khi ghi: file cũ còn nguyên, không có file dở",
+      "req_ids": ["REQ-AI01EVAL-FBFILE-004"],
+      "covers": ["BR-AI01EVAL-FBFILE-004-4", "AC-AI01EVAL-FBFILE-004-3"],
+      "type": "exception",
+      "priority": "high",
+      "technique": "Error guessing: ngắt đột ngột khi đang ghi (process kill)",
+      "preconditions": [
+        "Well 01 đã có 01-ai01-fb.json v1 (có 1 region PN).",
+        "[CẦN XÁC NHẬN] cách mô phỏng thời điểm ngắt chính xác (spec không nêu)."
+      ],
+      "test_data": [
+        "v2: thêm 1 region PN thứ hai; ngắt tiến trình app (End task) ngay khi autosave bắt đầu ghi."
+      ],
+      "steps": [
+        {
+          "action": "Ghi lại nội dung v1 của 01-ai01-fb.json (hash hoặc bản sao).",
+          "expected": "Có bản gốc để so sánh."
+        },
+        {
+          "action": "Thêm region thứ hai, rồi ngắt tiến trình app ngay khi autosave đang ghi.",
+          "expected": "App bị dừng giữa chừng khi đang ghi."
+        },
+        {
+          "action": "Mở lại app, mở well 01 của dish DISH5.",
+          "expected": "01-ai01-fb.json giữ nguyên nội dung v1 (khớp bản đã ghi lại ở bước 1); trong feedback/ không có file JSON dở, cắt cụt hoặc không đọc được."
+        },
+        {
+          "action": "Quan sát thông báo khi mở well.",
+          "expected": "Không có thông báo 'Feedback file not loaded – AI-01: <reason>' cho well 01."
+        }
+      ],
+      "expected_result": "Sau crash giữa lúc ghi, 01-ai01-fb.json còn nguyên bản v1, không có file dở. [CẦN XÁC NHẬN] thay đổi v2 chưa ghi có được khôi phục sau khởi động lại hay không (spec không nêu).",
+      "source_refs": ["§AI01EVAL.14.4-p1"]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-004-14",
+      "title": "Đầy đĩa khi ghi: file cũ giữ nguyên, không có file dở",
+      "req_ids": ["REQ-AI01EVAL-FBFILE-004", "REQ-AI01EVAL-FBFILE-006"],
+      "covers": ["BR-AI01EVAL-FBFILE-004-4", "AC-AI01EVAL-FBFILE-004-3"],
+      "type": "exception",
+      "priority": "high",
+      "technique": "Error guessing: ổ đĩa hết dung lượng giữa lúc ghi",
+      "preconditions": [
+        "Well 01 đã có 01-ai01-fb.json v1, nằm trên ổ có dung lượng trống nhỏ hơn kích thước file mới (ví dụ ổ USB dung lượng nhỏ được đổ đầy trước).",
+        "[CẦN XÁC NHẬN] cách mô phỏng đầy đĩa chính xác (spec không nêu)."
+      ],
+      "test_data": [
+        "v2: thêm region PN thứ hai làm file lớn hơn dung lượng trống còn lại."
+      ],
+      "steps": [
+        {
+          "action": "Ghi lại nội dung v1 của 01-ai01-fb.json.",
+          "expected": "Có bản gốc để so sánh."
+        },
+        {
+          "action": "Thêm region thứ hai và chờ autosave ghi lỗi do đầy đĩa.",
+          "expected": "Hiện thông báo 'Not saved – AI-01: <system error>' (nội dung lỗi hệ thống theo REQ-AI01EVAL-FBFILE-006)."
+        },
+        {
+          "action": "So sánh 01-ai01-fb.json với bản v1 đã ghi lại; kiểm tra thư mục feedback/.",
+          "expected": "01-ai01-fb.json vẫn đúng nội dung v1; không có file JSON dở hoặc cắt cụt trong feedback/."
+        }
+      ],
+      "expected_result": "Khi đầy đĩa, file cũ v1 giữ nguyên, không có file dở; thông báo 'Not saved – AI-01: <system error>' được hiện.",
+      "source_refs": ["§AI01EVAL.14.4-p1"]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-004-15",
+      "title": "Mất share mạng giữa chừng khi ghi: file cũ giữ nguyên, không có file dở",
+      "req_ids": ["REQ-AI01EVAL-FBFILE-004", "REQ-AI01EVAL-FBFILE-006"],
+      "covers": ["BR-AI01EVAL-FBFILE-004-4", "AC-AI01EVAL-FBFILE-004-3"],
+      "type": "exception",
+      "priority": "high",
+      "technique": "Error guessing: mất kết nối share mạng giữa lúc ghi",
+      "preconditions": [
+        "Dish DISH5 nằm trên network share; well 01 đã có 01-ai01-fb.json v1.",
+        "[CẦN XÁC NHẬN] cách mô phỏng mất share chính xác (spec không nêu)."
+      ],
+      "test_data": [
+        "v2: thêm region PN thứ hai; ngắt kết nối share ngay khi autosave bắt đầu ghi."
+      ],
+      "steps": [
+        {
+          "action": "Ghi lại nội dung v1 của 01-ai01-fb.json (qua share).",
+          "expected": "Có bản gốc để so sánh."
+        },
+        {
+          "action": "Thêm region thứ hai rồi ngắt share mạng khi autosave đang ghi.",
+          "expected": "Autosave thất bại; hiện thông báo 'Not saved – AI-01: <system error>' (theo REQ-AI01EVAL-FBFILE-006)."
+        },
+        {
+          "action": "Khôi phục kết nối share, kiểm tra 01-ai01-fb.json và thư mục feedback/.",
+          "expected": "01-ai01-fb.json vẫn đúng nội dung v1; không có file JSON dở hoặc cắt cụt."
+        }
+      ],
+      "expected_result": "Khi mất share giữa lúc ghi, 01-ai01-fb.json giữ nguyên bản v1, không có file dở.",
+      "source_refs": ["§AI01EVAL.14.4-p1"]
+    }
+  ],
+  "not_applicable": [
+    {
+      "type": "negative",
+      "reason": "REQ-AI01EVAL-FBFILE-004 là cơ chế ghi file an toàn (định dạng, QSaveFile, .bak, đường dẫn non-ASCII), không có đầu vào người dùng nhập trực tiếp. Các đầu vào sai (dữ liệu vi phạm luật schema, lỗi ghi do thư mục chỉ đọc hoặc đầy đĩa) đã được kiểm ở REQ-AI01EVAL-FBFILE-005 và REQ-AI01EVAL-FBFILE-006; riêng lỗi đầy đĩa và mất share mạng đã có case exception TC-AI01EVAL-FBFILE-004-14 và -15."
+    }
+  ]
+}

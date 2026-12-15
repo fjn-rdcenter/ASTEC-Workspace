@@ -1,0 +1,311 @@
+{
+  "req_id": "REQ-AI01BANG-FBTABLE-008",
+  "test_cases": [
+    {
+      "id": "TC-AI01BANG-FBTABLE-008-01",
+      "title": "Hiển thị chuỗi tóm tắt đúng định dạng với bảng 2 Auto và 1 Manual",
+      "req_ids": ["REQ-AI01BANG-FBTABLE-008"],
+      "covers": ["BR-AI01BANG-FBTABLE-008-1", "BR-AI01BANG-FBTABLE-008-2", "AC-AI01BANG-FBTABLE-008-1"],
+      "type": "happy",
+      "priority": "low",
+      "technique": "EP (lớp Auto >= 1 và Manual >= 1), đối chiếu ví dụ trong spec",
+      "preconditions": [
+        "Module AI-01 được chọn",
+        "Well 01 của dish TL3 DISH5 đã có 3 region trên cùng frame 46:11, slice 51/101: region #1 Auto PN, region #2 Auto PN, region #3 Manual PN"
+      ],
+      "test_data": [
+        "Frame 46:11, slice 51/101",
+        "Region #1: Source = Auto, Label = PN",
+        "Region #2: Source = Auto, Label = PN",
+        "Region #3: Source = Manual, Label = PN"
+      ],
+      "steps": [
+        {
+          "action": "Nhìn tiêu đề 'Feedback table:' phía trên bảng.",
+          "expected": "Bên phải tiêu đề có chuỗi tóm tắt, nằm cùng hàng với tiêu đề."
+        },
+        {
+          "action": "Đọc nội dung chuỗi tóm tắt.",
+          "expected": "Chuỗi hiển thị đúng '3 regions · Auto ×2 · Manual ×1'."
+        }
+      ],
+      "expected_result": "Bên phải tiêu đề 'Feedback table:' hiển thị đúng '3 regions · Auto ×2 · Manual ×1'.",
+      "source_refs": [
+        "§AI01BANG.5.5-p2",
+        "§AI01BANG.5.5-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-FBTABLE-008-02",
+      "title": "Thêm region Manual cập nhật chuỗi tóm tắt",
+      "req_ids": ["REQ-AI01BANG-FBTABLE-008"],
+      "covers": ["AC-AI01BANG-FBTABLE-008-2", "BR-AI01BANG-FBTABLE-008-1"],
+      "type": "happy",
+      "priority": "medium",
+      "technique": "State transition (thêm region vào bảng đang có dữ liệu)",
+      "preconditions": [
+        "Module AI-01 được chọn",
+        "Frame 46:11, slice 51/101 đã có 3 region: 2 Auto PN, 1 Manual PN (chuỗi đang là '3 regions · Auto ×2 · Manual ×1')",
+        "Công cụ Polygon + nhãn PN đã được chọn"
+      ],
+      "test_data": [
+        "Vẽ 1 region mới bằng kéo chuột ~50 px trên ảnh tại frame 46:11, slice 51/101 (region tạo ra có Source = Manual)"
+      ],
+      "steps": [
+        {
+          "action": "Kéo chuột trên ảnh để vẽ 1 region mới, thả chuột.",
+          "expected": "Bảng thêm 1 hàng mới với Source = Manual; region mới có badge số 4."
+        },
+        {
+          "action": "Đọc chuỗi tóm tắt bên phải tiêu đề 'Feedback table:'.",
+          "expected": "Chuỗi đổi từ '3 regions · Auto ×2 · Manual ×1' thành '4 regions · Auto ×2 · Manual ×2'."
+        }
+      ],
+      "expected_result": "Sau khi thêm 1 region Manual, chuỗi tóm tắt hiển thị '4 regions · Auto ×2 · Manual ×2'.",
+      "source_refs": [
+        "§AI01BANG.5.5-p2",
+        "§AI01BANG.5.5-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-FBTABLE-008-03",
+      "title": "Annotator xoá region Auto bằng thùng rác, chuỗi tóm tắt giảm tương ứng",
+      "req_ids": ["REQ-AI01BANG-FBTABLE-008"],
+      "covers": ["AC-AI01BANG-FBTABLE-008-2", "BR-AI01BANG-FBTABLE-008-1"],
+      "type": "authorization",
+      "priority": "medium",
+      "technique": "Phân quyền (vai trò được phép: Người dùng (annotator) xoá region bằng biểu tượng thùng rác)",
+      "preconditions": [
+        "Module AI-01 được chọn, vai trò là Người dùng (annotator)",
+        "Frame 46:11, slice 51/101 có 3 region: #1 Auto PN, #2 Auto PN, #3 Manual PN (chuỗi '3 regions · Auto ×2 · Manual ×1')"
+      ],
+      "test_data": [
+        "Hàng #2 (Source = Auto, Label = PN, Time 46:11, Slice 51/101)"
+      ],
+      "steps": [
+        {
+          "action": "Bấm biểu tượng thùng rác ở hàng #2.",
+          "expected": "Region #2 biến mất khỏi ảnh và khỏi bảng; toast 'Region removed' kèm Undo xuất hiện."
+        },
+        {
+          "action": "Đọc chuỗi tóm tắt bên phải tiêu đề 'Feedback table:'.",
+          "expected": "Chuỗi đổi từ '3 regions · Auto ×2 · Manual ×1' thành '2 regions · Auto ×1 · Manual ×1'."
+        }
+      ],
+      "expected_result": "Sau khi annotator xoá 1 region Auto bằng thùng rác, chuỗi tóm tắt hiển thị '2 regions · Auto ×1 · Manual ×1'.",
+      "source_refs": [
+        "§AI01BANG.5.5-p2",
+        "§AI01BANG.5.5-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-FBTABLE-008-04",
+      "title": "Annotator kéo vi phạm A-3/A-5 bị từ chối, chuỗi tóm tắt không đổi",
+      "req_ids": ["REQ-AI01BANG-FBTABLE-008"],
+      "covers": ["BR-AI01BANG-FBTABLE-008-1"],
+      "type": "authorization",
+      "priority": "medium",
+      "technique": "Phân quyền (thao tác bị cấm: kéo vi phạm A-3 / A-5 bị từ chối khi thả)",
+      "preconditions": [
+        "Module AI-01 được chọn, vai trò là Người dùng (annotator)",
+        "Region Manual #3 (4 đỉnh trở lên) nằm gần mép ảnh, đang ở edit mode (double-click hàng #3)",
+        "Chuỗi tóm tắt đang là '3 regions · Auto ×2 · Manual ×1'"
+      ],
+      "test_data": [
+        "Kéo 1 đỉnh của region #3 ra ngoài mép ảnh (vi phạm A-5), thả chuột"
+      ],
+      "steps": [
+        {
+          "action": "Nhấn giữ 1 đỉnh của region #3 và kéo ra ngoài mép ảnh, thả chuột.",
+          "expected": "Khi kéo có cảnh báo trực quan; khi thả, region #3 trở về hình cũ và hiện một gợi ý ngắn [CẦN XÁC NHẬN] nội dung gợi ý."
+        },
+        {
+          "action": "Đọc chuỗi tóm tắt bên phải tiêu đề 'Feedback table:'.",
+          "expected": "Chuỗi vẫn là '3 regions · Auto ×2 · Manual ×1'."
+        }
+      ],
+      "expected_result": "Thao tác kéo vi phạm A-5 bị từ chối khi thả; chuỗi tóm tắt vẫn hiển thị '3 regions · Auto ×2 · Manual ×1'.",
+      "source_refs": [
+        "§AI01BANG.5.5-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-FBTABLE-008-05",
+      "title": "Bảng chỉ có region Manual (m = n, a = 0) hiển thị Auto ×0",
+      "req_ids": ["REQ-AI01BANG-FBTABLE-008"],
+      "covers": ["BR-AI01BANG-FBTABLE-008-1"],
+      "type": "boundary",
+      "priority": "low",
+      "technique": "BVA (giới hạn dưới của số region Auto = 0)",
+      "preconditions": [
+        "Module AI-01 được chọn",
+        "Frame 46:11, slice 51/101 chưa có region Auto; có 2 region do annotator vẽ (Manual)"
+      ],
+      "test_data": [
+        "Region #1: Source = Manual, Label = PN",
+        "Region #2: Source = Manual, Label = PN"
+      ],
+      "steps": [
+        {
+          "action": "Đọc chuỗi tóm tắt bên phải tiêu đề 'Feedback table:'.",
+          "expected": "Chuỗi hiển thị '2 regions · Auto ×0 · Manual ×2'."
+        }
+      ],
+      "expected_result": "Chuỗi tóm tắt hiển thị đúng '2 regions · Auto ×0 · Manual ×2'.",
+      "source_refs": [
+        "§AI01BANG.5.5-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-FBTABLE-008-06",
+      "title": "Bảng chỉ có region Auto (a = n, m = 0) hiển thị Manual ×0",
+      "req_ids": ["REQ-AI01BANG-FBTABLE-008"],
+      "covers": ["BR-AI01BANG-FBTABLE-008-1"],
+      "type": "boundary",
+      "priority": "low",
+      "technique": "BVA (giới hạn dưới của số region Manual = 0)",
+      "preconditions": [
+        "Module AI-01 được chọn",
+        "Well 01 của dish TL3 DISH5 đã 'Sync AI Data' và frame 46:11 chỉ còn 2 region Auto PN, không có region Manual"
+      ],
+      "test_data": [
+        "Region #1: Source = Auto, Label = PN",
+        "Region #2: Source = Auto, Label = PN"
+      ],
+      "steps": [
+        {
+          "action": "Đọc chuỗi tóm tắt bên phải tiêu đề 'Feedback table:'.",
+          "expected": "Chuỗi hiển thị '2 regions · Auto ×2 · Manual ×0'."
+        }
+      ],
+      "expected_result": "Chuỗi tóm tắt hiển thị đúng '2 regions · Auto ×2 · Manual ×0'.",
+      "source_refs": [
+        "§AI01BANG.5.5-p2",
+        "§AI01BANG.5.5-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-FBTABLE-008-07",
+      "title": "Bảng rỗng hiển thị chuỗi tóm tắt với n = 0",
+      "req_ids": ["REQ-AI01BANG-FBTABLE-008"],
+      "covers": ["AC-AI01BANG-FBTABLE-008-3", "BR-AI01BANG-FBTABLE-008-1"],
+      "type": "boundary",
+      "priority": "low",
+      "technique": "BVA (n = 0, giới hạn dưới của số region)",
+      "preconditions": [
+        "Module AI-01 được chọn",
+        "Well chưa có region AI-01 nào trong bảng Feedback (bảng rỗng)"
+      ],
+      "test_data": [
+        "Well 02 của dish TL3 DISH5 chưa có dữ liệu AI-01 và chưa có region do người dùng vẽ"
+      ],
+      "steps": [
+        {
+          "action": "Nhìn chuỗi tóm tắt bên phải tiêu đề 'Feedback table:' khi bảng rỗng.",
+          "expected": "Chuỗi hiển thị theo cùng định dạng với n = 0."
+        }
+      ],
+      "expected_result": "Chuỗi tóm tắt hiển thị đúng '0 regions · Auto ×0 · Manual ×0'.",
+      "source_refs": [
+        "§AI01BANG.5.5-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-FBTABLE-008-08",
+      "title": "Chuỗi tóm tắt khi chỉ có 1 region (dạng số ít)",
+      "req_ids": ["REQ-AI01BANG-FBTABLE-008"],
+      "covers": ["BR-AI01BANG-FBTABLE-008-1"],
+      "type": "boundary",
+      "priority": "low",
+      "technique": "BVA (n = 1, giá trị ngay trên mốc 0)",
+      "preconditions": [
+        "Module AI-01 được chọn",
+        "Bảng rỗng trước đó, Polygon + nhãn PN đã được chọn"
+      ],
+      "test_data": [
+        "Vẽ 1 region Manual trên frame 46:11, slice 51/101"
+      ],
+      "steps": [
+        {
+          "action": "Vẽ 1 region bằng kéo chuột, thả chuột.",
+          "expected": "Bảng có 1 hàng Manual; region có badge 1."
+        },
+        {
+          "action": "Đọc chuỗi tóm tắt bên phải tiêu đề 'Feedback table:'.",
+          "expected": "[CẦN XÁC NHẬN] Spec không nêu dạng số ít. Kỳ vọng phần số liệu là '1 ... · Auto ×0 · Manual ×1' nhưng chưa rõ từ 'regions' có đổi thành số ít khi n = 1 hay không (xem Q-AI01BANG-008)."
+        }
+      ],
+      "expected_result": "[CẦN XÁC NHẬN] Dạng chữ của chuỗi khi n = 1 (giữ 'regions' hay đổi số ít). Phần số liệu phải là '1 region(s) · Auto ×0 · Manual ×1'.",
+      "source_refs": [
+        "§AI01BANG.5.5-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-FBTABLE-008-09",
+      "title": "Hoàn tác (Undo) thao tác xoá khôi phục chuỗi tóm tắt",
+      "req_ids": ["REQ-AI01BANG-FBTABLE-008"],
+      "covers": ["AC-AI01BANG-FBTABLE-008-2", "BR-AI01BANG-FBTABLE-008-1"],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "State transition (xoá -> Undo trên toast)",
+      "preconditions": [
+        "Module AI-01 được chọn",
+        "Frame 46:11, slice 51/101 có 3 region: #1 Auto PN, #2 Auto PN, #3 Manual PN (chuỗi '3 regions · Auto ×2 · Manual ×1')"
+      ],
+      "test_data": [
+        "Hàng #2 (Source = Auto)"
+      ],
+      "steps": [
+        {
+          "action": "Bấm thùng rác hàng #2, rồi bấm 'Undo' trên toast 'Region removed' trước khi toast tắt.",
+          "expected": "Region #2 quay lại đúng vị trí và đúng số #2."
+        },
+        {
+          "action": "Đọc chuỗi tóm tắt bên phải tiêu đề 'Feedback table:'.",
+          "expected": "Chuỗi trở lại '3 regions · Auto ×2 · Manual ×1'."
+        }
+      ],
+      "expected_result": "Sau khi hoàn tác thao tác xoá, chuỗi tóm tắt trở lại '3 regions · Auto ×2 · Manual ×1'.",
+      "source_refs": [
+        "§AI01BANG.5.5-p2",
+        "§AI01BANG.5.5-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-FBTABLE-008-10",
+      "title": "Ẩn region bằng icon mắt: chuỗi tóm tắt có tính region ẩn hay không",
+      "req_ids": ["REQ-AI01BANG-FBTABLE-008"],
+      "covers": ["BR-AI01BANG-FBTABLE-008-1"],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "State transition (region hiển thị -> ẩn), kiểm câu hỏi mở Q-AI01BANG-008",
+      "preconditions": [
+        "Module AI-01 được chọn",
+        "Frame 46:11, slice 51/101 có 3 region: #1 Auto PN, #2 Auto PN, #3 Manual PN (chuỗi '3 regions · Auto ×2 · Manual ×1')"
+      ],
+      "test_data": [
+        "Hàng #2 (Source = Auto) được ẩn bằng icon mắt"
+      ],
+      "steps": [
+        {
+          "action": "Bấm icon mắt của hàng #2 để ẩn region.",
+          "expected": "Region #2 không còn hiển thị trên ảnh; hàng #2 vẫn còn trong bảng và icon mắt mờ đi."
+        },
+        {
+          "action": "Đọc chuỗi tóm tắt bên phải tiêu đề 'Feedback table:'.",
+          "expected": "[CẦN XÁC NHẬN] Spec chưa nêu region ẩn có được tính trong chuỗi tóm tắt hay không (Q-AI01BANG-008). Nếu tính: '3 regions · Auto ×2 · Manual ×1'; nếu không tính: chưa xác định."
+        }
+      ],
+      "expected_result": "[CẦN XÁC NHẬN] Chuỗi tóm tắt khi có region ẩn: region ẩn có được đếm trong n, a, m hay không; spec hiện chưa nêu.",
+      "source_refs": [
+        "§AI01BANG.5.5-p2"
+      ]
+    }
+  ],
+  "not_applicable": [
+    {
+      "type": "negative",
+      "reason": "Chuỗi tóm tắt là nội dung hiển thị do hệ thống tính, không nhận đầu vào do người dùng nhập và spec không nêu định dạng đầu vào nào cần từ chối. Thao tác không hợp lệ có tác động đến chuỗi (kéo vi phạm A-3 / A-5 bị từ chối) đã được kiểm tại TC-AI01BANG-FBTABLE-008-04."
+    }
+  ]
+}

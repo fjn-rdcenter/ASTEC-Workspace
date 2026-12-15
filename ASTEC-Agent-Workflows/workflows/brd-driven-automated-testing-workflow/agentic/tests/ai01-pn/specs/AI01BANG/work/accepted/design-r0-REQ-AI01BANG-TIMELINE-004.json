@@ -1,0 +1,643 @@
+{
+  "req_id": "REQ-AI01BANG-TIMELINE-004",
+  "test_cases": [
+    {
+      "id": "TC-AI01BANG-TIMELINE-004-01",
+      "title": "Vị trí x của 50 h theo công thức ở width 1000",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-004"
+      ],
+      "covers": [
+        "BR-AI01BANG-TIMELINE-004-1"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "EP",
+      "preconditions": [
+        "Widget timeline hiển thị với width = 1000 px",
+        "Frame đang xem có giờ = 50 h (hours = 50)"
+      ],
+      "test_data": [
+        "width = 1000 px",
+        "hours = 50"
+      ],
+      "steps": [
+        {
+          "action": "Đo vị trí x của vạch current-frame marker trên label lane khi frame có hours = 50.",
+          "expected": "x ≈ 213 px (8 + 50 × (1000 − 16) / 240 = 213,0)."
+        }
+      ],
+      "expected_result": "Vạch marker nằm ở x ≈ 213 px, khớp công thức x = 8 + hours × (width − 16) / 240 (sai số làm tròn pixel chưa được spec nêu).",
+      "source_refs": [
+        "§AI01BANG.3.1-p3"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-004-02",
+      "title": "Ranh giới giai đoạn 20 h, 68 h, 168 h đặt đúng theo công thức ở width 1000",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-004",
+        "REQ-AI01BANG-TIMELINE-002"
+      ],
+      "covers": [
+        "BR-AI01BANG-TIMELINE-004-1"
+      ],
+      "type": "happy",
+      "priority": "medium",
+      "technique": "EP",
+      "preconditions": [
+        "Widget timeline hiển thị với width = 1000 px",
+        "Phase band hiển thị 4 giai đoạn 0–20 h, 20–68 h, 68–168 h, 168–240 h"
+      ],
+      "test_data": [
+        "width = 1000 px",
+        "Ranh giới: 20 h, 68 h, 168 h"
+      ],
+      "steps": [
+        {
+          "action": "Nhìn ranh giới giữa hai giai đoạn 0–20 h và 20–68 h trên phase band.",
+          "expected": "Ranh giới nằm ở x ≈ 90 px (8 + 20 × 984 / 240 = 90,0)."
+        },
+        {
+          "action": "Nhìn ranh giới giữa 20–68 h và 68–168 h.",
+          "expected": "Ranh giới nằm ở x ≈ 286,8 px (8 + 68 × 984 / 240)."
+        },
+        {
+          "action": "Nhìn ranh giới giữa 68–168 h và 168–240 h.",
+          "expected": "Ranh giới nằm ở x ≈ 696,8 px (8 + 168 × 984 / 240)."
+        }
+      ],
+      "expected_result": "Ba ranh giới giai đoạn nằm ở x ≈ 90 px, 286,8 px, 696,8 px, khớp công thức ở width 1000 px.",
+      "source_refs": [
+        "§AI01BANG.3.1-p2",
+        "§AI01BANG.3.1-p3"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-004-03",
+      "title": "Vạch marker frame 120 h đặt đúng theo công thức ở ba độ rộng widget",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-004"
+      ],
+      "covers": [
+        "AC-AI01BANG-TIMELINE-004-2",
+        "BR-AI01BANG-TIMELINE-004-1"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "EP",
+      "preconditions": [
+        "Frame đang xem có hours = 120 h",
+        "Cửa sổ app thay đổi được chiều rộng để widget timeline đạt 800, 1200 và 2000 px"
+      ],
+      "test_data": [
+        "hours = 120; width = 800 px",
+        "hours = 120; width = 1200 px",
+        "hours = 120; width = 2000 px"
+      ],
+      "steps": [
+        {
+          "action": "Đặt width widget = 800 px, đo x của vạch current-frame marker.",
+          "expected": "x = 400 px (8 + 120 × 784 / 240)."
+        },
+        {
+          "action": "Đặt width widget = 1200 px, đo x của vạch current-frame marker.",
+          "expected": "x = 600 px (8 + 120 × 1184 / 240)."
+        },
+        {
+          "action": "Đặt width widget = 2000 px, đo x của vạch current-frame marker.",
+          "expected": "x = 1000 px (8 + 120 × 1984 / 240)."
+        }
+      ],
+      "expected_result": "Vạch marker ở x = 400 px, 600 px, 1000 px tương ứng với width 800, 1200, 2000 px; không đặt theo tỉ lệ cố định khác công thức.",
+      "source_refs": [
+        "§AI01BANG.3.1-p3",
+        "§AI01BANG.3.1-p4"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-004-04",
+      "title": "Mark trên label lane của frame 68 h đặt theo công thức ở width 800",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-004"
+      ],
+      "covers": [
+        "AC-AI01BANG-TIMELINE-004-2",
+        "BR-AI01BANG-TIMELINE-004-1"
+      ],
+      "type": "happy",
+      "priority": "medium",
+      "technique": "EP",
+      "preconditions": [
+        "Widget timeline có width = 800 px",
+        "Có 1 region (module AI-01) ở frame có hours = 68 h"
+      ],
+      "test_data": [
+        "width = 800 px",
+        "hours = 68 (frame có 1 region PN)"
+      ],
+      "steps": [
+        {
+          "action": "Nhìn chấm mark của frame 68 h trên label lane.",
+          "expected": "Tâm chấm nằm ở x ≈ 230,1 px (8 + 68 × 784 / 240 = 230,1)."
+        }
+      ],
+      "expected_result": "Chấm mark của frame 68 h có tâm x ≈ 230,1 px, khớp công thức ở width 800 px.",
+      "source_refs": [
+        "§AI01BANG.3.1-p3",
+        "§AI01BANG.3.1-p4"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-004-05",
+      "title": "Vạch trục giờ 168 h đặt đúng theo công thức ở width 1200",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-004",
+        "REQ-AI01BANG-TIMELINE-002"
+      ],
+      "covers": [
+        "AC-AI01BANG-TIMELINE-004-2",
+        "BR-AI01BANG-TIMELINE-004-1"
+      ],
+      "type": "happy",
+      "priority": "medium",
+      "technique": "EP",
+      "preconditions": [
+        "Widget timeline có width = 1200 px",
+        "Hour axis hiển thị các vạch 0, 20, 68, 168, 240 h"
+      ],
+      "test_data": [
+        "width = 1200 px",
+        "Vạch tại 168 h"
+      ],
+      "steps": [
+        {
+          "action": "Nhìn vạch 168 h trên hour axis (Y 62–80 px).",
+          "expected": "Vạch nằm ở x ≈ 836,8 px (8 + 168 × 1184 / 240 = 836,8)."
+        }
+      ],
+      "expected_result": "Vạch trục giờ 168 h có x ≈ 836,8 px ở width 1200 px, khớp công thức.",
+      "source_refs": [
+        "§AI01BANG.3.1-p2",
+        "§AI01BANG.3.1-p3"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-004-06",
+      "title": "Đường 現在 đặt đúng theo công thức ở 186 h, width 1000",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-004",
+        "REQ-AI01BANG-TIMELINE-005"
+      ],
+      "covers": [
+        "AC-AI01BANG-TIMELINE-004-2",
+        "BR-AI01BANG-TIMELINE-004-1"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "EP",
+      "preconditions": [
+        "Widget timeline có width = 1000 px",
+        "Flag '現在 : 186h' đang hiển thị"
+      ],
+      "test_data": [
+        "width = 1000 px",
+        "hours = 186 (現在 : 186h)"
+      ],
+      "steps": [
+        {
+          "action": "Đo x của đường dọc '現在' cắt qua timeline.",
+          "expected": "x ≈ 770,6 px (8 + 186 × 984 / 240 = 770,6)."
+        }
+      ],
+      "expected_result": "Đường '現在' nằm ở x ≈ 770,6 px, khớp công thức ở width 1000 px.",
+      "source_refs": [
+        "§AI01BANG.3.1-p3",
+        "§AI01BANG.3.1-p4"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-004-07",
+      "title": "Giờ 0 (min) cho x = 8 px",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-004"
+      ],
+      "covers": [
+        "AC-AI01BANG-TIMELINE-004-1",
+        "BR-AI01BANG-TIMELINE-004-1",
+        "BR-AI01BANG-TIMELINE-004-2"
+      ],
+      "type": "boundary",
+      "priority": "high",
+      "technique": "BVA",
+      "preconditions": [
+        "Widget timeline có width = 1000 px",
+        "Frame đầu tiên có hours = 0 h"
+      ],
+      "test_data": [
+        "width = 1000 px",
+        "hours = 0 (min)"
+      ],
+      "steps": [
+        {
+          "action": "Đo x của vạch marker khi frame đang ở hours = 0.",
+          "expected": "x = 8 px (8 + 0 × 984 / 240)."
+        }
+      ],
+      "expected_result": "Vạch ở đúng x = 8 px, tức lề trái 8 px của timeline.",
+      "source_refs": [
+        "§AI01BANG.3.1-p3"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-004-08",
+      "title": "Giờ 240 (max) cho x = width − 8 px",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-004"
+      ],
+      "covers": [
+        "AC-AI01BANG-TIMELINE-004-1",
+        "BR-AI01BANG-TIMELINE-004-1",
+        "BR-AI01BANG-TIMELINE-004-2"
+      ],
+      "type": "boundary",
+      "priority": "high",
+      "technique": "BVA",
+      "preconditions": [
+        "Widget timeline có width = 800 px",
+        "Frame cuối cùng có hours = 240 h"
+      ],
+      "test_data": [
+        "width = 800 px",
+        "hours = 240 (max)"
+      ],
+      "steps": [
+        {
+          "action": "Đo x của vạch marker khi frame đang ở hours = 240.",
+          "expected": "x = 792 px (8 + 240 × 784 / 240 = 792 = 800 − 8)."
+        }
+      ],
+      "expected_result": "Vạch ở đúng x = 792 px = width − 8, tức lề phải 8 px của timeline.",
+      "source_refs": [
+        "§AI01BANG.3.1-p3"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-004-09",
+      "title": "Giờ 1 (min + 1) cho x ≈ 12,1 px",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-004"
+      ],
+      "covers": [
+        "BR-AI01BANG-TIMELINE-004-1"
+      ],
+      "type": "boundary",
+      "priority": "medium",
+      "technique": "BVA",
+      "preconditions": [
+        "Widget timeline có width = 1000 px",
+        "Frame có hours = 1 h"
+      ],
+      "test_data": [
+        "width = 1000 px",
+        "hours = 1 (min + 1)"
+      ],
+      "steps": [
+        {
+          "action": "Đo x của vạch marker khi frame có hours = 1.",
+          "expected": "x ≈ 12,1 px (8 + 1 × 984 / 240 = 12,1)."
+        }
+      ],
+      "expected_result": "Vạch nằm ở x ≈ 12,1 px, cách vạch giờ 0 (x = 8 px) đúng 4,1 px.",
+      "source_refs": [
+        "§AI01BANG.3.1-p3"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-004-10",
+      "title": "Giờ 239 (max − 1) cho x ≈ 987,9 px",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-004"
+      ],
+      "covers": [
+        "BR-AI01BANG-TIMELINE-004-1"
+      ],
+      "type": "boundary",
+      "priority": "medium",
+      "technique": "BVA",
+      "preconditions": [
+        "Widget timeline có width = 1000 px",
+        "Frame có hours = 239 h"
+      ],
+      "test_data": [
+        "width = 1000 px",
+        "hours = 239 (max − 1)"
+      ],
+      "steps": [
+        {
+          "action": "Đo x của vạch marker khi frame có hours = 239.",
+          "expected": "x ≈ 987,9 px (8 + 239 × 984 / 240 = 987,9)."
+        }
+      ],
+      "expected_result": "Vạch nằm ở x ≈ 987,9 px, cách lề phải (x = 992 px) đúng 4,1 px.",
+      "source_refs": [
+        "§AI01BANG.3.1-p3"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-004-11",
+      "title": "Giờ −1 (min − 1) ngoài thang 0–240 h",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-004"
+      ],
+      "covers": [
+        "BR-AI01BANG-TIMELINE-004-2"
+      ],
+      "type": "boundary",
+      "priority": "high",
+      "technique": "BVA",
+      "preconditions": [
+        "Widget timeline có width = 1000 px",
+        "Frame có hours = −1 h (ngoài thang 0–240 h)"
+      ],
+      "test_data": [
+        "width = 1000 px",
+        "hours = −1 (min − 1)"
+      ],
+      "steps": [
+        {
+          "action": "Quan sát vị trí vạch marker và hành vi của timeline khi frame có hours = −1.",
+          "expected": "[CẦN XÁC NHẬN] Spec không nêu hành vi với hours < 0 (Q-AI01BANG-004, ambiguity của REQ-AI01BANG-TIMELINE-004). Không suy ra x từ công thức cho giá trị này."
+        }
+      ],
+      "expected_result": "[CẦN XÁC NHẬN] Vị trí vạch và cách hiển thị khi hours = −1 (ngoài thang 0–240 h) chưa được spec định nghĩa.",
+      "source_refs": [
+        "§AI01BANG.3.1-p3"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-004-12",
+      "title": "Giờ 241 (max + 1) ngoài thang 0–240 h",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-004"
+      ],
+      "covers": [
+        "BR-AI01BANG-TIMELINE-004-2"
+      ],
+      "type": "boundary",
+      "priority": "high",
+      "technique": "BVA",
+      "preconditions": [
+        "Widget timeline có width = 1000 px",
+        "Frame có hours = 241 h (ngoài thang 0–240 h)"
+      ],
+      "test_data": [
+        "width = 1000 px",
+        "hours = 241 (max + 1)"
+      ],
+      "steps": [
+        {
+          "action": "Quan sát vị trí vạch marker và hành vi của timeline khi frame có hours = 241.",
+          "expected": "[CẦN XÁC NHẬN] Spec không nêu hành vi với hours > 240 (Q-AI01BANG-004). Không suy ra x từ công thức cho giá trị này."
+        }
+      ],
+      "expected_result": "[CẦN XÁC NHẬN] Vị trí vạch và cách hiển thị khi hours = 241 (vượt thang 0–240 h) chưa được spec định nghĩa.",
+      "source_refs": [
+        "§AI01BANG.3.1-p3"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-004-13",
+      "title": "Width 16 px (chiều rộng vùng vẽ bằng 0) cho mọi giờ x = 8 px",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-004"
+      ],
+      "covers": [
+        "BR-AI01BANG-TIMELINE-004-1"
+      ],
+      "type": "boundary",
+      "priority": "low",
+      "technique": "BVA",
+      "preconditions": [
+        "Widget timeline có width = 16 px",
+        "Các frame có hours = 0, 120, 240 h"
+      ],
+      "test_data": [
+        "width = 16 px",
+        "hours = 0, 120, 240"
+      ],
+      "steps": [
+        {
+          "action": "Đo x của vạch marker khi frame có hours = 0, rồi 120, rồi 240.",
+          "expected": "x = 8 px cho cả ba giá trị (width − 16 = 0 nên hours không làm đổi x)."
+        },
+        {
+          "action": "Thử width nhỏ hơn 16 px (ví dụ 15 px).",
+          "expected": "[CẦN XÁC NHẬN] Spec không nêu giới hạn width tối thiểu và hành vi khi width < 16 px."
+        }
+      ],
+      "expected_result": "Ở width = 16 px, vạch đứng yên tại x = 8 px với mọi giờ; hành vi khi width < 16 px là [CẦN XÁC NHẬN].",
+      "source_refs": [
+        "§AI01BANG.3.1-p3"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-004-14",
+      "title": "Frame không có giá trị giờ, công thức không tính được x",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-004"
+      ],
+      "covers": [
+        "BR-AI01BANG-TIMELINE-004-1"
+      ],
+      "type": "negative",
+      "priority": "medium",
+      "technique": "error guessing",
+      "preconditions": [
+        "Widget timeline có width = 1000 px",
+        "Frame đang xem không có giá trị giờ (hours = null)"
+      ],
+      "test_data": [
+        "width = 1000 px",
+        "hours = null (frame không có giờ)"
+      ],
+      "steps": [
+        {
+          "action": "Chuyển sang frame không có giá trị giờ và quan sát vạch marker và đường '現在'.",
+          "expected": "[CẦN XÁC NHẬN] Spec không nêu cách hiển thị vạch marker khi frame không có giờ."
+        }
+      ],
+      "expected_result": "[CẦN XÁC NHẬN] Vị trí vạch marker và đường '現在' khi frame không có giá trị giờ chưa được spec định nghĩa.",
+      "source_refs": [
+        "§AI01BANG.3.1-p3"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-004-15",
+      "title": "Annotator kéo marker hiện tại tại x = 770,6 px vẫn scrub được",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-004"
+      ],
+      "covers": [
+        "AC-AI01BANG-TIMELINE-004-2"
+      ],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "decision table",
+      "preconditions": [
+        "Vai trò: Người dùng (annotator), đang xem AI-01",
+        "Widget timeline có width = 1000 px; frame có hours = 186 h, marker ở x ≈ 770,6 px"
+      ],
+      "test_data": [
+        "width = 1000 px",
+        "hours = 186; marker x ≈ 770,6 px",
+        "Kéo trong ±6 px quanh vạch: thử tại x = 770,6 px"
+      ],
+      "steps": [
+        {
+          "action": "Rê chuột vào vùng ±6 px quanh x ≈ 770,6 px trên label lane, nhấn giữ và kéo sang phải.",
+          "expected": "Con trỏ đổi thành bàn tay mở khi hover, marker bám theo chuột và snap tới frame gần nhất."
+        }
+      ],
+      "expected_result": "Annotator nắm được marker đặt đúng tại x ≈ 770,6 px (vùng ±6 px quanh vạch) và kéo để scrub; marker hiển thị ở frame đã snap.",
+      "source_refs": [
+        "§AI01BANG.3.1-p4",
+        "§AI01BANG.3.1-p3"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-004-16",
+      "title": "Annotator không kéo được đường '現在' ở x ≈ 770,6 px",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-004",
+        "REQ-AI01BANG-TIMELINE-005"
+      ],
+      "covers": [
+        "AC-AI01BANG-TIMELINE-004-2",
+        "BR-AI01BANG-TIMELINE-005-2",
+        "AC-AI01BANG-TIMELINE-005-2"
+      ],
+      "type": "authorization",
+      "priority": "medium",
+      "technique": "error guessing",
+      "preconditions": [
+        "Vai trò: Người dùng (annotator)",
+        "Widget timeline có width = 1000 px; đường '現在' ở x ≈ 770,6 px (186 h), frame hiện tại = 186 h"
+      ],
+      "test_data": [
+        "width = 1000 px",
+        "Đường '現在' tại x ≈ 770,6 px",
+        "Kéo từ x = 770,6 px sang x = 500 px"
+      ],
+      "steps": [
+        {
+          "action": "Nhấn giữ chuột trên đường '現在' (x ≈ 770,6 px) và kéo sang x = 500 px, rồi thả.",
+          "expected": "Đường '現在' không di chuyển; frame hiện tại vẫn 186 h."
+        }
+      ],
+      "expected_result": "Đường '現在' vẫn ở x ≈ 770,6 px và frame hiện tại vẫn 186 h sau thao tác kéo; annotator không kéo được đường này.",
+      "source_refs": [
+        "§AI01BANG.3.1-p3",
+        "§AI01BANG.3.1-p4"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-004-17",
+      "title": "Record do AI tạo (Source = Auto) ở frame 120 h hiển thị đúng x = 500 px",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-004"
+      ],
+      "covers": [
+        "AC-AI01BANG-TIMELINE-004-2"
+      ],
+      "type": "authorization",
+      "priority": "medium",
+      "technique": "EP",
+      "preconditions": [
+        "Vai trò AI đã tạo record Source = Auto ở frame có hours = 120 h",
+        "Widget timeline có width = 1000 px"
+      ],
+      "test_data": [
+        "width = 1000 px",
+        "hours = 120 (8 + 120 × 984 / 240 = 500)",
+        "Source = Auto, module AI-01"
+      ],
+      "steps": [
+        {
+          "action": "Nhìn label lane tại frame 120 h sau khi AI tạo record Auto.",
+          "expected": "Chấm mark hiển thị tại x ≈ 500 px trên label lane."
+        }
+      ],
+      "expected_result": "Record Auto do AI tạo được vẽ trên timeline tại x ≈ 500 px, đúng công thức.",
+      "source_refs": [
+        "§AI01BANG.3.1-p4",
+        "§AI01BANG.3.1-p3"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-004-18",
+      "title": "Đổi width từ 1000 sang 800 px thì đường '現在' được đặt lại theo công thức",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-004"
+      ],
+      "covers": [
+        "AC-AI01BANG-TIMELINE-004-2",
+        "BR-AI01BANG-TIMELINE-004-1"
+      ],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "state transition",
+      "preconditions": [
+        "Widget timeline có width = 1000 px, frame hiện tại có hours = 186 h, đường '現在' ở x ≈ 770,6 px"
+      ],
+      "test_data": [
+        "width ban đầu = 1000 px",
+        "width sau khi đổi = 800 px",
+        "hours = 186"
+      ],
+      "steps": [
+        {
+          "action": "Thu nhỏ cửa sổ app để widget timeline có width = 800 px.",
+          "expected": "Đường '現在' được vẽ lại ở x ≈ 615,6 px (8 + 186 × 784 / 240 = 615,6), không giữ vị trí cũ 770,6 px."
+        }
+      ],
+      "expected_result": "Sau khi đổi width từ 1000 sang 800 px, đường '現在' và vạch marker nằm ở x ≈ 615,6 px, theo công thức ở width mới.",
+      "source_refs": [
+        "§AI01BANG.3.1-p3",
+        "§AI01BANG.3.1-p7"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-004-19",
+      "title": "Widget chưa có width (width = 0) khi chưa hiển thị",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-004"
+      ],
+      "covers": [
+        "BR-AI01BANG-TIMELINE-004-1"
+      ],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "error guessing",
+      "preconditions": [
+        "Widget timeline chưa được layout hoặc đang thu nhỏ, width = 0 px",
+        "Frame hiện tại có hours = 120 h"
+      ],
+      "test_data": [
+        "width = 0 px",
+        "hours = 120"
+      ],
+      "steps": [
+        {
+          "action": "Mở tab Feedback khi widget timeline có width = 0 px, quan sát vạch marker và đường '現在'.",
+          "expected": "[CẦN XÁC NHẬN] Spec không nêu hành vi khi width = 0 px (theo công thức, width − 16 âm, x = 0 cho hours = 120 — không phải vị trí có nghĩa trên thang)."
+        }
+      ],
+      "expected_result": "[CẦN XÁC NHẬN] Hành vi vẽ vạch marker và đường '現在' khi widget có width = 0 px chưa được spec định nghĩa.",
+      "source_refs": [
+        "§AI01BANG.3.1-p3"
+      ]
+    }
+  ],
+  "not_applicable": []
+}

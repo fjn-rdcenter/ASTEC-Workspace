@@ -1,0 +1,417 @@
+{
+  "req_id": "REQ-AI01BANG-FBTABLE-002",
+  "test_cases": [
+    {
+      "id": "TC-AI01BANG-FBTABLE-002-01",
+      "title": "Hai region cùng frame + slice: # 1 và 2 khớp badge trên ảnh",
+      "req_ids": [
+        "REQ-AI01BANG-FBTABLE-002"
+      ],
+      "covers": [
+        "BR-AI01BANG-FBTABLE-002-1",
+        "BR-AI01BANG-FBTABLE-002-2",
+        "AC-AI01BANG-FBTABLE-002-1"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Luồng chính (happy path)",
+      "preconditions": [
+        "Có region trong bảng. AI-01 đang chọn, Polygon + PN đã chọn, slice view bật.",
+        "Frame 46:11 slice 51/101 chưa có region nào."
+      ],
+      "test_data": [
+        "Frame 46:11, slice 51/101",
+        "Region A: vẽ trước, Manual PN",
+        "Region B: vẽ sau, Manual PN, không chồng lên A"
+      ],
+      "steps": [
+        {
+          "action": "Vẽ region A trên frame 46:11, slice 51/101.",
+          "expected": "Badge trên A hiển thị '1'; bảng có hàng A với cột # = 1."
+        },
+        {
+          "action": "Vẽ region B (không chồng A) trên cùng frame 46:11, slice 51/101.",
+          "expected": "Badge trên B hiển thị '2'; bảng có hàng B với cột # = 2, nằm dưới hàng A."
+        },
+        {
+          "action": "So sánh số trên badge từng region với cột # của hàng tương ứng.",
+          "expected": "Badge '1' khớp cột # hàng A; badge '2' khớp cột # hàng B."
+        }
+      ],
+      "expected_result": "A có # = 1 và badge '1'; B có # = 2 và badge '2'; số trên ảnh khớp số trong cột # của bảng.",
+      "source_refs": [
+        "§AI01BANG.5.5-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-FBTABLE-002-02",
+      "title": "Region đầu tiên trên frame + slice khác bắt đầu lại từ 1",
+      "req_ids": [
+        "REQ-AI01BANG-FBTABLE-002"
+      ],
+      "covers": [
+        "BR-AI01BANG-FBTABLE-002-2",
+        "AC-AI01BANG-FBTABLE-002-2"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Luồng chính, so sánh giữa hai frame + slice",
+      "preconditions": [
+        "Có region trong bảng. AI-01 đang chọn, Polygon + PN đã chọn, slice view bật.",
+        "Frame 10:00 slice 30/101 đã có region #1 (A) và #2 (B). Frame 12:00 slice 30/101 chưa có region."
+      ],
+      "test_data": [
+        "Frame 10:00 slice 30/101: A (#1), B (#2)",
+        "Frame 12:00 slice 30/101: chưa có region",
+        "Region C: vẽ mới trên 12:00 slice 30/101"
+      ],
+      "steps": [
+        {
+          "action": "Chuyển sang frame 12:00, giữ slice 30/101 rồi vẽ region C.",
+          "expected": "Badge trên C hiển thị '1'; hàng C có cột # = 1."
+        },
+        {
+          "action": "Chuyển về frame 10:00 slice 30/101.",
+          "expected": "Badge trên A vẫn '1' và B vẫn '2'; cột # hàng A = 1, hàng B = 2, không bị tăng hay đánh lại."
+        }
+      ],
+      "expected_result": "Region C trên frame 12:00 slice 30/101 có # = 1 (bắt đầu lại từ 1, không nối tiếp số của frame 10:00); số của A và B giữ nguyên.",
+      "source_refs": [
+        "§AI01BANG.5.5-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-FBTABLE-002-03",
+      "title": "Ẩn region số 1: region còn lại không bị đánh số lại",
+      "req_ids": [
+        "REQ-AI01BANG-FBTABLE-002"
+      ],
+      "covers": [
+        "AC-AI01BANG-FBTABLE-002-3",
+        "BR-AI01BANG-FBTABLE-002-2"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Luồng chính, thao tác ẩn (Hide)",
+      "preconditions": [
+        "Có region trong bảng. AI-01 đang chọn.",
+        "Frame 10:00 slice 30/101 có A (#1) và B (#2), đều hiển thị."
+      ],
+      "test_data": [
+        "Frame 10:00 slice 30/101",
+        "A: # = 1, badge '1'",
+        "B: # = 2, badge '2'"
+      ],
+      "steps": [
+        {
+          "action": "Bấm icon mắt của hàng A (#1).",
+          "expected": "A biến mất khỏi ảnh (không còn badge '1'); hàng A vẫn còn trong bảng với cột # = 1."
+        },
+        {
+          "action": "Quan sát badge và cột # của B.",
+          "expected": "B vẫn hiển thị badge '2' và cột # = 2; B không được đánh lại thành 1."
+        },
+        {
+          "action": "Bấm lại icon mắt của hàng A để hiện lại.",
+          "expected": "A hiện lại với badge '1'; cột # của A = 1, B vẫn = 2."
+        }
+      ],
+      "expected_result": "Khi ẩn A, A giữ số 1 trong bảng và không có badge; B giữ số 2. Khi hiện lại, số của A và B không đổi.",
+      "source_refs": [
+        "§AI01BANG.5.5-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-FBTABLE-002-04",
+      "title": "Hai hàng cùng # = 1 được phân biệt bằng cột Time và Slice",
+      "req_ids": [
+        "REQ-AI01BANG-FBTABLE-002"
+      ],
+      "covers": [
+        "BR-AI01BANG-FBTABLE-002-3",
+        "BR-AI01BANG-FBTABLE-002-2"
+      ],
+      "type": "happy",
+      "priority": "medium",
+      "technique": "Luồng chính, kiểm tra hiển thị số trùng",
+      "preconditions": [
+        "Có region trong bảng. AI-01 đang chọn."
+      ],
+      "test_data": [
+        "Region X: frame 10:00, slice 30/101, là region đầu tiên của frame + slice này (# = 1)",
+        "Region Y: frame 12:00, slice 30/101, là region đầu tiên của frame + slice này (# = 1)"
+      ],
+      "steps": [
+        {
+          "action": "Vẽ region X trên frame 10:00 slice 30/101, rồi vẽ region Y trên frame 12:00 slice 30/101.",
+          "expected": "X và Y đều có badge '1' trên frame tương ứng."
+        },
+        {
+          "action": "Xem bảng: cột #, Time và Slice của hai hàng.",
+          "expected": "Hai hàng cùng cột # = 1; cột Time lần lượt '10:00' và '12:00'; cột Slice đều '30/101'."
+        }
+      ],
+      "expected_result": "Bảng có hai hàng cùng # = 1; người dùng phân biệt được chúng nhờ cột Time (và Slice).",
+      "source_refs": [
+        "§AI01BANG.5.5-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-FBTABLE-002-05",
+      "title": "Region đơn lẻ trên frame + slice có # = 1 (giới hạn dưới)",
+      "req_ids": [
+        "REQ-AI01BANG-FBTABLE-002"
+      ],
+      "covers": [
+        "BR-AI01BANG-FBTABLE-002-2"
+      ],
+      "type": "boundary",
+      "priority": "medium",
+      "technique": "BVA: giới hạn dưới của số thứ tự (min = 1). Spec không nêu giới hạn trên.",
+      "preconditions": [
+        "Có region trong bảng. AI-01 đang chọn, Polygon + PN đã chọn.",
+        "Frame 12:00 slice 40/101 chưa có region nào."
+      ],
+      "test_data": [
+        "Frame 12:00, slice 40/101",
+        "Region D: region duy nhất trên frame + slice này"
+      ],
+      "steps": [
+        {
+          "action": "Vẽ region D trên frame 12:00, slice 40/101.",
+          "expected": "Badge trên D hiển thị '1'; hàng D có cột # = 1."
+        },
+        {
+          "action": "Kiểm tra cột # và badge của D có phải số 0 hoặc trống không.",
+          "expected": "Không có giá trị 0 hay ô trống; giá trị đúng là 1."
+        }
+      ],
+      "expected_result": "Region duy nhất trên frame + slice có # = 1 (không phải 0, không trống), badge khớp.",
+      "source_refs": [
+        "§AI01BANG.5.5-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-FBTABLE-002-06",
+      "title": "Drag bị từ chối khi thả không tạo region và không chiếm số",
+      "req_ids": [
+        "REQ-AI01BANG-FBTABLE-002"
+      ],
+      "covers": [
+        "BR-AI01BANG-FBTABLE-002-2"
+      ],
+      "type": "negative",
+      "priority": "medium",
+      "technique": "Thao tác không hợp lệ (region ra ngoài ảnh, vi phạm A-5)",
+      "preconditions": [
+        "Có region trong bảng. AI-01 đang chọn, Polygon + PN đã chọn.",
+        "Frame 10:00 slice 30/101 có A (#1) và B (#2)."
+      ],
+      "test_data": [
+        "Frame 10:00 slice 30/101",
+        "Drag vượt mép ảnh: vòng tròn một phần nằm ngoài ảnh",
+        "Region C hợp lệ: vẽ sau khi thao tác bị từ chối"
+      ],
+      "steps": [
+        {
+          "action": "Kéo vòng tròn Polygon từ sát mép ảnh sao cho một phần ra ngoài ảnh, rồi thả chuột.",
+          "expected": "Không tạo region mới; bảng không thêm hàng; A và B không đổi số. [CẦN XÁC NHẬN] nội dung hint hiển thị khi kéo bị từ chối (spec chỉ nêu 'bị từ chối khi thả')."
+        },
+        {
+          "action": "Vẽ region C hợp lệ (nằm hoàn toàn trong ảnh) trên cùng frame 10:00 slice 30/101.",
+          "expected": "Badge trên C hiển thị '3'; hàng C có cột # = 3; A vẫn 1, B vẫn 2."
+        }
+      ],
+      "expected_result": "Thao tác bị từ chối không tạo region và không làm thay đổi số; region hợp lệ kế tiếp nhận số 3 theo thứ tự tạo, A và B giữ 1 và 2.",
+      "source_refs": [
+        "§AI01BANG.5.5-p1",
+        "§AI01BANG.5.5-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-FBTABLE-002-07",
+      "title": "Annotator sửa region ở edit mode: # và badge không đổi",
+      "req_ids": [
+        "REQ-AI01BANG-FBTABLE-002"
+      ],
+      "covers": [
+        "BR-AI01BANG-FBTABLE-002-1",
+        "BR-AI01BANG-FBTABLE-002-2"
+      ],
+      "type": "authorization",
+      "priority": "medium",
+      "technique": "Phân quyền: hành động được phép của Người dùng (annotator)",
+      "preconditions": [
+        "Có region trong bảng. AI-01 đang chọn.",
+        "Frame 10:00 slice 30/101 có A (#1) và B (#2)."
+      ],
+      "test_data": [
+        "Vai trò: Người dùng (annotator)",
+        "B: region Manual, # = 2, ở edit mode (double-click hàng B)"
+      ],
+      "steps": [
+        {
+          "action": "Double-click hàng B để vào edit mode, kéo 1 đỉnh của B khoảng 20 px rồi thả.",
+          "expected": "B đổi hình theo chuột và giữ edit mode."
+        },
+        {
+          "action": "Kiểm tra badge và cột # của B, và của A.",
+          "expected": "B vẫn có badge '2' và cột # = 2; A vẫn có badge '1' và cột # = 1."
+        }
+      ],
+      "expected_result": "Sau khi sửa hình ở edit mode, số của B vẫn 2 và khớp badge; số của A không đổi.",
+      "source_refs": [
+        "§AI01BANG.5.5-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-FBTABLE-002-08",
+      "title": "Sửa region không ở edit mode bị chặn: # và badge không đổi",
+      "req_ids": [
+        "REQ-AI01BANG-FBTABLE-002"
+      ],
+      "covers": [
+        "BR-AI01BANG-FBTABLE-002-1",
+        "BR-AI01BANG-FBTABLE-002-2"
+      ],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Phân quyền: hành động bị cấm của Người dùng (annotator)",
+      "preconditions": [
+        "Có region trong bảng. AI-01 đang chọn.",
+        "Frame 10:00 slice 30/101 có A (#1) và B (#2); B đang được chọn bằng single click, không ở edit mode."
+      ],
+      "test_data": [
+        "Vai trò: Người dùng (annotator)",
+        "B: region Manual, # = 2, không ở edit mode"
+      ],
+      "steps": [
+        {
+          "action": "Nhấn giữ một đỉnh của B (không double-click) và kéo khoảng 20 px rồi thả.",
+          "expected": "B không đổi hình hay vị trí; không xuất hiện tay nắm đỉnh. [CẦN XÁC NHẬN] hành vi kéo còn lại (ví dụ pan ảnh) chưa nêu trong spec."
+        },
+        {
+          "action": "Kiểm tra badge và cột # của B.",
+          "expected": "B vẫn có badge '2' và cột # = 2, khớp nhau."
+        }
+      ],
+      "expected_result": "Người dùng không sửa được region khi không ở edit mode; hình, badge và # của B không đổi.",
+      "source_refs": [
+        "§AI01BANG.5.5-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-FBTABLE-002-09",
+      "title": "Mâu thuẫn mẫu AI-01: hàng 3 trên slice 46/101 khi quy tắc là đếm theo frame + slice (Q-005)",
+      "req_ids": [
+        "REQ-AI01BANG-FBTABLE-002",
+        "REQ-AI01BANG-FBTABLE-014"
+      ],
+      "covers": [
+        "BR-AI01BANG-FBTABLE-002-2",
+        "AC-AI01BANG-FBTABLE-002-2",
+        "BR-AI01BANG-FBTABLE-014-1"
+      ],
+      "type": "exception",
+      "priority": "high",
+      "technique": "Kiểm tra mâu thuẫn trong spec (Q-AI01BANG-005), so sánh với mẫu REQ-014",
+      "preconditions": [
+        "Có region trong bảng. AI-01 đang chọn.",
+        "Frame 46:11 slice 51/101 có hai region Auto PN là #1 và #2 (theo mẫu REQ-014)."
+      ],
+      "test_data": [
+        "Frame 46:11, slice 51/101: region 1 và 2 (Auto PN)",
+        "Frame 46:11, slice 46/101: region 3 (Manual PN), là region đầu tiên của slice này"
+      ],
+      "steps": [
+        {
+          "action": "Vẽ region thứ 3 (Manual PN) trên frame 46:11, slice 46/101.",
+          "expected": "[CẦN XÁC NHẬN] Q-AI01BANG-005: theo BR-2 và AC-2 (đếm theo frame + slice) cột # = 1 và badge '1', nhưng mẫu AI-01 của REQ-014 ghi # = 3. Chờ QA lead chốt quy tắc trước khi chọn giá trị đúng."
+        },
+        {
+          "action": "So sánh cột # của hàng region 3 với hàng 3 trong mẫu REQ-014 (3 Manual PN 46:11 46/101).",
+          "expected": "[CẦN XÁC NHẬN] Không kết luận Pass/Fail cho cột # của hàng này đến khi Q-AI01BANG-005 được trả lời."
+        }
+      ],
+      "expected_result": "[CẦN XÁC NHẬN] Giá trị # đúng cho region trên slice 46/101 chưa xác định: quy tắc BR-2 cho 1, mẫu REQ-014 cho 3 (Q-AI01BANG-005 còn mở).",
+      "source_refs": [
+        "§AI01BANG.5.5-p1",
+        "§AI01BANG.5.5-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-FBTABLE-002-10",
+      "title": "Region Auto do Sync AI Data thêm vào frame + slice đã có region Manual",
+      "req_ids": [
+        "REQ-AI01BANG-FBTABLE-002"
+      ],
+      "covers": [
+        "BR-AI01BANG-FBTABLE-002-1",
+        "BR-AI01BANG-FBTABLE-002-2"
+      ],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "Trạng thái đồng thời: dữ liệu từ hệ thống AI thêm vào frame đã có region",
+      "preconditions": [
+        "Có region trong bảng. AI-01 đang chọn, well có file AI-01 chứa region Auto ở frame 46:11 slice 51/101.",
+        "Frame 46:11 slice 51/101 đã có region Manual A (#1)."
+      ],
+      "test_data": [
+        "Frame 46:11, slice 51/101",
+        "A: Manual PN, # = 1",
+        "Region Auto mới từ AI-01 Sync AI Data trên cùng frame + slice"
+      ],
+      "steps": [
+        {
+          "action": "Bấm 'Sync AI Data' cho AI-01 và xác nhận hộp thoại (Continue).",
+          "expected": "Region Auto mới xuất hiện trên frame 46:11 slice 51/101; A vẫn có badge '1' và cột # = 1."
+        },
+        {
+          "action": "Kiểm tra badge và cột # của region Auto mới.",
+          "expected": "Badge và cột # của region Auto mới khớp nhau. [CẦN XÁC NHẬN] Số gán cho region do sync tạo (spec không nêu thứ tự tạo cho region sync, ví dụ 2 hay theo vị trí khác)."
+        }
+      ],
+      "expected_result": "Region Manual A giữ số 1. [CẦN XÁC NHẬN] Số của region Auto mới do sync tạo; badge và cột # của nó phải khớp nhau.",
+      "source_refs": [
+        "§AI01BANG.5.5-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-FBTABLE-002-11",
+      "title": "Đổi well rồi quay lại: badge và # khớp nhau, thứ tự số sau khi tải lại",
+      "req_ids": [
+        "REQ-AI01BANG-FBTABLE-002"
+      ],
+      "covers": [
+        "BR-AI01BANG-FBTABLE-002-1",
+        "BR-AI01BANG-FBTABLE-002-2"
+      ],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "Trạng thái không đồng bộ: dữ liệu tải lại từ file feedback",
+      "preconditions": [
+        "Có region trong bảng. AI-01 đang chọn, well 01 đã lưu feedback.",
+        "Frame 10:00 slice 30/101 có A (#1) và B (#2), đã được lưu."
+      ],
+      "test_data": [
+        "Well 01, frame 10:00 slice 30/101: A (#1), B (#2)",
+        "Well 02 (well khác để đổi qua lại)"
+      ],
+      "steps": [
+        {
+          "action": "Chọn well 02, rồi quay lại well 01 và chuyển đến frame 10:00 slice 30/101.",
+          "expected": "Badge trên A và B khớp cột # của từng hàng (A = 1, B = 2)."
+        },
+        {
+          "action": "Kiểm tra thứ tự đánh số: A có phải vẫn là số 1 và B là số 2 như trước khi đổi well không.",
+          "expected": "[CẦN XÁC NHẬN] Spec không nêu cách khôi phục thứ tự tạo khi tải lại từ file (file sắp theo frame → slice tăng dần). Chưa xác định được kết quả mong đợi cho thứ tự số."
+        }
+      ],
+      "expected_result": "Badge khớp cột # sau khi tải lại well. [CẦN XÁC NHẬN] Số của A và B có giữ nguyên thứ tự tạo sau khi tải lại hay không.",
+      "source_refs": [
+        "§AI01BANG.5.5-p1"
+      ]
+    }
+  ],
+  "not_applicable": []
+}

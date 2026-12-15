@@ -1,0 +1,42 @@
+{
+  "status": "awaiting_approval",
+  "steps": {},
+  "tasks": {
+    "consolidation": {
+      "failures": 0,
+      "accepted_hash": "5c74d96fdc6ee00580fefe6fb543c578c12378a6406023cd793d2adc17a87658",
+      "accepted_at": "2026-12-14T18:10:48+07:00",
+      "last_errors": []
+    }
+  },
+  "mode": "project",
+  "project": "ai01-pn",
+  "project_file": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\evaluation\\samples\\ai01\\project.yaml",
+  "specs": [
+    {
+      "id": "AI01VE",
+      "files": [
+        "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\evaluation\\samples\\ai01\\01-ve-chinh-sua.md"
+      ],
+      "depends_on": []
+    },
+    {
+      "id": "AI01BANG",
+      "files": [
+        "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\evaluation\\samples\\ai01\\02-bang-timeline.md"
+      ],
+      "depends_on": []
+    },
+    {
+      "id": "AI01EVAL",
+      "files": [
+        "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\evaluation\\samples\\ai01\\03-evaluation-luu-khoa.md"
+      ],
+      "depends_on": []
+    }
+  ],
+  "updated_at": "2026-12-15T11:02:58+07:00",
+  "step": "bundle",
+  "exported_mtime": 1797307378.473967,
+  "exported_bundle_sha256": "c325b1bb6ba4814fb9e968a51ae5a93296e44a2b97aa8e0b6cb64c19842988ed"
+}

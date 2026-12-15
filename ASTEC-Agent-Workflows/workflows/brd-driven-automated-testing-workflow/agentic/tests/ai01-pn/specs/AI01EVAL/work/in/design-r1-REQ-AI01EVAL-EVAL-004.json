@@ -1,0 +1,780 @@
+{
+ "task_id": "design-r1-REQ-AI01EVAL-EVAL-004",
+ "agent": "testgen:test-designer",
+ "run_dir": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01EVAL",
+ "output": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01EVAL\\work\\out\\design-r1-REQ-AI01EVAL-EVAL-004.json",
+ "schema": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\schemas\\design_result.json",
+ "read": [
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01EVAL\\context\\shared.md",
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01EVAL\\spec_tagged.md",
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\templates\\testcases\\tc-ai-01-pn.json"
+ ],
+ "spec_id": "AI01EVAL",
+ "context_hash": "7b478112625162f77cb53cecc22039430711d0858131afa94727456533150ed1",
+ "extra_hash": "baa0e07a3481476f8c2221cf8bf24a8fc1ad078adc9768dd8b73ae9075edfc36",
+ "data": {
+  "requirement": {
+   "id": "REQ-AI01EVAL-EVAL-004",
+   "title": "Hành vi dropdown Set: đặt/xóa giá trị annotator",
+   "type": "functional",
+   "module": "EVAL",
+   "description": "Dropdown hiển thị `Select value...` khi chưa có giá trị annotator; chọn một giá trị hiển thị lên card 2; chọn `None` xóa card 2 về `None` và dropdown về `Select value...`.",
+   "source_refs": [
+    "§AI01EVAL.3.8-p4",
+    "§AI01EVAL.3.8-p5",
+    "§AI01EVAL.3.8-p6"
+   ],
+   "actors": [
+    "Annotator"
+   ],
+   "preconditions": [
+    "Module AI-01 hoặc AI-02",
+    "Annotator có quyền sửa well (không ở chế độ view only)"
+   ],
+   "business_rules": [
+    {
+     "id": "BR-AI01EVAL-EVAL-004-1",
+     "text": "Khi giá trị annotator là None, dropdown hiển thị `Select value...` (màu xám)."
+    },
+    {
+     "id": "BR-AI01EVAL-EVAL-004-2",
+     "text": "Khi đã chọn giá trị, dropdown hiển thị giá trị đó."
+    },
+    {
+     "id": "BR-AI01EVAL-EVAL-004-3",
+     "text": "Chọn một giá trị trong dropdown thì hiện giá trị đó ở card 2."
+    },
+    {
+     "id": "BR-AI01EVAL-EVAL-004-4",
+     "text": "Chọn `None` thì card 2 về `None` và dropdown về `Select value...`."
+    },
+    {
+     "id": "BR-AI01EVAL-EVAL-004-5",
+     "text": "Cho phép chọn giá trị trùng giá trị AI."
+    }
+   ],
+   "acceptance_criteria": [
+    {
+     "id": "AC-AI01EVAL-EVAL-004-1",
+     "text": "Trạng thái ban đầu: dropdown hiển thị `Select value...` màu xám, card 2 `None`."
+    },
+    {
+     "id": "AC-AI01EVAL-EVAL-004-2",
+     "text": "Chọn từng giá trị `0`, `1`, `2`, `3`, `4+` (AI-01) và `True`, `False` (AI-02): card 2 hiển thị đúng giá trị, dropdown hiển thị giá trị đã chọn."
+    },
+    {
+     "id": "AC-AI01EVAL-EVAL-004-3",
+     "text": "Sau khi đã có giá trị, chọn `None`: card 2 về `None`, dropdown về `Select value...`."
+    },
+    {
+     "id": "AC-AI01EVAL-EVAL-004-4",
+     "text": "Chọn giá trị bằng giá trị AI: được chấp nhận, card 2 hiện giá trị đó."
+    }
+   ],
+   "related_req_ids": [
+    "REQ-AI01EVAL-EVAL-002",
+    "REQ-AI01EVAL-EVAL-005",
+    "REQ-AI01EVAL-EVAL-007"
+   ],
+   "ambiguities": []
+  },
+  "related_requirements": [
+   {
+    "id": "REQ-AI01EVAL-EVAL-002",
+    "title": "Bố cục một hàng: card AI value, card Annotator, dropdown Set",
+    "type": "functional",
+    "module": "EVAL",
+    "description": "Panel gồm một hàng từ trái sang phải với 3 phần tử: card giá trị AI (read-only, caption `AI Predicted`), card giá trị annotator (caption `Annotator`), label + dropdown (hint `Only if AI is wrong`).",
+    "source_refs": [
+     "§AI01EVAL.3.8-p3",
+     "§AI01EVAL.3.8-p4"
+    ],
+    "actors": [
+     "Annotator"
+    ],
+    "preconditions": [
+     "Module AI-01 hoặc AI-02"
+    ],
+    "business_rules": [
+     {
+      "id": "BR-AI01EVAL-EVAL-002-1",
+      "text": "Thứ tự trái → phải: (1) card AI value, (2) card annotator value, (3) label + dropdown."
+     },
+     {
+      "id": "BR-AI01EVAL-EVAL-002-2",
+      "text": "Card 1: read-only, caption `AI Predicted` dưới card; AI-01: giá trị = số PN, tên `PN`; AI-02: giá trị `True`/`False`, tên `Micro PN`."
+     },
+     {
+      "id": "BR-AI01EVAL-EVAL-002-3",
+      "text": "Card 2: caption `Annotator` dưới card; mặc định `None` cho cả AI-01 và AI-02."
+     },
+     {
+      "id": "BR-AI01EVAL-EVAL-002-4",
+      "text": "Phần tử 3: AI-01 label `Set PN`, các lựa chọn `None`, `0`, `1`, `2`, `3`, `4+`; AI-02 label `Set Micro PN`, các lựa chọn `None`, `True`, `False`."
+     },
+     {
+      "id": "BR-AI01EVAL-EVAL-002-5",
+      "text": "Hint `Only if AI is wrong` hiển thị dưới dropdown."
+     },
+     {
+      "id": "BR-AI01EVAL-EVAL-002-6",
+      "text": "Click vào card không làm gì."
+     }
+    ],
+    "acceptance_criteria": [
+     {
+      "id": "AC-AI01EVAL-EVAL-002-1",
+      "text": "AI-01: hàng có card `PN` (AI Predicted), card `PN` (Annotator) mặc định `None`, và `Set PN` với đúng 6 lựa chọn `None`, `0`, `1`, `2`, `3`, `4+`."
+     },
+     {
+      "id": "AC-AI01EVAL-EVAL-002-2",
+      "text": "AI-02: hàng có card `Micro PN` (AI Predicted), card `Micro PN` (Annotator) mặc định `None`, và `Set Micro PN` với đúng 3 lựa chọn `None`, `True`, `False`."
+     },
+     {
+      "id": "AC-AI01EVAL-EVAL-002-3",
+      "text": "Caption `AI Predicted`, `Annotator` và hint `Only if AI is wrong` hiển thị đúng chỗ."
+     },
+     {
+      "id": "AC-AI01EVAL-EVAL-002-4",
+      "text": "Click vào card AI hoặc card Annotator: không có thay đổi nào."
+     }
+    ],
+    "related_req_ids": [
+     "REQ-AI01EVAL-EVAL-001",
+     "REQ-AI01EVAL-EVAL-003",
+     "REQ-AI01EVAL-EVAL-004"
+    ],
+    "ambiguities": [
+     "Spec không nêu có dropdown lựa chọn `5`, `6`... cho PN (chỉ có tối đa `4+`).",
+     "Spec không nói rõ chuỗi hiển thị ở card annotator AI-02 ngoài `True`/`False`/`None` (cùng kiểu với card AI)."
+    ]
+   },
+   {
+    "id": "REQ-AI01EVAL-EVAL-005",
+    "title": "Viền cam khi giá trị annotator khác giá trị AI (Corrected)",
+    "type": "functional",
+    "module": "EVAL",
+    "description": "Khi card 2 có giá trị khác giá trị AI thì card 2 có viền cam 2 px `#F28C28`. Với PN, `4+` bằng mọi giá trị AI >= 4. Giá trị đặt khi AI chưa có giá trị tính là khác. Chọn đúng giá trị AI thì không có viền cam.",
+    "source_refs": [
+     "§AI01EVAL.3.8-p6"
+    ],
+    "actors": [
+     "Annotator"
+    ],
+    "preconditions": [
+     "Module AI-01 hoặc AI-02"
+    ],
+    "business_rules": [
+     {
+      "id": "BR-AI01EVAL-EVAL-005-1",
+      "text": "Card 2 có giá trị và giá trị đó khác giá trị AI: viền cam dày 2 px, màu `#F28C28`."
+     },
+     {
+      "id": "BR-AI01EVAL-EVAL-005-2",
+      "text": "AI-01: `4+` được coi là bằng mọi giá trị AI >= 4 (không viền cam)."
+     },
+     {
+      "id": "BR-AI01EVAL-EVAL-005-3",
+      "text": "Giá trị annotator đặt khi AI chưa có giá trị (None) được coi là khác (có viền cam)."
+     },
+     {
+      "id": "BR-AI01EVAL-EVAL-005-4",
+      "text": "Chọn đúng giá trị của AI: cho phép, không có viền cam."
+     },
+     {
+      "id": "BR-AI01EVAL-EVAL-005-5",
+      "text": "Card 2 là `None` thì không có viền cam (suy từ điều kiện 'has a value')."
+     }
+    ],
+    "acceptance_criteria": [
+     {
+      "id": "AC-AI01EVAL-EVAL-005-1",
+      "text": "AI-01 AI=2, annotator=3: card 2 có viền cam 2 px `#F28C28`."
+     },
+     {
+      "id": "AC-AI01EVAL-EVAL-005-2",
+      "text": "AI-01 AI=2, annotator=2: không có viền cam."
+     },
+     {
+      "id": "AC-AI01EVAL-EVAL-005-3",
+      "text": "AI-01 AI=4 (hoặc 5, ...), annotator=`4+`: không có viền cam."
+     },
+     {
+      "id": "AC-AI01EVAL-EVAL-005-4",
+      "text": "AI-01 AI=3, annotator=`4+`: có viền cam."
+     },
+     {
+      "id": "AC-AI01EVAL-EVAL-005-5",
+      "text": "AI-01 AI=None, annotator=0: có viền cam."
+     },
+     {
+      "id": "AC-AI01EVAL-EVAL-005-6",
+      "text": "AI-02 AI=True, annotator=False: có viền cam; annotator=True: không có viền cam."
+     },
+     {
+      "id": "AC-AI01EVAL-EVAL-005-7",
+      "text": "Chọn `None` sau khi có viền cam: viền cam biến mất."
+     }
+    ],
+    "related_req_ids": [
+     "REQ-AI01EVAL-EVAL-004"
+    ],
+    "ambiguities": [
+     "Spec không nói rõ viền khi card 2 là `None` (suy luận không có viền).",
+     "Spec không nói rõ AI-02 khi AI chưa có giá trị và annotator đặt `True`/`False` có viền cam hay không; theo quy tắc chung 'AI chưa có giá trị' tính là khác."
+    ]
+   },
+   {
+    "id": "REQ-AI01EVAL-EVAL-007",
+    "title": "Mỗi thay đổi giá trị Evaluation là một bước undo",
+    "type": "functional",
+    "module": "EVAL",
+    "description": "Mỗi lần đổi giá trị annotator tạo đúng một bước undo trên stack (dish, well, module); chọn lại giá trị hiện tại không thêm bước; không có toast; Undo/Redo cập nhật card và dropdown.",
+    "source_refs": [
+     "§AI01EVAL.3.8-p6"
+    ],
+    "actors": [
+     "Annotator"
+    ],
+    "preconditions": [
+     "Module AI-01 hoặc AI-02"
+    ],
+    "business_rules": [
+     {
+      "id": "BR-AI01EVAL-EVAL-007-1",
+      "text": "Mỗi thay đổi là một bước undo trên stack của (dish, well, module), tên `Set PN` (AI-01) / `Set Micro PN` (AI-02)."
+     },
+     {
+      "id": "BR-AI01EVAL-EVAL-007-2",
+      "text": "Chọn lại đúng giá trị hiện tại không thêm bước undo."
+     },
+     {
+      "id": "BR-AI01EVAL-EVAL-007-3",
+      "text": "Không hiện toast khi đổi giá trị."
+     },
+     {
+      "id": "BR-AI01EVAL-EVAL-007-4",
+      "text": "Undo / Redo cập nhật cả card và dropdown."
+     }
+    ],
+    "acceptance_criteria": [
+     {
+      "id": "AC-AI01EVAL-EVAL-007-1",
+      "text": "Đặt `3` rồi Undo: card 2 về giá trị trước (`None`), dropdown về `Select value...`."
+     },
+     {
+      "id": "AC-AI01EVAL-EVAL-007-2",
+      "text": "Sau Undo, Redo: card 2 và dropdown trở lại `3`."
+     },
+     {
+      "id": "AC-AI01EVAL-EVAL-007-3",
+      "text": "Chọn lại đúng giá trị hiện tại: Undo không thêm bước nào cho thao tác này."
+     },
+     {
+      "id": "AC-AI01EVAL-EVAL-007-4",
+      "text": "Đổi giá trị không hiện toast."
+     },
+     {
+      "id": "AC-AI01EVAL-EVAL-007-5",
+      "text": "Tên bước undo là `Set PN` (AI-01) và `Set Micro PN` (AI-02)."
+     }
+    ],
+    "related_req_ids": [
+     "REQ-AI01EVAL-EVAL-004",
+     "REQ-AI01EVAL-EVAL-005"
+    ],
+    "ambiguities": [
+     "Undo/Redo đổi giá trị annotator thì viền cam cập nhật theo; spec chỉ nói cập nhật 'cards and dropdown'."
+    ]
+   }
+  ],
+  "role_matrix": [
+   {
+    "role": "Annotator – PC giữ khóa well (editor)",
+    "allowed_actions": [
+     "Khóa/mở khóa frame bằng nút Frame review (AI-01/02/05/09)",
+     "Đặt/xóa giá trị annotator trong panel Evaluation (AI-01/02)",
+     "Vẽ, sửa, thêm/xóa đỉnh, đổi label, Delete, paste, Hide/Show, grade, sửa interval/stage, AI-08/AI-10 Save",
+     "Sync AI Data, Undo/Redo",
+     "Upload Annotation Data (gửi thư mục feedback/)",
+     "Điều hướng well/frame/slice/module, timeline, chọn dòng bảng, zoom/pan, copy"
+    ],
+    "denied_actions": [
+     "Ghi file khi khóa đã bị PC khác chiếm (thay đổi chưa ghi bị bỏ)"
+    ]
+   },
+   {
+    "role": "Annotator – PC chỉ xem (view only)",
+    "allowed_actions": [
+     "Điều hướng well/frame/slice/module, timeline",
+     "Chọn dòng trong bảng, zoom/pan, copy",
+     "Retry lấy khóa nếu khóa trống",
+     "Take over khi khóa held hoặc expired (có xác nhận, mặc định No)"
+    ],
+    "denied_actions": [
+     "Vẽ, sửa, thêm/xóa đỉnh, đổi label, Delete, paste, Hide/Show, grade",
+     "Đặt giá trị Evaluation",
+     "Sửa interval/stage, AI-08/AI-10 Save",
+     "Sync AI Data",
+     "Đổi Frame review (khóa/mở khóa frame)",
+     "Undo/Redo"
+    ]
+   }
+  ],
+  "open_questions": [],
+  "rework": {
+   "current_design": {
+    "req_id": "REQ-AI01EVAL-EVAL-004",
+    "test_cases": [
+     {
+      "id": "TC-AI01EVAL-EVAL-004-01",
+      "title": "Trạng thái ban đầu của dropdown Set PN và card Annotator",
+      "req_ids": [
+       "REQ-AI01EVAL-EVAL-004"
+      ],
+      "covers": [
+       "BR-AI01EVAL-EVAL-004-1",
+       "AC-AI01EVAL-EVAL-004-1"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Kiểm trạng thái ban đầu (state)",
+      "preconditions": [
+       "Module AI-01 đang chọn, Annotator có quyền sửa well (không ở chế độ view only).",
+       "Well 02 chưa đặt giá trị annotator; AI value của well 02 = 2 (đã Sync AI Data)."
+      ],
+      "test_data": [
+       "Module AI-01, well 02, AI value hiển thị '2'",
+       "Annotator value: chưa đặt (None)"
+      ],
+      "steps": [
+       {
+        "action": "Mở panel Evaluation của well 02 ở module AI-01, nhìn card Annotator và dropdown 'Set PN'.",
+        "expected": "Card Annotator hiển thị 'None' màu xám (#888); dropdown hiển thị 'Select value...' màu xám, chưa có giá trị nào được chọn."
+       }
+      ],
+      "expected_result": "Card Annotator hiển thị 'None' màu xám; dropdown hiển thị 'Select value...' màu xám.",
+      "source_refs": [
+       "§AI01EVAL.3.8-p4",
+       "§AI01EVAL.3.8-p5"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-EVAL-004-02",
+      "title": "Chọn từng giá trị PN 0, 1, 2, 3, 4+ hiển thị lên card Annotator và dropdown",
+      "req_ids": [
+       "REQ-AI01EVAL-EVAL-004"
+      ],
+      "covers": [
+       "BR-AI01EVAL-EVAL-004-2",
+       "BR-AI01EVAL-EVAL-004-3",
+       "AC-AI01EVAL-EVAL-004-2"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "EP (từng lớp giá trị trong danh sách PN)",
+      "preconditions": [
+       "Module AI-01 đang chọn, Annotator có quyền sửa well.",
+       "Well 02 chưa đặt giá trị annotator; AI value = 2."
+      ],
+      "test_data": [
+       "Module AI-01, well 02, AI value = 2",
+       "Giá trị chọn lần lượt trong 'Set PN': 0, 1, 2, 3, 4+"
+      ],
+      "steps": [
+       {
+        "action": "Mở dropdown 'Set PN', chọn 0.",
+        "expected": "Card Annotator hiển thị '0'; dropdown hiển thị '0'."
+       },
+       {
+        "action": "Lần lượt chọn 1, 2, 3 trong dropdown.",
+        "expected": "Sau mỗi lần chọn, card Annotator và dropdown hiển thị đúng giá trị vừa chọn."
+       },
+       {
+        "action": "Chọn 4+ trong dropdown.",
+        "expected": "Card Annotator hiển thị '4+' (không hiển thị '4'); dropdown hiển thị '4+'."
+       }
+      ],
+      "expected_result": "Với mỗi giá trị 0, 1, 2, 3, 4+, card Annotator hiển thị đúng giá trị (4+ hiển thị là '4+') và dropdown hiển thị đúng giá trị đã chọn.",
+      "source_refs": [
+       "§AI01EVAL.3.8-p5",
+       "§AI01EVAL.3.8-p6"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-EVAL-004-03",
+      "title": "Chọn True và False của AI-02 hiển thị lên card Annotator và dropdown",
+      "req_ids": [
+       "REQ-AI01EVAL-EVAL-004"
+      ],
+      "covers": [
+       "BR-AI01EVAL-EVAL-004-2",
+       "BR-AI01EVAL-EVAL-004-3",
+       "AC-AI01EVAL-EVAL-004-2"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "EP (lớp giá trị boolean của AI-02)",
+      "preconditions": [
+       "Module AI-02 đang chọn, Annotator có quyền sửa well.",
+       "Well 03 chưa đặt giá trị annotator; AI value = True."
+      ],
+      "test_data": [
+       "Module AI-02, well 03, AI value hiển thị 'True'",
+       "Giá trị chọn lần lượt trong 'Set Micro PN': False, True"
+      ],
+      "steps": [
+       {
+        "action": "Mở dropdown 'Set Micro PN', chọn False.",
+        "expected": "Card Annotator hiển thị 'False' màu đỏ #C62828; dropdown hiển thị 'False'."
+       },
+       {
+        "action": "Chọn True trong dropdown.",
+        "expected": "Card Annotator hiển thị 'True' màu xanh #2E9E4F; dropdown hiển thị 'True'."
+       }
+      ],
+      "expected_result": "Card Annotator và dropdown hiển thị đúng giá trị True hoặc False vừa chọn.",
+      "source_refs": [
+       "§AI01EVAL.3.8-p4",
+       "§AI01EVAL.3.8-p5",
+       "§AI01EVAL.3.8-p6"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-EVAL-004-04",
+      "title": "Chọn None sau khi đã có giá trị đưa card Annotator và dropdown về trạng thái ban đầu",
+      "req_ids": [
+       "REQ-AI01EVAL-EVAL-004"
+      ],
+      "covers": [
+       "BR-AI01EVAL-EVAL-004-4",
+       "AC-AI01EVAL-EVAL-004-3"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "State transition (có giá trị -> None)",
+      "preconditions": [
+       "Module AI-01 đang chọn, Annotator có quyền sửa well.",
+       "Well 02 đã đặt annotator = 3; AI value = 2."
+      ],
+      "test_data": [
+       "Module AI-01, well 02, AI value = 2",
+       "Annotator value trước thao tác = 3"
+      ],
+      "steps": [
+       {
+        "action": "Xác nhận card Annotator đang hiển thị '3' và dropdown hiển thị '3'.",
+        "expected": "Card Annotator = '3'; dropdown = '3'."
+       },
+       {
+        "action": "Chọn None trong dropdown 'Set PN'.",
+        "expected": "Card Annotator về 'None' màu xám; dropdown về 'Select value...' màu xám."
+       }
+      ],
+      "expected_result": "Sau khi chọn None, card Annotator hiển thị 'None' và dropdown hiển thị 'Select value...'.",
+      "source_refs": [
+       "§AI01EVAL.3.8-p5",
+       "§AI01EVAL.3.8-p6"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-EVAL-004-05",
+      "title": "Chọn giá trị trùng giá trị AI được chấp nhận và hiển thị lên card Annotator",
+      "req_ids": [
+       "REQ-AI01EVAL-EVAL-004"
+      ],
+      "covers": [
+       "BR-AI01EVAL-EVAL-004-5",
+       "AC-AI01EVAL-EVAL-004-4"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Decision table (annotator = AI value)",
+      "preconditions": [
+       "Module AI-01 đang chọn, Annotator có quyền sửa well.",
+       "Well 02 chưa đặt giá trị annotator; AI value = 2."
+      ],
+      "test_data": [
+       "Module AI-01, well 02, AI value = 2",
+       "Giá trị chọn: 2 (bằng giá trị AI)"
+      ],
+      "steps": [
+       {
+        "action": "Mở dropdown 'Set PN', chọn 2.",
+        "expected": "Thao tác được chấp nhận: card Annotator hiển thị '2'; dropdown hiển thị '2'."
+       }
+      ],
+      "expected_result": "Chọn giá trị bằng AI value được chấp nhận; card Annotator hiển thị '2' và dropdown hiển thị '2'.",
+      "source_refs": [
+       "§AI01EVAL.3.8-p6"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-EVAL-004-06",
+      "title": "Giá trị 0 là giá trị đã đặt, khác None và khác Select value...",
+      "req_ids": [
+       "REQ-AI01EVAL-EVAL-004"
+      ],
+      "covers": [
+       "BR-AI01EVAL-EVAL-004-1",
+       "BR-AI01EVAL-EVAL-004-2"
+      ],
+      "type": "boundary",
+      "priority": "medium",
+      "technique": "BVA (biên dưới miền PN = 0 so với trạng thái None)",
+      "preconditions": [
+       "Module AI-01 đang chọn, Annotator có quyền sửa well.",
+       "Well 02 chưa đặt giá trị annotator; AI value = 2."
+      ],
+      "test_data": [
+       "Module AI-01, well 02, AI value = 2",
+       "Giá trị chọn: 0 (biên dưới của miền PN)"
+      ],
+      "steps": [
+       {
+        "action": "Mở dropdown 'Set PN', chọn 0.",
+        "expected": "Card Annotator hiển thị '0' (không hiển thị 'None'); dropdown hiển thị '0' (không hiển thị 'Select value...')."
+       }
+      ],
+      "expected_result": "Giá trị 0 được coi là giá trị đã đặt: card Annotator hiển thị '0' và dropdown hiển thị '0', không quay về None hay Select value...",
+      "source_refs": [
+       "§AI01EVAL.3.8-p5",
+       "§AI01EVAL.3.8-p6"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-EVAL-004-07",
+      "title": "Module ngoài AI-01 và AI-02 không hiển thị dropdown Set và card Annotator",
+      "req_ids": [
+       "REQ-AI01EVAL-EVAL-004"
+      ],
+      "covers": [],
+      "type": "negative",
+      "priority": "medium",
+      "technique": "Error guessing (chọn module ngoài precondition)",
+      "preconditions": [
+       "Module AI-03 (không thuộc AI-01 hoặc AI-02) đang được chọn.",
+       "Annotator có quyền sửa well."
+      ],
+      "test_data": [
+       "Module AI-03, well 02"
+      ],
+      "steps": [
+       {
+        "action": "Nhìn vị trí panel Evaluation ở module AI-03.",
+        "expected": "Không hiển thị card Annotator, không hiển thị dropdown 'Set ...' và không hiển thị 'Select value...' ở vị trí đó."
+       }
+      ],
+      "expected_result": "Ở module AI-03, không có dropdown Set và không có card Annotator; khu vực đó không hiển thị gì.",
+      "source_refs": [
+       "§AI01EVAL.3.8-p4"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-EVAL-004-08",
+      "title": "Annotator giữ khóa well (editor) được đặt giá trị annotator",
+      "req_ids": [
+       "REQ-AI01EVAL-EVAL-004"
+      ],
+      "covers": [
+       "BR-AI01EVAL-EVAL-004-3"
+      ],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Phân quyền: vai trò được phép (Annotator – PC giữ khóa well, editor)",
+      "preconditions": [
+       "PC hiện tại giữ khóa well 02 (editor, không view only).",
+       "Module AI-01; AI value = 2; annotator hiện 'None'."
+      ],
+      "test_data": [
+       "PC giữ khóa well 02, module AI-01, AI value = 2",
+       "Giá trị chọn: 3"
+      ],
+      "steps": [
+       {
+        "action": "Mở dropdown 'Set PN', chọn 3.",
+        "expected": "Card Annotator hiển thị '3'; dropdown hiển thị '3'."
+       }
+      ],
+      "expected_result": "Vai trò editor đặt được giá trị annotator: card Annotator hiển thị '3' và dropdown hiển thị '3'.",
+      "source_refs": [
+       "§AI01EVAL.3.8-p6",
+       "§AI01EVAL.14.11-p2"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-EVAL-004-09",
+      "title": "Annotator PC chỉ xem (view only) không được đặt giá trị annotator",
+      "req_ids": [
+       "REQ-AI01EVAL-EVAL-004"
+      ],
+      "covers": [
+       "BR-AI01EVAL-EVAL-004-3"
+      ],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Phân quyền: vai trò bị cấm (Annotator – PC chỉ xem)",
+      "preconditions": [
+       "PC hiện tại ở chế độ view only với well 02 (không giữ khóa).",
+       "Module AI-01; AI value = 2; annotator hiện 'None'."
+      ],
+      "test_data": [
+       "PC view only, well 02 đang do PC-LAB2 (user astec) giữ khóa",
+       "Giá trị thử chọn: 3"
+      ],
+      "steps": [
+       {
+        "action": "Mở dropdown 'Set PN' (đang mờ) và chọn 3.",
+        "expected": "Thao tác bị từ chối: card Annotator vẫn 'None', dropdown vẫn 'Select value...'; hiển thị thông báo từ chối theo §AI01EVAL.14.11-p3 (mục Refused action). [CẦN XÁC NHẬN] Spec role_matrix chỉ nêu 'Đặt giá trị Evaluation' bị cấm, chưa nêu cách chặn (dropdown bị vô hiệu hay toast) và nội dung thông báo chính xác."
+       }
+      ],
+      "expected_result": "PC chỉ xem không đặt được giá trị: card Annotator vẫn 'None' và dropdown vẫn 'Select value...'. [CẦN XÁC NHẬN] cách chặn và nội dung thông báo.",
+      "source_refs": [
+       "§AI01EVAL.14.11-p2",
+       "§AI01EVAL.14.11-p3"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-EVAL-004-10",
+      "title": "Annotator PC chỉ xem (view only) không được xóa giá trị annotator về None",
+      "req_ids": [
+       "REQ-AI01EVAL-EVAL-004"
+      ],
+      "covers": [
+       "BR-AI01EVAL-EVAL-004-4"
+      ],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Phân quyền: vai trò bị cấm (thao tác xóa giá trị)",
+      "preconditions": [
+       "PC hiện tại ở chế độ view only với well 02.",
+       "Well 02 đã có annotator = 3 từ trước; AI value = 2."
+      ],
+      "test_data": [
+       "PC view only, well 02, annotator hiện = 3",
+       "Giá trị thử chọn: None"
+      ],
+      "steps": [
+       {
+        "action": "Mở dropdown 'Set PN' (đang mờ) và chọn None.",
+        "expected": "Thao tác bị từ chối: card Annotator vẫn '3', dropdown vẫn '3'. [CẦN XÁC NHẬN] cách chặn và nội dung thông báo, như TC-AI01EVAL-EVAL-004-09."
+       }
+      ],
+      "expected_result": "PC chỉ xem không xóa được giá trị: card Annotator vẫn '3' và dropdown vẫn '3'. [CẦN XÁC NHẬN] cách chặn và nội dung thông báo.",
+      "source_refs": [
+       "§AI01EVAL.14.11-p2",
+       "§AI01EVAL.14.11-p3"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-EVAL-004-11",
+      "title": "Mất khóa well giữa chừng: giá trị annotator chưa ghi bị bỏ",
+      "req_ids": [
+       "REQ-AI01EVAL-EVAL-004"
+      ],
+      "covers": [
+       "BR-AI01EVAL-EVAL-004-3"
+      ],
+      "type": "exception",
+      "priority": "high",
+      "technique": "Error guessing (dữ liệu đồng thời: PC khác takeover khi còn thay đổi chưa ghi)",
+      "preconditions": [
+       "PC-A đang giữ khóa well 02 (editor), module AI-01; AI value = 2; annotator hiện 'None'.",
+       "PC-B (PC-LAB3) thực hiện Take over well 02 trước khi PC-A ghi file."
+      ],
+      "test_data": [
+       "PC-A giữ khóa well 02, giá trị chọn: 3 (chưa ghi)",
+       "PC-B = PC-LAB3 (user astec), Take over well 02"
+      ],
+      "steps": [
+       {
+        "action": "PC-A chọn 3 trong 'Set PN'; ngay sau đó PC-B Take over well 02 trước khi PC-A ghi (autosave khoảng 1 s).",
+        "expected": "[CẦN XÁC NHẬN] Card Annotator của PC-A sau khi mất khóa."
+       },
+       {
+        "action": "PC-A thực hiện thao tác tiếp theo làm phát sinh ghi file (kiểm tra khóa trước khi ghi).",
+        "expected": "Giá trị 3 không được ghi vào file của well 02; PC-A hiển thị thông báo theo §AI01EVAL.14.11-p3 (mục Lock lost): 'Well 02 was taken over by PC-LAB3 (user astec) – your last changes were not saved'; PC-A chuyển sang view only."
+       }
+      ],
+      "expected_result": "Giá trị 3 chưa ghi bị bỏ khi mất khóa; PC-A hiện thông báo mất khóa và chuyển sang view only. [CẦN XÁC NHẬN] trạng thái hiển thị card Annotator và dropdown sau khi mất khóa.",
+      "source_refs": [
+       "§AI01EVAL.14.11-p2",
+       "§AI01EVAL.14.11-p3"
+      ]
+     }
+    ],
+    "not_applicable": []
+   },
+   "findings": [
+    {
+     "id": "F-AI01EVAL-003",
+     "kind": "missing_coverage",
+     "severity": "major",
+     "req_id": "REQ-AI01EVAL-EVAL-004",
+     "tc_ids": [],
+     "detail": "§14.11-p2 quy định Take over (khi khóa đang giữ hoặc đã hết hạn) phải hỏi xác nhận với mặc định No, và §14.11-p3 ghi rõ hộp xác nhận 'Yes / No, default No'. Không có case nào kiểm nhánh No (khóa cũ giữ nguyên, PC hiện tại vẫn view only) hay việc mặc định là No. Nút Retry (lấy khóa khi khóa đang trống) cũng không có case riêng; TC-007-13 chỉ nhắc 'Retry hoặc Take over' trong một bước không xác định nhánh. Các case take over hiện có (TC-005-16, TC-006-23, TC-009-19) đều chọn Yes. Nếu nhánh No hoặc mặc định bị lỗi, PC có thể cướp khóa của người đang sửa và làm mất thay đổi chưa ghi.",
+     "suggestion": "Thêm case REQ-004: (1) Take over khi khóa đang giữ, hộp xác nhận mặc định là No, bấm No thì khóa vẫn của PC cũ và PC hiện tại vẫn view only; (2) Retry khi khóa đang trống thì PC lấy được khóa và chuyển sang editable; (3) Retry khi khóa vẫn đang giữ thì PC vẫn view only và không đổi trạng thái khóa.",
+     "source_refs": [
+      "§AI01EVAL.14.11-p2",
+      "§AI01EVAL.14.11-p3"
+     ]
+    },
+    {
+     "id": "F-AI01EVAL-004",
+     "kind": "missing_coverage",
+     "severity": "major",
+     "req_id": "REQ-AI01EVAL-EVAL-004",
+     "tc_ids": [],
+     "detail": "Các nhánh vòng đời khóa trong §14.11 chưa có case nào: (a) khóa không refresh quá 5 phút thì coi là hết hạn, banner 'View only – the lock of ... expired' và hộp Take over không có chữ 'active'; (b) không thao tác 10 phút thì khóa được nhả, banner 'released after 10 min', và lần nhấn chuột kế tiếp lấy lại khóa; (c) PC đang view only kiểm lại mỗi 30 s, khi holder nhả thì tự lấy khóa và báo 'Well 03 is now editable'; (d) rời tab AI Annotation hoặc Feedback thì khóa được nhả. Trong bộ không có case nào kiểm các nhánh này.",
+     "suggestion": "Thêm case cho từng nhánh: khóa quá 5 phút không refresh thì banner expired và Take over không hỏi 'active'; idle 10 phút thì banner released và nhấn chuột lại lấy lại khóa; PC view only, holder nhả thì sau tối đa 30 s hiện toast 'Well 03 is now editable'; rời tab AI Annotation thì khóa được nhả.",
+     "source_refs": [
+      "§AI01EVAL.14.11-p2",
+      "§AI01EVAL.14.11-p3"
+     ]
+    },
+    {
+     "id": "F-AI01EVAL-005",
+     "kind": "duplicate",
+     "severity": "minor",
+     "req_id": "REQ-AI01EVAL-EVAL-004",
+     "tc_ids": [
+      "TC-AI01EVAL-EVAL-001-12",
+      "TC-AI01EVAL-EVAL-002-15",
+      "TC-AI01EVAL-EVAL-003-13",
+      "TC-AI01EVAL-EVAL-004-09",
+      "TC-AI01EVAL-EVAL-004-10",
+      "TC-AI01EVAL-EVAL-005-15",
+      "TC-AI01EVAL-EVAL-006-18",
+      "TC-AI01EVAL-EVAL-007-11",
+      "TC-AI01EVAL-EVAL-008-13",
+      "TC-AI01EVAL-EVAL-009-17"
+     ],
+     "detail": "Mười case cùng kiểm một lớp: PC view only đặt hoặc xóa giá trị trong Set PN bị chặn, hiện toast 'Well 0x is being edited on ... – view only', và card annotator không đổi. Chúng khác nhau ở REQ đứng tên, giá trị thử hoặc well, nhưng expected giống nhau. Các case này kiểm cùng một hành vi của §14.11-p2 và p3.",
+     "suggestion": "Gộp các case này về một case đại diện cho đặt giá trị bị chặn (ví dụ TC-004-09) và một case cho Undo bị chặn (ví dụ TC-007-11). Xóa các case còn lại, hoặc giữ lại chỉ khi kiểm một khía cạnh khác (ví dụ Sync AI Data bị chặn ở TC-006-19).",
+     "source_refs": [
+      "§AI01EVAL.14.11-p2",
+      "§AI01EVAL.14.11-p3"
+     ]
+    },
+    {
+     "id": "F-AI01EVAL-006",
+     "kind": "duplicate",
+     "severity": "minor",
+     "req_id": "REQ-AI01EVAL-EVAL-004",
+     "tc_ids": [
+      "TC-AI01EVAL-EVAL-004-11",
+      "TC-AI01EVAL-EVAL-005-16",
+      "TC-AI01EVAL-EVAL-006-23",
+      "TC-AI01EVAL-EVAL-009-19"
+     ],
+     "detail": "Bốn case cùng kiểm một tình huống: PC đang có thay đổi chưa ghi bị PC khác take over, thay đổi đó bị bỏ, hiện toast 'was taken over by ... – your last changes were not saved' và chuyển sang view only. Expected giống nhau; chỉ REQ đứng tên và số lượng bước khác nhau.",
+     "suggestion": "Giữ TC-009-19 (có kiểm file không ghi giá trị 3). Bỏ TC-004-11 và TC-006-23. TC-005-16 chỉ giữ nếu kiểm một điều khác, ví dụ viền cam biến mất sau khi mất khóa, và khi đó cần bỏ [CẦN XÁC NHẬN] đã dùng sẵn.",
+     "source_refs": [
+      "§AI01EVAL.14.11-p2",
+      "§AI01EVAL.14.11-p3"
+     ]
+    }
+   ]
+  }
+ }
+}

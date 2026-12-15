@@ -1,0 +1,178 @@
+{
+ "task_id": "design-r0-REQ-AI01VE-AI01-002",
+ "agent": "testgen:test-designer",
+ "run_dir": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01VE",
+ "output": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01VE\\work\\out\\design-r0-REQ-AI01VE-AI01-002.json",
+ "schema": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\schemas\\design_result.json",
+ "read": [
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01VE\\context\\shared.md",
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01VE\\spec_tagged.md",
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\templates\\testcases\\tc-ai-01-pn.json"
+ ],
+ "spec_id": "AI01VE",
+ "context_hash": "2fbb6a1b44a682f46a69fe57f73b8176a413686bfa35fb06d3be1b4c0d39e410",
+ "extra_hash": "baa0e07a3481476f8c2221cf8bf24a8fc1ad078adc9768dd8b73ae9075edfc36",
+ "data": {
+  "requirement": {
+   "id": "REQ-AI01VE-AI01-002",
+   "title": "Công cụ (component) và nhãn (annotation item) của AI-01: nhóm nút toggle loại trừ",
+   "type": "functional",
+   "module": "AI01",
+   "description": "AI-01 PN có hai component là Polygon và Key Point (toggle, loại trừ nhau) và một annotation item là PN (toggle). Tối đa một component được chọn; bấm lại component đang chọn thì bỏ chọn. Annotation item PN là chip bật/tắt. Khi mở module thì chưa có gì được chọn.",
+   "source_refs": [
+    "§AI01VE.5.1-p1",
+    "§AI01VE.5.1-p2"
+   ],
+   "actors": [
+    "Người dùng"
+   ],
+   "preconditions": [
+    "Mở module AI-01 PN"
+   ],
+   "business_rules": [
+    {
+     "id": "BR-AI01VE-AI01-002-1",
+     "text": "Components của AI-01 gồm đúng 2 nút: Polygon và Key Point."
+    },
+    {
+     "id": "BR-AI01VE-AI01-002-2",
+     "text": "Annotation items của AI-01 chỉ có 1 chip: PN."
+    },
+    {
+     "id": "BR-AI01VE-AI01-002-3",
+     "text": "Components là nhóm loại trừ, tối đa một component được chọn tại một thời điểm."
+    },
+    {
+     "id": "BR-AI01VE-AI01-002-4",
+     "text": "Bấm lại component đang được chọn thì bỏ chọn component đó."
+    },
+    {
+     "id": "BR-AI01VE-AI01-002-5",
+     "text": "Chip PN (module một nhãn) bật/tắt khi bấm."
+    },
+    {
+     "id": "BR-AI01VE-AI01-002-6",
+     "text": "Khi module mở, không có component và không có nhãn nào được chọn."
+    },
+    {
+     "id": "BR-AI01VE-AI01-002-7",
+     "text": "Khối Annotate có tiêu đề `Annotate`, các hàng `Components` và `Annotation items` dạng nhãn + hàng nút; không còn biểu tượng Copy / Download."
+    }
+   ],
+   "acceptance_criteria": [
+    {
+     "id": "AC-AI01VE-AI01-002-1",
+     "text": "Mở module AI-01: Polygon, Key Point và chip PN đều ở trạng thái chưa chọn."
+    },
+    {
+     "id": "AC-AI01VE-AI01-002-2",
+     "text": "Chọn Polygon rồi chọn Key Point: chỉ Key Point được chọn, Polygon bỏ chọn."
+    },
+    {
+     "id": "AC-AI01VE-AI01-002-3",
+     "text": "Bấm lại component đang chọn: component đó bỏ chọn, không component nào được chọn."
+    },
+    {
+     "id": "AC-AI01VE-AI01-002-4",
+     "text": "Bấm chip PN lần 1 thì bật, lần 2 thì tắt."
+    },
+    {
+     "id": "AC-AI01VE-AI01-002-5",
+     "text": "Tiêu đề khối là `Annotate` và không có biểu tượng Copy / Download ở góc trên bên phải."
+    }
+   ],
+   "related_req_ids": [
+    "REQ-AI01VE-AI01-003"
+   ],
+   "ambiguities": [
+    "Spec không nêu trạng thái chọn có được giữ khi chuyển tab/giếng/module hay không (ngoài việc có hủy hình đang vẽ dở, xem REQ-AI01-010)."
+   ]
+  },
+  "related_requirements": [
+   {
+    "id": "REQ-AI01VE-AI01-003",
+    "title": "Điều kiện bắt đầu vẽ: phải chọn cả component và nhãn",
+    "type": "functional",
+    "module": "AI01",
+    "description": "Chỉ bắt đầu vẽ khi đã chọn cả component và nhãn PN. Nếu thiếu một trong hai, ảnh không bắt đầu hình và hiện gợi ý `Select a component and a label`. Khi đã chọn cả hai, giữ Space và kéo để pan.",
+    "source_refs": [
+     "§AI01VE.5.1-p2"
+    ],
+    "actors": [
+     "Người dùng"
+    ],
+    "preconditions": [
+     "Mở module AI-01 PN"
+    ],
+    "business_rules": [
+     {
+      "id": "BR-AI01VE-AI01-003-1",
+      "text": "Chỉ bắt đầu vẽ khi cả component và nhãn đều được chọn."
+     },
+     {
+      "id": "BR-AI01VE-AI01-003-2",
+      "text": "Nếu thiếu component hoặc nhãn, ảnh không bắt đầu hình mới và hiện gợi ý `Select a component and a label`."
+     },
+     {
+      "id": "BR-AI01VE-AI01-003-3",
+      "text": "Khi đã chọn cả component và nhãn, giữ Space và kéo để pan ảnh."
+     }
+    ],
+    "acceptance_criteria": [
+     {
+      "id": "AC-AI01VE-AI01-003-1",
+      "text": "Chưa chọn gì, click lên ảnh: không có hình nào bắt đầu và hiện gợi ý `Select a component and a label`."
+     },
+     {
+      "id": "AC-AI01VE-AI01-003-2",
+      "text": "Chỉ chọn component (chưa chọn PN), click lên ảnh: không vẽ, hiện gợi ý."
+     },
+     {
+      "id": "AC-AI01VE-AI01-003-3",
+      "text": "Chỉ chọn chip PN (chưa chọn component), click lên ảnh: không vẽ, hiện gợi ý."
+     },
+     {
+      "id": "AC-AI01VE-AI01-003-4",
+      "text": "Chọn đủ component và PN, click lên ảnh: bắt đầu vẽ hình."
+     },
+     {
+      "id": "AC-AI01VE-AI01-003-5",
+      "text": "Chọn đủ hai thứ, giữ Space và kéo: ảnh được pan, không tạo hình."
+     }
+    ],
+    "related_req_ids": [
+     "REQ-AI01VE-AI01-002",
+     "REQ-AI01VE-AI01-004",
+     "REQ-AI01VE-AI01-005"
+    ],
+    "ambiguities": [
+     "Spec tham chiếu §10, D-209 cho việc pan bằng Space nhưng mục đó không nằm trong spec này; chưa rõ hành vi pan khi chưa chọn đủ công cụ.",
+     "Spec không nêu thời gian hiển thị / vị trí hiển thị của gợi ý `Select a component and a label`."
+    ]
+   }
+  ],
+  "role_matrix": [
+   {
+    "role": "Người dùng (annotator, 'the user' trong spec)",
+    "allowed_actions": [
+     "Chọn component (Polygon, Key Point) và nhãn PN",
+     "Vẽ region PN bằng Polygon hoặc Key Point",
+     "Chọn region bằng click vào region hoặc dòng bảng",
+     "Sửa region ở chế độ edit: kéo đỉnh, kéo cả polygon, kéo bằng badge, thêm đỉnh, xóa đỉnh",
+     "Sao chép / dán một hoặc nhiều region (Ctrl+C / Ctrl+V)",
+     "Ẩn / hiện region bằng biểu tượng mắt",
+     "Xóa region bằng phím Delete hoặc biểu tượng thùng rác, hoàn tác bằng toast Undo"
+    ],
+    "denied_actions": []
+   },
+   {
+    "role": "AI (nguồn Auto)",
+    "allowed_actions": [
+     "Sinh region có Source = Auto"
+    ],
+    "denied_actions": []
+   }
+  ],
+  "open_questions": []
+ }
+}

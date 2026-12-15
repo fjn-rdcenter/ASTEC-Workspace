@@ -1,0 +1,84 @@
+{
+ "task_id": "design-r0-REQ-AI01BANG-TIMELINE-003",
+ "agent": "testgen:test-designer",
+ "run_dir": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01BANG",
+ "output": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01BANG\\work\\out\\design-r0-REQ-AI01BANG-TIMELINE-003.json",
+ "schema": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\schemas\\design_result.json",
+ "read": [
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01BANG\\context\\shared.md",
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01BANG\\spec_tagged.md",
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\templates\\testcases\\tc-ai-01-pn.json"
+ ],
+ "spec_id": "AI01BANG",
+ "context_hash": "c7bb568cc0dd6d901b545b578315698a60a0f2c04612650ad4f0e6a05837c506",
+ "extra_hash": "baa0e07a3481476f8c2221cf8bf24a8fc1ad078adc9768dd8b73ae9075edfc36",
+ "data": {
+  "requirement": {
+   "id": "REQ-AI01BANG-TIMELINE-003",
+   "title": "Dải Image availability (có ảnh / chưa có ảnh)",
+   "type": "functional",
+   "module": "TIMELINE",
+   "description": "Dải Y 53–59 px phân biệt vùng thời gian đã có ảnh và chưa có ảnh bằng sắc độ đậm/nhạt.",
+   "source_refs": [
+    "§AI01BANG.3.1-p2"
+   ],
+   "actors": [
+    "Người dùng (annotator)"
+   ],
+   "preconditions": [
+    "Timeline được hiển thị"
+   ],
+   "business_rules": [
+    {
+     "id": "BR-AI01BANG-TIMELINE-003-1",
+     "text": "Màu đậm = đã có ảnh (画像あり); màu nhạt = chưa có ảnh (画像なし)."
+    }
+   ],
+   "acceptance_criteria": [
+    {
+     "id": "AC-AI01BANG-TIMELINE-003-1",
+     "text": "Vùng thời gian có ảnh của giếng được vẽ đậm; vùng chưa có ảnh được vẽ nhạt."
+    }
+   ],
+   "related_req_ids": [],
+   "ambiguities": [
+    "Spec không nói rõ cách xác định vùng \"có ảnh\" (theo frame đầu–cuối hay từng frame) và có hiển thị chữ 画像あり/画像なし không."
+   ]
+  },
+  "related_requirements": [],
+  "role_matrix": [
+   {
+    "role": "Người dùng (annotator)",
+    "allowed_actions": [
+     "Hover timeline để xem tooltip",
+     "Click/nhấn trong phạm vi hợp lệ để nhảy tới frame gần nhất",
+     "Kéo marker frame hiện tại để scrub; Esc để huỷ kéo",
+     "Click hàng bảng để chọn và nhảy tới frame/slice; double-click để vào edit mode",
+     "Sửa region (kéo đỉnh, thêm đỉnh trên cạnh, Delete vertex bằng chuột phải) khi đang ở edit mode",
+     "Hide / Remove region bằng biểu tượng mắt / thùng rác"
+    ],
+    "denied_actions": [
+     "Click vào vùng mờ trước frame đầu / sau frame cuối (bị bỏ qua)",
+     "Kéo đường \"現在\" (không kéo được)",
+     "Sửa record không ở edit mode (chỉ record đang ở edit mode sửa được, §3.6)",
+     "Thao tác kéo vi phạm A-3 / A-5 (bị từ chối khi thả)"
+    ]
+   }
+  ],
+  "open_questions": [
+   {
+    "id": "Q-AI01BANG-004",
+    "question": "Vùng \"có ảnh\" (画像あり) của dải Image availability được xác định thế nào, và hành vi khi frame có giờ > 240 h hoặc < 0 ra sao? Tên/màu các phase là gì?",
+    "source_refs": [
+     "§AI01BANG.3.1-p2",
+     "§AI01BANG.3.1-p3"
+    ],
+    "impacted_req_ids": [
+     "REQ-AI01BANG-TIMELINE-002",
+     "REQ-AI01BANG-TIMELINE-003",
+     "REQ-AI01BANG-TIMELINE-004"
+    ]
+   }
+  ]
+ }
+}

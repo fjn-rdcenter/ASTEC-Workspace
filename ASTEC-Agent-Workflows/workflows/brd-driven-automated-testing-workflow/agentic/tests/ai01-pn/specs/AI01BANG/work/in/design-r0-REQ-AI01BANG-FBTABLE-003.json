@@ -1,0 +1,127 @@
+{
+ "task_id": "design-r0-REQ-AI01BANG-FBTABLE-003",
+ "agent": "testgen:test-designer",
+ "run_dir": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01BANG",
+ "output": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01BANG\\work\\out\\design-r0-REQ-AI01BANG-FBTABLE-003.json",
+ "schema": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\schemas\\design_result.json",
+ "read": [
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01BANG\\context\\shared.md",
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01BANG\\spec_tagged.md",
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\templates\\testcases\\tc-ai-01-pn.json"
+ ],
+ "spec_id": "AI01BANG",
+ "context_hash": "c7bb568cc0dd6d901b545b578315698a60a0f2c04612650ad4f0e6a05837c506",
+ "extra_hash": "baa0e07a3481476f8c2221cf8bf24a8fc1ad078adc9768dd8b73ae9075edfc36",
+ "data": {
+  "requirement": {
+   "id": "REQ-AI01BANG-FBTABLE-003",
+   "title": "Cột Source (Auto / Manual)",
+   "type": "functional",
+   "module": "FBTABLE",
+   "description": "Cột Source hiển thị Auto hoặc Manual theo nguồn tạo region.",
+   "source_refs": [
+    "§AI01BANG.5.5-p1"
+   ],
+   "actors": [
+    "Người dùng (annotator)",
+    "AI"
+   ],
+   "preconditions": [
+    "Có region trong bảng"
+   ],
+   "business_rules": [
+    {
+     "id": "BR-AI01BANG-FBTABLE-003-1",
+     "text": "Source chỉ nhận giá trị `Auto` hoặc `Manual`."
+    }
+   ],
+   "acceptance_criteria": [
+    {
+     "id": "AC-AI01BANG-FBTABLE-003-1",
+     "text": "Region do AI tạo hiển thị Auto; region người dùng tạo hiển thị Manual."
+    }
+   ],
+   "related_req_ids": [
+    "REQ-AI01BANG-FBTABLE-008"
+   ],
+   "ambiguities": [
+    "Quy tắc Auto chuyển thành Manual khi chỉnh sửa nằm ở §4.1 (không thuộc spec này); hiển thị cột Source sau khi sửa chưa thể kiểm theo spec này."
+   ]
+  },
+  "related_requirements": [
+   {
+    "id": "REQ-AI01BANG-FBTABLE-008",
+    "title": "Chuỗi tóm tắt cạnh tiêu đề bảng",
+    "type": "functional",
+    "module": "FBTABLE",
+    "description": "Bên phải tiêu đề hiển thị chuỗi tóm tắt số region và số Auto/Manual.",
+    "source_refs": [
+     "§AI01BANG.5.5-p2"
+    ],
+    "actors": [
+     "Người dùng (annotator)"
+    ],
+    "preconditions": [
+     "Module AI-01 được chọn"
+    ],
+    "business_rules": [
+     {
+      "id": "BR-AI01BANG-FBTABLE-008-1",
+      "text": "Định dạng: `<n> regions · Auto ×a · Manual ×m`."
+     },
+     {
+      "id": "BR-AI01BANG-FBTABLE-008-2",
+      "text": "Ví dụ: `3 regions · Auto ×2 · Manual ×1`."
+     }
+    ],
+    "acceptance_criteria": [
+     {
+      "id": "AC-AI01BANG-FBTABLE-008-1",
+      "text": "Bảng có 2 Auto và 1 Manual hiển thị `3 regions · Auto ×2 · Manual ×1`."
+     },
+     {
+      "id": "AC-AI01BANG-FBTABLE-008-2",
+      "text": "Thêm/xoá region cập nhật chuỗi tóm tắt."
+     },
+     {
+      "id": "AC-AI01BANG-FBTABLE-008-3",
+      "text": "Bảng rỗng hiển thị chuỗi tóm tắt theo cùng định dạng với n = 0."
+     }
+    ],
+    "related_req_ids": [
+     "REQ-AI01BANG-FBTABLE-003"
+    ],
+    "ambiguities": [
+     "Spec không nêu số ít (1 region), trường hợp 0 region, hoặc cách tính region ẩn."
+    ]
+   }
+  ],
+  "role_matrix": [
+   {
+    "role": "Người dùng (annotator)",
+    "allowed_actions": [
+     "Hover timeline để xem tooltip",
+     "Click/nhấn trong phạm vi hợp lệ để nhảy tới frame gần nhất",
+     "Kéo marker frame hiện tại để scrub; Esc để huỷ kéo",
+     "Click hàng bảng để chọn và nhảy tới frame/slice; double-click để vào edit mode",
+     "Sửa region (kéo đỉnh, thêm đỉnh trên cạnh, Delete vertex bằng chuột phải) khi đang ở edit mode",
+     "Hide / Remove region bằng biểu tượng mắt / thùng rác"
+    ],
+    "denied_actions": [
+     "Click vào vùng mờ trước frame đầu / sau frame cuối (bị bỏ qua)",
+     "Kéo đường \"現在\" (không kéo được)",
+     "Sửa record không ở edit mode (chỉ record đang ở edit mode sửa được, §3.6)",
+     "Thao tác kéo vi phạm A-3 / A-5 (bị từ chối khi thả)"
+    ]
+   },
+   {
+    "role": "AI",
+    "allowed_actions": [
+     "Tạo record có Source = Auto (hiển thị trong bảng và timeline)"
+    ],
+    "denied_actions": []
+   }
+  ],
+  "open_questions": []
+ }
+}

@@ -1,0 +1,365 @@
+{
+ "task_id": "design-r0-REQ-AI01VE-AI01-008",
+ "agent": "testgen:test-designer",
+ "run_dir": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01VE",
+ "output": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01VE\\work\\out\\design-r0-REQ-AI01VE-AI01-008.json",
+ "schema": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\schemas\\design_result.json",
+ "read": [
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01VE\\context\\shared.md",
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01VE\\spec_tagged.md",
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\templates\\testcases\\tc-ai-01-pn.json"
+ ],
+ "spec_id": "AI01VE",
+ "context_hash": "2fbb6a1b44a682f46a69fe57f73b8176a413686bfa35fb06d3be1b4c0d39e410",
+ "extra_hash": "baa0e07a3481476f8c2221cf8bf24a8fc1ad078adc9768dd8b73ae9075edfc36",
+ "data": {
+  "requirement": {
+   "id": "REQ-AI01VE-AI01-008",
+   "title": "Ràng buộc A-5: region phải nằm trong vùng ảnh",
+   "type": "functional",
+   "module": "AI01",
+   "description": "Region phải nằm trong vùng ảnh; vi phạm là lỗi.",
+   "source_refs": [
+    "§AI01VE.5.2-p1"
+   ],
+   "actors": [
+    "Người dùng"
+   ],
+   "preconditions": [
+    "Đang vẽ hình PN"
+   ],
+   "business_rules": [
+    {
+     "id": "BR-AI01VE-AI01-008-1",
+     "text": "A-5: region phải nằm trong vùng ảnh."
+    },
+    {
+     "id": "BR-AI01VE-AI01-008-2",
+     "text": "Vi phạm A-5 (region ra ngoài ảnh) là lỗi."
+    }
+   ],
+   "acceptance_criteria": [
+    {
+     "id": "AC-AI01VE-AI01-008-1",
+     "text": "Vẽ polygon có mọi đỉnh trong vùng ảnh: region được tạo."
+    },
+    {
+     "id": "AC-AI01VE-AI01-008-2",
+     "text": "Vẽ polygon có ít nhất một đỉnh nằm ngoài vùng ảnh: bị báo lỗi, không tạo region."
+    }
+   ],
+   "related_req_ids": [
+    "REQ-AI01VE-AI01-007",
+    "REQ-AI01VE-AI01-014",
+    "REQ-AI01VE-AI01-018"
+   ],
+   "ambiguities": [
+    "Spec không nêu nội dung thông báo lỗi khi vi phạm A-5 lúc tạo mới.",
+    "Spec không nói đỉnh nằm đúng trên biên ảnh có được coi là 'trong ảnh' hay không."
+   ]
+  },
+  "related_requirements": [
+   {
+    "id": "REQ-AI01VE-AI01-007",
+    "title": "Ràng buộc A-3: polygon tối thiểu 3 đỉnh và không tự cắt",
+    "type": "functional",
+    "module": "AI01",
+    "description": "Polygon phải có ≥ 3 đỉnh và không tự cắt. Vi phạm là lỗi và không thể đóng hình.",
+    "source_refs": [
+     "§AI01VE.5.2-p1"
+    ],
+    "actors": [
+     "Người dùng"
+    ],
+    "preconditions": [
+     "Đang vẽ hình PN bằng Polygon hoặc Key Point"
+    ],
+    "business_rules": [
+     {
+      "id": "BR-AI01VE-AI01-007-1",
+      "text": "A-3: polygon có ≥ 3 đỉnh."
+     },
+     {
+      "id": "BR-AI01VE-AI01-007-2",
+      "text": "A-3: polygon không tự cắt (self-intersection)."
+     },
+     {
+      "id": "BR-AI01VE-AI01-007-3",
+      "text": "Vi phạm A-3 là lỗi: không thể đóng hình."
+     }
+    ],
+    "acceptance_criteria": [
+     {
+      "id": "AC-AI01VE-AI01-007-1",
+      "text": "Cố đóng hình khi mới có 2 đỉnh: không đóng được, không tạo region."
+     },
+     {
+      "id": "AC-AI01VE-AI01-007-2",
+      "text": "Đóng hình với đúng 3 đỉnh không tự cắt: region được tạo."
+     },
+     {
+      "id": "AC-AI01VE-AI01-007-3",
+      "text": "Đóng hình mà các cạnh tự cắt nhau (ví dụ hình nơ): không đóng được, không tạo region."
+     }
+    ],
+    "related_req_ids": [
+     "REQ-AI01VE-AI01-004",
+     "REQ-AI01VE-AI01-005",
+     "REQ-AI01VE-AI01-014"
+    ],
+    "ambiguities": [
+     "Spec không nêu nội dung thông báo lỗi / gợi ý khi vi phạm A-3.",
+     "Spec không nêu hình bị giữ lại (để sửa tiếp) hay bị hủy sau khi đóng hình thất bại; chỉ nói `Error (cannot close shape)`.",
+     "Spec không nêu cách xử lý đỉnh trùng nhau hoặc các đỉnh thẳng hàng (diện tích bằng 0)."
+    ]
+   },
+   {
+    "id": "REQ-AI01VE-AI01-014",
+    "title": "Quy tắc chung của các thao tác kéo khi edit: ưu tiên bắt, ngưỡng kéo, cảnh báo trực tiếp, từ chối khi thả",
+    "type": "functional",
+    "module": "AI01",
+    "description": "Thứ tự ưu tiên bắt: badge → đỉnh (8 px) → cạnh (6 px, hai phía đường, thêm đỉnh) → bên trong region. Kéo chỉ bắt đầu sau khi con trỏ di chuyển quá ngưỡng QApplication::startDragDistance(); click dưới ngưỡng không làm gì (trên cạnh thì thêm đỉnh). Khi kéo mà hình ra ngoài ảnh hoặc tự cắt thì hiển thị viền đứt đỏ kèm gợi ý (không clamp trực tiếp). Khi thả, hình vi phạm bị từ chối và quay về hình cũ kèm gợi ý. Kéo hợp lệ là một bước undo và chuyển Auto → Manual.",
+    "source_refs": [
+     "§AI01VE.5.4-p1"
+    ],
+    "actors": [
+     "Người dùng"
+    ],
+    "preconditions": [
+     "Region PN đang ở chế độ edit"
+    ],
+    "business_rules": [
+     {
+      "id": "BR-AI01VE-AI01-014-1",
+      "text": "Thứ tự ưu tiên bắt: badge, rồi đỉnh (8 px), rồi cạnh (6 px, hai phía đường), rồi bên trong region."
+     },
+     {
+      "id": "BR-AI01VE-AI01-014-2",
+      "text": "Kéo chỉ bắt đầu sau khi con trỏ di chuyển quá ngưỡng hệ thống QApplication::startDragDistance()."
+     },
+     {
+      "id": "BR-AI01VE-AI01-014-3",
+      "text": "Click dưới ngưỡng kéo không làm gì; trên cạnh thì thêm đỉnh."
+     },
+     {
+      "id": "BR-AI01VE-AI01-014-4",
+      "text": "Khi đang kéo, hình ra ngoài ảnh hoặc tự cắt được hiển thị bằng viền đứt đỏ kèm gợi ý (cảnh báo trực tiếp, không clamp trực tiếp)."
+     },
+     {
+      "id": "BR-AI01VE-AI01-014-5",
+      "text": "Khi thả, hình ra ngoài ảnh hoặc tự cắt bị từ chối: region quay về hình trước đó và hiển thị gợi ý."
+     },
+     {
+      "id": "BR-AI01VE-AI01-014-6",
+      "text": "Một lần kéo hợp lệ là một bước undo."
+     },
+     {
+      "id": "BR-AI01VE-AI01-014-7",
+      "text": "Một lần kéo hợp lệ chuyển Source từ Auto sang Manual."
+     }
+    ],
+    "acceptance_criteria": [
+     {
+      "id": "AC-AI01VE-AI01-014-1",
+      "text": "Nhấn tại vị trí vừa trong vùng badge vừa gần đỉnh: ưu tiên badge; gần đỉnh (≤ 8 px) và gần cạnh: ưu tiên đỉnh."
+     },
+     {
+      "id": "AC-AI01VE-AI01-014-2",
+      "text": "Di chuyển con trỏ dưới ngưỡng kéo hệ thống rồi thả: không có thay đổi hình (trừ thêm đỉnh khi ở trên cạnh)."
+     },
+     {
+      "id": "AC-AI01VE-AI01-014-3",
+      "text": "Kéo đỉnh ra ngoài ảnh: hiện viền đứt đỏ và gợi ý; thả ra thì region trở về hình cũ và hiện gợi ý."
+     },
+     {
+      "id": "AC-AI01VE-AI01-014-4",
+      "text": "Kéo đỉnh khiến hình tự cắt: hiện viền đứt đỏ và gợi ý; thả ra thì region trở về hình cũ."
+     },
+     {
+      "id": "AC-AI01VE-AI01-014-5",
+      "text": "Kéo hợp lệ một region Auto: Source chuyển thành Manual và thêm đúng một bước undo."
+     }
+    ],
+    "related_req_ids": [
+     "REQ-AI01VE-AI01-007",
+     "REQ-AI01VE-AI01-008",
+     "REQ-AI01VE-AI01-011",
+     "REQ-AI01VE-AI01-012",
+     "REQ-AI01VE-AI01-013",
+     "REQ-AI01VE-AI01-015",
+     "REQ-AI01VE-AI01-020"
+    ],
+    "ambiguities": [
+     "Spec không nêu nội dung gợi ý (hint) khi hình ra ngoài ảnh hoặc tự cắt lúc kéo/từ chối.",
+     "Giá trị ngưỡng startDragDistance phụ thuộc hệ thống, spec không nêu số px cụ thể.",
+     "Spec không nêu vùng bắt 'cạnh 6 px' khi hai cạnh/đỉnh chồng lấn nhau ngoài quy tắc ưu tiên đỉnh trước cạnh."
+    ]
+   },
+   {
+    "id": "REQ-AI01VE-AI01-018",
+    "title": "Dán một polygon (Ctrl+V)",
+    "type": "functional",
+    "module": "AI01",
+    "description": "Ctrl+V tạo region mới trên frame và slice hiện tại cùng tọa độ ảnh: ID mới, Manual, visible, không có ai_original (kể cả nguồn là Auto). Region mới được chọn và ở edit mode. Cùng frame + slice với nguồn thì lệch +10 px ảnh theo x và y. Chế độ composite: frame hiện tại, slice của region nguồn. Bị từ chối kèm gợi ý ngoài ảnh nếu kích thước ảnh khác nguồn hoặc có đỉnh ra ngoài ảnh (không scale, không clamp). Clipboard sống qua điều hướng frame/slice, chỉ dùng trong module gốc, bị xóa khi đổi giếng hoặc dish. Clipboard rỗng thì im lặng. Có thể undo.",
+    "source_refs": [
+     "§AI01VE.5.4-p1"
+    ],
+    "actors": [
+     "Người dùng"
+    ],
+    "preconditions": [
+     "Clipboard của AI-01 có một polygon"
+    ],
+    "business_rules": [
+     {
+      "id": "BR-AI01VE-AI01-018-1",
+      "text": "Ctrl+V tạo một region mới trên frame và slice hiện tại tại cùng tọa độ ảnh."
+     },
+     {
+      "id": "BR-AI01VE-AI01-018-2",
+      "text": "Region mới có ID mới, Source = Manual, visible, không có ai_original (kể cả khi nguồn là Auto)."
+     },
+     {
+      "id": "BR-AI01VE-AI01-018-3",
+      "text": "Region mới được chọn và ở edit mode."
+     },
+     {
+      "id": "BR-AI01VE-AI01-018-4",
+      "text": "Nếu cùng frame + slice với nguồn thì region mới lệch +10 px ảnh theo cả x và y."
+     },
+     {
+      "id": "BR-AI01VE-AI01-018-5",
+      "text": "Ở chế độ composite: dùng frame hiện tại và chỉ số slice của region nguồn."
+     },
+     {
+      "id": "BR-AI01VE-AI01-018-6",
+      "text": "Bị từ chối kèm gợi ý ngoài ảnh nếu kích thước ảnh khác nguồn hoặc có đỉnh nằm ngoài ảnh (không scale, không clamp)."
+     },
+     {
+      "id": "BR-AI01VE-AI01-018-7",
+      "text": "Clipboard được giữ khi đổi frame/slice (dán nhiều lần được)."
+     },
+     {
+      "id": "BR-AI01VE-AI01-018-8",
+      "text": "Clipboard chỉ dùng trong module gốc của nó."
+     },
+     {
+      "id": "BR-AI01VE-AI01-018-9",
+      "text": "Clipboard bị xóa khi đổi giếng hoặc dish."
+     },
+     {
+      "id": "BR-AI01VE-AI01-018-10",
+      "text": "Clipboard rỗng thì Ctrl+V không làm gì (im lặng)."
+     },
+     {
+      "id": "BR-AI01VE-AI01-018-11",
+      "text": "Thao tác dán có thể undo."
+     }
+    ],
+    "acceptance_criteria": [
+     {
+      "id": "AC-AI01VE-AI01-018-1",
+      "text": "Copy rồi dán trên cùng frame + slice: region mới lệch +10 px ảnh theo x và y, Source = Manual, ID mới, không có ai_original, được chọn và ở edit mode."
+     },
+     {
+      "id": "AC-AI01VE-AI01-018-2",
+      "text": "Copy region Auto rồi dán: region mới là Manual và không có ai_original."
+     },
+     {
+      "id": "AC-AI01VE-AI01-018-3",
+      "text": "Dán ở frame/slice khác: region mới nằm tại cùng tọa độ ảnh trên frame + slice hiện tại (không lệch +10)."
+     },
+     {
+      "id": "AC-AI01VE-AI01-018-4",
+      "text": "Dán khi sau khi dịch +10 px có đỉnh ra ngoài ảnh: bị từ chối, hiện gợi ý ngoài ảnh, không tạo region."
+     },
+     {
+      "id": "AC-AI01VE-AI01-018-5",
+      "text": "Dán khi kích thước ảnh khác ảnh nguồn: bị từ chối với gợi ý ngoài ảnh, không scale."
+     },
+     {
+      "id": "AC-AI01VE-AI01-018-6",
+      "text": "Dán nhiều lần sau một lần copy (kể cả sau khi đổi frame/slice): mỗi lần tạo một region mới."
+     },
+     {
+      "id": "AC-AI01VE-AI01-018-7",
+      "text": "Đổi giếng hoặc dish: clipboard bị xóa, Ctrl+V không làm gì."
+     },
+     {
+      "id": "AC-AI01VE-AI01-018-8",
+      "text": "Clipboard rỗng, Ctrl+V: im lặng, không thay đổi."
+     },
+     {
+      "id": "AC-AI01VE-AI01-018-9",
+      "text": "Ctrl+Z sau khi dán: region mới bị gỡ."
+     }
+    ],
+    "related_req_ids": [
+     "REQ-AI01VE-AI01-008",
+     "REQ-AI01VE-AI01-010",
+     "REQ-AI01VE-AI01-017",
+     "REQ-AI01VE-AI01-019",
+     "REQ-AI01VE-AI01-020"
+    ],
+    "ambiguities": [
+     "Spec không định nghĩa 'composite mode' trong các đoạn này.",
+     "Spec không nêu nội dung gợi ý ngoài ảnh khi dán một region (chỉ có ví dụ cho dán nhiều region).",
+     "Spec không nêu quy tắc khi dán lặp nhiều lần liên tiếp trên cùng frame + slice (lệch +10 so với nguồn hay cộng dồn).",
+     "Spec không nêu tên bước undo cho dán một region."
+    ]
+   }
+  ],
+  "role_matrix": [
+   {
+    "role": "Người dùng (annotator, 'the user' trong spec)",
+    "allowed_actions": [
+     "Chọn component (Polygon, Key Point) và nhãn PN",
+     "Vẽ region PN bằng Polygon hoặc Key Point",
+     "Chọn region bằng click vào region hoặc dòng bảng",
+     "Sửa region ở chế độ edit: kéo đỉnh, kéo cả polygon, kéo bằng badge, thêm đỉnh, xóa đỉnh",
+     "Sao chép / dán một hoặc nhiều region (Ctrl+C / Ctrl+V)",
+     "Ẩn / hiện region bằng biểu tượng mắt",
+     "Xóa region bằng phím Delete hoặc biểu tượng thùng rác, hoàn tác bằng toast Undo"
+    ],
+    "denied_actions": []
+   },
+   {
+    "role": "AI (nguồn Auto)",
+    "allowed_actions": [
+     "Sinh region có Source = Auto"
+    ],
+    "denied_actions": []
+   }
+  ],
+  "open_questions": [
+   {
+    "id": "Q-AI01VE-001",
+    "question": "Thông báo lỗi / gợi ý cụ thể khi vi phạm A-3 (polygon < 3 đỉnh hoặc tự cắt) và A-5 (ra ngoài ảnh) lúc đóng hình, lúc kéo (cảnh báo trực tiếp và từ chối khi thả), lúc thêm/xóa đỉnh và lúc dán một region là gì? Sau khi đóng hình thất bại thì hình được giữ lại hay hủy?",
+    "source_refs": [
+     "§AI01VE.5.2-p1",
+     "§AI01VE.5.4-p1"
+    ],
+    "impacted_req_ids": [
+     "REQ-AI01VE-AI01-007",
+     "REQ-AI01VE-AI01-008",
+     "REQ-AI01VE-AI01-014",
+     "REQ-AI01VE-AI01-015",
+     "REQ-AI01VE-AI01-016",
+     "REQ-AI01VE-AI01-018"
+    ]
+   },
+   {
+    "id": "Q-AI01VE-005",
+    "question": "Đỉnh nằm đúng trên biên ảnh có được coi là nằm trong vùng ảnh (A-5) không? Giới hạn số đỉnh tối đa, số region tối đa mỗi frame + slice, và xử lý đỉnh trùng/thẳng hàng là gì?",
+    "source_refs": [
+     "§AI01VE.5.2-p1"
+    ],
+    "impacted_req_ids": [
+     "REQ-AI01VE-AI01-006",
+     "REQ-AI01VE-AI01-007",
+     "REQ-AI01VE-AI01-008"
+    ]
+   }
+  ]
+ }
+}

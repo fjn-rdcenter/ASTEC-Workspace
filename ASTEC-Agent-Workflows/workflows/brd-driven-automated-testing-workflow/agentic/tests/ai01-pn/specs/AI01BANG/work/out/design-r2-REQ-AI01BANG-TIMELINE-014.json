@@ -1,0 +1,446 @@
+{
+  "req_id": "REQ-AI01BANG-TIMELINE-014",
+  "test_cases": [
+    {
+      "id": "TC-AI01BANG-TIMELINE-014-01",
+      "title": "Nhấn đúng đường marker rồi kéo ngang để scrub",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-014",
+        "REQ-AI01BANG-TIMELINE-015"
+      ],
+      "covers": [
+        "BR-AI01BANG-TIMELINE-014-1",
+        "AC-AI01BANG-TIMELINE-014-1"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Luồng chính (happy path)",
+      "preconditions": [
+        "Có frame hiện tại: well 01, dish TL3 DISH5, frame đầu 00:00, frame cuối 18:30.",
+        "Marker đang ở frame 10:00, timeline hiển thị đầy đủ.",
+        "Geometry: timeline width 1336 px; x(h) = 8 + h × 5.5 px (§3.1-p3): x(00:00) = 8, x(10:00) = 63, x(18:30) ≈ 109.75; frame mỗi giờ từ 00:00 đến 18:00 và frame cuối 18:30."
+      ],
+      "test_data": [
+        "Frame hiện tại 10:00 (marker vẽ tại x = 63 px).",
+        "Điểm nhấn đúng trên đường marker (x = 63 px, 0 px theo phương ngang), y = 40 px (trong phase band).",
+        "Kéo ngang sang phải tới frame 12:00 (x = 74 px)."
+      ],
+      "steps": [
+        {
+          "action": "Đưa chuột lên đường marker tại 10:00 (x = 63, y = 40) và giữ yên.",
+          "expected": "Con trỏ hiện open hand (bàn tay mở) khi nằm trong hit area."
+        },
+        {
+          "action": "Nhấn chuột trái trên đường marker, kéo ngang từ 10:00 sang 12:00 (vượt ngưỡng kéo), giữ chuột.",
+          "expected": "Marker bám theo con trỏ, con trỏ đổi sang closed hand; tooltip 'HH:MM · Frame n/N' hiện cạnh marker."
+        },
+        {
+          "action": "Thả chuột tại vị trí tương ứng frame 12:00.",
+          "expected": "Marker dừng ở frame snap gần con trỏ nhất (12:00); viewer hiển thị frame 12:00."
+        }
+      ],
+      "expected_result": "1. Con trỏ open hand khi hover trong hit area.\n2. Marker kéo được và bám theo con trỏ; con trỏ closed hand; tooltip 'HH:MM · Frame n/N' hiện cạnh marker.\n3. Thả chuột: marker ở 12:00 và viewer hiển thị frame 12:00.",
+      "source_refs": [
+        "§AI01BANG.3.1-p4"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-014-02",
+      "title": "Annotator (được phép) nhấn vào tam giác marker rồi kéo để scrub",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-014"
+      ],
+      "covers": [
+        "AC-AI01BANG-TIMELINE-014-2",
+        "BR-AI01BANG-TIMELINE-014-1"
+      ],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Phân quyền (hành động được phép: kéo marker để scrub)",
+      "preconditions": [
+        "Có frame hiện tại: well 01, dish TL3 DISH5, frame đầu 00:00, frame cuối 18:30.",
+        "Vai trò: Người dùng (annotator).",
+        "Marker đang ở frame 10:00."
+      ],
+      "test_data": [
+        "Tam giác đỉnh marker tại frame 10:00.",
+        "Kéo ngang sang phải tới frame 12:00."
+      ],
+      "steps": [
+        {
+          "action": "Đưa chuột lên tam giác của marker tại 10:00.",
+          "expected": "Con trỏ hiện open hand."
+        },
+        {
+          "action": "Nhấn chuột trái trên tam giác, kéo ngang sang 12:00, giữ chuột.",
+          "expected": "Marker được bắt và bám theo con trỏ; không nhảy theo kiểu click thường."
+        },
+        {
+          "action": "Thả chuột.",
+          "expected": "Marker ở 12:00; viewer hiển thị frame 12:00."
+        }
+      ],
+      "expected_result": "1. Hover tam giác: con trỏ open hand.\n2. Nhấn trên tam giác và kéo: marker được bắt, bám theo con trỏ tới 12:00.\n3. Thả chuột: viewer hiển thị frame 12:00.",
+      "source_refs": [
+        "§AI01BANG.3.1-p4"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-014-03",
+      "title": "Nhấn cách đường marker đúng 6 px phía phải: bắt marker",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-014"
+      ],
+      "covers": [
+        "AC-AI01BANG-TIMELINE-014-1",
+        "BR-AI01BANG-TIMELINE-014-1"
+      ],
+      "type": "boundary",
+      "priority": "high",
+      "technique": "BVA (biên 6 px)",
+      "preconditions": [
+        "Có frame hiện tại: well 01, dish TL3 DISH5.",
+        "Marker đang ở frame 10:00.",
+        "Geometry: timeline width 1336 px; x(h) = 8 + h × 5.5 px (§3.1-p3); x(10:00) = 63, x(11:00) = 68.5; frame mỗi giờ từ 00:00 đến 18:00 và frame cuối 18:30."
+      ],
+      "test_data": [
+        "Đường marker tại 10:00 (x = 63); điểm nhấn x = 69 px (cách đường đúng 6 px phía phải, về phía 12:00), y = 40 px.",
+        "Frame gần điểm nhấn nhất là 11:00 (x = 68.5): nếu điểm không bị bắt thì viewer sẽ nhảy sang 11:00 khi nhấn.",
+        "Kéo tiếp sang frame 12:00."
+      ],
+      "steps": [
+        {
+          "action": "Đưa chuột tới điểm x = 69, y = 40 (cách đường 6 px phải) và giữ yên.",
+          "expected": "Con trỏ open hand (trong hit area); frame vẫn 10:00."
+        },
+        {
+          "action": "Nhấn chuột, kéo sang 12:00, giữ chuột.",
+          "expected": "Frame vẫn 10:00 ngay khi nhấn; marker bám theo con trỏ, được bắt; viewer hiển thị 12:00 khi kéo tới."
+        }
+      ],
+      "expected_result": "1. Con trỏ open hand, frame vẫn 10:00 tại thời điểm nhấn (điểm 6 px là biên bắt marker theo AC-AI01BANG-TIMELINE-014-1).\n2. Kéo tới 12:00: marker bám theo, viewer hiển thị 12:00.",
+      "source_refs": [
+        "§AI01BANG.3.1-p4"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-014-04",
+      "title": "Nhấn cách đường marker đúng 6 px phía trái: bắt marker",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-014"
+      ],
+      "covers": [
+        "AC-AI01BANG-TIMELINE-014-1",
+        "BR-AI01BANG-TIMELINE-014-1"
+      ],
+      "type": "boundary",
+      "priority": "medium",
+      "technique": "BVA (biên 6 px, phía đối diện)",
+      "preconditions": [
+        "Có frame hiện tại: well 01, dish TL3 DISH5.",
+        "Marker đang ở frame 10:00.",
+        "Geometry: timeline width 1336 px; x(h) = 8 + h × 5.5 px (§3.1-p3); x(10:00) = 63, x(09:00) = 57.5; frame mỗi giờ từ 00:00 đến 18:00 và frame cuối 18:30."
+      ],
+      "test_data": [
+        "Đường marker tại 10:00 (x = 63); điểm nhấn x = 57 px (cách đường đúng 6 px phía trái, về phía 08:00), y = 40 px.",
+        "Frame gần điểm nhấn nhất là 09:00 (x = 57.5): nếu điểm không bị bắt thì viewer sẽ nhảy sang 09:00 khi nhấn.",
+        "Kéo tiếp sang frame 08:00."
+      ],
+      "steps": [
+        {
+          "action": "Đưa chuột tới điểm x = 57, y = 40 (cách đường 6 px trái) và giữ yên.",
+          "expected": "Con trỏ open hand (trong hit area); frame vẫn 10:00."
+        },
+        {
+          "action": "Nhấn chuột, kéo sang 08:00, giữ chuột.",
+          "expected": "Frame vẫn 10:00 ngay khi nhấn; marker bám theo con trỏ, được bắt; viewer hiển thị 08:00 khi kéo tới."
+        }
+      ],
+      "expected_result": "1. Con trỏ open hand, frame vẫn 10:00 tại thời điểm nhấn (điểm 6 px là biên bắt marker theo AC-AI01BANG-TIMELINE-014-1).\n2. Kéo tới 08:00: marker bám theo, viewer hiển thị 08:00.",
+      "source_refs": [
+        "§AI01BANG.3.1-p4"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-014-05",
+      "title": "Nhấn cách đường marker 7 px: không bắt marker, xử lý như click thường",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-014"
+      ],
+      "covers": [
+        "AC-AI01BANG-TIMELINE-014-1"
+      ],
+      "type": "boundary",
+      "priority": "high",
+      "technique": "BVA (max+1 = 7 px)",
+      "preconditions": [
+        "Có frame hiện tại: well 01, dish TL3 DISH5.",
+        "Marker đang ở frame 10:00.",
+        "Geometry: timeline width 1336 px; x(h) = 8 + h × 5.5 px (§3.1-p3); x(10:00) = 63, x(11:00) = 68.5; frame mỗi giờ từ 00:00 đến 18:00 và frame cuối 18:30."
+      ],
+      "test_data": [
+        "Đường marker tại 10:00 (x = 63); điểm nhấn x = 70 px (cách đường đúng 7 px phía phải), y = 40 px.",
+        "Frame hợp lệ gần điểm nhấn nhất là 11:00 (x = 68.5)."
+      ],
+      "steps": [
+        {
+          "action": "Đưa chuột tới điểm x = 70, y = 40 (cách đường 7 px phải) và quan sát con trỏ.",
+          "expected": "Con trỏ không phải open hand (điểm nằm ngoài hit area) mà là pointing hand trong phạm vi hợp lệ."
+        },
+        {
+          "action": "Nhấn chuột và thả ngay, không kéo.",
+          "expected": "Frame nhảy tới 11:00 (frame hợp lệ gần điểm nhấn nhất) ngay khi nhấn, xử lý như click thường; marker không được bắt theo hit area."
+        }
+      ],
+      "expected_result": "1. Con trỏ pointing hand, không phải open hand.\n2. Frame nhảy tới 11:00, xử lý như click thường.",
+      "source_refs": [
+        "§AI01BANG.3.1-p3",
+        "§AI01BANG.3.1-p4"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-014-07",
+      "title": "Nhấn ở mép trên label lane (y = 17 px) trong ±6 px: bắt marker",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-014"
+      ],
+      "covers": [
+        "BR-AI01BANG-TIMELINE-014-1"
+      ],
+      "type": "boundary",
+      "priority": "medium",
+      "technique": "BVA (biên trên hit area, y = min)",
+      "preconditions": [
+        "Có frame hiện tại: well 01, dish TL3 DISH5.",
+        "Marker đang ở frame 10:00.",
+        "Geometry: timeline width 1336 px; x(10:00) = 63; frame mỗi giờ từ 00:00 đến 18:00 và frame cuối 18:30."
+      ],
+      "test_data": [
+        "Điểm nhấn cách đường marker 3 px phía phải (x = 66 px), y = 17 px (mép trên label lane).",
+        "Kéo tiếp sang frame 12:00."
+      ],
+      "steps": [
+        {
+          "action": "Đưa chuột tới điểm (x = 66, y = 17) và giữ yên.",
+          "expected": "Con trỏ open hand (điểm nằm trong hit area theo chiều cao)."
+        },
+        {
+          "action": "Nhấn chuột, kéo sang 12:00, giữ chuột.",
+          "expected": "Marker được bắt và bám theo con trỏ."
+        }
+      ],
+      "expected_result": "1. Con trỏ open hand tại mép trên label lane.\n2. Nhấn và kéo: marker được bắt, bám tới 12:00.",
+      "source_refs": [
+        "§AI01BANG.3.1-p2",
+        "§AI01BANG.3.1-p4"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-014-08",
+      "title": "Nhấn cách đường 3 px ở dưới đáy hit area (y = 54 px): không thuộc hit area, xử lý như click thường",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-014"
+      ],
+      "covers": [
+        "BR-AI01BANG-TIMELINE-014-1"
+      ],
+      "type": "boundary",
+      "priority": "medium",
+      "technique": "BVA (max+1 theo chiều cao, y = 54) + đối chứng y = 40 cùng x",
+      "preconditions": [
+        "Có frame hiện tại: well 01, dish TL3 DISH5.",
+        "Marker đang ở frame 10:00.",
+        "Geometry: timeline width 1336 px; x(h) = 8 + h × 5.5 px (§3.1-p3); x(10:00) = 63, x(11:00) = 68.5; frame mỗi giờ từ 00:00 đến 18:00 và frame cuối 18:30.",
+        "Hit area theo chiều cao: y từ 17 đến 53 (label lane 17–29, phase band 31–53, §3.1-p2)."
+      ],
+      "test_data": [
+        "Điểm A: x = 66 px (cách đường 10:00 đúng 3 px phía phải; gần 11:00 hơn vì cách 11:00 2.5 px), y = 54 px (ngoài hit area, ngay dưới đáy phase band).",
+        "Frame hợp lệ gần điểm A nhất là 11:00 (x = 68.5).",
+        "Điểm B đối chứng: x = 66 px, y = 40 px (trong hit area, cùng x với điểm A)."
+      ],
+      "steps": [
+        {
+          "action": "Đưa chuột tới điểm A (x = 66, y = 54) và quan sát con trỏ.",
+          "expected": "Con trỏ pointing hand, không phải open hand: điểm nằm ngoài hit area theo chiều cao."
+        },
+        {
+          "action": "Nhấn chuột tại điểm A và thả ngay, không kéo.",
+          "expected": "Frame nhảy tới 11:00 ngay khi nhấn, xử lý như click thường (click-to-navigate, §3.1-p4)."
+        },
+        {
+          "action": "Đưa frame về 10:00 (ví dụ bằng slider). Đưa chuột tới điểm B (x = 66, y = 40), nhấn và thả ngay, không kéo.",
+          "expected": "Con trỏ open hand tại B; frame vẫn 10:00 khi nhấn, không nhảy sang 11:00 (marker được bắt, khác với A)."
+        }
+      ],
+      "expected_result": "1. Con trỏ pointing hand tại y = 54 px, không phải open hand.\n2. Nhấn và thả tại A: frame nhảy tới 11:00 như click thường.\n3. Cùng x = 66 tại y = 40 (điểm B): con trỏ open hand; frame vẫn 10:00 khi nhấn, không nhảy sang 11:00.",
+      "source_refs": [
+        "§AI01BANG.3.1-p2",
+        "§AI01BANG.3.1-p4"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-014-09",
+      "title": "Trong hit area, marker thắng click-to-navigate: không nhảy frame khi nhấn",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-014"
+      ],
+      "covers": [
+        "BR-AI01BANG-TIMELINE-014-2"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Bảng quyết định (ưu tiên hit area > click-to-navigate)",
+      "preconditions": [
+        "Có frame hiện tại: well 01, dish TL3 DISH5.",
+        "Marker đang ở frame 10:00.",
+        "Geometry: timeline width 1336 px; x(10:00) = 63, x(11:00) = 68.5; frame mỗi giờ từ 00:00 đến 18:00 và frame cuối 18:30."
+      ],
+      "test_data": [
+        "Điểm nhấn x = 67 px (cách đường marker 4 px phía phải, nằm trong hit area), y = 40 px.",
+        "Frame hợp lệ gần điểm nhấn nhất là 11:00 (x = 68.5), khác 10:00 nên phân biệt được với click-to-navigate."
+      ],
+      "steps": [
+        {
+          "action": "Nhấn chuột tại điểm x = 67, y = 40 và giữ yên, chưa kéo.",
+          "expected": "Frame vẫn 10:00 ngay khi nhấn; không nhảy tới 11:00 như click thường."
+        },
+        {
+          "action": "Thả chuột không kéo.",
+          "expected": "Frame vẫn 10:00; marker không đổi vị trí."
+        }
+      ],
+      "expected_result": "1. Frame vẫn 10:00 ngay khi nhấn, không nhảy theo click-to-navigate.\n2. Thả không kéo: frame vẫn 10:00, marker không đổi.",
+      "source_refs": [
+        "§AI01BANG.3.1-p3",
+        "§AI01BANG.3.1-p4"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-014-10",
+      "title": "Frame cuối: nhấn phần hit area nằm trong vùng mờ vẫn bắt marker",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-014",
+        "REQ-AI01BANG-TIMELINE-010"
+      ],
+      "covers": [
+        "AC-AI01BANG-TIMELINE-014-3",
+        "BR-AI01BANG-TIMELINE-014-2",
+        "BR-AI01BANG-TIMELINE-010-4",
+        "AC-AI01BANG-TIMELINE-010-3"
+      ],
+      "type": "boundary",
+      "priority": "high",
+      "technique": "BVA (biên frame cuối) + bảng quyết định",
+      "preconditions": [
+        "Có frame hiện tại: well 01, dish TL3 DISH5, frame cuối 18:30.",
+        "Marker đang ở frame cuối 18:30.",
+        "Geometry: timeline width 1336 px; x(h) = 8 + h × 5.5 px (§3.1-p3); x(18:30) ≈ 109.75 (vạch marker); vùng mờ bắt đầu sau 18:30."
+      ],
+      "test_data": [
+        "Điểm nhấn x = 113 px (cách vạch 18:30 khoảng 3 px phía phải, nằm trong vùng mờ nhưng trong hit area), y = 40 px.",
+        "Kéo sang trái tới 16:00 (x ≈ 96)."
+      ],
+      "steps": [
+        {
+          "action": "Đưa chuột tới điểm (x = 113, y = 40) và giữ yên.",
+          "expected": "Con trỏ open hand, không phải not-allowed."
+        },
+        {
+          "action": "Nhấn chuột, kéo sang trái tới 16:00, giữ chuột.",
+          "expected": "Marker được bắt và bám theo con trỏ; viewer hiển thị frame theo marker (16:00)."
+        },
+        {
+          "action": "Kéo tiếp về phải, ra khỏi frame cuối, rồi thả chuột.",
+          "expected": "Marker dừng tại 18:30 (frame cuối), không vượt sang vùng sau frame cuối."
+        }
+      ],
+      "expected_result": "1. Con trỏ open hand khi hover (không not-allowed).\n2. Nhấn và kéo sang trái: marker được bắt, bám tới 16:00; viewer hiển thị 16:00.\n3. Kéo ra vùng sau frame cuối và thả: marker dừng tại 18:30.",
+      "source_refs": [
+        "§AI01BANG.3.1-p4"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-014-11",
+      "title": "Frame đầu: nhấn phần hit area nằm trước frame đầu vẫn bắt marker",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-014"
+      ],
+      "covers": [
+        "AC-AI01BANG-TIMELINE-014-3",
+        "BR-AI01BANG-TIMELINE-014-2"
+      ],
+      "type": "boundary",
+      "priority": "high",
+      "technique": "BVA (biên frame đầu) + bảng quyết định",
+      "preconditions": [
+        "Có frame hiện tại: well 01, dish TL3 DISH5, frame đầu 00:00.",
+        "Marker đang ở frame đầu 00:00.",
+        "Geometry: timeline width 1336 px; x(00:00) = 8 (vạch marker); vùng mờ nằm trước x = 8."
+      ],
+      "test_data": [
+        "Điểm nhấn x = 5 px (cách vạch 00:00 khoảng 3 px phía trái, nằm trong vùng mờ nhưng trong hit area), y = 40 px.",
+        "Kéo sang phải tới 04:00 (x = 30 px)."
+      ],
+      "steps": [
+        {
+          "action": "Đưa chuột tới điểm (x = 5, y = 40) và giữ yên.",
+          "expected": "Con trỏ open hand, không phải not-allowed."
+        },
+        {
+          "action": "Nhấn chuột, kéo sang phải tới 04:00, giữ chuột.",
+          "expected": "Marker được bắt và bám theo con trỏ tới 04:00."
+        }
+      ],
+      "expected_result": "1. Con trỏ open hand khi hover (không not-allowed).\n2. Nhấn và kéo: marker được bắt, bám tới 04:00; viewer hiển thị 04:00.",
+      "source_refs": [
+        "§AI01BANG.3.1-p4"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-014-12",
+      "title": "Annotator nhấn vùng mờ ngoài hit area sau frame cuối: bị bỏ qua",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-014",
+        "REQ-AI01BANG-TIMELINE-010"
+      ],
+      "covers": [
+        "BR-AI01BANG-TIMELINE-010-3"
+      ],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Phân quyền (hành động bị cấm)",
+      "preconditions": [
+        "Có frame hiện tại: well 01, dish TL3 DISH5, frame cuối 18:30.",
+        "Vai trò: Người dùng (annotator); marker đang ở 18:30.",
+        "Geometry: timeline width 1336 px; x(18:30) ≈ 109.75; điểm test cách vạch 18:30 khoảng 20 px phía phải, ngoài hit area."
+      ],
+      "test_data": [
+        "Điểm nhấn x = 130 px (cách vạch 18:30 khoảng 20 px phía phải, vùng mờ sau 18:30, ngoài hit area), y = 40 px."
+      ],
+      "steps": [
+        {
+          "action": "Đưa chuột tới điểm (x = 130, y = 40) và giữ yên.",
+          "expected": "Con trỏ not-allowed khi hover trong vùng mờ."
+        },
+        {
+          "action": "Nhấn chuột và thả ngay, không kéo.",
+          "expected": "Click bị bỏ qua: frame vẫn 18:30."
+        }
+      ],
+      "expected_result": "1. Con trỏ not-allowed khi hover vùng mờ.\n2. Click bị bỏ qua, frame vẫn 18:30.",
+      "source_refs": [
+        "§AI01BANG.3.1-p4"
+      ]
+    }
+  ],
+  "not_applicable": [
+    {
+      "type": "negative",
+      "reason": "Spec REQ-014 không định nghĩa đầu vào sai định dạng hay thiếu dữ liệu bắt buộc cho hit area của marker (thao tác là nhấn chuột và kéo ngang). Các đầu vào ngoài hit area (±6 px, y ngoài 17–53, vùng mờ) đã được kiểm ở các case boundary và authorization. Ngưỡng kéo (QApplication::startDragDistance()) và thao tác huỷ kéo thuộc quy tắc của requirement khác (theo F-AI01BANG-044, cần thiết kế ở REQ-017 / REQ-021 / REQ-022), không có BR/AC nào của REQ-014 để truy vết."
+    },
+    {
+      "type": "exception",
+      "reason": "Spec REQ-014 không nêu lỗi hệ thống, mất kết nối, timeout hay dữ liệu đồng thời cho hit area. Các trạng thái bất thường khi đang kéo (Esc huỷ kéo, mất focus cửa sổ, đổi giếng giữa lúc kéo, §3.1-p4) không được BR/AC nào của REQ-014 quy định, nên không thiết kế ở đây để tránh case không truy vết được (theo F-AI01BANG-044); cần thiết kế ở requirement sở hữu quy tắc đó."
+    }
+  ]
+}

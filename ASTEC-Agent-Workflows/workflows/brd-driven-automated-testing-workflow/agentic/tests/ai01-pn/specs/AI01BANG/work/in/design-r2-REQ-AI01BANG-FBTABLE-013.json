@@ -1,0 +1,604 @@
+{
+ "task_id": "design-r2-REQ-AI01BANG-FBTABLE-013",
+ "agent": "testgen:test-designer",
+ "run_dir": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01BANG",
+ "output": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01BANG\\work\\out\\design-r2-REQ-AI01BANG-FBTABLE-013.json",
+ "schema": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\schemas\\design_result.json",
+ "read": [
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01BANG\\context\\shared.md",
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01BANG\\spec_tagged.md",
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\templates\\testcases\\tc-ai-01-pn.json"
+ ],
+ "spec_id": "AI01BANG",
+ "context_hash": "c7bb568cc0dd6d901b545b578315698a60a0f2c04612650ad4f0e6a05837c506",
+ "extra_hash": "baa0e07a3481476f8c2221cf8bf24a8fc1ad078adc9768dd8b73ae9075edfc36",
+ "data": {
+  "requirement": {
+   "id": "REQ-AI01BANG-FBTABLE-013",
+   "title": "Kéo vi phạm A-3 / A-5: cảnh báo trực tiếp và từ chối khi thả",
+   "type": "functional",
+   "module": "FBTABLE",
+   "description": "Thao tác kéo làm vi phạm A-3 hoặc A-5 hiển thị cảnh báo trực tiếp, bị từ chối khi thả: region trở về hình dạng trước đó và có gợi ý ngắn; không clamp.",
+   "source_refs": [
+    "§AI01BANG.5.5-p2"
+   ],
+   "actors": [
+    "Người dùng (annotator)"
+   ],
+   "preconditions": [
+    "Region đang ở edit mode"
+   ],
+   "business_rules": [
+    {
+     "id": "BR-AI01BANG-FBTABLE-013-1",
+     "text": "Drag vi phạm A-3 hoặc A-5 hiện cảnh báo trực tiếp (live warning)."
+    },
+    {
+     "id": "BR-AI01BANG-FBTABLE-013-2",
+     "text": "Khi thả (release), thao tác bị từ chối: region trở về hình dạng trước đó."
+    },
+    {
+     "id": "BR-AI01BANG-FBTABLE-013-3",
+     "text": "Hiện một gợi ý ngắn (short hint)."
+    },
+    {
+     "id": "BR-AI01BANG-FBTABLE-013-4",
+     "text": "Không clamp (không tự kẹp vào vùng hợp lệ)."
+    }
+   ],
+   "acceptance_criteria": [
+    {
+     "id": "AC-AI01BANG-FBTABLE-013-1",
+     "text": "Kéo đỉnh vi phạm: hiện cảnh báo trực tiếp trong lúc kéo."
+    },
+    {
+     "id": "AC-AI01BANG-FBTABLE-013-2",
+     "text": "Thả khi đang vi phạm: region trở về hình dạng cũ, hiện gợi ý ngắn, không bị clamp."
+    }
+   ],
+   "related_req_ids": [
+    "REQ-AI01BANG-FBTABLE-011"
+   ],
+   "ambiguities": [
+    "A-3 và A-5 không được định nghĩa trong spec này (từ khoá ngữ cảnh: chạm ngoài ảnh/tự cắt, §3 chưa xác nhận).",
+    "Spec không nêu nội dung gợi ý ngắn và thời gian hiển thị."
+   ]
+  },
+  "related_requirements": [
+   {
+    "id": "REQ-AI01BANG-FBTABLE-011",
+    "title": "Chế độ edit: thao tác trên region/đỉnh/cạnh/badge kể cả khi đang chọn công cụ vẽ",
+    "type": "functional",
+    "module": "FBTABLE",
+    "description": "Ở edit mode, nhấn lên region, đỉnh, cạnh (thêm đỉnh) hoặc badge là sửa region dù công cụ vẽ đang được chọn.",
+    "source_refs": [
+     "§AI01BANG.5.5-p2"
+    ],
+    "actors": [
+     "Người dùng (annotator)"
+    ],
+    "preconditions": [
+     "Một region AI-01 đang ở edit mode",
+     "Có công cụ vẽ đang chọn (kịch bản kiểm thử)"
+    ],
+    "business_rules": [
+     {
+      "id": "BR-AI01BANG-FBTABLE-011-1",
+      "text": "Ở edit mode, press lên region, đỉnh, cạnh hoặc badge của nó sẽ sửa region đó dù công cụ vẽ đang chọn."
+     },
+     {
+      "id": "BR-AI01BANG-FBTABLE-011-2",
+      "text": "Press trên cạnh thêm một đỉnh (D-151)."
+     }
+    ],
+    "acceptance_criteria": [
+     {
+      "id": "AC-AI01BANG-FBTABLE-011-1",
+      "text": "Chọn công cụ vẽ, vào edit mode, kéo đỉnh: đỉnh di chuyển và không bắt đầu shape mới."
+     },
+     {
+      "id": "AC-AI01BANG-FBTABLE-011-2",
+      "text": "Nhấn trên cạnh: thêm đỉnh mới."
+     },
+     {
+      "id": "AC-AI01BANG-FBTABLE-011-3",
+      "text": "Kéo badge/region trong edit mode: region được sửa."
+     }
+    ],
+    "related_req_ids": [
+     "REQ-AI01BANG-FBTABLE-010",
+     "REQ-AI01BANG-FBTABLE-012",
+     "REQ-AI01BANG-FBTABLE-013"
+    ],
+    "ambiguities": [
+     "Khoảng cách tính là \"trên cạnh\" (6 px theo D-153) nằm ở đoạn không có ID."
+    ]
+   }
+  ],
+  "role_matrix": [
+   {
+    "role": "Người dùng (annotator)",
+    "allowed_actions": [
+     "Hover timeline để xem tooltip",
+     "Click/nhấn trong phạm vi hợp lệ để nhảy tới frame gần nhất",
+     "Kéo marker frame hiện tại để scrub; Esc để huỷ kéo",
+     "Click hàng bảng để chọn và nhảy tới frame/slice; double-click để vào edit mode",
+     "Sửa region (kéo đỉnh, thêm đỉnh trên cạnh, Delete vertex bằng chuột phải) khi đang ở edit mode",
+     "Hide / Remove region bằng biểu tượng mắt / thùng rác"
+    ],
+    "denied_actions": [
+     "Click vào vùng mờ trước frame đầu / sau frame cuối (bị bỏ qua)",
+     "Kéo đường \"現在\" (không kéo được)",
+     "Sửa record không ở edit mode (chỉ record đang ở edit mode sửa được, §3.6)",
+     "Thao tác kéo vi phạm A-3 / A-5 (bị từ chối khi thả)"
+    ]
+   }
+  ],
+  "open_questions": [
+   {
+    "id": "Q-AI01BANG-006",
+    "question": "A-3 và A-5 là những quy tắc nào, nội dung gợi ý ngắn khi kéo bị từ chối và thời gian hiển thị là gì?",
+    "source_refs": [
+     "§AI01BANG.5.5-p2"
+    ],
+    "impacted_req_ids": [
+     "REQ-AI01BANG-FBTABLE-013"
+    ]
+   }
+  ],
+  "rework": {
+   "current_design": {
+    "req_id": "REQ-AI01BANG-FBTABLE-013",
+    "test_cases": [
+     {
+      "id": "TC-AI01BANG-FBTABLE-013-01",
+      "title": "Kéo đỉnh làm vi phạm A-5: hiện cảnh báo trực tiếp trong lúc kéo",
+      "req_ids": [
+       "REQ-AI01BANG-FBTABLE-013"
+      ],
+      "covers": [
+       "BR-AI01BANG-FBTABLE-013-1",
+       "AC-AI01BANG-FBTABLE-013-1"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "EP (lớp vi phạm A-5), error guessing",
+      "preconditions": [
+       "AI-01 đang chọn; region A (PN, 4 đỉnh) đang ở edit mode (double-click hàng A) tại frame 10:00, slice 30.",
+       "Region A nằm hoàn toàn trong ảnh trước khi kéo."
+      ],
+      "test_data": [
+       "Region A: 4 đỉnh, đỉnh P1 nằm trong ảnh.",
+       "Vi phạm A-5: kéo P1 ra ngoài mép ảnh (từ khoá ngữ cảnh 'chạm ngoài ảnh'; định nghĩa A-5 chưa xác nhận, Q-AI01BANG-006)."
+      ],
+      "steps": [
+       {
+        "action": "Nhấn giữ đỉnh P1 của region A.",
+        "expected": ""
+       },
+       {
+        "action": "Kéo P1 ra ngoài mép ảnh và giữ chuột (chưa thả).",
+        "expected": "Region A hiện cảnh báo trực tiếp (live warning) ngay trong lúc kéo, trước khi thả chuột."
+       }
+      ],
+      "expected_result": "Khi P1 kéo làm vi phạm A-5 (chưa thả chuột), region A hiện cảnh báo trực tiếp (live warning) trong lúc kéo. [CẦN XÁC NHẬN] hình thức hiển thị cảnh báo (màu, kiểu nét) không được nêu trong spec.",
+      "source_refs": [
+       "§AI01BANG.5.5-p2"
+      ]
+     },
+     {
+      "id": "TC-AI01BANG-FBTABLE-013-02",
+      "title": "Kéo đỉnh làm vi phạm A-3: hiện cảnh báo trực tiếp trong lúc kéo",
+      "req_ids": [
+       "REQ-AI01BANG-FBTABLE-013"
+      ],
+      "covers": [
+       "BR-AI01BANG-FBTABLE-013-1",
+       "AC-AI01BANG-FBTABLE-013-1"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "EP (lớp vi phạm A-3), error guessing",
+      "preconditions": [
+       "AI-01 đang chọn; region A (PN, 4 đỉnh) đang ở edit mode (double-click hàng A) tại frame 10:00, slice 30.",
+       "Region A hợp lệ (không tự cắt) trước khi kéo."
+      ],
+      "test_data": [
+       "Region A: 4 đỉnh P1, P2, P3, P4 theo thứ tự vòng.",
+       "Vi phạm A-3: kéo P2 đến vị trí làm hai cạnh của A cắt nhau (từ khoá ngữ cảnh 'tự cắt'; định nghĩa A-3 chưa xác nhận, Q-AI01BANG-006)."
+      ],
+      "steps": [
+       {
+        "action": "Nhấn giữ đỉnh P2 của region A.",
+        "expected": ""
+       },
+       {
+        "action": "Kéo P2 đến vị trí làm hai cạnh cắt nhau và giữ chuột (chưa thả).",
+        "expected": "Region A hiện cảnh báo trực tiếp (live warning) ngay trong lúc kéo, trước khi thả chuột."
+       }
+      ],
+      "expected_result": "Khi P2 kéo làm vi phạm A-3 (chưa thả chuột), region A hiện cảnh báo trực tiếp (live warning) trong lúc kéo. [CẦN XÁC NHẬN] hình thức hiển thị cảnh báo không được nêu trong spec.",
+      "source_refs": [
+       "§AI01BANG.5.5-p2"
+      ]
+     },
+     {
+      "id": "TC-AI01BANG-FBTABLE-013-03",
+      "title": "Thả khi vi phạm A-5: region trở về hình dạng trước khi kéo",
+      "req_ids": [
+       "REQ-AI01BANG-FBTABLE-013"
+      ],
+      "covers": [
+       "BR-AI01BANG-FBTABLE-013-2",
+       "AC-AI01BANG-FBTABLE-013-2"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "State transition (đang kéo -> bị từ chối -> trở về hình cũ)",
+      "preconditions": [
+       "AI-01 đang chọn; region A (PN, 4 đỉnh) đang ở edit mode tại frame 10:00, slice 30.",
+       "Đã ghi nhận toạ độ 4 đỉnh của A trước khi kéo."
+      ],
+      "test_data": [
+       "Region A: 4 đỉnh, đỉnh P1 nằm trong ảnh.",
+       "Vi phạm A-5: kéo P1 ra ngoài mép ảnh rồi thả (định nghĩa A-5 chưa xác nhận, Q-AI01BANG-006)."
+      ],
+      "steps": [
+       {
+        "action": "Kéo P1 ra ngoài mép ảnh (vi phạm A-5) rồi thả chuột.",
+        "expected": "Thao tác bị từ chối khi thả."
+       },
+       {
+        "action": "Quan sát hình dạng region A.",
+        "expected": "Region A trở về đúng hình dạng trước khi kéo: 4 đỉnh về đúng toạ độ cũ."
+       }
+      ],
+      "expected_result": "Sau khi thả chuột với P1 vi phạm A-5, thao tác bị từ chối: region A trở về đúng hình dạng trước khi kéo (4 đỉnh đúng toạ độ cũ).",
+      "source_refs": [
+       "§AI01BANG.5.5-p2"
+      ]
+     },
+     {
+      "id": "TC-AI01BANG-FBTABLE-013-04",
+      "title": "Thả khi vi phạm A-3: region trở về hình dạng trước khi kéo",
+      "req_ids": [
+       "REQ-AI01BANG-FBTABLE-013"
+      ],
+      "covers": [
+       "BR-AI01BANG-FBTABLE-013-2",
+       "AC-AI01BANG-FBTABLE-013-2"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "State transition (đang kéo -> bị từ chối -> trở về hình cũ)",
+      "preconditions": [
+       "AI-01 đang chọn; region A (PN, 4 đỉnh) đang ở edit mode tại frame 10:00, slice 30.",
+       "Đã ghi nhận toạ độ 4 đỉnh của A trước khi kéo."
+      ],
+      "test_data": [
+       "Region A: 4 đỉnh P1, P2, P3, P4 theo thứ tự vòng.",
+       "Vi phạm A-3: kéo P2 làm hai cạnh cắt nhau rồi thả (định nghĩa A-3 chưa xác nhận, Q-AI01BANG-006)."
+      ],
+      "steps": [
+       {
+        "action": "Kéo P2 làm hai cạnh cắt nhau (vi phạm A-3) rồi thả chuột.",
+        "expected": "Thao tác bị từ chối khi thả."
+       },
+       {
+        "action": "Quan sát hình dạng region A.",
+        "expected": "Region A trở về đúng hình dạng trước khi kéo: 4 đỉnh về đúng toạ độ cũ."
+       }
+      ],
+      "expected_result": "Sau khi thả chuột với P2 vi phạm A-3, thao tác bị từ chối: region A trở về đúng hình dạng trước khi kéo (4 đỉnh đúng toạ độ cũ).",
+      "source_refs": [
+       "§AI01BANG.5.5-p2"
+      ]
+     },
+     {
+      "id": "TC-AI01BANG-FBTABLE-013-05",
+      "title": "Thả khi vi phạm A-5: hiện gợi ý ngắn",
+      "req_ids": [
+       "REQ-AI01BANG-FBTABLE-013"
+      ],
+      "covers": [
+       "BR-AI01BANG-FBTABLE-013-3",
+       "AC-AI01BANG-FBTABLE-013-2"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "EP (lớp vi phạm A-5)",
+      "preconditions": [
+       "AI-01 đang chọn; region A (PN, 4 đỉnh) đang ở edit mode tại frame 10:00, slice 30."
+      ],
+      "test_data": [
+       "Vi phạm A-5: kéo P1 ra ngoài mép ảnh rồi thả (định nghĩa A-5 chưa xác nhận, Q-AI01BANG-006)."
+      ],
+      "steps": [
+       {
+        "action": "Kéo P1 ra ngoài mép ảnh (vi phạm A-5) rồi thả chuột.",
+        "expected": "Một gợi ý ngắn (short hint) hiện ra sau khi thả. [CẦN XÁC NHẬN] nội dung gợi ý."
+       },
+       {
+        "action": "Theo dõi gợi ý trên màn hình đến khi tự biến mất.",
+        "expected": "[CẦN XÁC NHẬN] thời gian hiển thị của gợi ý (spec không nêu)."
+       }
+      ],
+      "expected_result": "Sau khi thả chuột với P1 vi phạm A-5, một gợi ý ngắn hiện ra. [CẦN XÁC NHẬN] nội dung gợi ý và thời gian hiển thị (Q-AI01BANG-006).",
+      "source_refs": [
+       "§AI01BANG.5.5-p2"
+      ]
+     },
+     {
+      "id": "TC-AI01BANG-FBTABLE-013-06",
+      "title": "Thả khi vi phạm ra ngoài ảnh: không kẹp (clamp) region vào vùng hợp lệ",
+      "req_ids": [
+       "REQ-AI01BANG-FBTABLE-013"
+      ],
+      "covers": [
+       "BR-AI01BANG-FBTABLE-013-4",
+       "AC-AI01BANG-FBTABLE-013-2"
+      ],
+      "type": "negative",
+      "priority": "high",
+      "technique": "Error guessing (thao tác vi phạm xa mép)",
+      "preconditions": [
+       "AI-01 đang chọn; region A (PN, 4 đỉnh) đang ở edit mode tại frame 10:00, slice 30.",
+       "Đã ghi nhận toạ độ 4 đỉnh của A trước khi kéo."
+      ],
+      "test_data": [
+       "Region A: 4 đỉnh, đỉnh P1 nằm trong ảnh gần mép phải.",
+       "Kéo P1 kéo ra xa hẳn ngoài mép ảnh rồi thả (vi phạm A-5; định nghĩa A-5 chưa xác nhận, Q-AI01BANG-006)."
+      ],
+      "steps": [
+       {
+        "action": "Kéo P1 ra xa ngoài mép ảnh rồi thả chuột.",
+        "expected": "Thao tác bị từ chối khi thả."
+       },
+       {
+        "action": "Quan sát vị trí P1 và toạ độ 4 đỉnh của region A.",
+        "expected": "Region A về đúng hình cũ; không có đỉnh nào được tự đẩy / kẹp vào mép ảnh hay vị trí hợp lệ gần nhất."
+       }
+      ],
+      "expected_result": "Sau khi thả, region A về đúng hình cũ (toạ độ trước khi kéo), không bị kẹp (clamp) vào vùng hợp lệ.",
+      "source_refs": [
+       "§AI01BANG.5.5-p2"
+      ]
+     },
+     {
+      "id": "TC-AI01BANG-FBTABLE-013-07",
+      "title": "Kéo đỉnh không vi phạm: không hiện cảnh báo và thả được",
+      "req_ids": [
+       "REQ-AI01BANG-FBTABLE-013"
+      ],
+      "covers": [
+       "BR-AI01BANG-FBTABLE-013-1"
+      ],
+      "type": "negative",
+      "priority": "medium",
+      "technique": "EP (lớp không vi phạm)",
+      "preconditions": [
+       "AI-01 đang chọn; region A (PN, 4 đỉnh) đang ở edit mode tại frame 10:00, slice 30."
+      ],
+      "test_data": [
+       "Region A: 4 đỉnh, đỉnh P1 nằm trong ảnh.",
+       "Kéo P1 dịch 20 px trong ảnh, không làm cạnh nào cắt nhau."
+      ],
+      "steps": [
+       {
+        "action": "Nhấn giữ P1 và kéo dịch 20 px trong ảnh, giữ chuột.",
+        "expected": "Không hiện cảnh báo trực tiếp trong lúc kéo."
+       },
+       {
+        "action": "Thả chuột.",
+        "expected": "Thao tác được chấp nhận: P1 ở vị trí mới; không có gợi ý từ chối."
+       }
+      ],
+      "expected_result": "Kéo không vi phạm A-3 / A-5 không hiện cảnh báo; khi thả, P1 giữ ở vị trí mới và không có gợi ý từ chối.",
+      "source_refs": [
+       "§AI01BANG.5.5-p2"
+      ]
+     },
+     {
+      "id": "TC-AI01BANG-FBTABLE-013-08",
+      "title": "Thả khi vi phạm bị từ chối: nguồn Auto giữ nguyên",
+      "req_ids": [
+       "REQ-AI01BANG-FBTABLE-013"
+      ],
+      "covers": [
+       "BR-AI01BANG-FBTABLE-013-2",
+       "AC-AI01BANG-FBTABLE-013-2"
+      ],
+      "type": "negative",
+      "priority": "medium",
+      "technique": "Error guessing (thao tác bị từ chối không ghi nhận thay đổi)",
+      "preconditions": [
+       "AI-01 đang chọn; region A có Source = Auto (đã sync AI), đang ở edit mode tại frame 10:00, slice 30."
+      ],
+      "test_data": [
+       "Region A: Source Auto, 4 đỉnh, đỉnh P1 nằm trong ảnh.",
+       "Vi phạm A-5: kéo P1 ra ngoài mép ảnh rồi thả (định nghĩa A-5 chưa xác nhận, Q-AI01BANG-006)."
+      ],
+      "steps": [
+       {
+        "action": "Kéo P1 ra ngoài mép ảnh rồi thả chuột.",
+        "expected": "Thao tác bị từ chối; region A về hình cũ."
+       },
+       {
+        "action": "Quan sát cột Source của hàng A và summary của bảng.",
+        "expected": "[CẦN XÁC NHẬN] Source của A vẫn là Auto (spec chỉ nêu hình dạng trở về cũ, không nêu trạng thái Source)."
+       }
+      ],
+      "expected_result": "Thao tác vi phạm bị từ chối nên region A về hình cũ. [CẦN XÁC NHẬN] Source của A vẫn là Auto, summary không đổi (Auto ×1 / Manual ×0).",
+      "source_refs": [
+       "§AI01BANG.5.5-p2"
+      ]
+     },
+     {
+      "id": "TC-AI01BANG-FBTABLE-013-09",
+      "title": "Người dùng (annotator) kéo vi phạm A-3 / A-5 ở edit mode: bị từ chối",
+      "req_ids": [
+       "REQ-AI01BANG-FBTABLE-013"
+      ],
+      "covers": [
+       "BR-AI01BANG-FBTABLE-013-2",
+       "AC-AI01BANG-FBTABLE-013-2"
+      ],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Phân quyền (vai trò bị cấm: thao tác kéo vi phạm)",
+      "preconditions": [
+       "Đăng nhập với vai trò Người dùng (annotator); AI-01 đang chọn; region A đang ở edit mode tại frame 10:00, slice 30."
+      ],
+      "test_data": [
+       "Region A: 4 đỉnh, đỉnh P1 nằm trong ảnh.",
+       "Vi phạm A-5: kéo P1 ra ngoài mép ảnh rồi thả (định nghĩa A-5 chưa xác nhận, Q-AI01BANG-006)."
+      ],
+      "steps": [
+       {
+        "action": "Kéo P1 ra ngoài mép ảnh (vi phạm A-5) rồi thả chuột.",
+        "expected": "Thao tác bị chặn khi thả: region A về hình cũ, hiện gợi ý ngắn."
+       }
+      ],
+      "expected_result": "Annotator không thể lưu thao tác kéo vi phạm A-3 / A-5: khi thả, region A về hình cũ và hiện gợi ý ngắn.",
+      "source_refs": [
+       "§AI01BANG.5.5-p2"
+      ]
+     },
+     {
+      "id": "TC-AI01BANG-FBTABLE-013-10",
+      "title": "Người dùng (annotator) kéo đỉnh hợp lệ ở edit mode: được phép và đỉnh di chuyển",
+      "req_ids": [
+       "REQ-AI01BANG-FBTABLE-013",
+       "REQ-AI01BANG-FBTABLE-011"
+      ],
+      "covers": [
+       "BR-AI01BANG-FBTABLE-011-1",
+       "AC-AI01BANG-FBTABLE-011-1"
+      ],
+      "type": "authorization",
+      "priority": "medium",
+      "technique": "Phân quyền (vai trò được phép: sửa region ở edit mode)",
+      "preconditions": [
+       "Đăng nhập với vai trò Người dùng (annotator); AI-01 đang chọn; region A đang ở edit mode tại frame 10:00, slice 30; công cụ vẽ Polygon + PN đang được chọn."
+      ],
+      "test_data": [
+       "Region A: 4 đỉnh, đỉnh P1 nằm trong ảnh.",
+       "Kéo P1 dịch 20 px trong ảnh, không vi phạm A-3 / A-5."
+      ],
+      "steps": [
+       {
+        "action": "Nhấn giữ đỉnh P1 và kéo dịch 20 px trong ảnh rồi thả.",
+        "expected": "Đỉnh P1 di chuyển theo chuột; không bắt đầu shape mới; thao tác được chấp nhận, không có gợi ý từ chối."
+       }
+      ],
+      "expected_result": "Annotator ở edit mode kéo đỉnh không vi phạm: đỉnh P1 di chuyển đến vị trí mới, không bắt đầu shape mới, không bị từ chối.",
+      "source_refs": [
+       "§AI01BANG.5.5-p2"
+      ]
+     },
+     {
+      "id": "TC-AI01BANG-FBTABLE-013-11",
+      "title": "Mất focus cửa sổ giữa lúc kéo vi phạm rồi thả",
+      "req_ids": [
+       "REQ-AI01BANG-FBTABLE-013"
+      ],
+      "covers": [
+       "BR-AI01BANG-FBTABLE-013-2"
+      ],
+      "type": "exception",
+      "priority": "low",
+      "technique": "Error guessing (gián đoạn thao tác)",
+      "preconditions": [
+       "AI-01 đang chọn; region A đang ở edit mode tại frame 10:00, slice 30."
+      ],
+      "test_data": [
+       "Kéo P1 ra ngoài mép ảnh (vi phạm A-5) và giữ chuột.",
+       "Trong lúc giữ chuột, chuyển focus sang cửa sổ khác (Alt+Tab)."
+      ],
+      "steps": [
+       {
+        "action": "Nhấn giữ P1, kéo ra ngoài mép ảnh (vi phạm A-5), giữ chuột.",
+        "expected": "Region A hiện cảnh báo trực tiếp trong lúc kéo."
+       },
+       {
+        "action": "Nhấn Alt+Tab để mất focus cửa sổ, rồi quay lại và thả chuột.",
+        "expected": "[CẦN XÁC NHẬN] Kết quả (region có về hình cũ, có gợi ý hay không) khi cửa sổ mất focus giữa lúc kéo vi phạm; spec không nêu."
+       }
+      ],
+      "expected_result": "[CẦN XÁC NHẬN] Kết quả khi mất focus giữa lúc kéo vi phạm A-5 rồi thả: spec không nêu hành vi trong trường hợp này.",
+      "source_refs": [
+       "§AI01BANG.5.5-p2"
+      ]
+     },
+     {
+      "id": "TC-AI01BANG-FBTABLE-013-12",
+      "title": "Kéo vi phạm liên tiếp hai lần: lần thứ hai bắt đầu từ hình đã khôi phục",
+      "req_ids": [
+       "REQ-AI01BANG-FBTABLE-013"
+      ],
+      "covers": [
+       "BR-AI01BANG-FBTABLE-013-2",
+       "AC-AI01BANG-FBTABLE-013-2"
+      ],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "State transition (lặp thao tác bị từ chối)",
+      "preconditions": [
+       "AI-01 đang chọn; region A (PN, 4 đỉnh) đang ở edit mode tại frame 10:00, slice 30.",
+       "Đã ghi nhận toạ độ 4 đỉnh của A trước lần kéo đầu."
+      ],
+      "test_data": [
+       "Lần 1: kéo P1 ra ngoài mép ảnh rồi thả (vi phạm A-5).",
+       "Lần 2: kéo P2 làm hai cạnh cắt nhau rồi thả (vi phạm A-3). Định nghĩa A-3 / A-5 chưa xác nhận, Q-AI01BANG-006."
+      ],
+      "steps": [
+       {
+        "action": "Lần 1: kéo P1 ra ngoài mép ảnh rồi thả.",
+        "expected": "Thao tác bị từ chối; region A về đúng toạ độ ban đầu."
+       },
+       {
+        "action": "Lần 2: kéo P2 làm hai cạnh cắt nhau rồi thả.",
+        "expected": "Thao tác bị từ chối; region A về đúng hình sau lần 1 đã khôi phục (= toạ độ ban đầu), không tích luỹ dịch chuyển từ lần 1."
+       }
+      ],
+      "expected_result": "Mỗi lần kéo vi phạm đều bị từ chối và region A trở về hình dạng ngay trước lần kéo đó; sau hai lần, region A vẫn đúng toạ độ ban đầu.",
+      "source_refs": [
+       "§AI01BANG.5.5-p2"
+      ]
+     }
+    ],
+    "not_applicable": [
+     {
+      "type": "boundary",
+      "reason": "Các business rules BR-AI01BANG-FBTABLE-013-1..4 không có giới hạn số, độ dài hay thời gian. Ranh giới vi phạm A-3 / A-5 chưa được định nghĩa trong spec (Q-AI01BANG-006), nên chưa đặt được giá trị min / max để áp BVA. Bổ sung case biên khi Q-AI01BANG-006 được trả lời."
+     }
+    ]
+   },
+   "findings": [
+    {
+     "id": "F-AI01BANG-009",
+     "kind": "ambiguous",
+     "severity": "major",
+     "req_id": "REQ-AI01BANG-FBTABLE-013",
+     "tc_ids": [
+      "TC-AI01BANG-FBTABLE-013-01",
+      "TC-AI01BANG-FBTABLE-013-02",
+      "TC-AI01BANG-FBTABLE-013-03",
+      "TC-AI01BANG-FBTABLE-013-04",
+      "TC-AI01BANG-FBTABLE-013-05",
+      "TC-AI01BANG-FBTABLE-013-06",
+      "TC-AI01BANG-FBTABLE-013-08",
+      "TC-AI01BANG-FBTABLE-013-09",
+      "TC-AI01BANG-FBTABLE-013-12"
+     ],
+     "detail": "Các case vi phạm A-3 / A-5 dựa trên giả định A-5 = đỉnh hoặc region ra ngoài ảnh và A-3 = cạnh tự cắt. Spec không định nghĩa A-3 / A-5 (REQ-013 ambiguities; Q-AI01BANG-006). Giả định này chỉ suy ra từ từ khoá 'live out-of-image / self-intersection warning' ở context §2.3. Dù vậy expected_result viết khẳng định (thao tác bị từ chối, region về hình cũ, có gợi ý) và không gắn [CẦN XÁC NHẬN] cho phần phụ thuộc vào ánh xạ này. Nếu ánh xạ sai, toàn bộ nhóm case này sai.",
+     "suggestion": "Ghi rõ trong precondition / test_data rằng ánh xạ A-5 = ra ngoài ảnh, A-3 = tự cắt là giả định chờ Q-AI01BANG-006. Đánh [CẦN XÁC NHẬN] cho các expected phụ thuộc giả định. Hoặc hoãn các case này đến khi có định nghĩa A-3 / A-5 trong spec hoặc context.",
+     "source_refs": [
+      "§AI01BANG.5.5-p2",
+      "context §2.3 (live out-of-image / self-intersection warning)"
+     ]
+    }
+   ]
+  }
+ }
+}

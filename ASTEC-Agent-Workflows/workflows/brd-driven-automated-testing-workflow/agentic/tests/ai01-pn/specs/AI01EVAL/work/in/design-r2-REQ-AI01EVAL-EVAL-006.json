@@ -1,0 +1,1126 @@
+{
+ "task_id": "design-r2-REQ-AI01EVAL-EVAL-006",
+ "agent": "testgen:test-designer",
+ "run_dir": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01EVAL",
+ "output": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01EVAL\\work\\out\\design-r2-REQ-AI01EVAL-EVAL-006.json",
+ "schema": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\schemas\\design_result.json",
+ "read": [
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01EVAL\\context\\shared.md",
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01EVAL\\spec_tagged.md",
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\templates\\testcases\\tc-ai-01-pn.json"
+ ],
+ "spec_id": "AI01EVAL",
+ "context_hash": "7b478112625162f77cb53cecc22039430711d0858131afa94727456533150ed1",
+ "extra_hash": "baa0e07a3481476f8c2221cf8bf24a8fc1ad078adc9768dd8b73ae9075edfc36",
+ "data": {
+  "requirement": {
+   "id": "REQ-AI01EVAL-EVAL-006",
+   "title": "Giá trị AI chỉ đọc và nguồn của giá trị AI",
+   "type": "functional",
+   "module": "EVAL",
+   "description": "Giá trị AI không bao giờ thay đổi do thao tác của annotator. Card AI hiển thị giá trị AI của well (từ Sync AI Data hoặc đọc lại từ file feedback), `None` khi không có. Không dùng giá trị mẫu.",
+   "source_refs": [
+    "§AI01EVAL.3.8-p6",
+    "§AI01EVAL.3.8-p7"
+   ],
+   "actors": [
+    "Annotator"
+   ],
+   "preconditions": [
+    "Module AI-01 hoặc AI-02"
+   ],
+   "business_rules": [
+    {
+     "id": "BR-AI01EVAL-EVAL-006-1",
+     "text": "Giá trị AI (card 1) không bao giờ thay đổi khi annotator đặt/xóa giá trị."
+    },
+    {
+     "id": "BR-AI01EVAL-EVAL-006-2",
+     "text": "Giá trị annotator được lưu riêng, theo dish + well + module."
+    },
+    {
+     "id": "BR-AI01EVAL-EVAL-006-3",
+     "text": "Giá trị AI AI-01 = `results.number_of_pns` trong `NN-ai01.json` qua `Sync AI Data`, hoặc `number_of_pns_ai_predicted` của file feedback."
+    },
+    {
+     "id": "BR-AI01EVAL-EVAL-006-4",
+     "text": "Giá trị AI AI-02 = `results.has_micro_pn` trong `NN-ai02.json` qua `Sync AI Data`, hoặc `has_micro_pn_ai_predicted` của file feedback."
+    },
+    {
+     "id": "BR-AI01EVAL-EVAL-006-5",
+     "text": "Không có giá trị AI thì card AI hiển thị `None`."
+    },
+    {
+     "id": "BR-AI01EVAL-EVAL-006-6",
+     "text": "Không dùng giá trị mẫu (trước đây AI-01 `PN 2`, AI-02 `Micro PN True`); chuỗi tiếng Anh trong `tr()`."
+    }
+   ],
+   "acceptance_criteria": [
+    {
+     "id": "AC-AI01EVAL-EVAL-006-1",
+     "text": "Well chưa Sync và chưa có file: card AI hiển thị `None` (không phải `PN 2`/`Micro PN True`)."
+    },
+    {
+     "id": "AC-AI01EVAL-EVAL-006-2",
+     "text": "Sau Sync AI Data với `number_of_pns` = n: card AI-01 hiển thị n."
+    },
+    {
+     "id": "AC-AI01EVAL-EVAL-006-3",
+     "text": "Sau Sync AI Data với `has_micro_pn` = true/false: card AI-02 hiển thị `True`/`False`."
+    },
+    {
+     "id": "AC-AI01EVAL-EVAL-006-4",
+     "text": "Đặt/xóa giá trị annotator nhiều lần: card AI giữ nguyên."
+    },
+    {
+     "id": "AC-AI01EVAL-EVAL-006-5",
+     "text": "Mở lại well có file feedback chứa `*_ai_predicted`: card AI hiển thị giá trị đó."
+    },
+    {
+     "id": "AC-AI01EVAL-EVAL-006-6",
+     "text": "Giá trị annotator của well A không ảnh hưởng well B hay module khác."
+    }
+   ],
+   "related_req_ids": [
+    "REQ-AI01EVAL-EVAL-009",
+    "REQ-AI01EVAL-FBFILE-010"
+   ],
+   "ambiguities": [
+    "Spec không nêu rõ giá trị AI-01 `number_of_pns` >= 4 hiển thị `4` hay `4+` trên card AI."
+   ]
+  },
+  "related_requirements": [
+   {
+    "id": "REQ-AI01EVAL-EVAL-009",
+    "title": "Lưu hai giá trị thô (ai_predicted, annotator) và giá trị cuối cho từng embryo",
+    "type": "constraint",
+    "module": "EVAL",
+    "description": "Mỗi embryo (dish + well + module) lưu cả giá trị AI và giá trị annotator. Đặt giá trị annotator không bao giờ ghi đè `ai_predicted`. Giá trị cuối = annotator nếu có, ngược lại `ai_predicted` (có thể null). Cả ba giá trị ghi vào file feedback AI-01/AI-02 và được đọc lại khi reload.",
+    "source_refs": [
+     "§AI01EVAL.3.8-p6",
+     "§AI01EVAL.3.8-p7",
+     "§AI01EVAL.14.4-p1"
+    ],
+    "actors": [
+     "Annotator"
+    ],
+    "preconditions": [
+     "Module AI-01 hoặc AI-02"
+    ],
+    "business_rules": [
+     {
+      "id": "BR-AI01EVAL-EVAL-009-1",
+      "text": "AI-01: `number_of_pns` = { `ai_predicted`: int hoặc null, `annotator`: int hoặc null }."
+     },
+     {
+      "id": "BR-AI01EVAL-EVAL-009-2",
+      "text": "AI-02: `has_micro_pn` = { `ai_predicted`: bool hoặc null, `annotator`: bool hoặc null }; null = chưa đặt."
+     },
+     {
+      "id": "BR-AI01EVAL-EVAL-009-3",
+      "text": "Đặt giá trị annotator không ghi đè `ai_predicted`."
+     },
+     {
+      "id": "BR-AI01EVAL-EVAL-009-4",
+      "text": "Final value = `annotator` nếu có, nếu không là `ai_predicted` (có thể null)."
+     },
+     {
+      "id": "BR-AI01EVAL-EVAL-009-5",
+      "text": "File AI-01 ghi `number_of_pns` (final, null được phép: lệch schema, kèm warning), rồi `number_of_pns_ai_predicted`, `number_of_pns_annotator` ngay sau đó."
+     },
+     {
+      "id": "BR-AI01EVAL-EVAL-009-6",
+      "text": "File AI-02 ghi `has_micro_pn`, `has_micro_pn_ai_predicted`, `has_micro_pn_annotator` với cùng quy tắc (bool hoặc null)."
+     },
+     {
+      "id": "BR-AI01EVAL-EVAL-009-7",
+      "text": "`*_ai_predicted` = giá trị AI của well; null khi không có."
+     },
+     {
+      "id": "BR-AI01EVAL-EVAL-009-8",
+      "text": "`4+` được ghi là `4` (P-38)."
+     }
+    ],
+    "acceptance_criteria": [
+     {
+      "id": "AC-AI01EVAL-EVAL-009-1",
+      "text": "AI=2, annotator=3: file có `number_of_pns`=3, `number_of_pns_ai_predicted`=2, `number_of_pns_annotator`=3."
+     },
+     {
+      "id": "AC-AI01EVAL-EVAL-009-2",
+      "text": "AI=2, annotator chưa đặt: `number_of_pns`=2, `number_of_pns_annotator`=null."
+     },
+     {
+      "id": "AC-AI01EVAL-EVAL-009-3",
+      "text": "Cả AI và annotator đều chưa có: `number_of_pns`=null được ghi, có warning trong log và file vẫn được ghi."
+     },
+     {
+      "id": "AC-AI01EVAL-EVAL-009-4",
+      "text": "AI-02 tương tự với `has_micro_pn*` kiểu bool/null."
+     },
+     {
+      "id": "AC-AI01EVAL-EVAL-009-5",
+      "text": "Reload file: card AI lấy `*_ai_predicted`, card annotator lấy `*_annotator`."
+     },
+     {
+      "id": "AC-AI01EVAL-EVAL-009-6",
+      "text": "Thứ tự key: `number_of_pns`, rồi `*_ai_predicted`, rồi `*_annotator`."
+     }
+    ],
+    "related_req_ids": [
+     "REQ-AI01EVAL-EVAL-006",
+     "REQ-AI01EVAL-EVAL-008",
+     "REQ-AI01EVAL-FBFILE-001",
+     "REQ-AI01EVAL-FBFILE-007"
+    ],
+    "ambiguities": [
+     "Mục Storage gắn nhãn '[planned, not built]' (D-118) trong khi §14.4 viết như đã xây dựng ('built (F1...F8)'); trạng thái thực tế mâu thuẫn (xem Q-002).",
+     "Spec chưa nói rõ có ghi `4+` vào `number_of_pns_annotator` thành 4 hay không (chỉ nói '4+ written as 4')."
+    ]
+   },
+   {
+    "id": "REQ-AI01EVAL-FBFILE-010",
+    "title": "Sync AI Data nạp kết quả NN-ai01.json / NN-ai02.json",
+    "type": "functional",
+    "module": "FBFILE",
+    "description": "Kết quả AI của AI-01/AI-02 được nạp bằng `Sync AI Data` từ các file `NN-ai01.json` / `NN-ai02.json`; giá trị AI cấp well lấy từ `results.number_of_pns` / `results.has_micro_pn`.",
+    "source_refs": [
+     "§AI01EVAL.3.8-p7",
+     "§AI01EVAL.14.4-p1"
+    ],
+    "actors": [
+     "Annotator"
+    ],
+    "preconditions": [
+     "Có file kết quả AI cho well"
+    ],
+    "business_rules": [
+     {
+      "id": "BR-AI01EVAL-FBFILE-010-1",
+      "text": "Đọc `results.pn_results` / `micro_pn_results` (thô, không làm mượt); giá trị AI = `number_of_pns` / `has_micro_pn`."
+     },
+     {
+      "id": "BR-AI01EVAL-FBFILE-010-2",
+      "text": "Entry được khớp với frame theo `shot_time` = tên time folder (`time` TL3 của file đếm từ StartTime)."
+     },
+     {
+      "id": "BR-AI01EVAL-FBFILE-010-3",
+      "text": "Hỗ trợ cả TL3 và TL4 (D-143)."
+     },
+     {
+      "id": "BR-AI01EVAL-FBFILE-010-4",
+      "text": "Chưa xác nhận: không gian tọa độ TL4 (giả định pixel gốc 2048, không offset); định dạng của các module khác."
+     }
+    ],
+    "acceptance_criteria": [
+     {
+      "id": "AC-AI01EVAL-FBFILE-010-1",
+      "text": "Sync AI-01 với file `NN-ai01.json`: region PN xuất hiện đúng frame theo `shot_time`, giá trị AI trên card = `number_of_pns`."
+     },
+     {
+      "id": "AC-AI01EVAL-FBFILE-010-2",
+      "text": "Sync AI-02: card AI = `has_micro_pn`."
+     },
+     {
+      "id": "AC-AI01EVAL-FBFILE-010-3",
+      "text": "Chạy được trên dish TL3 và TL4."
+     },
+     {
+      "id": "AC-AI01EVAL-FBFILE-010-4",
+      "text": "Dữ liệu thô: không làm mượt kết quả."
+     }
+    ],
+    "related_req_ids": [
+     "REQ-AI01EVAL-EVAL-006",
+     "REQ-AI01EVAL-REVIEW-003"
+    ],
+    "ambiguities": [
+     "Không gian tọa độ TL4 và định dạng file module khác chưa xác nhận (xem Q-007).",
+     "Quy tắc khớp frame cho entry không có time folder tương ứng không nêu."
+    ]
+   }
+  ],
+  "role_matrix": [
+   {
+    "role": "Annotator – PC giữ khóa well (editor)",
+    "allowed_actions": [
+     "Khóa/mở khóa frame bằng nút Frame review (AI-01/02/05/09)",
+     "Đặt/xóa giá trị annotator trong panel Evaluation (AI-01/02)",
+     "Vẽ, sửa, thêm/xóa đỉnh, đổi label, Delete, paste, Hide/Show, grade, sửa interval/stage, AI-08/AI-10 Save",
+     "Sync AI Data, Undo/Redo",
+     "Upload Annotation Data (gửi thư mục feedback/)",
+     "Điều hướng well/frame/slice/module, timeline, chọn dòng bảng, zoom/pan, copy"
+    ],
+    "denied_actions": [
+     "Ghi file khi khóa đã bị PC khác chiếm (thay đổi chưa ghi bị bỏ)"
+    ]
+   },
+   {
+    "role": "Annotator – PC chỉ xem (view only)",
+    "allowed_actions": [
+     "Điều hướng well/frame/slice/module, timeline",
+     "Chọn dòng trong bảng, zoom/pan, copy",
+     "Retry lấy khóa nếu khóa trống",
+     "Take over khi khóa held hoặc expired (có xác nhận, mặc định No)"
+    ],
+    "denied_actions": [
+     "Vẽ, sửa, thêm/xóa đỉnh, đổi label, Delete, paste, Hide/Show, grade",
+     "Đặt giá trị Evaluation",
+     "Sửa interval/stage, AI-08/AI-10 Save",
+     "Sync AI Data",
+     "Đổi Frame review (khóa/mở khóa frame)",
+     "Undo/Redo"
+    ]
+   }
+  ],
+  "open_questions": [],
+  "rework": {
+   "current_design": {
+    "req_id": "REQ-AI01EVAL-EVAL-006",
+    "test_cases": [
+     {
+      "id": "TC-AI01EVAL-EVAL-006-01",
+      "title": "Trạng thái ban đầu: card AI hiển thị 'None' khi well chưa Sync và chưa có file",
+      "req_ids": [
+       "REQ-AI01EVAL-EVAL-006"
+      ],
+      "covers": [
+       "AC-AI01EVAL-EVAL-006-1",
+       "BR-AI01EVAL-EVAL-006-5",
+       "BR-AI01EVAL-EVAL-006-6"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "EP (well chưa có dữ liệu AI); error guessing (kiểm giá trị mẫu cũ không còn xuất hiện)",
+      "preconditions": [
+       "Module AI-01 hoặc AI-02.",
+       "Well 02 của dish TL3 DISH5 chưa từng Sync AI Data; thư mục feedback/ không có file 02-ai01-fb.json và 02-ai02-fb.json."
+      ],
+      "test_data": [
+       "Dish TL3 DISH5, well 02, module AI-01",
+       "Dish TL3 DISH5, well 02, module AI-02"
+      ],
+      "steps": [
+       {
+        "action": "Chọn well 02, mở Feedback > AI Annotation, chọn module AI-01, nhìn khung Evaluation.",
+        "expected": "Card AI hiển thị 'None' (chữ tiếng Anh, màu xám #888); không hiển thị 'PN 2' hay số 2."
+       },
+       {
+        "action": "Chọn module AI-02 của cùng well 02, nhìn khung Evaluation.",
+        "expected": "Card AI hiển thị 'None'; không hiển thị 'Micro PN True' hay 'True'."
+       }
+      ],
+      "expected_result": "Card AI của AI-01 và AI-02 đều hiển thị 'None' (chuỗi tiếng Anh); không có giá trị mẫu 'PN 2' hoặc 'Micro PN True'.",
+      "source_refs": [
+       "§AI01EVAL.3.8-p6",
+       "§AI01EVAL.3.8-p7"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-EVAL-006-02",
+      "title": "Sync AI Data nạp number_of_pns = 3: card AI-01 hiển thị 3",
+      "req_ids": [
+       "REQ-AI01EVAL-EVAL-006"
+      ],
+      "covers": [
+       "AC-AI01EVAL-EVAL-006-2",
+       "BR-AI01EVAL-EVAL-006-3"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "EP (giá trị int hợp lệ trong file kết quả AI)",
+      "preconditions": [
+       "Module AI-01.",
+       "Well 03 của dish TL3 DISH5 chưa Sync AI Data; chưa có file feedback của well 03."
+      ],
+      "test_data": [
+       "File kết quả 03-ai01.json, results.number_of_pns = 3",
+       "Dish TL3 DISH5, well 03"
+      ],
+      "steps": [
+       {
+        "action": "Chọn well 03 và nhấn Sync AI Data.",
+        "expected": "Card AI hiển thị '3' (màu xanh lá #2E9E4F, gạch chân); không hiển thị 'PN 2'."
+       },
+       {
+        "action": "Nhìn card annotator của well 03.",
+        "expected": "Card annotator vẫn 'None', dropdown 'Set PN' hiển thị 'Select value...'."
+       }
+      ],
+      "expected_result": "Sau Sync AI Data, card AI-01 hiển thị 3; card annotator không đổi và vẫn 'None'.",
+      "source_refs": [
+       "§AI01EVAL.3.8-p7",
+       "§AI01EVAL.14.4-p1"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-EVAL-006-03",
+      "title": "Sync AI Data nạp has_micro_pn = true: card AI-02 hiển thị 'True'",
+      "req_ids": [
+       "REQ-AI01EVAL-EVAL-006"
+      ],
+      "covers": [
+       "AC-AI01EVAL-EVAL-006-3",
+       "BR-AI01EVAL-EVAL-006-4"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "EP (lớp giá trị bool true)",
+      "preconditions": [
+       "Module AI-02.",
+       "Well 04 của dish TL3 DISH5 chưa Sync AI Data."
+      ],
+      "test_data": [
+       "File kết quả 04-ai02.json, results.has_micro_pn = true",
+       "Dish TL3 DISH5, well 04"
+      ],
+      "steps": [
+       {
+        "action": "Chọn well 04, module AI-02, nhấn Sync AI Data.",
+        "expected": "Card AI hiển thị 'True' (màu xanh lá #2E9E4F); caption 'AI Predicted', tên 'Micro PN'."
+       }
+      ],
+      "expected_result": "Card AI-02 hiển thị 'True' sau Sync AI Data.",
+      "source_refs": [
+       "§AI01EVAL.3.8-p7",
+       "§AI01EVAL.14.4-p1"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-EVAL-006-04",
+      "title": "Sync AI Data nạp has_micro_pn = false: card AI-02 hiển thị 'False'",
+      "req_ids": [
+       "REQ-AI01EVAL-EVAL-006"
+      ],
+      "covers": [
+       "AC-AI01EVAL-EVAL-006-3",
+       "BR-AI01EVAL-EVAL-006-4"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "EP (lớp giá trị bool false)",
+      "preconditions": [
+       "Module AI-02.",
+       "Well 05 của dish TL3 DISH5 chưa Sync AI Data."
+      ],
+      "test_data": [
+       "File kết quả 05-ai02.json, results.has_micro_pn = false",
+       "Dish TL3 DISH5, well 05"
+      ],
+      "steps": [
+       {
+        "action": "Chọn well 05, module AI-02, nhấn Sync AI Data.",
+        "expected": "Card AI hiển thị 'False' (màu đỏ #C62828); không hiển thị 'True' hay 'None'."
+       }
+      ],
+      "expected_result": "Card AI-02 hiển thị 'False' sau Sync AI Data.",
+      "source_refs": [
+       "§AI01EVAL.3.8-p5",
+       "§AI01EVAL.3.8-p7",
+       "§AI01EVAL.14.4-p1"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-EVAL-006-05",
+      "title": "Đặt và xóa giá trị annotator nhiều lần: card AI-01 giữ nguyên",
+      "req_ids": [
+       "REQ-AI01EVAL-EVAL-006"
+      ],
+      "covers": [
+       "AC-AI01EVAL-EVAL-006-4",
+       "BR-AI01EVAL-EVAL-006-1"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "State transition (đặt / xóa lặp lại giá trị annotator)",
+      "preconditions": [
+       "Module AI-01.",
+       "Well 01 của dish TL3 DISH5 đã Sync AI Data, card AI = 2; annotator 'None'."
+      ],
+      "test_data": [
+       "Chuỗi đặt annotator trong dropdown Set PN: 3, None, 0, 4+, None"
+      ],
+      "steps": [
+       {
+        "action": "Chọn 3 trong dropdown 'Set PN'.",
+        "expected": "Card annotator hiển thị '3'; card AI vẫn '2'."
+       },
+       {
+        "action": "Chọn None trong dropdown 'Set PN'.",
+        "expected": "Card annotator về 'None', dropdown về 'Select value...'; card AI vẫn '2'."
+       },
+       {
+        "action": "Lặp lại: chọn 0, rồi chọn 4+, rồi chọn None.",
+        "expected": "Sau mỗi thao tác, card AI vẫn hiển thị '2'; card annotator khớp giá trị vừa chọn."
+       }
+      ],
+      "expected_result": "Sau mọi lần đặt và xóa giá trị annotator, card AI-01 vẫn hiển thị 2; chỉ card annotator thay đổi.",
+      "source_refs": [
+       "§AI01EVAL.3.8-p6"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-EVAL-006-06",
+      "title": "Mở lại well có file AI-01 chứa number_of_pns_ai_predicted: card AI lấy giá trị đó",
+      "req_ids": [
+       "REQ-AI01EVAL-EVAL-006"
+      ],
+      "covers": [
+       "AC-AI01EVAL-EVAL-006-5",
+       "BR-AI01EVAL-EVAL-006-3"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Decision table (file có đủ ba giá trị: ai_predicted, annotator, final)",
+      "preconditions": [
+       "Module AI-01.",
+       "Phiên làm việc vừa khởi động lại; well 01 của dish TL3 DISH5 có file 01-ai01-fb.json đã ghi trước đó."
+      ],
+      "test_data": [
+       "01-ai01-fb.json: number_of_pns = 3, number_of_pns_ai_predicted = 2, number_of_pns_annotator = 3"
+      ],
+      "steps": [
+       {
+        "action": "Khởi động lại ứng dụng, mở dish DISH5, chọn well 01, module AI-01.",
+        "expected": "Card AI hiển thị '2'; card annotator hiển thị '3'; dropdown 'Set PN' hiển thị '3'."
+       }
+      ],
+      "expected_result": "Sau khi mở lại well, card AI lấy number_of_pns_ai_predicted (2) và card annotator lấy number_of_pns_annotator (3).",
+      "source_refs": [
+       "§AI01EVAL.3.8-p6",
+       "§AI01EVAL.3.8-p7",
+       "§AI01EVAL.14-p1"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-EVAL-006-07",
+      "title": "Mở lại well có file AI-02 chứa has_micro_pn_ai_predicted: card AI hiển thị 'True'",
+      "req_ids": [
+       "REQ-AI01EVAL-EVAL-006"
+      ],
+      "covers": [
+       "AC-AI01EVAL-EVAL-006-5",
+       "BR-AI01EVAL-EVAL-006-4"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Decision table (bool: ai_predicted khác annotator)",
+      "preconditions": [
+       "Module AI-02.",
+       "Phiên vừa khởi động lại; well 01 của dish TL3 DISH5 có file 01-ai02-fb.json."
+      ],
+      "test_data": [
+       "01-ai02-fb.json: has_micro_pn = false, has_micro_pn_ai_predicted = true, has_micro_pn_annotator = false"
+      ],
+      "steps": [
+       {
+        "action": "Mở dish DISH5, chọn well 01, module AI-02.",
+        "expected": "Card AI hiển thị 'True'; card annotator hiển thị 'False'."
+       }
+      ],
+      "expected_result": "Card AI-02 lấy has_micro_pn_ai_predicted (True) và card annotator lấy has_micro_pn_annotator (False).",
+      "source_refs": [
+       "§AI01EVAL.3.8-p6",
+       "§AI01EVAL.3.8-p7",
+       "§AI01EVAL.14-p1"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-EVAL-006-08",
+      "title": "Giá trị annotator của well 01 không ảnh hưởng well 02 hay module AI-02",
+      "req_ids": [
+       "REQ-AI01EVAL-EVAL-006"
+      ],
+      "covers": [
+       "AC-AI01EVAL-EVAL-006-6",
+       "BR-AI01EVAL-EVAL-006-2"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Phân vùng theo khóa lưu (well, module)",
+      "preconditions": [
+       "Dish TL3 DISH5, AI-01 của well 01 và well 02 đã Sync (AI = 2).",
+       "Well 01 AI-01 đã đặt annotator = 3; well 02 AI-01 và well 01 AI-02 chưa đặt annotator."
+      ],
+      "test_data": [
+       "Dish TL3 DISH5, well 01, module AI-01, annotator = 3",
+       "Dish TL3 DISH5, well 02, module AI-01, annotator = None",
+       "Dish TL3 DISH5, well 01, module AI-02, annotator = None"
+      ],
+      "steps": [
+       {
+        "action": "Chọn well 02, module AI-01.",
+        "expected": "Card annotator hiển thị 'None' (không nhận giá trị 3 của well 01); card AI hiển thị '2' của well 02."
+       },
+       {
+        "action": "Chọn well 01, module AI-02.",
+        "expected": "Card annotator hiển thị 'None'; không hiển thị 3 hay giá trị của AI-01."
+       },
+       {
+        "action": "Quay lại well 01, module AI-01.",
+        "expected": "Card annotator vẫn hiển thị '3'."
+       }
+      ],
+      "expected_result": "Giá trị annotator của well 01 AI-01 không ảnh hưởng well 02 hay module AI-02, và vẫn được giữ khi quay lại.",
+      "source_refs": [
+       "§AI01EVAL.3.8-p6"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-EVAL-006-09",
+      "title": "Giá trị annotator được lưu theo dish: cùng well 01 nhưng khác dish thì không dùng chung",
+      "req_ids": [
+       "REQ-AI01EVAL-EVAL-006"
+      ],
+      "covers": [
+       "BR-AI01EVAL-EVAL-006-2"
+      ],
+      "type": "happy",
+      "priority": "medium",
+      "technique": "Phân vùng theo khóa lưu (dish)",
+      "preconditions": [
+       "Module AI-01.",
+       "Dish TL3 DISH5, well 01 đã đặt annotator = 3; dish TL3 DISH6 cùng well 01 chưa đặt annotator."
+      ],
+      "test_data": [
+       "Dish TL3 DISH5, well 01, annotator = 3",
+       "Dish TL3 DISH6, well 01, annotator = None"
+      ],
+      "steps": [
+       {
+        "action": "Mở dish DISH6, chọn well 01, module AI-01.",
+        "expected": "Card annotator hiển thị 'None'; card AI theo dữ liệu của DISH6."
+       },
+       {
+        "action": "Quay lại dish DISH5, chọn well 01, module AI-01.",
+        "expected": "Card annotator hiển thị '3'."
+       }
+      ],
+      "expected_result": "Giá trị annotator được lưu riêng cho từng dish + well + module; dish DISH6 không nhận giá trị của DISH5.",
+      "source_refs": [
+       "§AI01EVAL.3.8-p6"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-EVAL-006-10",
+      "title": "Sync AI Data khi thiếu file 05-ai01.json: card AI là 'None', không dùng giá trị mẫu",
+      "req_ids": [
+       "REQ-AI01EVAL-EVAL-006"
+      ],
+      "covers": [
+       "BR-AI01EVAL-EVAL-006-5",
+       "BR-AI01EVAL-EVAL-006-6"
+      ],
+      "type": "negative",
+      "priority": "high",
+      "technique": "Error guessing (thiếu dữ liệu bắt buộc: file kết quả AI không tồn tại)",
+      "preconditions": [
+       "Module AI-01.",
+       "Well 05 của dish TL3 DISH5 chưa Sync; thư mục result không có file 05-ai01.json."
+      ],
+      "test_data": [
+       "Dish TL3 DISH5, well 05, thiếu 05-ai01.json"
+      ],
+      "steps": [
+       {
+        "action": "Chọn well 05, module AI-01, nhấn Sync AI Data.",
+        "expected": "[CẦN XÁC NHẬN] nội dung thông báo khi không tìm thấy file kết quả AI."
+       },
+       {
+        "action": "Nhìn card AI của well 05 sau khi Sync.",
+        "expected": "Card AI hiển thị 'None'; không hiển thị '2' hay 'PN 2'."
+       }
+      ],
+      "expected_result": "Card AI-01 hiển thị 'None' khi không có giá trị AI; không có giá trị mẫu. [CẦN XÁC NHẬN] thông báo lỗi khi thiếu file.",
+      "source_refs": [
+       "§AI01EVAL.3.8-p7",
+       "§AI01EVAL.14.4-p1"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-EVAL-006-11",
+      "title": "Đặt giá trị annotator khi AI chưa có: card AI vẫn 'None', không nhận giá trị annotator",
+      "req_ids": [
+       "REQ-AI01EVAL-EVAL-006"
+      ],
+      "covers": [
+       "BR-AI01EVAL-EVAL-006-1",
+       "BR-AI01EVAL-EVAL-006-5"
+      ],
+      "type": "negative",
+      "priority": "medium",
+      "technique": "Error guessing (thao tác annotator khi không có dữ liệu AI)",
+      "preconditions": [
+       "Module AI-01.",
+       "Well 06 của dish TL3 DISH5 chưa Sync và chưa có file; card AI = 'None'."
+      ],
+      "test_data": [
+       "Dish TL3 DISH5, well 06, annotator chọn = 3"
+      ],
+      "steps": [
+       {
+        "action": "Chọn 3 trong dropdown 'Set PN' của well 06.",
+        "expected": "Card annotator hiển thị '3'; card AI vẫn 'None'."
+       },
+       {
+        "action": "Chọn None trong dropdown 'Set PN'.",
+        "expected": "Card annotator về 'None'; card AI vẫn 'None'."
+       }
+      ],
+      "expected_result": "Đặt và xóa giá trị annotator không làm card AI nhận giá trị annotator; card AI vẫn 'None'.",
+      "source_refs": [
+       "§AI01EVAL.3.8-p6",
+       "§AI01EVAL.3.8-p7"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-EVAL-006-12",
+      "title": "Mở lại well có file với number_of_pns_ai_predicted = null: card AI hiển thị 'None'",
+      "req_ids": [
+       "REQ-AI01EVAL-EVAL-006"
+      ],
+      "covers": [
+       "AC-AI01EVAL-EVAL-006-5",
+       "BR-AI01EVAL-EVAL-006-5"
+      ],
+      "type": "negative",
+      "priority": "medium",
+      "technique": "Error guessing (file có giá trị AI null, annotator có giá trị)",
+      "preconditions": [
+       "Module AI-01.",
+       "Phiên vừa khởi động lại; well 07 của dish TL3 DISH5 có file 07-ai01-fb.json."
+      ],
+      "test_data": [
+       "07-ai01-fb.json: number_of_pns = 3, number_of_pns_ai_predicted = null, number_of_pns_annotator = 3"
+      ],
+      "steps": [
+       {
+        "action": "Mở dish DISH5, chọn well 07, module AI-01.",
+        "expected": "Card AI hiển thị 'None'; card annotator hiển thị '3'."
+       }
+      ],
+      "expected_result": "Khi *_ai_predicted là null, card AI hiển thị 'None'; card annotator vẫn lấy giá trị từ *_annotator.",
+      "source_refs": [
+       "§AI01EVAL.3.8-p6",
+       "§AI01EVAL.3.8-p7",
+       "§AI01EVAL.14-p1"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-EVAL-006-13",
+      "title": "Giá trị AI-01 = 0 khác với chưa có giá trị: card hiển thị '0', không hiển thị 'None'",
+      "req_ids": [
+       "REQ-AI01EVAL-EVAL-006"
+      ],
+      "covers": [
+       "AC-AI01EVAL-EVAL-006-2",
+       "BR-AI01EVAL-EVAL-006-3",
+       "BR-AI01EVAL-EVAL-006-5"
+      ],
+      "type": "boundary",
+      "priority": "medium",
+      "technique": "BVA (0 là giá trị int hợp lệ, ranh giới với null)",
+      "preconditions": [
+       "Module AI-01.",
+       "Well 08 có file 08-ai01.json; well 09 của cùng dish chưa Sync và chưa có file."
+      ],
+      "test_data": [
+       "08-ai01.json, results.number_of_pns = 0",
+       "Dish TL3 DISH5, well 08 và well 09"
+      ],
+      "steps": [
+       {
+        "action": "Chọn well 08, nhấn Sync AI Data.",
+        "expected": "Card AI hiển thị '0'; không hiển thị 'None'."
+       },
+       {
+        "action": "Chọn well 09, module AI-01.",
+        "expected": "Card AI hiển thị 'None'."
+       }
+      ],
+      "expected_result": "Card AI hiển thị '0' khi number_of_pns = 0, khác với 'None' khi không có giá trị AI.",
+      "source_refs": [
+       "§AI01EVAL.3.8-p7",
+       "§AI01EVAL.14.4-p1"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-EVAL-006-14",
+      "title": "Ngưỡng PN 3 / 4: card AI hiển thị 3, còn giá trị 4 chưa rõ '4' hay '4+'",
+      "req_ids": [
+       "REQ-AI01EVAL-EVAL-006"
+      ],
+      "covers": [
+       "AC-AI01EVAL-EVAL-006-2",
+       "BR-AI01EVAL-EVAL-006-3"
+      ],
+      "type": "boundary",
+      "priority": "medium",
+      "technique": "BVA (min-1 / min quanh ngưỡng 4+ của PN)",
+      "preconditions": [
+       "Module AI-01.",
+       "Well 10 và well 11 của dish TL3 DISH5 chưa Sync AI Data."
+      ],
+      "test_data": [
+       "10-ai01.json, results.number_of_pns = 3",
+       "11-ai01.json, results.number_of_pns = 4"
+      ],
+      "steps": [
+       {
+        "action": "Chọn well 10, nhấn Sync AI Data.",
+        "expected": "Card AI hiển thị '3'."
+       },
+       {
+        "action": "Chọn well 11, nhấn Sync AI Data.",
+        "expected": "[CẦN XÁC NHẬN] card AI hiển thị '4' hay '4+' (spec chỉ nêu '4+' trên card annotator, chưa nêu cho card AI)."
+       }
+      ],
+      "expected_result": "Well 10 hiển thị '3'. Well 11 hiển thị giá trị AI 4 dưới dạng [CẦN XÁC NHẬN] '4' hay '4+'.",
+      "source_refs": [
+       "§AI01EVAL.3.8-p5",
+       "§AI01EVAL.3.8-p7"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-EVAL-006-15",
+      "title": "Micro PN: chưa có giá trị (None) khác với giá trị False",
+      "req_ids": [
+       "REQ-AI01EVAL-EVAL-006"
+      ],
+      "covers": [
+       "AC-AI01EVAL-EVAL-006-1",
+       "AC-AI01EVAL-EVAL-006-3",
+       "BR-AI01EVAL-EVAL-006-4",
+       "BR-AI01EVAL-EVAL-006-5"
+      ],
+      "type": "boundary",
+      "priority": "medium",
+      "technique": "BVA / phân vùng (null khác false)",
+      "preconditions": [
+       "Module AI-02.",
+       "Well 12 chưa Sync và chưa có file; well 13 của cùng dish chưa Sync."
+      ],
+      "test_data": [
+       "Well 12, module AI-02: chưa có dữ liệu",
+       "13-ai02.json, results.has_micro_pn = false"
+      ],
+      "steps": [
+       {
+        "action": "Chọn well 12, module AI-02.",
+        "expected": "Card AI hiển thị 'None'; không hiển thị 'True' hay 'False'."
+       },
+       {
+        "action": "Chọn well 13, nhấn Sync AI Data.",
+        "expected": "Card AI hiển thị 'False'; không hiển thị 'None'."
+       }
+      ],
+      "expected_result": "Chưa có giá trị hiển thị 'None'; giá trị false hiển thị 'False'. Hai trạng thái không bị nhầm lẫn.",
+      "source_refs": [
+       "§AI01EVAL.3.8-p5",
+       "§AI01EVAL.3.8-p7"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-EVAL-006-16",
+      "title": "Vai trò editor (PC giữ khóa well) đặt giá trị annotator: được phép, card AI không đổi",
+      "req_ids": [
+       "REQ-AI01EVAL-EVAL-006"
+      ],
+      "covers": [
+       "AC-AI01EVAL-EVAL-006-4",
+       "BR-AI01EVAL-EVAL-006-1"
+      ],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Phân quyền (vai trò được phép)",
+      "preconditions": [
+       "PC-LAB1 giữ khóa well 01 (editor); module AI-01; well 01 đã Sync, card AI = 2."
+      ],
+      "test_data": [
+       "PC-LAB1 (editor), dish TL3 DISH5, well 01, annotator chọn = 3"
+      ],
+      "steps": [
+       {
+        "action": "Trên PC-LAB1, chọn 3 trong dropdown 'Set PN'.",
+        "expected": "Thao tác được chấp nhận; card annotator hiển thị '3'; card AI vẫn '2'."
+       }
+      ],
+      "expected_result": "Editor đặt được giá trị annotator; card AI-01 vẫn hiển thị 2.",
+      "source_refs": [
+       "§AI01EVAL.3.8-p6",
+       "§AI01EVAL.14.11-p2"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-EVAL-006-17",
+      "title": "Vai trò editor thực hiện Sync AI Data: được phép, card AI nhận giá trị mới",
+      "req_ids": [
+       "REQ-AI01EVAL-EVAL-006"
+      ],
+      "covers": [
+       "AC-AI01EVAL-EVAL-006-2",
+       "BR-AI01EVAL-EVAL-006-3"
+      ],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Phân quyền (vai trò được phép Sync)",
+      "preconditions": [
+       "PC-LAB1 giữ khóa well 14 (editor); module AI-01; well 14 chưa Sync."
+      ],
+      "test_data": [
+       "14-ai01.json, results.number_of_pns = 1",
+       "PC-LAB1 (editor), dish TL3 DISH5, well 14"
+      ],
+      "steps": [
+       {
+        "action": "Trên PC-LAB1, nhấn Sync AI Data ở well 14.",
+        "expected": "Sync được thực hiện; card AI hiển thị '1'."
+       }
+      ],
+      "expected_result": "Editor thực hiện Sync AI Data được và card AI-01 hiển thị giá trị từ file kết quả (1).",
+      "source_refs": [
+       "§AI01EVAL.3.8-p7",
+       "§AI01EVAL.14.11-p2"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-EVAL-006-18",
+      "title": "Vai trò view only đặt giá trị Evaluation: bị chặn, card annotator và card AI không đổi",
+      "req_ids": [
+       "REQ-AI01EVAL-EVAL-006"
+      ],
+      "covers": [
+       "AC-AI01EVAL-EVAL-006-4",
+       "BR-AI01EVAL-EVAL-006-1"
+      ],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Phân quyền (vai trò bị cấm, kiểm cả khi control bị làm mờ)",
+      "preconditions": [
+       "PC-LAB1 giữ khóa well 01; PC-LAB2 đang xem well 01 ở chế độ view only; module AI-01; card AI = 2, annotator 'None'."
+      ],
+      "test_data": [
+       "PC-LAB2 (view only), dish TL3 DISH5, well 01, thử chọn 3 trong 'Set PN'"
+      ],
+      "steps": [
+       {
+        "action": "Trên PC-LAB2, chọn 3 trong dropdown 'Set PN'.",
+        "expected": "Khung Evaluation bị làm mờ; thao tác bị từ chối với thông báo 'Well 01 is being edited on PC-LAB1 (user astec) since 10:15 – view only' [CẦN XÁC NHẬN] tên PC, người dùng và giờ theo trạng thái khóa thực tế."
+       },
+       {
+        "action": "Nhìn card annotator và card AI của well 01 trên PC-LAB2.",
+        "expected": "Card annotator vẫn 'None'; card AI vẫn '2'."
+       }
+      ],
+      "expected_result": "View only không đặt được giá trị Evaluation: hiển thị thông báo từ chối; card annotator và card AI không đổi.",
+      "source_refs": [
+       "§AI01EVAL.14.11-p2",
+       "§AI01EVAL.14.11-p3",
+       "§AI01EVAL.3.8-p6"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-EVAL-006-19",
+      "title": "Vai trò view only thực hiện Sync AI Data: bị chặn, card AI giữ giá trị cũ",
+      "req_ids": [
+       "REQ-AI01EVAL-EVAL-006"
+      ],
+      "covers": [
+       "BR-AI01EVAL-EVAL-006-3"
+      ],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Phân quyền (vai trò bị cấm Sync)",
+      "preconditions": [
+       "PC-LAB1 giữ khóa well 01; PC-LAB2 view only; well 01 card AI = 2 (từ file đã Sync trước đó)."
+      ],
+      "test_data": [
+       "01-ai01.json đã đổi thành results.number_of_pns = 1",
+       "PC-LAB2 (view only), dish TL3 DISH5, well 01"
+      ],
+      "steps": [
+       {
+        "action": "Trên PC-LAB2, nhấn Sync AI Data ở well 01.",
+        "expected": "Thao tác bị từ chối với thông báo 'Well 01 is being edited on PC-LAB1 (user astec) since 10:15 – view only' [CẦN XÁC NHẬN] tên PC, người dùng và giờ theo trạng thái khóa thực tế."
+       },
+       {
+        "action": "Nhìn card AI của well 01 trên PC-LAB2.",
+        "expected": "Card AI vẫn '2'; không chuyển sang '1'."
+       }
+      ],
+      "expected_result": "View only không Sync được; thông báo từ chối hiển thị và card AI giữ giá trị cũ (2).",
+      "source_refs": [
+       "§AI01EVAL.14.11-p2",
+       "§AI01EVAL.14.11-p3",
+       "§AI01EVAL.3.8-p7"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-EVAL-006-20",
+      "title": "Vai trò view only điều hướng sang well có file: card AI hiển thị giá trị ai_predicted",
+      "req_ids": [
+       "REQ-AI01EVAL-EVAL-006"
+      ],
+      "covers": [
+       "AC-AI01EVAL-EVAL-006-5",
+       "BR-AI01EVAL-EVAL-006-3"
+      ],
+      "type": "authorization",
+      "priority": "medium",
+      "technique": "Phân quyền (vai trò được phép điều hướng và xem)",
+      "preconditions": [
+       "PC-LAB1 (editor) đã ghi 01-ai01-fb.json với number_of_pns_ai_predicted = 2; PC-LAB2 đang view only ở dish TL3 DISH5."
+      ],
+      "test_data": [
+       "01-ai01-fb.json: number_of_pns_ai_predicted = 2, number_of_pns_annotator = 3",
+       "PC-LAB2 (view only), dish TL3 DISH5, well 01"
+      ],
+      "steps": [
+       {
+        "action": "Trên PC-LAB2, chọn well 01, module AI-01.",
+        "expected": "Card AI hiển thị '2'; card annotator hiển thị '3'; khung Evaluation bị làm mờ, không đổi được giá trị."
+       }
+      ],
+      "expected_result": "View only xem được card AI lấy từ *_ai_predicted của file; không chỉnh sửa được Evaluation.",
+      "source_refs": [
+       "§AI01EVAL.14.11-p2",
+       "§AI01EVAL.3.8-p7",
+       "§AI01EVAL.14-p1"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-EVAL-006-21",
+      "title": "File feedback AI-01 bị hỏng khi mở well: card AI hiển thị 'None', không dùng giá trị mẫu",
+      "req_ids": [
+       "REQ-AI01EVAL-EVAL-006"
+      ],
+      "covers": [
+       "BR-AI01EVAL-EVAL-006-5",
+       "BR-AI01EVAL-EVAL-006-6"
+      ],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "Error guessing (file không đọc được)",
+      "preconditions": [
+       "Module AI-01; well 15 của dish TL3 DISH5 có file 15-ai01-fb.json bị hỏng (JSON thiếu dấu đóng ngoặc); chưa Sync."
+      ],
+      "test_data": [
+       "15-ai01-fb.json: nội dung JSON không hợp lệ"
+      ],
+      "steps": [
+       {
+        "action": "Mở well 15, module AI-01.",
+        "expected": "Hiển thị thông báo 'Feedback file not loaded – AI-01: <reason>' [CẦN XÁC NHẬN] nội dung reason; autosave bị tắt cho well 15 AI-01."
+       },
+       {
+        "action": "Nhìn card AI của well 15.",
+        "expected": "Card AI hiển thị 'None'; không hiển thị 'PN 2' hay giá trị mẫu."
+       }
+      ],
+      "expected_result": "File không đọc được thì card AI hiển thị 'None', không có giá trị mẫu; thông báo 'Feedback file not loaded' được hiển thị. [CẦN XÁC NHẬN] nội dung reason.",
+      "source_refs": [
+       "§AI01EVAL.14-p1",
+       "§AI01EVAL.3.8-p7"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-EVAL-006-22",
+      "title": "Lỗi ghi file khi đặt giá trị annotator: thông báo lỗi, card AI không đổi, giá trị giữ trong phiên",
+      "req_ids": [
+       "REQ-AI01EVAL-EVAL-006"
+      ],
+      "covers": [
+       "BR-AI01EVAL-EVAL-006-1",
+       "BR-AI01EVAL-EVAL-006-2"
+      ],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "Error guessing (mất kết nối / thư mục chỉ đọc khi ghi)",
+      "preconditions": [
+       "Module AI-01; well 01 đã Sync, card AI = 2; thư mục feedback/ của dish DISH5 chuyển sang chỉ đọc."
+      ],
+      "test_data": [
+       "Dish TL3 DISH5, well 01, annotator chọn = 3"
+      ],
+      "steps": [
+       {
+        "action": "Chọn 3 trong dropdown 'Set PN' của well 01.",
+        "expected": "Hiển thị thông báo 'Not saved – AI-01: <system error>' (chữ hiển thị không có nút Undo); card annotator hiển thị '3'."
+       },
+       {
+        "action": "Nhìn card AI của well 01.",
+        "expected": "Card AI vẫn '2'."
+       },
+       {
+        "action": "Mở lại thư mục ghi được, rồi đổi giá trị annotator sang 1.",
+        "expected": "Lần ghi tiếp theo thành công; file có number_of_pns_annotator = 1 và number_of_pns_ai_predicted = 2."
+       }
+      ],
+      "expected_result": "Khi ghi lỗi, thông báo 'Not saved – AI-01' hiện ra; card AI vẫn 2; giá trị annotator được giữ trong phiên và ghi được ở lần thay đổi tiếp theo.",
+      "source_refs": [
+       "§AI01EVAL.14-p1",
+       "§AI01EVAL.3.8-p6"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-EVAL-006-23",
+      "title": "Khóa well bị PC khác chiếm: thay đổi annotator chưa ghi bị bỏ, card AI không bị ghi đè",
+      "req_ids": [
+       "REQ-AI01EVAL-EVAL-006"
+      ],
+      "covers": [
+       "BR-AI01EVAL-EVAL-006-1"
+      ],
+      "type": "exception",
+      "priority": "high",
+      "technique": "Error guessing (đồng thời: hai PC cùng sửa một well)",
+      "preconditions": [
+       "PC-LAB1 giữ khóa well 01 và đã đặt annotator = 3 nhưng chưa ghi xong; PC-LAB2 đang xem well 01."
+      ],
+      "test_data": [
+       "PC-LAB1 (editor) annotator = 3 chưa ghi; PC-LAB2 take over well 01 và xác nhận Yes"
+      ],
+      "steps": [
+       {
+        "action": "Trên PC-LAB2, chọn Take over well 01 và xác nhận Yes.",
+        "expected": "PC-LAB2 nhận khóa well 01."
+       },
+       {
+        "action": "Nhìn PC-LAB1.",
+        "expected": "Hiển thị thông báo 'Well 01 was taken over by PC-LAB2 (user astec) – your last changes were not saved'; PC-LAB1 chuyển sang view only."
+       },
+       {
+        "action": "Nhìn card annotator và card AI của well 01 trên PC-LAB1.",
+        "expected": "Giá trị annotator 3 chưa ghi bị bỏ; card annotator hiển thị giá trị trong file [CẦN XÁC NHẬN]; card AI không bị ghi đè bởi giá trị annotator."
+       }
+      ],
+      "expected_result": "Thay đổi annotator chưa ghi trên PC bị mất khóa bị bỏ, hiển thị thông báo 'taken over'; card AI không bị thay bằng giá trị annotator.",
+      "source_refs": [
+       "§AI01EVAL.14.11-p2",
+       "§AI01EVAL.14.11-p3"
+      ]
+     }
+    ],
+    "not_applicable": []
+   },
+   "findings": [
+    {
+     "id": "F-AI01EVAL-040",
+     "kind": "not_traceable",
+     "severity": "major",
+     "req_id": "REQ-AI01EVAL-EVAL-006",
+     "tc_ids": [
+      "TC-AI01EVAL-EVAL-006-21",
+      "TC-AI01EVAL-EVAL-006-22"
+     ],
+     "detail": "source_refs không chứa nội dung được khẳng định. TC-006-21 khẳng định toast 'Feedback file not loaded – AI-01: <reason>' và autosave tắt, nhưng chỉ trỏ §14-p1 (đoạn giới thiệu) và §3.8-p7; quy tắc này ở mục 14.8. TC-006-22 khẳng định toast 'Not saved – AI-01: <system error>' và giá trị giữ trong phiên, nhưng chỉ trỏ §14-p1 và §3.8-p6; quy tắc này ở mục 14.7. Không có ID nào trong spec_tagged chứa các câu này.",
+     "suggestion": "Thay source_refs bằng ID chứa đúng quy tắc (mục 14.7 và 14.8 sau khi được gắn ID). Trong lúc chưa có ID, ghi rõ 'mục 14.8 (chưa có ID)' trong trường căn cứ thay vì trỏ §14-p1.",
+     "source_refs": [
+      "§AI01EVAL.14-p1",
+      "§AI01EVAL.3.8-p6"
+     ]
+    }
+   ]
+  }
+ }
+}

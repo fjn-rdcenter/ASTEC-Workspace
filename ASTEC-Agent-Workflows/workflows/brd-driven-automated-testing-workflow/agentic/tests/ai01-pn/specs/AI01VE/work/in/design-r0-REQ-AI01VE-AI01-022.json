@@ -1,0 +1,322 @@
+{
+ "task_id": "design-r0-REQ-AI01VE-AI01-022",
+ "agent": "testgen:test-designer",
+ "run_dir": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01VE",
+ "output": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01VE\\work\\out\\design-r0-REQ-AI01VE-AI01-022.json",
+ "schema": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\schemas\\design_result.json",
+ "read": [
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01VE\\context\\shared.md",
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01VE\\spec_tagged.md",
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\templates\\testcases\\tc-ai-01-pn.json"
+ ],
+ "spec_id": "AI01VE",
+ "context_hash": "2fbb6a1b44a682f46a69fe57f73b8176a413686bfa35fb06d3be1b4c0d39e410",
+ "extra_hash": "baa0e07a3481476f8c2221cf8bf24a8fc1ad078adc9768dd8b73ae9075edfc36",
+ "data": {
+  "requirement": {
+   "id": "REQ-AI01VE-AI01-022",
+   "title": "Phím Delete xóa region đang chọn",
+   "type": "functional",
+   "module": "AI01",
+   "description": "Phím Delete xóa region đang chọn (SelectedRegion) của module hiện tại, giống biểu tượng thùng rác: một bước undo (AiRemoveRegionCommand), toast `Region removed` có Undo. Hoạt động cả khi region không ở frame + slice đang hiển thị hoặc đang ẩn. Region đang edit cũng bị xóa; edit mode và selection kết thúc. Bị bỏ qua trong một số trạng thái; chỉ hoạt động trên tab Feedback, module cho phép vẽ, và không kích hoạt khi đang gõ vào ô văn bản.",
+   "source_refs": [
+    "§AI01VE.5.4-p3"
+   ],
+   "actors": [
+    "Người dùng"
+   ],
+   "preconditions": [
+    "Đang ở tab Feedback, module AI-01 (vẽ được bật)"
+   ],
+   "business_rules": [
+    {
+     "id": "BR-AI01VE-AI01-022-1",
+     "text": "Delete xóa region đang chọn của module hiện tại, giống thùng rác trên dòng."
+    },
+    {
+     "id": "BR-AI01VE-AI01-022-2",
+     "text": "Thao tác xóa là một bước undo (AiRemoveRegionCommand)."
+    },
+    {
+     "id": "BR-AI01VE-AI01-022-3",
+     "text": "Sau khi xóa hiện toast `Region removed` có Undo."
+    },
+    {
+     "id": "BR-AI01VE-AI01-022-4",
+     "text": "Hoạt động dù region có nằm trên frame + slice đang hiển thị hay không, và cả khi region đang ẩn."
+    },
+    {
+     "id": "BR-AI01VE-AI01-022-5",
+     "text": "Không chọn gì thì Delete không làm gì (im lặng)."
+    },
+    {
+     "id": "BR-AI01VE-AI01-022-6",
+     "text": "Region đang ở edit mode cũng bị xóa; edit mode và selection kết thúc."
+    },
+    {
+     "id": "BR-AI01VE-AI01-022-7",
+     "text": "Delete bị bỏ qua khi đang vẽ hình dở (Key Point / Polygon)."
+    },
+    {
+     "id": "BR-AI01VE-AI01-022-8",
+     "text": "Delete bị bỏ qua khi một edit drag đang được nhấn hoặc đang diễn ra."
+    },
+    {
+     "id": "BR-AI01VE-AI01-022-9",
+     "text": "Delete bị bỏ qua khi một timeline drag đang diễn ra."
+    },
+    {
+     "id": "BR-AI01VE-AI01-022-10",
+     "text": "Delete chỉ hoạt động trên tab Feedback và trong module mà việc vẽ được bật."
+    },
+    {
+     "id": "BR-AI01VE-AI01-022-11",
+     "text": "Delete không kích hoạt khi đang gõ trong ô văn bản."
+    }
+   ],
+   "acceptance_criteria": [
+    {
+     "id": "AC-AI01VE-AI01-022-1",
+     "text": "Chọn region, nhấn Delete: region và dòng bảng bị xóa, toast `Region removed` có nút Undo."
+    },
+    {
+     "id": "AC-AI01VE-AI01-022-2",
+     "text": "Bấm Undo (hoặc Ctrl+Z): region được khôi phục; một bước undo duy nhất."
+    },
+    {
+     "id": "AC-AI01VE-AI01-022-3",
+     "text": "Chọn dòng của region ở frame/slice khác rồi nhấn Delete: region vẫn bị xóa."
+    },
+    {
+     "id": "AC-AI01VE-AI01-022-4",
+     "text": "Chọn region đang ẩn rồi nhấn Delete: region vẫn bị xóa."
+    },
+    {
+     "id": "AC-AI01VE-AI01-022-5",
+     "text": "Region đang ở edit mode, nhấn Delete: region bị xóa, edit mode và selection kết thúc."
+    },
+    {
+     "id": "AC-AI01VE-AI01-022-6",
+     "text": "Không chọn region nào, nhấn Delete: không có gì xảy ra."
+    },
+    {
+     "id": "AC-AI01VE-AI01-022-7",
+     "text": "Đang vẽ dở, đang giữ chuột kéo edit, hoặc đang kéo timeline: Delete không xóa gì."
+    },
+    {
+     "id": "AC-AI01VE-AI01-022-8",
+     "text": "Đang gõ trong ô văn bản (ví dụ Memo): Delete chỉ xóa ký tự, không xóa region."
+    },
+    {
+     "id": "AC-AI01VE-AI01-022-9",
+     "text": "Ở tab khác Feedback: Delete không xóa region."
+    }
+   ],
+   "related_req_ids": [
+    "REQ-AI01VE-AI01-016",
+    "REQ-AI01VE-AI01-021"
+   ],
+   "ambiguities": [
+    "Spec không nêu thời gian hiển thị toast ('a few seconds' ở nơi khác, không có trong các đoạn này).",
+    "Spec không nêu hành vi toast Undo tiếp theo (Undone / Redo) trong các đoạn này."
+   ]
+  },
+  "related_requirements": [
+   {
+    "id": "REQ-AI01VE-AI01-016",
+    "title": "Xóa đỉnh (Delete vertex) bằng menu chuột phải",
+    "type": "functional",
+    "module": "AI01",
+    "description": "Ở chế độ edit, chuột phải trong 8 px của một đỉnh của region đang edit (badge được kiểm tra trước) mở menu có mục `Delete vertex`; region vẫn được chọn và ở edit mode. Mục bị vô hiệu khi đường bao chỉ còn 3 đỉnh. Xóa làm vi phạm A-3 thì bị từ chối kèm gợi ý. Một bước undo `Delete vertex`; Auto → Manual. Không có phím tắt; Delete vẫn xóa cả region.",
+    "source_refs": [
+     "§AI01VE.5.4-p1"
+    ],
+    "actors": [
+     "Người dùng"
+    ],
+    "preconditions": [
+     "Region PN đang ở chế độ edit"
+    ],
+    "business_rules": [
+     {
+      "id": "BR-AI01VE-AI01-016-1",
+      "text": "Chỉ hoạt động ở chế độ edit."
+     },
+     {
+      "id": "BR-AI01VE-AI01-016-2",
+      "text": "Chuột phải trong 8 px của một đỉnh của region đang edit mở menu có mục `Delete vertex`; badge được kiểm tra trước."
+     },
+     {
+      "id": "BR-AI01VE-AI01-016-3",
+      "text": "Sau khi mở menu, region vẫn được chọn và ở edit mode."
+     },
+     {
+      "id": "BR-AI01VE-AI01-016-4",
+      "text": "Mục `Delete vertex` bị vô hiệu (disabled) khi đường bao có 3 đỉnh (không cho xóa tại 3 đỉnh)."
+     },
+     {
+      "id": "BR-AI01VE-AI01-016-5",
+      "text": "Xóa đỉnh làm vi phạm A-3 (tự cắt) thì bị từ chối kèm gợi ý và không có gì thay đổi."
+     },
+     {
+      "id": "BR-AI01VE-AI01-016-6",
+      "text": "Một bước undo, tên `Delete vertex`."
+     },
+     {
+      "id": "BR-AI01VE-AI01-016-7",
+      "text": "Auto → Manual; ai_original giữ hình trước lần sửa đầu tiên."
+     },
+     {
+      "id": "BR-AI01VE-AI01-016-8",
+      "text": "Không có phím tắt xóa đỉnh; phím Delete vẫn xóa cả region."
+     },
+     {
+      "id": "BR-AI01VE-AI01-016-9",
+      "text": "Chuột phải ở chỗ khác không thay đổi hành vi."
+     }
+    ],
+    "acceptance_criteria": [
+     {
+      "id": "AC-AI01VE-AI01-016-1",
+      "text": "Edit mode, chuột phải trong 8 px của đỉnh khi polygon có > 3 đỉnh: menu có `Delete vertex` ở trạng thái bật; chọn thì đỉnh bị xóa."
+     },
+     {
+      "id": "AC-AI01VE-AI01-016-2",
+      "text": "Polygon đúng 3 đỉnh: mục `Delete vertex` bị vô hiệu."
+     },
+     {
+      "id": "AC-AI01VE-AI01-016-3",
+      "text": "Xóa đỉnh làm hình tự cắt: bị từ chối, hiện gợi ý, hình không đổi."
+     },
+     {
+      "id": "AC-AI01VE-AI01-016-4",
+      "text": "Xóa đỉnh hợp lệ: undo có tên `Delete vertex` và là một bước; Ctrl+Z khôi phục đỉnh."
+     },
+     {
+      "id": "AC-AI01VE-AI01-016-5",
+      "text": "Xóa đỉnh trên region Auto: thành Manual, ai_original giữ hình cũ."
+     },
+     {
+      "id": "AC-AI01VE-AI01-016-6",
+      "text": "Sau khi mở menu, region vẫn được chọn và ở edit mode."
+     },
+     {
+      "id": "AC-AI01VE-AI01-016-7",
+      "text": "Chuột phải ngoài edit mode hoặc cách đỉnh > 8 px: không mở menu `Delete vertex`."
+     },
+     {
+      "id": "AC-AI01VE-AI01-016-8",
+      "text": "Nhấn phím Delete khi một đỉnh đang được nhắm: xóa cả region (không xóa riêng đỉnh)."
+     }
+    ],
+    "related_req_ids": [
+     "REQ-AI01VE-AI01-007",
+     "REQ-AI01VE-AI01-014",
+     "REQ-AI01VE-AI01-015",
+     "REQ-AI01VE-AI01-021",
+     "REQ-AI01VE-AI01-022"
+    ],
+    "ambiguities": [
+     "Spec không nêu nội dung gợi ý khi xóa đỉnh bị từ chối.",
+     "Spec mô tả menu gộp cho AI-06 / AI-09; không áp dụng cho AI-01 nhưng chưa nêu rõ menu AI-01 chỉ có đúng một mục `Delete vertex` hay không."
+    ]
+   },
+   {
+    "id": "REQ-AI01VE-AI01-021",
+    "title": "Ẩn/hiện và xóa region qua biểu tượng trên dòng bảng",
+    "type": "functional",
+    "module": "AI01",
+    "description": "Biểu tượng mắt trên dòng bảng ẩn/hiện region. Xóa region bằng chọn + phím Delete hoặc biểu tượng thùng rác, kèm toast Undo.",
+    "source_refs": [
+     "§AI01VE.5.4-p2"
+    ],
+    "actors": [
+     "Người dùng"
+    ],
+    "preconditions": [
+     "Có ít nhất một region PN trong bảng"
+    ],
+    "business_rules": [
+     {
+      "id": "BR-AI01VE-AI01-021-1",
+      "text": "Hide / show: dùng biểu tượng mắt trên dòng bảng."
+     },
+     {
+      "id": "BR-AI01VE-AI01-021-2",
+      "text": "Remove: chọn region + phím Delete, hoặc biểu tượng thùng rác, kèm toast Undo."
+     }
+    ],
+    "acceptance_criteria": [
+     {
+      "id": "AC-AI01VE-AI01-021-1",
+      "text": "Bấm biểu tượng mắt trên dòng: region đổi giữa trạng thái ẩn và hiện (trường hidden đổi)."
+     },
+     {
+      "id": "AC-AI01VE-AI01-021-2",
+      "text": "Bấm biểu tượng thùng rác: region bị xóa và hiện toast có nút Undo."
+     },
+     {
+      "id": "AC-AI01VE-AI01-021-3",
+      "text": "Chọn region rồi nhấn Delete: region bị xóa và hiện toast có nút Undo."
+     }
+    ],
+    "related_req_ids": [
+     "REQ-AI01VE-AI01-022",
+     "REQ-AI01VE-AI01-023"
+    ],
+    "ambiguities": [
+     "Spec không nêu hiệu ứng cụ thể của ẩn region trên ảnh (có vẽ hay không) và trên bảng trong các đoạn này.",
+     "Spec không nêu thời gian hiển thị toast Undo ở các đoạn này."
+    ]
+   }
+  ],
+  "role_matrix": [
+   {
+    "role": "Người dùng (annotator, 'the user' trong spec)",
+    "allowed_actions": [
+     "Chọn component (Polygon, Key Point) và nhãn PN",
+     "Vẽ region PN bằng Polygon hoặc Key Point",
+     "Chọn region bằng click vào region hoặc dòng bảng",
+     "Sửa region ở chế độ edit: kéo đỉnh, kéo cả polygon, kéo bằng badge, thêm đỉnh, xóa đỉnh",
+     "Sao chép / dán một hoặc nhiều region (Ctrl+C / Ctrl+V)",
+     "Ẩn / hiện region bằng biểu tượng mắt",
+     "Xóa region bằng phím Delete hoặc biểu tượng thùng rác, hoàn tác bằng toast Undo"
+    ],
+    "denied_actions": []
+   },
+   {
+    "role": "AI (nguồn Auto)",
+    "allowed_actions": [
+     "Sinh region có Source = Auto"
+    ],
+    "denied_actions": []
+   }
+  ],
+  "open_questions": [
+   {
+    "id": "Q-AI01VE-007",
+    "question": "Ẩn region (eye icon) có tác dụng cụ thể gì trên ảnh và bảng, và giá trị mặc định của trường hidden khi tạo region là gì? Toast Undo hiển thị bao lâu?",
+    "source_refs": [
+     "§AI01VE.5.4-p2",
+     "§AI01VE.5.4-p3"
+    ],
+    "impacted_req_ids": [
+     "REQ-AI01VE-AI01-021",
+     "REQ-AI01VE-AI01-022",
+     "REQ-AI01VE-AI01-023"
+    ]
+   },
+   {
+    "id": "Q-AI01VE-008",
+    "question": "Spec không nhắc tới vai trò hay phân quyền người dùng (chỉ có 'user' và AI). Có phân quyền nào cần kiểm thử cho các thao tác vẽ / sửa / xóa region AI-01 không?",
+    "source_refs": [
+     "§AI01VE.0-p1"
+    ],
+    "impacted_req_ids": [
+     "REQ-AI01VE-AI01-009",
+     "REQ-AI01VE-AI01-022"
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,626 @@
+{
+  "req_id": "REQ-AI01BANG-TIMELINE-021",
+  "test_cases": [
+    {
+      "id": "TC-AI01BANG-TIMELINE-021-01",
+      "title": "Esc huỷ kéo marker: marker và viewer về frame trước khi press",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-021"
+      ],
+      "covers": [
+        "BR-AI01BANG-TIMELINE-021-1",
+        "AC-AI01BANG-TIMELINE-021-1"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "State transition",
+      "preconditions": [
+        "Giếng 01 (dish TL3 DISH5) có frame 10:00 và 12:00; frame hiện tại là 10:00.",
+        "Không ở edit mode, chưa vẽ shape."
+      ],
+      "test_data": [
+        "Frame trước khi press: 10:00",
+        "Kéo marker tới frame 12:00 rồi nhấn Esc khi còn giữ chuột"
+      ],
+      "steps": [
+        {
+          "action": "Đặt frame hiện tại là 10:00 bằng slider frame.",
+          "expected": "Marker ở 10:00; viewer hiển thị frame 10:00."
+        },
+        {
+          "action": "Nhấn giữ chuột lên marker 10:00 (vạch hoặc tam giác), kéo ngang tới frame 12:00 và giữ chuột.",
+          "expected": "Marker bám theo con trỏ và nằm tại frame 12:00 (đã snap); tooltip đang kéo hiển thị 'HH:MM · Frame n/N' của 12:00."
+        },
+        {
+          "action": "Nhấn Esc khi vẫn giữ chuột.",
+          "expected": "Marker quay về 10:00; viewer hiển thị frame 10:00."
+        }
+      ],
+      "expected_result": "Sau Esc, marker và viewer ở frame 10:00 (frame trước khi press), không ở 12:00.",
+      "source_refs": [
+        "§AI01BANG.3.1-p4"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-021-02",
+      "title": "Esc huỷ kéo bắt đầu từ vùng ngoài marker (press-elsewhere drag)",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-021"
+      ],
+      "covers": [
+        "BR-AI01BANG-TIMELINE-021-1"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "State transition",
+      "preconditions": [
+        "Giếng 01 có các frame 10:00, 11:00 và 14:00; frame hiện tại là 10:00.",
+        "Không ở edit mode."
+      ],
+      "test_data": [
+        "Frame trước khi press: 10:00",
+        "Nhấn tại vị trí 11:00 trên label lane (trong vùng hợp lệ, cách marker lớn hơn 6 px), kéo tới 14:00, rồi Esc"
+      ],
+      "steps": [
+        {
+          "action": "Đặt frame hiện tại là 10:00 bằng slider frame.",
+          "expected": "Marker ở 10:00."
+        },
+        {
+          "action": "Nhấn chuột tại vị trí 11:00 trên label lane (ngoài vùng bắt marker) rồi kéo tới 14:00, giữ chuột.",
+          "expected": "Viewer nhảy tới 11:00 ngay khi nhấn; marker bám theo con trỏ và dừng ở 14:00 khi con trỏ ở 14:00."
+        },
+        {
+          "action": "Nhấn Esc khi vẫn giữ chuột.",
+          "expected": "Marker quay về 10:00; viewer hiển thị frame 10:00."
+        }
+      ],
+      "expected_result": "Kéo bắt đầu từ vùng ngoài marker, khi Esc marker và viewer về 10:00 (frame trước khi press), không ở 11:00 hay 14:00.",
+      "source_refs": [
+        "§AI01BANG.3.1-p4"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-021-03",
+      "title": "Esc khi kéo timeline ở edit mode không thoát edit mode",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-021"
+      ],
+      "covers": [
+        "AC-AI01BANG-TIMELINE-021-2",
+        "BR-AI01BANG-TIMELINE-021-2",
+        "BR-AI01BANG-TIMELINE-021-4"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "State transition",
+      "preconditions": [
+        "Giếng 01 có region A (PN, Manual) tại frame 10:00, slice 30.",
+        "Đã double-click hàng A trong bảng nên A đang ở edit mode; chưa chọn component / label."
+      ],
+      "test_data": [
+        "Region A: PN, frame 10:00, slice 30",
+        "Kéo marker từ 10:00 tới 12:00 rồi nhấn Esc khi còn giữ chuột"
+      ],
+      "steps": [
+        {
+          "action": "Quan sát region A trên ảnh và hàng A trong bảng.",
+          "expected": "A có tay nắm đỉnh (đang ở edit mode); hàng A được chọn."
+        },
+        {
+          "action": "Nhấn giữ chuột lên marker 10:00 và kéo tới frame 12:00.",
+          "expected": "Marker chuyển theo con trỏ tới 12:00."
+        },
+        {
+          "action": "Nhấn Esc khi vẫn giữ chuột, rồi thả chuột.",
+          "expected": "Marker về 10:00; A vẫn có tay nắm đỉnh."
+        }
+      ],
+      "expected_result": "Esc huỷ kéo nhưng A vẫn ở edit mode (còn tay nắm đỉnh).",
+      "source_refs": [
+        "§AI01BANG.3.1-p4"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-021-04",
+      "title": "Esc khi kéo timeline không huỷ shape đang vẽ dở",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-021"
+      ],
+      "covers": [
+        "BR-AI01BANG-TIMELINE-021-2"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Error guessing",
+      "preconditions": [
+        "Giếng 01, frame hiện tại 10:00; công cụ Key Point + PN đã chọn.",
+        "Chưa đóng shape."
+      ],
+      "test_data": [
+        "Shape dở: 2 đỉnh đã click tại frame 10:00",
+        "Kéo marker 10:00 tới 12:00 rồi nhấn Esc khi còn giữ chuột"
+      ],
+      "steps": [
+        {
+          "action": "Click 2 đỉnh trên ảnh tại frame 10:00 (không đóng shape).",
+          "expected": "Hiển thị 2 đỉnh tạm của shape đang vẽ."
+        },
+        {
+          "action": "Nhấn giữ marker 10:00, kéo tới 12:00, nhấn Esc khi còn giữ chuột, rồi thả chuột.",
+          "expected": "Marker quay về 10:00."
+        },
+        {
+          "action": "Click thêm 1 đỉnh thứ 3 trên ảnh tại frame 10:00.",
+          "expected": "Đỉnh thứ 3 được thêm vào shape dở (shape có 3 đỉnh, vẫn đang vẽ); không bắt đầu shape mới."
+        }
+      ],
+      "expected_result": "Shape dở còn nguyên 2 đỉnh sau Esc và tiếp tục vẽ được (thêm đỉnh thứ 3).",
+      "source_refs": [
+        "§AI01BANG.3.1-p4"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-021-05",
+      "title": "Esc khi kéo timeline không xoá pending event AI-03",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-021"
+      ],
+      "covers": [
+        "BR-AI01BANG-TIMELINE-021-2"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Error guessing",
+      "preconditions": [
+        "Giếng 01, module AI-03 DC; đã chọn label DC1.",
+        "Đã đặt Start 44:31 và End 46:11 nhưng chưa Save event (pending event); frame hiện tại 46:11."
+      ],
+      "test_data": [
+        "Pending event DC1: Start 44:31, End 46:11",
+        "Kéo marker từ 46:11 tới 52:00 rồi nhấn Esc khi còn giữ chuột"
+      ],
+      "steps": [
+        {
+          "action": "Quan sát thanh timeline và panel AI-03.",
+          "expected": "Thanh sọc (pending) từ 44:31 tới 46:11 hiển thị; panel giữ Start 44:31 và End 46:11."
+        },
+        {
+          "action": "Nhấn giữ marker 46:11, kéo tới 52:00, nhấn Esc khi còn giữ chuột, rồi thả chuột.",
+          "expected": "Marker quay về 46:11."
+        },
+        {
+          "action": "Quan sát lại panel AI-03 và thanh timeline.",
+          "expected": "Pending event còn nguyên Start 44:31, End 46:11; thanh sọc vẫn hiển thị; chưa có event nào được lưu."
+        }
+      ],
+      "expected_result": "Esc không xoá pending event: Start / End vẫn giữ và thanh sọc vẫn hiển thị.",
+      "source_refs": [
+        "§AI01BANG.3.1-p4"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-021-06",
+      "title": "Esc khi không kéo ở edit mode vẫn kết thúc edit mode (hành vi cũ)",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-021"
+      ],
+      "covers": [
+        "AC-AI01BANG-TIMELINE-021-3",
+        "BR-AI01BANG-TIMELINE-021-3"
+      ],
+      "type": "happy",
+      "priority": "medium",
+      "technique": "State transition",
+      "preconditions": [
+        "Giếng 01 có region A tại frame 10:00; A đang ở edit mode (đã double-click hàng A).",
+        "Không có thao tác kéo timeline nào."
+      ],
+      "test_data": [
+        "Region A tại frame 10:00",
+        "Nhấn Esc khi không kéo gì trên timeline"
+      ],
+      "steps": [
+        {
+          "action": "Nhấn Esc khi không kéo gì trên timeline.",
+          "expected": "Edit mode kết thúc: A không còn tay nắm đỉnh."
+        },
+        {
+          "action": "Quan sát marker trên timeline.",
+          "expected": "Marker vẫn ở 10:00; frame không đổi."
+        }
+      ],
+      "expected_result": "Esc ngoài lúc kéo vẫn kết thúc edit mode như trước (A không còn tay nắm); marker không đổi.",
+      "source_refs": [
+        "§AI01BANG.3.1-p4"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-021-07",
+      "title": "Esc lần hai khi vẫn giữ chuột sau khi đã huỷ kéo",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-021"
+      ],
+      "covers": [
+        "BR-AI01BANG-TIMELINE-021-3"
+      ],
+      "type": "negative",
+      "priority": "medium",
+      "technique": "Error guessing",
+      "preconditions": [
+        "Giếng 01; region A ở edit mode tại frame 10:00; frame hiện tại 10:00."
+      ],
+      "test_data": [
+        "Kéo marker 10:00 tới 12:00, Esc lần 1 khi giữ chuột",
+        "Không thả chuột, nhấn Esc lần 2"
+      ],
+      "steps": [
+        {
+          "action": "Nhấn giữ marker 10:00, kéo tới 12:00, nhấn Esc khi còn giữ chuột.",
+          "expected": "Marker quay về 10:00."
+        },
+        {
+          "action": "Không thả chuột, nhấn Esc lần 2.",
+          "expected": "[CẦN XÁC NHẬN] Spec không nêu Esc lần 2 trong cùng một lần giữ chuột (sau khi kéo đã bị huỷ) được xử lý thế nào, kể cả việc A có thoát edit mode hay không."
+        }
+      ],
+      "expected_result": "Esc lần 1 huỷ kéo, marker về 10:00. Esc lần 2: [CẦN XÁC NHẬN] theo quy định cho Esc ngoài lúc kéo.",
+      "source_refs": [
+        "§AI01BANG.3.1-p4"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-021-08",
+      "title": "Esc trong lúc kéo đỉnh region không được timeline bắt",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-021"
+      ],
+      "covers": [
+        "BR-AI01BANG-TIMELINE-021-3"
+      ],
+      "type": "negative",
+      "priority": "medium",
+      "technique": "Error guessing",
+      "preconditions": [
+        "Giếng 01; region A (≥ 4 đỉnh) ở edit mode tại frame 10:00; frame hiện tại 10:00.",
+        "Không có thao tác kéo timeline."
+      ],
+      "test_data": [
+        "Kéo 1 đỉnh của A khoảng 20 px, nhấn Esc khi đang giữ chuột"
+      ],
+      "steps": [
+        {
+          "action": "Nhấn giữ 1 đỉnh của A và kéo khoảng 20 px, giữ chuột.",
+          "expected": "Đỉnh theo chuột; marker vẫn ở 10:00."
+        },
+        {
+          "action": "Nhấn Esc khi đang giữ chuột, rồi thả chuột.",
+          "expected": "[CẦN XÁC NHẬN] Spec chỉ nêu Esc được bắt khi kéo timeline; hành vi Esc khi kéo đỉnh region chưa được quy định."
+        }
+      ],
+      "expected_result": "Marker vẫn ở 10:00 (Esc không phải kéo timeline nên không đưa marker về frame trước press); hành vi Esc khi kéo đỉnh region [CẦN XÁC NHẬN].",
+      "source_refs": [
+        "§AI01BANG.3.1-p4"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-021-09",
+      "title": "Esc huỷ kéo bắt đầu từ frame cuối 18:30: marker về 18:30",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-021"
+      ],
+      "covers": [
+        "BR-AI01BANG-TIMELINE-021-1"
+      ],
+      "type": "boundary",
+      "priority": "medium",
+      "technique": "BVA (biên frame cuối)",
+      "preconditions": [
+        "Giếng 01 có frame cuối 18:30; frame hiện tại là 18:30 (frame cuối).",
+        "Không ở edit mode."
+      ],
+      "test_data": [
+        "Frame trước khi press: 18:30 (frame cuối)",
+        "Kéo marker từ 18:30 về 10:00 rồi nhấn Esc khi còn giữ chuột"
+      ],
+      "steps": [
+        {
+          "action": "Đặt frame hiện tại là 18:30 bằng slider frame.",
+          "expected": "Marker ở 18:30."
+        },
+        {
+          "action": "Nhấn giữ marker 18:30, kéo về 10:00 và giữ chuột.",
+          "expected": "Marker bám theo con trỏ tới 10:00."
+        },
+        {
+          "action": "Nhấn Esc khi vẫn giữ chuột.",
+          "expected": "Marker về 18:30; viewer hiển thị frame 18:30."
+        }
+      ],
+      "expected_result": "Marker và viewer về 18:30 (frame cuối trước khi press), không ở 10:00.",
+      "source_refs": [
+        "§AI01BANG.3.1-p4"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-021-10",
+      "title": "Esc sau khi thả chuột (kéo đã kết thúc) không huỷ kéo",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-021"
+      ],
+      "covers": [
+        "BR-AI01BANG-TIMELINE-021-3",
+        "AC-AI01BANG-TIMELINE-021-3"
+      ],
+      "type": "boundary",
+      "priority": "medium",
+      "technique": "State transition (ngoài trạng thái đang kéo)",
+      "preconditions": [
+        "Giếng 01 có frame 10:00 và 12:00; frame hiện tại 10:00; không ở edit mode."
+      ],
+      "test_data": [
+        "Kéo marker 10:00 tới 12:00 rồi thả chuột tại 12:00",
+        "Nhấn Esc sau khi đã thả chuột"
+      ],
+      "steps": [
+        {
+          "action": "Nhấn giữ marker 10:00, kéo tới 12:00, rồi thả chuột.",
+          "expected": "Marker ở 12:00; viewer hiển thị frame 12:00."
+        },
+        {
+          "action": "Nhấn Esc sau khi đã thả chuột.",
+          "expected": "Marker vẫn ở 12:00 (không về 10:00); hành vi Esc theo nghĩa cũ [CẦN XÁC NHẬN] (nội dung §10 không có trong spec)."
+        }
+      ],
+      "expected_result": "Sau khi thả chuột, Esc không được coi là huỷ kéo; marker giữ ở 12:00.",
+      "source_refs": [
+        "§AI01BANG.3.1-p4"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-021-11",
+      "title": "Esc khi đã nhấn marker nhưng chưa vượt ngưỡng bắt đầu kéo",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-021"
+      ],
+      "covers": [
+        "BR-AI01BANG-TIMELINE-021-3"
+      ],
+      "type": "boundary",
+      "priority": "low",
+      "technique": "BVA (ngưỡng QApplication::startDragDistance())",
+      "preconditions": [
+        "Giếng 01; frame hiện tại 10:00; không ở edit mode."
+      ],
+      "test_data": [
+        "Nhấn giữ marker 10:00, di chuyển chuột ít hơn ngưỡng startDragDistance, nhấn Esc, rồi thả chuột"
+      ],
+      "steps": [
+        {
+          "action": "Nhấn giữ marker 10:00, di chuyển chuột dưới ngưỡng bắt đầu kéo, nhấn Esc, rồi thả chuột.",
+          "expected": "Marker ở 10:00 sau khi thả (nhấn và thả dưới ngưỡng không làm gì); [CẦN XÁC NHẬN] Spec chưa nêu Esc trong lúc nhấn chưa vượt ngưỡng có được coi là đang kéo hay không."
+        }
+      ],
+      "expected_result": "Marker ở 10:00; [CẦN XÁC NHẬN] tác động của Esc khi chưa vượt ngưỡng kéo.",
+      "source_refs": [
+        "§AI01BANG.3.1-p4"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-021-12",
+      "title": "Người dùng (annotator) được huỷ kéo marker bằng Esc",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-021"
+      ],
+      "covers": [
+        "BR-AI01BANG-TIMELINE-021-1",
+        "AC-AI01BANG-TIMELINE-021-1"
+      ],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Phân quyền (được phép)",
+      "preconditions": [
+        "Đăng nhập với vai trò Người dùng (annotator); giếng 01 đang mở; frame hiện tại 10:00."
+      ],
+      "test_data": [
+        "Vai trò: annotator",
+        "Kéo marker 10:00 tới 12:00 rồi nhấn Esc khi còn giữ chuột"
+      ],
+      "steps": [
+        {
+          "action": "Nhấn giữ marker 10:00 và kéo tới 12:00.",
+          "expected": "Marker bám theo con trỏ, đang ở 12:00."
+        },
+        {
+          "action": "Nhấn Esc khi vẫn giữ chuột.",
+          "expected": "Marker và viewer về 10:00."
+        }
+      ],
+      "expected_result": "Annotator huỷ được kéo marker bằng Esc; marker và viewer về 10:00.",
+      "source_refs": [
+        "§AI01BANG.3.1-p4"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-021-13",
+      "title": "Annotator nhấn vùng mờ trước frame đầu rồi Esc: click bị bỏ qua, Esc không huỷ kéo",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-021"
+      ],
+      "covers": [
+        "BR-AI01BANG-TIMELINE-021-3"
+      ],
+      "type": "authorization",
+      "priority": "medium",
+      "technique": "Phân quyền (bị chặn)",
+      "preconditions": [
+        "Đăng nhập với vai trò Người dùng (annotator); giếng 01 đang mở; frame hiện tại 10:00."
+      ],
+      "test_data": [
+        "Vùng mờ trước frame đầu của giếng 01 (giờ frame đầu ghi khi chạy)",
+        "Click vùng mờ, rồi nhấn Esc"
+      ],
+      "steps": [
+        {
+          "action": "Nhấn chuột trái vào vùng mờ trước frame đầu trên timeline, rồi thả.",
+          "expected": "Click bị bỏ qua: frame vẫn 10:00, không bắt đầu kéo."
+        },
+        {
+          "action": "Nhấn Esc.",
+          "expected": "Không có kéo nào để huỷ; frame vẫn 10:00. [CẦN XÁC NHẬN] Hành vi Esc khi không kéo (nghĩa cũ §10) không có trong spec."
+        }
+      ],
+      "expected_result": "Click vùng mờ bị bỏ qua; Esc không có kéo để huỷ; frame không đổi.",
+      "source_refs": [
+        "§AI01BANG.3.1-p4"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-021-14",
+      "title": "Annotator kéo đường 現在: không kéo được, Esc không ảnh hưởng marker",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-021"
+      ],
+      "covers": [
+        "BR-AI01BANG-TIMELINE-021-3"
+      ],
+      "type": "authorization",
+      "priority": "low",
+      "technique": "Phân quyền (bị chặn)",
+      "preconditions": [
+        "Đăng nhập với vai trò Người dùng (annotator); giếng 01 đang mở; frame hiện tại 10:00.",
+        "Đường 現在 hiển thị tại 186h (現在 : 186h)."
+      ],
+      "test_data": [
+        "Đường 現在 tại 186h; marker tại 10:00",
+        "Nhấn giữ đường 現在, kéo sang trái, rồi nhấn Esc"
+      ],
+      "steps": [
+        {
+          "action": "Nhấn giữ đường 現在 và kéo ngang sang trái.",
+          "expected": "Đường 現在 không di chuyển; marker và frame không đổi (vẫn 10:00)."
+        },
+        {
+          "action": "Nhấn Esc khi vẫn giữ chuột.",
+          "expected": "[CẦN XÁC NHẬN] Spec không nêu kết quả Esc khi nhấn đường 現在; không có kéo marker nào để huỷ."
+        }
+      ],
+      "expected_result": "Đường 現在 không kéo được; marker và frame giữ nguyên 10:00; kết quả Esc [CẦN XÁC NHẬN].",
+      "source_refs": [
+        "§AI01BANG.3.1-p4"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-021-15",
+      "title": "Mất focus cửa sổ khi đang kéo (Alt+Tab) kết thúc kéo; Esc sau đó không huỷ",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-021"
+      ],
+      "covers": [
+        "BR-AI01BANG-TIMELINE-021-1",
+        "BR-AI01BANG-TIMELINE-021-3"
+      ],
+      "type": "exception",
+      "priority": "high",
+      "technique": "Error guessing (mất chuột)",
+      "preconditions": [
+        "Giếng 01 có frame 10:00 và 12:00; frame hiện tại 10:00; không ở edit mode."
+      ],
+      "test_data": [
+        "Kéo marker 10:00 tới 12:00, Alt+Tab khi đang giữ chuột, quay lại rồi nhấn Esc"
+      ],
+      "steps": [
+        {
+          "action": "Nhấn giữ marker 10:00 và kéo tới 12:00.",
+          "expected": "Marker ở 12:00."
+        },
+        {
+          "action": "Khi đang giữ chuột, nhấn Alt+Tab để cửa sổ app mất focus, rồi quay lại app.",
+          "expected": "Kéo kết thúc như khi thả chuột tại frame đã snap cuối (12:00); marker ở 12:00."
+        },
+        {
+          "action": "Nhấn Esc sau khi quay lại app (không còn giữ chuột kéo).",
+          "expected": "Marker vẫn ở 12:00, không quay về 10:00; Esc không được coi là huỷ kéo."
+        }
+      ],
+      "expected_result": "Marker giữ ở 12:00 (frame snap cuối lúc mất focus); Esc sau đó không đưa marker về 10:00.",
+      "source_refs": [
+        "§AI01BANG.3.1-p4"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-021-16",
+      "title": "Đổi well khi đang kéo: kéo kết thúc không yêu cầu frame; Esc sau đó không đưa marker về frame cũ",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-021"
+      ],
+      "covers": [
+        "BR-AI01BANG-TIMELINE-021-1",
+        "BR-AI01BANG-TIMELINE-021-3"
+      ],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "Error guessing (đổi ngữ cảnh)",
+      "preconditions": [
+        "Giếng 01 (dish TL3 DISH5) có frame 10:00 và 12:00; frame hiện tại 10:00; không ở edit mode.",
+        "Giếng 02 cùng dish tồn tại trong grid."
+      ],
+      "test_data": [
+        "Kéo marker 10:00 tới 12:00, khi đang giữ chuột chọn giếng 02, thả chuột rồi nhấn Esc"
+      ],
+      "steps": [
+        {
+          "action": "Nhấn giữ marker 10:00 và kéo tới 12:00.",
+          "expected": "Marker ở 12:00."
+        },
+        {
+          "action": "Trong lúc vẫn giữ chuột, chọn giếng 02 trong well grid.",
+          "expected": "Kéo kết thúc ngay mà không yêu cầu frame nào (D-63)."
+        },
+        {
+          "action": "Thả chuột, rồi nhấn Esc.",
+          "expected": "Không có yêu cầu frame nào do Esc; marker không quay về 10:00 của giếng 01."
+        }
+      ],
+      "expected_result": "Đổi well kết thúc kéo mà không yêu cầu frame; Esc sau đó không đưa marker về 10:00 của giếng cũ.",
+      "source_refs": [
+        "§AI01BANG.3.1-p4"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-021-17",
+      "title": "Esc khi có yêu cầu frame đang chờ (throttle 100 ms) vẫn đưa về frame trước khi press",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-021"
+      ],
+      "covers": [
+        "BR-AI01BANG-TIMELINE-021-1",
+        "AC-AI01BANG-TIMELINE-021-1"
+      ],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "Dữ liệu đồng thời (race)",
+      "preconditions": [
+        "Giếng 01 có frame 10:00 và 12:00; frame hiện tại 10:00; không ở edit mode."
+      ],
+      "test_data": [
+        "Kéo nhanh marker 10:00 tới 12:00, nhấn Esc khi còn giữ chuột ngay sau khi snap đổi (trong vòng 100 ms)"
+      ],
+      "steps": [
+        {
+          "action": "Nhấn giữ marker 10:00, kéo nhanh tới 12:00, rồi nhấn Esc ngay khi còn giữ chuột (trong 100 ms sau khi snap đổi).",
+          "expected": "Marker về 10:00; viewer hiển thị frame 10:00."
+        },
+        {
+          "action": "Chờ 1 giây, rồi thả chuột.",
+          "expected": "Marker và viewer vẫn ở 10:00; frame 12:00 đang chờ không được áp dụng sau Esc."
+        }
+      ],
+      "expected_result": "Dù có yêu cầu frame 12:00 đang chờ, Esc đưa marker và viewer về 10:00 và giữ 10:00 đến khi thả chuột.",
+      "source_refs": [
+        "§AI01BANG.3.1-p4"
+      ]
+    }
+  ],
+  "not_applicable": []
+}

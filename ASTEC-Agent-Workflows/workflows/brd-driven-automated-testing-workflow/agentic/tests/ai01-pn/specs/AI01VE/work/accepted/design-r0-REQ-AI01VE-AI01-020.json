@@ -1,0 +1,435 @@
+{
+  "req_id": "REQ-AI01VE-AI01-020",
+  "test_cases": [
+    {
+      "id": "TC-AI01VE-AI01-020-01",
+      "title": "Kéo đỉnh region Auto hợp lệ: Source chuyển Auto → Manual",
+      "req_ids": [
+        "REQ-AI01VE-AI01-020",
+        "REQ-AI01VE-AI01-011"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-020-1",
+        "AC-AI01VE-AI01-020-1"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Chuyển trạng thái (Auto → Manual)",
+      "preconditions": [
+        "Region A (label PN, source = Auto, ai_original = null) nằm ở frame hiện tại, slice 30.",
+        "Region A đang ở edit mode (double-click hàng A trong bảng)."
+      ],
+      "test_data": [
+        "Region A outer: (100,100), (200,100), (200,200), (100,200) (toạ độ ảnh px), source Auto",
+        "Kéo đỉnh (200,100) sang (220,100), khoảng 20 px màn hình, vị trí hợp lệ (trong ảnh, không tự cắt)"
+      ],
+      "steps": [
+        {
+          "action": "Nhấn giữ đỉnh (200,100) của region A, kéo sang (220,100) rồi thả chuột.",
+          "expected": "Đỉnh di chuyển theo chuột và dừng tại (220,100); hình A cập nhật."
+        },
+        {
+          "action": "Nhìn cột Source của hàng A trong bảng Feedback.",
+          "expected": "Hiển thị 'Manual' (trước thao tác là 'Auto')."
+        }
+      ],
+      "expected_result": "Sau khi thả, cột Source của hàng A hiển thị 'Manual' (trước đó 'Auto'); đỉnh nằm tại (220,100).",
+      "source_refs": [
+        "§AI01VE.5.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-020-02",
+      "title": "Kéo bên trong region Auto (di chuyển cả polygon) hợp lệ: Source chuyển Manual",
+      "req_ids": [
+        "REQ-AI01VE-AI01-020",
+        "REQ-AI01VE-AI01-012"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-020-1",
+        "AC-AI01VE-AI01-020-1"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Chuyển trạng thái (Auto → Manual), phân lớp thao tác sửa (kéo cả polygon)",
+      "preconditions": [
+        "Region A (label PN, source = Auto, ai_original = null) nằm ở frame hiện tại, slice 30.",
+        "Region A đang ở edit mode."
+      ],
+      "test_data": [
+        "Region A outer: (100,100), (200,100), (200,200), (100,200), source Auto",
+        "Kéo bên trong A (cách cạnh > 6 px) dịch chuyển +30 px theo trục x, vị trí mới vẫn trong ảnh"
+      ],
+      "steps": [
+        {
+          "action": "Nhấn trong A (cách cạnh > 6 px), kéo sang phải 30 px rồi thả chuột.",
+          "expected": "Toàn bộ polygon tịnh tiến; các đỉnh thành (130,100), (230,100), (230,200), (130,200)."
+        },
+        {
+          "action": "Nhìn cột Source của hàng A trong bảng.",
+          "expected": "Hiển thị 'Manual'."
+        }
+      ],
+      "expected_result": "Sau khi thả, cột Source của hàng A hiển thị 'Manual'; các đỉnh của A là (130,100), (230,100), (230,200), (130,200).",
+      "source_refs": [
+        "§AI01VE.5.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-020-03",
+      "title": "Người dùng sửa region Auto bằng kéo badge: Source chuyển Manual",
+      "req_ids": [
+        "REQ-AI01VE-AI01-020",
+        "REQ-AI01VE-AI01-013"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-020-1",
+        "AC-AI01VE-AI01-020-1"
+      ],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Phân quyền (vai trò Người dùng được phép sửa ở edit mode bằng badge)",
+      "preconditions": [
+        "Vai trò đăng nhập: Người dùng (annotator).",
+        "Region A (label PN, source = Auto, ai_original = null) đang ở edit mode, badge số của A hiển thị trên ảnh."
+      ],
+      "test_data": [
+        "Region A outer: (100,100), (200,100), (200,200), (100,200), source Auto",
+        "Kéo badge của A xuống dưới 20 px màn hình (dịch chuyển delta (0,+20))"
+      ],
+      "steps": [
+        {
+          "action": "Rê chuột lên badge của A (con trỏ bàn tay mở), nhấn giữ và kéo xuống 20 px rồi thả.",
+          "expected": "Con trỏ chuyển thành bàn tay nắm khi kéo; cả polygon dịch xuống, badge đi theo."
+        },
+        {
+          "action": "Nhìn cột Source của hàng A trong bảng.",
+          "expected": "Hiển thị 'Manual'."
+        }
+      ],
+      "expected_result": "Sau khi thả, cột Source của hàng A hiển thị 'Manual'; các đỉnh của A là (100,120), (200,120), (200,220), (100,220).",
+      "source_refs": [
+        "§AI01VE.5.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-020-04",
+      "title": "Sau lần sửa đầu tiên, ai_original giữ hình AI trước khi sửa",
+      "req_ids": [
+        "REQ-AI01VE-AI01-020"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-020-2",
+        "AC-AI01VE-AI01-020-2"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Chuyển trạng thái (Auto → Manual, lưu ai_original)",
+      "preconditions": [
+        "Region A (label PN, source = Auto, ai_original = null) nằm ở frame hiện tại, slice 30, đang ở edit mode.",
+        "Chưa có lần sửa nào trên A."
+      ],
+      "test_data": [
+        "Hình AI gốc của A: outer (100,100), (200,100), (200,200), (100,200)",
+        "Kéo đỉnh (200,100) sang (220,100)"
+      ],
+      "steps": [
+        {
+          "action": "Kéo đỉnh (200,100) của A sang (220,100) rồi thả chuột.",
+          "expected": "A hiển thị hình mới, source = Manual."
+        },
+        {
+          "action": "Kiểm tra trường ai_original của region A (theo mô hình Region, §5.6). [CẦN XÁC NHẬN] cách quan sát ai_original từ giao diện hoặc file dữ liệu: spec không nêu.",
+          "expected": "ai_original.outer = (100,100), (200,100), (200,200), (100,200), tức là hình AI trước lần sửa đầu tiên; outer của region = (100,100), (220,100), (200,200), (100,200)."
+        }
+      ],
+      "expected_result": "ai_original của region A chứa đúng hình AI gốc (100,100), (200,100), (200,200), (100,200); region A có source = Manual với hình đã sửa.",
+      "source_refs": [
+        "§AI01VE.5.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-020-05",
+      "title": "Sửa lần thứ hai trên region đã Manual: ai_original vẫn là hình AI gốc",
+      "req_ids": [
+        "REQ-AI01VE-AI01-020"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-020-2",
+        "AC-AI01VE-AI01-020-2"
+      ],
+      "type": "exception",
+      "priority": "high",
+      "technique": "Chuyển trạng thái (Manual → Manual), kiểm tra trạng thái không hợp lệ/lặp lại thao tác sửa",
+      "preconditions": [
+        "Sau TC-AI01VE-AI01-020-04: region A có source = Manual, ai_original = hình AI gốc (100,100), (200,100), (200,200), (100,200).",
+        "Region A đang ở edit mode."
+      ],
+      "test_data": [
+        "Kéo đỉnh (100,200) sang (100,220), vị trí hợp lệ"
+      ],
+      "steps": [
+        {
+          "action": "Kéo đỉnh (100,200) của A sang (100,220) rồi thả chuột.",
+          "expected": "Hình A cập nhật; source vẫn là Manual."
+        },
+        {
+          "action": "Kiểm tra trường ai_original của region A. [CẦN XÁC NHẬN] spec chỉ nêu 'giữ hình trước lần sửa đầu tiên' cho Add/Delete vertex và điểm này là ambiguity của REQ-020, cần xác nhận cho kéo đỉnh lần hai.",
+          "expected": "ai_original vẫn là (100,100), (200,100), (200,200), (100,200), không bị ghi đè bằng hình sau lần sửa thứ hai."
+        }
+      ],
+      "expected_result": "Source của A vẫn 'Manual'; ai_original vẫn là hình AI gốc (100,100), (200,100), (200,200), (100,200) [CẦN XÁC NHẬN: spec chưa nêu rõ cho lần sửa thứ hai].",
+      "source_refs": [
+        "§AI01VE.5.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-020-06",
+      "title": "Dòng bảng cập nhật ngay sau khi sửa, không cần thao tác thêm",
+      "req_ids": [
+        "REQ-AI01VE-AI01-020"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-020-3",
+        "AC-AI01VE-AI01-020-3"
+      ],
+      "type": "happy",
+      "priority": "medium",
+      "technique": "Quan sát trạng thái ngay sau thao tác",
+      "preconditions": [
+        "Region A (source = Auto) nằm ở frame hiện tại, slice 30, đang ở edit mode.",
+        "Bảng Feedback đang hiển thị hàng A."
+      ],
+      "test_data": [
+        "Kéo đỉnh (200,100) sang (220,100)"
+      ],
+      "steps": [
+        {
+          "action": "Kéo đỉnh (200,100) của A sang (220,100) rồi thả chuột, không nhấn gì khác.",
+          "expected": "Không có thông báo chờ, không cần thao tác thêm."
+        },
+        {
+          "action": "Ngay sau khi thả, nhìn hàng A trong bảng mà không đóng/mở lại bảng.",
+          "expected": "Cột Source của hàng A là 'Manual'."
+        }
+      ],
+      "expected_result": "Ngay sau khi thả (không đóng/mở lại bảng, không thao tác thêm), cột Source của hàng A hiển thị 'Manual'.",
+      "source_refs": [
+        "§AI01VE.5.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-020-07",
+      "title": "Hình region trên ảnh cập nhật ngay sau khi sửa, không cần thao tác thêm",
+      "req_ids": [
+        "REQ-AI01VE-AI01-020"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-020-3",
+        "AC-AI01VE-AI01-020-3"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Quan sát trạng thái ngay sau thao tác",
+      "preconditions": [
+        "Region A (source = Auto) nằm ở frame hiện tại, slice 30, đang ở edit mode.",
+        "Zoom vừa, A nằm hoàn toàn trong vùng nhìn của ảnh."
+      ],
+      "test_data": [
+        "Kéo đỉnh (200,100) sang (220,100)"
+      ],
+      "steps": [
+        {
+          "action": "Kéo đỉnh (200,100) của A sang (220,100) rồi thả chuột, không đổi frame, slice hay zoom.",
+          "expected": "Hình A trên ảnh hiện ngay ở dạng mới."
+        },
+        {
+          "action": "Nhìn hình A trên ảnh ngay sau khi thả.",
+          "expected": "Đỉnh tại (220,100); hình cũ (đỉnh tại (200,100)) không còn hiển thị."
+        }
+      ],
+      "expected_result": "Ngay sau khi thả, hình A trên ảnh hiển thị đỉnh tại (220,100), không còn hình cũ, không cần đổi frame hay thao tác thêm.",
+      "source_refs": [
+        "§AI01VE.5.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-020-08",
+      "title": "Kéo đỉnh ra ngoài ảnh rồi thả: bị từ chối, Source vẫn Auto",
+      "req_ids": [
+        "REQ-AI01VE-AI01-020",
+        "REQ-AI01VE-AI01-014"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-020-1",
+        "AC-AI01VE-AI01-020-1"
+      ],
+      "type": "negative",
+      "priority": "high",
+      "technique": "Error guessing (thao tác làm hình vi phạm A-5 khi thả)",
+      "preconditions": [
+        "Region A (label PN, source = Auto, ai_original = null) ở edit mode, A nằm sát mép trên của ảnh."
+      ],
+      "test_data": [
+        "Kéo đỉnh (200,100) lên vị trí y = -50 (ngoài mép trên của ảnh)"
+      ],
+      "steps": [
+        {
+          "action": "Kéo đỉnh (200,100) của A ra ngoài mép trên ảnh rồi thả chuột.",
+          "expected": "Viền đứt đỏ khi đang kéo; khi thả, A quay về hình cũ và hiện gợi ý [CẦN XÁC NHẬN nội dung gợi ý]."
+        },
+        {
+          "action": "Nhìn cột Source của hàng A và kiểm tra ai_original.",
+          "expected": "Source vẫn 'Auto'; ai_original = null."
+        }
+      ],
+      "expected_result": "Sau khi thả, A quay về hình cũ (100,100), (200,100), (200,200), (100,200); source vẫn 'Auto'; ai_original = null; có gợi ý [CẦN XÁC NHẬN nội dung].",
+      "source_refs": [
+        "§AI01VE.5.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-020-09",
+      "title": "Click dưới ngưỡng kéo trên đỉnh không chuyển Source",
+      "req_ids": [
+        "REQ-AI01VE-AI01-020",
+        "REQ-AI01VE-AI01-014"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-020-1"
+      ],
+      "type": "negative",
+      "priority": "medium",
+      "technique": "Error guessing (thao tác không đủ điều kiện sửa)",
+      "preconditions": [
+        "Region A (label PN, source = Auto, ai_original = null) ở edit mode."
+      ],
+      "test_data": [
+        "Nhấn tại đỉnh (200,100) và thả với dịch chuyển 1-2 px (dưới QApplication::startDragDistance())"
+      ],
+      "steps": [
+        {
+          "action": "Nhấn tại đỉnh (200,100) của A, di chuyển 1-2 px rồi thả chuột.",
+          "expected": "Không có thay đổi hình; không thêm bước undo."
+        },
+        {
+          "action": "Nhìn cột Source của hàng A.",
+          "expected": "Vẫn 'Auto'."
+        }
+      ],
+      "expected_result": "Hình A không đổi (đỉnh vẫn tại (200,100)), không có bước undo mới, cột Source của A vẫn 'Auto'.",
+      "source_refs": [
+        "§AI01VE.5.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-020-10",
+      "title": "Kéo đỉnh khi region không ở edit mode không chuyển Source",
+      "req_ids": [
+        "REQ-AI01VE-AI01-020",
+        "REQ-AI01VE-AI01-011"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-020-1"
+      ],
+      "type": "negative",
+      "priority": "high",
+      "technique": "Bảng quyết định (điều kiện edit mode × thao tác kéo)",
+      "preconditions": [
+        "Region A (label PN, source = Auto, ai_original = null) đang được chọn nhưng KHÔNG ở edit mode (chỉ click một lần vào hàng A)."
+      ],
+      "test_data": [
+        "Kéo đỉnh (200,100) sang (220,100)"
+      ],
+      "steps": [
+        {
+          "action": "Kéo đỉnh (200,100) của A sang (220,100) rồi thả chuột.",
+          "expected": "Đỉnh không di chuyển (ngoài edit mode, kéo không sửa hình)."
+        },
+        {
+          "action": "Nhìn cột Source của hàng A và kiểm tra ai_original.",
+          "expected": "Source vẫn 'Auto'; ai_original = null."
+        }
+      ],
+      "expected_result": "Đỉnh vẫn tại (200,100); A không đổi hình; source vẫn 'Auto'; ai_original = null.",
+      "source_refs": [
+        "§AI01VE.5.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-020-11",
+      "title": "Vai trò AI: region do AI sinh giữ Source Auto khi không có thao tác sửa",
+      "req_ids": [
+        "REQ-AI01VE-AI01-020",
+        "REQ-AI01VE-AI01-023"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-020-1"
+      ],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Phân quyền (vai trò AI chỉ có quyền 'Sinh region có Source = Auto'; chuyển Manual chỉ do thao tác sửa của Người dùng)",
+      "preconditions": [
+        "Vai trò: AI (nguồn Auto).",
+        "AI vừa sinh region A (label PN) cho frame hiện tại; Người dùng chưa thao tác với A."
+      ],
+      "test_data": [
+        "Region A do AI sinh: outer (100,100), (200,100), (200,200), (100,200)"
+      ],
+      "steps": [
+        {
+          "action": "Mở well có kết quả AI, chọn frame chứa A, không sửa A.",
+          "expected": "A hiển thị với source = Auto."
+        },
+        {
+          "action": "Kiểm tra cột Source và trường ai_original của A.",
+          "expected": "Source = Auto; ai_original = null."
+        }
+      ],
+      "expected_result": "Region A do AI sinh có source = 'Auto' và ai_original = null; không tự chuyển sang 'Manual' khi chưa có thao tác sửa của Người dùng.",
+      "source_refs": [
+        "§AI01VE.5.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-020-12",
+      "title": "Ctrl+Z sau khi sửa lần đầu: hoàn tác một bước, trạng thái Source",
+      "req_ids": [
+        "REQ-AI01VE-AI01-020",
+        "REQ-AI01VE-AI01-014"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-020-1"
+      ],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "Chuyển trạng thái (undo sau Auto → Manual)",
+      "preconditions": [
+        "Vừa thực hiện TC-AI01VE-AI01-020-01: region A đã Manual, đỉnh tại (220,100)."
+      ],
+      "test_data": [
+        "Ctrl+Z một lần"
+      ],
+      "steps": [
+        {
+          "action": "Nhấn Ctrl+Z một lần.",
+          "expected": "Đỉnh quay về (200,100) (một bước undo)."
+        },
+        {
+          "action": "Nhìn cột Source của hàng A. [CẦN XÁC NHẬN] spec không nêu Undo có đưa Source về 'Auto' và xóa ai_original hay không.",
+          "expected": "[CẦN XÁC NHẬN] Source sau Undo."
+        }
+      ],
+      "expected_result": "Sau một lần Ctrl+Z, hình A trở về (100,100), (200,100), (200,200), (100,200); trạng thái Source sau Undo: [CẦN XÁC NHẬN].",
+      "source_refs": [
+        "§AI01VE.5.4-p1"
+      ]
+    }
+  ],
+  "not_applicable": [
+    {
+      "type": "boundary",
+      "reason": "business_rules của REQ-AI01VE-AI01-020 (BR-1, BR-2, BR-3) không có giới hạn số, độ dài hay thời gian nào. Các ngưỡng số (startDragDistance, 8 px, 6 px, 13 px) thuộc REQ-013, REQ-014, REQ-015 và được kiểm ở các requirement đó."
+    }
+  ]
+}

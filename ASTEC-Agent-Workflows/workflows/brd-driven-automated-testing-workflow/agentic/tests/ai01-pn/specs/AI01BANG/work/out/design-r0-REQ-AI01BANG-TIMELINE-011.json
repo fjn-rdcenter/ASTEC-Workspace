@@ -1,0 +1,327 @@
+{
+  "req_id": "REQ-AI01BANG-TIMELINE-011",
+  "test_cases": [
+    {
+      "id": "TC-AI01BANG-TIMELINE-011-01",
+      "title": "Hover chấm nhiều region: tooltip hiện thời gian, Frame n/N, nhãn PN và số lượng",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-011"
+      ],
+      "covers": [
+        "BR-AI01BANG-TIMELINE-011-1",
+        "AC-AI01BANG-TIMELINE-011-1"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "EP: lớp frame có nhiều record trên nhiều slice (một mark, tooltip hiển thị số lượng)",
+      "preconditions": [
+        "Module AI-01 được chọn",
+        "Well 01 có frame 46:11 với 3 region PN: 2 region Auto ở slice 51/101 và 1 region Manual ở slice 46/101"
+      ],
+      "test_data": [
+        "Frame 46:11, n = 20, N = 120 (giá trị do QA chọn để kiểm định dạng)",
+        "Region 1, 2: nhãn PN, Auto, slice 51/101",
+        "Region 3: nhãn PN, Manual, slice 46/101",
+        "Con trỏ hover lên chấm của frame 46:11 trên label lane, không kéo marker"
+      ],
+      "steps": [
+        {
+          "action": "Đặt con trỏ lên chấm của frame 46:11 trên label lane và đứng yên khoảng 1 giây.",
+          "expected": "Tooltip hiện gần con trỏ."
+        },
+        {
+          "action": "Đọc nội dung tooltip.",
+          "expected": "Có dòng `46:11 · Frame 20/120`; có mục nhãn PN với số lượng 3. [CẦN XÁC NHẬN] chuỗi chính xác của phần nhãn × số lượng (ví dụ `PN ×3`), Q-AI01BANG-007."
+        }
+      ],
+      "expected_result": "Tooltip hiện `46:11 · Frame 20/120` và mục PN với số lượng 3 (một mark duy nhất cho frame, không tách theo slice). [CẦN XÁC NHẬN] định dạng chính xác của phần nhãn × số lượng.",
+      "source_refs": [
+        "§AI01BANG.3.1-p3",
+        "§AI01BANG.3.1-p4",
+        "§AI01BANG.3.1-p6"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-011-02",
+      "title": "Annotator được phép hover timeline để xem tooltip",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-011"
+      ],
+      "covers": [
+        "BR-AI01BANG-TIMELINE-011-1",
+        "AC-AI01BANG-TIMELINE-011-1"
+      ],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Phân quyền: vai trò được phép (Người dùng (annotator), hành động 'Hover timeline để xem tooltip')",
+      "preconditions": [
+        "Đăng nhập với vai trò Người dùng (annotator)",
+        "Module AI-01 được chọn",
+        "Well 01 có frame 46:11 (n = 20, N = 120) với 3 region PN như TC-AI01BANG-TIMELINE-011-01"
+      ],
+      "test_data": [
+        "Tài khoản vai trò Người dùng (annotator)",
+        "Frame 46:11, n = 20, N = 120; 3 region PN (2 Auto slice 51/101, 1 Manual slice 46/101)"
+      ],
+      "steps": [
+        {
+          "action": "Hover lên chấm PN của frame 46:11 trên timeline.",
+          "expected": "Tooltip hiện đầy đủ `46:11 · Frame 20/120` và mục PN với số lượng 3 ([CẦN XÁC NHẬN] định dạng nhãn × số lượng)."
+        }
+      ],
+      "expected_result": "Annotator xem được tooltip `46:11 · Frame 20/120` với PN số lượng 3. [CẦN XÁC NHẬN] định dạng chính xác của phần nhãn × số lượng.",
+      "source_refs": [
+        "§AI01BANG.3.1-p3",
+        "§AI01BANG.3.1-p4"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-011-03",
+      "title": "Hover vị trí frame không có mark: nội dung tooltip chưa được spec",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-011"
+      ],
+      "covers": [],
+      "type": "negative",
+      "priority": "low",
+      "technique": "Error guessing: vị trí không có mark và vùng mờ ngoài khoảng frame hợp lệ",
+      "preconditions": [
+        "Module AI-01 được chọn",
+        "Well 01 có frame 52:20 (n = 24, N = 120) không có record nào"
+      ],
+      "test_data": [
+        "Frame 52:20, n = 24, N = 120, không có region",
+        "Vùng mờ trước frame đầu của timeline"
+      ],
+      "steps": [
+        {
+          "action": "Hover lên vị trí frame 52:20 trên timeline (không có chấm).",
+          "expected": "[CẦN XÁC NHẬN] tooltip có hiện hay không, và có chứa `52:20 · Frame 24/120` hay không (spec không nêu, Q-AI01BANG-007)."
+        },
+        {
+          "action": "Hover lên vùng mờ trước frame đầu của timeline.",
+          "expected": "[CẦN XÁC NHẬN] có tooltip hay không và nội dung (spec không nêu, Q-AI01BANG-007)."
+        }
+      ],
+      "expected_result": "[CẦN XÁC NHẬN] nội dung và việc hiện/không hiện tooltip khi hover frame không có mark và khi hover vùng mờ ngoài frame đầu/cuối.",
+      "source_refs": [
+        "§AI01BANG.3.1-p4"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-011-04",
+      "title": "Frame đầu (Frame 1/N) có 1 region: tooltip hiện Frame 1/120 và số lượng 1",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-011"
+      ],
+      "covers": [
+        "BR-AI01BANG-TIMELINE-011-1"
+      ],
+      "type": "boundary",
+      "priority": "medium",
+      "technique": "BVA: n = 1 (min) của Frame n/N; số lượng = 1 (min)",
+      "preconditions": [
+        "Module AI-01 được chọn",
+        "Well 01 có frame đầu (n = 1) với đúng 1 region PN ở slice 1/101"
+      ],
+      "test_data": [
+        "Frame đầu: n = 1, N = 120; HH:MM là thời điểm frame đầu theo dữ liệu well",
+        "1 region PN, Auto, slice 1/101"
+      ],
+      "steps": [
+        {
+          "action": "Hover lên chấm PN của frame đầu trên timeline.",
+          "expected": "Tooltip hiện `HH:MM · Frame 1/120` (HH:MM là thời điểm frame đầu) và mục PN với số lượng 1 ([CẦN XÁC NHẬN] định dạng nhãn × số lượng)."
+        }
+      ],
+      "expected_result": "Tooltip hiện `HH:MM · Frame 1/120` và PN số lượng 1. [CẦN XÁC NHẬN] định dạng chính xác khi số lượng = 1.",
+      "source_refs": [
+        "§AI01BANG.3.1-p4",
+        "§AI01BANG.3.1-p6"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-011-05",
+      "title": "Frame cuối (Frame N/N) có 2 region trên 2 slice: tooltip hiện Frame 120/120 và số lượng 2",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-011"
+      ],
+      "covers": [
+        "BR-AI01BANG-TIMELINE-011-1",
+        "AC-AI01BANG-TIMELINE-011-1"
+      ],
+      "type": "boundary",
+      "priority": "medium",
+      "technique": "BVA: n = N (max) của Frame n/N; số lượng = 2 (min + 1) trên nhiều slice",
+      "preconditions": [
+        "Module AI-01 được chọn",
+        "Well 01 có frame cuối (n = 120 = N) với 2 region PN: slice 51/101 và slice 60/101"
+      ],
+      "test_data": [
+        "Frame cuối: n = 120, N = 120; HH:MM là thời điểm frame cuối theo dữ liệu well",
+        "Region 1: PN, slice 51/101; Region 2: PN, slice 60/101"
+      ],
+      "steps": [
+        {
+          "action": "Hover lên chấm PN của frame cuối trên timeline.",
+          "expected": "Tooltip hiện `HH:MM · Frame 120/120` (HH:MM là thời điểm frame cuối) và mục PN với số lượng 2 ([CẦN XÁC NHẬN] định dạng nhãn × số lượng)."
+        }
+      ],
+      "expected_result": "Tooltip hiện `HH:MM · Frame 120/120` và PN số lượng 2; chỉ một mark cho frame cuối. [CẦN XÁC NHẬN] định dạng chính xác của phần nhãn × số lượng.",
+      "source_refs": [
+        "§AI01BANG.3.1-p4",
+        "§AI01BANG.3.1-p6"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-011-06",
+      "title": "Đang kéo marker: đưa con trỏ lên chấm không hiện tooltip hover thông thường",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-011"
+      ],
+      "covers": [
+        "BR-AI01BANG-TIMELINE-011-2",
+        "AC-AI01BANG-TIMELINE-011-2"
+      ],
+      "type": "exception",
+      "priority": "high",
+      "technique": "State transition: trạng thái đang kéo marker (press + drag, chưa thả)",
+      "preconditions": [
+        "Module AI-01 được chọn",
+        "Well 01 có frame 46:11 (n = 20, N = 120) với 3 region PN",
+        "Marker đang ở frame 40:00 (n = 16, N = 120)"
+      ],
+      "test_data": [
+        "Marker tại frame 40:00, n = 16/120",
+        "Chấm PN của frame 46:11 (3 region) trên label lane"
+      ],
+      "steps": [
+        {
+          "action": "Nhấn giữ marker tại frame 40:00 và kéo sang phải tới chấm frame 46:11; giữ chuột, chưa thả.",
+          "expected": "Marker bám frame đã snap là 46:11; tooltip kéo hiện cạnh marker với `46:11 · Frame 20/120`."
+        },
+        {
+          "action": "Giữ chuột, di con trỏ qua chấm PN của frame 46:11 trên label lane.",
+          "expected": "Không hiện tooltip hover thông thường (không có mục PN số lượng 3); chỉ còn tooltip cạnh marker `46:11 · Frame 20/120`."
+        }
+      ],
+      "expected_result": "Khi đang kéo, tooltip hover thông thường không hiện (không có PN số lượng 3); chỉ có tooltip cạnh marker `46:11 · Frame 20/120` của frame đã snap.",
+      "source_refs": [
+        "§AI01BANG.3.1-p4"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-011-07",
+      "title": "Thả chuột kết thúc kéo: hover chấm hiện lại tooltip hover thông thường",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-011"
+      ],
+      "covers": [
+        "BR-AI01BANG-TIMELINE-011-2"
+      ],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "State transition: đang kéo → đã thả chuột → không kéo",
+      "preconditions": [
+        "Module AI-01 được chọn",
+        "Well 01 có frame 46:11 (n = 20, N = 120) với 3 region PN",
+        "Marker đang ở frame 40:00 (n = 16, N = 120)"
+      ],
+      "test_data": [
+        "Marker tại frame 40:00, n = 16/120",
+        "Chấm PN của frame 46:11 (3 region) trên label lane"
+      ],
+      "steps": [
+        {
+          "action": "Nhấn giữ marker tại frame 40:00, kéo tới chấm frame 46:11 rồi thả chuột.",
+          "expected": "Marker dừng ở frame đã snap 46:11 và frame 46:11 được hiển thị."
+        },
+        {
+          "action": "Đặt con trỏ lên chấm PN của frame 46:11 và đứng yên khoảng 1 giây.",
+          "expected": "Tooltip hover hiện `46:11 · Frame 20/120` và mục PN số lượng 3 ([CẦN XÁC NHẬN] định dạng nhãn × số lượng)."
+        }
+      ],
+      "expected_result": "Sau khi thả chuột, tooltip hover thông thường hiện lại với `46:11 · Frame 20/120` và PN số lượng 3. [CẦN XÁC NHẬN] định dạng chính xác của phần nhãn × số lượng.",
+      "source_refs": [
+        "§AI01BANG.3.1-p4"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-011-08",
+      "title": "Mất chuột khi đang kéo (Alt+Tab): drag kết thúc, hover tooltip hoạt động lại",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-011"
+      ],
+      "covers": [
+        "BR-AI01BANG-TIMELINE-011-2"
+      ],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "Error guessing: mất focus cửa sổ giữa lúc đang kéo",
+      "preconditions": [
+        "Module AI-01 được chọn",
+        "Well 01 có frame 46:11 (n = 20, N = 120) với 3 region PN",
+        "Marker đang ở frame 40:00 (n = 16, N = 120)"
+      ],
+      "test_data": [
+        "Marker tại frame 40:00, n = 16/120",
+        "Thao tác Alt+Tab sang cửa sổ khác khi đang giữ chuột kéo"
+      ],
+      "steps": [
+        {
+          "action": "Nhấn giữ marker tại frame 40:00, kéo tới chấm frame 46:11, giữ chuột rồi nhấn Alt+Tab sang cửa sổ khác.",
+          "expected": "Drag kết thúc như một lần thả chuột tại frame đã snap 46:11."
+        },
+        {
+          "action": "Quay lại cửa sổ ứng dụng, đặt con trỏ lên chấm PN của frame 46:11 và đứng yên khoảng 1 giây.",
+          "expected": "Tooltip hover hiện `46:11 · Frame 20/120` và mục PN số lượng 3 ([CẦN XÁC NHẬN] định dạng nhãn × số lượng)."
+        }
+      ],
+      "expected_result": "Sau khi mất focus, drag kết thúc tại frame đã snap 46:11 và tooltip hover hoạt động lại với `46:11 · Frame 20/120` và PN số lượng 3. [CẦN XÁC NHẬN] định dạng chính xác của phần nhãn × số lượng.",
+      "source_refs": [
+        "§AI01BANG.3.1-p4"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-011-09",
+      "title": "Thêm region trên frame đang hover: tooltip cập nhật số lượng",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-011"
+      ],
+      "covers": [
+        "BR-AI01BANG-TIMELINE-011-1"
+      ],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "State transition: dữ liệu thay đổi (tạo record) rồi hover lại",
+      "preconditions": [
+        "Module AI-01 được chọn",
+        "Well 01 có frame 46:11 (n = 20, N = 120) với 3 region PN; slice đang xem là 46/101",
+        "Công cụ Polygon + nhãn PN đã được chọn"
+      ],
+      "test_data": [
+        "Frame 46:11, n = 20, N = 120; slice đang xem 46/101",
+        "1 region PN mới (Manual) vẽ trên slice 46/101"
+      ],
+      "steps": [
+        {
+          "action": "Hover lên chấm PN của frame 46:11 để tooltip hiện.",
+          "expected": "Tooltip hiện PN số lượng 3 ([CẦN XÁC NHẬN] định dạng nhãn × số lượng)."
+        },
+        {
+          "action": "Khi vẫn ở frame 46:11 và slice 46/101, vẽ thêm 1 region PN bằng kéo vòng tròn rồi thả chuột.",
+          "expected": "Region mới hiện trên ảnh; chấm của frame 46:11 vẫn là 1 chấm trên label lane."
+        },
+        {
+          "action": "Đặt lại con trỏ lên chấm PN của frame 46:11 và đứng yên khoảng 1 giây.",
+          "expected": "Tooltip hiện PN với số lượng 4 ([CẦN XÁC NHẬN] định dạng nhãn × số lượng)."
+        }
+      ],
+      "expected_result": "Sau khi tạo thêm region trên frame 46:11, tooltip hover hiển thị số lượng 4 cho PN, vẫn chỉ một chấm tại frame đó. [CẦN XÁC NHẬN] định dạng chính xác của phần nhãn × số lượng.",
+      "source_refs": [
+        "§AI01BANG.3.1-p4"
+      ]
+    }
+  ],
+  "not_applicable": []
+}

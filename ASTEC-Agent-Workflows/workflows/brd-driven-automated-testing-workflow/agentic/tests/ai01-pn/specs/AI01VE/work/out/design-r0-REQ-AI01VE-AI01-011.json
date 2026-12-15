@@ -1,0 +1,317 @@
+{
+  "req_id": "REQ-AI01VE-AI01-011",
+  "test_cases": [
+    {
+      "id": "TC-AI01VE-AI01-011-01",
+      "title": "Click region trên ảnh khi không có công cụ vẽ thì region được chọn",
+      "req_ids": ["REQ-AI01VE-AI01-011"],
+      "covers": ["BR-AI01VE-AI01-011-1", "AC-AI01VE-AI01-011-1"],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Phân vùng tương đương",
+      "preconditions": [
+        "Trên Feedback tab, AI-01 PN, frame hiện tại có ít nhất 2 region PN đã vẽ không chồng nhau (A và B).",
+        "Chưa chọn công cụ vẽ (component) và nhãn đang không được chọn."
+      ],
+      "test_data": [
+        "Region A: polygon 4 đỉnh, nhãn PN, Source = Manual, nằm giữa ảnh.",
+        "Region B: polygon 3 đỉnh, nhãn PN, Source = Manual, cách A tối thiểu 50 px, không chồng nhau."
+      ],
+      "steps": [
+        {
+          "action": "Click chuột trái vào phần tô bên trong region A trên ảnh.",
+          "expected": "Region A được chọn (viền trắng, halo đang chọn), region B không đổi."
+        },
+        {
+          "action": "Quan sát bảng Feedback table.",
+          "expected": "Hàng tương ứng region A được tô sáng; bảng tự cuộn tới hàng A nếu đang khuất."
+        }
+      ],
+      "expected_result": "1. Region A được chọn trên ảnh (viền trắng, halo đang chọn); region B không đổi.\n2. Hàng region A trong bảng được tô sáng.",
+      "source_refs": ["§AI01VE.5.4-p1"]
+    },
+    {
+      "id": "TC-AI01VE-AI01-011-02",
+      "title": "Click dòng bảng của region thì region được chọn trên ảnh",
+      "req_ids": ["REQ-AI01VE-AI01-011"],
+      "covers": ["BR-AI01VE-AI01-011-1", "AC-AI01VE-AI01-011-1"],
+      "type": "happy",
+      "priority": "medium",
+      "technique": "Phân vùng tương đương",
+      "preconditions": [
+        "Trên Feedback tab, AI-01 PN, frame hiện tại có ít nhất 2 region PN (A và B) không chồng nhau.",
+        "Chưa chọn công cụ vẽ và nhãn."
+      ],
+      "test_data": [
+        "Region A: polygon 4 đỉnh, nhãn PN, Source = Manual, hàng # 1 trong bảng.",
+        "Region B: polygon 3 đỉnh, nhãn PN, Source = Manual, hàng # 2 trong bảng."
+      ],
+      "steps": [
+        {
+          "action": "Click vào hàng # 2 (region B) trong Feedback table.",
+          "expected": "Hàng # 2 được tô sáng; region B được chọn và tô nổi bật trên ảnh (viền 3 px, halo trắng); region A không được chọn."
+        }
+      ],
+      "expected_result": "1. Hàng # 2 được tô sáng trong bảng.\n2. Region B được chọn và tô nổi bật trên ảnh; region A không được chọn.",
+      "source_refs": ["§AI01VE.5.4-p1"]
+    },
+    {
+      "id": "TC-AI01VE-AI01-011-03",
+      "title": "Ở edit mode, kéo một đỉnh sang vị trí hợp lệ thì đỉnh di chuyển và hình cập nhật",
+      "req_ids": ["REQ-AI01VE-AI01-011"],
+      "covers": ["BR-AI01VE-AI01-011-2", "AC-AI01VE-AI01-011-2"],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Phân vùng tương đương",
+      "preconditions": [
+        "Trên Feedback tab, AI-01 PN, region A (polygon 4 đỉnh, nhãn PN, Source = Manual) đang ở edit mode.",
+        "Zoom vừa, toàn bộ region nằm trong ảnh."
+      ],
+      "test_data": [
+        "Region A: đỉnh 1 tại tọa độ ảnh (100, 100), đỉnh 2 (200, 100), đỉnh 3 (200, 200), đỉnh 4 (100, 200).",
+        "Kéo đỉnh 1 từ (100, 100) đến (120, 100) tọa độ ảnh; điểm đích nằm trong ảnh, hình không tự cắt."
+      ],
+      "steps": [
+        {
+          "action": "Nhấn giữ chuột trên đỉnh 1 của region A, kéo sang vị trí (120, 100) rồi thả.",
+          "expected": "Trong lúc kéo, đỉnh 1 theo con trỏ; sau khi thả, đỉnh 1 nằm ở vị trí mới, 3 đỉnh còn lại không đổi."
+        },
+        {
+          "action": "Quan sát ảnh và bảng Feedback table.",
+          "expected": "Hình trên ảnh đã cập nhật ngay; hàng region A trong bảng phản ánh thay đổi mà không cần thao tác thêm."
+        }
+      ],
+      "expected_result": "1. Sau khi thả, đỉnh 1 ở tọa độ (120, 100); 3 đỉnh còn lại giữ nguyên tọa độ.\n2. Hình trên ảnh và hàng region A trong bảng cập nhật ngay.",
+      "source_refs": ["§AI01VE.5.4-p1"]
+    },
+    {
+      "id": "TC-AI01VE-AI01-011-04",
+      "title": "Một lần kéo đỉnh là một bước undo, Ctrl+Z hoàn tác cả lần kéo",
+      "req_ids": ["REQ-AI01VE-AI01-011"],
+      "covers": ["BR-AI01VE-AI01-011-3", "AC-AI01VE-AI01-011-3"],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Chuyển trạng thái",
+      "preconditions": [
+        "Trên Feedback tab, AI-01 PN, region A (polygon 4 đỉnh, nhãn PN) đang ở edit mode, chưa có thao tác sửa nào trước đó trong phiên.",
+        "Ghi lại tọa độ 4 đỉnh của A trước khi kéo."
+      ],
+      "test_data": [
+        "Region A: đỉnh 1 (100, 100), đỉnh 2 (200, 100), đỉnh 3 (200, 200), đỉnh 4 (100, 200).",
+        "Một lần kéo: đỉnh 3 từ (200, 200) đến (210, 215), thả chuột một lần."
+      ],
+      "steps": [
+        {
+          "action": "Kéo đỉnh 3 của A từ (200, 200) đến (210, 215) rồi thả chuột (một lần kéo).",
+          "expected": "Đỉnh 3 ở vị trí (210, 215)."
+        },
+        {
+          "action": "Nhấn Ctrl+Z một lần.",
+          "expected": "Cả 4 đỉnh của A trở về đúng tọa độ ban đầu (đỉnh 3 về (200, 200)); không còn bước undo nào của lần kéo này."
+        }
+      ],
+      "expected_result": "1. Đỉnh 3 ở (210, 215) sau khi thả.\n2. Sau một lần Ctrl+Z, 4 đỉnh của A về đúng tọa độ ban đầu.",
+      "source_refs": ["§AI01VE.5.4-p1"]
+    },
+    {
+      "id": "TC-AI01VE-AI01-011-05",
+      "title": "Hai lần kéo đỉnh liên tiếp tạo hai bước undo tách biệt",
+      "req_ids": ["REQ-AI01VE-AI01-011"],
+      "covers": ["BR-AI01VE-AI01-011-3", "AC-AI01VE-AI01-011-3"],
+      "type": "happy",
+      "priority": "medium",
+      "technique": "Chuyển trạng thái",
+      "preconditions": [
+        "Trên Feedback tab, AI-01 PN, region A (polygon 4 đỉnh, nhãn PN) đang ở edit mode, chưa có thao tác sửa nào trước đó trong phiên."
+      ],
+      "test_data": [
+        "Region A: đỉnh 1 (100, 100), đỉnh 2 (200, 100), đỉnh 3 (200, 200), đỉnh 4 (100, 200).",
+        "Lần kéo 1: đỉnh 1 từ (100, 100) đến (90, 90). Lần kéo 2: đỉnh 2 từ (200, 100) đến (210, 95)."
+      ],
+      "steps": [
+        {
+          "action": "Kéo đỉnh 1 của A đến (90, 90) rồi thả (lần kéo 1), sau đó kéo đỉnh 2 đến (210, 95) rồi thả (lần kéo 2).",
+          "expected": "Sau lần kéo 2: đỉnh 1 ở (90, 90), đỉnh 2 ở (210, 95)."
+        },
+        {
+          "action": "Nhấn Ctrl+Z một lần.",
+          "expected": "Chỉ lần kéo 2 bị hoàn tác: đỉnh 2 về (200, 100); đỉnh 1 vẫn ở (90, 90)."
+        },
+        {
+          "action": "Nhấn Ctrl+Z thêm một lần.",
+          "expected": "Lần kéo 1 bị hoàn tác: đỉnh 1 về (100, 100)."
+        }
+      ],
+      "expected_result": "1. Sau một Ctrl+Z, chỉ lần kéo 2 được hoàn tác (đỉnh 2 về (200, 100), đỉnh 1 giữ (90, 90)).\n2. Sau Ctrl+Z thứ hai, đỉnh 1 về (100, 100).",
+      "source_refs": ["§AI01VE.5.4-p1"]
+    },
+    {
+      "id": "TC-AI01VE-AI01-011-06",
+      "title": "Kéo đỉnh của region không ở edit mode thì đỉnh không di chuyển",
+      "req_ids": ["REQ-AI01VE-AI01-011"],
+      "covers": ["BR-AI01VE-AI01-011-2", "AC-AI01VE-AI01-011-4"],
+      "type": "negative",
+      "priority": "high",
+      "technique": "Chuyển trạng thái",
+      "preconditions": [
+        "Trên Feedback tab, AI-01 PN, region A (polygon 4 đỉnh, nhãn PN) đã được chọn nhưng KHÔNG ở edit mode.",
+        "Chưa chọn công cụ vẽ và nhãn."
+      ],
+      "test_data": [
+        "Region A: đỉnh 1 tại (100, 100), đỉnh 2 (200, 100), đỉnh 3 (200, 200), đỉnh 4 (100, 200).",
+        "Kéo đỉnh 1 từ (100, 100) đến (120, 100) rồi thả."
+      ],
+      "steps": [
+        {
+          "action": "Nhấn giữ chuột trên đỉnh 1 của A (region đang chọn, không ở edit mode), kéo sang (120, 100) rồi thả.",
+          "expected": "Đỉnh 1 không di chuyển; hình A giữ nguyên tọa độ 4 đỉnh."
+        }
+      ],
+      "expected_result": "Sau khi thả, đỉnh 1 của A vẫn ở (100, 100); hình A không đổi so với trước khi kéo.",
+      "source_refs": ["§AI01VE.5.4-p1"]
+    },
+    {
+      "id": "TC-AI01VE-AI01-011-07",
+      "title": "Ở edit mode của region A, kéo đỉnh của region B (không edit) thì B không di chuyển",
+      "req_ids": ["REQ-AI01VE-AI01-011"],
+      "covers": ["BR-AI01VE-AI01-011-2", "AC-AI01VE-AI01-011-4"],
+      "type": "negative",
+      "priority": "high",
+      "technique": "Phân vùng tương đương",
+      "preconditions": [
+        "Trên Feedback tab, AI-01 PN, frame hiện tại có region A và B không chồng nhau, nhãn PN.",
+        "Region A đang ở edit mode; region B không ở edit mode."
+      ],
+      "test_data": [
+        "Region A: polygon 4 đỉnh, tọa độ (100, 100), (200, 100), (200, 200), (100, 200).",
+        "Region B: polygon 3 đỉnh, tọa độ (400, 100), (480, 100), (440, 160).",
+        "Kéo đỉnh (400, 100) của B sang (420, 100) rồi thả."
+      ],
+      "steps": [
+        {
+          "action": "Nhấn giữ chuột trên đỉnh của region B và kéo sang (420, 100) rồi thả.",
+          "expected": "Region B không đổi hình và không đổi vị trí; đỉnh của B không di chuyển."
+        }
+      ],
+      "expected_result": "Sau khi thả, region B giữ nguyên tọa độ (400, 100), (480, 100), (440, 160); không có đỉnh nào của B di chuyển.",
+      "source_refs": ["§AI01VE.5.4-p1"]
+    },
+    {
+      "id": "TC-AI01VE-AI01-011-08",
+      "title": "Click region khi đang chọn công cụ vẽ: điều kiện chọn chưa được spec nêu",
+      "req_ids": ["REQ-AI01VE-AI01-011"],
+      "covers": ["BR-AI01VE-AI01-011-1"],
+      "type": "negative",
+      "priority": "medium",
+      "technique": "Error guessing",
+      "preconditions": [
+        "Trên Feedback tab, AI-01 PN, frame hiện tại có region A (polygon 4 đỉnh, nhãn PN, Source = Manual).",
+        "Đã chọn công cụ Polygon và nhãn PN (đang ở trạng thái vẽ)."
+      ],
+      "test_data": [
+        "Region A: polygon 4 đỉnh, tọa độ (100, 100), (200, 100), (200, 200), (100, 200).",
+        "Click chuột trái vào phần tô bên trong A (không click vào badge)."
+      ],
+      "steps": [
+        {
+          "action": "Click chuột trái vào bên trong region A trên ảnh khi đang chọn Polygon + PN.",
+          "expected": "[CẦN XÁC NHẬN] Spec không nêu điều kiện khi có công cụ vẽ thì click vào region có chọn region hay không (xem Q-AI01VE-003)."
+        }
+      ],
+      "expected_result": "[CẦN XÁC NHẬN] Spec không nêu kết quả khi click vào region trong lúc đang chọn công cụ vẽ: region có được chọn hay không, và click có bắt đầu một shape mới hay không.",
+      "source_refs": ["§AI01VE.5.4-p1"]
+    },
+    {
+      "id": "TC-AI01VE-AI01-011-09",
+      "title": "Nhấn Delete khi đang kéo đỉnh thì region không bị xóa",
+      "req_ids": ["REQ-AI01VE-AI01-011"],
+      "covers": ["BR-AI01VE-AI01-011-2"],
+      "type": "exception",
+      "priority": "high",
+      "technique": "Error guessing",
+      "preconditions": [
+        "Trên Feedback tab, AI-01 PN, region A (polygon 4 đỉnh, nhãn PN) đang ở edit mode.",
+        "Frame hiện tại có region A và B (không chồng nhau)."
+      ],
+      "test_data": [
+        "Region A: đỉnh 1 tại (100, 100), đỉnh 2 (200, 100), đỉnh 3 (200, 200), đỉnh 4 (100, 200).",
+        "Trong lúc giữ chuột trên đỉnh 1 của A, kéo đến (120, 100) và nhấn phím Delete trước khi thả chuột."
+      ],
+      "steps": [
+        {
+          "action": "Nhấn giữ chuột trên đỉnh 1 của A và bắt đầu kéo (chưa thả chuột).",
+          "expected": "Đỉnh 1 theo con trỏ."
+        },
+        {
+          "action": "Trong khi vẫn giữ chuột, nhấn phím Delete.",
+          "expected": "Phím Delete bị bỏ qua: region A không bị xóa, không có toast 'Region removed'."
+        },
+        {
+          "action": "Thả chuột.",
+          "expected": "Region A còn trên ảnh và trong bảng; đỉnh 1 nằm ở vị trí thả."
+        }
+      ],
+      "expected_result": "1. Region A không bị xóa khi nhấn Delete trong lúc kéo; không có toast 'Region removed'.\n2. Sau khi thả chuột, region A còn trên ảnh và trong bảng.",
+      "source_refs": ["§AI01VE.5.4-p3"]
+    },
+    {
+      "id": "TC-AI01VE-AI01-011-10",
+      "title": "Người dùng được phép kéo đỉnh region Auto ở edit mode",
+      "req_ids": ["REQ-AI01VE-AI01-011"],
+      "covers": ["BR-AI01VE-AI01-011-2", "AC-AI01VE-AI01-011-2"],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Phân quyền",
+      "preconditions": [
+        "Trên Feedback tab, AI-01 PN, có region A do AI sinh ra với Source = Auto, nhãn PN.",
+        "Người dùng (annotator) đã đăng nhập và mở đúng well / frame chứa region A; region A đang ở edit mode."
+      ],
+      "test_data": [
+        "Region A (Source = Auto): polygon 4 đỉnh, tọa độ (100, 100), (200, 100), (200, 200), (100, 200).",
+        "Kéo đỉnh 3 từ (200, 200) đến (205, 205), điểm đích trong ảnh, hình không tự cắt."
+      ],
+      "steps": [
+        {
+          "action": "Kéo đỉnh 3 của A (Source = Auto) đến (205, 205) rồi thả chuột.",
+          "expected": "Đỉnh 3 di chuyển đến (205, 205); hình A và hàng bảng cập nhật ngay."
+        }
+      ],
+      "expected_result": "Người dùng kéo được đỉnh 3 của region Auto ở edit mode: đỉnh di chuyển đến (205, 205), hình và bảng cập nhật ngay.",
+      "source_refs": ["§AI01VE.5.4-p1"]
+    },
+    {
+      "id": "TC-AI01VE-AI01-011-11",
+      "title": "Vai trò AI (nguồn Auto) không có quyền kéo đỉnh: cơ chế chặn chưa được spec mô tả",
+      "req_ids": ["REQ-AI01VE-AI01-011"],
+      "covers": ["BR-AI01VE-AI01-011-2"],
+      "type": "authorization",
+      "priority": "medium",
+      "technique": "Phân quyền",
+      "preconditions": [
+        "Ma trận vai trò: vai trò AI (nguồn Auto) chỉ có quyền 'Sinh region có Source = Auto'; danh sách denied_actions rỗng.",
+        "AI-01 đã sinh ít nhất một region có Source = Auto trên frame hiện tại."
+      ],
+      "test_data": [
+        "Region A do AI sinh ra, Source = Auto, nhãn PN."
+      ],
+      "steps": [
+        {
+          "action": "Đối chiếu ma trận vai trò: liệt kê các hành động của vai trò AI (nguồn Auto) so với hành động 'Sửa region ở chế độ edit: kéo đỉnh' của Người dùng.",
+          "expected": "Vai trò AI chỉ có hành động 'Sinh region có Source = Auto'; không có hành động kéo đỉnh."
+        },
+        {
+          "action": "Xác nhận cơ chế hệ thống chặn vai trò AI thực hiện kéo đỉnh.",
+          "expected": "[CẦN XÁC NHẬN] Spec không mô tả cách hệ thống chặn vai trò AI kéo đỉnh; ma trận vai trò không liệt kê hành động bị cấm cho AI (denied_actions rỗng)."
+        }
+      ],
+      "expected_result": "1. Ma trận vai trò cho AI chỉ có quyền sinh region Auto, không có quyền kéo đỉnh.\n2. [CẦN XÁC NHẬN] Cơ chế chặn AI khi có thao tác kéo đỉnh chưa được spec mô tả.",
+      "source_refs": ["§AI01VE.5.4-p1"]
+    }
+  ],
+  "not_applicable": [
+    {
+      "type": "boundary",
+      "reason": "BR-AI01VE-AI01-011-1, -2, -3 và AC-AI01VE-AI01-011-1 đến -4 không chứa giới hạn số, độ dài hay thời gian nào. Các giới hạn px (vùng bắt đỉnh 8 px, cạnh 6 px, vùng badge 13 px, ngưỡng QApplication::startDragDistance()) thuộc REQ-AI01VE-AI01-013 và REQ-AI01VE-AI01-014, được thiết kế ở các requirement đó."
+    }
+  ]
+}

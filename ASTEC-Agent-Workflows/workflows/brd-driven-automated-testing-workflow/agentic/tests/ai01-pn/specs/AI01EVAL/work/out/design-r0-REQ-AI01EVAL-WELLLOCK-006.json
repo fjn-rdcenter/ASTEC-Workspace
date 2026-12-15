@@ -1,0 +1,488 @@
+{
+  "req_id": "REQ-AI01EVAL-WELLLOCK-006",
+  "test_cases": [
+    {
+      "id": "TC-AI01EVAL-WELLLOCK-006-01",
+      "title": "Retry lấy được khóa khi khóa đang trống",
+      "req_ids": ["REQ-AI01EVAL-WELLLOCK-006"],
+      "covers": ["BR-AI01EVAL-WELLLOCK-006-1", "AC-AI01EVAL-WELLLOCK-006-1"],
+      "type": "happy",
+      "priority": "high",
+      "technique": "State transition (view only -> editable)",
+      "preconditions": [
+        "PC-LAB3 (user astec) đang ở view only trên well 03 của dish TL3 DISH5, do PC-LAB2 giữ khóa.",
+        "PC-LAB2 nhả khóa well 03 (chuyển sang well khác) trước khi PC-LAB3 tự kiểm tra lại (lần kiểm tra 30 s)."
+      ],
+      "test_data": [
+        "PC: PC-LAB3, user astec",
+        "Well: 03, dish TL3 DISH5",
+        "Khóa well 03: trống"
+      ],
+      "steps": [
+        {
+          "action": "Trên PC-LAB3, bấm Retry trên banner View only.",
+          "expected": "Khóa well 03 được PC-LAB3 lấy về."
+        },
+        {
+          "action": "Quan sát banner và thông báo trên PC-LAB3.",
+          "expected": "Banner View only biến mất; hiện 'Well 03 is now editable'."
+        }
+      ],
+      "expected_result": "PC-LAB3 lấy được khóa well 03 sau khi bấm Retry; banner View only biến mất và hiện đúng chuỗi 'Well 03 is now editable'.",
+      "source_refs": ["§AI01EVAL.14.11-p2", "§AI01EVAL.14.11-p3"]
+    },
+    {
+      "id": "TC-AI01EVAL-WELLLOCK-006-02",
+      "title": "Retry khi khóa còn do PC khác giữ vẫn view only",
+      "req_ids": ["REQ-AI01EVAL-WELLLOCK-006"],
+      "covers": ["BR-AI01EVAL-WELLLOCK-006-1", "AC-AI01EVAL-WELLLOCK-006-1"],
+      "type": "negative",
+      "priority": "high",
+      "technique": "Error guessing (Retry khi khóa đang bị giữ)",
+      "preconditions": [
+        "PC-LAB3 (user astec) đang ở view only trên well 03.",
+        "PC-LAB2 (user astec) đang giữ khóa well 03, lần refresh gần nhất trong 5 phút, đã giữ từ 10:15."
+      ],
+      "test_data": [
+        "PC giữ khóa: PC-LAB2 (user astec), since 10:15",
+        "PC chỉ xem: PC-LAB3 (user astec)"
+      ],
+      "steps": [
+        {
+          "action": "Trên PC-LAB3, bấm Retry trên banner View only.",
+          "expected": "PC-LAB3 vẫn ở view only; banner held không đổi: 'View only – well 03 is being edited on PC-LAB2 (user astec) since 10:15'."
+        },
+        {
+          "action": "Kiểm tra điều khiển sửa và thông báo trên PC-LAB3.",
+          "expected": "Khối Annotate, Frame review, Sync AI Data, Evaluation vẫn bị làm mờ; không hiện 'Well 03 is now editable'. [CẦN XÁC NHẬN] Thông báo (nếu có) khi Retry bị từ chối vì khóa còn bị giữ: spec không nêu nội dung."
+        }
+      ],
+      "expected_result": "Retry khi khóa còn do PC-LAB2 giữ: PC-LAB3 vẫn view only, banner không đổi, không lấy được khóa. [CẦN XÁC NHẬN] nội dung thông báo từ chối (nếu có).",
+      "source_refs": ["§AI01EVAL.14.11-p2", "§AI01EVAL.14.11-p3"]
+    },
+    {
+      "id": "TC-AI01EVAL-WELLLOCK-006-03",
+      "title": "Take over khi khóa held, chọn Yes thì PC mới lấy được khóa",
+      "req_ids": ["REQ-AI01EVAL-WELLLOCK-006"],
+      "covers": ["BR-AI01EVAL-WELLLOCK-006-2", "AC-AI01EVAL-WELLLOCK-006-4"],
+      "type": "happy",
+      "priority": "high",
+      "technique": "State transition (view only -> editable qua Take over)",
+      "preconditions": [
+        "PC-LAB3 (user astec) đang ở view only trên well 03.",
+        "PC-LAB2 (user astec) đang giữ khóa well 03 (held, active 1 min ago)."
+      ],
+      "test_data": [
+        "PC giữ khóa: PC-LAB2 (user astec), active 1 min ago",
+        "PC chỉ xem: PC-LAB3 (user astec)"
+      ],
+      "steps": [
+        {
+          "action": "Trên PC-LAB3, bấm Take over trên banner View only.",
+          "expected": "Hộp xác nhận Take over (held) hiện ra."
+        },
+        {
+          "action": "Chọn Yes trong hộp xác nhận.",
+          "expected": "PC-LAB3 lấy được khóa well 03; banner View only biến mất; hiện 'Well 03 is now editable'."
+        }
+      ],
+      "expected_result": "Chọn Yes ở hộp Take over (held): PC-LAB3 lấy được khóa well 03, hiện 'Well 03 is now editable'.",
+      "source_refs": ["§AI01EVAL.14.11-p2", "§AI01EVAL.14.11-p3"]
+    },
+    {
+      "id": "TC-AI01EVAL-WELLLOCK-006-04",
+      "title": "Hộp xác nhận Take over khi held hiển thị đúng văn bản",
+      "req_ids": ["REQ-AI01EVAL-WELLLOCK-006"],
+      "covers": ["BR-AI01EVAL-WELLLOCK-006-3", "AC-AI01EVAL-WELLLOCK-006-2"],
+      "type": "happy",
+      "priority": "high",
+      "technique": "So khớp nguyên văn thông báo",
+      "preconditions": [
+        "PC-LAB3 (user astec) đang ở view only trên well 03.",
+        "PC-LAB2 (user astec) đang giữ khóa well 03 (held), active 1 min ago."
+      ],
+      "test_data": [
+        "PC giữ khóa: PC-LAB2 (user astec), active 1 min ago",
+        "Well: 03"
+      ],
+      "steps": [
+        {
+          "action": "Trên PC-LAB3, bấm Take over trên banner View only.",
+          "expected": "Hộp xác nhận hiện dòng 1: 'Take over well 03 from PC-LAB2 (user astec) (active 1 min ago)?' và dòng 2: 'Their unsaved changes may be lost.'"
+        },
+        {
+          "action": "Đối chiếu từng ký tự, kể cả dấu '?', dấu chấm và dấu cách.",
+          "expected": "Văn bản khớp nguyên văn spec; hộp có hai nút Yes và No."
+        }
+      ],
+      "expected_result": "Hộp xác nhận held hiển thị đúng hai dòng 'Take over well 03 from PC-LAB2 (user astec) (active 1 min ago)?' và 'Their unsaved changes may be lost.', có nút Yes và No.",
+      "source_refs": ["§AI01EVAL.14.11-p2", "§AI01EVAL.14.11-p3"]
+    },
+    {
+      "id": "TC-AI01EVAL-WELLLOCK-006-05",
+      "title": "Hộp xác nhận Take over khi expired hiển thị đúng văn bản",
+      "req_ids": ["REQ-AI01EVAL-WELLLOCK-006"],
+      "covers": ["BR-AI01EVAL-WELLLOCK-006-4", "AC-AI01EVAL-WELLLOCK-006-3"],
+      "type": "happy",
+      "priority": "high",
+      "technique": "So khớp nguyên văn thông báo",
+      "preconditions": [
+        "PC-LAB3 (user astec) đang ở view only trên well 03.",
+        "Khóa well 03 của PC-LAB2 (user astec) đã expired: lần refresh cuối lúc 10:15 và đã quá 5 phút."
+      ],
+      "test_data": [
+        "PC giữ khóa: PC-LAB2 (user astec), last seen 10:15",
+        "Well: 03"
+      ],
+      "steps": [
+        {
+          "action": "Trên PC-LAB3, bấm Take over trên banner View only (dạng expired).",
+          "expected": "Hộp xác nhận hiện: 'Take over well 03 from PC-LAB2 (user astec) (last seen 10:15)?'"
+        },
+        {
+          "action": "Đối chiếu văn bản với spec.",
+          "expected": "Văn bản khớp nguyên văn; hộp có nút Yes và No."
+        }
+      ],
+      "expected_result": "Hộp xác nhận expired hiển thị đúng 'Take over well 03 from PC-LAB2 (user astec) (last seen 10:15)?'.",
+      "source_refs": ["§AI01EVAL.14.11-p2", "§AI01EVAL.14.11-p3"]
+    },
+    {
+      "id": "TC-AI01EVAL-WELLLOCK-006-06",
+      "title": "Hộp Take over mặc định No: không chọn gì thì không có thay đổi",
+      "req_ids": ["REQ-AI01EVAL-WELLLOCK-006"],
+      "covers": ["BR-AI01EVAL-WELLLOCK-006-2", "AC-AI01EVAL-WELLLOCK-006-2"],
+      "type": "negative",
+      "priority": "high",
+      "technique": "Error guessing (xác nhận mà không chủ động chọn)",
+      "preconditions": [
+        "PC-LAB3 (user astec) đang ở view only trên well 03.",
+        "PC-LAB2 (user astec) đang giữ khóa well 03 (held), active 1 min ago."
+      ],
+      "test_data": [
+        "PC giữ khóa: PC-LAB2 (user astec), active 1 min ago",
+        "Thao tác: Enter không chọn nút nào"
+      ],
+      "steps": [
+        {
+          "action": "Trên PC-LAB3, bấm Take over; hộp xác nhận hiện ra.",
+          "expected": "Nút No là nút mặc định (đang được chọn sẵn)."
+        },
+        {
+          "action": "Không bấm chuột, nhấn Enter.",
+          "expected": "Hộp đóng, lựa chọn là No; PC-LAB3 vẫn view only; banner held không đổi."
+        },
+        {
+          "action": "Kiểm tra PC-LAB2.",
+          "expected": "PC-LAB2 vẫn giữ khóa well 03; không có thông báo mất khóa."
+        }
+      ],
+      "expected_result": "Nút mặc định của hộp Take over là No; nhấn Enter mà không chọn Yes thì không có thay đổi: PC-LAB3 vẫn view only, PC-LAB2 vẫn giữ khóa.",
+      "source_refs": ["§AI01EVAL.14.11-p2", "§AI01EVAL.14.11-p3"]
+    },
+    {
+      "id": "TC-AI01EVAL-WELLLOCK-006-07",
+      "title": "PC cũ thành view only ở lần refresh kế tiếp và thay đổi chưa ghi bị bỏ",
+      "req_ids": ["REQ-AI01EVAL-WELLLOCK-006"],
+      "covers": ["BR-AI01EVAL-WELLLOCK-006-5", "AC-AI01EVAL-WELLLOCK-006-4"],
+      "type": "happy",
+      "priority": "high",
+      "technique": "State transition (editable -> view only khi bị chiếm)",
+      "preconditions": [
+        "PC-LAB2 (user astec) đang giữ khóa well 03 và có một thay đổi chưa ghi: vừa vẽ 1 region PN mới ở frame hiện tại.",
+        "PC-LAB3 (user astec) đang view only, sẵn sàng Take over."
+      ],
+      "test_data": [
+        "PC cũ: PC-LAB2 (user astec)",
+        "PC mới: PC-LAB3 (user astec)",
+        "Thay đổi chưa ghi: 1 region PN Manual vừa vẽ"
+      ],
+      "steps": [
+        {
+          "action": "Trên PC-LAB3, bấm Take over rồi chọn Yes.",
+          "expected": "PC-LAB3 lấy được khóa well 03."
+        },
+        {
+          "action": "Trên PC-LAB2, chờ đến lần refresh kế tiếp (chu kỳ 30 s) và quan sát.",
+          "expected": "PC-LAB2 chuyển sang view only (banner View only, điều khiển sửa bị làm mờ); region vừa vẽ chưa ghi biến mất khỏi ảnh."
+        }
+      ],
+      "expected_result": "Ở lần refresh kế tiếp PC-LAB2 chuyển sang view only và thay đổi chưa ghi (region vừa vẽ) bị bỏ.",
+      "source_refs": ["§AI01EVAL.14.11-p2", "§AI01EVAL.14.11-p3"]
+    },
+    {
+      "id": "TC-AI01EVAL-WELLLOCK-006-08",
+      "title": "PC bị chiếm hiện thông báo khi well đang xem bị chiếm",
+      "req_ids": ["REQ-AI01EVAL-WELLLOCK-006"],
+      "covers": ["BR-AI01EVAL-WELLLOCK-006-6", "AC-AI01EVAL-WELLLOCK-006-5"],
+      "type": "happy",
+      "priority": "high",
+      "technique": "So khớp nguyên văn thông báo",
+      "preconditions": [
+        "PC-LAB2 (user astec) đang giữ khóa well 03 và có thay đổi chưa ghi trên well 03.",
+        "PC-LAB3 (user astec) đã Take over well 03 (Yes)."
+      ],
+      "test_data": [
+        "PC cũ: PC-LAB2 (user astec)",
+        "PC mới: PC-LAB3 (user astec)",
+        "Well đang xem: 03"
+      ],
+      "steps": [
+        {
+          "action": "Chờ PC-LAB2 kiểm tra lại khóa (refresh kế tiếp).",
+          "expected": "PC-LAB2 chuyển sang view only."
+        },
+        {
+          "action": "Quan sát thông báo trên PC-LAB2.",
+          "expected": "Hiện đúng 'Well 03 was taken over by PC-LAB3 (user astec) – your last changes were not saved'. [CẦN XÁC NHẬN] Vị trí hiển thị (toast hay dialog) chưa được spec nêu."
+        }
+      ],
+      "expected_result": "PC-LAB2 hiện đúng chuỗi 'Well 03 was taken over by PC-LAB3 (user astec) – your last changes were not saved' (dấu gạch ngang là '–'); [CẦN XÁC NHẬN] vị trí hiển thị.",
+      "source_refs": ["§AI01EVAL.14.11-p2", "§AI01EVAL.14.11-p3"]
+    },
+    {
+      "id": "TC-AI01EVAL-WELLLOCK-006-09",
+      "title": "PC cũ hiện thông báo khi well khác đã bị PC khác sửa",
+      "req_ids": ["REQ-AI01EVAL-WELLLOCK-006"],
+      "covers": ["BR-AI01EVAL-WELLLOCK-006-6"],
+      "type": "happy",
+      "priority": "medium",
+      "technique": "So khớp nguyên văn thông báo, dữ liệu n cụ thể",
+      "preconditions": [
+        "PC-LAB2 (user astec) có 2 file chưa ghi của well 05 nên vẫn giữ khóa well 05 (§14.11 p2); PC-LAB2 đang xem well 03.",
+        "PC-LAB3 (user astec) chọn well 05, đang view only, và Take over well 05 (Yes)."
+      ],
+      "test_data": [
+        "PC cũ: PC-LAB2 (user astec)",
+        "PC mới: PC-LAB3",
+        "Well chưa ghi: 05, n = 2 file(s)"
+      ],
+      "steps": [
+        {
+          "action": "Trên PC-LAB3, chọn well 05 và Take over (Yes).",
+          "expected": "PC-LAB3 lấy được khóa well 05."
+        },
+        {
+          "action": "Quan sát PC-LAB2 khi đang xem well 03.",
+          "expected": "Hiện đúng 'Not saved – 2 file(s): the well is now edited on PC-LAB3'. [CẦN XÁC NHẬN] Thời điểm và vị trí hiển thị chưa được spec nêu."
+        }
+      ],
+      "expected_result": "PC-LAB2 hiện đúng 'Not saved – 2 file(s): the well is now edited on PC-LAB3' khi well khác (05) đã được PC-LAB3 sửa.",
+      "source_refs": ["§AI01EVAL.14.11-p2", "§AI01EVAL.14.11-p3"]
+    },
+    {
+      "id": "TC-AI01EVAL-WELLLOCK-006-10",
+      "title": "PC bị chiếm không được ghi file khi khóa đã về PC khác",
+      "req_ids": ["REQ-AI01EVAL-WELLLOCK-006"],
+      "covers": ["BR-AI01EVAL-WELLLOCK-006-5", "AC-AI01EVAL-WELLLOCK-006-4"],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Decision table (khóa đã chiếm x thao tác ghi)",
+      "preconditions": [
+        "PC-LAB2 (user astec) đang giữ khóa well 03 và có thay đổi chưa ghi.",
+        "PC-LAB3 (user astec) đã Take over well 03 (Yes), PC-LAB2 chưa đến lần refresh kế tiếp."
+      ],
+      "test_data": [
+        "PC cũ: PC-LAB2 (user astec)",
+        "PC mới: PC-LAB3 (user astec)",
+        "Thao tác ghi: hoàn tất 1 region PN mới trên PC-LAB2 (trigger autosave)"
+      ],
+      "steps": [
+        {
+          "action": "Trên PC-LAB2, hoàn tất một region mới (trước khi refresh kế tiếp).",
+          "expected": "Thao tác ghi bị chặn: PC-LAB2 kiểm tra khóa trước khi ghi và thấy khóa không còn là của mình."
+        },
+        {
+          "action": "Kiểm tra file feedback/NN-ai01-fb.json của well 03 trên share.",
+          "expected": "File không đổi so với trước thao tác; region mới không được ghi."
+        },
+        {
+          "action": "Quan sát PC-LAB2.",
+          "expected": "PC-LAB2 chuyển sang view only; thay đổi chưa ghi bị bỏ. [CẦN XÁC NHẬN] Thông báo hiện khi bị chặn ghi."
+        }
+      ],
+      "expected_result": "Trước khi ghi, PC-LAB2 kiểm tra và thấy khóa đã về PC-LAB3: lần ghi bị chặn, file trên share không đổi, PC-LAB2 chuyển view only và thay đổi chưa ghi bị bỏ.",
+      "source_refs": ["§AI01EVAL.14.11-p2", "§AI01EVAL.14.11-p3"]
+    },
+    {
+      "id": "TC-AI01EVAL-WELLLOCK-006-11",
+      "title": "Lấy khóa sau Take over khi file đã đổi hiện thông báo reloaded",
+      "req_ids": ["REQ-AI01EVAL-WELLLOCK-006"],
+      "covers": ["BR-AI01EVAL-WELLLOCK-006-7"],
+      "type": "happy",
+      "priority": "medium",
+      "technique": "Decision table (file đổi x lấy khóa)",
+      "preconditions": [
+        "PC-LAB2 (user astec) đã ghi thay đổi của well 03 lên file sau lần PC-LAB3 đọc well lần cuối.",
+        "PC-LAB3 (user astec) đang view only trên well 03 và PC-LAB2 đã nhả khóa."
+      ],
+      "test_data": [
+        "PC đã ghi: PC-LAB2 (user astec)",
+        "PC lấy khóa: PC-LAB3 (user astec)",
+        "Well: 03"
+      ],
+      "steps": [
+        {
+          "action": "Trên PC-LAB3, bấm Retry (khóa đang trống).",
+          "expected": "PC-LAB3 lấy được khóa well 03."
+        },
+        {
+          "action": "Quan sát thông báo trên PC-LAB3.",
+          "expected": "Hiện đúng 'Well 03 is now editable – reloaded, changed on another PC'."
+        }
+      ],
+      "expected_result": "Khi lấy khóa và file well đã đổi so với lần PC-LAB3 đọc cuối, thông báo là đúng 'Well 03 is now editable – reloaded, changed on another PC'.",
+      "source_refs": ["§AI01EVAL.14.11-p2", "§AI01EVAL.14.11-p3"]
+    },
+    {
+      "id": "TC-AI01EVAL-WELLLOCK-006-12",
+      "title": "PC chỉ xem được Take over khi khóa expired và chọn Yes",
+      "req_ids": ["REQ-AI01EVAL-WELLLOCK-006"],
+      "covers": ["BR-AI01EVAL-WELLLOCK-006-2", "BR-AI01EVAL-WELLLOCK-006-4", "AC-AI01EVAL-WELLLOCK-006-4"],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Phân quyền (vai trò PC chỉ xem được phép Take over khi expired)",
+      "preconditions": [
+        "PC-LAB3 (user astec) đang ở view only trên well 03.",
+        "Khóa well 03 của PC-LAB2 (user astec) đã expired (last seen 10:15)."
+      ],
+      "test_data": [
+        "PC chỉ xem: PC-LAB3 (user astec)",
+        "PC giữ khóa cũ: PC-LAB2 (user astec), last seen 10:15"
+      ],
+      "steps": [
+        {
+          "action": "Trên PC-LAB3, bấm Take over trên banner View only (expired).",
+          "expected": "Hộp xác nhận expired hiện ra, mặc định No."
+        },
+        {
+          "action": "Chọn Yes.",
+          "expected": "PC-LAB3 lấy được khóa well 03; hiện 'Well 03 is now editable' (hoặc có thêm hậu tố reloaded nếu file đã đổi)."
+        }
+      ],
+      "expected_result": "Vai trò PC chỉ xem được phép Take over khi khóa expired: chọn Yes thì PC-LAB3 lấy được khóa.",
+      "source_refs": ["§AI01EVAL.14.11-p2", "§AI01EVAL.14.11-p3"]
+    },
+    {
+      "id": "TC-AI01EVAL-WELLLOCK-006-13",
+      "title": "Khi không kiểm tra được khóa, banner chỉ có Retry và không có Take over",
+      "req_ids": ["REQ-AI01EVAL-WELLLOCK-006"],
+      "covers": ["AC-AI01EVAL-WELLLOCK-006-6"],
+      "type": "negative",
+      "priority": "high",
+      "technique": "Error guessing (lỗi đọc file khóa)",
+      "preconditions": [
+        "PC-LAB3 (user astec) đang mở well 03.",
+        "File khóa của well 03 không đọc được (ví dụ mất kết nối tới share)."
+      ],
+      "test_data": [
+        "PC: PC-LAB3 (user astec)",
+        "Lỗi: lock file không đọc được [error]"
+      ],
+      "steps": [
+        {
+          "action": "Quan sát banner trên PC-LAB3.",
+          "expected": "Banner: 'View only – the well lock cannot be checked: <error>' với <error> được điền lỗi thực tế; [CẦN XÁC NHẬN] nội dung <error>."
+        },
+        {
+          "action": "Quan sát các nút trên banner.",
+          "expected": "Chỉ có nút Retry; không có nút Take over."
+        }
+      ],
+      "expected_result": "Khi lock không kiểm tra được: banner 'View only – the well lock cannot be checked: <error>' chỉ có nút Retry, không có Take over.",
+      "source_refs": ["§AI01EVAL.14.11-p2", "§AI01EVAL.14.11-p3"]
+    },
+    {
+      "id": "TC-AI01EVAL-WELLLOCK-006-14",
+      "title": "Biên thời gian idle 10 phút: chưa nhả ở 9 phút 59 giây, nhả ở 10 phút 1 giây và không còn Take over",
+      "req_ids": ["REQ-AI01EVAL-WELLLOCK-006"],
+      "covers": ["AC-AI01EVAL-WELLLOCK-006-6"],
+      "type": "boundary",
+      "priority": "medium",
+      "technique": "BVA (ngưỡng 10 phút không thao tác, min-1 / max+1 quanh ngưỡng)",
+      "preconditions": [
+        "PC-LAB3 (user astec) đang giữ khóa well 03 (editable).",
+        "Thao tác cuối cùng (chuột, phím, cuộn) lúc 10:00:00; sau đó không có thao tác nào."
+      ],
+      "test_data": [
+        "PC: PC-LAB3 (user astec)",
+        "Thời điểm thao tác cuối: 10:00:00",
+        "Mốc kiểm tra 1: 10:09:59 (9 phút 59 giây)",
+        "Mốc kiểm tra 2: 10:10:01 (10 phút 1 giây)"
+      ],
+      "steps": [
+        {
+          "action": "Không thao tác cho đến 10:09:59 rồi quan sát PC-LAB3.",
+          "expected": "PC-LAB3 vẫn giữ khóa well 03; không có banner View only."
+        },
+        {
+          "action": "Không thao tác cho đến 10:10:01 rồi quan sát banner.",
+          "expected": "Banner: 'View only – the lock was released after 10 min without input'; chỉ có nút Retry; không có nút Take over."
+        }
+      ],
+      "expected_result": "Ở 9 phút 59 giây khóa còn giữ; ở 10 phút 1 giây khóa đã nhả, banner idle chỉ có Retry và không có Take over. [CẦN XÁC NHẬN] Hành vi đúng tại đúng mốc 10 phút 00 giây (spec không nêu rõ).",
+      "source_refs": ["§AI01EVAL.14.11-p2", "§AI01EVAL.14.11-p3"]
+    },
+    {
+      "id": "TC-AI01EVAL-WELLLOCK-006-15",
+      "title": "Biên 5 phút sau lần refresh cuối: held tại 5:00, expired tại 5:01",
+      "req_ids": ["REQ-AI01EVAL-WELLLOCK-006"],
+      "covers": ["BR-AI01EVAL-WELLLOCK-006-2", "BR-AI01EVAL-WELLLOCK-006-4", "AC-AI01EVAL-WELLLOCK-006-3"],
+      "type": "boundary",
+      "priority": "high",
+      "technique": "BVA (ngưỡng lock hết hạn: không refresh quá 5 phút)",
+      "preconditions": [
+        "PC-LAB2 (user astec) giữ khóa well 03, lần refresh cuối lúc 10:15:00, sau đó PC-LAB2 ngừng refresh (mất kết nối).",
+        "PC-LAB3 (user astec) đang view only trên well 03."
+      ],
+      "test_data": [
+        "PC giữ khóa: PC-LAB2 (user astec), last seen 10:15",
+        "Mốc 1: 10:20:00 (đúng 5 phút sau refresh)",
+        "Mốc 2: 10:20:01 (5 phút 1 giây sau refresh)"
+      ],
+      "steps": [
+        {
+          "action": "Lúc 10:20:00, trên PC-LAB3 bấm Take over.",
+          "expected": "Hộp held hiện ra (lock vẫn held, chưa expired): 'Take over well 03 from PC-LAB2 (user astec) (active …)?'. [CẦN XÁC NHẬN] Giá trị '(active …)' cách tính không nêu."
+        },
+        {
+          "action": "Chọn No, rồi lúc 10:20:01 bấm Take over lần nữa.",
+          "expected": "Hộp expired hiện ra: 'Take over well 03 from PC-LAB2 (user astec) (last seen 10:15)?'."
+        }
+      ],
+      "expected_result": "Đúng 5 phút sau refresh cuối (10:20:00) khóa còn held và hộp là dạng held; sau 5 phút 1 giây (10:20:01) khóa expired và hộp là dạng expired với 'last seen 10:15'.",
+      "source_refs": ["§AI01EVAL.14.11-p2", "§AI01EVAL.14.11-p3"]
+    },
+    {
+      "id": "TC-AI01EVAL-WELLLOCK-006-16",
+      "title": "Mất kết nối khi chọn Yes thì PC không lấy được khóa",
+      "req_ids": ["REQ-AI01EVAL-WELLLOCK-006"],
+      "covers": ["BR-AI01EVAL-WELLLOCK-006-2", "AC-AI01EVAL-WELLLOCK-006-4"],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "Error guessing (mất kết nối share đúng lúc xác nhận)",
+      "preconditions": [
+        "PC-LAB3 (user astec) đang view only trên well 03; PC-LAB2 (user astec) giữ khóa (held).",
+        "Share chứa thư mục feedback-edit bị ngắt kết nối ngay trước khi chọn Yes."
+      ],
+      "test_data": [
+        "PC chỉ xem: PC-LAB3 (user astec)",
+        "PC giữ khóa: PC-LAB2 (user astec), active 1 min ago",
+        "Điều kiện: mất kết nối share tại thời điểm chọn Yes"
+      ],
+      "steps": [
+        {
+          "action": "Trên PC-LAB3, bấm Take over, rồi chọn Yes khi share đã mất kết nối.",
+          "expected": "PC-LAB3 không lấy được khóa well 03; không hiện 'Well 03 is now editable'. [CẦN XÁC NHẬN] Thông báo lỗi và trạng thái banner trong trường hợp này."
+        },
+        {
+          "action": "Kiểm tra trạng thái PC-LAB3 sau khi share được kết nối lại và bấm Retry.",
+          "expected": "[CẦN XÁC NHẬN] Kết quả Retry sau khi kết nối lại (spec không nêu)."
+        }
+      ],
+      "expected_result": "Khi mất kết nối lúc chọn Yes, PC-LAB3 không lấy được khóa well 03 và không hiện 'Well 03 is now editable'. [CẦN XÁC NHẬN] Thông báo lỗi và trạng thái banner.",
+      "source_refs": ["§AI01EVAL.14.11-p2", "§AI01EVAL.14.11-p3"]
+    }
+  ],
+  "not_applicable": []
+}

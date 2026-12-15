@@ -1,0 +1,473 @@
+{
+  "req_id": "REQ-AI01EVAL-FBFILE-010",
+  "test_cases": [
+    {
+      "id": "TC-AI01EVAL-FBFILE-010-01",
+      "title": "Sync AI-01 đặt region PN đúng frame theo shot_time và card AI hiển thị number_of_pns",
+      "req_ids": ["REQ-AI01EVAL-FBFILE-010"],
+      "covers": ["BR-AI01EVAL-FBFILE-010-1", "BR-AI01EVAL-FBFILE-010-2", "AC-AI01EVAL-FBFILE-010-1"],
+      "type": "happy",
+      "priority": "high",
+      "technique": "EP (entry khớp time folder), kiểm theo luồng chính",
+      "preconditions": [
+        "Well 01, dish TL3 DISH5, module AI-01, đang ở tab Feedback > AI Annotation.",
+        "Well 01 có file kết quả AI NN-ai01.json (01-ai01.json); chưa Sync trong session.",
+        "Well có frame 10:00 (time folder TL3 '0012000') và frame 10:30 (time folder '0012030')."
+      ],
+      "test_data": [
+        "01-ai01.json: results.number_of_pns = 3.",
+        "results.pn_results có 1 entry shot_time = '0012000' chứa 1 region PN (polygon).",
+        "Không có entry nào cho shot_time '0012030'."
+      ],
+      "steps": [
+        {
+          "action": "Quan sát card AI-01 trước khi Sync.",
+          "expected": "Card AI hiển thị None."
+        },
+        {
+          "action": "Bấm Sync AI Data, xác nhận trong hộp xác nhận.",
+          "expected": "Sync hoàn tất; nội dung hộp xác nhận: [CẦN XÁC NHẬN] (Q-004, spec không nêu nguyên văn)."
+        },
+        {
+          "action": "Chuyển sang frame 10:00 (time folder '0012000').",
+          "expected": "Frame 10:00 có đúng 1 region PN, nguồn Auto."
+        },
+        {
+          "action": "Chuyển sang frame 10:30 (time folder '0012030') và quay lại card AI-01.",
+          "expected": "Frame 10:30 không có region PN nào từ file; card AI-01 hiển thị 3."
+        }
+      ],
+      "expected_result": "Sau Sync, region PN (Auto) nằm đúng frame có shot_time '0012000'; card AI-01 hiển thị 3 = number_of_pns.",
+      "source_refs": ["§AI01EVAL.14.4-p1", "§AI01EVAL.3.8-p7"]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-010-02",
+      "title": "Sync AI-02 đặt card AI bằng has_micro_pn = true",
+      "req_ids": ["REQ-AI01EVAL-FBFILE-010"],
+      "covers": ["AC-AI01EVAL-FBFILE-010-2", "BR-AI01EVAL-FBFILE-010-1"],
+      "type": "happy",
+      "priority": "high",
+      "technique": "EP (lớp has_micro_pn = true)",
+      "preconditions": [
+        "Well 01, dish TL3 DISH5, module AI-02, đang ở tab Feedback > AI Annotation.",
+        "Well 01 có file kết quả AI NN-ai02.json (01-ai02.json); chưa Sync trong session."
+      ],
+      "test_data": [
+        "01-ai02.json: results.has_micro_pn = true."
+      ],
+      "steps": [
+        {
+          "action": "Quan sát card AI-02 trước khi Sync.",
+          "expected": "Card AI hiển thị None."
+        },
+        {
+          "action": "Bấm Sync AI Data, xác nhận trong hộp xác nhận.",
+          "expected": "Sync hoàn tất."
+        },
+        {
+          "action": "Quan sát card AI-02.",
+          "expected": "Card AI hiển thị 'True', màu xanh #2E9E4F."
+        }
+      ],
+      "expected_result": "Card AI-02 hiển thị 'True' (xanh #2E9E4F), đúng với has_micro_pn = true.",
+      "source_refs": ["§AI01EVAL.14.4-p1", "§AI01EVAL.3.8-p5", "§AI01EVAL.3.8-p7"]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-010-03",
+      "title": "Sync AI-02 đặt card AI bằng has_micro_pn = false",
+      "req_ids": ["REQ-AI01EVAL-FBFILE-010"],
+      "covers": ["AC-AI01EVAL-FBFILE-010-2"],
+      "type": "happy",
+      "priority": "medium",
+      "technique": "EP (lớp has_micro_pn = false)",
+      "preconditions": [
+        "Well 02, dish TL3 DISH5, module AI-02, đang ở tab Feedback > AI Annotation.",
+        "Well 02 có file kết quả AI NN-ai02.json (02-ai02.json); chưa Sync trong session."
+      ],
+      "test_data": [
+        "02-ai02.json: results.has_micro_pn = false."
+      ],
+      "steps": [
+        {
+          "action": "Bấm Sync AI Data, xác nhận trong hộp xác nhận.",
+          "expected": "Sync hoàn tất."
+        },
+        {
+          "action": "Quan sát card AI-02.",
+          "expected": "Card AI hiển thị 'False', màu đỏ #C62828."
+        }
+      ],
+      "expected_result": "Card AI-02 hiển thị 'False' (đỏ #C62828), đúng với has_micro_pn = false.",
+      "source_refs": ["§AI01EVAL.14.4-p1", "§AI01EVAL.3.8-p5", "§AI01EVAL.3.8-p7"]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-010-04",
+      "title": "Sync TL3 khớp entry với frame theo shot_time, không theo trường time",
+      "req_ids": ["REQ-AI01EVAL-FBFILE-010"],
+      "covers": ["BR-AI01EVAL-FBFILE-010-2", "BR-AI01EVAL-FBFILE-010-3", "AC-AI01EVAL-FBFILE-010-3"],
+      "type": "happy",
+      "priority": "high",
+      "technique": "EP (dish TL3), kiểm quy tắc khớp theo shot_time",
+      "preconditions": [
+        "Well 01, dish TL3 DISH5 có StartTime, module AI-01, đang ở tab Feedback > AI Annotation.",
+        "Well có frame với time folder TL3 '0012000' và '0012030' (7 chữ số)."
+      ],
+      "test_data": [
+        "01-ai01.json: results.number_of_pns = 1.",
+        "Một entry có shot_time = '0012030' và time = '0000030' (đếm từ StartTime, không dùng để khớp), chứa 1 region PN."
+      ],
+      "steps": [
+        {
+          "action": "Bấm Sync AI Data, xác nhận trong hộp xác nhận.",
+          "expected": "Sync hoàn tất."
+        },
+        {
+          "action": "Chuyển sang frame '0012030'.",
+          "expected": "Region PN của entry hiển thị ở frame '0012030'."
+        },
+        {
+          "action": "Chuyển sang frame '0012000'.",
+          "expected": "Không có region PN từ entry này."
+        },
+        {
+          "action": "Quan sát card AI-01.",
+          "expected": "Card AI hiển thị 1."
+        }
+      ],
+      "expected_result": "Entry được khớp với frame '0012030' qua shot_time dù time = '0000030'; card AI-01 hiển thị 1.",
+      "source_refs": ["§AI01EVAL.14.4-p1", "§AI01EVAL.3.8-p7"]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-010-05",
+      "title": "Sync TL4 khớp entry với frame có time folder 14 chữ số",
+      "req_ids": ["REQ-AI01EVAL-FBFILE-010"],
+      "covers": ["BR-AI01EVAL-FBFILE-010-2", "BR-AI01EVAL-FBFILE-010-3", "AC-AI01EVAL-FBFILE-010-3"],
+      "type": "happy",
+      "priority": "high",
+      "technique": "EP (dish TL4)",
+      "preconditions": [
+        "Well 01, dish TL4 (DISH3), module AI-01, đang ở tab Feedback > AI Annotation.",
+        "Well có frame với time folder TL4 '20191203143300' (14 chữ số)."
+      ],
+      "test_data": [
+        "01-ai01.json: results.number_of_pns = 1.",
+        "Một entry có shot_time = '20191203143300' chứa 1 region PN."
+      ],
+      "steps": [
+        {
+          "action": "Bấm Sync AI Data, xác nhận trong hộp xác nhận.",
+          "expected": "Sync hoàn tất."
+        },
+        {
+          "action": "Chuyển sang frame '20191203143300'.",
+          "expected": "Frame có đúng 1 region PN, nguồn Auto."
+        },
+        {
+          "action": "Quan sát card AI-01.",
+          "expected": "Card AI hiển thị 1."
+        }
+      ],
+      "expected_result": "Trên dish TL4, region PN nằm đúng frame có time folder '20191203143300'; card AI-01 hiển thị 1.",
+      "source_refs": ["§AI01EVAL.14.4-p1", "§AI01EVAL.3.8-p7"]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-010-06",
+      "title": "Sync giữ kết quả thô, không làm mượt giữa các frame",
+      "req_ids": ["REQ-AI01EVAL-FBFILE-010"],
+      "covers": ["BR-AI01EVAL-FBFILE-010-1", "AC-AI01EVAL-FBFILE-010-4"],
+      "type": "happy",
+      "priority": "high",
+      "technique": "error guessing (kiểm lọc/nội suy không được áp dụng)",
+      "preconditions": [
+        "Well 01, dish TL3 DISH5, module AI-01, đang ở tab Feedback > AI Annotation.",
+        "Frame '0012000', '0012030' và '0012060' có time folder TL3 tương ứng."
+      ],
+      "test_data": [
+        "01-ai01.json: results.pn_results có entry shot_time '0012000' (1 region PN) và '0012060' (1 region PN).",
+        "Không có entry cho shot_time '0012030'."
+      ],
+      "steps": [
+        {
+          "action": "Bấm Sync AI Data, xác nhận trong hộp xác nhận.",
+          "expected": "Sync hoàn tất."
+        },
+        {
+          "action": "Chuyển sang frame '0012000', rồi '0012030', rồi '0012060'.",
+          "expected": "Frame '0012000' và '0012060' mỗi frame có đúng 1 region PN; frame '0012030' không có region PN."
+        }
+      ],
+      "expected_result": "Frame '0012030' không có region PN: kết quả không được nội suy hay làm mượt từ hai frame lân cận.",
+      "source_refs": ["§AI01EVAL.14.4-p1"]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-010-07",
+      "title": "Sync entry có shot_time không khớp time folder nào",
+      "req_ids": ["REQ-AI01EVAL-FBFILE-010"],
+      "covers": ["BR-AI01EVAL-FBFILE-010-2"],
+      "type": "negative",
+      "priority": "medium",
+      "technique": "error guessing (dữ liệu không khớp frame)",
+      "preconditions": [
+        "Well 01, dish TL3 DISH5, module AI-01; well có time folder '0012000' và '0012030'."
+      ],
+      "test_data": [
+        "01-ai01.json: entry có shot_time = '0013500' (không có time folder tương ứng), chứa 1 region PN."
+      ],
+      "steps": [
+        {
+          "action": "Bấm Sync AI Data, xác nhận trong hộp xác nhận.",
+          "expected": "[CẦN XÁC NHẬN] Thông báo hoặc cảnh báo khi entry không khớp time folder (spec chưa nêu)."
+        },
+        {
+          "action": "Chuyển qua frame '0012000' và '0012030'.",
+          "expected": "Không có region PN nào gán cho entry '0013500' ở hai frame này."
+        }
+      ],
+      "expected_result": "[CẦN XÁC NHẬN] Cách xử lý entry không khớp time folder (bỏ qua, cảnh báo hay báo lỗi và nội dung thông báo) chưa được spec nêu; entry không được gán vào frame '0012000' hoặc '0012030'.",
+      "source_refs": ["§AI01EVAL.14.4-p1"]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-010-08",
+      "title": "Sync khi well chưa có file kết quả AI",
+      "req_ids": ["REQ-AI01EVAL-FBFILE-010", "REQ-AI01EVAL-EVAL-006"],
+      "covers": ["AC-AI01EVAL-EVAL-006-1"],
+      "type": "negative",
+      "priority": "medium",
+      "technique": "EP (thiếu dữ liệu bắt buộc: file NN-ai01.json)",
+      "preconditions": [
+        "Well 02, dish TL3 DISH5, module AI-01, đang ở tab Feedback > AI Annotation.",
+        "Well 02 không có file 02-ai01.json."
+      ],
+      "test_data": [
+        "Thư mục dish không có file 02-ai01.json."
+      ],
+      "steps": [
+        {
+          "action": "Quan sát card AI-01 trước khi Sync.",
+          "expected": "Card AI hiển thị None."
+        },
+        {
+          "action": "Bấm Sync AI Data.",
+          "expected": "[CẦN XÁC NHẬN] Thông báo khi không có file kết quả AI (nội dung chưa được spec nêu)."
+        },
+        {
+          "action": "Quan sát card AI-01 sau khi Sync.",
+          "expected": "Card AI vẫn hiển thị None, không hiển thị 'PN 2'."
+        }
+      ],
+      "expected_result": "Card AI-01 vẫn hiển thị None; thông báo lỗi: [CẦN XÁC NHẬN] (nội dung chưa được spec nêu).",
+      "source_refs": ["§AI01EVAL.3.8-p6", "§AI01EVAL.3.8-p7"]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-010-09",
+      "title": "Sync khi file kết quả AI không đọc được (JSON hỏng)",
+      "req_ids": ["REQ-AI01EVAL-FBFILE-010"],
+      "covers": [],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "error guessing (file hỏng)",
+      "preconditions": [
+        "Well 01, dish TL3 DISH5, module AI-01, đang ở tab Feedback > AI Annotation.",
+        "Card AI-01 đang hiển thị None (chưa Sync)."
+      ],
+      "test_data": [
+        "01-ai01.json có nội dung JSON không hợp lệ (thiếu dấu đóng '}' cuối file)."
+      ],
+      "steps": [
+        {
+          "action": "Bấm Sync AI Data, xác nhận trong hộp xác nhận.",
+          "expected": "[CẦN XÁC NHẬN] Thông báo lỗi đọc file (nội dung chưa được spec nêu)."
+        },
+        {
+          "action": "Quan sát card AI-01 và frame hiện tại.",
+          "expected": "[CẦN XÁC NHẬN] Trạng thái card AI và region sau khi đọc file lỗi (spec không nêu)."
+        }
+      ],
+      "expected_result": "[CẦN XÁC NHẬN] Nội dung thông báo và trạng thái card AI-01 / region khi file kết quả AI không đọc được.",
+      "source_refs": ["§AI01EVAL.14.4-p1"]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-010-10",
+      "title": "Sync bị gián đoạn khi mất kết nối network share",
+      "req_ids": ["REQ-AI01EVAL-FBFILE-010"],
+      "covers": [],
+      "type": "exception",
+      "priority": "high",
+      "technique": "error guessing (mất kết nối giữa lúc đọc file)",
+      "preconditions": [
+        "Well 01, dish TL3 DISH5 nằm trên network share, module AI-01, đang ở tab Feedback > AI Annotation.",
+        "Well 01 có file 01-ai01.json hợp lệ."
+      ],
+      "test_data": [
+        "01-ai01.json hợp lệ như TC-AI01EVAL-FBFILE-010-01; network share bị ngắt khi đang đọc file."
+      ],
+      "steps": [
+        {
+          "action": "Bấm Sync AI Data, xác nhận trong hộp xác nhận.",
+          "expected": "Sync bắt đầu."
+        },
+        {
+          "action": "Ngắt network share chứa dish trong lúc đang đọc 01-ai01.json.",
+          "expected": "[CẦN XÁC NHẬN] Thông báo lỗi mất kết nối (nội dung chưa được spec nêu)."
+        },
+        {
+          "action": "Quan sát card AI-01 và các frame của well 01.",
+          "expected": "[CẦN XÁC NHẬN] Trạng thái card AI và region sau khi Sync bị gián đoạn (spec không nêu)."
+        }
+      ],
+      "expected_result": "[CẦN XÁC NHẬN] Thông báo và trạng thái card AI-01 / region khi Sync bị gián đoạn do mất kết nối.",
+      "source_refs": ["§AI01EVAL.14.11-p2"]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-010-11",
+      "title": "Annotator PC giữ khóa well được phép Sync AI Data",
+      "req_ids": ["REQ-AI01EVAL-FBFILE-010"],
+      "covers": [],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "phân quyền: vai trò được phép (Annotator PC giữ khóa - editor)",
+      "preconditions": [
+        "PC-LAB1 (user astec) giữ khóa well 01: well 01 được chọn trong tab AI Annotation, khóa còn hiệu lực.",
+        "Well 01 có file 01-ai01.json hợp lệ như TC-AI01EVAL-FBFILE-010-01."
+      ],
+      "test_data": [
+        "01-ai01.json: results.number_of_pns = 3."
+      ],
+      "steps": [
+        {
+          "action": "Bấm Sync AI Data, xác nhận trong hộp xác nhận.",
+          "expected": "Sync được thực hiện, không có thông báo từ chối."
+        },
+        {
+          "action": "Quan sát card AI-01.",
+          "expected": "Card AI hiển thị 3."
+        }
+      ],
+      "expected_result": "PC giữ khóa thực hiện Sync AI Data thành công; không có toast từ chối; card AI-01 hiển thị 3.",
+      "source_refs": ["§AI01EVAL.14.11-p2"]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-010-12",
+      "title": "Annotator PC chỉ xem bị chặn Sync AI Data",
+      "req_ids": ["REQ-AI01EVAL-FBFILE-010"],
+      "covers": [],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "phân quyền: vai trò bị cấm (Annotator PC chỉ xem - view only)",
+      "preconditions": [
+        "PC-LAB2 (user astec) đang giữ khóa well 01 từ 10:15 và còn hiệu lực.",
+        "PC hiện tại ở trạng thái view only với well 01, module AI-01."
+      ],
+      "test_data": [
+        "Well 01 có file 01-ai01.json hợp lệ với number_of_pns = 3."
+      ],
+      "steps": [
+        {
+          "action": "Quan sát nút Sync AI Data.",
+          "expected": "Nút Sync AI Data bị làm mờ (dimmed)."
+        },
+        {
+          "action": "Bấm Sync AI Data.",
+          "expected": "Toast từ chối: 'Well 01 is being edited on PC-LAB2 (user astec) since 10:15 – view only'; không mở hộp xác nhận Sync."
+        },
+        {
+          "action": "Quan sát card AI-01 và các region của frame hiện tại.",
+          "expected": "Card AI-01 không đổi; không có region PN nào từ file được thêm."
+        }
+      ],
+      "expected_result": "Sync AI Data bị chặn trên PC chỉ xem với toast nêu PC đang giữ khóa; card AI-01 và region không thay đổi.",
+      "source_refs": ["§AI01EVAL.14.11-p2", "§AI01EVAL.14.11-p3"]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-010-13",
+      "title": "Sync TL4 đặt region theo giả định toạ độ gốc pixel 2048 không offset",
+      "req_ids": ["REQ-AI01EVAL-FBFILE-010"],
+      "covers": ["BR-AI01EVAL-FBFILE-010-4"],
+      "type": "happy",
+      "priority": "medium",
+      "technique": "kiểm giả định chưa xác nhận (BR-4)",
+      "preconditions": [
+        "Well 01, dish TL4 (DISH3), module AI-01, đang ở tab Feedback > AI Annotation.",
+        "Frame có time folder TL4 '20191203143300'."
+      ],
+      "test_data": [
+        "01-ai01.json: entry shot_time = '20191203143300' chứa 1 region PN polygon có các đỉnh quanh điểm (1024, 1024) trong hệ pixel gốc 2048 × 2048."
+      ],
+      "steps": [
+        {
+          "action": "Bấm Sync AI Data, xác nhận trong hộp xác nhận.",
+          "expected": "Sync hoàn tất."
+        },
+        {
+          "action": "Chuyển sang frame '20191203143300' và quan sát vị trí region PN.",
+          "expected": "[CẦN XÁC NHẬN] Region đặt quanh tâm ảnh 2048 × 2048 theo giả định gốc pixel 2048, không offset (Q-AI01EVAL-007 chưa xác nhận)."
+        }
+      ],
+      "expected_result": "[CẦN XÁC NHẬN] Vị trí region TL4 theo giả định gốc pixel 2048, không offset; chưa xác nhận với đội AI nên không coi là chuẩn.",
+      "source_refs": ["§AI01EVAL.14.4-p1"]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-010-14",
+      "title": "Sync file kết quả của module ngoài AI-01 / AI-02",
+      "req_ids": ["REQ-AI01EVAL-FBFILE-010"],
+      "covers": ["BR-AI01EVAL-FBFILE-010-4"],
+      "type": "negative",
+      "priority": "low",
+      "technique": "error guessing (định dạng module khác chưa xác nhận)",
+      "preconditions": [
+        "Well 01, dish TL3 DISH5, module AI-05, đang ở tab Feedback.",
+        "Well 01 có file kết quả 01-ai05.json."
+      ],
+      "test_data": [
+        "01-ai05.json: định dạng chưa được xác nhận với đội AI."
+      ],
+      "steps": [
+        {
+          "action": "Bấm Sync AI Data nếu nút đang hiển thị, xác nhận trong hộp xác nhận.",
+          "expected": "[CẦN XÁC NHẬN] Hành vi Sync với file của module ngoài AI-01 / AI-02 (spec chưa xác nhận định dạng, Q-AI01EVAL-007)."
+        }
+      ],
+      "expected_result": "[CẦN XÁC NHẬN] Hành vi Sync AI Data với file 01-ai05.json; không tự suy ra định dạng cho module khác.",
+      "source_refs": ["§AI01EVAL.14.4-p1"]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-010-15",
+      "title": "Sync không ghi đè giá trị annotator đã đặt",
+      "req_ids": ["REQ-AI01EVAL-FBFILE-010", "REQ-AI01EVAL-EVAL-006"],
+      "covers": ["AC-AI01EVAL-EVAL-006-2", "BR-AI01EVAL-EVAL-006-2"],
+      "type": "happy",
+      "priority": "high",
+      "technique": "decision table (annotator đã đặt × Sync)",
+      "preconditions": [
+        "Well 01, dish TL3 DISH5, module AI-01, đang ở tab Feedback > AI Annotation.",
+        "Card AI-01 đang None; chưa Sync."
+      ],
+      "test_data": [
+        "Giá trị annotator đặt bằng Set PN = 3.",
+        "01-ai01.json: results.number_of_pns = 1."
+      ],
+      "steps": [
+        {
+          "action": "Trong dropdown 'Set PN', chọn 3.",
+          "expected": "Card Annotator hiển thị 3."
+        },
+        {
+          "action": "Bấm Sync AI Data, xác nhận trong hộp xác nhận.",
+          "expected": "Sync hoàn tất."
+        },
+        {
+          "action": "Quan sát card AI-01 và card Annotator.",
+          "expected": "Card AI-01 hiển thị 1; card Annotator vẫn hiển thị 3."
+        }
+      ],
+      "expected_result": "Sau Sync, card AI-01 hiển thị 1 = number_of_pns; giá trị annotator 3 được giữ nguyên, không bị ghi đè.",
+      "source_refs": ["§AI01EVAL.3.8-p6", "§AI01EVAL.3.8-p7"]
+    }
+  ],
+  "not_applicable": [
+    {
+      "type": "boundary",
+      "reason": "BR-1 đến BR-4 và AC-1 đến AC-4 của REQ-AI01EVAL-FBFILE-010 không nêu giới hạn số, độ dài hay thời gian nào nên không sinh BVA. Các giới hạn liên quan (number_of_pns hiển thị '4' hay '4+', số chữ số time folder, từ 10 ngày trở lên) thuộc REQ-AI01EVAL-EVAL-006 hoặc §14.3 của feedback file, không nằm trong business_rules của requirement này; điểm này được ghi nhận tại Q-AI01EVAL-007."
+    }
+  ]
+}

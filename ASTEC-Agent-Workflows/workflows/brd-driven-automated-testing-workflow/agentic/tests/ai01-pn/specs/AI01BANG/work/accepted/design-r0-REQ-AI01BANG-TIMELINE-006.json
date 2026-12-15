@@ -1,0 +1,421 @@
+{
+  "req_id": "REQ-AI01BANG-TIMELINE-006",
+  "test_cases": [
+    {
+      "id": "TC-AI01BANG-TIMELINE-006-01",
+      "title": "Frame có 1 region trên 1 slice: đúng 1 chấm đặc tại frame đó",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-006"
+      ],
+      "covers": [
+        "BR-AI01BANG-TIMELINE-006-1",
+        "AC-AI01BANG-TIMELINE-006-1"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "EP (lớp: 1 region, 1 slice, hiển thị)",
+      "preconditions": [
+        "Module AI-01 PN được chọn.",
+        "Well 01 chỉ có đúng 1 region trên frame 46:11; các frame khác không có region."
+      ],
+      "test_data": [
+        "Well 01, dish DISH5 (TL3), module AI-01 PN",
+        "Frame 46:11, slice 51/101: 1 region PN (Manual), đang hiển thị",
+        "Các frame khác: không có region"
+      ],
+      "steps": [
+        {
+          "action": "Mở well 01, chọn frame 46:11 (slice 51/101).",
+          "expected": "Frame hiện tại là 46:11, slice 51/101."
+        },
+        {
+          "action": "Nhìn label lane (band 17–29 px) của timeline 0–240 h.",
+          "expected": "Có đúng 1 chấm tại frame 46:11, vị trí x = 8 + 46,18 × (width − 16) / 240 theo công thức §3.1."
+        },
+        {
+          "action": "Đếm toàn bộ chấm trên label lane.",
+          "expected": "Chỉ có 1 chấm; không có chấm ở frame khác."
+        }
+      ],
+      "expected_result": "Label lane có đúng 1 chấm tròn đặc tại 46:11 (x = 8 + 46,18 × (width − 16) / 240); không có chấm nào ở frame khác. Màu chấm xem TC-AI01BANG-TIMELINE-006-05.",
+      "source_refs": [
+        "§AI01BANG.3.1-p3",
+        "§AI01BANG.3.1-p4",
+        "§AI01BANG.3.1-p6"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-006-02",
+      "title": "Frame có nhiều region trên nhiều slice: vẫn đúng 1 chấm",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-006"
+      ],
+      "covers": [
+        "BR-AI01BANG-TIMELINE-006-2",
+        "BR-AI01BANG-TIMELINE-006-3",
+        "AC-AI01BANG-TIMELINE-006-2"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "EP (lớp: nhiều region trên nhiều slice của cùng frame)",
+      "preconditions": [
+        "Module AI-01 PN được chọn, slice view bật.",
+        "Well 01 có region PN chỉ trên frame 46:11."
+      ],
+      "test_data": [
+        "Frame 46:11, slice 51/101: 2 region PN (Auto hoặc Manual), hiển thị",
+        "Frame 46:11, slice 60/101: 1 region PN, hiển thị",
+        "Các frame khác: không có region"
+      ],
+      "steps": [
+        {
+          "action": "Mở frame 46:11 ở slice 51/101, nhìn label lane.",
+          "expected": "Có đúng 1 chấm tại 46:11, không có 2 hoặc 3 chấm chồng/cạnh nhau."
+        },
+        {
+          "action": "Đổi slice sang 60/101 (giữ frame 46:11), nhìn label lane.",
+          "expected": "Vẫn đúng 1 chấm tại 46:11; chấm không đổi số lượng khi đổi slice."
+        },
+        {
+          "action": "Đếm toàn bộ chấm trên label lane của timeline.",
+          "expected": "Chỉ có 1 chấm trên toàn timeline."
+        }
+      ],
+      "expected_result": "Frame 46:11 có 3 region trên 2 slice nhưng chỉ hiển thị đúng 1 chấm tròn đặc; không có chấm khác trên timeline.",
+      "source_refs": [
+        "§AI01BANG.3.1-p4",
+        "§AI01BANG.3.1-p6"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-006-03",
+      "title": "Tooltip chấm có nhiều region hiển thị thời gian, số thứ tự frame và số lượng",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-006"
+      ],
+      "covers": [
+        "BR-AI01BANG-TIMELINE-006-3",
+        "AC-AI01BANG-TIMELINE-006-2"
+      ],
+      "type": "authorization",
+      "priority": "medium",
+      "technique": "Phân quyền (vai trò được phép: Người dùng annotator hover timeline để xem tooltip)",
+      "preconditions": [
+        "Module AI-01 PN được chọn, người dùng đăng nhập với vai trò Người dùng (annotator).",
+        "Frame 46:11 có 3 region PN, chấm đã hiển thị."
+      ],
+      "test_data": [
+        "Well 01, dish DISH5 (TL3), module AI-01 PN",
+        "Frame 46:11: 3 region PN (trên 2 slice: 51/101 và 60/101)"
+      ],
+      "steps": [
+        {
+          "action": "Hover con trỏ lên chấm tại frame 46:11 (không kéo).",
+          "expected": "Tooltip hiển thị, có thời gian 46:11 và số thứ tự frame dạng 'Frame n/N'."
+        },
+        {
+          "action": "Đọc phần mark trong tooltip.",
+          "expected": "Có nhãn PN và số lượng 3. [CẦN XÁC NHẬN] định dạng hiển thị nhãn × số lượng cho AI-01 (spec chỉ nêu tooltip có số lượng, không có ví dụ cho AI-01)."
+        }
+      ],
+      "expected_result": "Tooltip hiển thị '46:11 · Frame n/N' và mark PN với số lượng 3; định dạng cụ thể của phần nhãn × số lượng: [CẦN XÁC NHẬN].",
+      "source_refs": [
+        "§AI01BANG.3.1-p3",
+        "§AI01BANG.3.1-p4"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-006-04",
+      "title": "Frame không có record không hiển thị chấm, kể cả khi frame liền kề có region",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-006"
+      ],
+      "covers": [
+        "BR-AI01BANG-TIMELINE-006-4",
+        "AC-AI01BANG-TIMELINE-006-3"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "EP (lớp: frame không có record)",
+      "preconditions": [
+        "Module AI-01 PN được chọn.",
+        "Frame 46:11 có 1 region PN; frame 12:00 không có record nào."
+      ],
+      "test_data": [
+        "Well 01, dish DISH5 (TL3), module AI-01 PN",
+        "Frame 12:00: không có record",
+        "Frame 46:11, slice 51/101: 1 region PN"
+      ],
+      "steps": [
+        {
+          "action": "Chuyển sang frame 12:00 bằng slider frame.",
+          "expected": "Frame hiện tại là 12:00; slice không đổi."
+        },
+        {
+          "action": "Nhìn label lane tại vị trí frame 12:00.",
+          "expected": "Không có chấm nào tại 12:00."
+        },
+        {
+          "action": "Nhìn label lane tại vị trí frame 46:11.",
+          "expected": "Chấm tại 46:11 vẫn hiển thị."
+        }
+      ],
+      "expected_result": "Frame 12:00 không có record nên không có chấm; chấm chỉ xuất hiện tại frame 46:11 có region.",
+      "source_refs": [
+        "§AI01BANG.3.1-p4"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-006-05",
+      "title": "Chấm AI-01 là chấm tròn đặc, màu nhãn PN theo bảng màu chung",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-006"
+      ],
+      "covers": [
+        "BR-AI01BANG-TIMELINE-006-1",
+        "BR-AI01BANG-TIMELINE-006-5"
+      ],
+      "type": "happy",
+      "priority": "medium",
+      "technique": "Kiểm thiết kế (màu theo nhãn, hình dạng chấm)",
+      "preconditions": [
+        "Module AI-01 PN được chọn.",
+        "Frame 46:11 có 1 region PN."
+      ],
+      "test_data": [
+        "Well 01, dish DISH5 (TL3), module AI-01 PN",
+        "Frame 46:11, slice 51/101: 1 region PN"
+      ],
+      "steps": [
+        {
+          "action": "Phóng to nhìn chấm tại frame 46:11 trên label lane.",
+          "expected": "Chấm là hình tròn đặc (được tô kín), không phải vòng rỗng."
+        },
+        {
+          "action": "So màu chấm với màu nhãn PN trong bảng màu chung §3.5.",
+          "expected": "Màu chấm khớp màu nhãn PN trong bảng màu chung. [CẦN XÁC NHẬN] mã màu của nhãn PN: spec này không nêu, nằm ở bảng màu §3.5."
+        },
+        {
+          "action": "Mở module AI-02 (không cần đổi dữ liệu) rồi quay lại AI-01 và so màu chấm.",
+          "expected": "Màu chấm AI-01 là màu nhãn PN, không phải một màu chung cho mọi module. [CẦN XÁC NHẬN] cách kiểm nếu AI-02 dùng cùng màu."
+        }
+      ],
+      "expected_result": "Chấm AI-01 là chấm tròn đặc có màu của nhãn PN theo bảng màu chung §3.5 ([CẦN XÁC NHẬN] mã màu), không dùng một màu chung cho mọi module.",
+      "source_refs": [
+        "§AI01BANG.3.1-p4",
+        "§AI01BANG.3.1-p6"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-006-06",
+      "title": "Biên thời gian: region ở frame đầu và frame cuối của well đều có chấm",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-006"
+      ],
+      "covers": [
+        "BR-AI01BANG-TIMELINE-006-1",
+        "AC-AI01BANG-TIMELINE-006-1"
+      ],
+      "type": "boundary",
+      "priority": "medium",
+      "technique": "BVA (biên: frame đầu 1/N và frame cuối N/N của well)",
+      "preconditions": [
+        "Module AI-01 PN được chọn.",
+        "Well 01 có N frame; frame đầu (1/N) và frame cuối (N/N) đều có đúng 1 region PN; frame giữa không có region."
+      ],
+      "test_data": [
+        "Well 01, dish DISH5 (TL3), module AI-01 PN",
+        "Frame đầu 1/N: 1 region PN, slice 1/101",
+        "Frame cuối N/N: 1 region PN, slice 1/101"
+      ],
+      "steps": [
+        {
+          "action": "Mở frame đầu 1/N, nhìn label lane.",
+          "expected": "Có đúng 1 chấm tại frame đầu, vị trí x theo công thức §3.1 với số giờ của frame đầu."
+        },
+        {
+          "action": "Chuyển sang frame cuối N/N, nhìn label lane.",
+          "expected": "Có đúng 1 chấm tại frame cuối, vị trí x theo công thức §3.1 với số giờ của frame cuối; chấm ở frame đầu vẫn còn."
+        }
+      ],
+      "expected_result": "Chấm hiển thị đúng ở frame đầu và frame cuối của well (mỗi frame đúng 1 chấm), không bị lệch ra ngoài vùng hợp lệ.",
+      "source_refs": [
+        "§AI01BANG.3.1-p3",
+        "§AI01BANG.3.1-p4"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-006-07",
+      "title": "Biên slice: region chỉ ở slice đầu (1/101) hoặc slice cuối (101/101) vẫn có chấm",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-006"
+      ],
+      "covers": [
+        "BR-AI01BANG-TIMELINE-006-2"
+      ],
+      "type": "boundary",
+      "priority": "medium",
+      "technique": "BVA (biên: slice index min 1 và max 101 của frame)",
+      "preconditions": [
+        "Module AI-01 PN được chọn, slice view bật.",
+        "Frame 46:11 chỉ có region trên slice 1/101; frame 47:00 chỉ có region trên slice 101/101 (frame 47:00 có trong well 01)."
+      ],
+      "test_data": [
+        "Frame 46:11: 1 region PN trên slice 1/101, các slice khác không có region",
+        "Frame 47:00: 1 region PN trên slice 101/101, các slice khác không có region"
+      ],
+      "steps": [
+        {
+          "action": "Mở frame 46:11 ở slice 1/101, nhìn label lane.",
+          "expected": "Có đúng 1 chấm tại 46:11 dù region chỉ nằm trên slice 1/101."
+        },
+        {
+          "action": "Mở frame 47:00 ở slice 101/101, nhìn label lane.",
+          "expected": "Có đúng 1 chấm tại 47:00 dù region chỉ nằm trên slice 101/101."
+        }
+      ],
+      "expected_result": "Chấm hiển thị tại frame có region trên slice đầu (1/101) và slice cuối (101/101), vì mark tính trên mọi slice của frame.",
+      "source_refs": [
+        "§AI01BANG.3.1-p4"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-006-08",
+      "title": "Frame mà mọi record đều ẩn không có chấm",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-006"
+      ],
+      "covers": [
+        "BR-AI01BANG-TIMELINE-006-1"
+      ],
+      "type": "negative",
+      "priority": "high",
+      "technique": "Error guessing (đầu vào: record đang ẩn Hide)",
+      "preconditions": [
+        "Module AI-01 PN được chọn.",
+        "Frame 46:11 có 2 region PN, chấm đang hiển thị."
+      ],
+      "test_data": [
+        "Frame 46:11, slice 51/101: region A và region B (PN)",
+        "Trạng thái: cả A và B đều bị ẩn (icon mắt)"
+      ],
+      "steps": [
+        {
+          "action": "Bấm icon mắt của region A và region B để ẩn cả hai, nhìn label lane tại 46:11.",
+          "expected": "Không có chấm tại 46:11; frame không hiển thị gì trên label lane."
+        },
+        {
+          "action": "Bấm icon mắt của region A để hiện lại, nhìn label lane tại 46:11.",
+          "expected": "Chấm xuất hiện lại tại 46:11 vì còn 1 region hiển thị."
+        }
+      ],
+      "expected_result": "Frame có record nhưng toàn bộ record đang ẩn thì không có chấm (record ẩn không được đánh dấu); khi hiện lại một record, chấm quay lại.",
+      "source_refs": [
+        "§AI01BANG.3.1-p4"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-006-09",
+      "title": "Biên số region hiển thị: 2 region, ẩn dần đến 0 thì chấm mất đúng lúc",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-006"
+      ],
+      "covers": [
+        "BR-AI01BANG-TIMELINE-006-1"
+      ],
+      "type": "boundary",
+      "priority": "medium",
+      "technique": "BVA (biên: số region hiển thị 2 → 1 → 0)",
+      "preconditions": [
+        "Module AI-01 PN được chọn.",
+        "Frame 46:11 có 2 region PN đang hiển thị."
+      ],
+      "test_data": [
+        "Frame 46:11, slice 51/101: region A và region B (PN), cả hai hiển thị"
+      ],
+      "steps": [
+        {
+          "action": "Ẩn region A (icon mắt), nhìn label lane tại 46:11.",
+          "expected": "Vẫn đúng 1 chấm tại 46:11 (còn region B hiển thị)."
+        },
+        {
+          "action": "Ẩn tiếp region B, nhìn label lane tại 46:11.",
+          "expected": "Chấm tại 46:11 biến mất (0 region hiển thị)."
+        }
+      ],
+      "expected_result": "Với 2 region hiển thị chấm vẫn có; khi số region hiển thị về 0 thì chấm biến mất.",
+      "source_refs": [
+        "§AI01BANG.3.1-p4"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-006-10",
+      "title": "Đang kéo marker: chấm của frame có region vẫn hiển thị dưới marker",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-006"
+      ],
+      "covers": [
+        "BR-AI01BANG-TIMELINE-006-1"
+      ],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "Trạng thái không hợp lệ/đang tương tác (kéo marker giữa chừng)",
+      "preconditions": [
+        "Module AI-01 PN được chọn.",
+        "Frame 46:11 có 1 region PN; các frame khác không có region."
+      ],
+      "test_data": [
+        "Well 01, module AI-01 PN",
+        "Frame 46:11: 1 region PN; frame 47:00 không có region"
+      ],
+      "steps": [
+        {
+          "action": "Nhấn giữ marker hiện tại (đường dọc #333) tại 46:11 và kéo sang phải, dừng tại 47:00 mà chưa thả chuột.",
+          "expected": "Marker theo con trỏ; chấm của 46:11 vẫn hiển thị (không bị marker làm mất)."
+        },
+        {
+          "action": "Thả chuột tại 47:00.",
+          "expected": "Kết thúc kéo; chấm tại 46:11 vẫn còn; không xuất hiện chấm mới tại 47:00 vì frame đó không có region."
+        }
+      ],
+      "expected_result": "Trong lúc kéo marker và sau khi thả, chấm của frame có region vẫn hiển thị; frame không có region không có chấm.",
+      "source_refs": [
+        "§AI01BANG.3.1-p4"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-006-11",
+      "title": "Annotator bị chặn: click vùng mờ trước frame đầu / sau frame cuối bị bỏ qua, chấm không đổi",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-006"
+      ],
+      "covers": [],
+      "type": "authorization",
+      "priority": "medium",
+      "technique": "Phân quyền (hành vi bị cấm: click vùng mờ ngoài phạm vi frame)",
+      "preconditions": [
+        "Module AI-01 PN được chọn, người dùng vai trò Người dùng (annotator).",
+        "Well 01 có frame đầu 1/N và frame cuối N/N; frame đầu có 1 region PN."
+      ],
+      "test_data": [
+        "Well 01, module AI-01 PN",
+        "Vùng mờ trước frame đầu (bên trái frame 1/N) và vùng mờ sau frame cuối (bên phải frame N/N)"
+      ],
+      "steps": [
+        {
+          "action": "Click vào vùng mờ trước frame đầu trên timeline.",
+          "expected": "Click bị bỏ qua: frame hiện tại không đổi, không có chấm mới trên label lane."
+        },
+        {
+          "action": "Click vào vùng mờ sau frame cuối trên timeline.",
+          "expected": "Click bị bỏ qua: frame hiện tại không đổi, chấm hiện có không đổi."
+        }
+      ],
+      "expected_result": "Annotator không thể nhảy vào vùng ngoài phạm vi frame bằng click; click bị bỏ qua và label lane không thay đổi.",
+      "source_refs": [
+        "§AI01BANG.3.1-p4"
+      ]
+    }
+  ],
+  "not_applicable": []
+}

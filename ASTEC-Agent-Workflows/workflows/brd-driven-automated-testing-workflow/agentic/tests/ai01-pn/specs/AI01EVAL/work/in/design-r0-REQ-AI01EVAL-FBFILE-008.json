@@ -1,0 +1,258 @@
+{
+ "task_id": "design-r0-REQ-AI01EVAL-FBFILE-008",
+ "agent": "testgen:test-designer",
+ "run_dir": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01EVAL",
+ "output": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01EVAL\\work\\out\\design-r0-REQ-AI01EVAL-FBFILE-008.json",
+ "schema": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\schemas\\design_result.json",
+ "read": [
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01EVAL\\context\\shared.md",
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01EVAL\\spec_tagged.md",
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\templates\\testcases\\tc-ai-01-pn.json"
+ ],
+ "spec_id": "AI01EVAL",
+ "context_hash": "7b478112625162f77cb53cecc22039430711d0858131afa94727456533150ed1",
+ "extra_hash": "baa0e07a3481476f8c2221cf8bf24a8fc1ad078adc9768dd8b73ae9075edfc36",
+ "data": {
+  "requirement": {
+   "id": "REQ-AI01EVAL-FBFILE-008",
+   "title": "Reload: file không đọc được hoàn toàn hoặc sai kích thước ảnh",
+   "type": "functional",
+   "module": "FBFILE",
+   "description": "File lỗi (parse error, nội dung không hợp lệ, `time`/`shot_time` không khớp frame) không được load, autosave tắt cho dish + well + module đó trong session và hiện thông báo. File region có `image_size` được quy đổi tọa độ, kích thước lạ thì không load.",
+   "source_refs": [
+    "§AI01EVAL.14.4-p1"
+   ],
+   "actors": [
+    "Annotator"
+   ],
+   "preconditions": [
+    "Có file feedback lỗi hoặc có `image_size` lệch"
+   ],
+   "business_rules": [
+    {
+     "id": "BR-AI01EVAL-FBFILE-008-1",
+     "text": "File không đọc được hoàn toàn (parse error, nội dung không hợp lệ, `time`/`shot_time` không khớp frame nào) → KHÔNG load."
+    },
+    {
+     "id": "BR-AI01EVAL-FBFILE-008-2",
+     "text": "Autosave bị TẮT cho dish + well + module đó trong session để không ghi đè file."
+    },
+    {
+     "id": "BR-AI01EVAL-FBFILE-008-3",
+     "text": "Hiện thông báo `Feedback file not loaded – AI-01: <reason>`."
+    },
+    {
+     "id": "BR-AI01EVAL-FBFILE-008-4",
+     "text": "`image_size` = kích thước gốc → tọa độ nhân hiển thị / gốc."
+    },
+    {
+     "id": "BR-AI01EVAL-FBFILE-008-5",
+     "text": "`image_size` = kích thước hiển thị (file TL4 trước D-129) → giữ nguyên."
+    },
+    {
+     "id": "BR-AI01EVAL-FBFILE-008-6",
+     "text": "`image_size` khác hai trường hợp trên → không load, thông báo `image_size WxH does not match the image (W0xH0)`."
+    }
+   ],
+   "acceptance_criteria": [
+    {
+     "id": "AC-AI01EVAL-FBFILE-008-1",
+     "text": "File JSON hỏng: thông báo `Feedback file not loaded – AI-01: <reason>`, không dữ liệu nào được nạp."
+    },
+    {
+     "id": "AC-AI01EVAL-FBFILE-008-2",
+     "text": "Sau khi load lỗi, sửa dữ liệu trong session: file lỗi không bị ghi đè (autosave tắt)."
+    },
+    {
+     "id": "AC-AI01EVAL-FBFILE-008-3",
+     "text": "`time`/`shot_time` không khớp frame nào: file không load, có thông báo."
+    },
+    {
+     "id": "AC-AI01EVAL-FBFILE-008-4",
+     "text": "`image_size` = ảnh gốc: tọa độ quy đổi đúng sang pixel hiển thị."
+    },
+    {
+     "id": "AC-AI01EVAL-FBFILE-008-5",
+     "text": "`image_size` = kích thước hiển thị (TL4 cũ): tọa độ giữ nguyên."
+    },
+    {
+     "id": "AC-AI01EVAL-FBFILE-008-6",
+     "text": "`image_size` khác: không load, thông báo `image_size WxH does not match the image (W0xH0)`."
+    }
+   ],
+   "related_req_ids": [
+    "REQ-AI01EVAL-FBFILE-007"
+   ],
+   "ambiguities": [
+    "Autosave tắt 'for the session' — spec không nêu cách bật lại ngoài việc khởi động lại phiên."
+   ]
+  },
+  "related_requirements": [
+   {
+    "id": "REQ-AI01EVAL-FBFILE-007",
+    "title": "Reload: đọc file feedback khi mở dish + well",
+    "type": "functional",
+    "module": "FBFILE",
+    "description": "Khi mở dish + well, file feedback của từng module được đọc nếu dish + well + module chưa có dữ liệu trong session (dữ liệu session thắng). Đọc không tạo bước undo và không kích hoạt ghi. Region/event/mark được khôi phục theo quy tắc nguồn, hiển thị, slice.",
+    "source_refs": [
+     "§AI01EVAL.14.4-p1"
+    ],
+    "actors": [
+     "Annotator"
+    ],
+    "preconditions": [
+     "Có file feedback của dish + well + module"
+    ],
+    "business_rules": [
+     {
+      "id": "BR-AI01EVAL-FBFILE-007-1",
+      "text": "Chỉ đọc file nếu dish + well + module chưa có dữ liệu trong session (session thắng)."
+     },
+     {
+      "id": "BR-AI01EVAL-FBFILE-007-2",
+      "text": "Đọc không tạo bước undo và không kích hoạt ghi."
+     },
+     {
+      "id": "BR-AI01EVAL-FBFILE-007-3",
+      "text": "Region quay lại với Source của file (`source`; thiếu thì `Manual`); event là `Manual`; tất cả hiển thị (visible); không có `ai_original`."
+     },
+     {
+      "id": "BR-AI01EVAL-FBFILE-007-4",
+      "text": "Slice lấy từ `slice`; entry không có `slice` được đặt vào slice mặc định của frame (slice viewer hiển thị khi mở frame)."
+     },
+     {
+      "id": "BR-AI01EVAL-FBFILE-007-5",
+      "text": "`slice` ngoài các slice của frame, hoặc không biết số slice của frame: file KHÔNG được load."
+     },
+     {
+      "id": "BR-AI01EVAL-FBFILE-007-6",
+      "text": "`time` / `shot_time` được khớp với frame của well bằng cách tính lại theo §14.3."
+     },
+     {
+      "id": "BR-AI01EVAL-FBFILE-007-7",
+      "text": "AI-07: mỗi entry → một stage mark `Manual` trên frame của `start_time`."
+     },
+     {
+      "id": "BR-AI01EVAL-FBFILE-007-8",
+      "text": "AI-03/04: mỗi range → một event với label của pattern (`dc1` → `DC1` ...); `\"none\"` + `[]` → một event `Normal` không có khoảng; `\"dc1\"` + `[]` → một event `DC1` không có khoảng."
+     },
+     {
+      "id": "BR-AI01EVAL-FBFILE-007-9",
+      "text": "AI-01/AI-02: `*_annotator` → giá trị annotator; `*_ai_predicted` → giá trị AI của Evaluation (null/thiếu → None)."
+     },
+     {
+      "id": "BR-AI01EVAL-FBFILE-007-10",
+      "text": "File không có `*_annotator` (ví dụ ghi bởi tool khác): giá trị cuối của file được lấy làm giá trị annotator."
+     },
+     {
+      "id": "BR-AI01EVAL-FBFILE-007-11",
+      "text": "File region (AI-01/02/05/09, AI-06) chỉ đọc khi ảnh của well đã hiển thị (đã biết kích thước hiển thị và gốc)."
+     }
+    ],
+    "acceptance_criteria": [
+     {
+      "id": "AC-AI01EVAL-FBFILE-007-1",
+      "text": "Mở well có session data: dữ liệu session không bị file ghi đè."
+     },
+     {
+      "id": "AC-AI01EVAL-FBFILE-007-2",
+      "text": "Mở well lần đầu: region từ file hiển thị đủ, mọi region visible, Source theo `source` (thiếu → Manual)."
+     },
+     {
+      "id": "AC-AI01EVAL-FBFILE-007-3",
+      "text": "Sau khi reload, ngăn undo trống và không có lần ghi nào được kích hoạt."
+     },
+     {
+      "id": "AC-AI01EVAL-FBFILE-007-4",
+      "text": "Entry không có `slice`: region nằm ở slice mặc định của frame."
+     },
+     {
+      "id": "AC-AI01EVAL-FBFILE-007-5",
+      "text": "`slice` vượt phạm vi slice của frame: file không được load, hiện thông báo lỗi."
+     },
+     {
+      "id": "AC-AI01EVAL-FBFILE-007-6",
+      "text": "File AI-01 chỉ có `number_of_pns` (không có `*_annotator`): card annotator = giá trị đó."
+     },
+     {
+      "id": "AC-AI01EVAL-FBFILE-007-7",
+      "text": "File AI-07: mỗi entry thành một stage mark Manual ở frame khớp `start_time`."
+     },
+     {
+      "id": "AC-AI01EVAL-FBFILE-007-8",
+      "text": "File AI-03/04 `\"none\"` + `[]`: một event `Normal` không khoảng; `\"dc1\"` + `[]`: một event `DC1` không khoảng."
+     },
+     {
+      "id": "AC-AI01EVAL-FBFILE-007-9",
+      "text": "Chưa hiển thị ảnh của well: file region chưa được đọc, đọc sau khi ảnh hiển thị."
+     }
+    ],
+    "related_req_ids": [
+     "REQ-AI01EVAL-FBFILE-003",
+     "REQ-AI01EVAL-FBFILE-008",
+     "REQ-AI01EVAL-EVAL-009",
+     "REQ-AI01EVAL-REVIEW-006"
+    ],
+    "ambiguities": [
+     "Spec không nêu thông báo lỗi riêng khi `slice` nằm ngoài các slice của frame (chỉ nói 'file not loaded', xem REQ-FBFILE-008).",
+     "Các quy tắc AI-03/04/07 nằm trong mục 14.8 nhưng chi tiết định dạng (§14.6d...) không có trong spec này."
+    ]
+   }
+  ],
+  "role_matrix": [
+   {
+    "role": "Annotator – PC giữ khóa well (editor)",
+    "allowed_actions": [
+     "Khóa/mở khóa frame bằng nút Frame review (AI-01/02/05/09)",
+     "Đặt/xóa giá trị annotator trong panel Evaluation (AI-01/02)",
+     "Vẽ, sửa, thêm/xóa đỉnh, đổi label, Delete, paste, Hide/Show, grade, sửa interval/stage, AI-08/AI-10 Save",
+     "Sync AI Data, Undo/Redo",
+     "Upload Annotation Data (gửi thư mục feedback/)",
+     "Điều hướng well/frame/slice/module, timeline, chọn dòng bảng, zoom/pan, copy"
+    ],
+    "denied_actions": [
+     "Ghi file khi khóa đã bị PC khác chiếm (thay đổi chưa ghi bị bỏ)"
+    ]
+   },
+   {
+    "role": "Annotator – PC chỉ xem (view only)",
+    "allowed_actions": [
+     "Điều hướng well/frame/slice/module, timeline",
+     "Chọn dòng trong bảng, zoom/pan, copy",
+     "Retry lấy khóa nếu khóa trống",
+     "Take over khi khóa held hoặc expired (có xác nhận, mặc định No)"
+    ],
+    "denied_actions": [
+     "Vẽ, sửa, thêm/xóa đỉnh, đổi label, Delete, paste, Hide/Show, grade",
+     "Đặt giá trị Evaluation",
+     "Sửa interval/stage, AI-08/AI-10 Save",
+     "Sync AI Data",
+     "Đổi Frame review (khóa/mở khóa frame)",
+     "Undo/Redo"
+    ]
+   }
+  ],
+  "open_questions": [
+   {
+    "id": "Q-AI01EVAL-001",
+    "question": "Nhiều khối nội dung của spec (mục 3.3 Frame review, phần giới thiệu 3.8, bảng §14.4, các mục 14.7, 14.8, 14.9, 14.10) không có ID đoạn [§...] riêng. Các requirement dựa trên các khối này đang trích ID gần nhất (§AI01EVAL.0-p1, §AI01EVAL.3.8-p1, §AI01EVAL.14.4-p1). Có cần gắn ID cho các khối này để truy vết chính xác không?",
+    "source_refs": [
+     "§AI01EVAL.0-p1",
+     "§AI01EVAL.14.4-p1"
+    ],
+    "impacted_req_ids": [
+     "REQ-AI01EVAL-REVIEW-001",
+     "REQ-AI01EVAL-REVIEW-005",
+     "REQ-AI01EVAL-REVIEW-006",
+     "REQ-AI01EVAL-EVAL-001",
+     "REQ-AI01EVAL-FBFILE-004",
+     "REQ-AI01EVAL-FBFILE-005",
+     "REQ-AI01EVAL-FBFILE-006",
+     "REQ-AI01EVAL-FBFILE-007",
+     "REQ-AI01EVAL-FBFILE-008",
+     "REQ-AI01EVAL-FBFILE-009"
+    ]
+   }
+  ]
+ }
+}

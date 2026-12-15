@@ -1,0 +1,1108 @@
+{
+  "req_id": "REQ-AI01EVAL-FBFILE-001",
+  "test_cases": [
+    {
+      "id": "TC-AI01EVAL-FBFILE-001-01",
+      "title": "AI-01 ghi aiModuleType = AI_01",
+      "req_ids": [
+        "REQ-AI01EVAL-FBFILE-001"
+      ],
+      "covers": [
+        "BR-AI01EVAL-FBFILE-001-1",
+        "AC-AI01EVAL-FBFILE-001-1"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "EP",
+      "preconditions": [
+        "Dish TL4 đã mở, well 01, module AI-01 đang hiển thị.",
+        "Người dùng chưa thay đổi gì trong session cho well 01 AI-01 trước khi thực hiện bước 1."
+      ],
+      "test_data": [
+        "Well 01, module AI-01, 1 region Polygon + label PN.",
+        "File đích: D:\\data astec\\result\\20200414155606\\DISH5\\feedback\\01-ai01-fb.json"
+      ],
+      "steps": [
+        {
+          "action": "Vẽ 1 region Polygon + PN trên well 01 của AI-01, chờ autosave (khoảng 1 giây).",
+          "expected": "File 01-ai01-fb.json được ghi trong thư mục feedback/."
+        },
+        {
+          "action": "Mở file 01-ai01-fb.json bằng trình soạn thảo, đọc trường aiModuleType.",
+          "expected": "aiModuleType = \"AI_01\"."
+        }
+      ],
+      "expected_result": "File 01-ai01-fb.json có aiModuleType = \"AI_01\" (đúng chuỗi, chữ hoa, có gạch dưới).",
+      "source_refs": [
+        "§AI01EVAL.14.4-p1",
+        "§AI01EVAL.14-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-001-02",
+      "title": "AI-02 ghi aiModuleType = AI_02",
+      "req_ids": [
+        "REQ-AI01EVAL-FBFILE-001"
+      ],
+      "covers": [
+        "BR-AI01EVAL-FBFILE-001-1",
+        "AC-AI01EVAL-FBFILE-001-1"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "EP",
+      "preconditions": [
+        "Dish TL4 đã mở, well 01, module AI-02 đang hiển thị.",
+        "Người dùng chưa thay đổi gì trong session cho well 01 AI-02 trước khi thực hiện bước 1."
+      ],
+      "test_data": [
+        "Well 01, module AI-02, 1 region Polygon + label microPN.",
+        "File đích: D:\\data astec\\result\\20200414155606\\DISH5\\feedback\\01-ai02-fb.json"
+      ],
+      "steps": [
+        {
+          "action": "Vẽ 1 region Polygon + microPN trên well 01 của AI-02, chờ autosave.",
+          "expected": "File 01-ai02-fb.json được ghi trong thư mục feedback/."
+        },
+        {
+          "action": "Mở file 01-ai02-fb.json, đọc trường aiModuleType.",
+          "expected": "aiModuleType = \"AI_02\"."
+        }
+      ],
+      "expected_result": "File 01-ai02-fb.json có aiModuleType = \"AI_02\".",
+      "source_refs": [
+        "§AI01EVAL.14.4-p1",
+        "§AI01EVAL.14-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-001-03",
+      "title": "AI-05 ghi aiModuleType = AI_05",
+      "req_ids": [
+        "REQ-AI01EVAL-FBFILE-001"
+      ],
+      "covers": [
+        "BR-AI01EVAL-FBFILE-001-1",
+        "AC-AI01EVAL-FBFILE-001-1"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "EP",
+      "preconditions": [
+        "Dish TL4 đã mở, well 01, module AI-05 đang hiển thị.",
+        "Người dùng chưa thay đổi gì trong session cho well 01 AI-05 trước khi thực hiện bước 1."
+      ],
+      "test_data": [
+        "Well 01, module AI-05, 1 region Polygon + label Cell.",
+        "File đích: D:\\data astec\\result\\20200414155606\\DISH5\\feedback\\01-ai05-fb.json"
+      ],
+      "steps": [
+        {
+          "action": "Vẽ 1 region Polygon + Cell trên well 01 của AI-05, chờ autosave.",
+          "expected": "File 01-ai05-fb.json được ghi trong thư mục feedback/."
+        },
+        {
+          "action": "Mở file 01-ai05-fb.json, đọc trường aiModuleType.",
+          "expected": "aiModuleType = \"AI_05\"."
+        }
+      ],
+      "expected_result": "File 01-ai05-fb.json có aiModuleType = \"AI_05\".",
+      "source_refs": [
+        "§AI01EVAL.14.4-p1",
+        "§AI01EVAL.14-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-001-04",
+      "title": "updatedAt là 14 chữ số YYYYMMDDhhmmss theo giờ local lúc ghi",
+      "req_ids": [
+        "REQ-AI01EVAL-FBFILE-001"
+      ],
+      "covers": [
+        "BR-AI01EVAL-FBFILE-001-2",
+        "AC-AI01EVAL-FBFILE-001-2"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "EP",
+      "preconditions": [
+        "Dish TL4 đã mở, well 01, module AI-01. Đồng hồ máy đang ở múi giờ local đã biết."
+      ],
+      "test_data": [
+        "Ghi lúc 14/12/2026 09:05:07 giờ local của máy (kiểm tra đồng hồ trước khi ghi).",
+        "Kỳ vọng updatedAt: 20261214090507"
+      ],
+      "steps": [
+        {
+          "action": "Ghi nhận giờ local của máy lúc thực hiện thay đổi, ví dụ 09:05:07 ngày 14/12/2026.",
+          "expected": "Đồng hồ máy hiển thị 2026-12-14 09:05:07."
+        },
+        {
+          "action": "Vẽ 1 region Polygon + PN trên well 01 của AI-01, chờ autosave, mở file, đọc updatedAt.",
+          "expected": "updatedAt = \"20261214090507\"."
+        },
+        {
+          "action": "Kiểm tra độ dài chuỗi updatedAt và các ký tự.",
+          "expected": "Đúng 14 chữ số, không có dấu cách, dấu gạch, dấu hai chấm."
+        }
+      ],
+      "expected_result": "updatedAt = \"20261214090507\": đúng 14 chữ số theo giờ local lúc ghi, định dạng YYYYMMDDhhmmss.",
+      "source_refs": [
+        "§AI01EVAL.14.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-001-05",
+      "title": "updatedAt ở biên 00:00:00 và 23:59:59 vẫn đủ 14 chữ số",
+      "req_ids": [
+        "REQ-AI01EVAL-FBFILE-001"
+      ],
+      "covers": [
+        "BR-AI01EVAL-FBFILE-001-2",
+        "AC-AI01EVAL-FBFILE-001-2"
+      ],
+      "type": "boundary",
+      "priority": "medium",
+      "technique": "BVA",
+      "preconditions": [
+        "Dish TL4 đã mở, well 01, module AI-01.",
+        "Có quyền đặt giờ hệ thống trên máy kiểm thử (hoặc chạy đúng vào khung giờ biên)."
+      ],
+      "test_data": [
+        "Lần 1: ghi lúc 14/12/2026 00:00:00 (min). Kỳ vọng updatedAt = \"20261214000000\".",
+        "Lần 2: ghi lúc 14/12/2026 23:59:59 (max). Kỳ vọng updatedAt = \"20261214235959\"."
+      ],
+      "steps": [
+        {
+          "action": "Đặt giờ máy 14/12/2026 00:00:00, vẽ 1 region PN trên well 01 của AI-01, chờ autosave, đọc updatedAt.",
+          "expected": "updatedAt = \"20261214000000\" (14 chữ số, giữ số 0 đầu)."
+        },
+        {
+          "action": "Đặt giờ máy 14/12/2026 23:59:59, sửa 1 đỉnh region trên well 01 của AI-01, chờ autosave, đọc updatedAt.",
+          "expected": "updatedAt = \"20261214235959\" (14 chữ số)."
+        }
+      ],
+      "expected_result": "Lần 1: updatedAt = \"20261214000000\". Lần 2: updatedAt = \"20261214235959\". Cả hai đều đúng 14 chữ số.",
+      "source_refs": [
+        "§AI01EVAL.14.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-001-06",
+      "title": "image_size của dish TL4 là kích thước gốc 2048 x 2048",
+      "req_ids": [
+        "REQ-AI01EVAL-FBFILE-001"
+      ],
+      "covers": [
+        "BR-AI01EVAL-FBFILE-001-3",
+        "AC-AI01EVAL-FBFILE-001-3"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "EP",
+      "preconditions": [
+        "Dish TL4 đã mở, well 01, module AI-01.",
+        "Viewer đang hiển thị ảnh thu nhỏ hơn ảnh gốc (kích thước hiển thị khác 2048)."
+      ],
+      "test_data": [
+        "Dish TL4, 1 region Polygon + PN, viewer thu nhỏ ảnh khi vẽ.",
+        "Kích thước gốc kỳ vọng: 2048 x 2048."
+      ],
+      "steps": [
+        {
+          "action": "Vẽ 1 region Polygon + PN trên well 01 của AI-01 khi viewer đang thu nhỏ ảnh, chờ autosave.",
+          "expected": "File được ghi."
+        },
+        {
+          "action": "Mở file, đọc image_size.",
+          "expected": "image_size = {\"width\": 2048, \"height\": 2048}, không phải kích thước hiển thị của viewer."
+        }
+      ],
+      "expected_result": "image_size = {width: 2048, height: 2048} (kích thước ảnh gốc TL4).",
+      "source_refs": [
+        "§AI01EVAL.14.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-001-07",
+      "title": "image_size của dish TL3 là kích thước gốc 964 x 1288",
+      "req_ids": [
+        "REQ-AI01EVAL-FBFILE-001"
+      ],
+      "covers": [
+        "BR-AI01EVAL-FBFILE-001-3",
+        "AC-AI01EVAL-FBFILE-001-3"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "EP",
+      "preconditions": [
+        "Dish TL3 đã mở, well 01, module AI-01.",
+        "Viewer đang hiển thị ảnh thu nhỏ hơn ảnh gốc."
+      ],
+      "test_data": [
+        "Dish TL3, 1 region Polygon + PN, viewer thu nhỏ ảnh khi vẽ.",
+        "Kích thước gốc kỳ vọng: 964 x 1288."
+      ],
+      "steps": [
+        {
+          "action": "Vẽ 1 region Polygon + PN trên well 01 của AI-01 ở dish TL3 khi viewer đang thu nhỏ ảnh, chờ autosave.",
+          "expected": "File được ghi."
+        },
+        {
+          "action": "Mở file, đọc image_size.",
+          "expected": "image_size = {\"width\": 964, \"height\": 1288}, không phải kích thước hiển thị."
+        }
+      ],
+      "expected_result": "image_size = {width: 964, height: 1288} (kích thước ảnh gốc TL3).",
+      "source_refs": [
+        "§AI01EVAL.14.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-001-08",
+      "title": "Region có display size khác nhau: không ghi file, báo Not saved",
+      "req_ids": [
+        "REQ-AI01EVAL-FBFILE-001"
+      ],
+      "covers": [
+        "BR-AI01EVAL-FBFILE-001-4",
+        "AC-AI01EVAL-FBFILE-001-4"
+      ],
+      "type": "negative",
+      "priority": "high",
+      "technique": "Error guessing",
+      "preconditions": [
+        "Dish TL4 đã mở, well 01, module AI-01.",
+        "File 01-ai01-fb.json đã có trên đĩa từ trước (để kiểm tra không bị ghi đè)."
+      ],
+      "test_data": [
+        "Region A vẽ khi viewer hiển thị ảnh ở kích thước hiển thị X.",
+        "Region B vẽ sau khi đổi kích thước cửa sổ, viewer hiển thị ở kích thước hiển thị Y khác X.",
+        "Cả hai region cùng well 01 AI-01."
+      ],
+      "steps": [
+        {
+          "action": "Vẽ region A khi viewer ở kích thước X.",
+          "expected": "Region A hiển thị trên ảnh."
+        },
+        {
+          "action": "Đổi kích thước cửa sổ app để viewer hiển thị ở kích thước Y, rồi vẽ region B.",
+          "expected": "Region B hiển thị trên ảnh."
+        },
+        {
+          "action": "Chờ autosave, mở 01-ai01-fb.json trên đĩa và đọc thông báo trên app.",
+          "expected": "Không có thay đổi mới trên file đã có; app hiển thị thông báo lỗi bắt đầu bằng \"Not saved – AI-01: \"."
+        }
+      ],
+      "expected_result": "File không được ghi (nội dung trên đĩa không đổi). Thông báo hiển thị \"Not saved – AI-01: <lý do>\" với lý do [CẦN XÁC NHẬN] (spec không nêu nội dung cụ thể, xem Q-AI01EVAL-006). Dữ liệu vẫn được giữ là đã thay đổi trong session.",
+      "source_refs": [
+        "§AI01EVAL.14.4-p1",
+        "§AI01EVAL.14-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-001-09",
+      "title": "Chưa biết kích thước ảnh: file không được ghi",
+      "req_ids": [
+        "REQ-AI01EVAL-FBFILE-001"
+      ],
+      "covers": [
+        "BR-AI01EVAL-FBFILE-001-5",
+        "AC-AI01EVAL-FBFILE-001-5"
+      ],
+      "type": "negative",
+      "priority": "high",
+      "technique": "Error guessing",
+      "preconditions": [
+        "Dish TL4 đã mở, well 01, module AI-01.",
+        "Ảnh của well 01 chưa được viewer xác định kích thước (chưa biết kích thước ảnh)."
+      ],
+      "test_data": [
+        "Well 01, module AI-01, 1 region Polygon + PN vẽ khi kích thước ảnh chưa được biết.",
+        "File đích 01-ai01-fb.json (chưa có trên đĩa)."
+      ],
+      "steps": [
+        {
+          "action": "Trong lúc kích thước ảnh chưa biết, vẽ 1 region Polygon + PN trên well 01 của AI-01, chờ autosave.",
+          "expected": "File 01-ai01-fb.json không được tạo."
+        },
+        {
+          "action": "Quan sát thông báo trên app.",
+          "expected": "[CẦN XÁC NHẬN] spec không nêu thông báo cho trường hợp này: có hiển thị toast hay bỏ qua im lặng (xem Q-AI01EVAL-006)."
+        }
+      ],
+      "expected_result": "File không được ghi (không tạo file mới). [CẦN XÁC NHẬN] nội dung và có/không có thông báo khi chưa biết kích thước ảnh (Q-AI01EVAL-006).",
+      "source_refs": [
+        "§AI01EVAL.14.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-001-10",
+      "title": "Mỗi entry annotations[] có time, shot_time và type = polygonlabels",
+      "req_ids": [
+        "REQ-AI01EVAL-FBFILE-001"
+      ],
+      "covers": [
+        "BR-AI01EVAL-FBFILE-001-6"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "EP",
+      "preconditions": [
+        "Well 01 AI-01 có 1 region Polygon + PN đã được ghi thành file 01-ai01-fb.json."
+      ],
+      "test_data": [
+        "File 01-ai01-fb.json, entry đầu tiên của annotations[]."
+      ],
+      "steps": [
+        {
+          "action": "Mở file 01-ai01-fb.json, đọc entry đầu tiên trong annotations[].",
+          "expected": "Entry có khóa \"time\" (7 chữ số dhhmmss) và \"shot_time\" (14 chữ số YYYYMMDDhhmmss)."
+        },
+        {
+          "action": "Đọc giá trị khóa \"type\" của entry.",
+          "expected": "type = \"polygonlabels\"."
+        }
+      ],
+      "expected_result": "Entry có đủ time (7 chữ số), shot_time (14 chữ số) và type = \"polygonlabels\".",
+      "source_refs": [
+        "§AI01EVAL.14.4-p1",
+        "§AI01EVAL.14-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-001-11",
+      "title": "AI-01 ghi polygonlabels = [\"PN\"]",
+      "req_ids": [
+        "REQ-AI01EVAL-FBFILE-001"
+      ],
+      "covers": [
+        "BR-AI01EVAL-FBFILE-001-7"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "EP",
+      "preconditions": [
+        "Well 01 AI-01 đang mở, chưa có region."
+      ],
+      "test_data": [
+        "1 region Polygon + label PN."
+      ],
+      "steps": [
+        {
+          "action": "Vẽ 1 region Polygon + PN trên well 01 của AI-01, chờ autosave, mở file, đọc polygonlabels của entry.",
+          "expected": "polygonlabels = [\"PN\"]."
+        }
+      ],
+      "expected_result": "polygonlabels = [\"PN\"] cho region AI-01.",
+      "source_refs": [
+        "§AI01EVAL.14.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-001-12",
+      "title": "AI-02 ghi nhãn microPN thành polygonlabels = [\"MicroPN\"]",
+      "req_ids": [
+        "REQ-AI01EVAL-FBFILE-001"
+      ],
+      "covers": [
+        "BR-AI01EVAL-FBFILE-001-7",
+        "AC-AI01EVAL-FBFILE-001-6"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "EP",
+      "preconditions": [
+        "Well 01 AI-02 đang mở, chưa có region."
+      ],
+      "test_data": [
+        "1 region Polygon + label microPN (label app)."
+      ],
+      "steps": [
+        {
+          "action": "Vẽ 1 region Polygon + microPN trên well 01 của AI-02, chờ autosave, mở file, đọc polygonlabels của entry.",
+          "expected": "polygonlabels = [\"MicroPN\"] (không ghi \"microPN\")."
+        }
+      ],
+      "expected_result": "polygonlabels = [\"MicroPN\"]: region label app microPN được ghi là MicroPN.",
+      "source_refs": [
+        "§AI01EVAL.14.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-001-13",
+      "title": "AI-05 ghi polygonlabels = [\"Cell\"]",
+      "req_ids": [
+        "REQ-AI01EVAL-FBFILE-001"
+      ],
+      "covers": [
+        "BR-AI01EVAL-FBFILE-001-7"
+      ],
+      "type": "happy",
+      "priority": "medium",
+      "technique": "EP",
+      "preconditions": [
+        "Well 01 AI-05 đang mở, chưa có region."
+      ],
+      "test_data": [
+        "1 region Polygon + label Cell."
+      ],
+      "steps": [
+        {
+          "action": "Vẽ 1 region Polygon + Cell trên well 01 của AI-05, chờ autosave, mở file, đọc polygonlabels của entry.",
+          "expected": "polygonlabels = [\"Cell\"]."
+        }
+      ],
+      "expected_result": "polygonlabels = [\"Cell\"] cho region AI-05.",
+      "source_refs": [
+        "§AI01EVAL.14.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-001-14",
+      "title": "Đọc file AI-02 chấp nhận Micro PN, MicroPN, microPN",
+      "req_ids": [
+        "REQ-AI01EVAL-FBFILE-001"
+      ],
+      "covers": [
+        "BR-AI01EVAL-FBFILE-001-8",
+        "AC-AI01EVAL-FBFILE-001-7"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "EP",
+      "preconditions": [
+        "Dish TL4 đã mở; well 01 chưa có dữ liệu AI-02 trong session (để file được đọc khi mở well).",
+        "Ảnh well 01 đã hiển thị (kích thước đã biết)."
+      ],
+      "test_data": [
+        "File 01-ai02-fb.json có 3 entry annotations[] cùng frame và cùng time/shot_time khớp frame của well.",
+        "Entry 1: polygonlabels = [\"Micro PN\"]; entry 2: [\"MicroPN\"]; entry 3: [\"microPN\"]."
+      ],
+      "steps": [
+        {
+          "action": "Mở well 01 của dish TL4 ở module AI-02.",
+          "expected": "File được đọc, không có thông báo \"Feedback file not loaded\"."
+        },
+        {
+          "action": "Đếm region của frame đó trong bảng Feedback table.",
+          "expected": "Có đủ 3 region, cả 3 đều được nhận là label AI-02 (microPN)."
+        }
+      ],
+      "expected_result": "Cả ba biến thể \"Micro PN\", \"MicroPN\", \"microPN\" đều được chấp nhận: file nạp đủ 3 region, không báo lỗi đọc.",
+      "source_refs": [
+        "§AI01EVAL.14.4-p1",
+        "§AI01EVAL.14-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-001-15",
+      "title": "Thời điểm frame đúng bằng insemination: time = 0000000",
+      "req_ids": [
+        "REQ-AI01EVAL-FBFILE-001"
+      ],
+      "covers": [
+        "BR-AI01EVAL-FBFILE-001-6"
+      ],
+      "type": "boundary",
+      "priority": "medium",
+      "technique": "BVA",
+      "preconditions": [
+        "Dish TL4 đã mở, InsemiTime đã đặt là 2026-12-01 08:00:00.",
+        "Well 01 AI-01 có frame với shot_time 20261201080000."
+      ],
+      "test_data": [
+        "Frame có shot_time = 20261201080000 (đúng giờ insemination, elapsed = 0).",
+        "Kỳ vọng time = \"0000000\"."
+      ],
+      "steps": [
+        {
+          "action": "Chọn frame 2026-12-01 08:00:00, vẽ 1 region PN, chờ autosave, mở file, đọc time của entry.",
+          "expected": "time = \"0000000\" (7 chữ số, elapsed = 0)."
+        }
+      ],
+      "expected_result": "time = \"0000000\": biên dưới (elapsed 0 ngày 00:00:00) được ghi đúng 7 chữ số.",
+      "source_refs": [
+        "§AI01EVAL.14-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-001-16",
+      "title": "Thời điểm cuối được phép 9 ngày 23:59:59 : time = 9235959",
+      "req_ids": [
+        "REQ-AI01EVAL-FBFILE-001"
+      ],
+      "covers": [
+        "BR-AI01EVAL-FBFILE-001-6"
+      ],
+      "type": "boundary",
+      "priority": "medium",
+      "technique": "BVA",
+      "preconditions": [
+        "Dish TL4 đã mở, InsemiTime = 2026-12-01 08:00:00.",
+        "Well 01 AI-01 có frame với shot_time 20261211075959."
+      ],
+      "test_data": [
+        "Frame shot_time = 2026-12-11 07:59:59 (elapsed = 9 ngày 23:59:59).",
+        "Kỳ vọng time = \"9235959\"."
+      ],
+      "steps": [
+        {
+          "action": "Chọn frame 2026-12-11 07:59:59, vẽ 1 region PN, chờ autosave, mở file, đọc time.",
+          "expected": "time = \"9235959\" (d = 9, hhmmss = 235959)."
+        }
+      ],
+      "expected_result": "time = \"9235959\": biên trên hợp lệ (9 ngày 23:59:59) được ghi đúng 7 chữ số.",
+      "source_refs": [
+        "§AI01EVAL.14-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-001-17",
+      "title": "Frame trước insemination 1 giây: báo lỗi, không ghi",
+      "req_ids": [
+        "REQ-AI01EVAL-FBFILE-001"
+      ],
+      "covers": [
+        "BR-AI01EVAL-FBFILE-001-6"
+      ],
+      "type": "boundary",
+      "priority": "medium",
+      "technique": "BVA",
+      "preconditions": [
+        "Dish TL4 đã mở, InsemiTime = 2026-12-01 08:00:00.",
+        "Well 01 AI-01 có frame với shot_time 20261201075959 (trước insemination 1 giây)."
+      ],
+      "test_data": [
+        "Frame shot_time = 2026-12-01 07:59:59 (elapsed = -1 giây).",
+        "File 01-ai01-fb.json chưa có trên đĩa hoặc có nội dung cũ cần giữ nguyên."
+      ],
+      "steps": [
+        {
+          "action": "Chọn frame 2026-12-01 07:59:59, vẽ 1 region PN, chờ autosave.",
+          "expected": "Không ghi file."
+        },
+        {
+          "action": "Đọc thông báo trên app.",
+          "expected": "Thông báo \"Frame <n> (<time folder>) is before insemination\" với n là số frame 1-based và time folder của frame đó."
+        }
+      ],
+      "expected_result": "Không ghi file; thông báo \"Frame <n> (<time folder>) is before insemination\" hiển thị với n và time folder của frame đó (spec §14.3).",
+      "source_refs": [
+        "§AI01EVAL.14-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-001-18",
+      "title": "Frame từ 10 ngày trở lên sau insemination: báo lỗi, không ghi",
+      "req_ids": [
+        "REQ-AI01EVAL-FBFILE-001"
+      ],
+      "covers": [
+        "BR-AI01EVAL-FBFILE-001-6"
+      ],
+      "type": "boundary",
+      "priority": "medium",
+      "technique": "BVA",
+      "preconditions": [
+        "Dish TL4 đã mở, InsemiTime = 2026-12-01 08:00:00.",
+        "Well 01 AI-01 có frame với shot_time 20261211080000 (elapsed = 10 ngày 00:00:00)."
+      ],
+      "test_data": [
+        "Frame shot_time = 2026-12-11 08:00:00 (elapsed = 10 ngày).",
+        "File 01-ai01-fb.json có nội dung cũ cần giữ nguyên."
+      ],
+      "steps": [
+        {
+          "action": "Chọn frame 2026-12-11 08:00:00, vẽ 1 region PN, chờ autosave.",
+          "expected": "Không ghi file; nội dung file cũ giữ nguyên."
+        },
+        {
+          "action": "Đọc thông báo trên app.",
+          "expected": "Thông báo \"Frame <n> (<time folder>) is 10 days or more after insemination\"."
+        }
+      ],
+      "expected_result": "Không ghi file; thông báo \"Frame <n> (<time folder>) is 10 days or more after insemination\" (spec §14.3).",
+      "source_refs": [
+        "§AI01EVAL.14-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-001-19",
+      "title": "Chưa đặt giờ insemination: báo lỗi, không ghi",
+      "req_ids": [
+        "REQ-AI01EVAL-FBFILE-001"
+      ],
+      "covers": [
+        "BR-AI01EVAL-FBFILE-001-6"
+      ],
+      "type": "negative",
+      "priority": "medium",
+      "technique": "Error guessing",
+      "preconditions": [
+        "Dish TL4 đã mở, trường InsemiTime của dish để trống.",
+        "Well 01 AI-01 đang mở."
+      ],
+      "test_data": [
+        "InsemiTime: rỗng.",
+        "1 region Polygon + PN."
+      ],
+      "steps": [
+        {
+          "action": "Vẽ 1 region Polygon + PN trên well 01 của AI-01, chờ autosave.",
+          "expected": "Không ghi file."
+        },
+        {
+          "action": "Đọc thông báo trên app.",
+          "expected": "Thông báo \"Insemination time is not set for this dish\"."
+        }
+      ],
+      "expected_result": "Không ghi file; thông báo \"Insemination time is not set for this dish\" (spec §14.3).",
+      "source_refs": [
+        "§AI01EVAL.14-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-001-20",
+      "title": "Mở well không thay đổi gì thì không ghi file",
+      "req_ids": [
+        "REQ-AI01EVAL-FBFILE-001"
+      ],
+      "covers": [],
+      "type": "negative",
+      "priority": "medium",
+      "technique": "Error guessing",
+      "preconditions": [
+        "Dish TL4 có well 01 AI-01 với file 01-ai01-fb.json đã tồn tại, updatedAt đã biết.",
+        "Trong session chưa có thay đổi nào cho well 01 AI-01 (precondition của REQ không thỏa)."
+      ],
+      "test_data": [
+        "File 01-ai01-fb.json, ghi nhận updatedAt và thời điểm ghi cuối."
+      ],
+      "steps": [
+        {
+          "action": "Mở well 01 của AI-01, chuyển frame và slice, rồi chờ 5 giây.",
+          "expected": "Không có thao tác ghi file."
+        },
+        {
+          "action": "Kiểm tra updatedAt và thời điểm ghi của 01-ai01-fb.json.",
+          "expected": "updatedAt và thời điểm ghi giữ nguyên như trước khi mở well."
+        }
+      ],
+      "expected_result": "File 01-ai01-fb.json không được ghi lại; updatedAt không đổi. Chỉ dữ liệu đã thay đổi trong session mới được ghi.",
+      "source_refs": [
+        "§AI01EVAL.14-p1",
+        "§AI01EVAL.14.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-001-21",
+      "title": "Nội dung không đổi so với file trên đĩa (bỏ qua updatedAt): không ghi",
+      "req_ids": [
+        "REQ-AI01EVAL-FBFILE-001"
+      ],
+      "covers": [],
+      "type": "negative",
+      "priority": "medium",
+      "technique": "Error guessing",
+      "preconditions": [
+        "Well 01 AI-01 đã có file 01-ai01-fb.json khớp nội dung hiện tại trên app.",
+        "Người dùng thực hiện một thao tác cho ra đúng nội dung đã ghi (ví dụ đổi rồi hoàn tác về trạng thái cũ)."
+      ],
+      "test_data": [
+        "File 01-ai01-fb.json, ghi nhận updatedAt hiện tại."
+      ],
+      "steps": [
+        {
+          "action": "Thực hiện thay đổi rồi Undo để nội dung trở về đúng như file trên đĩa, chờ autosave.",
+          "expected": "Không ghi file mới."
+        },
+        {
+          "action": "Kiểm tra updatedAt trong 01-ai01-fb.json.",
+          "expected": "updatedAt không đổi so với trước thao tác."
+        }
+      ],
+      "expected_result": "Nội dung trùng file trên đĩa (bỏ qua updatedAt) nên không ghi; updatedAt không đổi.",
+      "source_refs": [
+        "§AI01EVAL.14-p1",
+        "§AI01EVAL.14.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-001-22",
+      "title": "PC giữ khóa well: vẽ thay đổi được ghi file, không bị chặn",
+      "req_ids": [
+        "REQ-AI01EVAL-FBFILE-001"
+      ],
+      "covers": [],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Phân quyền",
+      "preconditions": [
+        "Vai trò: Annotator – PC giữ khóa well (editor) đang giữ khóa well 03 (đã Retry lấy khóa thành công).",
+        "Dish TL4, well 03, module AI-01."
+      ],
+      "test_data": [
+        "Well 03, 1 region Polygon + PN.",
+        "File 03-ai01-fb.json."
+      ],
+      "steps": [
+        {
+          "action": "Vẽ 1 region Polygon + PN trên well 03 của AI-01, chờ autosave.",
+          "expected": "Thao tác được nhận, không có toast \"view only\"; file 03-ai01-fb.json được ghi."
+        },
+        {
+          "action": "Mở file 03-ai01-fb.json trên đĩa.",
+          "expected": "File chứa region vừa vẽ."
+        }
+      ],
+      "expected_result": "PC giữ khóa ghi được file 03-ai01-fb.json với region vừa vẽ, không bị chặn bởi thông báo view only.",
+      "source_refs": [
+        "§AI01EVAL.14.11-p1",
+        "§AI01EVAL.14.11-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-001-23",
+      "title": "PC chỉ xem không được vẽ, không ghi file khi well đang bị PC khác giữ",
+      "req_ids": [
+        "REQ-AI01EVAL-FBFILE-001"
+      ],
+      "covers": [],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Phân quyền",
+      "preconditions": [
+        "Vai trò: Annotator – PC chỉ xem (view only).",
+        "Well 03 đang được PC-LAB2 (user astec) giữ khóa, lock còn hiệu lực."
+      ],
+      "test_data": [
+        "Well 03 AI-01, 1 region Polygon + PN sẽ vẽ.",
+        "File 03-ai01-fb.json, ghi nhận nội dung trước thao tác."
+      ],
+      "steps": [
+        {
+          "action": "Chọn Polygon + PN, vẽ 1 region trên well 03.",
+          "expected": "Thao tác bị từ chối, hiển thị toast \"Well 03 is being edited on PC-LAB2 (user astec) since 10:15 – view only\"."
+        },
+        {
+          "action": "Kiểm tra 03-ai01-fb.json trên đĩa.",
+          "expected": "Nội dung file không đổi, không có entry mới."
+        }
+      ],
+      "expected_result": "Vẽ bị chặn với toast \"Well 03 is being edited on PC-LAB2 (user astec) since 10:15 – view only\"; file 03-ai01-fb.json không đổi.",
+      "source_refs": [
+        "§AI01EVAL.14.11-p1",
+        "§AI01EVAL.14.11-p3"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-001-24",
+      "title": "PC chỉ xem Take over: hộp xác nhận mặc định No; chọn Yes thì PC được ghi file",
+      "req_ids": [
+        "REQ-AI01EVAL-FBFILE-001"
+      ],
+      "covers": [],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Phân quyền",
+      "preconditions": [
+        "Vai trò: Annotator – PC chỉ xem (view only), well 03 đang bị PC-LAB2 (user astec) giữ, lock còn hiệu lực (held).",
+        "Người dùng có quyền Take over theo spec."
+      ],
+      "test_data": [
+        "Well 03 AI-01, 1 region Polygon + PN sẽ vẽ sau khi Take over."
+      ],
+      "steps": [
+        {
+          "action": "Bấm Take over trên banner, đọc hộp xác nhận.",
+          "expected": "Hộp hỏi \"Take over well 03 from PC-LAB2 (user astec) (active 1 min ago)?\" kèm \"Their unsaved changes may be lost.\", mặc định No."
+        },
+        {
+          "action": "Chọn Yes, sau đó vẽ 1 region PN trên well 03, chờ autosave, mở file.",
+          "expected": "PC trở thành editor (không còn toast view only); vẽ được và file 03-ai01-fb.json có entry của region vừa vẽ."
+        }
+      ],
+      "expected_result": "Hộp xác nhận hiển thị đúng nội dung và mặc định No; sau Take over (Yes), PC trở thành editor và ghi được file 03-ai01-fb.json. [CẦN XÁC NHẬN] thông báo thành công sau Take over (spec không nêu).",
+      "source_refs": [
+        "§AI01EVAL.14.11-p1",
+        "§AI01EVAL.14.11-p3"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-001-25",
+      "title": "PC giữ khóa bị PC khác chiếm: thay đổi chưa ghi bị bỏ, không ghi file",
+      "req_ids": [
+        "REQ-AI01EVAL-FBFILE-001"
+      ],
+      "covers": [],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Phân quyền",
+      "preconditions": [
+        "Vai trò: Annotator – PC giữ khóa well (editor) đang sửa well 03 AI-01.",
+        "PC-LAB3 (user astec) đã Take over well 03 (ghi đè khóa), PC này chưa nhận lại khóa."
+      ],
+      "test_data": [
+        "Well 03 AI-01, thay đổi chưa ghi trên PC này (1 region PN vừa vẽ)."
+      ],
+      "steps": [
+        {
+          "action": "Trên PC này, chờ lần refresh khóa (≈30 giây) hoặc thao tác ghi tiếp theo.",
+          "expected": "Hiển thị thông báo \"Well 03 was taken over by PC-LAB3 (user astec) – your last changes were not saved\"."
+        },
+        {
+          "action": "Kiểm tra 03-ai01-fb.json trên đĩa.",
+          "expected": "File không được ghi bởi PC này với thay đổi chưa ghi; nội dung là của PC-LAB3."
+        }
+      ],
+      "expected_result": "Thay đổi chưa ghi bị bỏ; thông báo \"Well 03 was taken over by PC-LAB3 (user astec) – your last changes were not saved\"; PC này không ghi đè file.",
+      "source_refs": [
+        "§AI01EVAL.14.11-p1",
+        "§AI01EVAL.14.11-p3",
+        "§AI01EVAL.14-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-001-26",
+      "title": "Thư mục feedback chỉ đọc: báo Not saved, giữ dữ liệu đã đổi và thử lại",
+      "req_ids": [
+        "REQ-AI01EVAL-FBFILE-001"
+      ],
+      "covers": [],
+      "type": "exception",
+      "priority": "high",
+      "technique": "Error guessing",
+      "preconditions": [
+        "Dish TL4, well 01 AI-01, thư mục feedback/ được đặt chỉ đọc (read-only)."
+      ],
+      "test_data": [
+        "1 region Polygon + PN vẽ trên well 01 của AI-01."
+      ],
+      "steps": [
+        {
+          "action": "Vẽ 1 region PN, chờ autosave.",
+          "expected": "Không ghi được file; hiển thị \"Not saved – AI-01: <system error>\"."
+        },
+        {
+          "action": "Bỏ thuộc tính chỉ đọc, rồi vẽ thêm 1 region hoặc chờ flush.",
+          "expected": "Lần ghi thử lại thành công; file 01-ai01-fb.json được ghi với đủ region."
+        }
+      ],
+      "expected_result": "Ghi lỗi hiển thị \"Not saved – AI-01: <system error>\" (nội dung lỗi hệ điều hành [CẦN XÁC NHẬN]); dữ liệu giữ trạng thái đã đổi; khi hết lỗi, ghi lại thành công.",
+      "source_refs": [
+        "§AI01EVAL.14-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-001-27",
+      "title": "Mất kết nối share khi đang ghi: file cũ không bị ghi dở",
+      "req_ids": [
+        "REQ-AI01EVAL-FBFILE-001"
+      ],
+      "covers": [],
+      "type": "exception",
+      "priority": "high",
+      "technique": "Error guessing",
+      "preconditions": [
+        "Dish TL4 nằm trên network share, well 01 AI-01 đã có file 01-ai01-fb.json hợp lệ.",
+        "Có thể ngắt kết nối share trong lúc ghi (môi trường kiểm thử)."
+      ],
+      "test_data": [
+        "File 01-ai01-fb.json có nội dung cũ, ghi nhận nội dung trước khi ghi.",
+        "1 region PN thay đổi cần ghi."
+      ],
+      "steps": [
+        {
+          "action": "Vẽ thay đổi trên well 01 của AI-01, ngắt share trong lúc ghi.",
+          "expected": "Thông báo \"Not saved – AI-01: <system error>\" hiển thị."
+        },
+        {
+          "action": "Kiểm tra 01-ai01-fb.json trên đĩa.",
+          "expected": "01-ai01-fb.json giữ nguyên nội dung cũ, không bị ghi dở (file đọc được, không có nội dung nửa vời)."
+        }
+      ],
+      "expected_result": "File 01-ai01-fb.json giữ nguyên nội dung cũ (không ghi dở); thông báo \"Not saved – AI-01: <system error>\" [CẦN XÁC NHẬN] nội dung lỗi hệ thống cụ thể.",
+      "source_refs": [
+        "§AI01EVAL.14-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-001-28",
+      "title": "Thư mục dish không tồn tại: báo lỗi, không tạo feedback/",
+      "req_ids": [
+        "REQ-AI01EVAL-FBFILE-001"
+      ],
+      "covers": [],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "Error guessing",
+      "preconditions": [
+        "Dish TL4 đã mở, nhưng thư mục dish (mAnnotationFolder) đã bị xóa hoặc không truy cập được."
+      ],
+      "test_data": [
+        "Thư mục dish: D:\\data astec\\result\\20200414155606\\DISH9 (không tồn tại)."
+      ],
+      "steps": [
+        {
+          "action": "Vẽ 1 region PN trên well 01 của AI-01, chờ autosave.",
+          "expected": "Không ghi file, không tạo thư mục feedback/."
+        },
+        {
+          "action": "Đọc thông báo trên app và kiểm tra thư mục DISH9.",
+          "expected": "[CẦN XÁC NHẬN] nội dung thông báo lỗi; thư mục DISH9 và feedback/ không được tạo."
+        }
+      ],
+      "expected_result": "Lỗi, không tạo gì: không tạo thư mục dish hay feedback/. [CẦN XÁC NHẬN] nội dung thông báo lỗi (spec chỉ nêu là lỗi).",
+      "source_refs": [
+        "§AI01EVAL.14-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-001-29",
+      "title": "TL3 không có StartTime: báo lỗi, không ghi file",
+      "req_ids": [
+        "REQ-AI01EVAL-FBFILE-001"
+      ],
+      "covers": [
+        "BR-AI01EVAL-FBFILE-001-6"
+      ],
+      "type": "negative",
+      "priority": "high",
+      "technique": "EP",
+      "preconditions": [
+        "Dish TL3 (DISH3) đã mở, trường StartTime của dish để trống.",
+        "InsemiTime của dish đã đặt là 2026-12-01 08:00:00.",
+        "Well 01 AI-01 đang mở."
+      ],
+      "test_data": [
+        "StartTime: rỗng.",
+        "1 region Polygon + PN.",
+        "File đích 01-ai01-fb.json chưa có trên đĩa (dish D:\\data astec\\result\\20200414155606\\DISH3)."
+      ],
+      "steps": [
+        {
+          "action": "Vẽ 1 region Polygon + PN trên well 01 của AI-01, chờ autosave.",
+          "expected": "Không ghi file 01-ai01-fb.json."
+        },
+        {
+          "action": "Đọc thông báo trên app.",
+          "expected": "Thông báo đúng nguyên văn \"Start time is not set for this dish\" (spec §14.3)."
+        }
+      ],
+      "expected_result": "Không ghi file 01-ai01-fb.json; thông báo \"Start time is not set for this dish\"; không có time nào được ghi.",
+      "source_refs": [
+        "§AI01EVAL.14-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-001-30",
+      "title": "TL3 có StartTime không đọc được: báo lỗi, không ghi file",
+      "req_ids": [
+        "REQ-AI01EVAL-FBFILE-001"
+      ],
+      "covers": [
+        "BR-AI01EVAL-FBFILE-001-6"
+      ],
+      "type": "negative",
+      "priority": "medium",
+      "technique": "EP",
+      "preconditions": [
+        "Dish TL3 (DISH3) đã mở, trường StartTime của dish có giá trị không đúng định dạng.",
+        "InsemiTime của dish đã đặt là 2026-12-01 08:00:00.",
+        "Well 01 AI-01 đang mở."
+      ],
+      "test_data": [
+        "StartTime: \"2026/12/01 25:61\" (không parse được).",
+        "1 region Polygon + PN."
+      ],
+      "steps": [
+        {
+          "action": "Vẽ 1 region Polygon + PN trên well 01 của AI-01, chờ autosave.",
+          "expected": "Không ghi file 01-ai01-fb.json."
+        },
+        {
+          "action": "Đọc thông báo trên app.",
+          "expected": "Thông báo \"Start time is not set for this dish\" (cùng thông báo với StartTime rỗng, spec §14.3)."
+        }
+      ],
+      "expected_result": "Không ghi file; thông báo \"Start time is not set for this dish\" (spec §14.3).",
+      "source_refs": [
+        "§AI01EVAL.14-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-001-31",
+      "title": "TL4 không cần StartTime: StartTime rỗng vẫn ghi file, time tính từ InsemiTime",
+      "req_ids": [
+        "REQ-AI01EVAL-FBFILE-001"
+      ],
+      "covers": [
+        "BR-AI01EVAL-FBFILE-001-6"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "EP",
+      "preconditions": [
+        "Dish TL4 đã mở, trường StartTime của dish để trống.",
+        "InsemiTime = 2026-12-01 08:00:00.",
+        "Well 01 AI-01 có frame với shot_time 20261201080000 (time folder TL4)."
+      ],
+      "test_data": [
+        "Frame shot_time = 20261201080000 (elapsed = 0).",
+        "Kỳ vọng time = \"0000000\"."
+      ],
+      "steps": [
+        {
+          "action": "Chọn frame 2026-12-01 08:00:00, vẽ 1 region PN, chờ autosave.",
+          "expected": "File 01-ai01-fb.json được ghi."
+        },
+        {
+          "action": "Mở file, đọc time của entry.",
+          "expected": "time = \"0000000\"; không có thông báo \"Start time is not set for this dish\"."
+        }
+      ],
+      "expected_result": "File được ghi với time = \"0000000\" (tính từ InsemiTime); StartTime rỗng không chặn ghi trên TL4.",
+      "source_refs": [
+        "§AI01EVAL.14-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-001-32",
+      "title": "Frame không có time folder: báo lỗi, không ghi file",
+      "req_ids": [
+        "REQ-AI01EVAL-FBFILE-001"
+      ],
+      "covers": [
+        "BR-AI01EVAL-FBFILE-001-6"
+      ],
+      "type": "negative",
+      "priority": "medium",
+      "technique": "EP",
+      "preconditions": [
+        "Dish TL4 đã mở, InsemiTime = 2026-12-01 08:00:00.",
+        "Well 01 AI-01 có frame thứ 3 không có time folder."
+      ],
+      "test_data": [
+        "Frame n = 3 (1-based) không có time folder.",
+        "1 region Polygon + PN."
+      ],
+      "steps": [
+        {
+          "action": "Chọn frame thứ 3, vẽ 1 region PN, chờ autosave.",
+          "expected": "Không ghi file 01-ai01-fb.json."
+        },
+        {
+          "action": "Đọc thông báo trên app.",
+          "expected": "Thông báo \"Frame 3 has no time folder\" (n = 3, 1-based, spec §14.3)."
+        }
+      ],
+      "expected_result": "Không ghi file; thông báo \"Frame 3 has no time folder\" (n 1-based, spec §14.3).",
+      "source_refs": [
+        "§AI01EVAL.14-p1"
+      ]
+    }
+  ],
+  "not_applicable": []
+}

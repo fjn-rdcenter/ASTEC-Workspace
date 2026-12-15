@@ -1,0 +1,565 @@
+{
+  "req_id": "REQ-AI01EVAL-FBFILE-003",
+  "test_cases": [
+    {
+      "id": "TC-AI01EVAL-FBFILE-003-01",
+      "title": "Ghi slice của region (UI 51/101 → slice 50) ngay sau shot_time",
+      "req_ids": ["REQ-AI01EVAL-FBFILE-003"],
+      "covers": ["BR-AI01EVAL-FBFILE-003-1", "AC-AI01EVAL-FBFILE-003-1"],
+      "type": "happy",
+      "priority": "high",
+      "technique": "EP (lớp hợp lệ: slice trong khoảng 0-based)",
+      "preconditions": [
+        "Dish TL4 (ảnh gốc 2048×2048), well 01, module AI-01, frame 10:00 đã có dữ liệu trong session.",
+        "Viewer đang hiển thị slice 51/101."
+      ],
+      "test_data": [
+        "Frame 10:00, slice hiển thị 51/101 (slice 0-based = 50)",
+        "Region Polygon + PN, 3 đỉnh hợp lệ không chồng region khác"
+      ],
+      "steps": [
+        {
+          "action": "Vẽ 1 region Polygon + PN ở slice 51/101, chờ autosave (~1 s).",
+          "expected": "Bảng Feedback table hiện Slice = 51/101 cho region vừa vẽ."
+        },
+        {
+          "action": "Mở file feedback/01-ai01-fb.json, xem entry của region vừa vẽ trong annotations[].",
+          "expected": "Key `slice` có giá trị 50 (số nguyên, không có dấu thập phân), đứng ngay sau key `shot_time`; không có key `slice_index`."
+        }
+      ],
+      "expected_result": "Entry ghi `slice` = 50 (số nguyên 0-based) ngay sau `shot_time`, tương ứng slice hiển thị 51/101.",
+      "source_refs": ["§AI01EVAL.14.4-p1"]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-003-02",
+      "title": "Quy đổi points từ pixel hiển thị sang pixel ảnh gốc (hệ số 2.0)",
+      "req_ids": ["REQ-AI01EVAL-FBFILE-003"],
+      "covers": ["BR-AI01EVAL-FBFILE-003-5", "AC-AI01EVAL-FBFILE-003-6"],
+      "type": "happy",
+      "priority": "high",
+      "technique": "EP + kiểm tra công thức quy đổi (gốc/hiển thị)",
+      "preconditions": [
+        "Dish TL4, ảnh gốc 2048×2048; viewer đang hiển thị ảnh kích thước 1024×1024 (hệ số gốc/hiển thị = 2.0).",
+        "Well 01, module AI-01, frame 10:00, slice 51/101."
+      ],
+      "test_data": [
+        "Polygon + PN 3 đỉnh hiển thị theo thứ tự: (123.5, 200.25), (300.0, 150.75), (50.0, 50.0)",
+        "Kết quả kỳ vọng ảnh gốc: (247.0, 400.5), (600.0, 301.5), (100.0, 100.0)"
+      ],
+      "steps": [
+        {
+          "action": "Vẽ Polygon + PN gồm 3 đỉnh hiển thị (123.5, 200.25), (300.0, 150.75), (50.0, 50.0) và hoàn tất region, chờ autosave.",
+          "expected": "Region được tạo, Source = Manual."
+        },
+        {
+          "action": "Mở file feedback/01-ai01-fb.json, xem `points` của region vừa vẽ.",
+          "expected": "`points` là các cặp (x, y) đã nhân 2 theo đúng thứ tự đỉnh: (247.0, 400.5), (600.0, 301.5), (100.0, 100.0)."
+        }
+      ],
+      "expected_result": "`points` là tọa độ ảnh gốc = tọa độ hiển thị × 2.0: (247.0, 400.5), (600.0, 301.5), (100.0, 100.0), giữ thứ tự đỉnh.",
+      "source_refs": ["§AI01EVAL.14.4-p1"]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-003-03",
+      "title": "Contour ngoài không đóng: 4 đỉnh ghi đúng 4 điểm, không lặp đỉnh đầu",
+      "req_ids": ["REQ-AI01EVAL-FBFILE-003"],
+      "covers": ["BR-AI01EVAL-FBFILE-003-5", "AC-AI01EVAL-FBFILE-003-6"],
+      "type": "happy",
+      "priority": "high",
+      "technique": "EP (contour không đóng) + error guessing (lặp đỉnh đầu)",
+      "preconditions": [
+        "Dish TL4 (2048×2048), viewer hiển thị 1024×1024 (hệ số 2.0), well 01, module AI-01, frame 10:00, slice 51/101."
+      ],
+      "test_data": [
+        "Polygon + PN 4 đỉnh hiển thị theo thứ tự: (100.0, 100.0), (200.0, 100.0), (200.0, 200.0), (100.0, 200.0)",
+        "Kết quả kỳ vọng: (200.0, 200.0), (400.0, 200.0), (400.0, 400.0), (200.0, 400.0)"
+      ],
+      "steps": [
+        {
+          "action": "Vẽ Polygon + PN 4 đỉnh theo thứ tự trên, hoàn tất region, chờ autosave.",
+          "expected": "Region 4 đỉnh được tạo."
+        },
+        {
+          "action": "Mở file feedback/01-ai01-fb.json, đếm số cặp trong `points` và so thứ tự.",
+          "expected": "`points` có đúng 4 cặp, theo thứ tự đỉnh đã vẽ; không có cặp thứ 5 lặp lại đỉnh đầu (200.0, 200.0) ở cuối."
+        }
+      ],
+      "expected_result": "`points` có đúng 4 điểm (200.0, 200.0), (400.0, 200.0), (400.0, 400.0), (200.0, 400.0) theo thứ tự; không lặp đỉnh đầu ở cuối.",
+      "source_refs": ["§AI01EVAL.14.4-p1"]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-003-04",
+      "title": "Tọa độ nguyên được ghi dạng số thập phân (498.0, 200.0)",
+      "req_ids": ["REQ-AI01EVAL-FBFILE-003"],
+      "covers": ["BR-AI01EVAL-FBFILE-003-6", "AC-AI01EVAL-FBFILE-003-7"],
+      "type": "happy",
+      "priority": "medium",
+      "technique": "EP (tọa độ nguyên sau quy đổi)",
+      "preconditions": [
+        "Dish TL4 (2048×2048), viewer hiển thị 1024×1024 (hệ số 2.0), well 01, module AI-01, frame 10:00, slice 51/101."
+      ],
+      "test_data": [
+        "Key Point + PN 3 đỉnh hiển thị (249, 100), (300, 100), (300, 150); đỉnh đầu (249, 100) → ảnh gốc (498, 200) → ghi 498.0 và 200.0"
+      ],
+      "steps": [
+        {
+          "action": "Vẽ Key Point + PN gồm các đỉnh (249, 100), (300, 100), (300, 150), hoàn tất region, chờ autosave.",
+          "expected": "Region được tạo."
+        },
+        {
+          "action": "Mở file feedback/01-ai01-fb.json, xem cặp tọa độ đầu tiên của `points`.",
+          "expected": "Giá trị là 498.0 và 200.0 (có dấu thập phân, không ghi 498 hoặc 200)."
+        }
+      ],
+      "expected_result": "Tọa độ nguyên được ghi dạng 498.0 và 200.0 trong `points`.",
+      "source_refs": ["§AI01EVAL.14.4-p1"]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-003-05",
+      "title": "Region Auto chưa sửa ghi source = auto",
+      "req_ids": ["REQ-AI01EVAL-FBFILE-003"],
+      "covers": ["BR-AI01EVAL-FBFILE-003-4", "AC-AI01EVAL-FBFILE-003-4"],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Decision table (nguồn region × thao tác)",
+      "preconditions": [
+        "Dish TL3 DISH5, well 01, module AI-01; đã 'Sync AI Data' nạp 1 region Auto ở frame 10:00, slice hiển thị 30/101 (slice 0-based = 29).",
+        "Region Auto chưa được sửa."
+      ],
+      "test_data": [
+        "Region Auto ở frame 10:00, slice 29 (hiển thị 30/101)",
+        "Region Manual phụ vẽ thêm để kích hoạt ghi (ở frame 10:00, slice 30/101)"
+      ],
+      "steps": [
+        {
+          "action": "Vẽ 1 region Manual phụ để kích hoạt autosave, chờ ~1 s.",
+          "expected": "File được ghi, region Auto vẫn hiển thị với Source = Auto."
+        },
+        {
+          "action": "Mở feedback/01-ai01-fb.json, xem entry của region Auto.",
+          "expected": "Key `source` = \"auto\", đứng ngay sau key `slice` = 29."
+        }
+      ],
+      "expected_result": "Entry của region chưa sửa ghi `source` = \"auto\" ngay sau `slice` 29.",
+      "source_refs": ["§AI01EVAL.14.4-p1"]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-003-06",
+      "title": "Region vẽ tay ghi source = manual",
+      "req_ids": ["REQ-AI01EVAL-FBFILE-003"],
+      "covers": ["BR-AI01EVAL-FBFILE-003-4", "AC-AI01EVAL-FBFILE-003-4"],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Decision table (nguồn region × thao tác)",
+      "preconditions": [
+        "Dish TL4, well 01, module AI-01, frame 10:00, slice hiển thị 51/101; không có region Auto trong frame."
+      ],
+      "test_data": [
+        "Polygon + PN vẽ tay 3 đỉnh ở slice 51/101 (slice 0-based = 50)"
+      ],
+      "steps": [
+        {
+          "action": "Vẽ 1 region Polygon + PN tay, chờ autosave.",
+          "expected": "Bảng hiện Source = Manual cho region."
+        },
+        {
+          "action": "Mở feedback/01-ai01-fb.json, xem entry của region.",
+          "expected": "Key `source` = \"manual\", đứng ngay sau key `slice` = 50."
+        }
+      ],
+      "expected_result": "Region vẽ tay ghi `source` = \"manual\" ngay sau `slice` 50.",
+      "source_refs": ["§AI01EVAL.14.4-p1"]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-003-07",
+      "title": "Region Auto đã sửa (kéo 1 đỉnh) ghi source = manual",
+      "req_ids": ["REQ-AI01EVAL-FBFILE-003"],
+      "covers": ["BR-AI01EVAL-FBFILE-003-4", "AC-AI01EVAL-FBFILE-003-4"],
+      "type": "happy",
+      "priority": "high",
+      "technique": "State transition (Auto → Manual sau khi sửa)",
+      "preconditions": [
+        "Dish TL3 DISH5, well 01, module AI-01, đã 'Sync AI Data' nạp region Auto ở frame 10:00, slice hiển thị 30/101 (slice 0-based = 29).",
+        "Region Auto đang ở chế độ sửa (double-click hàng)."
+      ],
+      "test_data": [
+        "Kéo 1 đỉnh của region Auto khoảng 20 px"
+      ],
+      "steps": [
+        {
+          "action": "Kéo 1 đỉnh của region Auto ~20 px rồi thả, chờ autosave.",
+          "expected": "Bảng: Source Auto → Manual."
+        },
+        {
+          "action": "Mở feedback/01-ai01-fb.json, xem entry của region đã sửa.",
+          "expected": "Key `source` = \"manual\" (không còn \"auto\"), key `slice` = 29."
+        }
+      ],
+      "expected_result": "Region Auto đã sửa ghi `source` = \"manual\"; `slice` vẫn là 29.",
+      "source_refs": ["§AI01EVAL.14.4-p1"]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-003-08",
+      "title": "Đọc file có key slice_index (không có slice): slice được nhận đúng",
+      "req_ids": ["REQ-AI01EVAL-FBFILE-003"],
+      "covers": ["BR-AI01EVAL-FBFILE-003-3", "AC-AI01EVAL-FBFILE-003-3"],
+      "type": "happy",
+      "priority": "high",
+      "technique": "EP (key alias khi đọc)",
+      "preconditions": [
+        "Dish TL4, well 01 chưa có dữ liệu trong session.",
+        "File feedback/01-ai01-fb.json chỉ có key `slice_index` = 50 (không có key `slice`) cho 1 region Polygon + PN, `time`/`shot_time` khớp frame 10:00."
+      ],
+      "test_data": [
+        "Entry: \"slice_index\": 50, \"source\": \"manual\", frame 10:00 (shot_time khớp frame)"
+      ],
+      "steps": [
+        {
+          "action": "Mở well 01 ở frame 10:00 (reload file feedback).",
+          "expected": "Region được nạp, không có thông báo 'Feedback file not loaded'."
+        },
+        {
+          "action": "Chuyển slice viewer đến 51/101 và xem bảng Feedback table.",
+          "expected": "Region nằm ở slice 51/101 (slice 0-based 50), bảng hiện Slice = 51/101."
+        }
+      ],
+      "expected_result": "`slice_index` = 50 được nhận như `slice` = 50; region hiển thị ở slice 51/101.",
+      "source_refs": ["§AI01EVAL.14.4-p1"]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-003-09",
+      "title": "Ghi lại file sau khi đọc slice_index: chỉ dùng key slice",
+      "req_ids": ["REQ-AI01EVAL-FBFILE-003"],
+      "covers": ["BR-AI01EVAL-FBFILE-003-3", "AC-AI01EVAL-FBFILE-003-3"],
+      "type": "happy",
+      "priority": "high",
+      "technique": "State transition (đọc → thay đổi → ghi)",
+      "preconditions": [
+        "Tiếp theo TC-AI01EVAL-FBFILE-003-08: well 01 đã nạp region có slice_index = 50 từ file, không có thay đổi chưa ghi."
+      ],
+      "test_data": [
+        "Thao tác kích hoạt ghi: Hide region đã nạp (committed change)"
+      ],
+      "steps": [
+        {
+          "action": "Ẩn region đã nạp (icon mắt), chờ autosave.",
+          "expected": "File được ghi lại, region ẩn."
+        },
+        {
+          "action": "Mở feedback/01-ai01-fb.json, xem entry của region.",
+          "expected": "Entry dùng key `slice` = 50; không có key `slice_index` nào trong file."
+        }
+      ],
+      "expected_result": "Sau khi ghi lại, file dùng key `slice` = 50 và không còn `slice_index`.",
+      "source_refs": ["§AI01EVAL.14.4-p1"]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-003-10",
+      "title": "Region không có slice: báo lỗi và không ghi file",
+      "req_ids": ["REQ-AI01EVAL-FBFILE-003"],
+      "covers": ["BR-AI01EVAL-FBFILE-003-2", "AC-AI01EVAL-FBFILE-003-2"],
+      "type": "negative",
+      "priority": "high",
+      "technique": "Decision table (region có/không có slice) + error guessing",
+      "preconditions": [
+        "Dish TL4, well 01, module AI-01, đã có file feedback/01-ai01-fb.json trước đó (nội dung đã biết, ghi lại để so sánh).",
+        "[CẦN XÁC NHẬN] Cách tạo region không có slice trong test (spec không nêu; UI luôn gán slice theo slice đang xem)."
+      ],
+      "test_data": [
+        "Region A hợp lệ, slice 50",
+        "Region B không có slice (dữ liệu nội bộ, cần xác nhận cách chuẩn bị)"
+      ],
+      "steps": [
+        {
+          "action": "Tạo thay đổi làm region B không có slice cùng region A, kích hoạt autosave.",
+          "expected": "Hiện thông báo lỗi dạng 'Not saved – AI-01: <reason>' [CẦN XÁC NHẬN nội dung <reason>]."
+        },
+        {
+          "action": "Kiểm tra file feedback/01-ai01-fb.json trên đĩa so với trước thao tác.",
+          "expected": "File không bị ghi: nội dung giữ nguyên, không có file mới được tạo; region A không được ghi."
+        }
+      ],
+      "expected_result": "Ghi lỗi 'Not saved – AI-01: <reason>' (nội dung <reason> [CẦN XÁC NHẬN]); không ghi file, file cũ giữ nguyên, dữ liệu giữ trạng thái chưa ghi.",
+      "source_refs": ["§AI01EVAL.14.4-p1"]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-003-11",
+      "title": "Đọc entry thiếu source: region là Manual",
+      "req_ids": ["REQ-AI01EVAL-FBFILE-003"],
+      "covers": ["BR-AI01EVAL-FBFILE-003-4", "AC-AI01EVAL-FBFILE-003-5"],
+      "type": "negative",
+      "priority": "medium",
+      "technique": "Error guessing (thiếu trường không bắt buộc khi đọc)",
+      "preconditions": [
+        "Dish TL4, well 01 chưa có dữ liệu trong session.",
+        "File feedback/01-ai01-fb.json có 1 entry Polygon + PN, có `slice` = 50, `time`/`shot_time` khớp frame 10:00, KHÔNG có key `source`."
+      ],
+      "test_data": [
+        "Entry thiếu `source`, `slice` = 50, frame 10:00"
+      ],
+      "steps": [
+        {
+          "action": "Mở well 01 ở frame 10:00 (reload file).",
+          "expected": "Region được nạp ở slice 51/101."
+        },
+        {
+          "action": "Xem cột Source của region trong Feedback table.",
+          "expected": "Source = Manual."
+        }
+      ],
+      "expected_result": "Entry thiếu `source` được nạp với Source = Manual.",
+      "source_refs": ["§AI01EVAL.14.4-p1"]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-003-12",
+      "title": "Biên dưới của slice: UI 1/101 ghi slice = 0",
+      "req_ids": ["REQ-AI01EVAL-FBFILE-003"],
+      "covers": ["BR-AI01EVAL-FBFILE-003-1", "AC-AI01EVAL-FBFILE-003-1"],
+      "type": "boundary",
+      "priority": "medium",
+      "technique": "BVA (min). min-1 không tồn tại từ UI vì slice hiển thị bắt đầu từ 1",
+      "preconditions": [
+        "Dish TL4, well 01, module AI-01, frame 10:00; slice viewer có 101 slice (1/101 … 101/101)."
+      ],
+      "test_data": [
+        "Slice hiển thị 1/101 (min)"
+      ],
+      "steps": [
+        {
+          "action": "Chuyển slice viewer về 1/101, vẽ 1 region Polygon + PN, chờ autosave.",
+          "expected": "Bảng hiện Slice = 1/101."
+        },
+        {
+          "action": "Mở file feedback/01-ai01-fb.json, xem key `slice` của region.",
+          "expected": "`slice` = 0 (số nguyên, không âm)."
+        }
+      ],
+      "expected_result": "Slice hiển thị 1/101 được ghi `slice` = 0.",
+      "source_refs": ["§AI01EVAL.14.4-p1"]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-003-13",
+      "title": "Biên trên của slice: UI 101/101 ghi slice = 100",
+      "req_ids": ["REQ-AI01EVAL-FBFILE-003"],
+      "covers": ["BR-AI01EVAL-FBFILE-003-1", "AC-AI01EVAL-FBFILE-003-1"],
+      "type": "boundary",
+      "priority": "medium",
+      "technique": "BVA (max). max+1 không tồn tại từ UI vì slice viewer dừng ở 101/101",
+      "preconditions": [
+        "Dish TL4, well 01, module AI-01, frame 10:00; slice viewer có 101 slice."
+      ],
+      "test_data": [
+        "Slice hiển thị 101/101 (max)"
+      ],
+      "steps": [
+        {
+          "action": "Chuyển slice viewer về 101/101, vẽ 1 region Polygon + PN, chờ autosave.",
+          "expected": "Bảng hiện Slice = 101/101."
+        },
+        {
+          "action": "Mở file feedback/01-ai01-fb.json, xem key `slice` của region.",
+          "expected": "`slice` = 100."
+        }
+      ],
+      "expected_result": "Slice hiển thị 101/101 được ghi `slice` = 100.",
+      "source_refs": ["§AI01EVAL.14.4-p1"]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-003-14",
+      "title": "Làm tròn 2 chữ số: phần thập phân thứ 3 là 4 thì làm tròn xuống (246.914 → 246.91)",
+      "req_ids": ["REQ-AI01EVAL-FBFILE-003"],
+      "covers": ["BR-AI01EVAL-FBFILE-003-5", "AC-AI01EVAL-FBFILE-003-6"],
+      "type": "boundary",
+      "priority": "medium",
+      "technique": "BVA quanh điểm làm tròn (x.xx4 / x.xx5)",
+      "preconditions": [
+        "Dish TL4 (2048×2048), viewer hiển thị 1024×1024 (hệ số 2.0), well 01, module AI-01, frame 10:00, slice 51/101."
+      ],
+      "test_data": [
+        "Đỉnh hiển thị (123.457, 50.0) → ảnh gốc (246.914, 100.0) → làm tròn còn (246.91, 100.0)",
+        "Thêm 2 đỉnh (300.0, 50.0), (300.0, 100.0) để đủ 3 đỉnh"
+      ],
+      "steps": [
+        {
+          "action": "Vẽ Polygon + PN gồm các đỉnh (123.457, 50.0), (300.0, 50.0), (300.0, 100.0), hoàn tất region, chờ autosave.",
+          "expected": "Region được tạo."
+        },
+        {
+          "action": "Mở file feedback/01-ai01-fb.json, xem cặp đầu tiên của `points`.",
+          "expected": "Giá trị x = 246.91 (không ghi 246.914), y = 100.0."
+        }
+      ],
+      "expected_result": "x 246.914 được làm tròn 2 chữ số thành 246.91; y = 100.0.",
+      "source_refs": ["§AI01EVAL.14.4-p1"]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-003-15",
+      "title": "Làm tròn 2 chữ số có nhớ lên số nguyên: 12.9956 → 13.0",
+      "req_ids": ["REQ-AI01EVAL-FBFILE-003"],
+      "covers": ["BR-AI01EVAL-FBFILE-003-5", "AC-AI01EVAL-FBFILE-003-6"],
+      "type": "boundary",
+      "priority": "medium",
+      "technique": "BVA (làm tròn làm tăng phần nguyên)",
+      "preconditions": [
+        "Dish TL4, viewer hiển thị 1024×1024 (hệ số 2.0), well 01, module AI-01, frame 10:00, slice 51/101."
+      ],
+      "test_data": [
+        "Đỉnh hiển thị (6.4978, 50.0) → ảnh gốc (12.9956, 100.0) → làm tròn (13.0, 100.0)",
+        "Thêm 2 đỉnh (300.0, 50.0), (300.0, 100.0)"
+      ],
+      "steps": [
+        {
+          "action": "Vẽ Polygon + PN gồm (6.4978, 50.0), (300.0, 50.0), (300.0, 100.0), hoàn tất, chờ autosave.",
+          "expected": "Region được tạo."
+        },
+        {
+          "action": "Mở file feedback/01-ai01-fb.json, xem cặp đầu tiên của `points`.",
+          "expected": "x = 13.0 (không ghi 12.9956 hay 12.99)."
+        }
+      ],
+      "expected_result": "x 12.9956 làm tròn 2 chữ số thành 13.0.",
+      "source_refs": ["§AI01EVAL.14.4-p1"]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-003-16",
+      "title": "Làm tròn đúng điểm 5 ở chữ số thứ 3 (246.915): quy tắc chưa xác định",
+      "req_ids": ["REQ-AI01EVAL-FBFILE-003"],
+      "covers": ["BR-AI01EVAL-FBFILE-003-5", "AC-AI01EVAL-FBFILE-003-6"],
+      "type": "boundary",
+      "priority": "medium",
+      "technique": "BVA tại điểm bán (x.xx5); spec chưa nêu quy tắc làm tròn",
+      "preconditions": [
+        "Dish TL4, viewer hiển thị 1024×1024 (hệ số 2.0), well 01, module AI-01, frame 10:00, slice 51/101."
+      ],
+      "test_data": [
+        "Đỉnh hiển thị (123.4575, 50.0) → ảnh gốc (246.915, 100.0)",
+        "Thêm 2 đỉnh (300.0, 50.0), (300.0, 100.0)"
+      ],
+      "steps": [
+        {
+          "action": "Vẽ Polygon + PN gồm (123.4575, 50.0), (300.0, 50.0), (300.0, 100.0), hoàn tất, chờ autosave.",
+          "expected": "Region được tạo."
+        },
+        {
+          "action": "Mở file feedback/01-ai01-fb.json, xem x của cặp đầu tiên.",
+          "expected": "[CẦN XÁC NHẬN] Giá trị ghi là 246.91 (làm tròn half-even) hay 246.92 (làm tròn half-up); spec không nêu quy tắc."
+        }
+      ],
+      "expected_result": "[CẦN XÁC NHẬN] Quy tắc làm tròn khi chữ số thứ 3 đúng là 5 (half-up hay half-even) chưa được spec nêu; cần xác nhận với đội AI/PO trước khi chốt expected.",
+      "source_refs": ["§AI01EVAL.14.4-p1"]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-003-17",
+      "title": "PC giữ khóa well (editor) vẽ region: slice và source được ghi",
+      "req_ids": ["REQ-AI01EVAL-FBFILE-003"],
+      "covers": ["AC-AI01EVAL-FBFILE-003-1", "AC-AI01EVAL-FBFILE-003-4"],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Phân quyền: vai trò được phép (Annotator – PC giữ khóa well)",
+      "preconditions": [
+        "PC-LAB1 giữ khóa well 01 (editor), user Annotator, module AI-01, dish TL4.",
+        "Viewer hiển thị slice 31/101 (slice 0-based = 30)."
+      ],
+      "test_data": [
+        "Polygon + PN vẽ tay 3 đỉnh ở slice 31/101"
+      ],
+      "steps": [
+        {
+          "action": "Vẽ 1 region Polygon + PN ở slice 31/101, chờ autosave.",
+          "expected": "Region được tạo, không có thông báo lỗi."
+        },
+        {
+          "action": "Mở feedback/01-ai01-fb.json, xem entry của region.",
+          "expected": "`slice` = 30, `source` = \"manual\" (đứng ngay sau `slice`)."
+        }
+      ],
+      "expected_result": "PC giữ khóa well ghi được region với `slice` = 30 và `source` = \"manual\".",
+      "source_refs": ["§AI01EVAL.14.4-p1"]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-003-18",
+      "title": "PC chỉ xem (view only) không tạo region, file slice/source không đổi",
+      "req_ids": ["REQ-AI01EVAL-FBFILE-003"],
+      "covers": [],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Phân quyền: vai trò bị cấm (Annotator – PC chỉ xem)",
+      "preconditions": [
+        "PC-LAB1 giữ khóa well 01; PC-LAB2 mở well 01 ở chế độ view only.",
+        "File feedback/01-ai01-fb.json đang có region với `slice` = 50, `source` = \"auto\"."
+      ],
+      "test_data": [
+        "Polygon + PN vẽ thử trên PC-LAB2 ở slice 51/101"
+      ],
+      "steps": [
+        {
+          "action": "Trên PC-LAB2, thử vẽ 1 region Polygon + PN ở slice 51/101.",
+          "expected": "Thao tác bị từ chối, hiện toast 'Well 01 is being edited on PC-LAB1 (user <app user>) since HH:mm – view only' (§AI01EVAL.14.11-p3); không tạo region."
+        },
+        {
+          "action": "Kiểm tra file feedback/01-ai01-fb.json sau thao tác.",
+          "expected": "File không đổi: region cũ vẫn `slice` = 50, `source` = \"auto\"; không có entry mới với `slice` hay `source`."
+        }
+      ],
+      "expected_result": "PC view only bị chặn khi vẽ; không tạo region mới và không ghi `slice`/`source` mới; file giữ nguyên.",
+      "source_refs": ["§AI01EVAL.14.11-p3"]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-003-19",
+      "title": "Ghi file lỗi hệ thống (thư mục chỉ đọc): báo lỗi, file cũ còn nguyên",
+      "req_ids": ["REQ-AI01EVAL-FBFILE-003"],
+      "covers": [],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "Error guessing (lỗi I/O khi ghi)",
+      "preconditions": [
+        "Dish TL4, well 01, module AI-01; file feedback/01-ai01-fb.json đã tồn tại với 1 region `slice` = 50.",
+        "Thư mục feedback/ được đặt thuộc tính chỉ đọc (read-only) trước khi vẽ."
+      ],
+      "test_data": [
+        "Polygon + PN mới ở slice 51/101 (slice 0-based = 50)"
+      ],
+      "steps": [
+        {
+          "action": "Vẽ 1 region Polygon + PN mới ở slice 51/101, chờ autosave.",
+          "expected": "Hiện thông báo 'Not saved – AI-01: <system error>' (text toast)."
+        },
+        {
+          "action": "Bỏ thuộc tính chỉ đọc, thực hiện 1 thay đổi nhỏ (ví dụ Hide/Show) để kích hoạt ghi lại.",
+          "expected": "Ghi thành công, file có region mới với `slice` = 50 và `source` = \"manual\"."
+        }
+      ],
+      "expected_result": "Lỗi ghi hiện 'Not saved – AI-01: <system error>'; file cũ không bị ghi dở; dữ liệu giữ trạng thái chưa ghi và được ghi lại khi có thay đổi tiếp theo.",
+      "source_refs": ["§AI01EVAL.14.4-p1"]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-003-20",
+      "title": "Mất kết nối share khi đang ghi: không ghi file dở dang",
+      "req_ids": ["REQ-AI01EVAL-FBFILE-003"],
+      "covers": [],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "Error guessing (mất mạng giữa chừng khi lưu)",
+      "preconditions": [
+        "Dish TL4 trên network share, well 01, module AI-01; file feedback/01-ai01-fb.json có sẵn với region `slice` = 50, `source` = \"manual\".",
+        "[CẦN XÁC NHẬN] Cách mô phỏng ngắt share đúng lúc đang ghi (spec không nêu)."
+      ],
+      "test_data": [
+        "Polygon + PN mới ở slice 51/101"
+      ],
+      "steps": [
+        {
+          "action": "Vẽ 1 region mới ở slice 51/101, ngắt network share đúng lúc autosave đang ghi.",
+          "expected": "Hiện 'Not saved – AI-01: <system error>'."
+        },
+        {
+          "action": "Khôi phục share, mở file feedback/01-ai01-fb.json.",
+          "expected": "File là JSON hợp lệ: hoặc nội dung cũ (region `slice` = 50 đơn lẻ), hoặc nội dung mới đầy đủ (có thêm region `slice` = 50 mới); không có file dở dang, không có key bị cắt."
+        }
+      ],
+      "expected_result": "Khi mất share giữa lúc ghi, file không bị ghi dở: giữ bản cũ hoặc bản mới hoàn chỉnh; entry `slice`/`source` luôn đầy đủ.",
+      "source_refs": ["§AI01EVAL.14.4-p1"]
+    }
+  ],
+  "not_applicable": []
+}

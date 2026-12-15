@@ -1,0 +1,416 @@
+{
+  "req_id": "REQ-AI01BANG-TIMELINE-015",
+  "test_cases": [
+    {
+      "id": "TC-AI01BANG-TIMELINE-015-01",
+      "title": "Kéo marker giữa hai frame: marker nhảy tới frame gần nhất",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-015"
+      ],
+      "covers": [
+        "BR-AI01BANG-TIMELINE-015-1",
+        "AC-AI01BANG-TIMELINE-015-1"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "EP (phân vùng tương đương: con trỏ nằm gần frame 10:20)",
+      "preconditions": [
+        "Well 01 có dữ liệu test 4 frame: 10:00, 10:20, 10:40, 18:30 (frame cuối).",
+        "Marker đang ở frame 10:00, người dùng đã nhấn trên marker và kéo vượt ngưỡng bắt đầu kéo (đang kéo marker)."
+      ],
+      "test_data": [
+        "Vị trí con trỏ 10:27 (cách frame 10:20 là 7 phút, cách frame 10:40 là 13 phút)."
+      ],
+      "steps": [
+        {
+          "action": "Giữ chuột, kéo con trỏ ngang trên timeline từ vị trí marker tới vị trí 10:27.",
+          "expected": "Marker di chuyển theo con trỏ nhưng không dừng ở vị trí 10:27 giữa hai frame."
+        },
+        {
+          "action": "Quan sát vị trí marker và frame đang hiển thị trên viewer khi vẫn giữ chuột.",
+          "expected": "Marker vẽ tại frame 10:20; viewer hiển thị frame 10:20."
+        },
+        {
+          "action": "Nhả chuột.",
+          "expected": "Marker và viewer vẫn ở frame 10:20."
+        }
+      ],
+      "expected_result": "Marker nằm đúng tại frame 10:20 (frame hợp lệ gần con trỏ 10:27 nhất), không nằm giữa 10:20 và 10:40; viewer hiển thị frame 10:20.",
+      "source_refs": [
+        "§AI01BANG.3.1-p4"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-015-02",
+      "title": "Kéo tại điểm giữa hai frame: lệch 1 px mỗi phía chọn frame gần hơn",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-015"
+      ],
+      "covers": [
+        "BR-AI01BANG-TIMELINE-015-1",
+        "AC-AI01BANG-TIMELINE-015-1"
+      ],
+      "type": "boundary",
+      "priority": "medium",
+      "technique": "BVA (quanh điểm giữa của hai frame liền kề)",
+      "preconditions": [
+        "Well 01 có dữ liệu test 4 frame: 10:00, 10:20, 10:40, 18:30 (frame cuối).",
+        "Marker đang ở frame 10:00, người dùng đang kéo marker."
+      ],
+      "test_data": [
+        "Điểm giữa của frame 10:20 và 10:40 là 10:30.",
+        "Vị trí A: cách 10:30 đúng 1 px về phía 10:20.",
+        "Vị trí B: cách 10:30 đúng 1 px về phía 10:40.",
+        "Vị trí C: đúng 10:30."
+      ],
+      "steps": [
+        {
+          "action": "Kéo con trỏ tới vị trí A.",
+          "expected": "Marker vẽ tại frame 10:20; viewer hiển thị frame 10:20."
+        },
+        {
+          "action": "Kéo con trỏ tới vị trí B.",
+          "expected": "Marker vẽ tại frame 10:40; viewer hiển thị frame 10:40."
+        },
+        {
+          "action": "Kéo con trỏ tới vị trí C (cách đều hai frame).",
+          "expected": "[CẦN XÁC NHẬN] Spec không nêu frame nào được chọn khi con trỏ cách đều hai frame (xem Q-AI01BANG-010). Dù chọn frame nào, marker chỉ nằm tại một frame, không nằm giữa."
+        }
+      ],
+      "expected_result": "Vị trí A: marker và viewer ở frame 10:20; vị trí B: marker và viewer ở frame 10:40; vị trí C: [CẦN XÁC NHẬN] frame được chọn khi cách đều hai frame, marker không nằm giữa trong mọi trường hợp.",
+      "source_refs": [
+        "§AI01BANG.3.1-p4"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-015-03",
+      "title": "Kéo quá frame cuối: marker dừng ở frame cuối 18:30",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-015"
+      ],
+      "covers": [
+        "BR-AI01BANG-TIMELINE-015-2",
+        "AC-AI01BANG-TIMELINE-015-2"
+      ],
+      "type": "boundary",
+      "priority": "high",
+      "technique": "BVA (giới hạn max: frame cuối)",
+      "preconditions": [
+        "Well 01 có frame cuối là 18:30; vùng mờ nằm sau 18:30.",
+        "Marker đang ở frame 10:20, người dùng đang kéo marker."
+      ],
+      "test_data": [
+        "Vị trí con trỏ 18:30 (đúng frame cuối).",
+        "Vị trí con trỏ 19:30 (vượt frame cuối 60 phút, nằm trong vùng mờ sau frame cuối)."
+      ],
+      "steps": [
+        {
+          "action": "Kéo con trỏ tới đúng vị trí 18:30.",
+          "expected": "Marker vẽ tại 18:30; viewer hiển thị frame 18:30."
+        },
+        {
+          "action": "Tiếp tục kéo con trỏ tới vị trí 19:30 (quá frame cuối).",
+          "expected": "Marker vẫn dừng ở 18:30, không vẽ ở vị trí sau 18:30; viewer vẫn hiển thị frame 18:30."
+        }
+      ],
+      "expected_result": "Kéo quá frame cuối: marker dừng ở 18:30 (frame cuối), không đi sau 18:30; viewer hiển thị frame 18:30.",
+      "source_refs": [
+        "§AI01BANG.3.1-p4"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-015-04",
+      "title": "Kéo quá frame đầu: marker dừng ở frame đầu 10:00",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-015"
+      ],
+      "covers": [
+        "BR-AI01BANG-TIMELINE-015-2",
+        "AC-AI01BANG-TIMELINE-015-2"
+      ],
+      "type": "boundary",
+      "priority": "high",
+      "technique": "BVA (giới hạn min: frame đầu)",
+      "preconditions": [
+        "Well 01 có frame đầu là 10:00; vùng mờ nằm trước 10:00.",
+        "Marker đang ở frame 10:20, người dùng đang kéo marker."
+      ],
+      "test_data": [
+        "Vị trí con trỏ 10:00 (đúng frame đầu).",
+        "Vị trí con trỏ 09:30 (vượt frame đầu 30 phút, nằm trong vùng mờ trước frame đầu)."
+      ],
+      "steps": [
+        {
+          "action": "Kéo con trỏ tới đúng vị trí 10:00.",
+          "expected": "Marker vẽ tại 10:00; viewer hiển thị frame 10:00."
+        },
+        {
+          "action": "Tiếp tục kéo con trỏ tới vị trí 09:30 (trước frame đầu).",
+          "expected": "Marker vẫn dừng ở 10:00, không vẽ trước 10:00; viewer vẫn hiển thị frame 10:00."
+        }
+      ],
+      "expected_result": "Kéo quá frame đầu: marker dừng ở 10:00 (frame đầu), không đi trước 10:00; viewer hiển thị frame 10:00.",
+      "source_refs": [
+        "§AI01BANG.3.1-p4"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-015-05",
+      "title": "Kéo marker ra ngoài timeline theo chiều ngang: vẫn snap vào frame hợp lệ",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-015"
+      ],
+      "covers": [
+        "BR-AI01BANG-TIMELINE-015-3"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "EP (con trỏ nằm ngoài widget theo chiều ngang)",
+      "preconditions": [
+        "Well 01 có 4 frame: 10:00, 10:20, 10:40, 18:30 (frame cuối).",
+        "Marker đang ở frame 10:20 và người dùng đã nhấn trên marker, đang kéo marker."
+      ],
+      "test_data": [
+        "Con trỏ kéo ra ngoài mép phải của widget timeline (phía sau 18:30, ngoài widget).",
+        "Con trỏ kéo ra ngoài mép trái của widget timeline (phía trước 10:00, ngoài widget)."
+      ],
+      "steps": [
+        {
+          "action": "Giữ chuột, kéo con trỏ ngang ra ngoài mép phải của widget timeline.",
+          "expected": "Drag vẫn tiếp tục; marker không đứng yên ở 10:20 mà snap tới frame cuối 18:30; viewer hiển thị frame 18:30."
+        },
+        {
+          "action": "Giữ chuột, kéo con trỏ ngang ra ngoài mép trái của widget timeline.",
+          "expected": "Marker snap tới frame đầu 10:00; viewer hiển thị frame 10:00."
+        }
+      ],
+      "expected_result": "Khi con trỏ rời timeline theo chiều ngang, drag vẫn theo dõi con trỏ và marker snap vào frame hợp lệ: 18:30 khi ra mép phải, 10:00 khi ra mép trái.",
+      "source_refs": [
+        "§AI01BANG.3.1-p4"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-015-06",
+      "title": "Kéo marker ra ngoài timeline theo chiều dọc: marker vẫn theo con trỏ ngang",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-015"
+      ],
+      "covers": [
+        "AC-AI01BANG-TIMELINE-015-3",
+        "BR-AI01BANG-TIMELINE-015-3"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "EP (con trỏ nằm ngoài widget theo chiều dọc)",
+      "preconditions": [
+        "Well 01 có 4 frame: 10:00, 10:20, 10:40, 18:30 (frame cuối).",
+        "Marker đang ở frame 10:20 và người dùng đang kéo marker."
+      ],
+      "test_data": [
+        "Con trỏ kéo lên phía trên widget timeline, cách widget 200 px (ngoài widget theo chiều dọc).",
+        "Sau đó con trỏ di ngang tới vị trí 10:40, vẫn ở độ cao ngoài widget."
+      ],
+      "steps": [
+        {
+          "action": "Giữ chuột, kéo con trỏ lên trên ra khỏi timeline 200 px, giữ hoành độ tại 10:20.",
+          "expected": "Marker vẫn ở frame 10:20; viewer vẫn hiển thị frame 10:20."
+        },
+        {
+          "action": "Khi con trỏ vẫn ngoài timeline theo chiều dọc, di chuyển ngang tới vị trí 10:40.",
+          "expected": "Marker theo con trỏ ngang và snap tới frame 10:40; viewer hiển thị frame 10:40."
+        }
+      ],
+      "expected_result": "Con trỏ ra ngoài timeline theo chiều dọc: marker vẫn theo con trỏ ngang, snap tới frame 10:40; viewer hiển thị frame 10:40.",
+      "source_refs": [
+        "§AI01BANG.3.1-p4"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-015-07",
+      "title": "Đưa con trỏ ra ngoài phạm vi rồi quay lại: snap lại frame hợp lệ gần nhất",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-015"
+      ],
+      "covers": [
+        "BR-AI01BANG-TIMELINE-015-4"
+      ],
+      "type": "boundary",
+      "priority": "medium",
+      "technique": "State transition (trong phạm vi -> ngoài phạm vi -> trong phạm vi)",
+      "preconditions": [
+        "Well 01 có 4 frame: 10:00, 10:20, 10:40, 18:30 (frame cuối); vùng mờ nằm sau 18:30.",
+        "Marker đang ở frame 10:20 và người dùng đang kéo marker."
+      ],
+      "test_data": [
+        "Vị trí con trỏ 19:00 (ngoài phạm vi, sau frame cuối).",
+        "Vị trí con trỏ 10:45 (trong phạm vi; frame hợp lệ gần nhất là 10:40)."
+      ],
+      "steps": [
+        {
+          "action": "Kéo con trỏ tới vị trí 19:00 (ngoài phạm vi, vùng mờ).",
+          "expected": "Marker snap tới frame cuối 18:30; viewer hiển thị frame 18:30."
+        },
+        {
+          "action": "Kéo con trỏ quay lại vị trí 10:45 (trong phạm vi).",
+          "expected": "Marker snap lại tới frame 10:40; viewer hiển thị frame 10:40."
+        }
+      ],
+      "expected_result": "Con trỏ kéo ra ngoài phạm vi vẫn snap vào frame hợp lệ gần nhất (18:30); khi quay lại trong phạm vi, marker snap tới frame 10:40.",
+      "source_refs": [
+        "§AI01BANG.3.1-p4"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-015-08",
+      "title": "Kéo bắt đầu ngoài marker rồi rời timeline: hành vi bám theo chưa được spec nêu",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-015"
+      ],
+      "covers": [],
+      "type": "negative",
+      "priority": "medium",
+      "technique": "Error guessing (thao tác kéo không bắt đầu trên marker)",
+      "preconditions": [
+        "Well 01 có 4 frame: 10:00, 10:20, 10:40, 18:30 (frame cuối).",
+        "Marker đang ở frame 10:00. Người dùng nhấn tại vị trí 10:40 trên timeline (không nằm trong vùng bắt marker) và bắt đầu kéo."
+      ],
+      "test_data": [
+        "Điểm nhấn 10:40 (cách marker 40 phút, ngoài hit area của marker).",
+        "Con trỏ kéo ra ngoài mép phải của widget timeline."
+      ],
+      "steps": [
+        {
+          "action": "Nhấn tại 10:40 (ngoài marker), kéo con trỏ ra ngoài mép phải của widget timeline khi vẫn giữ chuột.",
+          "expected": "[CẦN XÁC NHẬN] Spec chỉ nêu BR-3 (bám theo con trỏ khi rời timeline) cho kéo bắt đầu trên marker; chưa nêu marker/viewer phải hành xử thế nào khi kéo bắt đầu ngoài marker rồi rời timeline."
+        }
+      ],
+      "expected_result": "[CẦN XÁC NHẬN] Kết quả khi kéo bắt đầu ngoài marker rồi rời timeline theo chiều ngang chưa được spec nêu rõ (BR-3 chỉ áp dụng cho kéo bắt đầu trên marker).",
+      "source_refs": [
+        "§AI01BANG.3.1-p4"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-015-09",
+      "title": "Annotator kéo marker frame hiện tại để scrub: được phép",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-015"
+      ],
+      "covers": [
+        "BR-AI01BANG-TIMELINE-015-1"
+      ],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Phân quyền: vai trò được phép (Người dùng (annotator))",
+      "preconditions": [
+        "Đăng nhập với vai trò Người dùng (annotator), mở well 01 có 4 frame: 10:00, 10:20, 10:40, 18:30.",
+        "Marker đang ở frame 10:00 (frame hiện tại)."
+      ],
+      "test_data": [
+        "Vai trò: Người dùng (annotator).",
+        "Vị trí kéo đích: 10:40."
+      ],
+      "steps": [
+        {
+          "action": "Nhấn trên marker và kéo tới vị trí 10:40, sau đó nhả chuột.",
+          "expected": "Thao tác kéo được thực hiện; marker và viewer chuyển tới frame 10:40."
+        }
+      ],
+      "expected_result": "Annotator kéo marker frame hiện tại để scrub được: marker nằm tại frame 10:40 và viewer hiển thị frame 10:40.",
+      "source_refs": [
+        "§AI01BANG.3.1-p4"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-015-10",
+      "title": "Annotator kéo đường 現在: bị chặn, marker và frame không đổi",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-015"
+      ],
+      "covers": [],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Phân quyền: vai trò bị cấm (Người dùng (annotator)) với đường 現在",
+      "preconditions": [
+        "Đăng nhập với vai trò Người dùng (annotator), mở well 01; đường 現在 (hiện tại: 186h) đang hiển thị trên timeline.",
+        "Marker đang ở frame 10:20."
+      ],
+      "test_data": [
+        "Đường 現在 tại 186h.",
+        "Kéo đường 現在 sang vị trí 10:40."
+      ],
+      "steps": [
+        {
+          "action": "Nhấn trên đường 現在 và kéo sang vị trí 10:40, sau đó nhả chuột.",
+          "expected": "Đường 現在 không di chuyển; marker và viewer vẫn ở frame 10:20; không có kéo nào được thực hiện."
+        }
+      ],
+      "expected_result": "Annotator không kéo được đường 現在: đường vẫn ở 186h, marker và viewer vẫn ở frame 10:20.",
+      "source_refs": [
+        "§AI01BANG.3.1-p4"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-015-11",
+      "title": "Đổi well khi đang kéo marker: kết thúc kéo, không yêu cầu frame",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-015"
+      ],
+      "covers": [],
+      "type": "exception",
+      "priority": "high",
+      "technique": "State transition (đang kéo -> đổi well -> kết thúc kéo)",
+      "preconditions": [
+        "Well 01 và well 02 cùng dish, đều có dữ liệu frame.",
+        "Marker đang ở frame 10:20 của well 01; người dùng đang kéo marker."
+      ],
+      "test_data": [
+        "Đang giữ chuột kéo marker tới vị trí 10:40 (chưa nhả).",
+        "Chuyển sang well 02 khi chưa nhả chuột."
+      ],
+      "steps": [
+        {
+          "action": "Khi đang giữ chuột kéo marker tới 10:40, chuyển sang well 02 bằng thao tác chọn well.",
+          "expected": "Drag kết thúc ngay khi đổi well; không có yêu cầu frame nào được gửi cho well 01 hoặc well 02."
+        },
+        {
+          "action": "Nhả chuột và di chuyển con trỏ trên timeline của well 02.",
+          "expected": "Marker không tiếp tục bám theo con trỏ kéo cũ; không có frame nào được yêu cầu do thao tác kéo."
+        }
+      ],
+      "expected_result": "Đổi well/dish giữa lúc kéo: drag kết thúc mà không yêu cầu frame nào; marker không tiếp tục snap theo thao tác kéo đã kết thúc.",
+      "source_refs": [
+        "§AI01BANG.3.1-p4"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-015-12",
+      "title": "Mất focus cửa sổ khi đang kéo marker: kết thúc như nhả chuột tại frame snap cuối",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-015"
+      ],
+      "covers": [],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "Error guessing (mất focus giữa lúc kéo)",
+      "preconditions": [
+        "Well 01 có 4 frame: 10:00, 10:20, 10:40, 18:30 (frame cuối).",
+        "Marker đang ở frame 10:00; người dùng đang kéo marker."
+      ],
+      "test_data": [
+        "Kéo con trỏ tới vị trí 10:27 (snap tới frame 10:20), vẫn giữ chuột.",
+        "Chuyển cửa sổ bằng Alt+Tab khi đang giữ chuột."
+      ],
+      "steps": [
+        {
+          "action": "Giữ chuột, kéo con trỏ tới vị trí 10:27 (marker snap tới 10:20), rồi nhấn Alt+Tab sang ứng dụng khác khi chưa nhả chuột.",
+          "expected": "Drag kết thúc như một lần nhả chuột tại frame snap cuối cùng 10:20; viewer hiển thị frame 10:20."
+        }
+      ],
+      "expected_result": "Khi cửa sổ mất focus giữa lúc kéo, drag kết thúc như nhả chuột tại frame 10:20 (frame snap cuối cùng); viewer hiển thị frame 10:20.",
+      "source_refs": [
+        "§AI01BANG.3.1-p4"
+      ]
+    }
+  ],
+  "not_applicable": []
+}

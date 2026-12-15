@@ -1,0 +1,732 @@
+{
+  "req_id": "REQ-AI01VE-AI01-014",
+  "test_cases": [
+    {
+      "id": "TC-AI01VE-AI01-014-01",
+      "title": "Kéo đỉnh hợp lệ sau khi vượt ngưỡng kéo",
+      "req_ids": [
+        "REQ-AI01VE-AI01-014"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-014-2"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "State transition, luồng chính",
+      "preconditions": [
+        "Region PN đang ở chế độ edit",
+        "Region Manual 'A' là hình vuông P1(100,100), P2(300,100), P3(300,300), P4(100,300), tọa độ pixel ảnh, zoom 100%"
+      ],
+      "test_data": [
+        "Đỉnh P2 (300,100); kéo tới (350,120), vị trí trong ảnh, không làm hình tự cắt"
+      ],
+      "steps": [
+        {
+          "action": "Nhấn chuột trái vào đỉnh P2, kéo vượt ngưỡng QApplication::startDragDistance() rồi tới (350,120), thả chuột.",
+          "expected": "Đỉnh P2 bám theo con trỏ trong lúc kéo; sau khi thả, đỉnh P2 nằm tại (350,120)."
+        }
+      ],
+      "expected_result": "Sau khi thả, P2 nằm tại (350,120); P1, P3, P4 giữ nguyên tọa độ; hình trên ảnh cập nhật.",
+      "source_refs": [
+        "§AI01VE.5.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-014-02",
+      "title": "Badge được ưu tiên hơn đỉnh khi vùng bắt chồng nhau",
+      "req_ids": [
+        "REQ-AI01VE-AI01-014"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-014-1",
+        "AC-AI01VE-AI01-014-1"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Decision table, thứ tự ưu tiên bắt",
+      "preconditions": [
+        "Region PN đang ở chế độ edit",
+        "Region Manual 'A' là hình vuông P1(100,100), P2(300,100), P3(300,300), P4(100,300); badge số của A nằm sát đỉnh P2"
+      ],
+      "test_data": [
+        "Điểm nhấn nằm trong giao của vùng badge (13 px quanh badge, theo REQ-AI01VE-AI01-013) và vùng 8 px của P2; kéo 30 px xuống rồi thả"
+      ],
+      "steps": [
+        {
+          "action": "Nhấn tại điểm nằm trong giao vùng badge và vùng 8 px của P2, kéo 30 px xuống, thả chuột.",
+          "expected": "Hành vi là kéo badge: mọi đỉnh của A dịch cùng một delta 30 px xuống; P2 không bị kéo riêng lẻ."
+        }
+      ],
+      "expected_result": "Kết quả là kéo badge (cả polygon tịnh tiến 30 px xuống, hình dạng giữ nguyên), không phải kéo đỉnh P2.",
+      "source_refs": [
+        "§AI01VE.5.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-014-03",
+      "title": "Đỉnh được ưu tiên hơn cạnh khi cùng nằm trong vùng bắt",
+      "req_ids": [
+        "REQ-AI01VE-AI01-014"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-014-1",
+        "AC-AI01VE-AI01-014-1"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Decision table, thứ tự ưu tiên bắt",
+      "preconditions": [
+        "Region PN đang ở chế độ edit",
+        "Region Manual 'A' là hình vuông P1(100,100), P2(300,100), P3(300,300), P4(100,300)"
+      ],
+      "test_data": [
+        "Điểm nhấn (295,103): cách P2 khoảng 5.8 px (trong 8 px) và cách cạnh P1-P2 3 px (trong 6 px); kéo 30 px xuống rồi thả"
+      ],
+      "steps": [
+        {
+          "action": "Nhấn tại (295,103), kéo 30 px xuống, thả chuột.",
+          "expected": "Chỉ đỉnh P2 bị kéo; không có đỉnh mới được thêm trên cạnh P1-P2."
+        }
+      ],
+      "expected_result": "Đỉnh P2 được kéo (ưu tiên đỉnh hơn cạnh); số đỉnh của A vẫn là 4; các đỉnh khác không đổi.",
+      "source_refs": [
+        "§AI01VE.5.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-014-04",
+      "title": "Nhấn bên trong region (thấp nhất trong thứ tự ưu tiên) kéo tịnh tiến cả polygon",
+      "req_ids": [
+        "REQ-AI01VE-AI01-014"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-014-1"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Decision table, thứ tự ưu tiên bắt",
+      "preconditions": [
+        "Region PN đang ở chế độ edit",
+        "Region Manual 'A' là hình vuông P1(100,100), P2(300,100), P3(300,300), P4(100,300)"
+      ],
+      "test_data": [
+        "Điểm nhấn (200,200): cách mọi cạnh trên 6 px, cách mọi đỉnh trên 8 px, không nằm trên badge; kéo 40 px sang phải rồi thả"
+      ],
+      "steps": [
+        {
+          "action": "Nhấn tại (200,200), kéo 40 px sang phải, thả chuột.",
+          "expected": "Cả polygon A tịnh tiến 40 px sang phải; badge đi theo; không thêm đỉnh."
+        }
+      ],
+      "expected_result": "Sau khi thả, A có P1(140,100), P2(340,100), P3(340,300), P4(140,300); số đỉnh vẫn là 4; hình dạng không đổi.",
+      "source_refs": [
+        "§AI01VE.5.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-014-05",
+      "title": "Cạnh được ưu tiên hơn bên trong region: kéo sinh đỉnh mới",
+      "req_ids": [
+        "REQ-AI01VE-AI01-014",
+        "REQ-AI01VE-AI01-015"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-014-1"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Decision table, thứ tự ưu tiên bắt",
+      "preconditions": [
+        "Region PN đang ở chế độ edit",
+        "Region Manual 'A' là hình vuông P1(100,100), P2(300,100), P3(300,300), P4(100,300)"
+      ],
+      "test_data": [
+        "Điểm nhấn (200,103): cách cạnh P1-P2 3 px (trong 6 px), cách mọi đỉnh trên 8 px, nằm trong hình; kéo xuống tới (200,133) rồi thả"
+      ],
+      "steps": [
+        {
+          "action": "Nhấn tại (200,103), kéo vượt ngưỡng xuống tới (200,133), thả chuột.",
+          "expected": "Không tịnh tiến cả polygon; một đỉnh mới xuất hiện trên cạnh P1-P2 và bám theo con trỏ, nằm tại (200,133) sau khi thả."
+        }
+      ],
+      "expected_result": "A có 5 đỉnh; đỉnh mới nằm tại (200,133), chèn giữa P1 và P2; P1, P2, P3, P4 không đổi; hình không tự cắt.",
+      "source_refs": [
+        "§AI01VE.5.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-014-06",
+      "title": "Click trên cạnh dưới ngưỡng kéo thì thêm đỉnh tại điểm nhấn",
+      "req_ids": [
+        "REQ-AI01VE-AI01-014",
+        "REQ-AI01VE-AI01-015"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-014-3",
+        "AC-AI01VE-AI01-014-2"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "EP, click dưới ngưỡng",
+      "preconditions": [
+        "Region PN đang ở chế độ edit",
+        "Region Manual 'A' là hình vuông P1(100,100), P2(300,100), P3(300,300), P4(100,300)"
+      ],
+      "test_data": [
+        "Điểm (200,100) nằm đúng trên cạnh P1-P2, cách P1 và P2 trên 8 px; nhấn và thả, không di chuyển (dưới ngưỡng kéo)"
+      ],
+      "steps": [
+        {
+          "action": "Nhấn và thả chuột tại (200,100) mà không di chuyển.",
+          "expected": "Một đỉnh được thêm tại (200,100), giữa P1 và P2; số đỉnh tăng từ 4 lên 5; hình không đổi."
+        }
+      ],
+      "expected_result": "A có 5 đỉnh; đỉnh mới tại (200,100); hình trên ảnh không đổi so với trước khi click.",
+      "source_refs": [
+        "§AI01VE.5.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-014-07",
+      "title": "Kéo đỉnh ra ngoài ảnh: viền đứt đỏ và gợi ý khi đang kéo, không clamp",
+      "req_ids": [
+        "REQ-AI01VE-AI01-014"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-014-4",
+        "AC-AI01VE-AI01-014-3"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Error guessing, cảnh báo trực tiếp",
+      "preconditions": [
+        "Region PN đang ở chế độ edit",
+        "Ảnh rộng 400 px (x từ 0 đến 400); region Manual 'A' là hình vuông P1(100,100), P2(300,100), P3(300,300), P4(100,300)"
+      ],
+      "test_data": [
+        "Đỉnh P2 (300,100); kéo tới (440,100), vượt mép phải ảnh 40 px"
+      ],
+      "steps": [
+        {
+          "action": "Nhấn đỉnh P2, kéo vượt ngưỡng rồi tới (440,100), giữ chuột (chưa thả).",
+          "expected": "Viền hình chuyển thành nét đứt đỏ; hiện gợi ý [CẦN XÁC NHẬN] nội dung gợi ý; đỉnh P2 vẫn bám theo con trỏ ở x=440, không bị kéo lại trong ảnh."
+        }
+      ],
+      "expected_result": "Khi đang kéo: viền đứt đỏ, có gợi ý [CẦN XÁC NHẬN] nội dung; P2 đi tới (440,100) theo con trỏ (không clamp trực tiếp).",
+      "source_refs": [
+        "§AI01VE.5.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-014-08",
+      "title": "Thả đỉnh ra ngoài ảnh: region quay về hình cũ kèm gợi ý",
+      "req_ids": [
+        "REQ-AI01VE-AI01-014"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-014-5",
+        "AC-AI01VE-AI01-014-3"
+      ],
+      "type": "negative",
+      "priority": "high",
+      "technique": "Error guessing, từ chối khi thả",
+      "preconditions": [
+        "Region PN đang ở chế độ edit",
+        "Ảnh rộng 400 px; region Manual 'A' là hình vuông P1(100,100), P2(300,100), P3(300,300), P4(100,300)"
+      ],
+      "test_data": [
+        "Đỉnh P2 (300,100); kéo tới (440,100) (ngoài ảnh) rồi thả"
+      ],
+      "steps": [
+        {
+          "action": "Nhấn đỉnh P2, kéo tới (440,100), thả chuột.",
+          "expected": "Hình bị từ chối: A quay về hình trước khi kéo, P2 về (300,100); hiện gợi ý [CẦN XÁC NHẬN] nội dung gợi ý."
+        }
+      ],
+      "expected_result": "Sau khi thả, A trở về P2(300,100) như trước khi kéo; các đỉnh khác không đổi; hiện gợi ý [CẦN XÁC NHẬN] nội dung.",
+      "source_refs": [
+        "§AI01VE.5.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-014-09",
+      "title": "Kéo đỉnh làm hình tự cắt: viền đứt đỏ và gợi ý khi đang kéo",
+      "req_ids": [
+        "REQ-AI01VE-AI01-014"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-014-4",
+        "AC-AI01VE-AI01-014-4"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Error guessing, ràng buộc A-3",
+      "preconditions": [
+        "Region PN đang ở chế độ edit",
+        "Region Manual 'A' là hình vuông P1(100,100), P2(300,100), P3(300,300), P4(100,300)"
+      ],
+      "test_data": [
+        "Đỉnh P2 (300,100); kéo tới (250,350). Khi đó cạnh P1-P2' cắt cạnh P3-P4 tại khoảng (220,300)"
+      ],
+      "steps": [
+        {
+          "action": "Nhấn đỉnh P2, kéo vượt ngưỡng rồi tới (250,350), giữ chuột (chưa thả).",
+          "expected": "Viền hình chuyển thành nét đứt đỏ; hiện gợi ý [CẦN XÁC NHẬN] nội dung gợi ý; đỉnh P2 bám theo con trỏ tới (250,350)."
+        }
+      ],
+      "expected_result": "Khi đang kéo: viền đứt đỏ và gợi ý [CẦN XÁC NHẬN] nội dung; P2 ở (250,350) theo con trỏ, không bị chặn cứng.",
+      "source_refs": [
+        "§AI01VE.5.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-014-10",
+      "title": "Thả đỉnh làm hình tự cắt: region quay về hình cũ",
+      "req_ids": [
+        "REQ-AI01VE-AI01-014"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-014-5",
+        "AC-AI01VE-AI01-014-4"
+      ],
+      "type": "negative",
+      "priority": "high",
+      "technique": "Error guessing, ràng buộc A-3",
+      "preconditions": [
+        "Region PN đang ở chế độ edit",
+        "Region Manual 'A' là hình vuông P1(100,100), P2(300,100), P3(300,300), P4(100,300)"
+      ],
+      "test_data": [
+        "Đỉnh P2 (300,100); kéo tới (250,350) rồi thả"
+      ],
+      "steps": [
+        {
+          "action": "Nhấn đỉnh P2, kéo tới (250,350), thả chuột.",
+          "expected": "Hình bị từ chối: A quay về hình trước khi kéo; hiện gợi ý [CẦN XÁC NHẬN] nội dung gợi ý."
+        }
+      ],
+      "expected_result": "Sau khi thả, A trở về P2(300,100) như trước khi kéo, không còn hình tự cắt; hiện gợi ý [CẦN XÁC NHẬN] nội dung.",
+      "source_refs": [
+        "§AI01VE.5.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-014-11",
+      "title": "Một lần kéo hợp lệ là một bước undo",
+      "req_ids": [
+        "REQ-AI01VE-AI01-014"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-014-6",
+        "AC-AI01VE-AI01-014-5"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "State transition, undo",
+      "preconditions": [
+        "Region PN đang ở chế độ edit",
+        "Region Manual 'A' là hình vuông P1(100,100), P2(300,100), P3(300,300), P4(100,300)"
+      ],
+      "test_data": [
+        "Đỉnh P2 (300,100); kéo hợp lệ tới (350,120)"
+      ],
+      "steps": [
+        {
+          "action": "Nhấn đỉnh P2, kéo hợp lệ tới (350,120), thả chuột.",
+          "expected": "P2 nằm tại (350,120)."
+        },
+        {
+          "action": "Nhấn Ctrl+Z một lần.",
+          "expected": "P2 về đúng (300,100) chỉ với một lần Ctrl+Z; cả lần kéo được hoàn tác."
+        }
+      ],
+      "expected_result": "Một lần Ctrl+Z đưa P2 từ (350,120) về (300,100); không cần thêm lần Ctrl+Z nào.",
+      "source_refs": [
+        "§AI01VE.5.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-014-12",
+      "title": "Kéo hợp lệ region Auto chuyển Source từ Auto sang Manual",
+      "req_ids": [
+        "REQ-AI01VE-AI01-014"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-014-7",
+        "AC-AI01VE-AI01-014-5"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "State transition, Auto → Manual",
+      "preconditions": [
+        "Region PN đang ở chế độ edit",
+        "Region 'A' có Source = Auto (do AI sinh), là hình vuông P1(100,100), P2(300,100), P3(300,300), P4(100,300)"
+      ],
+      "test_data": [
+        "Đỉnh P2 (300,100); kéo hợp lệ tới (350,120)"
+      ],
+      "steps": [
+        {
+          "action": "Nhấn đỉnh P2, kéo hợp lệ tới (350,120), thả chuột.",
+          "expected": "Cột Source của A chuyển từ Auto sang Manual ngay sau khi thả."
+        }
+      ],
+      "expected_result": "Sau khi thả hợp lệ, Source của A = Manual; hình trên ảnh và bảng phản ánh đỉnh mới (350,120).",
+      "source_refs": [
+        "§AI01VE.5.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-014-13",
+      "title": "Kéo bị từ chối không chuyển Source của region Auto",
+      "req_ids": [
+        "REQ-AI01VE-AI01-014"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-014-7"
+      ],
+      "type": "negative",
+      "priority": "high",
+      "technique": "Error guessing, từ chối khi thả",
+      "preconditions": [
+        "Region PN đang ở chế độ edit",
+        "Region 'A' có Source = Auto, là hình vuông P1(100,100), P2(300,100), P3(300,300), P4(100,300); ảnh rộng 400 px"
+      ],
+      "test_data": [
+        "Đỉnh P2 (300,100); kéo tới (440,100) (ngoài ảnh) rồi thả"
+      ],
+      "steps": [
+        {
+          "action": "Nhấn đỉnh P2, kéo tới (440,100), thả chuột.",
+          "expected": "Hình bị từ chối và quay về cũ; Source của A không đổi."
+        }
+      ],
+      "expected_result": "Sau khi thả bị từ chối, Source của A vẫn là Auto.",
+      "source_refs": [
+        "§AI01VE.5.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-014-14",
+      "title": "Kéo bị từ chối không tạo bước undo",
+      "req_ids": [
+        "REQ-AI01VE-AI01-014"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-014-6",
+        "BR-AI01VE-AI01-014-5"
+      ],
+      "type": "negative",
+      "priority": "high",
+      "technique": "State transition, undo sau từ chối",
+      "preconditions": [
+        "Region PN đang ở chế độ edit",
+        "Region Manual 'A' là hình vuông P1(100,100), P2(300,100), P3(300,300), P4(100,300); ảnh rộng 400 px"
+      ],
+      "test_data": [
+        "Lần 1 (hợp lệ): P2 từ (300,100) tới (350,120). Lần 2 (vi phạm): P2 từ (350,120) tới (440,100) (ngoài ảnh) rồi thả"
+      ],
+      "steps": [
+        {
+          "action": "Kéo hợp lệ P2 từ (300,100) tới (350,120), thả chuột.",
+          "expected": "P2 nằm tại (350,120)."
+        },
+        {
+          "action": "Kéo P2 từ (350,120) tới (440,100) (ngoài ảnh), thả chuột.",
+          "expected": "Hình bị từ chối: P2 quay về (350,120)."
+        },
+        {
+          "action": "Nhấn Ctrl+Z một lần.",
+          "expected": "Lần kéo hợp lệ ở bước 1 bị hoàn tác: P2 về (300,100); lần kéo bị từ chối không tạo bước undo."
+        }
+      ],
+      "expected_result": "Ctrl+Z đầu tiên hoàn tác lần kéo hợp lệ, đưa P2 về (300,100), không phải hoàn tác lần kéo bị từ chối.",
+      "source_refs": [
+        "§AI01VE.5.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-014-15",
+      "title": "Đỉnh cách đúng 8 px vẫn được bắt là đỉnh (giới hạn trên)",
+      "req_ids": [
+        "REQ-AI01VE-AI01-014"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-014-1",
+        "AC-AI01VE-AI01-014-1"
+      ],
+      "type": "boundary",
+      "priority": "medium",
+      "technique": "BVA, max = 8 px",
+      "preconditions": [
+        "Region PN đang ở chế độ edit",
+        "Region Manual 'A' là hình vuông P1(100,100), P2(300,100), P3(300,300), P4(100,300)"
+      ],
+      "test_data": [
+        "Điểm nhấn (308,100): cách P2 đúng 8 px, cách cạnh P1-P2 và P2-P3 đều 8 px (ngoài 6 px); kéo tới (330,130)"
+      ],
+      "steps": [
+        {
+          "action": "Nhấn tại (308,100), kéo tới (330,130), thả chuột.",
+          "expected": "P2 bị kéo; đỉnh P2 di chuyển theo con trỏ tới (330,130); không thêm đỉnh mới."
+        }
+      ],
+      "expected_result": "P2 nằm tại (330,130) sau khi thả; số đỉnh vẫn là 4.",
+      "source_refs": [
+        "§AI01VE.5.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-014-16",
+      "title": "Điểm cách đỉnh 9 px không còn là vùng đỉnh (vượt giới hạn trên)",
+      "req_ids": [
+        "REQ-AI01VE-AI01-014"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-014-1"
+      ],
+      "type": "boundary",
+      "priority": "medium",
+      "technique": "BVA, max + 1 = 9 px",
+      "preconditions": [
+        "Region PN đang ở chế độ edit",
+        "Region Manual 'A' là hình vuông P1(100,100), P2(300,100), P3(300,300), P4(100,300)"
+      ],
+      "test_data": [
+        "Điểm nhấn (293.6,106.4): cách P2 đúng 9 px, cách mọi cạnh 6.4 px (ngoài 6 px), nằm trong hình; kéo 40 px sang phải"
+      ],
+      "steps": [
+        {
+          "action": "Nhấn tại (293.6,106.4), kéo 40 px sang phải, thả chuột.",
+          "expected": "Không kéo đỉnh P2; cả polygon tịnh tiến 40 px sang phải (vì điểm nằm trong region)."
+        }
+      ],
+      "expected_result": "P2 không bị kéo riêng; cả A tịnh tiến 40 px sang phải; số đỉnh vẫn là 4.",
+      "source_refs": [
+        "§AI01VE.5.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-014-17",
+      "title": "Điểm cách cạnh đúng 6 px vẫn được bắt là cạnh (giới hạn trên)",
+      "req_ids": [
+        "REQ-AI01VE-AI01-014",
+        "REQ-AI01VE-AI01-015"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-014-1",
+        "BR-AI01VE-AI01-014-3"
+      ],
+      "type": "boundary",
+      "priority": "medium",
+      "technique": "BVA, max = 6 px",
+      "preconditions": [
+        "Region PN đang ở chế độ edit",
+        "Region Manual 'A' là hình vuông P1(100,100), P2(300,100), P3(300,300), P4(100,300)"
+      ],
+      "test_data": [
+        "Điểm (200,106): cách cạnh P1-P2 đúng 6 px, cách mọi đỉnh trên 8 px; nhấn và thả không di chuyển"
+      ],
+      "steps": [
+        {
+          "action": "Nhấn và thả chuột tại (200,106) mà không di chuyển.",
+          "expected": "Một đỉnh được thêm trên cạnh P1-P2 tại (200,100); số đỉnh tăng từ 4 lên 5."
+        }
+      ],
+      "expected_result": "A có 5 đỉnh, đỉnh mới tại (200,100) trên cạnh P1-P2; hình không đổi.",
+      "source_refs": [
+        "§AI01VE.5.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-014-18",
+      "title": "Điểm cách cạnh 7 px không còn là vùng cạnh (vượt giới hạn trên)",
+      "req_ids": [
+        "REQ-AI01VE-AI01-014"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-014-1"
+      ],
+      "type": "boundary",
+      "priority": "medium",
+      "technique": "BVA, max + 1 = 7 px",
+      "preconditions": [
+        "Region PN đang ở chế độ edit",
+        "Region Manual 'A' là hình vuông P1(100,100), P2(300,100), P3(300,300), P4(100,300)"
+      ],
+      "test_data": [
+        "Điểm (200,107): cách cạnh P1-P2 đúng 7 px, cách mọi đỉnh trên 8 px, nằm trong hình; kéo 40 px sang phải"
+      ],
+      "steps": [
+        {
+          "action": "Nhấn tại (200,107), kéo 40 px sang phải, thả chuột.",
+          "expected": "Không thêm đỉnh; cả polygon tịnh tiến 40 px sang phải."
+        }
+      ],
+      "expected_result": "Số đỉnh vẫn là 4; cả A tịnh tiến 40 px sang phải; không có đỉnh mới trên cạnh P1-P2.",
+      "source_refs": [
+        "§AI01VE.5.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-014-19",
+      "title": "Di chuyển dưới ngưỡng kéo trên đỉnh không làm thay đổi hình",
+      "req_ids": [
+        "REQ-AI01VE-AI01-014"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-014-2",
+        "BR-AI01VE-AI01-014-3",
+        "AC-AI01VE-AI01-014-2"
+      ],
+      "type": "boundary",
+      "priority": "medium",
+      "technique": "BVA, ngưỡng kéo T-1 (T = QApplication::startDragDistance())",
+      "preconditions": [
+        "Region PN đang ở chế độ edit",
+        "Region Manual 'A' là hình vuông P1(100,100), P2(300,100), P3(300,300), P4(100,300)",
+        "Giá trị T của startDragDistance trên máy kiểm thử: [CẦN XÁC NHẬN]"
+      ],
+      "test_data": [
+        "Nhấn đỉnh P3 (300,300), di chuyển đúng T-1 px rồi thả (ví dụ 1 px nếu T ≥ 2 px)"
+      ],
+      "steps": [
+        {
+          "action": "Nhấn đỉnh P3, di chuyển T-1 px, thả chuột.",
+          "expected": "Không có thay đổi hình; không thêm đỉnh; không có bước undo mới."
+        }
+      ],
+      "expected_result": "P3 vẫn ở (300,300); số đỉnh vẫn là 4; Ctrl+Z không có bước mới từ thao tác này.",
+      "source_refs": [
+        "§AI01VE.5.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-014-20",
+      "title": "Kéo bắt đầu khi di chuyển vượt đúng ngưỡng kéo (T+1)",
+      "req_ids": [
+        "REQ-AI01VE-AI01-014"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-014-2"
+      ],
+      "type": "boundary",
+      "priority": "medium",
+      "technique": "BVA, ngưỡng kéo T+1 (T = QApplication::startDragDistance())",
+      "preconditions": [
+        "Region PN đang ở chế độ edit",
+        "Region Manual 'A' là hình vuông P1(100,100), P2(300,100), P3(300,300), P4(100,300)",
+        "Giá trị T của startDragDistance trên máy kiểm thử: [CẦN XÁC NHẬN]"
+      ],
+      "test_data": [
+        "Nhấn đỉnh P3 (300,300), di chuyển T+1 px theo phương x rồi thả"
+      ],
+      "steps": [
+        {
+          "action": "Nhấn đỉnh P3, di chuyển T+1 px sang phải, thả chuột.",
+          "expected": "Kéo bắt đầu: P3 bám theo con trỏ; sau khi thả P3 nằm tại vị trí mới."
+        }
+      ],
+      "expected_result": "P3 đã dịch chuyển sang phải khoảng T+1 px; các đỉnh khác không đổi; có một bước undo.",
+      "source_refs": [
+        "§AI01VE.5.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-014-21",
+      "title": "Kéo ra ngoài ảnh rồi kéo lại vào trong trước khi thả: hình được chấp nhận",
+      "req_ids": [
+        "REQ-AI01VE-AI01-014"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-014-5",
+        "BR-AI01VE-AI01-014-4"
+      ],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "State transition, kiểm tra hình khi thả",
+      "preconditions": [
+        "Region PN đang ở chế độ edit",
+        "Ảnh rộng 400 px; region Manual 'A' là hình vuông P1(100,100), P2(300,100), P3(300,300), P4(100,300)"
+      ],
+      "test_data": [
+        "Đỉnh P2 (300,100); kéo ra (440,100) (ngoài ảnh) rồi kéo về (350,120) (trong ảnh) trước khi thả"
+      ],
+      "steps": [
+        {
+          "action": "Nhấn đỉnh P2, kéo ra (440,100), rồi kéo về (350,120), thả chuột.",
+          "expected": "Hình ở thời điểm thả là hợp lệ nên được chấp nhận; không quay về hình cũ."
+        }
+      ],
+      "expected_result": "Sau khi thả, P2 nằm tại (350,120) và hình được chấp nhận; không quay về P2(300,100); không có gợi ý từ chối.",
+      "source_refs": [
+        "§AI01VE.5.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-014-22",
+      "title": "Người dùng kéo đỉnh region Manual ở edit mode được phép",
+      "req_ids": [
+        "REQ-AI01VE-AI01-014"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-014-2"
+      ],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Phân quyền, vai trò Người dùng được phép",
+      "preconditions": [
+        "Người dùng (annotator) đăng nhập và mở Feedback tab của AI-01",
+        "Region Manual 'A' là hình vuông P1(100,100), P2(300,100), P3(300,300), P4(100,300), đang ở chế độ edit"
+      ],
+      "test_data": [
+        "Đỉnh P2 (300,100); kéo vượt ngưỡng tới (350,120), thả"
+      ],
+      "steps": [
+        {
+          "action": "Người dùng nhấn đỉnh P2, kéo vượt ngưỡng tới (350,120), thả chuột.",
+          "expected": "Thao tác được thực hiện: đỉnh P2 đổi vị trí và hình cập nhật trên ảnh."
+        }
+      ],
+      "expected_result": "Vai trò Người dùng kéo đỉnh thành công: P2 nằm tại (350,120); hình và bảng cập nhật; Source giữ Manual.",
+      "source_refs": [
+        "§AI01VE.5.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-014-23",
+      "title": "Vai trò AI không thực hiện thao tác kéo; Source chỉ đổi khi người dùng kéo hợp lệ",
+      "req_ids": [
+        "REQ-AI01VE-AI01-014"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-014-7"
+      ],
+      "type": "authorization",
+      "priority": "medium",
+      "technique": "Phân quyền, vai trò AI (nguồn Auto)",
+      "preconditions": [
+        "Region PN do AI sinh, Source = Auto, là hình vuông P1(100,100), P2(300,100), P3(300,300), P4(100,300)",
+        "Ma trận vai trò: AI chỉ được Sinh region có Source = Auto; không có thao tác kéo"
+      ],
+      "test_data": [
+        "Không có thao tác kéo của người dùng trên region A trong bước 1; sau đó người dùng kéo hợp lệ P2 tới (350,120) ở bước 2"
+      ],
+      "steps": [
+        {
+          "action": "Không thao tác kéo nào trên region A; quan sát Source của A.",
+          "expected": "Source của A vẫn là Auto; không có thay đổi hình nào do AI tạo ra."
+        },
+        {
+          "action": "Người dùng kéo hợp lệ đỉnh P2 tới (350,120), thả chuột.",
+          "expected": "Source của A chuyển từ Auto sang Manual."
+        }
+      ],
+      "expected_result": "Source của A chỉ đổi từ Auto sang Manual sau kéo hợp lệ của người dùng. [CẦN XÁC NHẬN] ma trận vai trò không liệt kê thao tác cấm đối với AI; cần xác nhận AI không được tự sửa hình.",
+      "source_refs": [
+        "§AI01VE.5.4-p1"
+      ]
+    }
+  ],
+  "not_applicable": []
+}

@@ -1,0 +1,274 @@
+{
+  "findings": [
+    {
+      "id": "",
+      "kind": "ambiguous",
+      "severity": "major",
+      "req_id": "REQ-AI01EVAL-WELLLOCK-002",
+      "tc_ids": ["TC-AI01EVAL-WELLLOCK-004-07", "TC-AI01EVAL-WELLLOCK-002-11", "TC-AI01EVAL-WELLLOCK-009-10", "TC-AI01EVAL-WELLLOCK-011-08"],
+      "detail": "Mốc đúng 10 phút không có input: TC-004-07 (bước 2) khẳng định khóa được nhả tại 10:10:00, trong khi TC-002-11, TC-009-10 và TC-011-08 ghi [CẦN XÁC NHẬN] cho cùng mốc. Spec viết 'sau 10 phút không có input' nên theo nghĩa đen chưa xác định tại đúng 10:00. Bộ test đang có kết quả mâu thuẫn cho cùng một điều kiện.",
+      "suggestion": "Chốt quy ước nhả khóa tại mốc 10:00 với đội nghiệp vụ rồi áp dụng đồng nhất cho mọi case. Nếu chưa chốt: đổi bước 2 của TC-004-07 thành [CẦN XÁC NHẬN] và giữ BVA 9:59 và 10:01 (đã có ở TC-002-09, TC-002-10, TC-009-09). Không khẳng định kết quả tại đúng 10:00 khi chưa có quy ước.",
+      "source_refs": ["§AI01EVAL.14.11-p2"]
+    },
+    {
+      "id": "",
+      "kind": "ambiguous",
+      "severity": "major",
+      "req_id": "REQ-AI01EVAL-WELLLOCK-003",
+      "tc_ids": ["TC-AI01EVAL-WELLLOCK-003-04", "TC-AI01EVAL-WELLLOCK-004-06", "TC-AI01EVAL-WELLLOCK-006-15"],
+      "detail": "Biên 5:00 sau refresh cuối: TC-003-04 coi đây là [CẦN XÁC NHẬN], nhưng TC-004-06 (bước 2: 'Vẫn là banner held' lúc 10:20:00) và TC-006-15 (bước 1: hộp held tại 10:20:00) khẳng định held như kết quả đã biết. Spec viết 'không được refresh HƠN 5 phút' nên theo nghĩa đen 5:00 chưa vượt ngưỡng, nhưng spec không nêu tường minh. Ba case cùng kiểm một biên mà không thống nhất.",
+      "suggestion": "Chốt quy ước biên 5:00 và áp dụng cho cả ba case. Nếu theo nghĩa đen (held tại 5:00): đổi expected của TC-003-04 thành banner held và giữ TC-004-06, TC-006-15. Nếu chưa chốt: chuyển khẳng định held trong TC-004-06 bước 2 và TC-006-15 bước 1 thành [CẦN XÁC NHẬN].",
+      "source_refs": ["§AI01EVAL.14.11-p2"]
+    },
+    {
+      "id": "",
+      "kind": "ambiguous",
+      "severity": "major",
+      "req_id": "REQ-AI01EVAL-WELLLOCK-002",
+      "tc_ids": ["TC-AI01EVAL-WELLLOCK-002-03", "TC-AI01EVAL-WELLLOCK-002-04", "TC-AI01EVAL-WELLLOCK-002-05", "TC-AI01EVAL-WELLLOCK-002-06", "TC-AI01EVAL-WELLLOCK-002-07", "TC-AI01EVAL-WELLLOCK-007-01", "TC-AI01EVAL-WELLLOCK-010-09"],
+      "detail": "Spec §14.11 chỉ nói 'Released' (nhả khóa) mà không quy định trạng thái file 03-edit.json sau khi nhả: bị xóa, rỗng, giữ PC name cũ hay đổi holder. Nhiều case kiểm nhả bằng cách đọc file ('không còn PC-LAB1 giữ', 'không còn mang PC-LAB2', 'đã nhả') nên expected không đo được. Mục 14.10 (đoạn chưa có ID trong spec_tagged.md) có quy định tương tự cho file khóa khung (ghi danh sách rỗng, không xóa), còn §14.11 thì không có. TC-010-09 đã đánh [CẦN XÁC NHẬN] cho điểm này, các case trên thì không.",
+      "suggestion": "Bổ sung quy ước trạng thái file khi nhả vào spec hoặc đánh [CẦN XÁC NHẬN]. Khi có quy ước, viết lại expected của các case trên theo quy ước đó. Với case cần xác nhận trạng thái nhả, ưu tiên kiểm bằng hành vi quan sát được trên PC khác (banner, Retry lấy được khóa hay không) thay vì đọc nội dung file.",
+      "source_refs": ["§AI01EVAL.14.11-p2"]
+    },
+    {
+      "id": "",
+      "kind": "missing_coverage",
+      "severity": "major",
+      "req_id": "REQ-AI01EVAL-WELLLOCK-002",
+      "tc_ids": [],
+      "detail": "BR-002-4 và §14.11-p2 liệt kê ba loại input làm mốc 10 phút: mouse press, key, wheel ở bất kỳ đâu trong app. Chỉ có wheel ngoài vùng AI (TC-002-13) và mouse press trên ảnh (TC-002-12) được kiểm là reset idle. Không có case nào kiểm phím (key) hoặc mouse press ngoài vùng AI Annotation có reset mốc 10 phút. TC-009-08 chỉ kiểm phím KHÔNG lấy lại khóa sau nhả, không kiểm reset.",
+      "suggestion": "Thêm case: không thao tác chuột 9 phút 30 giây, nhấn một phím lúc 10:09:30, kiểm khóa còn held lúc 10:19:29 và được nhả sau 10:19:30. Thêm case tương tự với mouse press ở vùng ngoài AI Annotation (ví dụ lưới well bên trái).",
+      "source_refs": ["§AI01EVAL.14.11-p2"]
+    },
+    {
+      "id": "",
+      "kind": "missing_coverage",
+      "severity": "major",
+      "req_id": "REQ-AI01EVAL-WELLLOCK-005",
+      "tc_ids": ["TC-AI01EVAL-WELLLOCK-005-05"],
+      "detail": "BR-005-1 và §14.11-p2 liệt kê 'AI-08 / AI-10 Save' là hành động bị từ chối khi view only. TC-005-05 ghi 'AI-08/AI-10 Save' trong expected_result nhưng các bước chỉ thử AI-08; không có bước nào thao tác Save của AI-10 (điểm Gardner). Hành động AI-10 được nêu trong expected nhưng không được kiểm.",
+      "suggestion": "Thêm bước vào TC-005-05: ở view only, chọn một điểm AI-10 rồi bấm Save (hoặc Enter); kiểm không lưu, giá trị cũ không đổi, toast 'Well 03 is being edited on PC-LAB2 (user astec) since 10:15 – view only'. Hoặc, nếu chủ ý tách, tạo case riêng cho AI-10 và bỏ 'AI-10' khỏi expected của TC-005-05.",
+      "source_refs": ["§AI01EVAL.14.11-p2"]
+    },
+    {
+      "id": "",
+      "kind": "contradicts_spec",
+      "severity": "major",
+      "req_id": "REQ-AI01EVAL-WELLLOCK-004",
+      "tc_ids": ["TC-AI01EVAL-WELLLOCK-012-13", "TC-AI01EVAL-WELLLOCK-001-16", "TC-AI01EVAL-WELLLOCK-004-03", "TC-AI01EVAL-WELLLOCK-011-03"],
+      "detail": "Cùng điều kiện 'share mất kết nối khi đọc file khóa': TC-012-13 expected holder = 'an unknown PC', còn TC-001-16, TC-004-03 và TC-011-03 expected banner 'the well lock cannot be checked: <error>' và không có holder. §14.11-p4 chỉ định 'an unknown PC' cho file khóa không đọc được; §14.11-p3 chỉ định banner not checkable khi không kiểm tra được khóa. Spec không phân biệt rõ hai loại lỗi nên TC-012-13 mâu thuẫn với ba case còn lại. Tương tự, TC-003-06 và TC-003-13 (last-refresh sai hoặc thiếu) dùng banner not checkable, còn TC-001-06, TC-004-12 và TC-012-05 (JSON hỏng) dùng holder 'an unknown PC'; spec không nêu tiêu chí phân loại giữa hai trường hợp.",
+      "suggestion": "Chốt tiêu chí phân loại: lỗi truy cập share hoặc không kiểm tra được → banner not checkable, không hiển thị holder; nội dung file hỏng hoặc không parse được → holder 'an unknown PC'; xác định rõ thiếu/sai last-refresh thuộc loại nào. Sửa TC-012-13 cho khớp tiêu chí (hoặc đánh [CẦN XÁC NHẬN] nếu chưa chốt).",
+      "source_refs": ["§AI01EVAL.14.11-p2", "§AI01EVAL.14.11-p3", "§AI01EVAL.14.11-p4"]
+    },
+    {
+      "id": "",
+      "kind": "ambiguous",
+      "severity": "major",
+      "req_id": "REQ-AI01EVAL-WELLLOCK-006",
+      "tc_ids": ["TC-AI01EVAL-WELLLOCK-001-13", "TC-AI01EVAL-WELLLOCK-006-07", "TC-AI01EVAL-WELLLOCK-006-08", "TC-AI01EVAL-WELLLOCK-006-10", "TC-AI01EVAL-WELLLOCK-008-09", "TC-AI01EVAL-WELLLOCK-011-18"],
+      "detail": "Các case take over yêu cầu PC cũ có 'thay đổi chưa ghi' (TC-006-07: vừa vẽ 1 region; TC-008-09: Evaluation = 3). Nhưng mục 14.2 (đoạn chưa có ID trong spec_tagged.md) quy định autosave debounce khoảng 1 giây sau mỗi thay đổi và flush khi đổi well, nên thay đổi thường đã được ghi trước khi take over. Các case không nêu cách tạo thay đổi chưa ghi có kiểm soát. Vì vậy expected 'region vừa vẽ bị bỏ khỏi ảnh' (TC-006-07) hoặc 'file không chứa thay đổi' (TC-006-10, TC-008-09) có thể sai nếu thay đổi đã được ghi.",
+      "suggestion": "Thêm vào precondition cách tạo thay đổi chưa ghi có kiểm soát, ví dụ thư mục feedback/ chuyển read-only như TC-002-15 (khi đó spec yêu cầu toast 'Not saved – AI-01: <system error>'). Nếu thay đổi đã được ghi trước takeover, sửa expected: region đã ghi vẫn còn trong file, chỉ thao tác sau takeover bị chặn.",
+      "source_refs": ["§AI01EVAL.14.11-p2"]
+    },
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-AI01EVAL-WELLLOCK-001",
+      "tc_ids": ["TC-AI01EVAL-WELLLOCK-001-09", "TC-AI01EVAL-WELLLOCK-002-23", "TC-AI01EVAL-WELLLOCK-004-09", "TC-AI01EVAL-WELLLOCK-011-11"],
+      "detail": "Bốn case cùng kiểm một ý: PC giữ khóa vẽ được, không có banner view only, khối sửa không bị làm mờ. TC-001-09 và TC-002-23 gần như cùng bước (vẽ Polygon + PN trên well 03); TC-004-09 và TC-011-11 chỉ khác ở điểm kiểm banner hoặc khối làm mờ.",
+      "suggestion": "Giữ TC-001-09 và bổ sung kiểm khối Annotate/Frame review/Sync/Evaluation không bị làm mờ (từ TC-004-09). Bỏ TC-002-23 và TC-011-11.",
+      "source_refs": ["§AI01EVAL.14.11-p2", "§AI01EVAL.14.11-p3"]
+    },
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-AI01EVAL-WELLLOCK-005",
+      "tc_ids": ["TC-AI01EVAL-WELLLOCK-001-10", "TC-AI01EVAL-WELLLOCK-002-24", "TC-AI01EVAL-WELLLOCK-007-06", "TC-AI01EVAL-WELLLOCK-012-10"],
+      "detail": "Bốn case cùng kiểm: PC chỉ xem vẽ trên well đang bị khóa thì không tạo region và hiện toast 'Well 03 is being edited on PC-LAB2 (user astec) since 10:15 – view only'. Các bước gần như giống nhau; TC-012-10 chỉ khác ở mục tiêu kiểm holder trong toast.",
+      "suggestion": "Giữ TC-001-10 (có kiểm không ghi file) và bỏ TC-002-24, TC-007-06. Gộp kiểm holder của TC-012-10 vào TC-001-10 nếu cần.",
+      "source_refs": ["§AI01EVAL.14.11-p2", "§AI01EVAL.14.11-p3"]
+    },
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-AI01EVAL-WELLLOCK-006",
+      "tc_ids": ["TC-AI01EVAL-WELLLOCK-001-11", "TC-AI01EVAL-WELLLOCK-002-25", "TC-AI01EVAL-WELLLOCK-009-07", "TC-AI01EVAL-WELLLOCK-011-12"],
+      "detail": "Các case kiểm Retry lấy được khóa khi khóa trống (banner biến mất, lấy được khóa, toast 'Well 03 is now editable'). TC-006-01 đã là happy path đầy đủ. TC-002-25, TC-009-07 và TC-011-12 lặp lại kết quả đó; TC-001-11 chỉ khác ở nguyên nhân view only (không kiểm được khóa trước đó).",
+      "suggestion": "Giữ TC-006-01 (happy path) và TC-001-11 (nguyên nhân không kiểm được khóa). Bỏ TC-002-25, TC-009-07, TC-011-12 hoặc chuyển thành biến thể có điều kiện khác (ví dụ sau idle khi file đã đổi).",
+      "source_refs": ["§AI01EVAL.14.11-p2", "§AI01EVAL.14.11-p3"]
+    },
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-AI01EVAL-WELLLOCK-006",
+      "tc_ids": ["TC-AI01EVAL-WELLLOCK-001-12", "TC-AI01EVAL-WELLLOCK-002-26", "TC-AI01EVAL-WELLLOCK-006-06", "TC-AI01EVAL-WELLLOCK-011-15", "TC-AI01EVAL-WELLLOCK-012-11"],
+      "detail": "Năm case cùng kiểm: bấm Take over khi held, hộp xác nhận mặc định No, chọn No hoặc Enter thì khóa không đổi. TC-002-26 và TC-011-15 gần như trùng TC-001-12; TC-006-06 là biến thể Enter; TC-012-11 chỉ khác ở kiểm holder trong hộp.",
+      "suggestion": "Giữ TC-006-06 (kiểm Enter và mặc định No) và TC-001-12 (kiểm nội dung và chọn No). Bỏ TC-002-26 và TC-011-15. Gộp kiểm holder của TC-012-11 vào TC-001-12.",
+      "source_refs": ["§AI01EVAL.14.11-p2", "§AI01EVAL.14.11-p3"]
+    },
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-AI01EVAL-WELLLOCK-006",
+      "tc_ids": ["TC-AI01EVAL-WELLLOCK-002-27", "TC-AI01EVAL-WELLLOCK-006-08", "TC-AI01EVAL-WELLLOCK-011-18"],
+      "detail": "Ba case kiểm lại hành vi đã có ở TC-001-13 và TC-006-07: PC cũ nhận toast 'Well 03 was taken over by PC-LAB3 (user astec) – your last changes were not saved' và thay đổi chưa ghi bị bỏ. TC-006-08 chỉ kiểm chuỗi toast nguyên văn, đã được TC-001-13 bước 2 và TC-011-18 kiểm lại.",
+      "suggestion": "Giữ TC-001-13 (luồng đầy đủ) và TC-006-08 (kiểm chuỗi nguyên văn). Bỏ TC-002-27 và TC-011-18 hoặc gộp vào TC-001-13.",
+      "source_refs": ["§AI01EVAL.14.11-p2", "§AI01EVAL.14.11-p3"]
+    },
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-AI01EVAL-WELLLOCK-011",
+      "tc_ids": ["TC-AI01EVAL-WELLLOCK-011-01", "TC-AI01EVAL-WELLLOCK-011-02", "TC-AI01EVAL-WELLLOCK-011-03", "TC-AI01EVAL-WELLLOCK-011-04", "TC-AI01EVAL-WELLLOCK-011-05", "TC-AI01EVAL-WELLLOCK-011-06", "TC-AI01EVAL-WELLLOCK-011-12", "TC-AI01EVAL-WELLLOCK-011-14", "TC-AI01EVAL-WELLLOCK-011-16", "TC-AI01EVAL-WELLLOCK-011-17", "TC-AI01EVAL-WELLLOCK-011-19", "TC-AI01EVAL-WELLLOCK-011-20", "TC-AI01EVAL-WELLLOCK-011-21"],
+      "detail": "REQ-011 kiểm nguyên văn chuỗi, nhưng mỗi chuỗi đã được kiểm ở case của REQ tương ứng: banner held, expired, not checkable, idle và nút banner ở TC-004-01 đến TC-004-04; take over held và expired ở TC-006-03 đến TC-006-05; editable ở TC-006-01 và TC-006-11; lock lost ở TC-006-08; Not saved ở TC-006-09; reloaded on select ở TC-008-04. Các case REQ-011 trùng kết quả với case gốc, làm phình bộ test mà không thêm lớp tương đương mới.",
+      "suggestion": "Gộp kiểm tra chuỗi thành một bộ theo bảng §14.11-p3, mỗi tình huống một bước kiểm chuỗi, và bỏ các case REQ-011 đã có ở REQ-004/006/008. Giữ REQ-011 cho chuỗi chưa được kiểm ở đâu khác.",
+      "source_refs": ["§AI01EVAL.14.11-p3"]
+    },
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-AI01EVAL-WELLLOCK-002",
+      "tc_ids": ["TC-AI01EVAL-WELLLOCK-002-09", "TC-AI01EVAL-WELLLOCK-002-10", "TC-AI01EVAL-WELLLOCK-004-07", "TC-AI01EVAL-WELLLOCK-006-14", "TC-AI01EVAL-WELLLOCK-009-09", "TC-AI01EVAL-WELLLOCK-011-07", "TC-AI01EVAL-WELLLOCK-011-09"],
+      "detail": "Cùng một biên 10 phút (9:59 còn giữ, 10:01 nhả) được kiểm lặp lại ở bảy case thuộc năm REQ. Các case khác nhau chủ yếu ở điểm bắt đầu idle hoặc điều kiện phụ, không tạo lớp tương đương mới.",
+      "suggestion": "Giữ một bộ BVA 9:59 và 10:01 ở REQ-002 (TC-002-09, TC-002-10). Ở các REQ khác chỉ giữ biến thể kiểm điều kiện riêng của REQ đó (ví dụ TC-009-09 cho trường hợp có click sau idle), bỏ phần lặp biên.",
+      "source_refs": ["§AI01EVAL.14.11-p2"]
+    },
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-AI01EVAL-WELLLOCK-003",
+      "tc_ids": ["TC-AI01EVAL-WELLLOCK-001-15", "TC-AI01EVAL-WELLLOCK-003-07", "TC-AI01EVAL-WELLLOCK-004-02", "TC-AI01EVAL-WELLLOCK-011-02", "TC-AI01EVAL-WELLLOCK-012-12"],
+      "detail": "Cùng kiểm: PC giữ khóa không refresh quá 5 phút thì PC khác thấy banner expired 'View only – the lock of PC-LAB2 (user astec) expired, last seen 10:15' kèm Retry và Take over. TC-004-02 và TC-011-02 chỉ kiểm banner; TC-012-12 thêm kiểm định dạng holder; TC-001-15 và TC-003-07 thêm nguyên nhân (PC crash).",
+      "suggestion": "Giữ TC-003-07 (PC crash, luồng thực) và TC-004-02 (banner). Bỏ TC-001-15 (trùng TC-003-07) và TC-011-02 (trùng TC-004-02). Gộp kiểm định dạng holder của TC-012-12 vào TC-004-02.",
+      "source_refs": ["§AI01EVAL.14.11-p2", "§AI01EVAL.14.11-p3"]
+    },
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-AI01EVAL-WELLLOCK-004",
+      "tc_ids": ["TC-AI01EVAL-WELLLOCK-001-16", "TC-AI01EVAL-WELLLOCK-004-03", "TC-AI01EVAL-WELLLOCK-006-13"],
+      "detail": "Ba case cùng kiểm: share không truy cập được khi đọc khóa thì banner 'View only – the well lock cannot be checked: <error>' và chỉ có Retry. TC-001-16 thêm bước sửa bị từ chối, phần này đã có ở TC-005-10; TC-006-13 chỉ kiểm nút.",
+      "suggestion": "Giữ TC-004-03. Bỏ TC-006-13 (trùng). Bỏ bước sửa bị từ chối ở TC-001-16 vì đã có ở TC-005-10, hoặc bỏ cả TC-001-16 nếu không cần kiểm thêm.",
+      "source_refs": ["§AI01EVAL.14.11-p2", "§AI01EVAL.14.11-p3"]
+    },
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-AI01EVAL-WELLLOCK-010",
+      "tc_ids": ["TC-AI01EVAL-WELLLOCK-001-05", "TC-AI01EVAL-WELLLOCK-002-21", "TC-AI01EVAL-WELLLOCK-010-01"],
+      "detail": "Ba case cùng kiểm: dish không có thư mục annotation, chọn well thì không tạo feedback-edit/NN-edit.json. TC-002-21 và TC-001-05 chỉ khác dữ liệu đầu vào so với TC-010-01.",
+      "suggestion": "Giữ TC-010-01 (đã có đủ tiền điều kiện và đường dẫn). Bỏ TC-002-21 và TC-001-05, hoặc đổi TC-001-05 thành biến thể lỗi khác nếu cần.",
+      "source_refs": ["§AI01EVAL.14.11-p2"]
+    },
+    {
+      "id": "",
+      "kind": "ambiguous",
+      "severity": "minor",
+      "req_id": "REQ-AI01EVAL-WELLLOCK-010",
+      "tc_ids": ["TC-AI01EVAL-WELLLOCK-010-02", "TC-AI01EVAL-WELLLOCK-010-03"],
+      "detail": "Spec: 'Without an annotation folder the lock is not used', tức không có khóa và không có vai trò giữ hay chỉ xem. TC-010-02 gọi người vẽ là 'Annotator (vai trò PC giữ khóa)', TC-010-03 gọi PC-LAB3 là 'PC chỉ xem (view only)' trong khi precondition ghi PC-LAB3 không có khóa. Nhãn vai trò không khớp trạng thái đã mô tả. TC-010-03 cũng trùng kết quả với TC-010-02.",
+      "suggestion": "Đổi nhãn thành 'PC mở well không có khóa' và bỏ TC-010-03 (trùng TC-010-02), hoặc gộp hai PC vào một case.",
+      "source_refs": ["§AI01EVAL.14.11-p2"]
+    },
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-AI01EVAL-WELLLOCK-012",
+      "tc_ids": ["TC-AI01EVAL-WELLLOCK-001-06", "TC-AI01EVAL-WELLLOCK-004-12", "TC-AI01EVAL-WELLLOCK-012-05"],
+      "detail": "Cùng kiểm: file khóa hỏng thì holder hiển thị 'an unknown PC'. TC-004-12 và TC-012-05 gần như giống nhau. TC-001-06 thêm kiểm view only và việc từ chối sửa.",
+      "suggestion": "Giữ TC-012-05 (kiểm holder) và TC-001-06 (kiểm view only và từ chối sửa). Bỏ TC-004-12 (trùng TC-012-05; phần banner đã được đánh [CẦN XÁC NHẬN]).",
+      "source_refs": ["§AI01EVAL.14.11-p4"]
+    },
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-AI01EVAL-WELLLOCK-005",
+      "tc_ids": ["TC-AI01EVAL-WELLLOCK-004-10", "TC-AI01EVAL-WELLLOCK-005-06"],
+      "detail": "Hai case cùng kiểm Sync AI Data và Frame review bị từ chối kèm toast; các bước và kết quả gần như giống nhau.",
+      "suggestion": "Giữ TC-005-06 (kiểm cả dữ liệu AI và trạng thái Open) và bỏ TC-004-10, hoặc giữ TC-004-10 và chuyển phần kiểm làm mờ sang TC-004-05.",
+      "source_refs": ["§AI01EVAL.14.11-p2", "§AI01EVAL.14.11-p3"]
+    },
+    {
+      "id": "",
+      "kind": "not_traceable",
+      "severity": "minor",
+      "req_id": "REQ-AI01EVAL-WELLLOCK-007",
+      "tc_ids": ["TC-AI01EVAL-WELLLOCK-004-10", "TC-AI01EVAL-WELLLOCK-002-25", "TC-AI01EVAL-WELLLOCK-007-06", "TC-AI01EVAL-WELLLOCK-007-08", "TC-AI01EVAL-WELLLOCK-007-09", "TC-AI01EVAL-WELLLOCK-008-07"],
+      "detail": "Covers không khớp nội dung kiểm: TC-004-10 khai BR-004-3 và AC-004-5 (làm mờ khối, bỏ công cụ vẽ) nhưng bước chỉ kiểm Sync AI Data và Frame review; TC-002-25 khai BR-002-1 (lấy khóa khi chọn well) nhưng chỉ kiểm Retry; TC-007-06 và TC-007-08 khai BR-007-3 (đọc lại file) nhưng không kiểm việc đọc lại; TC-007-09 khai BR-007-1 (re-check mỗi 30 giây) nhưng chỉ kiểm điều hướng, zoom, copy; TC-008-07 khai BR-008-2 (kiểm khóa trước khi ghi) nhưng chỉ kiểm chặn vẽ do view only, không có lần ghi nào được kiểm khóa.",
+      "suggestion": "Sửa covers theo nội dung kiểm thực tế (ví dụ TC-007-06 → BR-AI01EVAL-WELLLOCK-004-1, BR-AI01EVAL-WELLLOCK-005-1; TC-007-09 → BR-AI01EVAL-WELLLOCK-005-4; TC-007-08 → BR-AI01EVAL-WELLLOCK-007-2), hoặc bổ sung bước kiểm đúng BR đã khai. Với TC-004-10, thêm bước kiểm làm mờ nếu giữ AC-004-5 trong covers.",
+      "source_refs": ["§AI01EVAL.14.11-p2", "§AI01EVAL.14.11-p3"]
+    },
+    {
+      "id": "",
+      "kind": "not_traceable",
+      "severity": "minor",
+      "req_id": "REQ-AI01EVAL-WELLLOCK-002",
+      "tc_ids": ["TC-AI01EVAL-WELLLOCK-002-26", "TC-AI01EVAL-WELLLOCK-002-27", "TC-AI01EVAL-WELLLOCK-005-11", "TC-AI01EVAL-WELLLOCK-011-11", "TC-AI01EVAL-WELLLOCK-011-13"],
+      "detail": "Năm case có covers rỗng dù kiểm BR/AC cụ thể. TC-002-26 và TC-002-27 nằm dưới REQ-002 nhưng kiểm hành vi Take over của REQ-006 (BR-006-2, BR-006-5, AC-006-4). TC-005-11 đối chứng quyền vẽ của PC giữ khóa (BR-005-1), TC-011-11 kiểm PC giữ khóa không có banner (BR-004-1), TC-011-13 kiểm Retry khi khóa còn bị giữ (BR-006-1, AC-006-1).",
+      "suggestion": "Điền covers đúng BR/AC tương ứng. Chuyển TC-002-26 và TC-002-27 sang REQ-006 nếu có thể. Đây là lỗi truy vết, không làm thay đổi nội dung kiểm.",
+      "source_refs": ["§AI01EVAL.14.11-p2", "§AI01EVAL.14.11-p3"]
+    },
+    {
+      "id": "",
+      "kind": "ambiguous",
+      "severity": "minor",
+      "req_id": "REQ-AI01EVAL-WELLLOCK-002",
+      "tc_ids": ["TC-AI01EVAL-WELLLOCK-002-11", "TC-AI01EVAL-WELLLOCK-002-14", "TC-AI01EVAL-WELLLOCK-003-04", "TC-AI01EVAL-WELLLOCK-004-11", "TC-AI01EVAL-WELLLOCK-008-11", "TC-AI01EVAL-WELLLOCK-012-06", "TC-AI01EVAL-WELLLOCK-012-14"],
+      "detail": "Expected của các case này chỉ gồm [CẦN XÁC NHẬN], không có kết quả nào đo được: TC-002-11 (mốc 10:00), TC-002-14 (mouse move), TC-003-04 (biên 5:00), TC-004-11 (refresh thất bại), TC-008-11 (đọc lại file thất bại), TC-012-06 (tên PC rỗng), TC-012-14 (lệch giờ giữa hai PC). Đây là câu hỏi mở đặt trong bộ test nên làm lẫn lộn các case kiểm được.",
+      "suggestion": "Chuyển các câu hỏi này sang danh sách câu hỏi mở (hoặc not_applicable có lý do). Nếu giữ là case, viết ít nhất một kết quả quan sát được theo phần spec đã nêu. Ví dụ TC-002-14: spec liệt kê rõ mouse press, key, wheel, nên có thể kiểm mouse move không reset idle theo danh sách đó.",
+      "source_refs": ["§AI01EVAL.14.11-p2"]
+    },
+    {
+      "id": "",
+      "kind": "ambiguous",
+      "severity": "minor",
+      "req_id": "REQ-AI01EVAL-WELLLOCK-009",
+      "tc_ids": ["TC-AI01EVAL-WELLLOCK-005-13", "TC-AI01EVAL-WELLLOCK-008-03", "TC-AI01EVAL-WELLLOCK-009-03", "TC-AI01EVAL-WELLLOCK-009-05", "TC-AI01EVAL-WELLLOCK-009-06"],
+      "detail": "Precondition phụ thuộc vào việc chạy trước một case khác: TC-009-03 (sau 'TC-WELLLOCK-009-02'), TC-009-05 (sau 'TC-WELLLOCK-009-04'), TC-009-06 (sau 'TC-WELLLOCK-009-01'), TC-005-13 (xem 'TC-WELLLOCK-005-07'), TC-008-03 (cùng tiền điều kiện 'TC-AI01EVAL-WELLLOCK-008-01'). Các tham chiếu 'TC-WELLLOCK-…' thiếu tiền tố AI01EVAL nên không trỏ tới ID thật trong designs. Phụ thuộc chuỗi làm case không chạy độc lập được.",
+      "suggestion": "Sửa tham chiếu thành ID đầy đủ 'TC-AI01EVAL-WELLLOCK-…'. Viết lại precondition thành trạng thái cụ thể (ví dụ 'khóa đã nhả do idle, file không đổi') thay vì 'đã thực hiện case X', để mỗi case tự dựng được tiền điều kiện.",
+      "source_refs": ["§AI01EVAL.14.11-p2", "§AI01EVAL.14.11-p3"]
+    },
+    {
+      "id": "",
+      "kind": "not_traceable",
+      "severity": "minor",
+      "req_id": "REQ-AI01EVAL-WELLLOCK-011",
+      "tc_ids": ["TC-AI01EVAL-WELLLOCK-004-11", "TC-AI01EVAL-WELLLOCK-005-12", "TC-AI01EVAL-WELLLOCK-005-13", "TC-AI01EVAL-WELLLOCK-011-22", "TC-AI01EVAL-WELLLOCK-011-23"],
+      "detail": "Expected và precondition tham chiếu 'Q-AI01EVAL-008' (TC-004-11) và 'Q-AI01EVAL-009' (TC-005-12, TC-005-13, TC-011-22, TC-011-23). Danh sách câu hỏi này không có trong spec_tagged.md; requirement dùng mã 'Q-008' và 'Q-009' nên định dạng mã không khớp. Không truy được tới nguồn trong spec.",
+      "suggestion": "Ghi rõ nguồn câu hỏi (tên file hoặc danh sách Q) và dùng cùng một định dạng mã với requirement. Nếu câu hỏi không có trong spec, thay bằng nội dung [CẦN XÁC NHẬN] ngắn gọn ngay trong expected.",
+      "source_refs": ["§AI01EVAL.14.11-p2", "§AI01EVAL.14.11-p3"]
+    },
+    {
+      "id": "",
+      "kind": "wrong_expected",
+      "severity": "minor",
+      "req_id": "REQ-AI01EVAL-WELLLOCK-003",
+      "tc_ids": ["TC-AI01EVAL-WELLLOCK-003-02"],
+      "detail": "Precondition và bước 1 ghi PC-LAB2 'được refresh bình thường' nhưng expected ghi last-refresh = 10:15 '(mới cập nhật)' và 'cách hiện tại 3 phút' khi PC-LAB3 mở lúc 10:18. Theo §14.11-p2, khóa được refresh mỗi 30 giây nên khi được refresh bình thường last-refresh phải gần 10:18, không còn 10:15. Expected mâu thuẫn với điều kiện đã nêu.",
+      "suggestion": "Sửa dữ liệu: last-refresh gần 10:18 (ví dụ 10:17:30) cho trạng thái held, giữ 'since 10:15' cho banner vì đó là thời điểm mở khóa. Nếu muốn last-refresh = 10:15 thì bỏ cụm 'được refresh bình thường'.",
+      "source_refs": ["§AI01EVAL.14.11-p2", "§AI01EVAL.14.11-p3"]
+    },
+    {
+      "id": "",
+      "kind": "ambiguous",
+      "severity": "minor",
+      "req_id": "REQ-AI01EVAL-WELLLOCK-004",
+      "tc_ids": ["TC-AI01EVAL-WELLLOCK-004-05"],
+      "detail": "Precondition ghi 'PC này đang giữ khóa well 03', nhưng bước 1 yêu cầu 'để PC-LAB2 lấy khóa well 03 (hoặc khóa hết hạn)'. Spec không cho PC khác lấy khóa khi khóa còn được refresh. Chuyển sang view only chỉ xảy ra qua Take over (có xác nhận), khóa hết hạn (không refresh quá 5 phút) hoặc nhả do idle. Bước không nêu cơ chế nào được dùng nên không tái lập được.",
+      "suggestion": "Ghi cụ thể cơ chế: ví dụ PC giữ khóa ngừng refresh và chờ quá 5 phút, hoặc PC khác Take over và chọn Yes, hoặc PC này idle 10 phút. Sửa precondition cho khớp cơ chế đã chọn.",
+      "source_refs": ["§AI01EVAL.14.11-p2"]
+    }
+  ]
+}

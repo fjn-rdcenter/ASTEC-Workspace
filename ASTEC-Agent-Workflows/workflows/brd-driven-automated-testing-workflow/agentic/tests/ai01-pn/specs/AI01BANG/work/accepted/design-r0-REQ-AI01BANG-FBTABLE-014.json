@@ -1,0 +1,323 @@
+{
+  "req_id": "REQ-AI01BANG-FBTABLE-014",
+  "test_cases": [
+    {
+      "id": "TC-AI01BANG-FBTABLE-014-01",
+      "title": "Bảng hiển thị đúng 3 hàng mẫu với giá trị cột Source, Label, Time, Slice",
+      "req_ids": [
+        "REQ-AI01BANG-FBTABLE-014"
+      ],
+      "covers": [
+        "BR-AI01BANG-FBTABLE-014-1",
+        "AC-AI01BANG-FBTABLE-014-1"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "EP (dữ liệu mẫu hợp lệ), so sánh giá trị với bảng mẫu",
+      "preconditions": [
+        "Giếng có 2 region Auto PN ở 46:11 slice 51/101 và 1 region Manual PN ở 46:11 slice 46/101.",
+        "Module AI-01 được chọn, tab Feedback đang mở ở sub-tab AI Annotation."
+      ],
+      "test_data": [
+        "Hàng 1: Auto | PN | 46:11 | 51/101",
+        "Hàng 2: Auto | PN | 46:11 | 51/101",
+        "Hàng 3: Manual | PN | 46:11 | 46/101"
+      ],
+      "steps": [
+        {
+          "action": "Mở well có dữ liệu mẫu AI-01 và nhìn Feedback table.",
+          "expected": "Bảng có đúng 3 hàng, không có hàng thứ 4."
+        },
+        {
+          "action": "Đọc cột Source, Label, Time, Slice của từng hàng theo thứ tự từ trên xuống.",
+          "expected": "Hàng 1: Auto | PN | 46:11 | 51/101; hàng 2: Auto | PN | 46:11 | 51/101; hàng 3: Manual | PN | 46:11 | 46/101. Thứ tự hàng 1, 2, 3."
+        },
+        {
+          "action": "Đọc cột # của hàng 1 và hàng 2 (cột # hàng 3 kiểm ở TC-AI01BANG-FBTABLE-014-02).",
+          "expected": "Hàng 1 có # = 1, hàng 2 có # = 2, khớp badge trên ảnh."
+        }
+      ],
+      "expected_result": "Bảng có đúng 3 hàng: (1) Auto, PN, 46:11, 51/101 với # 1; (2) Auto, PN, 46:11, 51/101 với # 2; (3) Manual, PN, 46:11, 46/101. Cột Label hiển thị 'PN'.",
+      "source_refs": [
+        "§AI01BANG.5.5-p1",
+        "§AI01BANG.5.5-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-FBTABLE-014-02",
+      "title": "Cột # của region đầu tiên trên slice 46/101 (Q-AI01BANG-005)",
+      "req_ids": [
+        "REQ-AI01BANG-FBTABLE-014",
+        "REQ-AI01BANG-FBTABLE-002"
+      ],
+      "covers": [
+        "BR-AI01BANG-FBTABLE-014-1",
+        "BR-AI01BANG-FBTABLE-002-2",
+        "AC-AI01BANG-FBTABLE-002-2"
+      ],
+      "type": "boundary",
+      "priority": "high",
+      "technique": "Phân tích biên theo ranh giới frame + slice (đánh số lại từ 1), kiểm tra mâu thuẫn spec",
+      "preconditions": [
+        "Giếng có 2 region Auto PN ở 46:11 slice 51/101 và 1 region Manual PN ở 46:11 slice 46/101.",
+        "Module AI-01 được chọn, tab Feedback đang mở."
+      ],
+      "test_data": [
+        "Hàng 3: Manual | PN | 46:11 | 46/101 là region đầu tiên trên slice 46/101 của frame 46:11.",
+        "Hàng 1, 2 cùng frame + slice 46:11 51/101, khác slice của hàng 3."
+      ],
+      "steps": [
+        {
+          "action": "Đọc cột # của hàng 3 (region đầu tiên trên slice 46/101).",
+          "expected": "[CẦN XÁC NHẬN] Q-AI01BANG-005: mẫu spec ghi 3, nhưng quy tắc đánh số lại từ 1 trên mỗi frame + slice cho giá trị 1. Chưa khẳng định giá trị đúng."
+        },
+        {
+          "action": "Đối chiếu với quy tắc đánh số theo frame + slice và ghi nhận kết quả.",
+          "expected": "[CẦN XÁC NHẬN] Giá trị đúng của # hàng 3 cần QA lead / AI team xác nhận trước khi chốt expected."
+        }
+      ],
+      "expected_result": "[CẦN XÁC NHẬN] Q-AI01BANG-005: cột # hàng 3 (slice 46/101) theo mẫu spec là 3, nhưng theo quy tắc khởi động lại từ 1 trên mỗi frame + slice phải là 1. Chưa khẳng định giá trị đúng.",
+      "source_refs": [
+        "§AI01BANG.5.5-p1",
+        "§AI01BANG.5.5-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-FBTABLE-014-03",
+      "title": "Chuỗi tóm tắt cạnh tiêu đề bảng khớp dữ liệu mẫu",
+      "req_ids": [
+        "REQ-AI01BANG-FBTABLE-014",
+        "REQ-AI01BANG-FBTABLE-008"
+      ],
+      "covers": [
+        "BR-AI01BANG-FBTABLE-014-2",
+        "AC-AI01BANG-FBTABLE-014-1",
+        "BR-AI01BANG-FBTABLE-008-1"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "So sánh giá trị với chuỗi mẫu, đối chiếu số dòng bảng",
+      "preconditions": [
+        "Giếng có 2 region Auto PN ở 46:11 slice 51/101 và 1 region Manual PN ở 46:11 slice 46/101.",
+        "Module AI-01 được chọn, bảng hiển thị 3 hàng."
+      ],
+      "test_data": [
+        "Chuỗi mong đợi: '3 regions · Auto ×2 · Manual ×1'"
+      ],
+      "steps": [
+        {
+          "action": "Nhìn chuỗi bên phải tiêu đề 'Feedback table:'.",
+          "expected": "Chuỗi hiển thị đúng '3 regions · Auto ×2 · Manual ×1'."
+        },
+        {
+          "action": "Đối chiếu với 3 hàng của bảng (đếm theo cột Source).",
+          "expected": "Số region là 3, Auto là 2 hàng, Manual là 1 hàng; khớp với bảng ở TC-AI01BANG-FBTABLE-014-01."
+        }
+      ],
+      "expected_result": "Chuỗi tóm tắt bên phải tiêu đề là '3 regions · Auto ×2 · Manual ×1', khớp 3 hàng của bảng.",
+      "source_refs": [
+        "§AI01BANG.5.5-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-FBTABLE-014-04",
+      "title": "Thiếu region Manual: bảng còn 2 hàng và chuỗi tóm tắt tương ứng",
+      "req_ids": [
+        "REQ-AI01BANG-FBTABLE-014",
+        "REQ-AI01BANG-FBTABLE-008"
+      ],
+      "covers": [
+        "BR-AI01BANG-FBTABLE-008-1"
+      ],
+      "type": "negative",
+      "priority": "medium",
+      "technique": "Error guessing: thiếu dữ liệu bắt buộc (region thứ 3 không tồn tại)",
+      "preconditions": [
+        "Giếng chỉ có 2 region Auto PN ở 46:11 slice 51/101; không có region Manual.",
+        "Module AI-01 được chọn, tab Feedback đang mở."
+      ],
+      "test_data": [
+        "Hàng 1: Auto | PN | 46:11 | 51/101",
+        "Hàng 2: Auto | PN | 46:11 | 51/101"
+      ],
+      "steps": [
+        {
+          "action": "Mở well và nhìn Feedback table.",
+          "expected": "Bảng có 2 hàng, không có hàng Manual; hàng 1 có # = 1, hàng 2 có # = 2."
+        },
+        {
+          "action": "Nhìn chuỗi tóm tắt bên phải tiêu đề.",
+          "expected": "Chuỗi hiển thị '2 regions · Auto ×2 · Manual ×0', theo định dạng '<n> regions · Auto ×a · Manual ×m'."
+        }
+      ],
+      "expected_result": "Bảng có 2 hàng (# 1 và # 2, cùng Auto PN 46:11 51/101); chuỗi tóm tắt là '2 regions · Auto ×2 · Manual ×0'.",
+      "source_refs": [
+        "§AI01BANG.5.5-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-FBTABLE-014-05",
+      "title": "Annotator click hàng 3 để chọn và nhảy tới frame / slice của region",
+      "req_ids": [
+        "REQ-AI01BANG-FBTABLE-014"
+      ],
+      "covers": [],
+      "type": "authorization",
+      "priority": "medium",
+      "technique": "Phân quyền: vai trò được phép (Người dùng annotator)",
+      "preconditions": [
+        "Vai trò: Người dùng (annotator).",
+        "Bảng mẫu AI-01 hiển thị 3 hàng; viewer đang ở frame khác 46:11 (ví dụ 10:00)."
+      ],
+      "test_data": [
+        "Hàng 3: Manual | PN | 46:11 | 46/101"
+      ],
+      "steps": [
+        {
+          "action": "Click hàng 3 (Manual PN 46:11 46/101).",
+          "expected": "Hàng 3 được chọn; viewer nhảy tới frame 46:11 và slice 46/101; region của hàng 3 được tô nổi bật trên ảnh."
+        }
+      ],
+      "expected_result": "Hàng 3 được chọn, khung nhảy tới 46:11 slice 46/101 và region hàng 3 được tô nổi bật trên ảnh.",
+      "source_refs": [
+        "§AI01BANG.5.5-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-FBTABLE-014-06",
+      "title": "Annotator không sửa được region hàng 3 khi chưa ở edit mode",
+      "req_ids": [
+        "REQ-AI01BANG-FBTABLE-014"
+      ],
+      "covers": [],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Phân quyền: vai trò bị cấm (sửa record không ở edit mode)",
+      "preconditions": [
+        "Vai trò: Người dùng (annotator).",
+        "Hàng 3 (Manual PN 46:11 46/101) chưa được double-click, không ở edit mode; không có công cụ vẽ đang chọn."
+      ],
+      "test_data": [
+        "Hàng 3: Manual | PN | 46:11 | 46/101"
+      ],
+      "steps": [
+        {
+          "action": "Nhấn giữ chuột lên đỉnh của region hàng 3 trên ảnh, kéo khoảng 20 px rồi thả.",
+          "expected": "Hình region hàng 3 không đổi so với ảnh; thao tác chỉ pan ảnh, không có tay nắm đỉnh."
+        },
+        {
+          "action": "Kiểm tra dòng hàng 3 trong bảng.",
+          "expected": "Hàng 3 vẫn là Manual | PN | 46:11 | 46/101, không đổi giá trị."
+        }
+      ],
+      "expected_result": "Region hàng 3 không đổi hình so với ảnh; hàng 3 giữ Manual | PN | 46:11 | 46/101.",
+      "source_refs": [
+        "§AI01BANG.5.5-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-FBTABLE-014-07",
+      "title": "Sang well khác rồi quay lại: bảng mẫu vẫn đúng 3 hàng",
+      "req_ids": [
+        "REQ-AI01BANG-FBTABLE-014"
+      ],
+      "covers": [
+        "AC-AI01BANG-FBTABLE-014-1"
+      ],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "Chuyển trạng thái: đổi well rồi quay lại",
+      "preconditions": [
+        "Well A có dữ liệu mẫu AI-01 (3 hàng như TC-AI01BANG-FBTABLE-014-01).",
+        "Well B không có region AI-01."
+      ],
+      "test_data": [
+        "Well A: dữ liệu mẫu 3 hàng.",
+        "Well B: không có region AI-01."
+      ],
+      "steps": [
+        {
+          "action": "Ở well A nhìn bảng và ghi lại các hàng.",
+          "expected": "Bảng có 3 hàng với giá trị như TC-AI01BANG-FBTABLE-014-01."
+        },
+        {
+          "action": "Sang well B, nhìn bảng, rồi quay lại well A.",
+          "expected": "Well B không hiển thị hàng nào của well A."
+        },
+        {
+          "action": "Nhìn bảng và chuỗi tóm tắt của well A sau khi quay lại.",
+          "expected": "Bảng vẫn có 3 hàng với giá trị như ban đầu; chuỗi tóm tắt là '3 regions · Auto ×2 · Manual ×1'."
+        }
+      ],
+      "expected_result": "Sau khi quay lại well A, bảng vẫn đúng 3 hàng với giá trị như TC-AI01BANG-FBTABLE-014-01 và chuỗi tóm tắt '3 regions · Auto ×2 · Manual ×1'; well B không hiển thị hàng nào của well A.",
+      "source_refs": [
+        "§AI01BANG.5.5-p1",
+        "§AI01BANG.5.5-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-FBTABLE-014-08",
+      "title": "Đổi sang AI-02 rồi quay lại AI-01: dữ liệu mẫu còn hiển thị",
+      "req_ids": [
+        "REQ-AI01BANG-FBTABLE-014"
+      ],
+      "covers": [
+        "AC-AI01BANG-FBTABLE-014-1"
+      ],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "Chuyển trạng thái: đổi module rồi quay lại",
+      "preconditions": [
+        "Well có dữ liệu mẫu AI-01 (3 hàng); AI-01 đang được chọn."
+      ],
+      "test_data": [
+        "Module đổi sang: AI-02"
+      ],
+      "steps": [
+        {
+          "action": "Đổi AI Module sang AI-02, rồi quay lại AI-01.",
+          "expected": "[CẦN XÁC NHẬN] Spec không nêu rõ dữ liệu mẫu có còn sau khi đổi module hay không; nếu còn, bảng AI-01 hiển thị lại đúng 3 hàng như TC-AI01BANG-FBTABLE-014-01."
+        },
+        {
+          "action": "Nhìn chuỗi tóm tắt sau khi quay lại AI-01.",
+          "expected": "[CẦN XÁC NHẬN] Chuỗi tóm tắt tương ứng với dữ liệu hiển thị trên bảng sau khi quay lại."
+        }
+      ],
+      "expected_result": "[CẦN XÁC NHẬN] Sau khi đổi sang AI-02 rồi quay lại AI-01, bảng có còn 3 hàng mẫu như TC-AI01BANG-FBTABLE-014-01 hay không; spec chưa nêu rõ.",
+      "source_refs": [
+        "§AI01BANG.5.5-p1",
+        "§AI01BANG.5.5-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-FBTABLE-014-09",
+      "title": "File feedback của well bị hỏng khi mở well",
+      "req_ids": [
+        "REQ-AI01BANG-FBTABLE-014"
+      ],
+      "covers": [],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "Error guessing: lỗi đọc file dữ liệu",
+      "preconditions": [
+        "File feedback AI-01 của well 01 (NN-ai01-fb.json) bị hỏng, nội dung không đọc được.",
+        "Module AI-01 được chọn."
+      ],
+      "test_data": [
+        "File feedback well 01 bị cắt cụt, không phải JSON hợp lệ."
+      ],
+      "steps": [
+        {
+          "action": "Mở well 01 có file feedback hỏng.",
+          "expected": "[CẦN XÁC NHẬN] Thông báo lỗi và trạng thái bảng (có hiển thị hàng hay không); spec không nêu nội dung thông báo."
+        }
+      ],
+      "expected_result": "[CẦN XÁC NHẬN] Thông báo lỗi và trạng thái bảng khi file feedback AI-01 hỏng; spec không nêu nội dung thông báo.",
+      "source_refs": [
+        "§AI01BANG.5.5-p1",
+        "§AI01BANG.5.5-p2"
+      ]
+    }
+  ],
+  "not_applicable": []
+}

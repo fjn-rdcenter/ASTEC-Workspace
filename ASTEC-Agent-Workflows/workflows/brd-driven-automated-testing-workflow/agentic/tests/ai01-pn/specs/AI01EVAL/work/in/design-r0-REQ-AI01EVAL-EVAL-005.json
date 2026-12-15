@@ -1,0 +1,193 @@
+{
+ "task_id": "design-r0-REQ-AI01EVAL-EVAL-005",
+ "agent": "testgen:test-designer",
+ "run_dir": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01EVAL",
+ "output": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01EVAL\\work\\out\\design-r0-REQ-AI01EVAL-EVAL-005.json",
+ "schema": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\schemas\\design_result.json",
+ "read": [
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01EVAL\\context\\shared.md",
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01EVAL\\spec_tagged.md",
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\templates\\testcases\\tc-ai-01-pn.json"
+ ],
+ "spec_id": "AI01EVAL",
+ "context_hash": "7b478112625162f77cb53cecc22039430711d0858131afa94727456533150ed1",
+ "extra_hash": "baa0e07a3481476f8c2221cf8bf24a8fc1ad078adc9768dd8b73ae9075edfc36",
+ "data": {
+  "requirement": {
+   "id": "REQ-AI01EVAL-EVAL-005",
+   "title": "Viền cam khi giá trị annotator khác giá trị AI (Corrected)",
+   "type": "functional",
+   "module": "EVAL",
+   "description": "Khi card 2 có giá trị khác giá trị AI thì card 2 có viền cam 2 px `#F28C28`. Với PN, `4+` bằng mọi giá trị AI >= 4. Giá trị đặt khi AI chưa có giá trị tính là khác. Chọn đúng giá trị AI thì không có viền cam.",
+   "source_refs": [
+    "§AI01EVAL.3.8-p6"
+   ],
+   "actors": [
+    "Annotator"
+   ],
+   "preconditions": [
+    "Module AI-01 hoặc AI-02"
+   ],
+   "business_rules": [
+    {
+     "id": "BR-AI01EVAL-EVAL-005-1",
+     "text": "Card 2 có giá trị và giá trị đó khác giá trị AI: viền cam dày 2 px, màu `#F28C28`."
+    },
+    {
+     "id": "BR-AI01EVAL-EVAL-005-2",
+     "text": "AI-01: `4+` được coi là bằng mọi giá trị AI >= 4 (không viền cam)."
+    },
+    {
+     "id": "BR-AI01EVAL-EVAL-005-3",
+     "text": "Giá trị annotator đặt khi AI chưa có giá trị (None) được coi là khác (có viền cam)."
+    },
+    {
+     "id": "BR-AI01EVAL-EVAL-005-4",
+     "text": "Chọn đúng giá trị của AI: cho phép, không có viền cam."
+    },
+    {
+     "id": "BR-AI01EVAL-EVAL-005-5",
+     "text": "Card 2 là `None` thì không có viền cam (suy từ điều kiện 'has a value')."
+    }
+   ],
+   "acceptance_criteria": [
+    {
+     "id": "AC-AI01EVAL-EVAL-005-1",
+     "text": "AI-01 AI=2, annotator=3: card 2 có viền cam 2 px `#F28C28`."
+    },
+    {
+     "id": "AC-AI01EVAL-EVAL-005-2",
+     "text": "AI-01 AI=2, annotator=2: không có viền cam."
+    },
+    {
+     "id": "AC-AI01EVAL-EVAL-005-3",
+     "text": "AI-01 AI=4 (hoặc 5, ...), annotator=`4+`: không có viền cam."
+    },
+    {
+     "id": "AC-AI01EVAL-EVAL-005-4",
+     "text": "AI-01 AI=3, annotator=`4+`: có viền cam."
+    },
+    {
+     "id": "AC-AI01EVAL-EVAL-005-5",
+     "text": "AI-01 AI=None, annotator=0: có viền cam."
+    },
+    {
+     "id": "AC-AI01EVAL-EVAL-005-6",
+     "text": "AI-02 AI=True, annotator=False: có viền cam; annotator=True: không có viền cam."
+    },
+    {
+     "id": "AC-AI01EVAL-EVAL-005-7",
+     "text": "Chọn `None` sau khi có viền cam: viền cam biến mất."
+    }
+   ],
+   "related_req_ids": [
+    "REQ-AI01EVAL-EVAL-004"
+   ],
+   "ambiguities": [
+    "Spec không nói rõ viền khi card 2 là `None` (suy luận không có viền).",
+    "Spec không nói rõ AI-02 khi AI chưa có giá trị và annotator đặt `True`/`False` có viền cam hay không; theo quy tắc chung 'AI chưa có giá trị' tính là khác."
+   ]
+  },
+  "related_requirements": [
+   {
+    "id": "REQ-AI01EVAL-EVAL-004",
+    "title": "Hành vi dropdown Set: đặt/xóa giá trị annotator",
+    "type": "functional",
+    "module": "EVAL",
+    "description": "Dropdown hiển thị `Select value...` khi chưa có giá trị annotator; chọn một giá trị hiển thị lên card 2; chọn `None` xóa card 2 về `None` và dropdown về `Select value...`.",
+    "source_refs": [
+     "§AI01EVAL.3.8-p4",
+     "§AI01EVAL.3.8-p5",
+     "§AI01EVAL.3.8-p6"
+    ],
+    "actors": [
+     "Annotator"
+    ],
+    "preconditions": [
+     "Module AI-01 hoặc AI-02",
+     "Annotator có quyền sửa well (không ở chế độ view only)"
+    ],
+    "business_rules": [
+     {
+      "id": "BR-AI01EVAL-EVAL-004-1",
+      "text": "Khi giá trị annotator là None, dropdown hiển thị `Select value...` (màu xám)."
+     },
+     {
+      "id": "BR-AI01EVAL-EVAL-004-2",
+      "text": "Khi đã chọn giá trị, dropdown hiển thị giá trị đó."
+     },
+     {
+      "id": "BR-AI01EVAL-EVAL-004-3",
+      "text": "Chọn một giá trị trong dropdown thì hiện giá trị đó ở card 2."
+     },
+     {
+      "id": "BR-AI01EVAL-EVAL-004-4",
+      "text": "Chọn `None` thì card 2 về `None` và dropdown về `Select value...`."
+     },
+     {
+      "id": "BR-AI01EVAL-EVAL-004-5",
+      "text": "Cho phép chọn giá trị trùng giá trị AI."
+     }
+    ],
+    "acceptance_criteria": [
+     {
+      "id": "AC-AI01EVAL-EVAL-004-1",
+      "text": "Trạng thái ban đầu: dropdown hiển thị `Select value...` màu xám, card 2 `None`."
+     },
+     {
+      "id": "AC-AI01EVAL-EVAL-004-2",
+      "text": "Chọn từng giá trị `0`, `1`, `2`, `3`, `4+` (AI-01) và `True`, `False` (AI-02): card 2 hiển thị đúng giá trị, dropdown hiển thị giá trị đã chọn."
+     },
+     {
+      "id": "AC-AI01EVAL-EVAL-004-3",
+      "text": "Sau khi đã có giá trị, chọn `None`: card 2 về `None`, dropdown về `Select value...`."
+     },
+     {
+      "id": "AC-AI01EVAL-EVAL-004-4",
+      "text": "Chọn giá trị bằng giá trị AI: được chấp nhận, card 2 hiện giá trị đó."
+     }
+    ],
+    "related_req_ids": [
+     "REQ-AI01EVAL-EVAL-002",
+     "REQ-AI01EVAL-EVAL-005",
+     "REQ-AI01EVAL-EVAL-007"
+    ],
+    "ambiguities": []
+   }
+  ],
+  "role_matrix": [
+   {
+    "role": "Annotator – PC giữ khóa well (editor)",
+    "allowed_actions": [
+     "Khóa/mở khóa frame bằng nút Frame review (AI-01/02/05/09)",
+     "Đặt/xóa giá trị annotator trong panel Evaluation (AI-01/02)",
+     "Vẽ, sửa, thêm/xóa đỉnh, đổi label, Delete, paste, Hide/Show, grade, sửa interval/stage, AI-08/AI-10 Save",
+     "Sync AI Data, Undo/Redo",
+     "Upload Annotation Data (gửi thư mục feedback/)",
+     "Điều hướng well/frame/slice/module, timeline, chọn dòng bảng, zoom/pan, copy"
+    ],
+    "denied_actions": [
+     "Ghi file khi khóa đã bị PC khác chiếm (thay đổi chưa ghi bị bỏ)"
+    ]
+   },
+   {
+    "role": "Annotator – PC chỉ xem (view only)",
+    "allowed_actions": [
+     "Điều hướng well/frame/slice/module, timeline",
+     "Chọn dòng trong bảng, zoom/pan, copy",
+     "Retry lấy khóa nếu khóa trống",
+     "Take over khi khóa held hoặc expired (có xác nhận, mặc định No)"
+    ],
+    "denied_actions": [
+     "Vẽ, sửa, thêm/xóa đỉnh, đổi label, Delete, paste, Hide/Show, grade",
+     "Đặt giá trị Evaluation",
+     "Sửa interval/stage, AI-08/AI-10 Save",
+     "Sync AI Data",
+     "Đổi Frame review (khóa/mở khóa frame)",
+     "Undo/Redo"
+    ]
+   }
+  ],
+  "open_questions": []
+ }
+}

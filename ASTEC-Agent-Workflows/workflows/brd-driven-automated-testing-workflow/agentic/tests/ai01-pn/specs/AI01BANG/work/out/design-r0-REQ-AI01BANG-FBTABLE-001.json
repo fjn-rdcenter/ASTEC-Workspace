@@ -1,0 +1,196 @@
+{
+  "req_id": "REQ-AI01BANG-FBTABLE-001",
+  "test_cases": [
+    {
+      "id": "TC-AI01BANG-FBTABLE-001-01",
+      "title": "Header hiển thị đủ 7 cột đúng thứ tự",
+      "req_ids": ["REQ-AI01BANG-FBTABLE-001"],
+      "covers": ["BR-AI01BANG-FBTABLE-001-1", "AC-AI01BANG-FBTABLE-001-1"],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Kiểm tra giao diện theo spec (thứ tự cột)",
+      "preconditions": [
+        "Module AI-01 PN được chọn trong AI Module",
+        "Đang ở tab Feedback, sub-tab AI Annotation"
+      ],
+      "test_data": [
+        "Module: AI-01 PN",
+        "Well 01, frame 46:11, slice 51/101, có 1 region PN (Source Manual)"
+      ],
+      "steps": [
+        {
+          "action": "Nhìn title bar và header row của Feedback table.",
+          "expected": "Title bar bên trái hiển thị 'Feedback table:'; header row hiển thị các tiêu đề cột."
+        },
+        {
+          "action": "Đọc các tiêu đề cột từ trái sang phải.",
+          "expected": "Thứ tự đúng: # | Source | Label | Time | Slice | Hide | Remove; không thừa, không thiếu cột."
+        },
+        {
+          "action": "Kiểm tra cột Hide và Remove hiển thị dạng chữ hay icon.",
+          "expected": "[CẦN XÁC NHẬN] Spec ghi tên cột 'Hide' và 'Remove' nhưng nội dung ô là icon mắt / thùng rác; cách hiển thị tiêu đề hai cột này chưa nêu rõ."
+        }
+      ],
+      "expected_result": "Header hiển thị đúng 7 cột theo thứ tự # | Source | Label | Time | Slice | Hide | Remove. [CẦN XÁC NHẬN] cách hiển thị tiêu đề cột Hide và Remove (chữ hay icon).",
+      "source_refs": ["§AI01BANG.5.5-p1"]
+    },
+    {
+      "id": "TC-AI01BANG-FBTABLE-001-02",
+      "title": "Độ rộng cột khớp lưới 34 / 76 / 1fr / 64 / 76 / 46 / 60 px",
+      "req_ids": ["REQ-AI01BANG-FBTABLE-001"],
+      "covers": ["BR-AI01BANG-FBTABLE-001-2"],
+      "type": "happy",
+      "priority": "medium",
+      "technique": "Kiểm tra giao diện theo lưới (đo px)",
+      "preconditions": [
+        "Module AI-01 PN được chọn",
+        "Bố cục mặc định, màn hình thiết kế 2000 × 1124 px (panel bên phải ≈ 527 px)"
+      ],
+      "test_data": [
+        "Design size 2000 × 1124 px",
+        "Bảng có 1 region PN ở frame 46:11, slice 51/101"
+      ],
+      "steps": [
+        {
+          "action": "Đo độ rộng từng cột ở header row, từ trái sang phải.",
+          "expected": "# = 34 px; Source = 76 px; Label = phần còn lại (1fr); Time = 64 px; Slice = 76 px; Hide = 46 px; Remove = 60 px."
+        },
+        {
+          "action": "Đo độ rộng các ô tương ứng ở hàng region 1.",
+          "expected": "Độ rộng từng ô trong hàng khớp độ rộng cột header tương ứng."
+        }
+      ],
+      "expected_result": "Header và hàng dữ liệu đều có độ rộng: # 34 px, Source 76 px, Label chiếm phần còn lại (1fr), Time 64 px, Slice 76 px, Hide 46 px, Remove 60 px.",
+      "source_refs": ["§AI01BANG.5.5-p1"]
+    },
+    {
+      "id": "TC-AI01BANG-FBTABLE-001-03",
+      "title": "Khi đổi kích thước panel, chỉ cột Label co giãn",
+      "req_ids": ["REQ-AI01BANG-FBTABLE-001"],
+      "covers": ["AC-AI01BANG-FBTABLE-001-2", "BR-AI01BANG-FBTABLE-001-2"],
+      "type": "happy",
+      "priority": "medium",
+      "technique": "Kiểm tra co giãn (đổi kích thước panel)",
+      "preconditions": [
+        "Module AI-01 PN được chọn",
+        "Bảng có 1 region PN ở frame 46:11, slice 51/101"
+      ],
+      "test_data": [
+        "Panel bên phải: 527 px (design) → 460 px → 600 px",
+        "Cách đổi kích thước panel (kéo splitter hay đổi kích thước cửa sổ) chưa nêu trong spec: [CẦN XÁC NHẬN]"
+      ],
+      "steps": [
+        {
+          "action": "Ở panel 527 px, đo độ rộng 6 cột cố định (#, Source, Time, Slice, Hide, Remove) và cột Label.",
+          "expected": "6 cột cố định: 34 / 76 / 64 / 76 / 46 / 60 px. Label ≈ 171 px (527 − 356, nếu bảng không có lề; [CẦN XÁC NHẬN] lề)."
+        },
+        {
+          "action": "Thu panel về 460 px, đo lại các cột.",
+          "expected": "6 cột cố định vẫn 34 / 76 / 64 / 76 / 46 / 60 px; Label giảm còn ≈ 104 px (460 − 356, cùng điều kiện lề)."
+        },
+        {
+          "action": "Mở rộng panel lên 600 px, đo lại các cột.",
+          "expected": "6 cột cố định vẫn 34 / 76 / 64 / 76 / 46 / 60 px; Label tăng lên ≈ 244 px (600 − 356, cùng điều kiện lề)."
+        }
+      ],
+      "expected_result": "Ở cả 3 kích thước panel, 6 cột cố định không đổi px; chỉ cột Label thay đổi độ rộng (≈ 171 → 104 → 244 px, cùng điều kiện lề [CẦN XÁC NHẬN]).",
+      "source_refs": ["§AI01BANG.5.5-p1"]
+    },
+    {
+      "id": "TC-AI01BANG-FBTABLE-001-04",
+      "title": "Bảng 0 bản ghi và 1 bản ghi vẫn hiển thị đủ 7 cột, độ rộng không đổi",
+      "req_ids": ["REQ-AI01BANG-FBTABLE-001"],
+      "covers": ["BR-AI01BANG-FBTABLE-001-1", "AC-AI01BANG-FBTABLE-001-1"],
+      "type": "boundary",
+      "priority": "low",
+      "technique": "BVA: số bản ghi 0 và 1 (biên dưới)",
+      "preconditions": [
+        "Module AI-01 PN được chọn",
+        "Well X chưa có region AI-01 nào (summary '0 regions · Auto ×0 · Manual ×0')"
+      ],
+      "test_data": [
+        "Well X: 0 region",
+        "Sau khi vẽ: 1 region PN ở frame 46:11, slice 51/101"
+      ],
+      "steps": [
+        {
+          "action": "Chọn well X khi bảng không có hàng nào, nhìn header row.",
+          "expected": "[CẦN XÁC NHẬN] Header 7 cột hiển thị đúng thứ tự # | Source | Label | Time | Slice | Hide | Remove khi bảng trống (quy ước header row không có ID đoạn riêng trong spec)."
+        },
+        {
+          "action": "Vẽ 1 region PN, rồi nhìn lại header row.",
+          "expected": "Header vẫn 7 cột đúng thứ tự, độ rộng cột không đổi so với lúc bảng trống."
+        }
+      ],
+      "expected_result": "Ở 0 và 1 bản ghi, header đủ 7 cột đúng thứ tự # | Source | Label | Time | Slice | Hide | Remove và độ rộng cột không đổi. [CẦN XÁC NHẬN] header hiển thị khi bảng 0 bản ghi.",
+      "source_refs": ["§AI01BANG.5.5-p1"]
+    },
+    {
+      "id": "TC-AI01BANG-FBTABLE-001-05",
+      "title": "Vai trò Người dùng (annotator) xem được bảng với đủ 7 cột",
+      "req_ids": ["REQ-AI01BANG-FBTABLE-001"],
+      "covers": ["BR-AI01BANG-FBTABLE-001-1", "AC-AI01BANG-FBTABLE-001-1"],
+      "type": "authorization",
+      "priority": "medium",
+      "technique": "Phân quyền: vai trò được phép (annotator)",
+      "preconditions": [
+        "Đăng nhập với vai trò Người dùng (annotator)",
+        "Module AI-01 PN được chọn",
+        "Well 01 có 1 region PN ở frame 46:11, slice 51/101"
+      ],
+      "test_data": [
+        "Tài khoản vai trò Người dùng (annotator)"
+      ],
+      "steps": [
+        {
+          "action": "Đăng nhập, chọn AI-01 PN, mở tab Feedback > AI Annotation.",
+          "expected": "Feedback table hiển thị; không có thông báo từ chối truy cập."
+        },
+        {
+          "action": "Đọc header row của bảng.",
+          "expected": "Header 7 cột đúng thứ tự # | Source | Label | Time | Slice | Hide | Remove."
+        }
+      ],
+      "expected_result": "Annotator thấy bảng Feedback của AI-01 với header đủ 7 cột đúng thứ tự; không có thông báo chặn truy cập.",
+      "source_refs": ["§AI01BANG.5.5-p1"]
+    },
+    {
+      "id": "TC-AI01BANG-FBTABLE-001-06",
+      "title": "Đổi kích thước panel liên tiếp: cột cố định không lệch",
+      "req_ids": ["REQ-AI01BANG-FBTABLE-001"],
+      "covers": ["AC-AI01BANG-FBTABLE-001-2", "BR-AI01BANG-FBTABLE-001-2"],
+      "type": "exception",
+      "priority": "low",
+      "technique": "Error guessing: đổi kích thước liên tục",
+      "preconditions": [
+        "Module AI-01 PN được chọn",
+        "Bảng có 3 region PN ở frame 46:11, slice 51/101"
+      ],
+      "test_data": [
+        "Panel: 527 → 460 → 600 → 460 → 527 px, đổi liên tiếp không chờ giữa các lần"
+      ],
+      "steps": [
+        {
+          "action": "Đổi kích thước panel liên tiếp 4 lần theo chuỗi 527 → 460 → 600 → 460 → 527 px, không dừng giữa các lần.",
+          "expected": "Bảng vẫn hiển thị, không treo, không báo lỗi."
+        },
+        {
+          "action": "Đo lại 6 cột cố định sau lần đổi cuối.",
+          "expected": "34 / 76 / 64 / 76 / 46 / 60 px, không lệch so với giá trị đo ở TC-AI01BANG-FBTABLE-001-02."
+        },
+        {
+          "action": "Kiểm tra cột Label và 3 hàng region.",
+          "expected": "Label chiếm phần còn lại; không cột nào bị đè, cắt hay ẩn ở kích thước 527 px. [CẦN XÁC NHẬN] Hành vi khi panel rất hẹp (Label về 0) và độ rộng tối thiểu của panel: spec không nêu."
+        }
+      ],
+      "expected_result": "Sau đổi kích thước liên tiếp, 6 cột cố định giữ 34 / 76 / 64 / 76 / 46 / 60 px; Label co giãn phần còn lại; không cột nào bị đè hoặc ẩn ở kích thước 527 px. [CẦN XÁC NHẬN] độ rộng panel tối thiểu và hành vi khi Label về 0.",
+      "source_refs": ["§AI01BANG.5.5-p1"]
+    }
+  ],
+  "not_applicable": [
+    {
+      "type": "negative",
+      "reason": "Requirement không có trường nhập liệu hay tham số đầu vào; bố cục cột và lưới là hiển thị theo spec. Spec không nêu thao tác sai nào (ví dụ kéo tiêu đề cột để đổi thứ tự), nên không sinh case âm. Thao tác đổi kích thước panel đã được kiểm ở TC-AI01BANG-FBTABLE-001-03 và -06. Cần BA xác nhận nếu bảng cho phép kéo đổi thứ tự hoặc độ rộng cột."
+    }
+  ]
+}

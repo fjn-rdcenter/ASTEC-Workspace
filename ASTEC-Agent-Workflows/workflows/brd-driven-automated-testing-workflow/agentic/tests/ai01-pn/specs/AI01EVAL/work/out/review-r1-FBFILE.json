@@ -1,0 +1,442 @@
+{
+  "findings": [
+    {
+      "id": "",
+      "kind": "missing_coverage",
+      "severity": "major",
+      "req_id": "REQ-AI01EVAL-FBFILE-006",
+      "tc_ids": [],
+      "detail": "Thông báo “Lock lost, other well” (§14.11-p3: “Not saved – n file(s): the well is now edited on PC-LAB3”) chưa có case nào. Kịch bản chưa được kiểm: PC còn file chưa ghi của well 01 (ví dụ thư mục chỉ đọc), đã chuyển sang well 02, rồi PC khác take over well 01. Khi đó thông báo, việc bỏ thay đổi chưa ghi của well 01 và việc không ghi đè file well 01 đều không được kiểm.",
+      "suggestion": "Thêm case: PC-A có 01-ai01-fb.json chưa ghi được (thư mục chỉ đọc), chuyển sang well 02; PC-LAB3 take over well 01 (Yes). Kiểm PC-A hiện đúng toast “Not saved – 1 file(s): the well is now edited on PC-LAB3”, file well 01 trên đĩa không bị ghi đè bởi PC-A.",
+      "source_refs": [
+        "§AI01EVAL.14.11-p3",
+        "§AI01EVAL.14.11-p2"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "missing_coverage",
+      "severity": "major",
+      "req_id": "REQ-AI01EVAL-FBFILE-001",
+      "tc_ids": [],
+      "detail": "Chưa có case nào kiểm quy tắc tính time/shot_time trên dish TL3: shot_time 14 chữ số = StartTime + offset thư mục 7 chữ số, và time = thời gian trôi từ InsemiTime đến shot đó (context/shared.md §14.3, D-124, D-125). Các case ghi time/shot_time hiện chỉ dùng TL4 (TC-001-10, TC-001-15 đến TC-001-17, TC-001-31) hoặc chỉ dùng TL3 ở vai trò dữ liệu đầu vào mà không kiểm kết quả tính (TC-002-*, TC-003-*, TC-004-01). TC-009-25 chỉ có bước đánh dấu [CẦN XÁC NHẬN] cho công thức này. Lỗi tính sai trên TL3 sẽ không bị phát hiện.",
+      "suggestion": "Thêm ít nhất 1 case TL3 kiểm kết quả ghi: dish TL3 có StartTime và InsemiTime đã biết, một frame có folder offset cụ thể; kỳ vọng shot_time = StartTime + offset dạng YYYYMMDDhhmmss (14 chữ số) và time = dhhmmss tính từ InsemiTime. Trước khi chốt expected, ghi rõ cách đọc folder offset 7 chữ số theo §14.3 trong bước chuẩn bị.",
+      "source_refs": [
+        "§AI01EVAL.14-p1",
+        "context/shared.md §14.3"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "missing_coverage",
+      "severity": "major",
+      "req_id": "REQ-AI01EVAL-FBFILE-007",
+      "tc_ids": [],
+      "detail": "Quy tắc “Reload on take” (§14.11-p2: khi PC lấy khóa và có file của well khác với lần đọc/ghi cuối của PC đó thì well được đọc lại từ file và undo history bị xóa) chưa có case nào. Thông báo “Well 03 reloaded – changed on another PC” và “Well 03 is now editable – reloaded, changed on another PC” (§14.11-p3) cũng không được kiểm. Thiếu kiểm này có thể để lọt việc PC ghi đè file bằng dữ liệu cũ trong session.",
+      "suggestion": "Thêm case: PC-A sửa well 01 và ghi file; PC-B (đã mở well 01 trước đó) take over well 01 sau khi file đã đổi. Kiểm PC-B đọc lại well từ file (region hiển thị đúng nội dung file mới), Ctrl+Z không hoàn tác thao tác trước reload, và toast đúng “Well 01 is now editable – reloaded, changed on another PC”.",
+      "source_refs": [
+        "§AI01EVAL.14.11-p2",
+        "§AI01EVAL.14.11-p3"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "missing_coverage",
+      "severity": "minor",
+      "req_id": "REQ-AI01EVAL-FBFILE-009",
+      "tc_ids": [],
+      "detail": "§14.2 liệt kê các dữ liệu “Not saved”: event AI-03/04 đang chờ Save event (D-70), clipboard, selection, edit mode. Không có case nào kiểm các thứ này không xuất hiện trong file, dù REQ-009 là requirement về dữ liệu không ghi vào file.",
+      "suggestion": "Thêm case: tạo một event AI-03 nhưng chưa bấm Save event, copy một region, chọn region và vào edit mode, rồi chờ autosave. Kiểm 03-ai03-fb.json không chứa event pending và không có key liên quan clipboard/selection/edit mode.",
+      "source_refs": [
+        "context/shared.md §14.2",
+        "§AI01EVAL.14-p1"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-AI01EVAL-FBFILE-001",
+      "tc_ids": [
+        "TC-AI01EVAL-FBFILE-001-08",
+        "TC-AI01EVAL-FBFILE-005-02",
+        "TC-AI01EVAL-FBFILE-001-09",
+        "TC-AI01EVAL-FBFILE-005-03"
+      ],
+      "detail": "Hai cặp case cùng lớp tương đương, khác requirement: (a) region có display size khác nhau thì không ghi file (TC-001-08 và TC-005-02; TC-005-06 cũng kiểm lại điều này); (b) chưa biết kích thước ảnh thì không ghi file (TC-001-09 và TC-005-03). Chạy cả hai làm tăng chi phí mà không tăng độ phủ.",
+      "suggestion": "Giữ TC-001-08 và TC-001-09 làm case chính cho việc không ghi file. Trong TC-005-02 và TC-005-03 chỉ giữ phần đặc thù của REQ-005 (toast “Not saved – AI-01: <reason>” không có nút Undo theo BR-005-2, và dữ liệu vẫn ở trạng thái đã đổi), bỏ phần kiểm file trùng.",
+      "source_refs": [
+        "§AI01EVAL.14.4-p1"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-AI01EVAL-FBFILE-006",
+      "tc_ids": [
+        "TC-AI01EVAL-FBFILE-001-26",
+        "TC-AI01EVAL-FBFILE-003-19",
+        "TC-AI01EVAL-FBFILE-006-08"
+      ],
+      "detail": "Ba case cùng kiểm một lớp: thư mục feedback chỉ đọc → toast “Not saved – AI-01: <system error>”, dữ liệu giữ trạng thái đã đổi, file cũ không đổi, sau khi khôi phục quyền thì ghi lại được. Đây là đúng kịch bản của BR-006-1 và AC-006-1, được lặp ở REQ-001 và REQ-003.",
+      "suggestion": "Giữ TC-006-08 (và TC-006-01 cho bước retry) làm case chuẩn. TC-001-26 chỉ giữ nếu cần kiểm riêng khía cạnh đặc thù của REQ-001 (region mới hiển thị trên ảnh); TC-003-19 chỉ giữ kiểm slice = 50 và source giữ đúng sau retry. Bỏ phần còn lại.",
+      "source_refs": [
+        "§AI01EVAL.14.4-p1",
+        "§AI01EVAL.14-p1"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-AI01EVAL-FBFILE-006",
+      "tc_ids": [
+        "TC-AI01EVAL-FBFILE-001-27",
+        "TC-AI01EVAL-FBFILE-003-20",
+        "TC-AI01EVAL-FBFILE-004-14",
+        "TC-AI01EVAL-FBFILE-004-15",
+        "TC-AI01EVAL-FBFILE-006-09",
+        "TC-AI01EVAL-FBFILE-006-10"
+      ],
+      "detail": "Sáu case lặp kịch bản đầy đĩa hoặc mất share giữa lúc ghi: TC-001-27 và TC-003-20 (mất share, file cũ không bị ghi dở) trùng TC-004-15; TC-006-09 (đầy đĩa, toast) trùng TC-004-14 về kiểm file cũ; TC-006-10 (mất share, toast và ghi lại sau) trùng TC-004-15 về kiểm file cũ. Cùng một ý: file không bị ghi dở (BR-004-4) và thông báo lỗi (BR-006-1).",
+      "suggestion": "Giữ TC-004-14 và TC-004-15 làm case chuẩn cho tính toàn vẹn file (REQ-004). Trong REQ-006 chỉ giữ TC-006-09 và TC-006-10 để kiểm toast và việc ghi lại ở thay đổi kế tiếp. Bỏ TC-001-27 và TC-003-20 hoặc gộp vào case chuẩn.",
+      "source_refs": [
+        "§AI01EVAL.14.4-p1",
+        "§AI01EVAL.14-p1"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-AI01EVAL-FBFILE-001",
+      "tc_ids": [
+        "TC-AI01EVAL-FBFILE-001-23",
+        "TC-AI01EVAL-FBFILE-003-18",
+        "TC-AI01EVAL-FBFILE-004-10",
+        "TC-AI01EVAL-FBFILE-005-13"
+      ],
+      "detail": "Bốn case cùng kiểm một hành vi: PC chỉ xem (view only) vẽ region bị từ chối bằng toast “Well 01 is being edited on ... – view only”, không tạo region, file không đổi (§14.11-p2, p3). Chỉ khác vai trò PC và thao tác phụ, không khác lớp tương đương.",
+      "suggestion": "Giữ TC-001-23 làm case chuẩn cho thao tác vẽ trên PC view only. Với TC-003-18, TC-004-10, TC-005-13, bỏ các bước trùng và chỉ giữ phần đặc thù (slice/source của region cũ với TC-003-18, kiểm updatedAt với TC-004-10, kiểm không có toast Not saved – AI-01 với TC-005-13).",
+      "source_refs": [
+        "§AI01EVAL.14.11-p2",
+        "§AI01EVAL.14.11-p3"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-AI01EVAL-FBFILE-006",
+      "tc_ids": [
+        "TC-AI01EVAL-FBFILE-001-25",
+        "TC-AI01EVAL-FBFILE-002-12",
+        "TC-AI01EVAL-FBFILE-004-12",
+        "TC-AI01EVAL-FBFILE-005-14",
+        "TC-AI01EVAL-FBFILE-006-19"
+      ],
+      "detail": "Năm case cùng kiểm một kịch bản: PC đang giữ khóa bị PC khác take over, thay đổi chưa ghi bị bỏ, toast “Well NN was taken over by PC-LAB3 (user astec) – your last changes were not saved”, file không bị ghi đè (§14.11-p3). TC-002-12 và TC-004-12 còn lặp thêm kịch bản xóa region.",
+      "suggestion": "Chọn một case chuẩn (ví dụ TC-005-14) và bỏ phần lặp trong các case còn lại. Với TC-002-12, giữ phần kiểm annotations không bị ghi thành [] (BR-002-5) nếu cần, nhưng tách thành case riêng về xóa hết region; TC-006-19 chỉ giữ phần kiểm file chưa ghi do thư mục chỉ đọc.",
+      "source_refs": [
+        "§AI01EVAL.14.11-p2",
+        "§AI01EVAL.14.11-p3"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-AI01EVAL-FBFILE-001",
+      "tc_ids": [
+        "TC-AI01EVAL-FBFILE-001-22",
+        "TC-AI01EVAL-FBFILE-004-09",
+        "TC-AI01EVAL-FBFILE-005-12"
+      ],
+      "detail": "Ba case cùng kiểm: PC giữ khóa (editor) vẽ thay đổi hợp lệ thì file được ghi, không có toast từ chối. Cùng lớp tương đương, chỉ khác dữ liệu vẽ.",
+      "suggestion": "Giữ TC-001-22 làm case chuẩn. TC-004-09 và TC-005-12 bỏ, hoặc sửa covers nếu muốn giữ để kiểm atomic write (xem finding về covers của TC-004-09).",
+      "source_refs": [
+        "§AI01EVAL.14.11-p2",
+        "§AI01EVAL.14.4-p1"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-AI01EVAL-FBFILE-001",
+      "tc_ids": [
+        "TC-AI01EVAL-FBFILE-001-24",
+        "TC-AI01EVAL-FBFILE-004-11"
+      ],
+      "detail": "Hai case cùng kiểm: PC view only bấm Take over, chọn Yes, sau đó vẽ và ghi file được. Lặp hành vi của §14.11-p2 và p3 ở hai requirement.",
+      "suggestion": "Giữ TC-001-24 làm case chuẩn (có kiểm hộp xác nhận mặc định No). TC-004-11 chỉ giữ nếu bổ sung kiểm ghi file atomic; khi đó sửa covers như finding về TC-004-11.",
+      "source_refs": [
+        "§AI01EVAL.14.11-p2",
+        "§AI01EVAL.14.11-p3"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-AI01EVAL-FBFILE-005",
+      "tc_ids": [
+        "TC-AI01EVAL-FBFILE-005-11",
+        "TC-AI01EVAL-FBFILE-009-15"
+      ],
+      "detail": "Hai case cùng kiểm: final value null (chưa có AI và annotator) vẫn ghi file với number_of_pns = null và có warning trong log (BR-005-3, BR-009-5). Cùng well 02, cùng điều kiện đầu vào.",
+      "suggestion": "Giữ TC-005-11 (kiểm warning). Trong TC-009-15 chỉ giữ phần kiểm key *_ai_predicted và *_annotator được ghi null, bỏ phần warning trùng.",
+      "source_refs": [
+        "§AI01EVAL.14.4-p1",
+        "§AI01EVAL.3.8-p6"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-AI01EVAL-FBFILE-008",
+      "tc_ids": [
+        "TC-AI01EVAL-FBFILE-008-02",
+        "TC-AI01EVAL-FBFILE-009-16"
+      ],
+      "detail": "Hai case cùng kiểm: file có image_size bằng kích thước hiển thị (TL4 cũ) được nạp và tọa độ không bị nhân hệ số (BR-008-5, BR-009-8). TC-009-16 có thêm bước sửa và ghi lại theo ảnh gốc, phần này chưa trùng.",
+      "suggestion": "Giữ TC-008-02. TC-009-16 chỉ giữ bước sửa một đỉnh và kiểm file ghi lại với image_size 2048 x 2048 và tọa độ gốc.",
+      "source_refs": [
+        "§AI01EVAL.14.4-p1",
+        "§AI01EVAL.14-p1"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-AI01EVAL-FBFILE-003",
+      "tc_ids": [
+        "TC-AI01EVAL-FBFILE-003-07",
+        "TC-AI01EVAL-FBFILE-009-10"
+      ],
+      "detail": "Hai case cùng kiểm: sửa region Auto thành Manual thì file ghi source = manual và không có key ai_original (BR-003-4 và BR-009-1). Kết quả kiểm giống nhau, chỉ khác ngữ cảnh.",
+      "suggestion": "Giữ TC-009-10 (đúng BR-009-1 về ai_original không ghi). Trong TC-003-07 bỏ bước kiểm ai_original và chỉ giữ kiểm slice = 29 và source = manual.",
+      "source_refs": [
+        "§AI01EVAL.14.4-p1",
+        "§AI01EVAL.14-p1"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-AI01EVAL-FBFILE-002",
+      "tc_ids": [
+        "TC-AI01EVAL-FBFILE-002-06",
+        "TC-AI01EVAL-FBFILE-002-13"
+      ],
+      "detail": "Hai case cùng kiểm: region bị xóa không còn trong annotations (BR-002-4, AC-002-3). TC-002-13 khác về vai trò (editor), nhưng thao tác và kết quả kiểm giống hệt TC-002-06.",
+      "suggestion": "Giữ TC-002-06. TC-002-13 chỉ giữ nếu cần kiểm phân quyền; khi đó ghi rõ đây là kiểm phân quyền và bỏ bước kiểm trùng.",
+      "source_refs": [
+        "§AI01EVAL.14.4-p1",
+        "§AI01EVAL.14.11-p2"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-AI01EVAL-FBFILE-001",
+      "tc_ids": [
+        "TC-AI01EVAL-FBFILE-001-18",
+        "TC-AI01EVAL-FBFILE-006-03"
+      ],
+      "detail": "Hai case cùng kiểm frame cách insemination từ 10 ngày trở lên bị từ chối với thông báo “Frame <n> (<time folder>) is 10 days or more after insemination” và không ghi file (context/shared.md §14.3). TC-006-03 chỉ thêm bước thử lại sau khi quyền ghi được khôi phục.",
+      "suggestion": "Giữ TC-001-18 làm case chuẩn cho quy tắc 10 ngày. TC-006-03 chỉ giữ phần thử lại, bỏ phần kiểm lại thông báo.",
+      "source_refs": [
+        "context/shared.md §14.3",
+        "§AI01EVAL.14.4-p1"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "not_traceable",
+      "severity": "minor",
+      "req_id": "REQ-AI01EVAL-FBFILE-004",
+      "tc_ids": [
+        "TC-AI01EVAL-FBFILE-004-09",
+        "TC-AI01EVAL-FBFILE-004-10",
+        "TC-AI01EVAL-FBFILE-004-11",
+        "TC-AI01EVAL-FBFILE-004-12"
+      ],
+      "detail": "Bốn case khai covers BR-AI01EVAL-FBFILE-004-4 (ghi qua QSaveFile, không để file dở), nhưng nội dung kiểm là phân quyền (editor được ghi, view only bị chặn, Take over rồi ghi) hoặc mất khóa well. Không case nào kiểm tính atomic của ghi file, nên covers không khớp với những gì được kiểm.",
+      "suggestion": "Đổi covers của các case này sang BR phù hợp (ví dụ BR của REQ-006 về thông báo và khóa), hoặc để covers rỗng nếu chỉ là kiểm phân quyền; nếu muốn giữ BR-004-4, thêm bước kiểm file cũ không bị ghi dở khi ghi bị ngắt.",
+      "source_refs": [
+        "§AI01EVAL.14.4-p1",
+        "§AI01EVAL.14.11-p2"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "not_traceable",
+      "severity": "minor",
+      "req_id": "REQ-AI01EVAL-FBFILE-007",
+      "tc_ids": [
+        "TC-AI01EVAL-FBFILE-007-12",
+        "TC-AI01EVAL-FBFILE-007-13"
+      ],
+      "detail": "Hai case khai covers BR-AI01EVAL-FBFILE-007-4 và BR-AI01EVAL-FBFILE-007-5 (TC-007-12) hoặc BR-AI01EVAL-FBFILE-007-5 (TC-007-13), nhưng nội dung kiểm là slice hợp lệ ở biên 0 và 100 được nạp. BR-007-4 nói về entry không có slice; BR-007-5 nói về slice ngoài phạm vi không được nạp. Hai case này không kiểm đúng BR đã khai.",
+      "suggestion": "Đổi covers của TC-007-12 và TC-007-13 thành rỗng hoặc thêm một BR “slice trong [0, n-1] được nạp và hiển thị đúng slice”. Giữ BR-007-5 cho TC-007-14, TC-007-15 và TC-007-16 (đây là các case đúng nghĩa).",
+      "source_refs": [
+        "§AI01EVAL.14.4-p1",
+        "§AI01EVAL.14-p1"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "not_traceable",
+      "severity": "minor",
+      "req_id": "REQ-AI01EVAL-FBFILE-009",
+      "tc_ids": [
+        "TC-AI01EVAL-FBFILE-009-27",
+        "TC-AI01EVAL-FBFILE-009-28"
+      ],
+      "detail": "Hai case khai covers BR-AI01EVAL-FBFILE-009-2 (frame lock nằm trong file riêng NN-aiXX-lock.json). Nội dung kiểm lại là quy tắc đọc file lock (§14.10: file lock hỏng thì toast một lần và không khóa frame nào; khóa trong session thắng khi đọc lại). Quy tắc đọc này không nằm trong BR nào của REQ-009.",
+      "suggestion": "Thêm một BR cho quy tắc đọc file lock (§14.10: toast khi không đọc được, session locks win) và trỏ covers của TC-009-27 và TC-009-28 vào BR đó; giữ BR-009-2 cho việc lưu lock tách khỏi file fb.",
+      "source_refs": [
+        "§AI01EVAL.14-p1",
+        "§AI01EVAL.14.4-p1"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "wrong_expected",
+      "severity": "minor",
+      "req_id": "REQ-AI01EVAL-FBFILE-002",
+      "tc_ids": [
+        "TC-AI01EVAL-FBFILE-002-06",
+        "TC-AI01EVAL-FBFILE-002-07",
+        "TC-AI01EVAL-FBFILE-002-13"
+      ],
+      "detail": "Expected ghi toast có nội dung “Region removed”. Spec chỉ nêu xóa hoặc ghi đè hiển thị một toast ngắn có nút Undo (context/shared.md §4.3), không nêu nội dung chữ. Chuỗi “Region removed” là giá trị tự đặt, không truy được về spec.",
+      "suggestion": "Viết expected là “toast ngắn có nút Undo” hoặc đánh [CẦN XÁC NHẬN nội dung toast xóa region] cho đến khi có chuỗi chính thức.",
+      "source_refs": [
+        "context/shared.md §4.3",
+        "§AI01EVAL.14.4-p1"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "wrong_expected",
+      "severity": "minor",
+      "req_id": "REQ-AI01EVAL-FBFILE-007",
+      "tc_ids": [
+        "TC-AI01EVAL-FBFILE-007-01"
+      ],
+      "detail": "Expected đưa ra summary “2 regions · Auto ×1 · Manual ×1” ở bảng Feedback. Spec không nêu chuỗi summary này ở mục nào trong tài liệu được cung cấp; đây là giá trị tự bịa.",
+      "suggestion": "Bỏ kiểm summary, hoặc đánh [CẦN XÁC NHẬN nội dung summary của bảng Feedback] và chỉ kiểm số hàng và cột Source.",
+      "source_refs": [
+        "spec_tagged.md §14.8",
+        "§AI01EVAL.14.4-p1"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "ambiguous",
+      "severity": "minor",
+      "req_id": "REQ-AI01EVAL-FBFILE-001",
+      "tc_ids": [
+        "TC-AI01EVAL-FBFILE-001-24"
+      ],
+      "detail": "Expected đánh [CẦN XÁC NHẬN] cho thông báo sau Take over, ghi “spec không nêu”. Nhưng §14.11-p3 đã nêu “Well 03 is now editable”, và TC-004-11 đã dùng đúng chuỗi này. Expected hiện không đo được chính xác dù spec có chuỗi.",
+      "suggestion": "Thay [CẦN XÁC NHẬN] bằng chuỗi “Well 03 is now editable” từ §14.11-p3 (kèm phần “ – reloaded, changed on another PC” nếu có reload).",
+      "source_refs": [
+        "§AI01EVAL.14.11-p3"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "ambiguous",
+      "severity": "minor",
+      "req_id": "REQ-AI01EVAL-FBFILE-007",
+      "tc_ids": [
+        "TC-AI01EVAL-FBFILE-007-18"
+      ],
+      "detail": "Dữ liệu time '0020000' được mô tả là 48 giờ sau insemination, nhưng theo dhhmmss, '0020000' là 0 ngày 02:00:00 (2 giờ). 48 giờ tương ứng '2000000'. Các giá trị không khớp nhau trong cùng một entry. Case vẫn có thể đúng về kết quả (shot_time không khớp frame nào), nhưng mô tả và dữ liệu mâu thuẫn.",
+      "suggestion": "Đổi time thành '2000000' cho 48 giờ, hoặc sửa mô tả thành 2 giờ và giữ shot_time không khớp frame. Ghi một dòng xác nhận công thức dhhmmss trong bước chuẩn bị.",
+      "source_refs": [
+        "context/shared.md §14.3",
+        "§AI01EVAL.14-p1"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "ambiguous",
+      "severity": "minor",
+      "req_id": "REQ-AI01EVAL-FBFILE-007",
+      "tc_ids": [
+        "TC-AI01EVAL-FBFILE-007-02",
+        "TC-AI01EVAL-FBFILE-009-08"
+      ],
+      "detail": "Định dạng AI-07 không thống nhất: TC-007-02 dùng results[0] = { stage, start_time, end_time } không có object range; TC-009-08 và spec_tagged.md §14.9 yêu cầu results[] = { stage, range { start_frame, end_frame } } cùng key start_time / end_time. Với dữ liệu của TC-007-02, việc đọc theo định dạng chuẩn có thể không đúng.",
+      "suggestion": "Thống nhất test data của TC-007-02 theo định dạng §14.9 (có range), hoặc ghi rõ trong precondition rằng app đọc được cả hai dạng và kiểm từng dạng là một case riêng.",
+      "source_refs": [
+        "spec_tagged.md §14.9",
+        "§AI01EVAL.14-p1"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "ambiguous",
+      "severity": "minor",
+      "req_id": "REQ-AI01EVAL-FBFILE-006",
+      "tc_ids": [
+        "TC-AI01EVAL-FBFILE-006-01"
+      ],
+      "detail": "Bước 1 có expected là chuỗi rỗng. Bước không có kết quả kiểm để đánh giá pass/fail, và phần kiểm nằm ở bước sau.",
+      "suggestion": "Ghi expected cụ thể cho bước (ví dụ: quyền ghi của thư mục feedback đã bật, không có toast nào), hoặc gộp bước này vào bước 2.",
+      "source_refs": [
+        "§AI01EVAL.14.4-p1"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "ambiguous",
+      "severity": "minor",
+      "req_id": "REQ-AI01EVAL-FBFILE-008",
+      "tc_ids": [
+        "TC-AI01EVAL-FBFILE-008-08",
+        "TC-AI01EVAL-FBFILE-008-09",
+        "TC-AI01EVAL-FBFILE-008-10",
+        "TC-AI01EVAL-FBFILE-008-11",
+        "TC-AI01EVAL-FBFILE-008-12",
+        "TC-AI01EVAL-FBFILE-003-09",
+        "TC-AI01EVAL-FBFILE-004-02",
+        "TC-AI01EVAL-FBFILE-004-03",
+        "TC-AI01EVAL-FBFILE-005-04",
+        "TC-AI01EVAL-FBFILE-005-05",
+        "TC-AI01EVAL-FBFILE-006-16",
+        "TC-AI01EVAL-FBFILE-006-17"
+      ],
+      "detail": "Nhiều case phụ thuộc trạng thái của case khác. Các precondition viết “như TC-03”, “như TC-08” (không phải ID hợp lệ; ID đầy đủ là TC-AI01EVAL-FBFILE-008-03 và -008-08), hoặc “Tiếp theo TC-…-003-08”, “đã được ghi bởi TC-…-004-01”, “đã thực hiện TC-…-005-02”, “như TC-…-006-13”. Nếu chạy riêng lẻ hoặc đổi thứ tự, các case này không chạy được đúng điều kiện.",
+      "suggestion": "Viết lại mỗi precondition thành trạng thái tự đầy đủ: nêu file mẫu cần có (nội dung cụ thể), dish, well, module và các bước nạp, thay vì tham chiếu case khác. Với “TC-03” và “TC-08”, dùng đúng ID đầy đủ hoặc mô tả file lỗi trực tiếp.",
+      "source_refs": [
+        "§AI01EVAL.14.4-p1",
+        "spec_tagged.md §14.8"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "ambiguous",
+      "severity": "minor",
+      "req_id": "REQ-AI01EVAL-FBFILE-007",
+      "tc_ids": [
+        "TC-AI01EVAL-FBFILE-007-09"
+      ],
+      "detail": "Precondition không đặt giá trị annotator trong session của well 01 (chỉ có region A). Expected “card Annotator giữ giá trị đang có trong session” và “không bị đổi thành 3 từ file” không kiểm được vì không biết giá trị ban đầu.",
+      "suggestion": "Đặt rõ giá trị annotator trong session trước khi thao tác (ví dụ Set PN = 2 và ghi rõ là chưa ghi), rồi kiểm card Annotator vẫn = 2 sau khi chuyển well và quay lại.",
+      "source_refs": [
+        "spec_tagged.md §14.8",
+        "§AI01EVAL.3.8-p6"
+      ]
+    }
+  ]
+}

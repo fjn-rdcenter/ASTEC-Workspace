@@ -1,0 +1,469 @@
+{
+  "status": "awaiting_approval",
+  "steps": {},
+  "tasks": {
+    "analysis": {
+      "failures": 0,
+      "accepted_hash": "2cbde32236ed08ff0faa4c009f5f73878e95430ed3a5c41e580f294738438338",
+      "accepted_at": "2026-12-14T15:12:21+07:00",
+      "last_errors": []
+    },
+    "design-r0-REQ-AI01EVAL-REVIEW-002": {
+      "failures": 0,
+      "accepted_hash": "9650a86cce19b46cd4085daf35914f38573a88185d6cb644e1b53389880fd7bd",
+      "accepted_at": "2026-12-14T16:19:48+07:00",
+      "last_errors": []
+    },
+    "design-r0-REQ-AI01EVAL-REVIEW-001": {
+      "failures": 0,
+      "accepted_hash": "e74a864b8c879c443737e6fe9b215f3dd42212692ad7148ef65b27aa656b2e04",
+      "accepted_at": "2026-12-14T16:20:33+07:00",
+      "last_errors": []
+    },
+    "design-r0-REQ-AI01EVAL-REVIEW-004": {
+      "failures": 0,
+      "accepted_hash": "124491e0cdb3e403e0c2979629a80f9109c673f94140e2d16f6ab804e7bc2cd7",
+      "accepted_at": "2026-12-14T16:31:37+07:00",
+      "last_errors": []
+    },
+    "design-r0-REQ-AI01EVAL-REVIEW-005": {
+      "failures": 0,
+      "accepted_hash": "5886790838509b20dbf4384a424c902154070d0036471cff910bfd1559c43bed",
+      "accepted_at": "2026-12-14T16:32:36+07:00",
+      "last_errors": []
+    },
+    "design-r0-REQ-AI01EVAL-REVIEW-003": {
+      "failures": 0,
+      "accepted_hash": "0c17938b9739f261a46d624ffc70202281b7265cbc6b16aed39b70c9a3f3c8b1",
+      "accepted_at": "2026-12-14T16:32:45+07:00",
+      "last_errors": []
+    },
+    "design-r0-REQ-AI01EVAL-EVAL-001": {
+      "failures": 0,
+      "accepted_hash": "88408024904f3eb949c83b17f0073d54ab25b57c5f0215b46dda1b81da4e3f20",
+      "accepted_at": "2026-12-14T16:34:29+07:00",
+      "last_errors": []
+    },
+    "design-r0-REQ-AI01EVAL-REVIEW-006": {
+      "failures": 0,
+      "accepted_hash": "e7a7b4f03ea5334a13756ed5ad24e5fac0ea5442584dfe60031c1eaa5ff163cc",
+      "accepted_at": "2026-12-14T16:34:36+07:00",
+      "last_errors": []
+    },
+    "design-r0-REQ-AI01EVAL-EVAL-002": {
+      "failures": 0,
+      "accepted_hash": "5027be08c0c131e28d14d4f361b8d4d55e69197db42af08859b504dc55a79d8f",
+      "accepted_at": "2026-12-14T16:49:27+07:00",
+      "last_errors": []
+    },
+    "design-r0-REQ-AI01EVAL-EVAL-004": {
+      "failures": 0,
+      "accepted_hash": "c34019b7781b037d8f584424fb763b838de569bf4dd53b2b150fc0bb5dddf74e",
+      "accepted_at": "2026-12-14T16:51:11+07:00",
+      "last_errors": []
+    },
+    "design-r0-REQ-AI01EVAL-EVAL-003": {
+      "failures": 0,
+      "accepted_hash": "2533cdba7eb195d4383084e069bd263417c1f2e86861956a13ed4ca6652b9cbf",
+      "accepted_at": "2026-12-14T16:51:37+07:00",
+      "last_errors": []
+    },
+    "design-r0-REQ-AI01EVAL-EVAL-007": {
+      "failures": 0,
+      "accepted_hash": "7ea77f07f17c4327c05820bbbbe413dcfc809bad85ee6a688db75b5b502d36eb",
+      "accepted_at": "2026-12-14T17:00:41+07:00",
+      "last_errors": []
+    },
+    "design-r0-REQ-AI01EVAL-EVAL-005": {
+      "failures": 0,
+      "accepted_hash": "618624b2f588d1267cf461a5e3bd53683da35ebb6a1eca568c64a111e6f67b44",
+      "accepted_at": "2026-12-14T17:00:59+07:00",
+      "last_errors": []
+    },
+    "design-r0-REQ-AI01EVAL-EVAL-006": {
+      "failures": 0,
+      "accepted_hash": "cb2c6b5bc3149a6d5cf48a49ca6a80e53214ce72fecd849ecdcab87a225c0f25",
+      "accepted_at": "2026-12-14T17:01:22+07:00",
+      "last_errors": []
+    },
+    "design-r0-REQ-AI01EVAL-EVAL-008": {
+      "failures": 0,
+      "accepted_hash": "da4f79e27d3904123aa9763facc6249c558cbfe82239b64f6d469bb80f03e626",
+      "accepted_at": "2026-12-14T17:04:00+07:00",
+      "last_errors": []
+    },
+    "design-r0-REQ-AI01EVAL-FBFILE-001": {
+      "failures": 0,
+      "accepted_hash": "18b22168d271b740d771a618597048da940163b8a52ec4f66d4cf0cd01012b45",
+      "accepted_at": "2026-12-14T17:04:59+07:00",
+      "last_errors": []
+    },
+    "design-r0-REQ-AI01EVAL-FBFILE-002": {
+      "failures": 0,
+      "accepted_hash": "17cbacba2ee644a2614d359902049c5bd167216f6f6c2db308cc380443726d84",
+      "accepted_at": "2026-12-14T17:05:00+07:00",
+      "last_errors": []
+    },
+    "design-r0-REQ-AI01EVAL-EVAL-009": {
+      "failures": 0,
+      "accepted_hash": "52fc5c8da076f584ba3223a9e30ee661bfab6cde996ee670fe4456b720e64f06",
+      "accepted_at": "2026-12-14T17:05:23+07:00",
+      "last_errors": []
+    },
+    "design-r0-REQ-AI01EVAL-FBFILE-005": {
+      "failures": 0,
+      "accepted_hash": "7287160ba7316aba615082e130d4762ee0470ab22ecf11edc53b154fa1a882c2",
+      "accepted_at": "2026-12-14T17:07:15+07:00",
+      "last_errors": []
+    },
+    "design-r0-REQ-AI01EVAL-FBFILE-004": {
+      "failures": 0,
+      "accepted_hash": "72738adaedebd320300fa94ecd6d764abd2aeedfdc377068bcdc329acb2d9baa",
+      "accepted_at": "2026-12-14T17:07:46+07:00",
+      "last_errors": []
+    },
+    "design-r0-REQ-AI01EVAL-FBFILE-003": {
+      "failures": 0,
+      "accepted_hash": "7ffb642291c7abc23b79c6f39c980b5381d078e5d283b15f430e96f3d81deec3",
+      "accepted_at": "2026-12-14T17:08:24+07:00",
+      "last_errors": []
+    },
+    "design-r0-REQ-AI01EVAL-FBFILE-006": {
+      "failures": 0,
+      "accepted_hash": "588862daabc475c607655b582cac86f5b7297a94e7bc7642ad5ab80e8098782e",
+      "accepted_at": "2026-12-14T17:08:25+07:00",
+      "last_errors": []
+    },
+    "design-r0-REQ-AI01EVAL-FBFILE-010": {
+      "failures": 0,
+      "accepted_hash": "c2c68ae3af3eda1d15a95274dc0d88af69874602540a0d4f4664e768b4914d30",
+      "accepted_at": "2026-12-14T17:10:52+07:00",
+      "last_errors": []
+    },
+    "design-r0-REQ-AI01EVAL-FBFILE-008": {
+      "failures": 0,
+      "accepted_hash": "3c5ed5fa657c73283afec2111c78325e927bc6eacf2232a374a1ea5a50d7846f",
+      "accepted_at": "2026-12-14T17:10:53+07:00",
+      "last_errors": []
+    },
+    "design-r0-REQ-AI01EVAL-FBFILE-007": {
+      "failures": 0,
+      "accepted_hash": "374fe5f8d2af3ca74f223a2940359a6e8be0e2b7e4badceafbc8c66a24421541",
+      "accepted_at": "2026-12-14T17:11:44+07:00",
+      "last_errors": []
+    },
+    "design-r0-REQ-AI01EVAL-FBFILE-009": {
+      "failures": 0,
+      "accepted_hash": "5f0377bf7e1c8cfebf1059d8be7cadbf56ad70d376692f9d9a6d73fb7451298c",
+      "accepted_at": "2026-12-14T17:12:49+07:00",
+      "last_errors": []
+    },
+    "design-r0-REQ-AI01EVAL-WELLLOCK-003": {
+      "failures": 0,
+      "accepted_hash": "4922180ab8e75d4efe656c459da562e478f19958d83076d35539c7d3f40ea6d3",
+      "accepted_at": "2026-12-14T17:14:34+07:00",
+      "last_errors": []
+    },
+    "design-r0-REQ-AI01EVAL-WELLLOCK-002": {
+      "failures": 0,
+      "accepted_hash": "a7f4e4fad810d8fd254b70990f3acfbe1c2d6a54cc82ffb32ae310acb11945e8",
+      "accepted_at": "2026-12-14T17:14:47+07:00",
+      "last_errors": []
+    },
+    "design-r0-REQ-AI01EVAL-WELLLOCK-004": {
+      "failures": 0,
+      "accepted_hash": "0c2f1c551367a23e5bb3fb9f936e5929a8eee1fce1bd2290e3031126c5669936",
+      "accepted_at": "2026-12-14T17:14:58+07:00",
+      "last_errors": []
+    },
+    "design-r0-REQ-AI01EVAL-WELLLOCK-001": {
+      "failures": 0,
+      "accepted_hash": "58239ef7cad8d5e269086fbedf5b8af7caf55ec19c50780edb5960298ca0b6c4",
+      "accepted_at": "2026-12-14T17:15:10+07:00",
+      "last_errors": []
+    },
+    "design-r0-REQ-AI01EVAL-WELLLOCK-005": {
+      "failures": 0,
+      "accepted_hash": "e8bd27fbd4f56e0a7cc040ce9e157a54c26a883aa4e76d7b481ab9fda70e40f2",
+      "accepted_at": "2026-12-14T17:17:07+07:00",
+      "last_errors": []
+    },
+    "design-r0-REQ-AI01EVAL-WELLLOCK-008": {
+      "failures": 0,
+      "accepted_hash": "d6c924ce936182a4da236af8000000c05baea885af88a1f64f58cfa447ea19dc",
+      "accepted_at": "2026-12-14T17:17:20+07:00",
+      "last_errors": []
+    },
+    "design-r0-REQ-AI01EVAL-WELLLOCK-007": {
+      "failures": 0,
+      "accepted_hash": "7ee6fab319dbad216c722a58d58fd0568b31f5eb5ce6d801e8f76701b41af1d1",
+      "accepted_at": "2026-12-14T17:17:23+07:00",
+      "last_errors": []
+    },
+    "design-r0-REQ-AI01EVAL-WELLLOCK-006": {
+      "failures": 0,
+      "accepted_hash": "0e34fac801ad972594ebe7f2e2c901e667a3a8cd7638713f5b96bd077f51ea4d",
+      "accepted_at": "2026-12-14T17:17:43+07:00",
+      "last_errors": []
+    },
+    "design-r0-REQ-AI01EVAL-WELLLOCK-010": {
+      "failures": 0,
+      "accepted_hash": "6ab5c5ab88123c701ff824883ec99339e87a4b5f06d2476b0e02c55db1e03099",
+      "accepted_at": "2026-12-14T17:19:19+07:00",
+      "last_errors": []
+    },
+    "design-r0-REQ-AI01EVAL-WELLLOCK-009": {
+      "failures": 0,
+      "accepted_hash": "c9e36d175f15e2db0526dd15ca47a4a03776870bfe707aefe1d0df6d55265373",
+      "accepted_at": "2026-12-14T17:19:53+07:00",
+      "last_errors": []
+    },
+    "design-r0-REQ-AI01EVAL-WELLLOCK-012": {
+      "failures": 0,
+      "accepted_hash": "75b99c188d7ea3ad344f112f46dc78a73d24ac1ed78dfdb4445f12e45d66fe2f",
+      "accepted_at": "2026-12-14T17:20:14+07:00",
+      "last_errors": []
+    },
+    "design-r0-REQ-AI01EVAL-WELLLOCK-011": {
+      "failures": 0,
+      "accepted_hash": "6846bc18781c9a70f07d6782c1237cc1a12150f0174a08418164a1e83ff3f555",
+      "accepted_at": "2026-12-14T17:20:52+07:00",
+      "last_errors": []
+    },
+    "review-r0-EVAL": {
+      "failures": 0,
+      "accepted_hash": "a221e66bdcf0b9ed5c77210ca9228e97389fa149afdc19abab69a06f8196836d",
+      "accepted_at": "2026-12-14T17:24:41+07:00",
+      "last_errors": []
+    },
+    "review-r0-REVIEW": {
+      "failures": 0,
+      "accepted_hash": "5fda595f386ed6b88db220f0281ddd877f18472e0cdb2b1c49797c83d54a99cd",
+      "accepted_at": "2026-12-14T17:26:49+07:00",
+      "last_errors": []
+    },
+    "review-r0-FBFILE": {
+      "failures": 0,
+      "accepted_hash": "dec4871131f751f19696014b1b436bc9c50107b3a0e9f98b107ee45f5d37f152",
+      "accepted_at": "2026-12-14T17:28:40+07:00",
+      "last_errors": []
+    },
+    "review-r0-WELLLOCK": {
+      "failures": 0,
+      "accepted_hash": "091a170ad357308c1fb60d9f4e5d06d57f53dab5a5964b47988f1d193b8a67d6",
+      "accepted_at": "2026-12-14T17:30:41+07:00",
+      "last_errors": []
+    },
+    "design-r1-REQ-AI01EVAL-EVAL-001": {
+      "failures": 0,
+      "accepted_hash": "b4a2e455bbd2692f872c52e41f28f7f5c3c16721ea54d4412318985b50c0f573",
+      "accepted_at": "2026-12-14T17:31:48+07:00",
+      "last_errors": []
+    },
+    "design-r1-REQ-AI01EVAL-REVIEW-003": {
+      "failures": 0,
+      "accepted_hash": "14d416ad4b26846b02213b218e0169ccfc3055585b5b4e09cd38bdd910f48670",
+      "accepted_at": "2026-12-14T17:32:10+07:00",
+      "last_errors": []
+    },
+    "design-r1-REQ-AI01EVAL-REVIEW-006": {
+      "failures": 0,
+      "accepted_hash": "e2255568fb5845c7c5660932950974f7ce33b22557d8b2bf1eaedab7da2fc6bd",
+      "accepted_at": "2026-12-14T17:32:39+07:00",
+      "last_errors": []
+    },
+    "design-r1-REQ-AI01EVAL-REVIEW-005": {
+      "failures": 0,
+      "accepted_hash": "96f69ec603e881a5f18c5037abe0b835f1791c817e556277b88d6f0528de9ca3",
+      "accepted_at": "2026-12-14T17:32:44+07:00",
+      "last_errors": []
+    },
+    "design-r1-REQ-AI01EVAL-FBFILE-003": {
+      "failures": 0,
+      "accepted_hash": "69aac40da837c297f60c313c013b4f5cbc846901645e0ba147baacada38e5eeb",
+      "accepted_at": "2026-12-14T17:34:04+07:00",
+      "last_errors": []
+    },
+    "design-r1-REQ-AI01EVAL-FBFILE-001": {
+      "failures": 0,
+      "accepted_hash": "756a82b89e54e94d077eb70cc630f3afe1bc267fd6fd3d8be46ff31639e82923",
+      "accepted_at": "2026-12-14T17:34:36+07:00",
+      "last_errors": []
+    },
+    "design-r1-REQ-AI01EVAL-EVAL-004": {
+      "failures": 0,
+      "accepted_hash": "1006781d7c1cdd1e1ff5d8f5585cac180fcbbc4c8f643412d5f4df0fb3485cfc",
+      "accepted_at": "2026-12-14T17:34:44+07:00",
+      "last_errors": []
+    },
+    "design-r1-REQ-AI01EVAL-FBFILE-009": {
+      "failures": 0,
+      "accepted_hash": "a23550f5478f0e7e73c3c81b172ad7ca008f0379e2f32adc943051afcabed5d8",
+      "accepted_at": "2026-12-14T17:35:23+07:00",
+      "last_errors": []
+    },
+    "design-r1-REQ-AI01EVAL-WELLLOCK-004": {
+      "failures": 0,
+      "accepted_hash": "fbfda026ae7690cdfd44e5c8181fe77a9f24fb15e30e45b17b6cd94598e7ef18",
+      "accepted_at": "2026-12-14T17:36:52+07:00",
+      "last_errors": []
+    },
+    "design-r1-REQ-AI01EVAL-FBFILE-010": {
+      "failures": 0,
+      "accepted_hash": "62f89bf1a470b72289a4518c6aff6d0010b7a10fcfc80fc707dda79d0438dc6b",
+      "accepted_at": "2026-12-14T17:37:09+07:00",
+      "last_errors": []
+    },
+    "design-r1-REQ-AI01EVAL-WELLLOCK-003": {
+      "failures": 0,
+      "accepted_hash": "e02c45aa1278f670df4ce716f888bb148f78c02b057c4e4b5aa8fd30da45e575",
+      "accepted_at": "2026-12-14T17:37:19+07:00",
+      "last_errors": []
+    },
+    "design-r1-REQ-AI01EVAL-WELLLOCK-002": {
+      "failures": 0,
+      "accepted_hash": "aba59dc38cd386285ccd3a763709954c513ded802f3da22b844d926ff5637e06",
+      "accepted_at": "2026-12-14T17:37:29+07:00",
+      "last_errors": []
+    },
+    "review-r1-EVAL": {
+      "failures": 0,
+      "accepted_hash": "d432ea20651de2b5a5c92c4c552e6a0df39c09ec7d001ef3e1a9e940de9a6870",
+      "accepted_at": "2026-12-14T17:42:53+07:00",
+      "last_errors": []
+    },
+    "review-r1-REVIEW": {
+      "failures": 0,
+      "accepted_hash": "c8393e4747a8dbd3c6c5428f499a735592d01f57fdb28318f55d792a2b0ff402",
+      "accepted_at": "2026-12-14T17:42:56+07:00",
+      "last_errors": []
+    },
+    "review-r1-FBFILE": {
+      "failures": 0,
+      "accepted_hash": "614043eb90cbd2437a4b2c1eefd7193acd57d881a200ac7502a8cb708a27f718",
+      "accepted_at": "2026-12-14T17:45:11+07:00",
+      "last_errors": []
+    },
+    "review-r1-WELLLOCK": {
+      "failures": 0,
+      "accepted_hash": "e0c6f6e96f7eea75a5db66df52441982fd82fc5c7baebaf3841fcb92f9c32e3c",
+      "accepted_at": "2026-12-14T17:45:54+07:00",
+      "last_errors": []
+    },
+    "design-r2-REQ-AI01EVAL-EVAL-005": {
+      "failures": 0,
+      "accepted_hash": "d0887c5083f2a604b0936c651d5add084d67445702433aaeddb3b530f03d831f",
+      "accepted_at": "2026-12-14T17:47:02+07:00",
+      "last_errors": []
+    },
+    "design-r2-REQ-AI01EVAL-EVAL-008": {
+      "failures": 0,
+      "accepted_hash": "d3b9841aea59ea35eb8023026cc98f1e2cdf10e299338d850e8b79897a911f84",
+      "accepted_at": "2026-12-14T17:47:07+07:00",
+      "last_errors": []
+    },
+    "design-r2-REQ-AI01EVAL-EVAL-006": {
+      "failures": 0,
+      "accepted_hash": "3e3ddc23b215a1353e4ce4bb13fc5ee3e16070db443c0416532ed3080474e59f",
+      "accepted_at": "2026-12-14T17:47:10+07:00",
+      "last_errors": []
+    },
+    "design-r2-REQ-AI01EVAL-REVIEW-006": {
+      "failures": 0,
+      "accepted_hash": "a9a05026525e0a4c0d7c359d6e6f7b3ff78747f22eb82c427b13a3215de8611c",
+      "accepted_at": "2026-12-14T17:47:39+07:00",
+      "last_errors": []
+    },
+    "design-r2-REQ-AI01EVAL-FBFILE-001": {
+      "failures": 0,
+      "accepted_hash": "eb0974702ed038bcbe56d4d5b91f8fbdc0f7b4c1fcd4b839608ac7d10d55fb4f",
+      "accepted_at": "2026-12-14T17:49:20+07:00",
+      "last_errors": []
+    },
+    "design-r2-REQ-AI01EVAL-FBFILE-006": {
+      "failures": 0,
+      "accepted_hash": "e337ba9b4e84a45e8385e10f404e4f10be6c124517c02400ad103f8e6b9bac51",
+      "accepted_at": "2026-12-14T17:49:31+07:00",
+      "last_errors": []
+    },
+    "design-r2-REQ-AI01EVAL-EVAL-009": {
+      "failures": 0,
+      "accepted_hash": "5230b31583a74fc661391ae8cbf8945a06369541b02b16b8ce6e26d7c1bedae5",
+      "accepted_at": "2026-12-14T17:49:52+07:00",
+      "last_errors": []
+    },
+    "design-r2-REQ-AI01EVAL-FBFILE-007": {
+      "failures": 0,
+      "accepted_hash": "fb4f29ac40b23af87b70c882888a994aa9f3eefb5c4ae5adaed86f160b2b2ea5",
+      "accepted_at": "2026-12-14T17:50:06+07:00",
+      "last_errors": []
+    },
+    "design-r2-REQ-AI01EVAL-WELLLOCK-003": {
+      "failures": 0,
+      "accepted_hash": "ae1d656120043ae161292148e688601a8462d755c69e22c3167e0d99e18f3fd4",
+      "accepted_at": "2026-12-14T17:51:15+07:00",
+      "last_errors": []
+    },
+    "design-r2-REQ-AI01EVAL-WELLLOCK-005": {
+      "failures": 0,
+      "accepted_hash": "b7d7753ae6be174eb8687442c6c7648134129c32cde9fa23951884daa9a09327",
+      "accepted_at": "2026-12-14T17:51:20+07:00",
+      "last_errors": []
+    },
+    "design-r2-REQ-AI01EVAL-WELLLOCK-004": {
+      "failures": 0,
+      "accepted_hash": "bb8be3862cf1b26096921ae9a5ec558ea0ba2dc2410610ee9ba67dee77e13b55",
+      "accepted_at": "2026-12-14T17:51:40+07:00",
+      "last_errors": []
+    },
+    "design-r2-REQ-AI01EVAL-WELLLOCK-002": {
+      "failures": 0,
+      "accepted_hash": "49742eabd404e5eb620d282d1f37451b7376c73c2cef406143e6819d812f3f61",
+      "accepted_at": "2026-12-14T17:52:29+07:00",
+      "last_errors": []
+    },
+    "design-r2-REQ-AI01EVAL-WELLLOCK-006": {
+      "failures": 0,
+      "accepted_hash": "d0fb08ac8a1e4179d2083684e2ec0b531d3a950d440f516eb5eb8e491215959a",
+      "accepted_at": "2026-12-14T17:54:06+07:00",
+      "last_errors": []
+    },
+    "review-r2-EVAL": {
+      "failures": 0,
+      "accepted_hash": "1deaeccd0c72a0b747f6760ed5af87f648754258fbe2bec4adf40a1019b1aad7",
+      "accepted_at": "2026-12-14T17:59:17+07:00",
+      "last_errors": []
+    },
+    "review-r2-REVIEW": {
+      "failures": 0,
+      "accepted_hash": "c376596743627ba377acb36fb87c38fca8b503b3148e6877d27758989d5963ac",
+      "accepted_at": "2026-12-14T17:59:46+07:00",
+      "last_errors": []
+    },
+    "review-r2-FBFILE": {
+      "failures": 0,
+      "accepted_hash": "197275873730d08d03b853fc72158b287df0aa80d142c927b266fc6c432a62bf",
+      "accepted_at": "2026-12-14T18:02:28+07:00",
+      "last_errors": []
+    },
+    "review-r2-WELLLOCK": {
+      "failures": 0,
+      "accepted_hash": "629547ffa32715a8dbacea347037e30712158b73cc45dde032c44a71fb04d65b",
+      "accepted_at": "2026-12-14T18:03:54+07:00",
+      "last_errors": []
+    },
+    "coverage": {
+      "failures": 0,
+      "accepted_hash": "3e933895f0592c779746b2559ee860e93147ec907f41e8d09952d7dbbb6b49c5",
+      "accepted_at": "2026-12-14T18:06:59+07:00",
+      "last_errors": []
+    }
+  },
+  "spec_id": "AI01EVAL",
+  "sources": [
+    "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\evaluation\\samples\\ai01\\03-evaluation-luu-khoa.md"
+  ],
+  "prepared_at": "2026-12-14T15:04:24+07:00",
+  "updated_at": "2026-12-15T08:35:49+07:00",
+  "step": "bundle"
+}

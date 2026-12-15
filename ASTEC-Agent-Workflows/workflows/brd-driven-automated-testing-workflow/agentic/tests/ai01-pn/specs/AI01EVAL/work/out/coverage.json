@@ -1,0 +1,203 @@
+{
+  "gaps": [
+    {
+      "id": "",
+      "kind": "missing_scenario",
+      "severity": "major",
+      "req_ids": [
+        "REQ-AI01EVAL-REVIEW-001",
+        "REQ-AI01EVAL-REVIEW-003",
+        "REQ-AI01EVAL-REVIEW-005",
+        "REQ-AI01EVAL-FBFILE-010",
+        "REQ-AI01EVAL-FBFILE-003"
+      ],
+      "detail": "Lý do tồn tại của khóa frame là kết quả AI về theo từng phần (ví dụ 10 frame đầu, sau đó 30 frame). Hiện chưa có case nào đi trọn luồng nhiều lần Sync: Sync đợt 1, annotator review và khóa một số frame, Sync đợt 2 có thêm frame mới và đổi kết quả của frame cũ. Các case Sync hiện có (REVIEW-003-01/02/10/11, FBFILE-010-16/17) chỉ kiểm từng trạng thái đơn lẻ, không kiểm tổ hợp frame Locked / Open / frame mới / frame Locked chưa có region.",
+      "suggestion": "Thêm 1 case đầu-cuối trên AI-01. Bước 1: Sync đợt 1 với kết quả AI của frame 1-10 (region Auto). Bước 2: sửa region Auto ở frame 3, vẽ thêm 1 region Manual ở frame 4, khóa frame 1-5 (frame 5 khóa khi chưa có region nào). Bước 3: Sync đợt 2 với kết quả AI của frame 1-30, trong đó kết quả frame 1-10 khác đợt 1. Kết quả mong đợi: frame 1-5 (Locked) giữ nguyên mọi region, frame 5 vẫn không có region AI; frame 6-10 (Open) region Auto thay bằng kết quả mới, region Manual còn nguyên; frame 11-30 xuất hiện region Auto mới; hộp xác nhận Sync cảnh báo frame Open bị ảnh hưởng. Sau autosave: file 01-ai01-lock.json có locked_frames của frame 1-5 theo thứ tự tăng dần; file fb có source = auto/manual đúng từng region; file fb không đổi vì việc khóa.",
+      "source_refs": [
+        "§AI01EVAL.0-p1",
+        "§AI01EVAL.14.4-p1",
+        "§AI01EVAL.3.8-p7"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "missing_scenario",
+      "severity": "major",
+      "req_ids": [
+        "REQ-AI01EVAL-REVIEW-003",
+        "REQ-AI01EVAL-FBFILE-003",
+        "REQ-AI01EVAL-FBFILE-007"
+      ],
+      "detail": "Spec nói region Auto đã sửa sẽ lấy lại bản copy AI sau Sync trên frame Open (dựa vào ai_original), nhưng đồng thời file feedback không lưu ai_original và region đọc lại từ file giữ Source của file (sửa Auto ghi source = manual). Chưa có case nào kiểm tương tác này sau khi đóng và mở lại well: sửa region Auto, lưu, reload, rồi Sync trên frame Open. Kết quả thật có nguy cơ khác với REVIEW-003-10 (chỉ kiểm trong cùng session).",
+      "suggestion": "Thêm case: Sync, kéo 1 đỉnh của region Auto A trên frame Open (A thành Manual), chờ autosave, đóng rồi mở lại well (reload, không có ai_original). Sync lại với kết quả AI vẫn chứa A. Kết quả mong đợi theo spec: region đã reload có source = manual (§14.8) nên được giữ như region Manual; region Auto chưa sửa đọc lại từ file (source = auto) thì được thay bằng kết quả AI mới. Ghi [CẦN XÁC NHẬN] cách xử lý khi AI vẫn trả A (có sinh trùng bản A hay không) và chốt với đội spec. Kiểm thêm file fb sau Sync: source từng region đúng.",
+      "source_refs": [
+        "§AI01EVAL.0-p1",
+        "§AI01EVAL.14.4-p1"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "missing_scenario",
+      "severity": "major",
+      "req_ids": [
+        "REQ-AI01EVAL-REVIEW-002",
+        "REQ-AI01EVAL-REVIEW-005",
+        "REQ-AI01EVAL-EVAL-007",
+        "REQ-AI01EVAL-EVAL-009"
+      ],
+      "detail": "Autosave áp dụng cho cả undo / redo của mọi thay đổi (Frame review, Set PN, vùng vẽ). Các case undo hiện có chỉ kiểm giao diện (thẻ, dropdown, nút) hoặc undo trước khi autosave (REVIEW-005-07). Chưa có case nào kiểm nội dung file trên đĩa sau khi Undo / Redo đã được autosave, tức là file gửi đi có thể chứa dữ liệu cũ.",
+      "suggestion": "Thêm 2 case. Case 1: khóa frame 0000061, chờ autosave (file lock có [\"0000061\"]), nhấn Ctrl+Z: nút về Open và sau độ trễ autosave file 01-ai01-lock.json được ghi lại với locked_frames: [] (không bị xóa, .bak chứa bản có 0000061); Ctrl+Y: file lại có [\"0000061\"]. Case 2: AI-01 AI = 2, đặt annotator = 3, chờ autosave, Ctrl+Z: file fb có number_of_pns_annotator = null, number_of_pns = 2, number_of_pns_ai_predicted = 2; Ctrl+Y: lại 3 / 3 / 2. Mỗi lần đều kiểm file không bị ghi khi nội dung trùng bản trên đĩa.",
+      "source_refs": [
+        "§AI01EVAL.0-p1",
+        "§AI01EVAL.3.8-p6",
+        "§AI01EVAL.14.4-p1"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "missing_scenario",
+      "severity": "minor",
+      "req_ids": [
+        "REQ-AI01EVAL-REVIEW-002",
+        "REQ-AI01EVAL-EVAL-007"
+      ],
+      "detail": "Bước undo `Lock frame` / `Unlock frame` và `Set PN` / `Set Micro PN` cùng nằm trên một stack theo (dish, well, module). Chưa có case xen kẽ nhiều loại bước, case Undo khi người dùng đã chuyển sang frame khác, hoặc case phạm vi stack theo module và redo bị xóa khi có thao tác mới.",
+      "suggestion": "Thêm case xen kẽ trên AI-01 well 01: (1) khóa frame A, (2) đặt Set PN = 3, (3) vẽ 1 region ở frame A. Chuyển sang frame B rồi Ctrl+Z lần lượt: lần 1 hoàn tác bước vẽ, lần 2 hoàn tác Set PN (thẻ về None), lần 3 hoàn tác khóa của frame A (frame A về Open, frame B không đổi). Sau Undo một bước, thực hiện thao tác mới thì Ctrl+Y không còn bước để làm lại. Chuyển sang AI-02 cùng well rồi Ctrl+Z: không hoàn tác bước khóa của AI-01. [CẦN XÁC NHẬN] giao diện có tự chuyển về frame A khi undo khóa hay không.",
+      "source_refs": [
+        "§AI01EVAL.0-p1",
+        "§AI01EVAL.3.8-p6"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "missing_scenario",
+      "severity": "major",
+      "req_ids": [
+        "REQ-AI01EVAL-WELLLOCK-001",
+        "REQ-AI01EVAL-WELLLOCK-002",
+        "REQ-AI01EVAL-WELLLOCK-004",
+        "REQ-AI01EVAL-WELLLOCK-005"
+      ],
+      "detail": "Spec quy định khóa theo well (file NN-edit.json, không có phần module) và chỉ nhả khi đổi well, đổi dish, rời sub-tab / tab, thoát app, idle. Chưa có case nào kiểm khóa độc lập với module: đổi module trong cùng well có nhả khóa không, và PC khác mở cùng well nhưng module khác có bị view only không. Nếu cài đặt khóa theo module thì hai PC sẽ cùng sửa một well.",
+      "suggestion": "Thêm 2 case. Case 1: PC-LAB2 giữ khóa well 03 ở AI-01. PC-LAB3 mở well 03 và chọn module AI-02: PC-LAB3 vẫn view only với banner held, vẽ / Set Micro PN / Frame review đều bị từ chối bằng toast nêu PC-LAB2. Case 2: PC-LAB2 đổi module AI-01 sang AI-02 và AI-05 trong cùng well 03: file feedback-edit/03-edit.json không bị xóa, khóa không bị nhả, last-refresh vẫn được refresh; PC-LAB3 vẫn view only.",
+      "source_refs": [
+        "§AI01EVAL.14.11-p2"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "missing_scenario",
+      "severity": "major",
+      "req_ids": [
+        "REQ-AI01EVAL-WELLLOCK-006",
+        "REQ-AI01EVAL-WELLLOCK-007",
+        "REQ-AI01EVAL-WELLLOCK-008",
+        "REQ-AI01EVAL-REVIEW-005",
+        "REQ-AI01EVAL-FBFILE-007"
+      ],
+      "detail": "Các case khóa well kiểm từng bước riêng (Take over, PC cũ mất khóa, PC xem tự lấy khóa, reload khi lấy khóa). Chưa có case nào đi trọn vòng đời nhiều PC trên cùng một well rồi chiếm lại khóa và kiểm dữ liệu cuối cùng (region, giá trị Evaluation, khóa frame, lịch sử undo).",
+      "suggestion": "Thêm 1 case đầu-cuối với PC-A, PC-B trên well 03 AI-01. Bước 1: PC-A giữ khóa, vẽ region R1 (đã lưu) và vẽ R2 (chưa lưu). Bước 2: PC-B bấm Take over, chọn Yes. Bước 3: PC-A đến lần refresh kế thì view only, hiện 'Well 03 was taken over by PC-B (user …) – your last changes were not saved', R2 bị bỏ. Bước 4: PC-B (reload nếu file đổi) vẽ R3, Set PN = 3, khóa frame 0000061, rồi đổi sang well 04. Bước 5: PC-A (view only) trong 30 giây tự lấy khóa, toast 'Well 03 is now editable – reloaded, changed on another PC'. Kết quả mong đợi: PC-A thấy R1 + R3, thẻ Annotator = 3, frame 0000061 là Locked, không có R2, Ctrl+Z không hoàn tác được gì; file fb và file lock trên share là bản của PC-B, không bị PC-A ghi đè.",
+      "source_refs": [
+        "§AI01EVAL.14.11-p2",
+        "§AI01EVAL.14.11-p3",
+        "§AI01EVAL.14.4-p1"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "missing_scenario",
+      "severity": "minor",
+      "req_ids": [
+        "REQ-AI01EVAL-WELLLOCK-007",
+        "REQ-AI01EVAL-REVIEW-006",
+        "REQ-AI01EVAL-EVAL-004"
+      ],
+      "detail": "Khi đang view only mà khóa còn do PC khác giữ, spec nói PC xem đọc lại các file mà người giữ đã đổi mỗi 30 giây. WELLLOCK-007-02 chỉ kiểm region. Chưa có case kiểm trạng thái nút Frame review (file lock) và giá trị Evaluation (file fb) có được cập nhật trên PC xem hay không.",
+      "suggestion": "Thêm case: PC-LAB2 giữ khóa well 03, khóa frame 0006000 và đặt Set PN = 3. PC-LAB3 (view only) đang mở cùng well. Sau lần kiểm tra lại kế tiếp (<= khoảng 30 giây): nút Frame review của frame 0006000 hiển thị Locked (nhưng vẫn mờ), thẻ Annotator hiển thị 3 (có viền cam nếu khác AI), thẻ AI không đổi; PC-LAB3 không ghi file nào. [CẦN XÁC NHẬN] file lock có thuộc 'files the holder changed' hay không.",
+      "source_refs": [
+        "§AI01EVAL.14.11-p2",
+        "§AI01EVAL.0-p1",
+        "§AI01EVAL.3.8-p6"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "missing_scenario",
+      "severity": "minor",
+      "req_ids": [
+        "REQ-AI01EVAL-WELLLOCK-002",
+        "REQ-AI01EVAL-WELLLOCK-009"
+      ],
+      "detail": "Spec chỉ nói khóa được lấy khi chọn well lúc sub-tab AI Annotation đang hiển thị, và nhả khi rời sub-tab / tab Feedback. Chưa có case cho chuyển trạng thái ngược lại: quay về sub-tab AI Annotation (hoặc tab Feedback) khi well đã được chọn từ trước có tự lấy lại khóa hay không. Case WELLLOCK-002-02 chỉ kiểm chọn well khi đang ở tab Image.",
+      "suggestion": "Thêm case: PC-LAB1 chọn well 03 ở AI Annotation (có khóa), chuyển sang tab Image (khóa nhả, PC-LAB2 có thể lấy), rồi quay lại tab Feedback > AI Annotation mà không đổi well. Kết quả mong đợi: [CẦN XÁC NHẬN] khóa có được lấy lại không. Nếu PC-LAB2 đã lấy khóa trong thời gian đó thì PC-LAB1 phải ở view only với banner held. Nếu khóa còn trống thì ghi nhận thời điểm lấy lại và việc reload nếu file đã đổi.",
+      "source_refs": [
+        "§AI01EVAL.14.11-p2"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "missing_scenario",
+      "severity": "minor",
+      "req_ids": [
+        "REQ-AI01EVAL-REVIEW-001",
+        "REQ-AI01EVAL-REVIEW-003"
+      ],
+      "detail": "Spec chỉ nêu khóa frame bảo vệ khỏi Sync và 'only the button locks / unlocks'. Các case thao tác chỉnh sửa (REVIEW-003-05/06/07) đều kiểm trên frame Open. Chưa có case nào kiểm chỉnh sửa trực tiếp trên frame đang Locked: có được phép không, nút có tự đổi sang Open không, và Sync sau đó có ghi đè chỉnh sửa này không.",
+      "suggestion": "Thêm case trên frame 12:00 đang Locked: thêm region mới, kéo đỉnh region Auto, xóa 1 region, Hide / Show. Kết quả mong đợi theo spec: các thao tác không làm nút đổi trạng thái (vẫn Locked, không tự mở khóa); [CẦN XÁC NHẬN] việc chỉnh sửa trên frame Locked có được phép hay bị chặn (spec không nói bị chặn). Sau đó Sync AI Data: mọi chỉnh sửa vừa làm được giữ nguyên, không region nào quay lại hoặc bị thay.",
+      "source_refs": [
+        "§AI01EVAL.0-p1"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "missing_scenario",
+      "severity": "minor",
+      "req_ids": [
+        "REQ-AI01EVAL-REVIEW-005",
+        "REQ-AI01EVAL-EVAL-008",
+        "REQ-AI01EVAL-WELLLOCK-001"
+      ],
+      "detail": "File lock nằm trong thư mục feedback/ và Upload Annotation Data gửi toàn bộ thư mục feedback/, nhưng spec nói file lock là app-only, 'not for the AI team', 'nothing to tell the AI team'. Với feedback-edit/ spec nêu rõ không gửi, còn với NN-aiXX-lock.json thì không nêu. Chưa có case nào kiểm nội dung gói upload khi có file lock, hoặc kiểm việc flush file lock trước khi upload.",
+      "suggestion": "Thêm case: khóa frame 0006000 rồi bấm ngay Upload Annotation Data (trước khi autosave kịp ghi). Kết quả mong đợi: upload flush lần ghi đang chờ, gói gửi đi chứa 01-ai01-fb.json đúng giá trị cuối và 01-ai01-lock.json có locked_frames [\"0006000\"]; không có thư mục feedback-edit/. [CẦN XÁC NHẬN] file *-lock.json có được phép nằm trong gói gửi cho đội AI hay phải loại ra (mâu thuẫn với 'not for the AI team').",
+      "source_refs": [
+        "§AI01EVAL.0-p1",
+        "§AI01EVAL.3.8-p6",
+        "§AI01EVAL.14.11-p2"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "missing_scenario",
+      "severity": "minor",
+      "req_ids": [
+        "REQ-AI01EVAL-EVAL-003",
+        "REQ-AI01EVAL-EVAL-005",
+        "REQ-AI01EVAL-EVAL-009",
+        "REQ-AI01EVAL-FBFILE-007"
+      ],
+      "detail": "Giá trị annotator `4+` được ghi thành 4 vào file (P-38). Chưa có case kiểm vòng đầy đủ ghi rồi đọc lại: thẻ Annotator và dropdown sau reload phải hiển thị `4+` (không phải `4`), viền cam phải tính đúng theo quy tắc `4+` bằng mọi giá trị AI >= 4, và giá trị cuối khi AI > 4.",
+      "suggestion": "Thêm case AI-01: Sync với number_of_pns = 5, chọn Set PN = 4+ (không viền cam). Chờ autosave: file có number_of_pns = 4, number_of_pns_ai_predicted = 5, number_of_pns_annotator = 4. Đóng rồi mở lại well: thẻ AI = 5, thẻ Annotator = `4+`, dropdown = `4+`, không viền cam. Đổi AI thành 3 (Sync) hoặc dùng file có ai_predicted = 3: viền cam xuất hiện. Kiểm tiếp Set PN = 3 với AI = 4 (viền cam) vì 4 và 3 khác nhau.",
+      "source_refs": [
+        "§AI01EVAL.3.8-p5",
+        "§AI01EVAL.3.8-p6",
+        "§AI01EVAL.14.4-p1"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "missing_scenario",
+      "severity": "minor",
+      "req_ids": [
+        "REQ-AI01EVAL-REVIEW-003",
+        "REQ-AI01EVAL-EVAL-006",
+        "REQ-AI01EVAL-FBFILE-010"
+      ],
+      "detail": "Frame Locked không bị Sync thay đổi, nhưng giá trị AI cấp well (thẻ AI Predicted, number_of_pns / has_micro_pn) là dữ liệu mức well, không thuộc riêng frame nào. Chưa có case nào kiểm khi mọi frame đã khóa thì Sync AI Data có cập nhật thẻ AI và `*_ai_predicted` hay không. Spec không nêu rõ.",
+      "suggestion": "Thêm case AI-01: well có thẻ AI = 2, mọi frame đã Locked, annotator = 3. Sync với file kết quả mới có number_of_pns = 4. Kết quả mong đợi: mọi region của frame Locked giữ nguyên; [CẦN XÁC NHẬN] thẻ AI có đổi thành 4 hay giữ 2; giá trị annotator = 3 giữ nguyên; viền cam và `number_of_pns_ai_predicted` trong file nhất quán với thẻ AI sau Sync.",
+      "source_refs": [
+        "§AI01EVAL.0-p1",
+        "§AI01EVAL.3.8-p7"
+      ]
+    }
+  ]
+}

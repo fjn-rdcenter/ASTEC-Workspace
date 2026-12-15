@@ -1,0 +1,337 @@
+{
+  "req_id": "REQ-AI01BANG-FBTABLE-012",
+  "test_cases": [
+    {
+      "id": "TC-AI01BANG-FBTABLE-012-01",
+      "title": "Chuột phải vào đỉnh ở edit mode hiện Delete vertex và xoá đỉnh",
+      "req_ids": ["REQ-AI01BANG-FBTABLE-012"],
+      "covers": ["BR-AI01BANG-FBTABLE-012-1", "AC-AI01BANG-FBTABLE-012-1"],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Luồng chính (happy path)",
+      "preconditions": [
+        "Region đang ở edit mode",
+        "Dish TL3 DISH5, well 01, AI-01 PN, đang ở frame 10:00 slice 30"
+      ],
+      "test_data": [
+        "Region A: đa giác 5 đỉnh, nhãn PN, Manual, frame 10:00 slice 30",
+        "Đỉnh cần xoá: đỉnh thứ 3 của A"
+      ],
+      "steps": [
+        {
+          "action": "Double-click hàng A trong bảng để vào edit mode, quan sát các đỉnh của A.",
+          "expected": "A hiện tay nắm tại đủ 5 đỉnh."
+        },
+        {
+          "action": "Chuột phải lên đỉnh thứ 3 của A.",
+          "expected": "Menu hiện mục 'Delete vertex'."
+        },
+        {
+          "action": "Click mục 'Delete vertex'.",
+          "expected": "Đỉnh thứ 3 biến mất khỏi hình A; A còn 4 đỉnh."
+        }
+      ],
+      "expected_result": "Menu chuột phải trên đỉnh có mục 'Delete vertex'; sau khi chọn, đỉnh thứ 3 của A bị xoá, A còn 4 đỉnh.",
+      "source_refs": [
+        "§AI01BANG.5.5-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-FBTABLE-012-02",
+      "title": "Xoá đỉnh của region Auto chuyển Source sang Manual",
+      "req_ids": ["REQ-AI01BANG-FBTABLE-012"],
+      "covers": [],
+      "type": "happy",
+      "priority": "medium",
+      "technique": "Chuyển trạng thái (Auto -> Manual)",
+      "preconditions": [
+        "Region đang ở edit mode",
+        "Dish TL3 DISH5, well 01, đã 'Sync AI Data' cho AI-01"
+      ],
+      "test_data": [
+        "Region A: đa giác 5 đỉnh, nhãn PN, Source Auto, frame 10:00 slice 30",
+        "Bảng có 1 region Auto (A) và 1 region Manual (B) ở frame 10:00 slice 30"
+      ],
+      "steps": [
+        {
+          "action": "Ghi lại summary của bảng trước khi sửa.",
+          "expected": "Summary: '2 regions · Auto ×1 · Manual ×1'."
+        },
+        {
+          "action": "Double-click hàng A (Auto), chuột phải lên một đỉnh của A, click 'Delete vertex'.",
+          "expected": "A còn 4 đỉnh."
+        },
+        {
+          "action": "Quan sát cột Source của hàng A và summary của bảng.",
+          "expected": "Cột Source của A chuyển từ Auto sang Manual; summary '2 regions · Auto ×0 · Manual ×2'."
+        }
+      ],
+      "expected_result": "Sau khi xoá đỉnh, region A (ban đầu Auto) chuyển Source thành Manual; summary đổi thành '2 regions · Auto ×0 · Manual ×2'.",
+      "source_refs": [
+        "§AI01BANG.5.5-p2",
+        "context §4.1 (user sửa hình của record Auto thì thành Manual)"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-FBTABLE-012-03",
+      "title": "Xoá đỉnh khi region chỉ còn 3 đỉnh (biên tối thiểu, chưa xác định)",
+      "req_ids": ["REQ-AI01BANG-FBTABLE-012"],
+      "covers": ["AC-AI01BANG-FBTABLE-012-1"],
+      "type": "boundary",
+      "priority": "medium",
+      "technique": "BVA: ngưỡng số đỉnh tối thiểu (spec chưa nêu giá trị, xem Q-AI01BANG-009)",
+      "preconditions": [
+        "Region đang ở edit mode",
+        "Chưa có giá trị số đỉnh tối thiểu trong spec (Q-AI01BANG-009)"
+      ],
+      "test_data": [
+        "Region B: tam giác 3 đỉnh, nhãn PN, Manual, frame 10:00 slice 30"
+      ],
+      "steps": [
+        {
+          "action": "Double-click hàng B để vào edit mode, chuột phải lên một đỉnh của B.",
+          "expected": "[CẦN XÁC NHẬN] Menu có hoặc không có mục 'Delete vertex' khi B chỉ còn 3 đỉnh (Q-AI01BANG-009)."
+        },
+        {
+          "action": "Nếu menu có 'Delete vertex', click mục đó.",
+          "expected": "[CẦN XÁC NHẬN] Thao tác được cho phép (B còn 2 đỉnh) hay bị chặn và hiện thông báo gì (Q-AI01BANG-009)."
+        }
+      ],
+      "expected_result": "[CẦN XÁC NHẬN] Kết quả khi xoá đỉnh của region đang còn 3 đỉnh: có cho xoá (region còn 2 đỉnh) hay bị chặn, và nội dung thông báo nếu bị chặn (Q-AI01BANG-009).",
+      "source_refs": [
+        "§AI01BANG.5.5-p2",
+        "Q-AI01BANG-009"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-FBTABLE-012-04",
+      "title": "Annotator không ở edit mode: chuột phải đỉnh không hiện Delete vertex",
+      "req_ids": ["REQ-AI01BANG-FBTABLE-012"],
+      "covers": ["BR-AI01BANG-FBTABLE-012-1"],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Phân quyền: thao tác bị chặn ngoài edit mode",
+      "preconditions": [
+        "Region A được chọn nhưng KHÔNG ở edit mode",
+        "Vai trò: Người dùng (annotator)"
+      ],
+      "test_data": [
+        "Region A: đa giác 5 đỉnh, nhãn PN, Manual, frame 10:00 slice 30"
+      ],
+      "steps": [
+        {
+          "action": "Click đơn hàng A trong bảng (không double-click).",
+          "expected": "A được chọn (viền trắng), không hiện tay nắm đỉnh."
+        },
+        {
+          "action": "Chuột phải lên đỉnh thứ 3 của A.",
+          "expected": "Không hiện mục 'Delete vertex'."
+        },
+        {
+          "action": "Quan sát số đỉnh của A.",
+          "expected": "A vẫn 5 đỉnh, hình không đổi."
+        }
+      ],
+      "expected_result": "Ngoài edit mode, chuột phải lên đỉnh không hiện 'Delete vertex'; A vẫn 5 đỉnh, không bị sửa.",
+      "source_refs": [
+        "§AI01BANG.5.5-p2",
+        "context §3.6 (chỉ record đang ở edit mode được sửa)"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-FBTABLE-012-05",
+      "title": "Chuột phải vào thân region (không trên đỉnh) ở edit mode không hiện Delete vertex",
+      "req_ids": ["REQ-AI01BANG-FBTABLE-012"],
+      "covers": ["BR-AI01BANG-FBTABLE-012-1"],
+      "type": "negative",
+      "priority": "medium",
+      "technique": "Error guessing: chọn sai đối tượng",
+      "preconditions": [
+        "Region đang ở edit mode"
+      ],
+      "test_data": [
+        "Region A: đa giác 5 đỉnh, nhãn PN, Manual, frame 10:00 slice 30",
+        "Điểm chuột phải: giữa thân A, không nằm trên đỉnh hay cạnh của A"
+      ],
+      "steps": [
+        {
+          "action": "Double-click hàng A để vào edit mode.",
+          "expected": "A ở edit mode, có tay nắm đỉnh."
+        },
+        {
+          "action": "Chuột phải vào giữa thân A (không trên đỉnh, không trên cạnh).",
+          "expected": "[CẦN XÁC NHẬN] Nội dung menu hiện ra (nếu có)."
+        }
+      ],
+      "expected_result": "Chuột phải vào thân region không mở mục 'Delete vertex'; không đỉnh nào của A bị xoá. [CẦN XÁC NHẬN] Nội dung menu thay thế (nếu có).",
+      "source_refs": [
+        "§AI01BANG.5.5-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-FBTABLE-012-06",
+      "title": "Mở menu Delete vertex rồi nhấn Esc: đỉnh không bị xoá",
+      "req_ids": ["REQ-AI01BANG-FBTABLE-012"],
+      "covers": ["AC-AI01BANG-FBTABLE-012-1"],
+      "type": "negative",
+      "priority": "medium",
+      "technique": "Luồng huỷ thao tác",
+      "preconditions": [
+        "Region đang ở edit mode"
+      ],
+      "test_data": [
+        "Region A: đa giác 5 đỉnh, nhãn PN, Manual, frame 10:00 slice 30",
+        "Đỉnh: đỉnh thứ 3 của A"
+      ],
+      "steps": [
+        {
+          "action": "Double-click hàng A để vào edit mode, chuột phải lên đỉnh thứ 3 của A.",
+          "expected": "Menu hiện mục 'Delete vertex'."
+        },
+        {
+          "action": "Nhấn Esc.",
+          "expected": "[CẦN XÁC NHẬN] Esc chỉ đóng menu hay cũng thoát edit mode (spec: Esc chỉ kết thúc edit mode)."
+        }
+      ],
+      "expected_result": "Sau khi nhấn Esc, đỉnh thứ 3 vẫn còn, A vẫn 5 đỉnh, không có bước undo mới. [CẦN XÁC NHẬN] Trạng thái edit mode sau Esc.",
+      "source_refs": [
+        "§AI01BANG.5.5-p2",
+        "context §4.4 (Esc chỉ kết thúc edit mode)"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-FBTABLE-012-07",
+      "title": "Chuột phải đỉnh ở edit mode khi đang chọn công cụ vẽ vẫn hiện Delete vertex",
+      "req_ids": ["REQ-AI01BANG-FBTABLE-012", "REQ-AI01BANG-FBTABLE-011"],
+      "covers": ["BR-AI01BANG-FBTABLE-012-1"],
+      "type": "happy",
+      "priority": "medium",
+      "technique": "Bảng quyết định: công cụ vẽ đang chọn x edit mode x chuột phải đỉnh",
+      "preconditions": [
+        "Region A đang ở edit mode",
+        "Công cụ đang chọn: Polygon + nhãn PN"
+      ],
+      "test_data": [
+        "Region A: đa giác 5 đỉnh, nhãn PN, Manual, frame 10:00 slice 30",
+        "Đỉnh cần xoá: đỉnh thứ 2 của A"
+      ],
+      "steps": [
+        {
+          "action": "Chuột phải lên đỉnh thứ 2 của A khi công cụ Polygon + PN đang chọn.",
+          "expected": "Menu hiện mục 'Delete vertex'."
+        },
+        {
+          "action": "Click mục 'Delete vertex'.",
+          "expected": "Đỉnh thứ 2 bị xoá, A còn 4 đỉnh; không bắt đầu shape mới (không có đỉnh nháp trên ảnh)."
+        }
+      ],
+      "expected_result": "Với công cụ vẽ đang chọn, ở edit mode chuột phải lên đỉnh vẫn hiện 'Delete vertex'; chọn thì đỉnh 2 bị xoá, không có shape mới được bắt đầu.",
+      "source_refs": [
+        "§AI01BANG.5.5-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-FBTABLE-012-08",
+      "title": "Đóng app ngay sau khi xoá đỉnh: thay đổi được ghi vào file feedback",
+      "req_ids": ["REQ-AI01BANG-FBTABLE-012"],
+      "covers": ["AC-AI01BANG-FBTABLE-012-1"],
+      "type": "exception",
+      "priority": "high",
+      "technique": "Gián đoạn: thoát app khi ghi tự động (autosave) còn chờ",
+      "preconditions": [
+        "Region A đang ở edit mode",
+        "Dish TL3 DISH5, well 01, AI-01 PN"
+      ],
+      "test_data": [
+        "Region A: đa giác 5 đỉnh, nhãn PN, Manual, frame 10:00 slice 30",
+        "Xoá đỉnh thứ 3 của A, đóng app khoảng 0,5 s sau khi xoá",
+        "File: feedback/01-ai01-fb.json trong thư mục dish"
+      ],
+      "steps": [
+        {
+          "action": "Chuột phải lên đỉnh thứ 3 của A, click 'Delete vertex'.",
+          "expected": "Đỉnh thứ 3 bị xoá trên màn hình; A còn 4 đỉnh."
+        },
+        {
+          "action": "Đóng app ngay (khoảng 0,5 s sau khi xoá, trước khi autosave debounce kết thúc).",
+          "expected": "App đóng; thay đổi không bị mất (được flush khi thoát app)."
+        },
+        {
+          "action": "Mở lại dish DISH5, chọn well 01, chọn AI-01, mở lại bảng.",
+          "expected": "Region A còn 4 đỉnh, đúng hình sau khi xoá."
+        }
+      ],
+      "expected_result": "Sau khi đóng app ngay sau khi xoá đỉnh và mở lại, region A vẫn 4 đỉnh; thay đổi đã được ghi vào file feedback.",
+      "source_refs": [
+        "§AI01BANG.5.5-p2",
+        "context §14.2 (flush khi thoát app)"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-FBTABLE-012-09",
+      "title": "Lỗi ghi file feedback khi autosave sau khi xoá đỉnh",
+      "req_ids": ["REQ-AI01BANG-FBTABLE-012"],
+      "covers": ["AC-AI01BANG-FBTABLE-012-1"],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "Lỗi hệ thống: không ghi được file khi autosave",
+      "preconditions": [
+        "Region A đang ở edit mode",
+        "Thư mục feedback không ghi được (ví dụ: file bị khoá bởi chương trình khác)"
+      ],
+      "test_data": [
+        "Region A: đa giác 5 đỉnh, nhãn PN, Manual, frame 10:00 slice 30",
+        "File 01-ai01-fb.json bị khoá ghi"
+      ],
+      "steps": [
+        {
+          "action": "Chuột phải lên đỉnh thứ 3 của A, click 'Delete vertex'.",
+          "expected": "Đỉnh thứ 3 bị xoá trên màn hình."
+        },
+        {
+          "action": "Chờ autosave ghi file (debounce) và quan sát thông báo.",
+          "expected": "[CẦN XÁC NHẬN] Nội dung và cách hiển thị thông báo lỗi ghi file."
+        }
+      ],
+      "expected_result": "[CẦN XÁC NHẬN] Khi không ghi được file, hệ thống báo lỗi như thế nào; thay đổi xoá đỉnh có được giữ trong bộ nhớ hay không; A trên màn hình vẫn 4 đỉnh.",
+      "source_refs": [
+        "§AI01BANG.5.5-p2",
+        "context §14.2 (autosave)"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-FBTABLE-012-10",
+      "title": "Ctrl+Z sau khi xoá đỉnh khôi phục đỉnh",
+      "req_ids": ["REQ-AI01BANG-FBTABLE-012"],
+      "covers": ["AC-AI01BANG-FBTABLE-012-1"],
+      "type": "happy",
+      "priority": "medium",
+      "technique": "Chuyển trạng thái (xoá đỉnh -> hoàn tác)",
+      "preconditions": [
+        "Region A đang ở edit mode",
+        "Chưa có giá trị số đỉnh tối thiểu và bước undo riêng trong spec (Q-AI01BANG-009)"
+      ],
+      "test_data": [
+        "Region A: đa giác 5 đỉnh, nhãn PN, Manual, frame 10:00 slice 30",
+        "Đỉnh cần xoá: đỉnh thứ 3 của A"
+      ],
+      "steps": [
+        {
+          "action": "Chuột phải lên đỉnh thứ 3 của A, click 'Delete vertex'.",
+          "expected": "A còn 4 đỉnh."
+        },
+        {
+          "action": "Nhấn Ctrl+Z.",
+          "expected": "[CẦN XÁC NHẬN] Đỉnh thứ 3 trở lại đúng vị trí cũ (A về 5 đỉnh) và toast hiển thị tên bước undo (Q-AI01BANG-009)."
+        }
+      ],
+      "expected_result": "[CẦN XÁC NHẬN] Ctrl+Z khôi phục đỉnh thứ 3 về đúng vị trí cũ; tên bước undo hiển thị trên toast (Q-AI01BANG-009).",
+      "source_refs": [
+        "§AI01BANG.5.5-p2",
+        "context §4.3 (QUndoStack cho edit)",
+        "Q-AI01BANG-009"
+      ]
+    }
+  ],
+  "not_applicable": []
+}

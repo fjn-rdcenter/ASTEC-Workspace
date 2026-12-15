@@ -1,0 +1,394 @@
+{
+  "req_id": "REQ-AI01BANG-TIMELINE-016",
+  "test_cases": [
+    {
+      "id": "TC-AI01BANG-TIMELINE-016-01",
+      "title": "Kéo nhanh qua nhiều frame: khoảng cách giữa các yêu cầu frame ≥ 100 ms",
+      "req_ids": ["REQ-AI01BANG-TIMELINE-016"],
+      "covers": ["BR-AI01BANG-TIMELINE-016-1", "BR-AI01BANG-TIMELINE-016-2", "AC-AI01BANG-TIMELINE-016-1"],
+      "type": "happy",
+      "priority": "high",
+      "technique": "EP (frame snap đổi liên tục) + kiểm thời gian",
+      "preconditions": [
+        "Giếng 01 có 12 frame (frame 1 = 00:00, frame 12 = 16:30), đang hiển thị frame 1.",
+        "Marker đang ở frame 1, chưa có thao tác kéo nào khác."
+      ],
+      "test_data": [
+        "Kéo marker từ frame 1 tới frame 12 trong khoảng 300 ms, mỗi 25 ms con trỏ vượt sang frame snap kế tiếp (11 lần đổi snap).",
+        "Ghi timestamp (ms) của mỗi yêu cầu frame gửi đi trong lúc kéo."
+      ],
+      "steps": [
+        {
+          "action": "Nhấn giữ marker ở frame 1 và kéo nhanh qua 11 frame kế tiếp trong khoảng 300 ms.",
+          "expected": "Marker bám theo frame đang snap; marker không nằm giữa hai frame."
+        },
+        {
+          "action": "Ghi timestamp của mọi yêu cầu frame phát sinh trong lúc kéo và tính khoảng cách giữa các yêu cầu liên tiếp.",
+          "expected": "Khoảng cách giữa mọi cặp yêu cầu frame liên tiếp ≥ 100 ms."
+        },
+        {
+          "action": "Đếm số yêu cầu frame gửi đi trong 300 ms kéo.",
+          "expected": "Không quá 4 yêu cầu (tối đa 1 yêu cầu mỗi 100 ms); mỗi yêu cầu tương ứng một frame snap mới."
+        }
+      ],
+      "expected_result": "Khoảng cách giữa mọi cặp yêu cầu frame liên tiếp ≥ 100 ms; tổng số yêu cầu trong 300 ms không quá 4; không có yêu cầu nào cho frame không đổi snap.",
+      "source_refs": ["§AI01BANG.3.1-p4"]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-016-02",
+      "title": "Dừng con trỏ ở frame mới trước 100 ms: yêu cầu vẫn được gửi sau khi đủ 100 ms",
+      "req_ids": ["REQ-AI01BANG-TIMELINE-016"],
+      "covers": ["BR-AI01BANG-TIMELINE-016-3", "AC-AI01BANG-TIMELINE-016-2"],
+      "type": "happy",
+      "priority": "high",
+      "technique": "State transition (chờ thay đổi đang pending) + kiểm thời gian",
+      "preconditions": [
+        "Giếng 01 có 12 frame (frame 1 = 00:00, frame 12 = 16:30).",
+        "Đang kéo marker, con trỏ đang ở frame 4."
+      ],
+      "test_data": [
+        "Yêu cầu frame 4 được gửi tại t = 0 ms.",
+        "Con trỏ vượt sang frame 5 tại t = 40 ms rồi dừng hẳn, không thả chuột."
+      ],
+      "steps": [
+        {
+          "action": "Kéo marker tới frame 4 và chờ yêu cầu frame 4 được gửi (t = 0 ms).",
+          "expected": "Yêu cầu frame 4 được gửi; viewer hiển thị frame 4."
+        },
+        {
+          "action": "Tại t = 40 ms, kéo con trỏ sang frame 5 rồi dừng hẳn (vẫn giữ chuột).",
+          "expected": "Marker được vẽ tại frame 5 (frame snap); chưa có yêu cầu frame 5 được gửi."
+        },
+        {
+          "action": "Quan sát đến t = 100 ms, con trỏ đứng yên.",
+          "expected": "Đúng khi đủ 100 ms kể từ yêu cầu trước (t = 100 ms), yêu cầu frame 5 được gửi mà không cần con trỏ di chuyển thêm."
+        }
+      ],
+      "expected_result": "Yêu cầu frame 5 không được gửi trước t = 100 ms và được gửi đúng khi đủ 100 ms kể từ yêu cầu trước, dù con trỏ đã dừng.",
+      "source_refs": ["§AI01BANG.3.1-p4"]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-016-03",
+      "title": "Nhả chuột: frame snap cuối được yêu cầu ngay và viewer hiển thị đúng frame đó",
+      "req_ids": ["REQ-AI01BANG-TIMELINE-016"],
+      "covers": ["BR-AI01BANG-TIMELINE-016-4", "AC-AI01BANG-TIMELINE-016-3"],
+      "type": "happy",
+      "priority": "high",
+      "technique": "State transition (kết thúc kéo) + kiểm thời gian",
+      "preconditions": [
+        "Giếng 01 có 12 frame (frame 1 = 00:00, frame 12 = 16:30).",
+        "Đang kéo marker."
+      ],
+      "test_data": [
+        "Yêu cầu frame 3 được gửi tại t = 0 ms.",
+        "Con trỏ vượt sang frame 7 lúc t = 30 ms; thả chuột lúc t = 60 ms khi frame snap là frame 7."
+      ],
+      "steps": [
+        {
+          "action": "Kéo marker tới frame 3 (yêu cầu gửi tại t = 0 ms), rồi kéo tiếp tới frame 7 trong 30 ms.",
+          "expected": "Frame 7 đang chờ gửi, chưa đủ 100 ms kể từ yêu cầu trước nên chưa có yêu cầu frame 7."
+        },
+        {
+          "action": "Thả chuột tại t = 60 ms, khi con trỏ gần frame 7 nhất.",
+          "expected": "Yêu cầu frame 7 được gửi ngay khi nhả chuột, không chờ đủ 100 ms."
+        },
+        {
+          "action": "Quan sát viewer và marker sau khi nhả chuột.",
+          "expected": "Viewer hiển thị frame 7; marker nằm tại frame 7 (không nằm giữa hai frame)."
+        }
+      ],
+      "expected_result": "Ngay khi nhả chuột, yêu cầu frame 7 (frame snap cuối) được gửi không bị trì hoãn bởi giới hạn 100 ms; viewer hiển thị frame 7 và marker nằm tại frame 7.",
+      "source_refs": ["§AI01BANG.3.1-p4"]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-016-04",
+      "title": "Nhiều thay đổi snap trong 100 ms: chỉ gửi frame đang chờ mới nhất khi đủ 100 ms",
+      "req_ids": ["REQ-AI01BANG-TIMELINE-016"],
+      "covers": ["BR-AI01BANG-TIMELINE-016-2", "BR-AI01BANG-TIMELINE-016-3"],
+      "type": "happy",
+      "priority": "medium",
+      "technique": "State transition (nhiều thay đổi pending) + kiểm thời gian",
+      "preconditions": [
+        "Giếng 01 có 12 frame, đang kéo marker."
+      ],
+      "test_data": [
+        "Yêu cầu frame 2 được gửi tại t = 0 ms.",
+        "Con trỏ vượt sang frame 3 tại t = 20 ms, frame 4 tại t = 50 ms, frame 5 tại t = 80 ms, rồi dừng."
+      ],
+      "steps": [
+        {
+          "action": "Kéo marker tới frame 2 (yêu cầu gửi tại t = 0 ms), rồi kéo nhanh qua frame 3, frame 4, frame 5 trong 80 ms và dừng con trỏ.",
+          "expected": "Marker lần lượt được vẽ tại frame 3, 4, 5; chưa có yêu cầu nào trong khoảng 0–100 ms."
+        },
+        {
+          "action": "Quan sát tại t = 100 ms.",
+          "expected": "Đúng 1 yêu cầu được gửi, cho frame 5 (frame đang chờ mới nhất); không có yêu cầu cho frame 3 hoặc frame 4."
+        }
+      ],
+      "expected_result": "Trong 100 ms có nhiều thay đổi snap nhưng chỉ một yêu cầu được gửi tại t = 100 ms, cho frame 5; không có yêu cầu cho frame trung gian 3 và 4.",
+      "source_refs": ["§AI01BANG.3.1-p4"]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-016-05",
+      "title": "Con trỏ di chuyển trong cùng vùng snap của frame: không yêu cầu frame mới",
+      "req_ids": ["REQ-AI01BANG-TIMELINE-016"],
+      "covers": ["BR-AI01BANG-TIMELINE-016-1"],
+      "type": "negative",
+      "priority": "medium",
+      "technique": "EP (không đổi frame snap)",
+      "preconditions": [
+        "Giếng 01 có 12 frame, đang kéo marker."
+      ],
+      "test_data": [
+        "Frame 5 là frame snap hiện tại; con trỏ di chuyển ngang nhưng vẫn nằm trong vùng snap của frame 5 (không tới gần frame 4 hoặc frame 6).",
+        "Thời gian di chuyển: 1 giây, khoảng 20 lần di chuyển nhỏ."
+      ],
+      "steps": [
+        {
+          "action": "Kéo marker tới frame 5 và chờ yêu cầu frame 5 được gửi một lần.",
+          "expected": "Yêu cầu frame 5 được gửi; marker tại frame 5."
+        },
+        {
+          "action": "Di chuyển con trỏ qua lại trong vùng snap của frame 5 trong 1 giây, không thả chuột.",
+          "expected": "Marker vẫn tại frame 5; không có yêu cầu frame mới nào sau yêu cầu frame 5 đầu tiên."
+        }
+      ],
+      "expected_result": "Không có yêu cầu frame mới khi frame snap không đổi; marker vẫn tại frame 5.",
+      "source_refs": ["§AI01BANG.3.1-p4"]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-016-06",
+      "title": "Kéo ra ngoài phạm vi khi đã ở frame cuối: không yêu cầu frame mới",
+      "req_ids": ["REQ-AI01BANG-TIMELINE-016"],
+      "covers": ["BR-AI01BANG-TIMELINE-016-1"],
+      "type": "negative",
+      "priority": "medium",
+      "technique": "EP (vùng ngoài phạm vi hợp lệ, snap về frame cuối)",
+      "preconditions": [
+        "Giếng 01 có 12 frame; frame cuối là frame 12 (16:30).",
+        "Đang kéo marker."
+      ],
+      "test_data": [
+        "Kéo con trỏ sang phải, vượt quá mép timeline, 10 lần, mỗi lần cách nhau 50 ms."
+      ],
+      "steps": [
+        {
+          "action": "Kéo marker tới frame 12 (frame cuối) và chờ yêu cầu frame 12 được gửi.",
+          "expected": "Yêu cầu frame 12 được gửi; marker dừng tại 16:30."
+        },
+        {
+          "action": "Tiếp tục kéo con trỏ ra xa về bên phải, quá frame cuối, trong 500 ms.",
+          "expected": "Marker vẫn dừng tại frame 12 (16:30); không có yêu cầu frame mới."
+        }
+      ],
+      "expected_result": "Khi con trỏ đi ra ngoài phạm vi sau frame cuối, marker vẫn ở frame 12 và không phát sinh yêu cầu frame mới.",
+      "source_refs": ["§AI01BANG.3.1-p4"]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-016-07",
+      "title": "Giới hạn 100 ms: 99 ms bị chặn, 100 ms và 101 ms được gửi",
+      "req_ids": ["REQ-AI01BANG-TIMELINE-016"],
+      "covers": ["BR-AI01BANG-TIMELINE-016-2"],
+      "type": "boundary",
+      "priority": "high",
+      "technique": "BVA (khoảng cách 100 ms: min-1 = 99 ms, min = 100 ms, min+1 = 101 ms)",
+      "preconditions": [
+        "Giếng 01 có 12 frame, đang kéo marker.",
+        "Mỗi lần thử bắt đầu từ trạng thái: yêu cầu frame 6 vừa được gửi tại t = 0 ms, con trỏ đang ở frame 6."
+      ],
+      "test_data": [
+        "Lần 1: con trỏ sang frame 7 tại t = 99 ms.",
+        "Lần 2: con trỏ sang frame 7 tại t = 100 ms.",
+        "Lần 3: con trỏ sang frame 7 tại t = 101 ms."
+      ],
+      "steps": [
+        {
+          "action": "Lần 1: con trỏ sang frame 7 tại t = 99 ms và quan sát.",
+          "expected": "Tại t = 99 ms chưa gửi yêu cầu frame 7; yêu cầu chỉ được gửi khi đạt t = 100 ms."
+        },
+        {
+          "action": "Lần 2: con trỏ sang frame 7 tại t = 100 ms và quan sát.",
+          "expected": "Yêu cầu frame 7 được gửi tại t = 100 ms."
+        },
+        {
+          "action": "Lần 3: con trỏ sang frame 7 tại t = 101 ms và quan sát.",
+          "expected": "Yêu cầu frame 7 được gửi tại t ≈ 101 ms (đã đủ 100 ms); không có yêu cầu thứ hai trong khoảng 100 ms đó."
+        }
+      ],
+      "expected_result": "Khoảng cách 99 ms không đủ nên yêu cầu bị chặn đến 100 ms; ở 100 ms và 101 ms yêu cầu frame 7 được gửi; không bao giờ có hai yêu cầu cách nhau dưới 100 ms.",
+      "source_refs": ["§AI01BANG.3.1-p4"]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-016-08",
+      "title": "Người dùng (annotator) được phép kéo marker để scrub: viewer theo frame snap",
+      "req_ids": ["REQ-AI01BANG-TIMELINE-016"],
+      "covers": ["BR-AI01BANG-TIMELINE-016-1"],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Phân quyền (vai trò được phép)",
+      "preconditions": [
+        "Người dùng có vai trò Người dùng (annotator), đang mở giếng 01 có 12 frame.",
+        "Đang ở frame 1."
+      ],
+      "test_data": [
+        "Kéo marker từ frame 1 sang frame 4 rồi thả chuột."
+      ],
+      "steps": [
+        {
+          "action": "Nhấn giữ marker ở frame 1 và kéo sang frame 4, rồi thả chuột.",
+          "expected": "Thao tác kéo được thực hiện; marker dừng tại frame 4."
+        },
+        {
+          "action": "Quan sát viewer sau khi thả chuột.",
+          "expected": "Viewer hiển thị frame 4; chỉ các yêu cầu frame cho frame snap mới được gửi."
+        }
+      ],
+      "expected_result": "Vai trò annotator kéo marker để scrub được; marker và viewer theo frame snap (frame 4) sau khi nhả chuột.",
+      "source_refs": ["§AI01BANG.3.1-p4"]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-016-09",
+      "title": "Người dùng (annotator) không được kéo đường 現在: đường không di chuyển",
+      "req_ids": ["REQ-AI01BANG-TIMELINE-016"],
+      "covers": [],
+      "type": "authorization",
+      "priority": "medium",
+      "technique": "Phân quyền (vai trò bị cấm)",
+      "preconditions": [
+        "Người dùng có vai trò Người dùng (annotator), đang mở giếng 01 có 12 frame.",
+        "Đang ở frame 1; đường 現在 hiển thị trên timeline."
+      ],
+      "test_data": [
+        "Đường 現在 tại vị trí hiện tại; kéo ngang qua 2 frame."
+      ],
+      "steps": [
+        {
+          "action": "Nhấn giữ đường 現在 và kéo ngang qua 2 frame, rồi thả chuột.",
+          "expected": "Đường 現在 không di chuyển; frame hiện tại vẫn là frame 1."
+        }
+      ],
+      "expected_result": "Đường 現在 không kéo được: vị trí không đổi và frame hiện tại không đổi do thao tác này.",
+      "source_refs": ["§AI01BANG.3.1-p4"]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-016-10",
+      "title": "Cửa sổ mất focus (Alt+Tab) khi đang kéo: kết thúc như nhả chuột tại frame snap cuối",
+      "req_ids": ["REQ-AI01BANG-TIMELINE-016"],
+      "covers": ["BR-AI01BANG-TIMELINE-016-4", "AC-AI01BANG-TIMELINE-016-3"],
+      "type": "exception",
+      "priority": "high",
+      "technique": "Error guessing (mất focus giữa lúc kéo)",
+      "preconditions": [
+        "Giếng 01 có 12 frame, đang kéo marker."
+      ],
+      "test_data": [
+        "Yêu cầu frame 6 được gửi tại t = 0 ms; con trỏ vượt sang frame 8 tại t = 50 ms.",
+        "Nhấn Alt+Tab tại t = 50 ms khi frame snap là frame 8, khi chuột vẫn đang nhấn."
+      ],
+      "steps": [
+        {
+          "action": "Kéo marker tới frame 6 (t = 0 ms), rồi kéo tiếp tới frame 8 tại t = 50 ms.",
+          "expected": "Frame 8 đang là frame snap, chưa đủ 100 ms nên chưa được gửi."
+        },
+        {
+          "action": "Nhấn Alt+Tab để cửa sổ mất focus khi đang kéo.",
+          "expected": "Kéo kết thúc như một lần nhả chuột tại frame snap cuối (frame 8); yêu cầu frame 8 được gửi."
+        },
+        {
+          "action": "Quan sát viewer và marker sau khi kết thúc kéo; di chuyển con trỏ thêm.",
+          "expected": "Viewer hiển thị frame 8; marker nằm tại frame 8 và không còn theo con trỏ."
+        }
+      ],
+      "expected_result": "Khi cửa sổ mất focus giữa lúc kéo, kéo được kết thúc như nhả chuột tại frame 8; yêu cầu frame 8 được gửi và viewer hiển thị frame 8.",
+      "source_refs": ["§AI01BANG.3.1-p4"]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-016-11",
+      "title": "Đổi giếng hoặc dish khi đang kéo: kết thúc kéo, không yêu cầu frame nào",
+      "req_ids": ["REQ-AI01BANG-TIMELINE-016"],
+      "covers": [],
+      "type": "exception",
+      "priority": "high",
+      "technique": "Error guessing (thay đổi ngữ cảnh giữa lúc kéo)",
+      "preconditions": [
+        "Giếng 01 và giếng 02 của cùng dish đều có frame.",
+        "Đang kéo marker trên giếng 01."
+      ],
+      "test_data": [
+        "Kéo marker tới frame 5 (chưa thả chuột), sau đó chọn giếng 02 trong lúc vẫn giữ chuột."
+      ],
+      "steps": [
+        {
+          "action": "Nhấn giữ marker và kéo tới frame 5 trên giếng 01 (chưa thả chuột).",
+          "expected": "Marker đang bám theo con trỏ tại frame 5."
+        },
+        {
+          "action": "Trong lúc vẫn giữ chuột, chọn giếng 02.",
+          "expected": "Kéo kết thúc ngay; không có yêu cầu frame nào được gửi cho danh sách frame cũ của giếng 01."
+        },
+        {
+          "action": "Thả chuột và quan sát.",
+          "expected": "Không có yêu cầu frame mới phát sinh từ thao tác thả chuột."
+        }
+      ],
+      "expected_result": "Đổi giếng hoặc dish khi đang kéo kết thúc kéo ngay mà không yêu cầu frame nào; thả chuột sau đó không phát sinh yêu cầu frame.",
+      "source_refs": ["§AI01BANG.3.1-p4"]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-016-12",
+      "title": "Yêu cầu frame trước chưa hoàn tất khi đến lượt yêu cầu mới",
+      "req_ids": ["REQ-AI01BANG-TIMELINE-016"],
+      "covers": ["BR-AI01BANG-TIMELINE-016-2"],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "Error guessing (yêu cầu đồng thời / chưa hoàn tất)",
+      "preconditions": [
+        "Giếng 01 có 12 frame, đang kéo marker.",
+        "Yêu cầu frame 4 đã gửi nhưng viewer chưa hiển thị xong frame 4."
+      ],
+      "test_data": [
+        "Yêu cầu frame 4 gửi tại t = 0 ms, chưa hoàn tất; con trỏ sang frame 5 tại t = 100 ms."
+      ],
+      "steps": [
+        {
+          "action": "Kéo marker tới frame 4 và giữ cho đến khi yêu cầu frame 4 đã gửi nhưng chưa hoàn tất hiển thị.",
+          "expected": "Yêu cầu frame 4 đã gửi; viewer chưa hiển thị xong frame 4."
+        },
+        {
+          "action": "Tại t = 100 ms, kéo con trỏ sang frame 5 khi yêu cầu frame 4 chưa hoàn tất.",
+          "expected": "[CẦN XÁC NHẬN] Spec không nêu yêu cầu frame 5 có được gửi ngay khi yêu cầu frame 4 chưa hoàn tất hay phải chờ; giới hạn 'tối đa 1 yêu cầu mỗi 100 ms' vẫn áp dụng cho các yêu cầu được gửi."
+        }
+      ],
+      "expected_result": "[CẦN XÁC NHẬN] Hành vi khi yêu cầu frame trước chưa hoàn tất; trong mọi trường hợp không có hai yêu cầu gửi đi cách nhau dưới 100 ms.",
+      "source_refs": ["§AI01BANG.3.1-p4"]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-016-13",
+      "title": "Nhả chuột khi frame cuối trùng frame đã yêu cầu trước đó: vẫn yêu cầu frame cuối",
+      "req_ids": ["REQ-AI01BANG-TIMELINE-016"],
+      "covers": ["BR-AI01BANG-TIMELINE-016-4"],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "Error guessing (frame cuối trùng frame đã yêu cầu)",
+      "preconditions": [
+        "Giếng 01 có 12 frame, đang kéo marker."
+      ],
+      "test_data": [
+        "Yêu cầu frame 9 được gửi tại t = 0 ms; con trỏ vẫn ở frame 9 và nhả chuột tại t = 150 ms."
+      ],
+      "steps": [
+        {
+          "action": "Kéo marker tới frame 9 (yêu cầu gửi tại t = 0 ms), giữ con trỏ ở frame 9 và nhả chuột tại t = 150 ms.",
+          "expected": "Khi nhả chuột, yêu cầu frame cuối (frame 9) được gửi theo quy tắc 'luôn được yêu cầu khi nhả'."
+        },
+        {
+          "action": "Quan sát viewer và marker sau khi nhả chuột.",
+          "expected": "[CẦN XÁC NHẬN] Spec không nêu có gửi lại yêu cầu khi frame cuối trùng frame đã yêu cầu và đang hiển thị hay không; viewer vẫn hiển thị frame 9 và marker nằm tại frame 9."
+        }
+      ],
+      "expected_result": "Khi nhả chuột, frame cuối được yêu cầu theo quy tắc 'luôn được yêu cầu'; viewer hiển thị frame 9. [CẦN XÁC NHẬN] có gửi lại yêu cầu khi frame cuối trùng frame đã yêu cầu trước đó hay không.",
+      "source_refs": ["§AI01BANG.3.1-p4"]
+    }
+  ],
+  "not_applicable": []
+}

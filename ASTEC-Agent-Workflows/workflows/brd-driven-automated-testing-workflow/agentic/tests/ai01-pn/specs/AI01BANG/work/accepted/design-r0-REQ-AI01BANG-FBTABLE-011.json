@@ -1,0 +1,326 @@
+{
+  "req_id": "REQ-AI01BANG-FBTABLE-011",
+  "test_cases": [
+    {
+      "id": "TC-AI01BANG-FBTABLE-011-01",
+      "title": "Edit mode + Polygon: kéo đỉnh region, không bắt đầu shape mới",
+      "req_ids": [
+        "REQ-AI01BANG-FBTABLE-011"
+      ],
+      "covers": [
+        "BR-AI01BANG-FBTABLE-011-1",
+        "AC-AI01BANG-FBTABLE-011-1"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Decision table (công cụ chọn × vùng nhấn), error guessing",
+      "preconditions": [
+        "AI-01, frame 46:11, slice 51/101, zoom vừa.",
+        "Region A (PN, Manual, 4 đỉnh P1–P4) đang ở edit mode (double-click hàng A)."
+      ],
+      "test_data": [
+        "Công cụ: Polygon + nhãn PN.",
+        "Nhấn đỉnh P2 của A, kéo khoảng 20 px sang phải rồi thả."
+      ],
+      "steps": [
+        {
+          "action": "Chọn Polygon + PN, double-click hàng A trong bảng để vào edit mode.",
+          "expected": "A hiện tay cầm đỉnh P1–P4."
+        },
+        {
+          "action": "Nhấn đỉnh P2 của A, kéo khoảng 20 px sang phải, thả chuột.",
+          "expected": "Đỉnh P2 di chuyển theo chuột và dừng ở vị trí thả; hình A đổi theo đỉnh P2."
+        },
+        {
+          "action": "Quan sát ảnh và bảng feedback sau khi thả.",
+          "expected": "Không tạo region mới; số hàng trong bảng và summary không đổi; không bắt đầu shape mới."
+        }
+      ],
+      "expected_result": "1. Đỉnh P2 di chuyển theo chuột và dừng ở vị trí thả; hình A đổi theo đỉnh P2.\n2. Không tạo region mới; số hàng trong bảng và summary không đổi; không bắt đầu shape mới.",
+      "source_refs": [
+        "§AI01BANG.5.5-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-FBTABLE-011-02",
+      "title": "Edit mode + Polygon: kéo cả region (vùng bên trong), region được sửa",
+      "req_ids": [
+        "REQ-AI01BANG-FBTABLE-011"
+      ],
+      "covers": [
+        "BR-AI01BANG-FBTABLE-011-1",
+        "AC-AI01BANG-FBTABLE-011-3"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Error guessing (vùng bên trong region khi có công cụ vẽ)",
+      "preconditions": [
+        "AI-01, frame 46:11, slice 51/101, zoom vừa.",
+        "Region A (PN, Manual, 4 đỉnh) đang ở edit mode; chưa có region nào khác trên frame + slice này."
+      ],
+      "test_data": [
+        "Công cụ: Polygon + nhãn PN.",
+        "Nhấn vùng bên trong A, cách mọi cạnh của A ít nhất 20 px, kéo sang phải khoảng 30 px rồi thả."
+      ],
+      "steps": [
+        {
+          "action": "Nhấn giữ chuột vùng bên trong A, kéo khoảng 30 px sang phải, thả chuột.",
+          "expected": "Cả A dịch chuyển sang phải theo chuột và giữ nguyên hình dạng."
+        },
+        {
+          "action": "Quan sát ảnh và bảng feedback sau khi thả.",
+          "expected": "Không tạo region mới; không bắt đầu vẽ shape mới; số region trong bảng không đổi."
+        }
+      ],
+      "expected_result": "1. Cả A dịch chuyển sang phải theo chuột và giữ nguyên hình dạng.\n2. Không tạo region mới; không bắt đầu vẽ shape mới; số region trong bảng không đổi.",
+      "source_refs": [
+        "§AI01BANG.5.5-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-FBTABLE-011-03",
+      "title": "Edit mode + Polygon: kéo badge region, region được sửa",
+      "req_ids": [
+        "REQ-AI01BANG-FBTABLE-011"
+      ],
+      "covers": [
+        "BR-AI01BANG-FBTABLE-011-1",
+        "AC-AI01BANG-FBTABLE-011-3"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Error guessing (badge khi có công cụ vẽ)",
+      "preconditions": [
+        "AI-01, frame 46:11, slice 51/101, zoom vừa.",
+        "Region A (PN, Manual, 4 đỉnh) đang ở edit mode. Badge số '1' của A nằm ở góc trên-phải region."
+      ],
+      "test_data": [
+        "Công cụ: Polygon + nhãn PN.",
+        "Nhấn giữ badge '1' của A, kéo khoảng 30 px sang phải rồi thả."
+      ],
+      "steps": [
+        {
+          "action": "Nhấn giữ badge '1' của A, kéo khoảng 30 px sang phải, thả chuột.",
+          "expected": "Region A được sửa: A dịch theo badge sang phải."
+        },
+        {
+          "action": "Quan sát ảnh và bảng feedback sau khi thả.",
+          "expected": "Không tạo region mới; không bắt đầu vẽ shape mới; số region trong bảng không đổi."
+        }
+      ],
+      "expected_result": "1. Region A được sửa: A dịch theo badge sang phải.\n2. Không tạo region mới; không bắt đầu vẽ shape mới; số region trong bảng không đổi.",
+      "source_refs": [
+        "§AI01BANG.5.5-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-FBTABLE-011-04",
+      "title": "Edit mode + Polygon: nhấn trên cạnh thêm một đỉnh",
+      "req_ids": [
+        "REQ-AI01BANG-FBTABLE-011"
+      ],
+      "covers": [
+        "BR-AI01BANG-FBTABLE-011-2",
+        "AC-AI01BANG-FBTABLE-011-2"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Error guessing (cạnh khi có công cụ vẽ)",
+      "preconditions": [
+        "AI-01, frame 46:11, slice 51/101, zoom sao cho cạnh P1–P2 của A dài trên 30 px.",
+        "Region A (PN, Manual, 4 đỉnh P1–P4) đang ở edit mode. Ngưỡng khoảng cách 'trên cạnh' chưa có trong spec (xem ambiguities)."
+      ],
+      "test_data": [
+        "Công cụ: Polygon + nhãn PN.",
+        "Click đúng giữa cạnh P1–P2 của A (cách P1 và P2 ít nhất 20 px)."
+      ],
+      "steps": [
+        {
+          "action": "Nhấn đúng giữa cạnh P1–P2 của A.",
+          "expected": "Xuất hiện một đỉnh mới đúng tại điểm vừa nhấn trên cạnh P1–P2; số đỉnh của A tăng từ 4 lên 5."
+        },
+        {
+          "action": "Quan sát hình A và bảng feedback sau khi thêm đỉnh.",
+          "expected": "Các đỉnh P1–P4 giữ nguyên vị trí; không tạo region mới; không bắt đầu shape mới."
+        }
+      ],
+      "expected_result": "1. Xuất hiện một đỉnh mới đúng tại điểm vừa nhấn trên cạnh P1–P2; số đỉnh của A tăng từ 4 lên 5.\n2. Các đỉnh P1–P4 giữ nguyên vị trí; không tạo region mới; không bắt đầu shape mới.",
+      "source_refs": [
+        "§AI01BANG.5.5-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-FBTABLE-011-05",
+      "title": "Edit mode + Key Point: kéo đỉnh region, không thêm đỉnh hay shape mới",
+      "req_ids": [
+        "REQ-AI01BANG-FBTABLE-011"
+      ],
+      "covers": [
+        "BR-AI01BANG-FBTABLE-011-1",
+        "AC-AI01BANG-FBTABLE-011-1"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Equivalence partitioning (lớp công cụ: Key Point khác Polygon)",
+      "preconditions": [
+        "AI-01, frame 46:11, slice 51/101, zoom vừa.",
+        "Region A (PN, Manual, 4 đỉnh P1–P4) đang ở edit mode."
+      ],
+      "test_data": [
+        "Công cụ: Key Point + nhãn PN.",
+        "Nhấn đỉnh P3 của A, kéo khoảng 20 px xuống dưới rồi thả."
+      ],
+      "steps": [
+        {
+          "action": "Chọn Key Point + PN, double-click hàng A để vào edit mode, nhấn đỉnh P3 và kéo khoảng 20 px xuống dưới, thả chuột.",
+          "expected": "Đỉnh P3 di chuyển theo chuột và dừng ở vị trí thả; hình A đổi theo đỉnh P3."
+        },
+        {
+          "action": "Quan sát ảnh và bảng feedback sau khi thả.",
+          "expected": "Không thêm đỉnh mới vào A (vẫn 4 đỉnh); không tạo region mới; không bắt đầu shape mới."
+        }
+      ],
+      "expected_result": "1. Đỉnh P3 di chuyển theo chuột và dừng ở vị trí thả; hình A đổi theo đỉnh P3.\n2. Không thêm đỉnh mới vào A (vẫn 4 đỉnh); không tạo region mới; không bắt đầu shape mới.",
+      "source_refs": [
+        "§AI01BANG.5.5-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-FBTABLE-011-06",
+      "title": "Chưa ở edit mode: nhấn trên cạnh khi chọn công cụ vẽ không thêm đỉnh",
+      "req_ids": [
+        "REQ-AI01BANG-FBTABLE-011"
+      ],
+      "covers": [
+        "BR-AI01BANG-FBTABLE-011-2"
+      ],
+      "type": "negative",
+      "priority": "high",
+      "technique": "Error guessing (thao tác ngoài điều kiện edit mode)",
+      "preconditions": [
+        "AI-01, frame 46:11, slice 51/101.",
+        "Region A (PN, Manual, 4 đỉnh P1–P4) KHÔNG ở edit mode."
+      ],
+      "test_data": [
+        "Công cụ: Key Point + nhãn PN.",
+        "Nhấn đúng giữa cạnh P1–P2 của A (cách P1 và P2 ít nhất 20 px)."
+      ],
+      "steps": [
+        {
+          "action": "Chọn Key Point + PN, nhấn đúng giữa cạnh P1–P2 của A (A không ở edit mode).",
+          "expected": "A vẫn 4 đỉnh; không có đỉnh mới trên cạnh P1–P2. Hành vi còn lại (bắt đầu shape mới hay không làm gì): [CẦN XÁC NHẬN]."
+        },
+        {
+          "action": "Quan sát số đỉnh của A và bảng feedback.",
+          "expected": "Số đỉnh của A vẫn 4; số hàng trong bảng không đổi."
+        }
+      ],
+      "expected_result": "1. A vẫn 4 đỉnh; không có đỉnh mới trên cạnh P1–P2. Hành vi còn lại (bắt đầu shape mới hay không làm gì): [CẦN XÁC NHẬN].\n2. Số đỉnh của A vẫn 4; số hàng trong bảng không đổi.",
+      "source_refs": [
+        "§AI01BANG.5.5-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-FBTABLE-011-07",
+      "title": "Người dùng (annotator) kéo đỉnh region đang edit mode khi không chọn công cụ vẽ",
+      "req_ids": [
+        "REQ-AI01BANG-FBTABLE-011"
+      ],
+      "covers": [
+        "BR-AI01BANG-FBTABLE-011-1"
+      ],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Phân quyền: vai trò được phép × hành động sửa region ở edit mode",
+      "preconditions": [
+        "Vai trò: Người dùng (annotator). AI-01, frame 46:11, slice 51/101.",
+        "Region A (PN, Manual, 4 đỉnh P1–P4) đang ở edit mode.",
+        "Không chọn component / label nào (không có công cụ vẽ)."
+      ],
+      "test_data": [
+        "Nhấn đỉnh P3 của A, kéo khoảng 20 px sang trái rồi thả."
+      ],
+      "steps": [
+        {
+          "action": "Nhấn đỉnh P3 của A, kéo khoảng 20 px sang trái, thả chuột.",
+          "expected": "Đỉnh P3 di chuyển theo chuột và dừng ở vị trí thả; hình A đổi theo đỉnh P3."
+        }
+      ],
+      "expected_result": "Đỉnh P3 di chuyển theo chuột và dừng ở vị trí thả; hình A đổi theo đỉnh P3.",
+      "source_refs": [
+        "§AI01BANG.5.5-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-FBTABLE-011-08",
+      "title": "Người dùng (annotator) không được kéo đỉnh region không ở edit mode",
+      "req_ids": [
+        "REQ-AI01BANG-FBTABLE-011"
+      ],
+      "covers": [
+        "BR-AI01BANG-FBTABLE-011-1"
+      ],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Phân quyền: vai trò bị cấm × sửa record không ở edit mode",
+      "preconditions": [
+        "Vai trò: Người dùng (annotator). AI-01, frame 46:11, slice 51/101.",
+        "Region A đang ở edit mode; region B (PN, Manual, 4 đỉnh) cùng frame + slice, không chồng A, KHÔNG ở edit mode.",
+        "Chọn Polygon + PN."
+      ],
+      "test_data": [
+        "Nhấn đỉnh P2 của B, kéo khoảng 20 px sang phải rồi thả."
+      ],
+      "steps": [
+        {
+          "action": "Nhấn đỉnh P2 của B, kéo khoảng 20 px sang phải, thả chuột.",
+          "expected": "B không đổi hình và vị trí. Hành vi còn lại (A thoát edit mode, có chọn B hay không, có bắt đầu shape mới hay không): [CẦN XÁC NHẬN]."
+        }
+      ],
+      "expected_result": "B không đổi hình và vị trí. Hành vi còn lại: [CẦN XÁC NHẬN].",
+      "source_refs": [
+        "§AI01BANG.5.5-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-FBTABLE-011-09",
+      "title": "Mất focus cửa sổ khi đang kéo đỉnh ở edit mode",
+      "req_ids": [
+        "REQ-AI01BANG-FBTABLE-011"
+      ],
+      "covers": [
+        "BR-AI01BANG-FBTABLE-011-1"
+      ],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "Error guessing (trạng thái không hợp lệ giữa thao tác kéo)",
+      "preconditions": [
+        "AI-01, frame 46:11, slice 51/101.",
+        "Region A (PN, Manual, 4 đỉnh) đang ở edit mode; chọn Polygon + PN."
+      ],
+      "test_data": [
+        "Nhấn giữ đỉnh P2 của A, kéo khoảng 20 px, giữ chuột (chưa thả), rồi chuyển sang cửa sổ khác bằng Alt+Tab."
+      ],
+      "steps": [
+        {
+          "action": "Nhấn giữ đỉnh P2 của A, kéo khoảng 20 px, không thả chuột; nhấn Alt+Tab sang cửa sổ khác.",
+          "expected": "[CẦN XÁC NHẬN] Spec không nêu hành vi khi mất focus giữa lúc kéo đỉnh (D-63 chỉ áp dụng cho kéo marker timeline). Cần xác nhận: hủy kéo và trả đỉnh về vị trí cũ, hay kết thúc kéo như khi thả tại vị trí cuối."
+        },
+        {
+          "action": "Quay lại cửa sổ ứng dụng và quan sát hình A.",
+          "expected": "[CẦN XÁC NHẬN] Hình A theo hành vi đã xác nhận ở bước 1; không tạo region mới và không bắt đầu shape mới."
+        }
+      ],
+      "expected_result": "[CẦN XÁC NHẬN] Hình A sau khi mất focus giữa lúc kéo đỉnh theo hành vi đã xác nhận; không tạo region mới và không bắt đầu shape mới.",
+      "source_refs": [
+        "§AI01BANG.5.5-p2"
+      ]
+    }
+  ],
+  "not_applicable": [
+    {
+      "type": "boundary",
+      "reason": "BR-AI01BANG-FBTABLE-011-1 và -2 cùng AC-AI01BANG-FBTABLE-011-1..3 không chứa giới hạn số, độ dài hay thời gian nào nên không có giá trị biên để phân tích. Ngưỡng khoảng cách 'trên cạnh' (6 px theo D-153) nằm ở đoạn không có ID (xem ambiguities của requirement), nên không tạo case biên; cần xác nhận ngưỡng này trước khi thiết kế boundary."
+    }
+  ]
+}

@@ -1,0 +1,365 @@
+{
+  "req_id": "REQ-AI01BANG-TIMELINE-002",
+  "test_cases": [
+    {
+      "id": "TC-AI01BANG-TIMELINE-002-01",
+      "title": "Phase band hiển thị đúng 4 giai đoạn liền kề trong dải Y 31–53",
+      "req_ids": ["REQ-AI01BANG-TIMELINE-002"],
+      "covers": ["BR-AI01BANG-TIMELINE-002-1"],
+      "type": "happy",
+      "priority": "high",
+      "technique": "EP (cấu trúc dải phase band)",
+      "preconditions": [
+        "Timeline được hiển thị",
+        "Well 01, dish TL3 DISH5, có frame trải từ 0 h đến 240 h; widget timeline width = 1000 px"
+      ],
+      "test_data": [
+        "width = 1000 px",
+        "Dải phase band: Y 31–53 px",
+        "Giai đoạn kỳ vọng: 0–20 h, 20–68 h, 68–168 h, 168–240 h"
+      ],
+      "steps": [
+        {
+          "action": "Mở tab Feedback, chọn AI-01 PN, quan sát timeline 0–240 h ở phía trên bảng AI Module.",
+          "expected": "Timeline hiển thị đầy đủ, có dải phase band nằm giữa dải Label lane và dải Image availability."
+        },
+        {
+          "action": "Đếm số giai đoạn trong dải phase band (Y 31–53).",
+          "expected": "Có đúng 4 giai đoạn liền kề, không có khoảng trống giữa các giai đoạn và không giai đoạn thừa."
+        },
+        {
+          "action": "Kiểm tra phạm vi theo trục X của 4 giai đoạn.",
+          "expected": "Giai đoạn đầu bắt đầu tại 0 h (x = 8 px) và giai đoạn cuối kết thúc tại 240 h (x = 992 px); các ranh giới trung gian ở 20 h, 68 h, 168 h."
+        },
+        {
+          "action": "Ghi nhận tên và màu từng giai đoạn.",
+          "expected": "[CẦN XÁC NHẬN] Spec không nêu tên và màu từng giai đoạn (Q-AI01BANG-004); không kiểm nội dung này trong case này."
+        }
+      ],
+      "expected_result": "Phase band (Y 31–53) có đúng 4 giai đoạn liền kề 0–20 h, 20–68 h, 68–168 h, 168–240 h, phủ trọn từ x = 8 px đến x = 992 px; tên và màu giai đoạn [CẦN XÁC NHẬN].",
+      "source_refs": [
+        "§AI01BANG.3.1-p2",
+        "§AI01BANG.3.1-p3"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-002-02",
+      "title": "Ranh giới giai đoạn đặt đúng tại 20 h, 68 h, 168 h theo công thức vị trí",
+      "req_ids": ["REQ-AI01BANG-TIMELINE-002", "REQ-AI01BANG-TIMELINE-004"],
+      "covers": ["AC-AI01BANG-TIMELINE-002-1"],
+      "type": "happy",
+      "priority": "high",
+      "technique": "EP (các ranh giới giai đoạn), đối chiếu công thức x = 8 + hours × (width − 16) / 240",
+      "preconditions": [
+        "Timeline được hiển thị",
+        "Well 01, dish TL3 DISH5, có frame trải từ 0 h đến 240 h; widget timeline width = 1000 px"
+      ],
+      "test_data": [
+        "width = 1000 px",
+        "Ranh giới kỳ vọng: 20 h → x = 90 px; 68 h → x = 286.8 px; 168 h → x = 696.8 px"
+      ],
+      "steps": [
+        {
+          "action": "Tính vị trí x của 20 h, 68 h, 168 h theo công thức x = 8 + hours × (1000 − 16) / 240.",
+          "expected": "Kết quả: 20 h = 90 px; 68 h = 286.8 px; 168 h = 696.8 px."
+        },
+        {
+          "action": "Đo vị trí ranh giới giữa các giai đoạn trên phase band.",
+          "expected": "Ranh giới 1 nằm tại x = 90 px, ranh giới 2 tại x = 286.8 px, ranh giới 3 tại x = 696.8 px (sai lệch trong phạm vi điểm ảnh do làm tròn)."
+        }
+      ],
+      "expected_result": "Ranh giới giữa các giai đoạn nằm tại x = 90 px (20 h), x = 286.8 px (68 h), x = 696.8 px (168 h), khớp công thức vị trí ở width = 1000 px.",
+      "source_refs": [
+        "§AI01BANG.3.1-p2",
+        "§AI01BANG.3.1-p3"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-002-03",
+      "title": "Trục giờ hiển thị đúng 5 vạch 0, 20, 68, 168, 240 h",
+      "req_ids": ["REQ-AI01BANG-TIMELINE-002"],
+      "covers": ["AC-AI01BANG-TIMELINE-002-2", "BR-AI01BANG-TIMELINE-002-2"],
+      "type": "happy",
+      "priority": "high",
+      "technique": "EP (tập vạch trục giờ)",
+      "preconditions": [
+        "Timeline được hiển thị",
+        "Well 01, dish TL3 DISH5, có frame trải từ 0 h đến 240 h; widget timeline width = 1000 px"
+      ],
+      "test_data": [
+        "width = 1000 px",
+        "Hour axis: Y 62–80 px",
+        "Vạch kỳ vọng: 0 h (x = 8), 20 h (x = 90), 68 h (x = 286.8), 168 h (x = 696.8), 240 h (x = 992)"
+      ],
+      "steps": [
+        {
+          "action": "Quan sát dải Hour axis (Y 62–80) của timeline.",
+          "expected": "Có vạch (tick) trong dải Y 62–80."
+        },
+        {
+          "action": "Đếm số vạch và đọc giá trị giờ của từng vạch.",
+          "expected": "Có đúng 5 vạch, tương ứng 0, 20, 68, 168, 240 h; không có vạch khác."
+        },
+        {
+          "action": "Đo vị trí x từng vạch.",
+          "expected": "Vạch 0 h tại x = 8 px; 20 h tại x = 90 px; 68 h tại x = 286.8 px; 168 h tại x = 696.8 px; 240 h tại x = 992 px."
+        },
+        {
+          "action": "Kiểm tra định dạng nhãn hiển thị trên mỗi vạch.",
+          "expected": "[CẦN XÁC NHẬN] Spec không nêu định dạng nhãn trên vạch (Q-AI01BANG-004); không kiểm định dạng trong case này."
+        }
+      ],
+      "expected_result": "Trục giờ (Y 62–80) hiện đúng 5 vạch tại 0, 20, 68, 168, 240 h, đặt ở x = 8, 90, 286.8, 696.8, 992 px với width = 1000 px; định dạng nhãn [CẦN XÁC NHẬN].",
+      "source_refs": [
+        "§AI01BANG.3.1-p2",
+        "§AI01BANG.3.1-p3"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-002-04",
+      "title": "Vạch 0 h và 240 h nằm đúng mép thang, không vẽ vạch ngoài mép",
+      "req_ids": ["REQ-AI01BANG-TIMELINE-002", "REQ-AI01BANG-TIMELINE-004"],
+      "covers": ["BR-AI01BANG-TIMELINE-002-2"],
+      "type": "boundary",
+      "priority": "medium",
+      "technique": "BVA (biên thang 0 h và 240 h của trục giờ)",
+      "preconditions": [
+        "Timeline được hiển thị",
+        "Well 01, dish TL3 DISH5, có frame trải từ 0 h đến 240 h; widget timeline width = 1000 px"
+      ],
+      "test_data": [
+        "width = 1000 px",
+        "Vạch 0 h kỳ vọng tại x = 8 px (min); vạch 240 h kỳ vọng tại x = 992 px (max = width − 8)",
+        "Không kỳ vọng vạch tại x = 0 px hoặc x = 1000 px"
+      ],
+      "steps": [
+        {
+          "action": "Đo vị trí vạch 0 h trên trục giờ.",
+          "expected": "Vạch 0 h nằm tại x = 8 px, không nằm tại x = 0 px."
+        },
+        {
+          "action": "Đo vị trí vạch 240 h trên trục giờ.",
+          "expected": "Vạch 240 h nằm tại x = 992 px, không nằm tại x = 1000 px."
+        },
+        {
+          "action": "Quét toàn bộ dải Hour axis ở hai mép (x 0–8 và x 992–1000).",
+          "expected": "Không có vạch trục giờ nào ngoài x = 8 px và x = 992 px."
+        }
+      ],
+      "expected_result": "Vạch 0 h ở x = 8 px và vạch 240 h ở x = 992 px (mép thang, cách mép widget 8 px); không có vạch nào ở x < 8 px hoặc x > 992 px.",
+      "source_refs": [
+        "§AI01BANG.3.1-p2",
+        "§AI01BANG.3.1-p3"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-002-05",
+      "title": "Biên trên và biên dưới của phase band khớp Y 31–53",
+      "req_ids": ["REQ-AI01BANG-TIMELINE-002"],
+      "covers": ["BR-AI01BANG-TIMELINE-002-1"],
+      "type": "boundary",
+      "priority": "low",
+      "technique": "BVA (biên dọc Y 31 và Y 53 của phase band)",
+      "preconditions": [
+        "Timeline được hiển thị",
+        "Well 01, dish TL3 DISH5, có frame trải từ 0 h đến 240 h; widget timeline width = 1000 px"
+      ],
+      "test_data": [
+        "Phase band: Y 31–53 px (min = 31, max = 53)",
+        "Dải ngoài biên kiểm tra: y = 30 (trên min), y = 54 (dưới max)"
+      ],
+      "steps": [
+        {
+          "action": "Quan sát pixel tại y = 30 trên vùng phase band.",
+          "expected": "Không có màu của phase band tại y = 30."
+        },
+        {
+          "action": "Quan sát pixel tại y = 31 trên vùng phase band.",
+          "expected": "Phase band bắt đầu tại y = 31."
+        },
+        {
+          "action": "Quan sát pixel tại y = 53 và y = 54.",
+          "expected": "[CẦN XÁC NHẬN] Spec không nêu giai đoạn nào sở hữu pixel y = 53, vì Image availability cũng bắt đầu tại y = 53; y = 54 không thuộc phase band (dải phase band kết thúc tại 53)."
+        }
+      ],
+      "expected_result": "Phase band bắt đầu tại y = 31 và không có màu phase tại y = 30; kết thúc tại y = 53, không có màu phase tại y = 54; quyền sở hữu pixel y = 53 [CẦN XÁC NHẬN].",
+      "source_refs": [
+        "§AI01BANG.3.1-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-002-06",
+      "title": "Biên trên và biên dưới của trục giờ khớp Y 62–80",
+      "req_ids": ["REQ-AI01BANG-TIMELINE-002"],
+      "covers": ["BR-AI01BANG-TIMELINE-002-2"],
+      "type": "boundary",
+      "priority": "low",
+      "technique": "BVA (biên dọc Y 62 và Y 80 của hour axis)",
+      "preconditions": [
+        "Timeline được hiển thị",
+        "Well 01, dish TL3 DISH5, có frame trải từ 0 h đến 240 h; widget timeline width = 1000 px"
+      ],
+      "test_data": [
+        "Hour axis: Y 62–80 px (min = 62, max = 80)",
+        "Dải ngoài biên kiểm tra: y = 61 (trên min), y = 81 (dưới max)"
+      ],
+      "steps": [
+        {
+          "action": "Quan sát vạch trục giờ tại y = 61.",
+          "expected": "Không có vạch trục giờ tại y = 61."
+        },
+        {
+          "action": "Quan sát vạch trục giờ tại y = 62 và y = 80.",
+          "expected": "Vạch trục giờ nằm trong khoảng y = 62 đến y = 80."
+        },
+        {
+          "action": "Quan sát vạch trục giờ tại y = 81.",
+          "expected": "Không có vạch trục giờ tại y = 81."
+        }
+      ],
+      "expected_result": "Các vạch trục giờ nằm trong dải Y 62–80; không có vạch tại y = 61 và y = 81.",
+      "source_refs": [
+        "§AI01BANG.3.1-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-002-07",
+      "title": "Frame có giờ ngoài 0–240 h: phase band và trục giờ không có kết quả xác định",
+      "req_ids": ["REQ-AI01BANG-TIMELINE-002"],
+      "covers": ["BR-AI01BANG-TIMELINE-002-1"],
+      "type": "negative",
+      "priority": "medium",
+      "technique": "Error guessing (giá trị ngoài miền thang 0–240 h)",
+      "preconditions": [
+        "Timeline được hiển thị",
+        "Well 01, dish TL3 DISH5; widget timeline width = 1000 px",
+        "Có frame với giờ = -1 h và frame với giờ = 241 h (dữ liệu giả lập, ngoài miền 0–240 h)"
+      ],
+      "test_data": [
+        "Frame giờ = -1 h",
+        "Frame giờ = 241 h",
+        "Phase band kỳ vọng vẫn 4 giai đoạn trong 0–240 h (x = 8 đến x = 992 px)"
+      ],
+      "steps": [
+        {
+          "action": "Chọn frame giờ = -1 h và quan sát timeline.",
+          "expected": "[CẦN XÁC NHẬN] Spec không nêu hành vi với hours < 0 (Q-AI01BANG-004); không suy ra vị trí marker hay giai đoạn."
+        },
+        {
+          "action": "Chọn frame giờ = 241 h và quan sát timeline.",
+          "expected": "[CẦN XÁC NHẬN] Spec không nêu hành vi với hours > 240 (Q-AI01BANG-004); không suy ra vị trí marker hay giai đoạn."
+        },
+        {
+          "action": "Kiểm tra phase band sau khi chọn các frame trên.",
+          "expected": "Phase band vẫn là 4 giai đoạn trong thang 0–240 h, không vẽ thêm giai đoạn ngoài x = 8 đến x = 992 px."
+        }
+      ],
+      "expected_result": "Hành vi khi giờ < 0 hoặc > 240 [CẦN XÁC NHẬN]; phase band vẫn giữ 4 giai đoạn trong thang 0–240 h, không mở rộng ra ngoài x = 8 đến x = 992 px.",
+      "source_refs": [
+        "§AI01BANG.3.1-p2",
+        "§AI01BANG.3.1-p3"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-002-08",
+      "title": "Người dùng (annotator) xem được phase band và trục giờ, rê chuột xem tooltip",
+      "req_ids": ["REQ-AI01BANG-TIMELINE-002"],
+      "covers": ["BR-AI01BANG-TIMELINE-002-1", "BR-AI01BANG-TIMELINE-002-2"],
+      "type": "authorization",
+      "priority": "medium",
+      "technique": "Phân quyền (vai trò annotator, hành vi được phép: hover timeline)",
+      "preconditions": [
+        "Đăng nhập với vai trò Người dùng (annotator)",
+        "Well 01, dish TL3 DISH5, timeline được hiển thị, width = 1000 px"
+      ],
+      "test_data": [
+        "Vai trò: Người dùng (annotator)",
+        "Vị trí rê chuột: trên phase band tại x = 150 px, y = 42"
+      ],
+      "steps": [
+        {
+          "action": "Đăng nhập với vai trò annotator, mở tab Feedback, chọn AI-01 PN.",
+          "expected": "Timeline hiển thị phase band 4 giai đoạn và trục giờ 5 vạch như TC-AI01BANG-TIMELINE-002-01 và -03."
+        },
+        {
+          "action": "Rê chuột lên phase band tại x = 150 px, y = 42.",
+          "expected": "Tooltip hiển thị theo quy tắc hover của timeline: 'HH:MM · Frame n/N' (cộng marks dưới con trỏ, nếu có); phase band không đổi hình."
+        }
+      ],
+      "expected_result": "Annotator thấy đầy đủ 4 giai đoạn phase band và 5 vạch trục giờ; rê chuột trên phase band hiển thị tooltip theo quy tắc timeline.",
+      "source_refs": [
+        "§AI01BANG.3.1-p2",
+        "§AI01BANG.3.1-p4"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-002-09",
+      "title": "Widget có width không đủ (≤ 16 px): hành vi vẽ không xác định",
+      "req_ids": ["REQ-AI01BANG-TIMELINE-002", "REQ-AI01BANG-TIMELINE-004"],
+      "covers": ["BR-AI01BANG-TIMELINE-002-1"],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "Error guessing (trạng thái không hợp lệ: width − 16 ≤ 0 làm công thức suy biến)",
+      "preconditions": [
+        "Timeline được hiển thị",
+        "Well 01, dish TL3 DISH5, có frame trải từ 0 h đến 240 h"
+      ],
+      "test_data": [
+        "width = 16 px (width − 16 = 0, công thức cho mọi giờ x = 8)",
+        "width = 10 px (width − 16 < 0)"
+      ],
+      "steps": [
+        {
+          "action": "Thu nhỏ cửa sổ để widget timeline có width = 16 px.",
+          "expected": "[CẦN XÁC NHẬN] Spec không nêu hành vi khi width ≤ 16 px; không suy ra vị trí phase band và vạch."
+        },
+        {
+          "action": "Thu nhỏ tiếp để widget timeline có width = 10 px.",
+          "expected": "[CẦN XÁC NHẬN] Spec không nêu hành vi khi width < 16 px; không suy ra vị trí phase band và vạch."
+        }
+      ],
+      "expected_result": "Với width ≤ 16 px, cách hiển thị phase band và trục giờ [CẦN XÁC NHẬN]; không suy luận từ công thức.",
+      "source_refs": [
+        "§AI01BANG.3.1-p3"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-002-10",
+      "title": "Đổi width khi đang hiển thị: ranh giới và vạch tính lại theo công thức",
+      "req_ids": ["REQ-AI01BANG-TIMELINE-002", "REQ-AI01BANG-TIMELINE-004"],
+      "covers": ["AC-AI01BANG-TIMELINE-002-1", "AC-AI01BANG-TIMELINE-002-2"],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "State transition (width 1000 px → 484 px), kiểm không còn vị trí cũ",
+      "preconditions": [
+        "Timeline được hiển thị",
+        "Well 01, dish TL3 DISH5, có frame trải từ 0 h đến 240 h; ban đầu width = 1000 px"
+      ],
+      "test_data": [
+        "width ban đầu = 1000 px; width sau khi đổi = 500 px",
+        "Ranh giới kỳ vọng sau đổi (width = 500): 20 h ≈ 48.3 px; 68 h ≈ 145.1 px; 168 h ≈ 346.8 px",
+        "Vạch 240 h kỳ vọng sau đổi: x = 492 px"
+      ],
+      "steps": [
+        {
+          "action": "Với width = 1000 px, ghi nhận ranh giới 20 h tại x = 90 px.",
+          "expected": "Ranh giới 20 h tại x = 90 px như TC-AI01BANG-TIMELINE-002-02."
+        },
+        {
+          "action": "Thay đổi kích thước cửa sổ để widget timeline có width = 500 px và chờ widget vẽ lại.",
+          "expected": "[CẦN XÁC NHẬN] Spec không nêu thời điểm vẽ lại khi đổi kích thước; kết quả kỳ vọng là vị trí theo công thức với width mới."
+        },
+        {
+          "action": "Đo lại ranh giới 20 h, 68 h, 168 h và vạch 240 h.",
+          "expected": "Ranh giới 20 h ≈ 48.3 px, 68 h ≈ 145.1 px, 168 h ≈ 346.8 px; vạch 240 h tại x = 492 px; không còn ranh giới ở x = 90 px, 286.8 px, 696.8 px."
+        }
+      ],
+      "expected_result": "Sau khi đổi width từ 1000 px sang 500 px, ranh giới giai đoạn và vạch trục giờ khớp công thức x = 8 + hours × (500 − 16) / 240, không giữ vị trí cũ; thời điểm vẽ lại [CẦN XÁC NHẬN].",
+      "source_refs": [
+        "§AI01BANG.3.1-p2",
+        "§AI01BANG.3.1-p3"
+      ]
+    }
+  ],
+  "not_applicable": []
+}

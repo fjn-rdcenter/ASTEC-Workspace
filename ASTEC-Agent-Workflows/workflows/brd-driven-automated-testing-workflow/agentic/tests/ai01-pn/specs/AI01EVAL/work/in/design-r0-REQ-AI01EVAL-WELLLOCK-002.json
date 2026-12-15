@@ -1,0 +1,294 @@
+{
+ "task_id": "design-r0-REQ-AI01EVAL-WELLLOCK-002",
+ "agent": "testgen:test-designer",
+ "run_dir": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01EVAL",
+ "output": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01EVAL\\work\\out\\design-r0-REQ-AI01EVAL-WELLLOCK-002.json",
+ "schema": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\schemas\\design_result.json",
+ "read": [
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01EVAL\\context\\shared.md",
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01EVAL\\spec_tagged.md",
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\templates\\testcases\\tc-ai-01-pn.json"
+ ],
+ "spec_id": "AI01EVAL",
+ "context_hash": "7b478112625162f77cb53cecc22039430711d0858131afa94727456533150ed1",
+ "extra_hash": "baa0e07a3481476f8c2221cf8bf24a8fc1ad078adc9768dd8b73ae9075edfc36",
+ "data": {
+  "requirement": {
+   "id": "REQ-AI01EVAL-WELLLOCK-002",
+   "title": "Điều kiện lấy và nhả khóa well",
+   "type": "functional",
+   "module": "WELLLOCK",
+   "description": "Khóa được lấy khi chọn well lúc sub-tab AI Annotation hiển thị; được nhả theo các sự kiện được liệt kê, trừ khi well còn file chưa ghi.",
+   "source_refs": [
+    "§AI01EVAL.14.11-p2"
+   ],
+   "actors": [
+    "Annotator – PC giữ khóa"
+   ],
+   "preconditions": [
+    "Có thư mục annotation"
+   ],
+   "business_rules": [
+    {
+     "id": "BR-AI01EVAL-WELLLOCK-002-1",
+     "text": "Lấy khóa khi chọn một well trong lúc sub-tab AI Annotation đang hiển thị."
+    },
+    {
+     "id": "BR-AI01EVAL-WELLLOCK-002-2",
+     "text": "Nhả khóa khi: đổi well; đổi dish; rời sub-tab AI Annotation; rời tab Feedback; thoát app."
+    },
+    {
+     "id": "BR-AI01EVAL-WELLLOCK-002-3",
+     "text": "Thu nhỏ (minimise) cửa sổ KHÔNG nhả khóa."
+    },
+    {
+     "id": "BR-AI01EVAL-WELLLOCK-002-4",
+     "text": "Nhả khóa sau 10 phút không có input (mouse press, key, wheel ở bất kỳ đâu trong app)."
+    },
+    {
+     "id": "BR-AI01EVAL-WELLLOCK-002-5",
+     "text": "Well còn file chưa ghi được thì giữ khóa cho đến khi ghi xong."
+    }
+   ],
+   "acceptance_criteria": [
+    {
+     "id": "AC-AI01EVAL-WELLLOCK-002-1",
+     "text": "Chọn well khi ở sub-tab AI Annotation: khóa được tạo."
+    },
+    {
+     "id": "AC-AI01EVAL-WELLLOCK-002-2",
+     "text": "Đổi well/dish, rời sub-tab AI Annotation hoặc tab Feedback, thoát app: khóa well cũ được nhả."
+    },
+    {
+     "id": "AC-AI01EVAL-WELLLOCK-002-3",
+     "text": "Thu nhỏ cửa sổ: khóa vẫn giữ."
+    },
+    {
+     "id": "AC-AI01EVAL-WELLLOCK-002-4",
+     "text": "10 phút không có chuột/phím/wheel: khóa được nhả; có hoạt động trước mốc đó thì khóa giữ."
+    },
+    {
+     "id": "AC-AI01EVAL-WELLLOCK-002-5",
+     "text": "Well có file chưa ghi được: khóa không nhả khi đổi well cho đến khi ghi xong."
+    },
+    {
+     "id": "AC-AI01EVAL-WELLLOCK-002-6",
+     "text": "Chọn well khi KHÔNG ở sub-tab AI Annotation: khóa không được lấy."
+    }
+   ],
+   "related_req_ids": [
+    "REQ-AI01EVAL-WELLLOCK-003",
+    "REQ-AI01EVAL-WELLLOCK-009",
+    "REQ-AI01EVAL-FBFILE-006"
+   ],
+   "ambiguities": [
+    "Spec không nói rõ 'input' có tính di chuyển chuột (không bấm) hay không: chỉ liệt kê mouse press, key, wheel.",
+    "Hành vi khi có file chưa ghi mà người dùng muốn thoát app: liên hệ với hộp thoại Retry / Quit anyway (REQ-FBFILE-006) chưa nêu rõ về khóa."
+   ]
+  },
+  "related_requirements": [
+   {
+    "id": "REQ-AI01EVAL-WELLLOCK-003",
+    "title": "Refresh khóa 30 giây và quy tắc hết hạn 5 phút",
+    "type": "functional",
+    "module": "WELLLOCK",
+    "description": "Khóa được refresh mỗi 30 giây; khóa không được refresh quá 5 phút được coi là hết hạn (PC treo/mất mạng).",
+    "source_refs": [
+     "§AI01EVAL.14.11-p2"
+    ],
+    "actors": [
+     "Annotator – PC giữ khóa",
+     "Annotator – PC chỉ xem"
+    ],
+    "preconditions": [
+     "Một PC đang giữ khóa well"
+    ],
+    "business_rules": [
+     {
+      "id": "BR-AI01EVAL-WELLLOCK-003-1",
+      "text": "Refresh khóa mỗi 30 giây."
+     },
+     {
+      "id": "BR-AI01EVAL-WELLLOCK-003-2",
+      "text": "Khóa không được refresh trong HƠN 5 phút được coi là hết hạn (expired)."
+     }
+    ],
+    "acceptance_criteria": [
+     {
+      "id": "AC-AI01EVAL-WELLLOCK-003-1",
+      "text": "Khóa đang giữ: trường last-refresh được cập nhật khoảng mỗi 30 giây."
+     },
+     {
+      "id": "AC-AI01EVAL-WELLLOCK-003-2",
+      "text": "Last-refresh cách hiện tại <= 5 phút: khóa vẫn 'held'."
+     },
+     {
+      "id": "AC-AI01EVAL-WELLLOCK-003-3",
+      "text": "Last-refresh cách hiện tại > 5 phút (vd 5 phút 1 giây): khóa 'expired'."
+     },
+     {
+      "id": "AC-AI01EVAL-WELLLOCK-003-4",
+      "text": "PC giữ khóa bị crash/mất mạng: sau > 5 phút PC khác thấy khóa hết hạn và có thể Take over."
+     }
+    ],
+    "related_req_ids": [
+     "REQ-AI01EVAL-WELLLOCK-004",
+     "REQ-AI01EVAL-WELLLOCK-006",
+     "REQ-AI01EVAL-WELLLOCK-007"
+    ],
+    "ambiguities": [
+     "Ngưỡng đúng 5 phút (bằng 5:00) chưa nêu trực tiếp; 'more than 5 min' hàm ý chưa hết hạn.",
+     "Spec không nói PC giữ khóa xử lý ra sao khi refresh thất bại do mất mạng ngắn (xem Q-008)."
+    ]
+   },
+   {
+    "id": "REQ-AI01EVAL-WELLLOCK-009",
+    "title": "Sau khi nhả do idle: click chuột kế tiếp lấy lại khóa",
+    "type": "functional",
+    "module": "WELLLOCK",
+    "description": "Sau khi khóa bị nhả vì idle, lần nhấn chuột tiếp theo lấy lại khóa; nếu file đã đổi trong lúc đó thì well được đọc lại và lần nhấn đó không được sử dụng.",
+    "source_refs": [
+     "§AI01EVAL.14.11-p2"
+    ],
+    "actors": [
+     "Annotator"
+    ],
+    "preconditions": [
+     "Khóa đã nhả sau 10 phút không input"
+    ],
+    "business_rules": [
+     {
+      "id": "BR-AI01EVAL-WELLLOCK-009-1",
+      "text": "Sau khi nhả vì idle, lần mouse press tiếp theo lấy lại khóa."
+     },
+     {
+      "id": "BR-AI01EVAL-WELLLOCK-009-2",
+      "text": "Nếu file đã đổi trong thời gian đó: well được đọc lại và lần nhấn đó KHÔNG được dùng (không thực hiện thao tác)."
+     }
+    ],
+    "acceptance_criteria": [
+     {
+      "id": "AC-AI01EVAL-WELLLOCK-009-1",
+      "text": "Sau idle 10 phút, file không đổi: click chuột kế tiếp lấy lại khóa."
+     },
+     {
+      "id": "AC-AI01EVAL-WELLLOCK-009-2",
+      "text": "Sau idle, file đã bị PC khác đổi: click kế tiếp lấy lại khóa, well được reload, thao tác của click đó không thực hiện."
+     },
+     {
+      "id": "AC-AI01EVAL-WELLLOCK-009-3",
+      "text": "Sau idle, khóa đã bị PC khác giữ: click kế tiếp không lấy được, trang ở view only."
+     }
+    ],
+    "related_req_ids": [
+     "REQ-AI01EVAL-WELLLOCK-002",
+     "REQ-AI01EVAL-WELLLOCK-008"
+    ],
+    "ambiguities": [
+     "Spec không nói nếu khóa đã bị PC khác lấy trong thời gian idle thì click sẽ làm gì; suy ra view only với banner held."
+    ]
+   },
+   {
+    "id": "REQ-AI01EVAL-FBFILE-006",
+    "title": "Xử lý lỗi ghi file: giữ dữ liệu, retry, báo cáo",
+    "type": "functional",
+    "module": "FBFILE",
+    "description": "Khi ghi thất bại (thư mục chỉ đọc, đầy đĩa, mất share mạng): báo `Not saved – AI-01: <system error>`, giữ dữ liệu là đã đổi, thử lại ở thay đổi/flush kế tiếp; cùng một lỗi chỉ báo một lần cho tới khi ghi thành công. File chưa lưu được giữ qua đổi dish, thử lại mỗi 30 giây.",
+    "source_refs": [
+     "§AI01EVAL.14.4-p1"
+    ],
+    "actors": [
+     "Annotator"
+    ],
+    "preconditions": [],
+    "business_rules": [
+     {
+      "id": "BR-AI01EVAL-FBFILE-006-1",
+      "text": "Ghi thất bại: thông báo `Not saved – AI-01: <system error>`; dữ liệu giữ trạng thái đã đổi; thử lại ở thay đổi hoặc flush kế tiếp."
+     },
+     {
+      "id": "BR-AI01EVAL-FBFILE-006-2",
+      "text": "Cùng một lỗi chỉ hiển thị MỘT lần cho đến khi một lần ghi thành công."
+     },
+     {
+      "id": "BR-AI01EVAL-FBFILE-006-3",
+      "text": "[2026-11-25, D-197] File chưa lưu được giữ qua các lần đổi dish; thử lại mỗi 30 giây và khi đổi dish / thoát app (cả từ dish khác)."
+     },
+     {
+      "id": "BR-AI01EVAL-FBFILE-006-4",
+      "text": "Đổi dish khi còn file chưa lưu: hiện `Not saved yet – n file(s) of the previous dish, will retry`."
+     },
+     {
+      "id": "BR-AI01EVAL-FBFILE-006-5",
+      "text": "Đóng app khi còn file chưa lưu: hỏi `n feedback file(s) could not be saved` với hai nút `Retry` / `Quit anyway`."
+     }
+    ],
+    "acceptance_criteria": [
+     {
+      "id": "AC-AI01EVAL-FBFILE-006-1",
+      "text": "Thư mục chỉ đọc: toast `Not saved – AI-01: <system error>`; dữ liệu giữ đã đổi."
+     },
+     {
+      "id": "AC-AI01EVAL-FBFILE-006-2",
+      "text": "Lỗi lặp lại liên tiếp: thông báo chỉ hiện một lần cho đến khi ghi thành công."
+     },
+     {
+      "id": "AC-AI01EVAL-FBFILE-006-3",
+      "text": "Khôi phục quyền ghi: lần thử lại kế tiếp (<= 30 giây hoặc thay đổi/flush) ghi thành công."
+     },
+     {
+      "id": "AC-AI01EVAL-FBFILE-006-4",
+      "text": "Đổi dish khi còn file chưa lưu: hiện `Not saved yet – n file(s) of the previous dish, will retry` với n đúng."
+     },
+     {
+      "id": "AC-AI01EVAL-FBFILE-006-5",
+      "text": "Thoát app khi còn file chưa lưu: hộp thoại `n feedback file(s) could not be saved` có `Retry` và `Quit anyway`."
+     }
+    ],
+    "related_req_ids": [
+     "REQ-AI01EVAL-FBFILE-004",
+     "REQ-AI01EVAL-FBFILE-005",
+     "REQ-AI01EVAL-WELLLOCK-002"
+    ],
+    "ambiguities": [
+     "Spec không nói hành vi cụ thể khi chọn `Retry` mà vẫn thất bại.",
+     "Spec không nói rõ 'the same failure is shown once' tính theo file hay theo dish/lỗi."
+    ]
+   }
+  ],
+  "role_matrix": [
+   {
+    "role": "Annotator – PC giữ khóa well (editor)",
+    "allowed_actions": [
+     "Khóa/mở khóa frame bằng nút Frame review (AI-01/02/05/09)",
+     "Đặt/xóa giá trị annotator trong panel Evaluation (AI-01/02)",
+     "Vẽ, sửa, thêm/xóa đỉnh, đổi label, Delete, paste, Hide/Show, grade, sửa interval/stage, AI-08/AI-10 Save",
+     "Sync AI Data, Undo/Redo",
+     "Upload Annotation Data (gửi thư mục feedback/)",
+     "Điều hướng well/frame/slice/module, timeline, chọn dòng bảng, zoom/pan, copy"
+    ],
+    "denied_actions": [
+     "Ghi file khi khóa đã bị PC khác chiếm (thay đổi chưa ghi bị bỏ)"
+    ]
+   },
+   {
+    "role": "Annotator – PC chỉ xem (view only)",
+    "allowed_actions": [
+     "Điều hướng well/frame/slice/module, timeline",
+     "Chọn dòng trong bảng, zoom/pan, copy",
+     "Retry lấy khóa nếu khóa trống",
+     "Take over khi khóa held hoặc expired (có xác nhận, mặc định No)"
+    ],
+    "denied_actions": [
+     "Vẽ, sửa, thêm/xóa đỉnh, đổi label, Delete, paste, Hide/Show, grade",
+     "Đặt giá trị Evaluation",
+     "Sửa interval/stage, AI-08/AI-10 Save",
+     "Sync AI Data",
+     "Đổi Frame review (khóa/mở khóa frame)",
+     "Undo/Redo"
+    ]
+   }
+  ],
+  "open_questions": []
+ }
+}

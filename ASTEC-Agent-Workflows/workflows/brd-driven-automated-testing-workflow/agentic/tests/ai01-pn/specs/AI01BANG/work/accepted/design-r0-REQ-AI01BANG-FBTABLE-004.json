@@ -1,0 +1,219 @@
+{
+  "req_id": "REQ-AI01BANG-FBTABLE-004",
+  "test_cases": [
+    {
+      "id": "TC-AI01BANG-FBTABLE-004-01",
+      "title": "Ô Label hiển thị ô màu và tên PN bằng màu chữ của nhãn (hàng Manual)",
+      "req_ids": [
+        "REQ-AI01BANG-FBTABLE-004"
+      ],
+      "covers": [
+        "BR-AI01BANG-FBTABLE-004-1",
+        "BR-AI01BANG-FBTABLE-004-2"
+      ],
+      "type": "happy",
+      "priority": "medium",
+      "technique": "Kiểm tra theo đặc tả (spec-based), luồng chính",
+      "preconditions": [
+        "Có region AI-01 trong bảng",
+        "Chọn AI Module = AI-01 PN, well 01 dish TL3 DISH5"
+      ],
+      "test_data": [
+        "Well 01, dish TL3 DISH5, AI-01",
+        "Vẽ 1 region Manual ở frame 46:11, slice 46/101 (Polygon + PN)"
+      ],
+      "steps": [
+        {
+          "action": "Vẽ 1 region Manual bằng Polygon + PN tại frame 46:11, slice 46/101.",
+          "expected": "Bảng có 1 hàng Source = Manual, Label = PN, Time = 46:11, Slice = 46/101."
+        },
+        {
+          "action": "Nhìn ô Label của hàng vừa tạo.",
+          "expected": "Ô Label gồm 1 ô màu (swatch) và chữ 'PN' bên cạnh; chữ 'PN' in đậm và có màu bằng màu nhãn PN. Màu cụ thể của nhãn PN [CẦN XÁC NHẬN] (bảng màu §3.5 không có trong spec)."
+        },
+        {
+          "action": "Nhìn tên hiển thị trong ô Label.",
+          "expected": "Tên hiển thị đúng là 'PN', không hiển thị tên khác của AI-01."
+        }
+      ],
+      "expected_result": "Ô Label của hàng Manual gồm swatch màu và tên 'PN' in đậm, màu chữ = màu nhãn PN [CẦN XÁC NHẬN mã màu PN].",
+      "source_refs": [
+        "§AI01BANG.5.5-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-FBTABLE-004-02",
+      "title": "Mọi hàng AI-01 (Auto và Manual) đều hiển thị swatch và PN cùng màu chữ",
+      "req_ids": [
+        "REQ-AI01BANG-FBTABLE-004"
+      ],
+      "covers": [
+        "AC-AI01BANG-FBTABLE-004-1",
+        "BR-AI01BANG-FBTABLE-004-2",
+        "BR-AI01BANG-FBTABLE-004-1"
+      ],
+      "type": "happy",
+      "priority": "medium",
+      "technique": "Kiểm tra theo đặc tả, phân vùng theo Source (Auto / Manual)",
+      "preconditions": [
+        "Có region AI-01 trong bảng",
+        "Well 01 dish TL3 DISH5 đã 'Sync AI Data' (AI-01, có region Auto)"
+      ],
+      "test_data": [
+        "Bảng AI-01 có 3 hàng: 1 Auto PN 46:11 51/101; 2 Auto PN 46:11 51/101; 3 Manual PN 46:11 46/101"
+      ],
+      "steps": [
+        {
+          "action": "Mở bảng Feedback với AI-01 có 3 hàng như test data.",
+          "expected": "Bảng có đủ 3 hàng, cột Source lần lượt Auto, Auto, Manual."
+        },
+        {
+          "action": "Nhìn ô Label của từng hàng (hàng 1, 2, 3).",
+          "expected": "Cả 3 hàng đều có swatch + chữ 'PN'; chữ PN của cả 3 hàng cùng một màu (màu nhãn PN [CẦN XÁC NHẬN])."
+        }
+      ],
+      "expected_result": "Cả 3 hàng AI-01 (Auto và Manual) đều hiển thị swatch + 'PN' với cùng màu chữ của nhãn PN.",
+      "source_refs": [
+        "§AI01BANG.5.5-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-FBTABLE-004-03",
+      "title": "Swatch đo đúng 11 px ở 100% zoom",
+      "req_ids": [
+        "REQ-AI01BANG-FBTABLE-004"
+      ],
+      "covers": [
+        "BR-AI01BANG-FBTABLE-004-3"
+      ],
+      "type": "boundary",
+      "priority": "low",
+      "technique": "BVA (giá trị danh định 11 px, kiểm đúng giá trị; spec không nêu khoảng min/max)",
+      "preconditions": [
+        "Có region AI-01 trong bảng",
+        "Màn hình hiển thị 100% (không phóng to / thu nhỏ giao diện)"
+      ],
+      "test_data": [
+        "Bảng AI-01 có 1 hàng Manual PN 46:11 46/101",
+        "Công cụ đo pixel (ví dụ ảnh chụp màn hình 100%)"
+      ],
+      "steps": [
+        {
+          "action": "Chụp ảnh màn hình vùng ô Label của hàng PN ở 100%.",
+          "expected": "Ảnh có ô màu (swatch) hiển thị."
+        },
+        {
+          "action": "Đo chiều rộng và chiều cao của swatch.",
+          "expected": "Swatch rộng 11 px và cao 11 px (hình vuông)."
+        },
+        {
+          "action": "Nhìn góc của swatch.",
+          "expected": "Swatch là ô vuông bo góc (rounded square), không phải hình tròn hay ô vuông góc cạnh."
+        }
+      ],
+      "expected_result": "Swatch trong ô Label là ô vuông bo góc, kích thước 11 px × 11 px ở 100% zoom.",
+      "source_refs": [
+        "§AI01BANG.5.5-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-FBTABLE-004-04",
+      "title": "Hàng AI-01 không hiển thị tên nhãn của module khác",
+      "req_ids": [
+        "REQ-AI01BANG-FBTABLE-004"
+      ],
+      "covers": [
+        "BR-AI01BANG-FBTABLE-004-2"
+      ],
+      "type": "negative",
+      "priority": "low",
+      "technique": "Error guessing (tên nhãn của module khác không được xuất hiện ở AI-01)",
+      "preconditions": [
+        "Có region AI-01 trong bảng"
+      ],
+      "test_data": [
+        "Bảng AI-01 có 1 hàng Manual PN 46:11 46/101",
+        "Tên nhãn không được xuất hiện: 'microPN', 'Cell'"
+      ],
+      "steps": [
+        {
+          "action": "Chọn AI Module = AI-01 PN và nhìn ô Label của hàng PN.",
+          "expected": "Chữ trong ô Label là 'PN'."
+        },
+        {
+          "action": "Quét toàn bộ bảng Feedback và vùng Annotate.",
+          "expected": "Không có 'microPN' hoặc 'Cell' xuất hiện trong cột Label của AI-01."
+        }
+      ],
+      "expected_result": "Cột Label của AI-01 chỉ có 'PN'; không xuất hiện 'microPN' hay 'Cell'.",
+      "source_refs": [
+        "§AI01BANG.5.5-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-FBTABLE-004-05",
+      "title": "Annotator chọn hàng PN thì ô Label không đổi",
+      "req_ids": [
+        "REQ-AI01BANG-FBTABLE-004"
+      ],
+      "covers": [
+        "BR-AI01BANG-FBTABLE-004-1"
+      ],
+      "type": "authorization",
+      "priority": "medium",
+      "technique": "Phân quyền: vai trò được phép (Người dùng annotator) thực hiện thao tác cho phép",
+      "preconditions": [
+        "Có region AI-01 trong bảng",
+        "Người dùng đăng nhập với vai trò Người dùng (annotator)"
+      ],
+      "test_data": [
+        "Bảng AI-01 có 2 hàng: 1 Auto PN 46:11 51/101; 2 Manual PN 46:11 46/101"
+      ],
+      "steps": [
+        {
+          "action": "Click hàng 2 trong bảng (thao tác được phép của annotator).",
+          "expected": "Hàng 2 được chọn và frame / slice nhảy tới 46:11 46/101 (theo đặc tả click hàng)."
+        },
+        {
+          "action": "Nhìn ô Label của hàng 2 sau khi chọn.",
+          "expected": "Ô Label vẫn có swatch + chữ 'PN' cùng màu nhãn PN như trước khi chọn; không đổi."
+        }
+      ],
+      "expected_result": "Sau khi annotator click chọn hàng PN, ô Label giữ nguyên swatch + 'PN' với màu chữ của nhãn PN.",
+      "source_refs": [
+        "§AI01BANG.5.5-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-FBTABLE-004-06",
+      "title": "Nhãn PN chưa có màu trong bảng màu",
+      "req_ids": [
+        "REQ-AI01BANG-FBTABLE-004"
+      ],
+      "covers": [
+        "BR-AI01BANG-FBTABLE-004-1"
+      ],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "Error guessing (trạng thái dữ liệu không đầy đủ: nhãn chưa có màu)",
+      "preconditions": [
+        "Có region AI-01 trong bảng",
+        "Bảng màu §3.5 chưa có mục màu cho nhãn PN (theo spec hiện tại)"
+      ],
+      "test_data": [
+        "Bảng AI-01 có 1 hàng Manual PN 46:11 46/101"
+      ],
+      "steps": [
+        {
+          "action": "Mở AI-01 có 1 hàng PN, nhìn ô Label.",
+          "expected": "[CẦN XÁC NHẬN] Hành vi hiển thị swatch và chữ 'PN' khi nhãn PN chưa có màu trong bảng màu (Q-AI01BANG-003)."
+        }
+      ],
+      "expected_result": "[CẦN XÁC NHẬN] Cách hiển thị ô Label khi nhãn PN chưa có màu trong bảng màu §3.5 (Q-AI01BANG-003).",
+      "source_refs": [
+        "§AI01BANG.5.5-p1"
+      ]
+    }
+  ],
+  "not_applicable": []
+}

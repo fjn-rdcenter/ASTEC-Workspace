@@ -1,0 +1,3667 @@
+{
+ "task_id": "review-r0-REVIEW",
+ "agent": "testgen:test-reviewer",
+ "run_dir": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01EVAL",
+ "output": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01EVAL\\work\\out\\review-r0-REVIEW.json",
+ "schema": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\schemas\\review_result.json",
+ "read": [
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01EVAL\\context\\shared.md",
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01EVAL\\spec_tagged.md"
+ ],
+ "spec_id": "AI01EVAL",
+ "context_hash": "7b478112625162f77cb53cecc22039430711d0858131afa94727456533150ed1",
+ "extra_hash": "",
+ "data": {
+  "module": "REVIEW",
+  "requirements": [
+   {
+    "id": "REQ-AI01EVAL-REVIEW-001",
+    "title": "Hàng Frame review với một nút toggle khóa/mở frame hiện tại",
+    "type": "functional",
+    "module": "REVIEW",
+    "description": "Hàng `Frame review` gồm tiêu đề và một nút toggle `Open`/`Locked`. Bấm nút đổi trạng thái khóa của frame hiện tại (mọi slice) của well + module hiện tại. Frame đã được annotator review được khóa; khóa này là cơ chế duy nhất để bảo vệ frame khỏi Sync AI Data.",
+    "source_refs": [
+     "§AI01EVAL.0-p1"
+    ],
+    "actors": [
+     "Annotator"
+    ],
+    "preconditions": [
+     "Module hiện tại là AI-01, AI-02, AI-05 hoặc AI-09",
+     "Đã chọn một well và module",
+     "Có frame đang hiển thị (để nút được bật)"
+    ],
+    "business_rules": [
+     {
+      "id": "BR-AI01EVAL-REVIEW-001-1",
+      "text": "Hàng có tiêu đề `Frame review` và đúng MỘT nút toggle (`UiToggleButton`) kích thước 124 x 28 px, chữ 15 px, màu `#546E7A`."
+     },
+     {
+      "id": "BR-AI01EVAL-REVIEW-001-2",
+      "text": "Frame chưa khóa: nút hiển thị `Open` kèm icon khóa mở."
+     },
+     {
+      "id": "BR-AI01EVAL-REVIEW-001-3",
+      "text": "Frame đã khóa: nút hiển thị `Locked` kèm icon khóa đóng, ở dạng pressed (§3.4)."
+     },
+     {
+      "id": "BR-AI01EVAL-REVIEW-001-4",
+      "text": "Bấm nút đổi khóa của frame hiện tại, áp dụng cho tất cả slice của frame, theo phạm vi well + module hiện tại."
+     },
+     {
+      "id": "BR-AI01EVAL-REVIEW-001-5",
+      "text": "Nút bị disabled khi chưa có frame nào được hiển thị."
+     },
+     {
+      "id": "BR-AI01EVAL-REVIEW-001-6",
+      "text": "Tooltip khi `Open`: `Open: Sync AI Data may replace the AI regions of this frame. Click to lock.`"
+     },
+     {
+      "id": "BR-AI01EVAL-REVIEW-001-7",
+      "text": "Tooltip khi `Locked`: `Locked: Sync AI Data does not change this frame. Click to unlock.`"
+     },
+     {
+      "id": "BR-AI01EVAL-REVIEW-001-8",
+      "text": "Hàng Frame review thay cho hàng Feedback Correct/Incorrect cũ; Correct/Incorrect không còn trên UI."
+     }
+    ],
+    "acceptance_criteria": [
+     {
+      "id": "AC-AI01EVAL-REVIEW-001-1",
+      "text": "Frame đang Open: bấm nút thì nút chuyển sang `Locked` + khóa đóng, frame hiện tại (mọi slice) được khóa."
+     },
+     {
+      "id": "AC-AI01EVAL-REVIEW-001-2",
+      "text": "Frame đang Locked: bấm nút thì nút chuyển về `Open` + khóa mở, frame được mở khóa."
+     },
+     {
+      "id": "AC-AI01EVAL-REVIEW-001-3",
+      "text": "Khi chưa có frame hiển thị, nút disabled và không bấm được."
+     },
+     {
+      "id": "AC-AI01EVAL-REVIEW-001-4",
+      "text": "Khóa frame A không làm đổi trạng thái khóa của frame khác, well khác hoặc module khác."
+     },
+     {
+      "id": "AC-AI01EVAL-REVIEW-001-5",
+      "text": "Tooltip đúng nguyên văn theo từng trạng thái Open / Locked."
+     },
+     {
+      "id": "AC-AI01EVAL-REVIEW-001-6",
+      "text": "Không còn nút Correct / Incorrect trên giao diện."
+     }
+    ],
+    "related_req_ids": [
+     "REQ-AI01EVAL-REVIEW-002",
+     "REQ-AI01EVAL-REVIEW-003",
+     "REQ-AI01EVAL-REVIEW-004",
+     "REQ-AI01EVAL-WELLLOCK-004"
+    ],
+    "ambiguities": [
+     "Spec nói 'a locked frame counts as correct' nhưng không nói điều này ảnh hưởng đến dữ liệu/thống kê/hiển thị nào (xem Q-003).",
+     "Đoạn mô tả mục 3.3 không có ID riêng; căn cứ gần nhất là phần phạm vi §AI01EVAL.0-p1 (xem Q-001)."
+    ]
+   },
+   {
+    "id": "REQ-AI01EVAL-REVIEW-002",
+    "title": "Khóa/mở khóa frame là một bước undo",
+    "type": "functional",
+    "module": "REVIEW",
+    "description": "Mỗi lần bấm nút Frame review tạo một bước undo trên stack, tên bước phân biệt khóa và mở khóa.",
+    "source_refs": [
+     "§AI01EVAL.0-p1"
+    ],
+    "actors": [
+     "Annotator"
+    ],
+    "preconditions": [
+     "Có frame đang hiển thị"
+    ],
+    "business_rules": [
+     {
+      "id": "BR-AI01EVAL-REVIEW-002-1",
+      "text": "Khóa frame tạo bước undo tên `Lock frame`; mở khóa tạo bước undo tên `Unlock frame`."
+     },
+     {
+      "id": "BR-AI01EVAL-REVIEW-002-2",
+      "text": "Undo đưa frame về trạng thái khóa trước đó."
+     }
+    ],
+    "acceptance_criteria": [
+     {
+      "id": "AC-AI01EVAL-REVIEW-002-1",
+      "text": "Sau khi khóa frame rồi Undo, frame trở về `Open`; Redo khóa lại."
+     },
+     {
+      "id": "AC-AI01EVAL-REVIEW-002-2",
+      "text": "Sau khi mở khóa frame rồi Undo, frame trở về `Locked`."
+     }
+    ],
+    "related_req_ids": [
+     "REQ-AI01EVAL-REVIEW-001"
+    ],
+    "ambiguities": [
+     "Spec không nói có toast kèm bước undo này hay không (chỉ nêu tên bước)."
+    ]
+   },
+   {
+    "id": "REQ-AI01EVAL-REVIEW-003",
+    "title": "Ngữ nghĩa khóa frame: chỉ nút mới khóa, Sync AI Data không đổi frame đã khóa",
+    "type": "functional",
+    "module": "REVIEW",
+    "description": "Kết quả AI về theo từng phần và có thể khác nhau giữa các lần chạy. Frame đã khóa không bị Sync AI Data thay đổi. Chỉ nút Frame review mới khóa/mở khóa; mọi thao tác chỉnh sửa khác không tự khóa. Trên frame Open có kết quả AI thay đổi, Sync thay region `Auto` và giữ region `Manual`.",
+    "source_refs": [
+     "§AI01EVAL.0-p1"
+    ],
+    "actors": [
+     "Annotator"
+    ],
+    "preconditions": [
+     "Module AI-01, AI-02, AI-05 hoặc AI-09"
+    ],
+    "business_rules": [
+     {
+      "id": "BR-AI01EVAL-REVIEW-003-1",
+      "text": "`Sync AI Data` không bao giờ thay đổi frame đang `Locked`."
+     },
+     {
+      "id": "BR-AI01EVAL-REVIEW-003-2",
+      "text": "Chỉ nút Frame review khóa/mở khóa frame (không còn auto-lock)."
+     },
+     {
+      "id": "BR-AI01EVAL-REVIEW-003-3",
+      "text": "Các thao tác sau KHÔNG khóa frame: thêm / sửa (đỉnh, di chuyển, Move to) / xóa region; AI-09 đặt grade, Move to, xóa group; mở / xem / chọn frame; Hide; `Sync AI Data`."
+     },
+     {
+      "id": "BR-AI01EVAL-REVIEW-003-4",
+      "text": "Trên frame Open có kết quả AI đã đổi, Sync thay các region `Auto` và giữ các region `Manual`."
+     },
+     {
+      "id": "BR-AI01EVAL-REVIEW-003-5",
+      "text": "Region `Auto` đã bị sửa sẽ lấy lại bản copy AI sau Sync trên frame Open; region đã bị xóa có thể quay lại."
+     },
+     {
+      "id": "BR-AI01EVAL-REVIEW-003-6",
+      "text": "Hộp xác nhận của Sync cảnh báo về các frame Open sẽ bị ảnh hưởng như trên."
+     }
+    ],
+    "acceptance_criteria": [
+     {
+      "id": "AC-AI01EVAL-REVIEW-003-1",
+      "text": "Frame Locked: sau Sync AI Data, mọi region (Auto và Manual) của frame giữ nguyên."
+     },
+     {
+      "id": "AC-AI01EVAL-REVIEW-003-2",
+      "text": "Frame Open, kết quả AI đổi: sau Sync, region Auto được thay bằng kết quả AI mới, region Manual còn nguyên."
+     },
+     {
+      "id": "AC-AI01EVAL-REVIEW-003-3",
+      "text": "Thêm/sửa/xóa region, đặt grade AI-09, Hide, xem/chọn frame không làm nút chuyển sang Locked."
+     },
+     {
+      "id": "AC-AI01EVAL-REVIEW-003-4",
+      "text": "Frame Open có region Auto đã sửa: sau Sync, region trở lại bản AI."
+     },
+     {
+      "id": "AC-AI01EVAL-REVIEW-003-5",
+      "text": "Hộp xác nhận Sync xuất hiện và có cảnh báo về frame Open bị ảnh hưởng."
+     }
+    ],
+    "related_req_ids": [
+     "REQ-AI01EVAL-REVIEW-001",
+     "REQ-AI01EVAL-REVIEW-005"
+    ],
+    "ambiguities": [
+     "Spec không nêu nguyên văn nội dung cảnh báo trong hộp xác nhận của Sync AI Data (xem Q-004).",
+     "Chi tiết Sync AI Data nằm ở §3.2 không có trong file spec này."
+    ]
+   },
+   {
+    "id": "REQ-AI01EVAL-REVIEW-004",
+    "title": "Hàng Frame review chỉ hiện trên AI-01, AI-02, AI-05, AI-09",
+    "type": "constraint",
+    "module": "REVIEW",
+    "description": "Hàng Frame review và dòng phân cách chỉ hiện trên AI-01, AI-02, AI-05, AI-09. Trên AI-03, AI-04, AI-06, AI-07 thì ẩn.",
+    "source_refs": [
+     "§AI01EVAL.0-p1"
+    ],
+    "actors": [
+     "Annotator"
+    ],
+    "preconditions": [],
+    "business_rules": [
+     {
+      "id": "BR-AI01EVAL-REVIEW-004-1",
+      "text": "Hiện hàng Frame review + dòng phân cách trên AI-01, AI-02, AI-05, AI-09."
+     },
+     {
+      "id": "BR-AI01EVAL-REVIEW-004-2",
+      "text": "Ẩn hàng và dòng phân cách trên AI-03, AI-04, AI-06, AI-07 (interval và stage mark không theo frame; AI-06 không có kết quả AI để sync)."
+     }
+    ],
+    "acceptance_criteria": [
+     {
+      "id": "AC-AI01EVAL-REVIEW-004-1",
+      "text": "Chọn lần lượt AI-01/02/05/09: hàng Frame review hiển thị."
+     },
+     {
+      "id": "AC-AI01EVAL-REVIEW-004-2",
+      "text": "Chọn lần lượt AI-03/04/06/07: hàng Frame review và dòng phân cách không hiển thị."
+     }
+    ],
+    "related_req_ids": [
+     "REQ-AI01EVAL-REVIEW-001"
+    ],
+    "ambiguities": [
+     "Spec không nói về AI-08 và AI-10 (có trong §14.11) nhưng không nêu hàng Frame review hiển thị hay ẩn ở đó; theo 'only' thì ẩn, cần xác nhận (xem Q-010)."
+    ]
+   },
+   {
+    "id": "REQ-AI01EVAL-REVIEW-005",
+    "title": "Lưu trạng thái khóa frame vào file NN-aiXX-lock.json",
+    "type": "functional",
+    "module": "REVIEW",
+    "description": "Trạng thái khóa frame lưu trong file app-only riêng, tách khỏi file fb, mỗi dish + well + module một file, chỉ cho AI-01/02/05/09. Ghi bằng autosave khi khóa thay đổi.",
+    "source_refs": [
+     "§AI01EVAL.0-p1",
+     "§AI01EVAL.14.4-p1"
+    ],
+    "actors": [
+     "Annotator"
+    ],
+    "preconditions": [
+     "Có thư mục annotation của dish",
+     "Người dùng đã đổi khóa frame trong session"
+    ],
+    "business_rules": [
+     {
+      "id": "BR-AI01EVAL-REVIEW-005-1",
+      "text": "Đường dẫn: `<DishInfo::mAnnotationFolder>/feedback/NN-aiXX-lock.json`, một file cho mỗi dish + well + module."
+     },
+     {
+      "id": "BR-AI01EVAL-REVIEW-005-2",
+      "text": "Chỉ áp dụng cho AI-01, AI-02, AI-05, AI-09."
+     },
+     {
+      "id": "BR-AI01EVAL-REVIEW-005-3",
+      "text": "Nội dung: `{ \"aiModuleType\": \"AI_01\", \"updatedAt\": \"yyyyMMddHHmmss\", \"locked_frames\": [\"<time folder>\", ...] }`."
+     },
+     {
+      "id": "BR-AI01EVAL-REVIEW-005-4",
+      "text": "Frame xác định bằng tên time folder (TL3: 7 chữ số, TL4: 14 chữ số), sắp xếp tăng dần."
+     },
+     {
+      "id": "BR-AI01EVAL-REVIEW-005-5",
+      "text": "Ghi bởi autosave (cùng độ trễ, cùng quy tắc `.bak` và file tạm §14.7); nội dung không đổi thì không ghi lại."
+     },
+     {
+      "id": "BR-AI01EVAL-REVIEW-005-6",
+      "text": "Khi mọi khóa bị gỡ: file được ghi với danh sách rỗng, KHÔNG bị xóa."
+     },
+     {
+      "id": "BR-AI01EVAL-REVIEW-005-7",
+      "text": "Chưa người dùng đổi khóa thì chưa ghi gì."
+     },
+     {
+      "id": "BR-AI01EVAL-REVIEW-005-8",
+      "text": "File khóa tách khỏi file fb; định dạng file fb không đổi; không thông báo cho đội AI."
+     }
+    ],
+    "acceptance_criteria": [
+     {
+      "id": "AC-AI01EVAL-REVIEW-005-1",
+      "text": "Khóa 1 frame: sau autosave tồn tại file lock với `locked_frames` chứa time folder của frame đó, `aiModuleType` đúng module."
+     },
+     {
+      "id": "AC-AI01EVAL-REVIEW-005-2",
+      "text": "Khóa nhiều frame: `locked_frames` sắp xếp tăng dần."
+     },
+     {
+      "id": "AC-AI01EVAL-REVIEW-005-3",
+      "text": "Gỡ khóa frame cuối cùng: file tồn tại với `locked_frames: []`."
+     },
+     {
+      "id": "AC-AI01EVAL-REVIEW-005-4",
+      "text": "Khóa rồi hoàn tác về đúng nội dung cũ: không ghi lại file khi nội dung không đổi."
+     },
+     {
+      "id": "AC-AI01EVAL-REVIEW-005-5",
+      "text": "Mở well mà chưa đổi khóa: không có file lock mới được tạo."
+     },
+     {
+      "id": "AC-AI01EVAL-REVIEW-005-6",
+      "text": "Không có file lock cho AI-03/04/06/07."
+     }
+    ],
+    "related_req_ids": [
+     "REQ-AI01EVAL-REVIEW-001",
+     "REQ-AI01EVAL-REVIEW-006",
+     "REQ-AI01EVAL-FBFILE-004"
+    ],
+    "ambiguities": [
+     "'Cùng độ trễ' tham chiếu §14.2 (không có trong file spec này); giá trị độ trễ không nêu ở đây.",
+     "Mục 14.10 không có ID riêng; căn cứ gần nhất là §AI01EVAL.14.4-p1 (xem Q-001)."
+    ]
+   },
+   {
+    "id": "REQ-AI01EVAL-REVIEW-006",
+    "title": "Đọc file khóa frame khi mở well và xử lý file lỗi",
+    "type": "functional",
+    "module": "REVIEW",
+    "description": "Khi mở well, file lock được đọc trước file fb; khóa của session thắng; folder không thuộc well bị bỏ qua; không có file thì không frame nào bị khóa; file không đọc được thì báo toast và không ghi đè.",
+    "source_refs": [
+     "§AI01EVAL.14.4-p1"
+    ],
+    "actors": [
+     "Annotator"
+    ],
+    "preconditions": [
+     "Mở dish + well có/không có file lock"
+    ],
+    "business_rules": [
+     {
+      "id": "BR-AI01EVAL-REVIEW-006-1",
+      "text": "File lock được đọc khi well được mở, TRƯỚC file fb."
+     },
+     {
+      "id": "BR-AI01EVAL-REVIEW-006-2",
+      "text": "Khóa trong session thắng khóa đọc từ file."
+     },
+     {
+      "id": "BR-AI01EVAL-REVIEW-006-3",
+      "text": "Time folder không thuộc well bị bỏ qua (`qWarning`)."
+     },
+     {
+      "id": "BR-AI01EVAL-REVIEW-006-4",
+      "text": "Không có file lock thì không frame nào bị khóa (không còn quy tắc 'frame có region Manual coi như khóa')."
+     },
+     {
+      "id": "BR-AI01EVAL-REVIEW-006-5",
+      "text": "File lock không đọc được: toast `Frame lock file not loaded – AI-01: <reason>` hiện một lần, không frame nào bị khóa, file không bị ghi đè trong session."
+     }
+    ],
+    "acceptance_criteria": [
+     {
+      "id": "AC-AI01EVAL-REVIEW-006-1",
+      "text": "Mở well có file lock hợp lệ: các frame trong `locked_frames` hiển thị `Locked`."
+     },
+     {
+      "id": "AC-AI01EVAL-REVIEW-006-2",
+      "text": "Mở well không có file lock, kể cả có region Manual trong file fb: không frame nào Locked."
+     },
+     {
+      "id": "AC-AI01EVAL-REVIEW-006-3",
+      "text": "File lock hỏng: toast đúng văn bản xuất hiện đúng một lần, mọi frame `Open`."
+     },
+     {
+      "id": "AC-AI01EVAL-REVIEW-006-4",
+      "text": "Sau khi file lock hỏng bị bỏ qua, thay đổi khóa trong session không ghi đè file lỗi."
+     },
+     {
+      "id": "AC-AI01EVAL-REVIEW-006-5",
+      "text": "File lock có time folder không thuộc well: các folder đó bị bỏ qua, các folder hợp lệ vẫn được áp dụng."
+     }
+    ],
+    "related_req_ids": [
+     "REQ-AI01EVAL-REVIEW-005",
+     "REQ-AI01EVAL-FBFILE-007"
+    ],
+    "ambiguities": [
+     "Toast lỗi dùng `AI-01` trong ví dụ; spec chưa nói rõ phần này thay đổi theo module (giả định thay theo module hiện tại).",
+     "Spec không nêu 'reason' cụ thể của các lỗi đọc file lock."
+    ]
+   }
+  ],
+  "designs": [
+   {
+    "req_id": "REQ-AI01EVAL-REVIEW-001",
+    "test_cases": [
+     {
+      "id": "TC-AI01EVAL-REVIEW-001-01",
+      "title": "Bấm nút khi frame đang Open: khóa frame",
+      "req_ids": [
+       "REQ-AI01EVAL-REVIEW-001"
+      ],
+      "covers": [
+       "AC-AI01EVAL-REVIEW-001-1",
+       "BR-AI01EVAL-REVIEW-001-3",
+       "BR-AI01EVAL-REVIEW-001-4"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "State transition (Open -> Locked)",
+      "preconditions": [
+       "Module AI-01 đang chọn, đã chọn well 01",
+       "Frame 10:00 đang hiển thị ở trạng thái Open (chưa khóa)",
+       "PC này đang giữ khóa well 01 (chế độ chỉnh sửa)"
+      ],
+      "test_data": [
+       "Dish TL3 DISH5, well 01, module AI-01",
+       "Frame 10:00, slice view bật, đang ở slice 30"
+      ],
+      "steps": [
+       {
+        "action": "Bấm nút 'Open' trên hàng Frame review.",
+        "expected": "Nút chuyển sang 'Locked' kèm icon khóa đóng, ở dạng pressed."
+       }
+      ],
+      "expected_result": "Nút chuyển từ 'Open' sang 'Locked' kèm icon khóa đóng, dạng pressed; frame 10:00 được khóa.",
+      "source_refs": [
+       "§AI01EVAL.0-p1"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-REVIEW-001-02",
+      "title": "Bấm nút khi frame đang Locked: mở khóa frame",
+      "req_ids": [
+       "REQ-AI01EVAL-REVIEW-001"
+      ],
+      "covers": [
+       "AC-AI01EVAL-REVIEW-001-2",
+       "BR-AI01EVAL-REVIEW-001-4"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "State transition (Locked -> Open)",
+      "preconditions": [
+       "Module AI-01 đang chọn, đã chọn well 01, PC này đang giữ khóa well 01",
+       "Frame 10:00 đang ở trạng thái Locked"
+      ],
+      "test_data": [
+       "Dish TL3 DISH5, well 01, module AI-01, frame 10:00"
+      ],
+      "steps": [
+       {
+        "action": "Bấm nút 'Locked' trên hàng Frame review.",
+        "expected": "Nút chuyển về 'Open' kèm icon khóa mở, không còn ở dạng pressed."
+       }
+      ],
+      "expected_result": "Nút chuyển từ 'Locked' về 'Open' kèm icon khóa mở; frame 10:00 được mở khóa.",
+      "source_refs": [
+       "§AI01EVAL.0-p1"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-REVIEW-001-03",
+      "title": "Hàng Frame review đúng cấu trúc và kích thước nút",
+      "req_ids": [
+       "REQ-AI01EVAL-REVIEW-001"
+      ],
+      "covers": [
+       "BR-AI01EVAL-REVIEW-001-1"
+      ],
+      "type": "happy",
+      "priority": "low",
+      "technique": "Kiểm tra giao diện theo thiết kế",
+      "preconditions": [
+       "Module AI-01 đang chọn, đã chọn well 01 có frame đang hiển thị"
+      ],
+      "test_data": [
+       "Dish TL3 DISH5, well 01, module AI-01"
+      ],
+      "steps": [
+       {
+        "action": "Quan sát hàng Frame review trong panel phải, tab Feedback > AI Annotation.",
+        "expected": "Hàng có tiêu đề 'Frame review' và đúng MỘT nút toggle."
+       },
+       {
+        "action": "Đo kích thước nút bằng công cụ inspect hoặc đối chiếu thiết kế.",
+        "expected": "Nút 124 x 28 px, chữ 15 px, màu #546E7A."
+       }
+      ],
+      "expected_result": "Hàng có tiêu đề 'Frame review' và đúng một nút toggle kích thước 124 x 28 px, chữ 15 px, màu #546E7A.",
+      "source_refs": [
+       "§AI01EVAL.0-p1"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-REVIEW-001-04",
+      "title": "Frame chưa khóa hiển thị nút Open kèm icon khóa mở",
+      "req_ids": [
+       "REQ-AI01EVAL-REVIEW-001"
+      ],
+      "covers": [
+       "BR-AI01EVAL-REVIEW-001-2"
+      ],
+      "type": "happy",
+      "priority": "medium",
+      "technique": "Kiểm tra trạng thái hiển thị ban đầu",
+      "preconditions": [
+       "Module AI-01 đang chọn, đã chọn well 01",
+       "Frame 10:00 chưa được khóa"
+      ],
+      "test_data": [
+       "Dish TL3 DISH5, well 01, module AI-01, frame 10:00"
+      ],
+      "steps": [
+       {
+        "action": "Chọn frame 10:00 chưa khóa rồi quan sát nút Frame review.",
+        "expected": "Nút hiển thị chữ 'Open' kèm icon khóa mở, không ở dạng pressed."
+       }
+      ],
+      "expected_result": "Nút hiển thị 'Open' kèm icon khóa mở, không ở dạng pressed.",
+      "source_refs": [
+       "§AI01EVAL.0-p1"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-REVIEW-001-05",
+      "title": "Khóa frame áp dụng cho mọi slice của frame",
+      "req_ids": [
+       "REQ-AI01EVAL-REVIEW-001"
+      ],
+      "covers": [
+       "AC-AI01EVAL-REVIEW-001-1",
+       "BR-AI01EVAL-REVIEW-001-4"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "State transition theo phạm vi slice",
+      "preconditions": [
+       "Module AI-01, well 01, slice view bật",
+       "Frame 10:00 có ít nhất 2 slice và đang Open",
+       "Đang ở slice 30"
+      ],
+      "test_data": [
+       "Frame 10:00, slice 30 và slice 31"
+      ],
+      "steps": [
+       {
+        "action": "Bấm nút 'Open' khi đang ở slice 30.",
+        "expected": "Nút chuyển sang 'Locked' kèm icon khóa đóng, ở dạng pressed."
+       },
+       {
+        "action": "Kéo thanh slice dọc sang slice 31 của cùng frame 10:00.",
+        "expected": "Nút vẫn hiển thị 'Locked' kèm icon khóa đóng, pressed: frame 10:00 đã khóa cho mọi slice."
+       }
+      ],
+      "expected_result": "Sau khi khóa ở slice 30, slice 31 của cùng frame 10:00 cũng hiển thị 'Locked'.",
+      "source_refs": [
+       "§AI01EVAL.0-p1"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-REVIEW-001-06",
+      "title": "Khóa frame A không đổi trạng thái frame khác cùng well và module",
+      "req_ids": [
+       "REQ-AI01EVAL-REVIEW-001"
+      ],
+      "covers": [
+       "AC-AI01EVAL-REVIEW-001-4",
+       "BR-AI01EVAL-REVIEW-001-4"
+      ],
+      "type": "happy",
+      "priority": "medium",
+      "technique": "Kiểm tra phạm vi tác động (frame)",
+      "preconditions": [
+       "Module AI-01, well 01",
+       "Frame 10:00 và frame 12:00 đều đang Open"
+      ],
+      "test_data": [
+       "Well 01, frame 10:00 (khóa), frame 12:00 (không khóa)"
+      ],
+      "steps": [
+       {
+        "action": "Ở frame 10:00, bấm nút 'Open' để khóa.",
+        "expected": "Frame 10:00 chuyển sang 'Locked'."
+       },
+       {
+        "action": "Chọn frame 12:00 bằng thanh frame ngang.",
+        "expected": "Frame 12:00 hiển thị nút 'Open' kèm icon khóa mở."
+       }
+      ],
+      "expected_result": "Frame 12:00 vẫn 'Open'; khóa frame 10:00 không lan sang frame khác.",
+      "source_refs": [
+       "§AI01EVAL.0-p1"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-REVIEW-001-07",
+      "title": "Khóa frame của well 01 không đổi trạng thái frame cùng số ở well 02",
+      "req_ids": [
+       "REQ-AI01EVAL-REVIEW-001"
+      ],
+      "covers": [
+       "AC-AI01EVAL-REVIEW-001-4",
+       "BR-AI01EVAL-REVIEW-001-4"
+      ],
+      "type": "happy",
+      "priority": "medium",
+      "technique": "Kiểm tra phạm vi tác động (well)",
+      "preconditions": [
+       "Cùng dish TL3 DISH5, module AI-01",
+       "Frame 10:00 của well 01 và frame 10:00 của well 02 đều đang Open"
+      ],
+      "test_data": [
+       "Well 01 frame 10:00 (khóa), well 02 frame 10:00 (không khóa)"
+      ],
+      "steps": [
+       {
+        "action": "Ở well 01, frame 10:00, bấm nút 'Open' để khóa.",
+        "expected": "Nút chuyển sang 'Locked'."
+       },
+       {
+        "action": "Chọn well 02 từ lưới well, giữ module AI-01, chọn frame 10:00.",
+        "expected": "Frame 10:00 của well 02 hiển thị nút 'Open' kèm icon khóa mở."
+       }
+      ],
+      "expected_result": "Frame 10:00 của well 02 vẫn 'Open'; khóa không lan sang well khác.",
+      "source_refs": [
+       "§AI01EVAL.0-p1"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-REVIEW-001-08",
+      "title": "Khóa frame ở AI-01 không đổi trạng thái ở AI-02 cùng well",
+      "req_ids": [
+       "REQ-AI01EVAL-REVIEW-001"
+      ],
+      "covers": [
+       "AC-AI01EVAL-REVIEW-001-4",
+       "BR-AI01EVAL-REVIEW-001-4"
+      ],
+      "type": "happy",
+      "priority": "medium",
+      "technique": "Kiểm tra phạm vi tác động (module)",
+      "preconditions": [
+       "Well 01 đã chọn, frame 10:00 có ở cả AI-01 và AI-02",
+       "Frame 10:00 của AI-01 đang Open"
+      ],
+      "test_data": [
+       "Dish TL3 DISH5, well 01, frame 10:00, module AI-01 và AI-02"
+      ],
+      "steps": [
+       {
+        "action": "Ở module AI-01, frame 10:00, bấm nút 'Open' để khóa.",
+        "expected": "Nút chuyển sang 'Locked'."
+       },
+       {
+        "action": "Chọn module AI-02 cho cùng well 01, frame 10:00.",
+        "expected": "Nút Frame review ở AI-02 hiển thị 'Open' kèm icon khóa mở."
+       }
+      ],
+      "expected_result": "Nút ở AI-02 vẫn 'Open'; khóa không lan sang module khác.",
+      "source_refs": [
+       "§AI01EVAL.0-p1"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-REVIEW-001-09",
+      "title": "Nút enabled khi có đúng 1 frame hiển thị, disabled khi 0 frame",
+      "req_ids": [
+       "REQ-AI01EVAL-REVIEW-001"
+      ],
+      "covers": [
+       "AC-AI01EVAL-REVIEW-001-3",
+       "BR-AI01EVAL-REVIEW-001-5"
+      ],
+      "type": "boundary",
+      "priority": "medium",
+      "technique": "BVA: số frame hiển thị 0 (min-1), 1 (min)",
+      "preconditions": [
+       "Module AI-01 đang chọn"
+      ],
+      "test_data": [
+       "Well 03: 0 frame hiển thị (min-1)",
+       "Well 01: đúng 1 frame hiển thị, frame 10:00 (min)"
+      ],
+      "steps": [
+       {
+        "action": "Chọn well 03 khi không có frame nào hiển thị, quan sát nút Frame review.",
+        "expected": "Nút disabled, không bấm được."
+       },
+       {
+        "action": "Chọn well 01 có đúng 1 frame hiển thị (10:00), quan sát nút Frame review.",
+        "expected": "Nút enabled, bấm được."
+       }
+      ],
+      "expected_result": "Nút disabled khi 0 frame hiển thị và enabled khi có đúng 1 frame hiển thị.",
+      "source_refs": [
+       "§AI01EVAL.0-p1"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-REVIEW-001-10",
+      "title": "Bấm nút đang disabled không đổi trạng thái khóa",
+      "req_ids": [
+       "REQ-AI01EVAL-REVIEW-001"
+      ],
+      "covers": [
+       "AC-AI01EVAL-REVIEW-001-3",
+       "BR-AI01EVAL-REVIEW-001-5"
+      ],
+      "type": "negative",
+      "priority": "medium",
+      "technique": "Error guessing: thao tác trên điều khiển disabled",
+      "preconditions": [
+       "Module AI-01 đang chọn, well 03 không có frame nào hiển thị, nút Frame review disabled"
+      ],
+      "test_data": [
+       "Well 03, 0 frame hiển thị"
+      ],
+      "steps": [
+       {
+        "action": "Bấm nút Frame review khi nút đang disabled.",
+        "expected": "Nút không phản hồi, trạng thái không đổi, không tạo bước undo 'Lock frame'."
+       }
+      ],
+      "expected_result": "Nút không phản hồi; không đổi trạng thái khóa và không tạo bước undo mới.",
+      "source_refs": [
+       "§AI01EVAL.0-p1"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-REVIEW-001-11",
+      "title": "Tooltip đúng nguyên văn khi trạng thái Open",
+      "req_ids": [
+       "REQ-AI01EVAL-REVIEW-001"
+      ],
+      "covers": [
+       "BR-AI01EVAL-REVIEW-001-6",
+       "AC-AI01EVAL-REVIEW-001-5"
+      ],
+      "type": "happy",
+      "priority": "low",
+      "technique": "Kiểm tra nội dung văn bản",
+      "preconditions": [
+       "Module AI-01, well 01, frame 10:00 đang Open"
+      ],
+      "test_data": [
+       "Well 01, frame 10:00"
+      ],
+      "steps": [
+       {
+        "action": "Rê chuột lên nút 'Open' và chờ tooltip hiện.",
+        "expected": "Tooltip hiển thị đúng: Open: Sync AI Data may replace the AI regions of this frame. Click to lock."
+       }
+      ],
+      "expected_result": "Tooltip hiển thị đúng nguyên văn: Open: Sync AI Data may replace the AI regions of this frame. Click to lock.",
+      "source_refs": [
+       "§AI01EVAL.0-p1"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-REVIEW-001-12",
+      "title": "Tooltip đúng nguyên văn khi trạng thái Locked",
+      "req_ids": [
+       "REQ-AI01EVAL-REVIEW-001"
+      ],
+      "covers": [
+       "BR-AI01EVAL-REVIEW-001-7",
+       "AC-AI01EVAL-REVIEW-001-5"
+      ],
+      "type": "happy",
+      "priority": "low",
+      "technique": "Kiểm tra nội dung văn bản",
+      "preconditions": [
+       "Module AI-01, well 01, frame 10:00 đang Locked"
+      ],
+      "test_data": [
+       "Well 01, frame 10:00"
+      ],
+      "steps": [
+       {
+        "action": "Rê chuột lên nút 'Locked' và chờ tooltip hiện.",
+        "expected": "Tooltip hiển thị đúng: Locked: Sync AI Data does not change this frame. Click to unlock."
+       }
+      ],
+      "expected_result": "Tooltip hiển thị đúng nguyên văn: Locked: Sync AI Data does not change this frame. Click to unlock.",
+      "source_refs": [
+       "§AI01EVAL.0-p1"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-REVIEW-001-13",
+      "title": "Không còn nút Correct / Incorrect trên giao diện",
+      "req_ids": [
+       "REQ-AI01EVAL-REVIEW-001"
+      ],
+      "covers": [
+       "BR-AI01EVAL-REVIEW-001-8",
+       "AC-AI01EVAL-REVIEW-001-6"
+      ],
+      "type": "happy",
+      "priority": "low",
+      "technique": "Kiểm tra giao diện",
+      "preconditions": [
+       "Tab Feedback > AI Annotation đang mở, well 01 đã chọn"
+      ],
+      "test_data": [
+       "Module AI-01 và AI-02 (cả hai module có hàng Frame review)"
+      ],
+      "steps": [
+       {
+        "action": "Quan sát toàn bộ panel phải khi chọn module AI-01, sau đó chọn module AI-02 và quan sát lại.",
+        "expected": "Không có nút 'Correct' hay 'Incorrect' nào; hàng Frame review hiển thị thay cho hàng Feedback cũ."
+       }
+      ],
+      "expected_result": "Không có nút Correct / Incorrect trên giao diện ở AI-01 và AI-02; hàng Frame review thay cho hàng Feedback cũ.",
+      "source_refs": [
+       "§AI01EVAL.0-p1"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-REVIEW-001-14",
+      "title": "Frame đã khóa không bị Sync AI Data thay đổi",
+      "req_ids": [
+       "REQ-AI01EVAL-REVIEW-001",
+       "REQ-AI01EVAL-REVIEW-003"
+      ],
+      "covers": [
+       "BR-AI01EVAL-REVIEW-003-1",
+       "AC-AI01EVAL-REVIEW-003-1"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Kiểm tra quan hệ giữa khóa và Sync AI Data",
+      "preconditions": [
+       "Module AI-01, well 01 đã Sync AI Data một lần, frame 10:00 có region Auto và Manual",
+       "Frame 10:00 đã ở trạng thái Locked",
+       "Kết quả AI mới của frame 10:00 khác kết quả đã sync"
+      ],
+      "test_data": [
+       "Frame 10:00 Locked với 2 region Auto (A, B) và 1 region Manual (C)"
+      ],
+      "steps": [
+       {
+        "action": "Bấm 'Sync AI Data' và xác nhận hộp thoại.",
+        "expected": "Sau khi sync, frame 10:00 vẫn 'Locked'; region A, B, C giữ nguyên hình, vị trí và nguồn (Auto/Manual)."
+       }
+      ],
+      "expected_result": "Frame 10:00 đã khóa giữ nguyên mọi region (Auto và Manual) sau Sync AI Data và vẫn ở trạng thái Locked.",
+      "source_refs": [
+       "§AI01EVAL.0-p1"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-REVIEW-001-15",
+      "title": "PC giữ khóa well (editor) bấm được nút Frame review",
+      "req_ids": [
+       "REQ-AI01EVAL-REVIEW-001"
+      ],
+      "covers": [
+       "AC-AI01EVAL-REVIEW-001-1",
+       "BR-AI01EVAL-REVIEW-001-4"
+      ],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Phân quyền: vai trò được phép",
+      "preconditions": [
+       "PC-LAB1 đang giữ khóa well 01 (vai trò Annotator - PC giữ khóa well)",
+       "Module AI-01, frame 10:00 đang Open"
+      ],
+      "test_data": [
+       "PC-LAB1, well 01, frame 10:00"
+      ],
+      "steps": [
+       {
+        "action": "Bấm nút 'Open' trên hàng Frame review ở frame 10:00.",
+        "expected": "Nút chuyển sang 'Locked' kèm icon khóa đóng; frame 10:00 được khóa; không có thông báo từ chối."
+       }
+      ],
+      "expected_result": "Editor bấm được nút; nút chuyển sang 'Locked' và frame được khóa.",
+      "source_refs": [
+       "§AI01EVAL.0-p1"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-REVIEW-001-16",
+      "title": "PC chỉ xem (view only) không đổi được khóa frame",
+      "req_ids": [
+       "REQ-AI01EVAL-REVIEW-001",
+       "REQ-AI01EVAL-WELLLOCK-004"
+      ],
+      "covers": [
+       "BR-AI01EVAL-WELLLOCK-004-3",
+       "AC-AI01EVAL-WELLLOCK-004-5"
+      ],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Phân quyền: vai trò bị cấm",
+      "preconditions": [
+       "PC-LAB2 (user astec) đang giữ khóa well 03 từ 10:15; PC này ở chế độ view only",
+       "Module AI-01, frame 10:00 đang Open"
+      ],
+      "test_data": [
+       "Well 03, PC-LAB2 (user astec), giữ khóa từ 10:15, frame 10:00"
+      ],
+      "steps": [
+       {
+        "action": "Quan sát nút Frame review trên PC chỉ xem.",
+        "expected": "Nút bị làm mờ. [CẦN XÁC NHẬN] mức độ làm mờ (disable hoàn toàn hay chỉ mờ) spec không nêu."
+       },
+       {
+        "action": "Bấm nút Frame review.",
+        "expected": "Hiện toast: Well 03 is being edited on PC-LAB2 (user astec) since 10:15 – view only; nút vẫn 'Open', frame 10:00 không bị khóa."
+       }
+      ],
+      "expected_result": "Nút bị làm mờ; bấm nút bị từ chối với toast nêu tên PC đang giữ khóa, nút vẫn 'Open' và frame không bị khóa.",
+      "source_refs": [
+       "§AI01EVAL.0-p1",
+       "§AI01EVAL.14.11-p2",
+       "§AI01EVAL.14.11-p3"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-REVIEW-001-17",
+      "title": "Bấm nút sau khi khóa đã bị PC khác take over",
+      "req_ids": [
+       "REQ-AI01EVAL-REVIEW-001",
+       "REQ-AI01EVAL-WELLLOCK-004"
+      ],
+      "covers": [
+       "BR-AI01EVAL-WELLLOCK-004-1"
+      ],
+      "type": "exception",
+      "priority": "high",
+      "technique": "Error guessing: dữ liệu đồng thời (hai PC cùng well)",
+      "preconditions": [
+       "PC-LAB1 đang giữ khóa well 03, frame 10:00 đang Open",
+       "PC-LAB3 (user astec) đã take over well 03 từ PC-LAB1",
+       "PC-LAB1 đã làm mới trạng thái (sau khi PC-LAB3 take over)"
+      ],
+      "test_data": [
+       "Well 03, PC-LAB1 (mất khóa), PC-LAB3 (user astec) (giữ khóa), frame 10:00"
+      ],
+      "steps": [
+       {
+        "action": "Trên PC-LAB1, bấm nút 'Open' trên hàng Frame review ở frame 10:00.",
+        "expected": "Hiện toast: Well 03 is being edited on PC-LAB3 (user astec) since <HH:mm> – view only. [CẦN XÁC NHẬN] giờ 'since' theo lần lấy khóa của PC-LAB3; nút vẫn 'Open', frame 10:00 không bị khóa."
+       }
+      ],
+      "expected_result": "Bấm bị từ chối, toast nêu tên PC-LAB3 đang giữ khóa; nút vẫn 'Open' và frame không bị khóa.",
+      "source_refs": [
+       "§AI01EVAL.0-p1",
+       "§AI01EVAL.14.11-p2",
+       "§AI01EVAL.14.11-p3"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-REVIEW-001-18",
+      "title": "Bấm nút khi không kiểm tra được khóa well (mất kết nối share)",
+      "req_ids": [
+       "REQ-AI01EVAL-REVIEW-001",
+       "REQ-AI01EVAL-WELLLOCK-004"
+      ],
+      "covers": [
+       "BR-AI01EVAL-WELLLOCK-004-1"
+      ],
+      "type": "exception",
+      "priority": "high",
+      "technique": "Error guessing: mất kết nối tích hợp",
+      "preconditions": [
+       "PC này đang ở tab AI Annotation, well 03, module AI-01, frame 10:00 đang Open",
+       "Kết nối tới thư mục dish trên share bị đứt sau khi chọn well"
+      ],
+      "test_data": [
+       "Well 03, frame 10:00, mất kết nối share chứa dish folder (rút ổ mạng)"
+      ],
+      "steps": [
+       {
+        "action": "Bấm nút 'Open' trên hàng Frame review ở frame 10:00.",
+        "expected": "Hiện toast: Well 03: the well lock cannot be checked – view only; nút vẫn 'Open', frame 10:00 không bị khóa."
+       }
+      ],
+      "expected_result": "Bấm bị từ chối với thông báo khóa well không kiểm tra được; frame không bị khóa.",
+      "source_refs": [
+       "§AI01EVAL.0-p1",
+       "§AI01EVAL.14.11-p2",
+       "§AI01EVAL.14.11-p3"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-REVIEW-001-19",
+      "title": "Double-click nhanh trên nút Frame review",
+      "req_ids": [
+       "REQ-AI01EVAL-REVIEW-001"
+      ],
+      "covers": [
+       "BR-AI01EVAL-REVIEW-001-4"
+      ],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "Error guessing: thao tác lặp (double-click)",
+      "preconditions": [
+       "PC giữ khóa well 01 (editor), module AI-01, frame 10:00 đang Open"
+      ],
+      "test_data": [
+       "Well 01, frame 10:00, double-click nhanh trên nút"
+      ],
+      "steps": [
+       {
+        "action": "Double-click nhanh lên nút Frame review.",
+        "expected": "Mỗi lần bấm đổi trạng thái đúng một lần; sau hai lần bấm nút trở về 'Open'. [CẦN XÁC NHẬN] spec không nêu có chống bấm lặp hay không, và hai lần bấm có tạo hai bước undo 'Lock frame' rồi 'Unlock frame' hay không."
+       }
+      ],
+      "expected_result": "Mỗi lần bấm đổi trạng thái một lần; sau double-click nút trở về 'Open'. [CẦN XÁC NHẬN] số bước undo tạo ra và cơ chế chống bấm lặp.",
+      "source_refs": [
+       "§AI01EVAL.0-p1"
+      ]
+     }
+    ],
+    "not_applicable": []
+   },
+   {
+    "req_id": "REQ-AI01EVAL-REVIEW-002",
+    "test_cases": [
+     {
+      "id": "TC-AI01EVAL-REVIEW-002-01",
+      "title": "Khóa frame tạo bước undo `Lock frame`",
+      "req_ids": [
+       "REQ-AI01EVAL-REVIEW-002"
+      ],
+      "covers": [
+       "BR-AI01EVAL-REVIEW-002-1"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Chuyển trạng thái (state transition)",
+      "preconditions": [
+       "Module AI-01, đã chọn well 01 và frame đang hiển thị.",
+       "Frame 10:00 đang ở trạng thái `Open`."
+      ],
+      "test_data": [
+       "Dish DISH5 (TL3), well 01, module AI-01, frame 10:00, slice 30."
+      ],
+      "steps": [
+       {
+        "action": "Bấm nút Frame review đang hiển thị `Open`.",
+        "expected": "Nút chuyển sang `Locked` với icon khóa đóng, ở dạng pressed."
+       },
+       {
+        "action": "Kiểm tra bước undo vừa được tạo.",
+        "expected": "Có đúng một bước undo mới tên `Lock frame`. [CẦN XÁC NHẬN] nơi hiển thị tên bước undo trên giao diện (spec không nêu)."
+       }
+      ],
+      "expected_result": "Nút chuyển sang `Locked`; stack undo có thêm đúng một bước tên `Lock frame`. [CẦN XÁC NHẬN] nơi hiển thị tên bước trên giao diện.",
+      "source_refs": [
+       "§AI01EVAL.0-p1"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-REVIEW-002-02",
+      "title": "Undo sau khi khóa đưa frame về `Open`",
+      "req_ids": [
+       "REQ-AI01EVAL-REVIEW-002"
+      ],
+      "covers": [
+       "AC-AI01EVAL-REVIEW-002-1",
+       "BR-AI01EVAL-REVIEW-002-2"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Chuyển trạng thái (state transition)",
+      "preconditions": [
+       "Module AI-01, đã chọn well 01 và frame đang hiển thị.",
+       "Frame 10:00 đang ở trạng thái `Open`."
+      ],
+      "test_data": [
+       "Dish DISH5 (TL3), well 01, module AI-01, frame 10:00, slice 30."
+      ],
+      "steps": [
+       {
+        "action": "Bấm nút Frame review để khóa frame 10:00.",
+        "expected": "Nút hiển thị `Locked`."
+       },
+       {
+        "action": "Bấm Undo (Ctrl+Z).",
+        "expected": "Frame 10:00 trở về `Open`: nút hiển thị `Open` kèm icon khóa mở."
+       }
+      ],
+      "expected_result": "Sau Undo bước `Lock frame`, frame 10:00 trở về `Open`.",
+      "source_refs": [
+       "§AI01EVAL.0-p1"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-REVIEW-002-03",
+      "title": "Redo sau khi undo khóa frame khóa lại frame",
+      "req_ids": [
+       "REQ-AI01EVAL-REVIEW-002"
+      ],
+      "covers": [
+       "AC-AI01EVAL-REVIEW-002-1"
+      ],
+      "type": "happy",
+      "priority": "medium",
+      "technique": "Chuyển trạng thái (state transition)",
+      "preconditions": [
+       "Module AI-01, đã chọn well 01 và frame đang hiển thị.",
+       "Frame 10:00 đang ở trạng thái `Open`."
+      ],
+      "test_data": [
+       "Dish DISH5 (TL3), well 01, module AI-01, frame 10:00, slice 30."
+      ],
+      "steps": [
+       {
+        "action": "Bấm nút Frame review để khóa frame 10:00, rồi bấm Undo (Ctrl+Z).",
+        "expected": "Frame 10:00 trở về `Open`."
+       },
+       {
+        "action": "Bấm Redo (Ctrl+Y).",
+        "expected": "Frame 10:00 khóa lại: nút hiển thị `Locked`."
+       }
+      ],
+      "expected_result": "Sau Redo, nút hiển thị `Locked` và frame 10:00 được khóa lại.",
+      "source_refs": [
+       "§AI01EVAL.0-p1"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-REVIEW-002-04",
+      "title": "Mở khóa frame tạo bước undo `Unlock frame`",
+      "req_ids": [
+       "REQ-AI01EVAL-REVIEW-002"
+      ],
+      "covers": [
+       "BR-AI01EVAL-REVIEW-002-1"
+      ],
+      "type": "happy",
+      "priority": "medium",
+      "technique": "Chuyển trạng thái (state transition)",
+      "preconditions": [
+       "Module AI-01, đã chọn well 01 và frame đang hiển thị.",
+       "Frame 10:00 đang ở trạng thái `Locked`."
+      ],
+      "test_data": [
+       "Dish DISH5 (TL3), well 01, module AI-01, frame 10:00, slice 30."
+      ],
+      "steps": [
+       {
+        "action": "Bấm nút Frame review đang hiển thị `Locked`.",
+        "expected": "Nút chuyển sang `Open` với icon khóa mở."
+       },
+       {
+        "action": "Kiểm tra bước undo vừa được tạo.",
+        "expected": "Có đúng một bước undo mới tên `Unlock frame`. [CẦN XÁC NHẬN] nơi hiển thị tên bước undo trên giao diện (spec không nêu)."
+       }
+      ],
+      "expected_result": "Nút chuyển sang `Open`; stack undo có thêm đúng một bước tên `Unlock frame`.",
+      "source_refs": [
+       "§AI01EVAL.0-p1"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-REVIEW-002-05",
+      "title": "Undo sau khi mở khóa đưa frame về `Locked`",
+      "req_ids": [
+       "REQ-AI01EVAL-REVIEW-002"
+      ],
+      "covers": [
+       "AC-AI01EVAL-REVIEW-002-2",
+       "BR-AI01EVAL-REVIEW-002-2"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Chuyển trạng thái (state transition)",
+      "preconditions": [
+       "Module AI-01, đã chọn well 01 và frame đang hiển thị.",
+       "Frame 10:00 đang ở trạng thái `Locked`."
+      ],
+      "test_data": [
+       "Dish DISH5 (TL3), well 01, module AI-01, frame 10:00, slice 30."
+      ],
+      "steps": [
+       {
+        "action": "Bấm nút Frame review để mở khóa frame 10:00.",
+        "expected": "Nút hiển thị `Open`."
+       },
+       {
+        "action": "Bấm Undo (Ctrl+Z).",
+        "expected": "Frame 10:00 trở về `Locked`: nút hiển thị `Locked` kèm icon khóa đóng, ở dạng pressed."
+       }
+      ],
+      "expected_result": "Sau Undo bước `Unlock frame`, frame 10:00 trở về `Locked`.",
+      "source_refs": [
+       "§AI01EVAL.0-p1"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-REVIEW-002-06",
+      "title": "Mỗi lần bấm là một bước undo riêng, undo lần lượt về đúng trạng thái trước",
+      "req_ids": [
+       "REQ-AI01EVAL-REVIEW-002"
+      ],
+      "covers": [
+       "BR-AI01EVAL-REVIEW-002-1",
+       "BR-AI01EVAL-REVIEW-002-2"
+      ],
+      "type": "happy",
+      "priority": "medium",
+      "technique": "Chuyển trạng thái (state transition)",
+      "preconditions": [
+       "Module AI-01, đã chọn well 01 và frame đang hiển thị.",
+       "Frame 10:00 đang ở trạng thái `Open`, stack undo của well 01 / AI-01 đang trống."
+      ],
+      "test_data": [
+       "Dish DISH5 (TL3), well 01, module AI-01, frame 10:00, slice 30."
+      ],
+      "steps": [
+       {
+        "action": "Bấm nút Frame review (khóa), rồi bấm lại (mở khóa).",
+        "expected": "Stack có hai bước: `Lock frame` rồi `Unlock frame`; nút hiển thị `Open`."
+       },
+       {
+        "action": "Bấm Undo (Ctrl+Z) lần thứ nhất.",
+        "expected": "Bước `Unlock frame` được hoàn tác: frame 10:00 trở về `Locked`."
+       },
+       {
+        "action": "Bấm Undo (Ctrl+Z) lần thứ hai.",
+        "expected": "Bước `Lock frame` được hoàn tác: frame 10:00 trở về `Open`."
+       }
+      ],
+      "expected_result": "Mỗi lần bấm tạo đúng một bước undo; undo lần lượt đưa frame về trạng thái khóa trước đó: `Open` → `Locked` → `Open`.",
+      "source_refs": [
+       "§AI01EVAL.0-p1"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-REVIEW-002-07",
+      "title": "PC giữ khóa well (editor) được khóa frame và undo bước khóa",
+      "req_ids": [
+       "REQ-AI01EVAL-REVIEW-002"
+      ],
+      "covers": [
+       "BR-AI01EVAL-REVIEW-002-1",
+       "BR-AI01EVAL-REVIEW-002-2"
+      ],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Phân quyền (role-based)",
+      "preconditions": [
+       "PC-LAB1 đang giữ khóa well 01 (vai trò editor), module AI-01, frame 10:00 đang `Open`."
+      ],
+      "test_data": [
+       "PC-LAB1 (editor), dish DISH5 (TL3), well 01, AI-01, frame 10:00."
+      ],
+      "steps": [
+       {
+        "action": "Bấm nút Frame review để khóa frame 10:00.",
+        "expected": "Nút chuyển sang `Locked`; có bước undo `Lock frame`."
+       },
+       {
+        "action": "Bấm Undo (Ctrl+Z).",
+        "expected": "Thao tác được thực hiện: frame 10:00 trở về `Open`, không có thông báo từ chối."
+       }
+      ],
+      "expected_result": "Vai trò editor được khóa frame bằng Frame review và undo bước khóa; frame trở về `Open`.",
+      "source_refs": [
+       "§AI01EVAL.0-p1",
+       "§AI01EVAL.14.11-p2"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-REVIEW-002-08",
+      "title": "PC chỉ xem (view only) không được bấm Frame review",
+      "req_ids": [
+       "REQ-AI01EVAL-REVIEW-002"
+      ],
+      "covers": [
+       "BR-AI01EVAL-REVIEW-002-1"
+      ],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Phân quyền (role-based)",
+      "preconditions": [
+       "PC-LAB2 (user astec) đang giữ khóa well 01 từ 10:15.",
+       "PC-LAB3 đang view only well 01, module AI-01, frame 10:00 đang `Open`."
+      ],
+      "test_data": [
+       "PC-LAB3 (view only), dish DISH5 (TL3), well 01, AI-01, frame 10:00."
+      ],
+      "steps": [
+       {
+        "action": "Quan sát nút Frame review trên PC-LAB3.",
+        "expected": "Nút Frame review bị mờ (dimmed), không bấm được để đổi trạng thái."
+       },
+       {
+        "action": "Bấm nút Frame review trên PC-LAB3.",
+        "expected": "Nút vẫn `Open`; không tạo bước undo; hiển thị toast `Well 01 is being edited on PC-LAB2 (user astec) since 10:15 – view only`."
+       }
+      ],
+      "expected_result": "Frame review bị chặn trên PC view only: nút không đổi trạng thái, không tạo bước undo, có toast nêu PC đang giữ khóa.",
+      "source_refs": [
+       "§AI01EVAL.14.11-p3",
+       "§AI01EVAL.0-p1"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-REVIEW-002-09",
+      "title": "PC chỉ xem (view only) không được undo bước khóa",
+      "req_ids": [
+       "REQ-AI01EVAL-REVIEW-002"
+      ],
+      "covers": [
+       "BR-AI01EVAL-REVIEW-002-2"
+      ],
+      "type": "authorization",
+      "priority": "medium",
+      "technique": "Phân quyền (role-based)",
+      "preconditions": [
+       "PC-LAB2 (user astec) đang giữ khóa well 01 từ 10:15.",
+       "PC-LAB3 đang view only well 01, module AI-01."
+      ],
+      "test_data": [
+       "PC-LAB3 (view only), dish DISH5 (TL3), well 01, AI-01, frame 10:00."
+      ],
+      "steps": [
+       {
+        "action": "Trên PC-LAB3, bấm Undo (Ctrl+Z).",
+        "expected": "Không hoàn tác; hiển thị toast `Well 01 is being edited on PC-LAB2 (user astec) since 10:15 – view only`."
+       },
+       {
+        "action": "Quan sát trạng thái frame 10:00 trên PC-LAB3.",
+        "expected": "Trạng thái khóa của frame 10:00 không đổi."
+       }
+      ],
+      "expected_result": "Undo bị chặn trên PC view only; toast nêu PC đang giữ khóa, trạng thái khóa frame không đổi.",
+      "source_refs": [
+       "§AI01EVAL.14.11-p3"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-REVIEW-002-10",
+      "title": "Thay đổi khóa frame chưa ghi bị bỏ khi PC khác chiếm khóa well",
+      "req_ids": [
+       "REQ-AI01EVAL-REVIEW-002"
+      ],
+      "covers": [
+       "BR-AI01EVAL-REVIEW-002-1"
+      ],
+      "type": "exception",
+      "priority": "high",
+      "technique": "Error guessing (chiếm khóa đồng thời)",
+      "preconditions": [
+       "PC-LAB2 đang giữ khóa well 01 (editor), module AI-01, frame 10:00 đang `Open`.",
+       "Thay đổi khóa chưa được autosave (chưa flush)."
+      ],
+      "test_data": [
+       "PC-LAB2 (editor), PC-LAB3 (take over), dish DISH5 (TL3), well 01, AI-01, frame 10:00."
+      ],
+      "steps": [
+       {
+        "action": "Trên PC-LAB2, bấm Frame review để khóa frame 10:00 rồi chờ trước khi autosave.",
+        "expected": "Nút hiển thị `Locked` trên PC-LAB2."
+       },
+       {
+        "action": "Trên PC-LAB3, chọn take over well 01 và xác nhận Yes.",
+        "expected": "PC-LAB3 giữ khóa well 01."
+       },
+       {
+        "action": "Chờ PC-LAB2 làm mới khóa hoặc ghi file.",
+        "expected": "PC-LAB2 hiển thị toast `Well 01 was taken over by PC-LAB3 (user astec) – your last changes were not saved`; thay đổi khóa frame 10:00 chưa ghi bị bỏ."
+       }
+      ],
+      "expected_result": "Thay đổi khóa frame chưa ghi bị bỏ khi khóa well đã bị PC khác chiếm; PC-LAB2 hiển thị thông báo mất khóa.",
+      "source_refs": [
+       "§AI01EVAL.14.11-p3",
+       "§AI01EVAL.0-p1"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-REVIEW-002-11",
+      "title": "Ghi file khóa frame lỗi: thay đổi giữ trong bộ nhớ và báo lỗi",
+      "req_ids": [
+       "REQ-AI01EVAL-REVIEW-002"
+      ],
+      "covers": [
+       "BR-AI01EVAL-REVIEW-002-1"
+      ],
+      "type": "exception",
+      "priority": "high",
+      "technique": "Error guessing (lỗi ghi file)",
+      "preconditions": [
+       "PC giữ khóa well 01 (editor), module AI-01, frame 10:00 đang `Open`.",
+       "Thư mục feedback của dish DISH5 ở chế độ chỉ đọc (read-only)."
+      ],
+      "test_data": [
+       "Dish DISH5 (TL3), well 01, AI-01, frame 10:00; thư mục feedback read-only."
+      ],
+      "steps": [
+       {
+        "action": "Bấm nút Frame review để khóa frame 10:00, chờ autosave (khoảng 1 giây).",
+        "expected": "Nút hiển thị `Locked` trên màn hình; file khóa không được ghi."
+       },
+       {
+        "action": "Quan sát thông báo trên giao diện.",
+        "expected": "Hiển thị thông báo lỗi ghi file. [CẦN XÁC NHẬN] nội dung thông báo cho file khóa và cơ chế thử ghi lại (spec không nêu riêng)."
+       },
+       {
+        "action": "Bỏ read-only và thực hiện thay đổi khác hoặc chờ flush.",
+        "expected": "[CẦN XÁC NHẬN] trạng thái `Locked` được ghi thành công vào file khóa."
+       }
+      ],
+      "expected_result": "Khi ghi file khóa thất bại, nút vẫn `Locked` trong bộ nhớ, có thông báo lỗi ghi file; [CẦN XÁC NHẬN] nội dung thông báo và cơ chế thử ghi lại.",
+      "source_refs": [
+       "§AI01EVAL.0-p1"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-REVIEW-002-12",
+      "title": "Bấm đúp nút Frame review tạo hai bước undo riêng",
+      "req_ids": [
+       "REQ-AI01EVAL-REVIEW-002"
+      ],
+      "covers": [
+       "BR-AI01EVAL-REVIEW-002-1"
+      ],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "Error guessing (thao tác lặp)",
+      "preconditions": [
+       "Module AI-01, đã chọn well 01 và frame đang hiển thị.",
+       "Frame 10:00 đang ở trạng thái `Open`."
+      ],
+      "test_data": [
+       "Dish DISH5 (TL3), well 01, module AI-01, frame 10:00, slice 30."
+      ],
+      "steps": [
+       {
+        "action": "Bấm đúp nhanh nút Frame review.",
+        "expected": "Hai lần bấm tạo hai bước undo: `Lock frame` rồi `Unlock frame`."
+       },
+       {
+        "action": "Quan sát trạng thái nút sau khi bấm đúp.",
+        "expected": "Nút hiển thị `Open`, frame 10:00 không khóa."
+       }
+      ],
+      "expected_result": "Mỗi lần bấm tạo đúng một bước undo, kể cả khi bấm đúp; trạng thái cuối là `Open`.",
+      "source_refs": [
+       "§AI01EVAL.0-p1"
+      ]
+     }
+    ],
+    "not_applicable": [
+     {
+      "type": "negative",
+      "reason": "Requirement không có trường nhập liệu của người dùng; thao tác duy nhất là bấm nút, và nút bị disabled khi không có frame (AC-AI01EVAL-REVIEW-001-3, thuộc REQ-AI01EVAL-REVIEW-001). Spec không nêu hành vi Undo khi stack trống, nên không sinh case đoán."
+     },
+     {
+      "type": "boundary",
+      "reason": "business_rules và acceptance_criteria của REQ-AI01EVAL-REVIEW-002 không có giới hạn số, độ dài hay thời gian nào."
+     }
+    ]
+   },
+   {
+    "req_id": "REQ-AI01EVAL-REVIEW-003",
+    "test_cases": [
+     {
+      "id": "TC-AI01EVAL-REVIEW-003-01",
+      "title": "Sync AI Data trên frame Open: region Auto thay bằng kết quả AI mới, region Manual giữ nguyên",
+      "req_ids": [
+       "REQ-AI01EVAL-REVIEW-003"
+      ],
+      "covers": [
+       "BR-AI01EVAL-REVIEW-003-3",
+       "BR-AI01EVAL-REVIEW-003-4",
+       "AC-AI01EVAL-REVIEW-003-2"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Bảng quyết định (trạng thái frame x kết quả AI đổi x loại region)",
+      "preconditions": [
+       "PC giữ khóa well (editor), đã chọn well 01, module AI-01.",
+       "Frame 10:00 slice 30 đang Open, kết quả AI của frame này đã đổi so với lần Sync trước.",
+       "Frame 10:00 có region A (Auto, theo bản AI cũ) và region B (Manual, do annotator vẽ)."
+      ],
+      "test_data": [
+       "Dish DISH5 (TL3), well 01, AI-01, frame 10:00 slice 30",
+       "Region A: Source Auto, chưa sửa; region B: Source Manual"
+      ],
+      "steps": [
+       {
+        "action": "Bấm Sync AI Data và xác nhận trong hộp xác nhận.",
+        "expected": "Sync hoàn tất (nội dung hộp xác nhận xem TC-AI01EVAL-REVIEW-003-12)."
+       },
+       {
+        "action": "Quan sát region trên frame 10:00 slice 30 và bảng Feedback table.",
+        "expected": "Region A được thay bằng kết quả AI mới (hình theo kết quả AI mới); region B còn nguyên hình, vị trí, Source = Manual."
+       },
+       {
+        "action": "Quan sát nút Frame review sau Sync.",
+        "expected": "Nút vẫn hiển thị Open, không chuyển sang Locked."
+       }
+      ],
+      "expected_result": "Region Auto (A) được thay bằng kết quả AI mới; region Manual (B) còn nguyên hình, vị trí và Source; nút Frame review vẫn Open sau Sync.",
+      "source_refs": [
+       "§AI01EVAL.0-p1"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-REVIEW-003-02",
+      "title": "Frame Locked: Sync AI Data không thay đổi bất kỳ region nào (Auto lẫn Manual)",
+      "req_ids": [
+       "REQ-AI01EVAL-REVIEW-003"
+      ],
+      "covers": [
+       "BR-AI01EVAL-REVIEW-003-1",
+       "AC-AI01EVAL-REVIEW-003-1"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Bảng quyết định (trạng thái Locked x loại region x đã sửa / đã xóa)",
+      "preconditions": [
+       "PC giữ khóa well (editor), well 01, module AI-01.",
+       "Frame 12:00 slice 30 đang Locked, kết quả AI của frame này đã đổi so với lần Sync trước."
+      ],
+      "test_data": [
+       "Dish DISH5 (TL3), well 01, AI-01, frame 12:00 slice 30 (Locked)",
+       "Region C: Source Auto, đã kéo 1 đỉnh 20 px trước khi khóa",
+       "Region D: Source Manual",
+       "Region E: Source Auto, đã bị xóa trước khi khóa"
+      ],
+      "steps": [
+       {
+        "action": "Bấm Sync AI Data và xác nhận trong hộp xác nhận.",
+        "expected": "Sync hoàn tất."
+       },
+       {
+        "action": "Quan sát frame 12:00 slice 30 trên ảnh và bảng Feedback table.",
+        "expected": "Region C giữ hình đã kéo, không về bản AI; region D giữ nguyên hình và vị trí; region E vẫn không hiện; số lượng và vị trí các region không đổi."
+       },
+       {
+        "action": "Quan sát nút Frame review.",
+        "expected": "Nút vẫn hiển thị Locked kèm icon khóa đóng."
+       }
+      ],
+      "expected_result": "Sau Sync, frame 12:00 giữ nguyên: region C giữ hình đã sửa, region D giữ nguyên, region E vẫn bị xóa; nút Frame review vẫn Locked.",
+      "source_refs": [
+       "§AI01EVAL.0-p1"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-REVIEW-003-03",
+      "title": "Bấm Frame review trên frame Open: frame chuyển sang Locked",
+      "req_ids": [
+       "REQ-AI01EVAL-REVIEW-003"
+      ],
+      "covers": [
+       "BR-AI01EVAL-REVIEW-003-2"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "State transition (Open -> Locked)",
+      "preconditions": [
+       "PC giữ khóa well (editor), well 01, module AI-01.",
+       "Frame 10:00 slice 30 đang hiển thị ở trạng thái Open."
+      ],
+      "test_data": [
+       "Dish DISH5 (TL3), well 01, AI-01, frame 10:00 slice 30"
+      ],
+      "steps": [
+       {
+        "action": "Quan sát nút Frame review trước khi bấm.",
+        "expected": "Nút hiển thị Open kèm icon khóa mở."
+       },
+       {
+        "action": "Bấm nút Frame review.",
+        "expected": "Nút chuyển sang Locked kèm icon khóa đóng, ở dạng pressed; frame 10:00 được khóa."
+       }
+      ],
+      "expected_result": "Nút Frame review chuyển từ Open sang Locked (icon khóa đóng, dạng pressed); frame 10:00 slice 30 được khóa.",
+      "source_refs": [
+       "§AI01EVAL.0-p1"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-REVIEW-003-04",
+      "title": "Bấm Frame review trên frame Locked: frame mở khóa, nút về Open",
+      "req_ids": [
+       "REQ-AI01EVAL-REVIEW-003"
+      ],
+      "covers": [
+       "BR-AI01EVAL-REVIEW-003-2"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "State transition (Locked -> Open)",
+      "preconditions": [
+       "PC giữ khóa well (editor), well 01, module AI-01.",
+       "Frame 10:00 slice 30 đang ở trạng thái Locked."
+      ],
+      "test_data": [
+       "Dish DISH5 (TL3), well 01, AI-01, frame 10:00 slice 30 (Locked)"
+      ],
+      "steps": [
+       {
+        "action": "Bấm nút Frame review.",
+        "expected": "Nút chuyển sang Open kèm icon khóa mở; frame 10:00 được mở khóa."
+       }
+      ],
+      "expected_result": "Nút Frame review chuyển từ Locked sang Open (icon khóa mở); frame 10:00 slice 30 được mở khóa.",
+      "source_refs": [
+       "§AI01EVAL.0-p1"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-REVIEW-003-05",
+      "title": "Thêm region trên frame Open: nút Frame review vẫn Open",
+      "req_ids": [
+       "REQ-AI01EVAL-REVIEW-003"
+      ],
+      "covers": [
+       "BR-AI01EVAL-REVIEW-003-3",
+       "AC-AI01EVAL-REVIEW-003-3"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Chuyển trạng thái (thao tác không được khóa frame)",
+      "preconditions": [
+       "PC giữ khóa well (editor), well 01, module AI-01, Polygon + PN đã chọn.",
+       "Frame 10:00 slice 30 đang Open."
+      ],
+      "test_data": [
+       "Dish DISH5 (TL3), well 01, AI-01, frame 10:00 slice 30",
+       "Region mới: polygon 5 đỉnh vẽ trên vùng chưa có region"
+      ],
+      "steps": [
+       {
+        "action": "Vẽ 1 region mới trên frame 10:00 slice 30.",
+        "expected": "Region mới được tạo với Source = Manual, có badge số và hàng mới trong bảng."
+       },
+       {
+        "action": "Quan sát nút Frame review.",
+        "expected": "Nút vẫn hiển thị Open kèm icon khóa mở."
+       }
+      ],
+      "expected_result": "Sau khi thêm region, region mới có Source = Manual và nút Frame review vẫn Open (không chuyển Locked).",
+      "source_refs": [
+       "§AI01EVAL.0-p1",
+       "§AI01EVAL.0-p1"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-REVIEW-003-06",
+      "title": "Sửa region (kéo đỉnh, di chuyển, Move to) trên frame Open: nút Frame review vẫn Open",
+      "req_ids": [
+       "REQ-AI01EVAL-REVIEW-003"
+      ],
+      "covers": [
+       "BR-AI01EVAL-REVIEW-003-3",
+       "AC-AI01EVAL-REVIEW-003-3"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Chuyển trạng thái (thao tác sửa không được khóa frame)",
+      "preconditions": [
+       "PC giữ khóa well (editor), well 01, module AI-01.",
+       "Frame 10:00 slice 30 đang Open, có region A (Auto) và region B (Manual)."
+      ],
+      "test_data": [
+       "Dish DISH5 (TL3), well 01, AI-01, frame 10:00 slice 30",
+       "Region A: Source Auto; region B: Source Manual, đích Move to: slice 31"
+      ],
+      "steps": [
+       {
+        "action": "Ở edit mode của region A, kéo 1 đỉnh khoảng 20 px rồi thả.",
+        "expected": "Đỉnh đổi đến vị trí mới; Source của A chuyển sang Manual (theo §4.1)."
+       },
+       {
+        "action": "Kéo region B sang vị trí khác trong ảnh.",
+        "expected": "Region B đổi vị trí."
+       },
+       {
+        "action": "Dùng Move to đưa region B sang slice 31.",
+        "expected": "Region B chuyển sang slice 31."
+       },
+       {
+        "action": "Quan sát nút Frame review sau các thao tác sửa.",
+        "expected": "Nút vẫn hiển thị Open kèm icon khóa mở."
+       }
+      ],
+      "expected_result": "Sau các thao tác sửa đỉnh, di chuyển và Move to, nút Frame review vẫn Open.",
+      "source_refs": [
+       "§AI01EVAL.0-p1",
+       "§AI01EVAL.0-p1"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-REVIEW-003-07",
+      "title": "Xóa region trên frame Open: nút Frame review vẫn Open",
+      "req_ids": [
+       "REQ-AI01EVAL-REVIEW-003"
+      ],
+      "covers": [
+       "BR-AI01EVAL-REVIEW-003-3",
+       "AC-AI01EVAL-REVIEW-003-3"
+      ],
+      "type": "happy",
+      "priority": "medium",
+      "technique": "Chuyển trạng thái (thao tác xóa không được khóa frame)",
+      "preconditions": [
+       "PC giữ khóa well (editor), well 01, module AI-01.",
+       "Frame 10:00 slice 30 đang Open, có region B (Manual)."
+      ],
+      "test_data": [
+       "Dish DISH5 (TL3), well 01, AI-01, frame 10:00 slice 30, region B"
+      ],
+      "steps": [
+       {
+        "action": "Click hàng region B trong bảng rồi nhấn Delete.",
+        "expected": "Region B biến khỏi ảnh và bảng; toast 'Region removed' kèm Undo hiển thị."
+       },
+       {
+        "action": "Quan sát nút Frame review.",
+        "expected": "Nút vẫn hiển thị Open kèm icon khóa mở."
+       }
+      ],
+      "expected_result": "Sau khi xóa region B, nút Frame review vẫn Open.",
+      "source_refs": [
+       "§AI01EVAL.0-p1",
+       "§AI01EVAL.0-p1"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-REVIEW-003-08",
+      "title": "AI-09: đặt grade, Move to và xóa group trên frame Open không khóa frame",
+      "req_ids": [
+       "REQ-AI01EVAL-REVIEW-003"
+      ],
+      "covers": [
+       "BR-AI01EVAL-REVIEW-003-3",
+       "AC-AI01EVAL-REVIEW-003-3"
+      ],
+      "type": "happy",
+      "priority": "medium",
+      "technique": "Chuyển trạng thái (thao tác AI-09 không được khóa frame)",
+      "preconditions": [
+       "PC giữ khóa well (editor), well 01, module AI-09.",
+       "Frame 10:00 slice 30 đang Open, có group ICM (1 region) và group TE (2 region)."
+      ],
+      "test_data": [
+       "Dish DISH5 (TL3), well 01, AI-09, frame 10:00 slice 30",
+       "Group ICM: 1 region; group TE: 2 region; grade đặt: ICM A"
+      ],
+      "steps": [
+       {
+        "action": "Đặt grade 'A' cho group ICM.",
+        "expected": "Grade của group ICM hiển thị A."
+       },
+       {
+        "action": "Dùng Move to đưa 1 region của group TE sang slice 31.",
+        "expected": "Region đó chuyển sang slice 31."
+       },
+       {
+        "action": "Xóa group ICM.",
+        "expected": "Group ICM bị xóa khỏi ảnh và bảng."
+       },
+       {
+        "action": "Quan sát nút Frame review.",
+        "expected": "Nút vẫn hiển thị Open kèm icon khóa mở."
+       }
+      ],
+      "expected_result": "Sau các thao tác grade, Move to và xóa group trên AI-09, nút Frame review vẫn Open.",
+      "source_refs": [
+       "§AI01EVAL.0-p1"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-REVIEW-003-09",
+      "title": "Hide region, mở / xem / chọn frame không làm frame chuyển sang Locked",
+      "req_ids": [
+       "REQ-AI01EVAL-REVIEW-003"
+      ],
+      "covers": [
+       "BR-AI01EVAL-REVIEW-003-3",
+       "AC-AI01EVAL-REVIEW-003-3"
+      ],
+      "type": "happy",
+      "priority": "medium",
+      "technique": "Chuyển trạng thái (thao tác chỉ xem / ẩn không được khóa frame)",
+      "preconditions": [
+       "PC giữ khóa well (editor), well 01, module AI-01.",
+       "Frame 10:00 slice 30 và frame 12:00 slice 30 đều đang Open; frame 10:00 có region A."
+      ],
+      "test_data": [
+       "Dish DISH5 (TL3), well 01, AI-01, frame 10:00 slice 30 (Open), frame 12:00 slice 30 (Open)",
+       "Region A: Source Auto"
+      ],
+      "steps": [
+       {
+        "action": "Bấm icon mắt của region A để ẩn.",
+        "expected": "Region A ẩn khỏi ảnh; nút Frame review frame 10:00 vẫn Open."
+       },
+       {
+        "action": "Chuyển sang frame 12:00 slice 30, click chọn một hàng trong bảng, rồi quay về frame 10:00.",
+        "expected": "Frame 12:00 được mở và chọn; khi quay về frame 10:00 nút Frame review vẫn Open."
+       },
+       {
+        "action": "Quan sát nút Frame review khi đang xem frame 12:00.",
+        "expected": "Nút hiển thị Open kèm icon khóa mở; frame 12:00 không bị khóa."
+       }
+      ],
+      "expected_result": "Ẩn region, mở, xem và chọn frame không làm nút Frame review chuyển sang Locked ở frame 10:00 và frame 12:00.",
+      "source_refs": [
+       "§AI01EVAL.0-p1"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-REVIEW-003-10",
+      "title": "Frame Open, region Auto đã sửa: sau Sync region trở lại bản copy AI",
+      "req_ids": [
+       "REQ-AI01EVAL-REVIEW-003"
+      ],
+      "covers": [
+       "BR-AI01EVAL-REVIEW-003-5",
+       "AC-AI01EVAL-REVIEW-003-4"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Bảng quyết định (frame Open x region Auto đã sửa)",
+      "preconditions": [
+       "PC giữ khóa well (editor), well 01, module AI-01.",
+       "Frame 10:00 slice 30 đang Open, kết quả AI của frame đã đổi.",
+       "Region A (Auto) đã bị sửa đỉnh trên frame 10:00 slice 30."
+      ],
+      "test_data": [
+       "Dish DISH5 (TL3), well 01, AI-01, frame 10:00 slice 30",
+       "Region A: Source Auto, đã kéo 1 đỉnh 20 px"
+      ],
+      "steps": [
+       {
+        "action": "Bấm Sync AI Data và xác nhận trong hộp xác nhận.",
+        "expected": "Sync hoàn tất."
+       },
+       {
+        "action": "Quan sát region A trên frame 10:00 slice 30.",
+        "expected": "Region A trở lại hình theo bản copy AI (đỉnh trở về vị trí của bản AI); nhãn Source của A sau Sync: [CẦN XÁC NHẬN] (§4.1 ghi sửa Auto thành Manual, BR-5 ghi 'Auto đã bị sửa')."
+       }
+      ],
+      "expected_result": "Sau Sync, region A (đã sửa) lấy lại bản copy AI trên frame Open; nhãn Source của A: [CẦN XÁC NHẬN].",
+      "source_refs": [
+       "§AI01EVAL.0-p1"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-REVIEW-003-11",
+      "title": "Frame Open, region Auto đã bị xóa: sau Sync region quay lại",
+      "req_ids": [
+       "REQ-AI01EVAL-REVIEW-003"
+      ],
+      "covers": [
+       "BR-AI01EVAL-REVIEW-003-5"
+      ],
+      "type": "happy",
+      "priority": "medium",
+      "technique": "Chuyển trạng thái (region Auto bị xóa -> Sync -> có lại)",
+      "preconditions": [
+       "PC giữ khóa well (editor), well 01, module AI-01.",
+       "Frame 10:00 slice 30 đang Open, kết quả AI của frame đã đổi, có region Auto C trong bản AI."
+      ],
+      "test_data": [
+       "Dish DISH5 (TL3), well 01, AI-01, frame 10:00 slice 30",
+       "Region C: Source Auto, bị xóa trước khi Sync"
+      ],
+      "steps": [
+       {
+        "action": "Xóa region C (Source Auto) trên frame 10:00 slice 30 rồi chưa bấm Sync.",
+        "expected": "Region C mất khỏi ảnh và bảng."
+       },
+       {
+        "action": "Bấm Sync AI Data và xác nhận trong hộp xác nhận.",
+        "expected": "Sync hoàn tất."
+       },
+       {
+        "action": "Quan sát frame 10:00 slice 30 và nút Frame review.",
+        "expected": "Region C quay lại theo bản AI; nút Frame review vẫn Open."
+       }
+      ],
+      "expected_result": "Region Auto đã bị xóa (C) quay lại sau Sync trên frame Open; nút Frame review vẫn Open.",
+      "source_refs": [
+       "§AI01EVAL.0-p1"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-REVIEW-003-12",
+      "title": "Bấm Sync AI Data: hộp xác nhận hiện với cảnh báo về frame Open bị ảnh hưởng",
+      "req_ids": [
+       "REQ-AI01EVAL-REVIEW-003"
+      ],
+      "covers": [
+       "BR-AI01EVAL-REVIEW-003-6",
+       "AC-AI01EVAL-REVIEW-003-5"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Error guessing / kiểm tra thông báo xác nhận",
+      "preconditions": [
+       "PC giữ khóa well (editor), well 01, module AI-01.",
+       "Frame 10:00 slice 30 đang Open, kết quả AI đã đổi; frame 12:00 slice 30 đang Locked."
+      ],
+      "test_data": [
+       "Dish DISH5 (TL3), well 01, AI-01, frame 10:00 slice 30 (Open), frame 12:00 slice 30 (Locked)"
+      ],
+      "steps": [
+       {
+        "action": "Bấm Sync AI Data.",
+        "expected": "Hộp xác nhận hiện ra trước khi Sync thực hiện; region của frame 10:00 chưa thay đổi."
+       },
+       {
+        "action": "Đọc nội dung hộp xác nhận.",
+        "expected": "Có cảnh báo rằng frame Open (10:00) có thể bị ảnh hưởng. Nguyên văn nội dung cảnh báo và tên các nút: [CẦN XÁC NHẬN] (Q-AI01EVAL-004)."
+       }
+      ],
+      "expected_result": "Hộp xác nhận Sync hiện ra trước khi thực hiện, có cảnh báo về frame Open bị ảnh hưởng; nguyên văn nội dung và tên nút: [CẦN XÁC NHẬN] (Q-AI01EVAL-004).",
+      "source_refs": [
+       "§AI01EVAL.0-p1"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-REVIEW-003-13",
+      "title": "Hộp xác nhận Sync khi không có frame Open nào bị ảnh hưởng",
+      "req_ids": [
+       "REQ-AI01EVAL-REVIEW-003"
+      ],
+      "covers": [
+       "BR-AI01EVAL-REVIEW-003-6"
+      ],
+      "type": "negative",
+      "priority": "medium",
+      "technique": "EP (lớp không hợp lệ: không có frame Open nào có kết quả AI đổi)",
+      "preconditions": [
+       "PC giữ khóa well (editor), well 01, module AI-01.",
+       "Mọi frame của well 01 đều đang Locked."
+      ],
+      "test_data": [
+       "Dish DISH5 (TL3), well 01, AI-01, tất cả frame đều Locked"
+      ],
+      "steps": [
+       {
+        "action": "Bấm Sync AI Data.",
+        "expected": "[CẦN XÁC NHẬN] Hộp xác nhận hiện hay không; spec không nêu điều kiện hiện hộp khi không có frame Open bị ảnh hưởng."
+       }
+      ],
+      "expected_result": "[CẦN XÁC NHẬN] Điều kiện hiện hộp xác nhận Sync khi không có frame Open nào bị ảnh hưởng chưa được spec nêu (Q-AI01EVAL-004).",
+      "source_refs": [
+       "§AI01EVAL.0-p1"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-REVIEW-003-14",
+      "title": "Bấm hủy ở hộp xác nhận Sync: region Auto đã sửa trên frame Open không bị thay đổi",
+      "req_ids": [
+       "REQ-AI01EVAL-REVIEW-003"
+      ],
+      "covers": [
+       "BR-AI01EVAL-REVIEW-003-6"
+      ],
+      "type": "negative",
+      "priority": "medium",
+      "technique": "Error guessing (thao tác hủy hộp xác nhận)",
+      "preconditions": [
+       "PC giữ khóa well (editor), well 01, module AI-01.",
+       "Frame 10:00 slice 30 đang Open, kết quả AI đã đổi, region A (Auto) đã bị sửa đỉnh."
+      ],
+      "test_data": [
+       "Dish DISH5 (TL3), well 01, AI-01, frame 10:00 slice 30",
+       "Region A: Source Auto, đã kéo 1 đỉnh 20 px"
+      ],
+      "steps": [
+       {
+        "action": "Bấm Sync AI Data, rồi chọn nút hủy trong hộp xác nhận (tên nút: [CẦN XÁC NHẬN]).",
+        "expected": "[CẦN XÁC NHẬN] Spec không nêu nút hủy và hành vi khi hủy hộp xác nhận."
+       },
+       {
+        "action": "Quan sát region A trên frame 10:00 slice 30.",
+        "expected": "[CẦN XÁC NHẬN] Region A giữ hình đã sửa hay không thay đổi."
+       }
+      ],
+      "expected_result": "[CẦN XÁC NHẬN] Kết quả khi hủy hộp xác nhận Sync và trạng thái region A chưa được spec nêu (Q-AI01EVAL-004).",
+      "source_refs": [
+       "§AI01EVAL.0-p1"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-REVIEW-003-15",
+      "title": "PC giữ khóa well (editor) bấm Frame review: được phép, frame chuyển sang Locked",
+      "req_ids": [
+       "REQ-AI01EVAL-REVIEW-003"
+      ],
+      "covers": [
+       "BR-AI01EVAL-REVIEW-003-2"
+      ],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Phân quyền (vai trò được phép: Annotator PC giữ khóa well)",
+      "preconditions": [
+       "PC đang giữ khóa well 01 (editor).",
+       "Frame 10:00 slice 30 đang Open, không có thông báo view only."
+      ],
+      "test_data": [
+       "Dish DISH5 (TL3), well 01, AI-01, frame 10:00 slice 30"
+      ],
+      "steps": [
+       {
+        "action": "Bấm nút Frame review.",
+        "expected": "Nút chuyển sang Locked kèm icon khóa đóng; không có toast từ chối."
+       }
+      ],
+      "expected_result": "PC giữ khóa well được phép: nút Frame review chuyển Open -> Locked, frame 10:00 slice 30 được khóa.",
+      "source_refs": [
+       "§AI01EVAL.0-p1",
+       "§AI01EVAL.14.11-p2"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-REVIEW-003-16",
+      "title": "PC chỉ xem (view only) bấm Frame review: bị chặn, trạng thái frame không đổi",
+      "req_ids": [
+       "REQ-AI01EVAL-REVIEW-003"
+      ],
+      "covers": [
+       "BR-AI01EVAL-REVIEW-003-2"
+      ],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Phân quyền (vai trò bị cấm: Annotator PC chỉ xem)",
+      "preconditions": [
+       "Well 03 đang được PC-LAB2 (user astec) giữ khóa; PC này ở chế độ view only.",
+       "Frame 10:00 slice 30 của well 03 đang Open."
+      ],
+      "test_data": [
+       "Dish DISH5 (TL3), well 03, AI-01, frame 10:00 slice 30 (Open)",
+       "Khóa held bởi PC-LAB2 (user astec) since 10:15"
+      ],
+      "steps": [
+       {
+        "action": "Bấm nút Frame review.",
+        "expected": "Thao tác bị từ chối; toast 'Well 03 is being edited on PC-LAB2 (user astec) since 10:15 – view only'."
+       },
+       {
+        "action": "Quan sát nút Frame review sau khi bấm.",
+        "expected": "Nút vẫn hiển thị Open kèm icon khóa mở."
+       }
+      ],
+      "expected_result": "PC chỉ xem bị chặn khi bấm Frame review: toast 'Well 03 is being edited on PC-LAB2 (user astec) since 10:15 – view only' và nút vẫn Open.",
+      "source_refs": [
+       "§AI01EVAL.0-p1",
+       "§AI01EVAL.14.11-p2",
+       "§AI01EVAL.14.11-p3"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-REVIEW-003-17",
+      "title": "PC chỉ xem (view only) bấm Sync AI Data: bị chặn, region Auto không được thay",
+      "req_ids": [
+       "REQ-AI01EVAL-REVIEW-003"
+      ],
+      "covers": [
+       "BR-AI01EVAL-REVIEW-003-4"
+      ],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Phân quyền (vai trò bị cấm: Annotator PC chỉ xem, Sync AI Data)",
+      "preconditions": [
+       "Well 03 đang được PC-LAB2 (user astec) giữ khóa; PC hiện tại ở chế độ view only.",
+       "Frame 10:00 slice 30 của well 03 đang Open, kết quả AI đã đổi, region A (Auto) theo bản AI cũ."
+      ],
+      "test_data": [
+       "Dish DISH5 (TL3), well 03, AI-01, frame 10:00 slice 30 (Open)",
+       "Region A: Source Auto"
+      ],
+      "steps": [
+       {
+        "action": "Bấm Sync AI Data.",
+        "expected": "Thao tác bị từ chối; toast 'Well 03 is being edited on PC-LAB2 (user astec) since 10:15 – view only'. Hộp xác nhận có hiện trước khi bị chặn hay không: [CẦN XÁC NHẬN]."
+       },
+       {
+        "action": "Quan sát region A trên frame 10:00 slice 30.",
+        "expected": "Region A không đổi (không thay bằng kết quả AI mới)."
+       }
+      ],
+      "expected_result": "PC chỉ xem bị chặn khi Sync: toast 'Well 03 is being edited on PC-LAB2 (user astec) since 10:15 – view only' và region A không đổi.",
+      "source_refs": [
+       "§AI01EVAL.0-p1",
+       "§AI01EVAL.14.11-p2",
+       "§AI01EVAL.14.11-p3"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-REVIEW-003-18",
+      "title": "PC giữ khóa well (editor) bấm Sync AI Data: được phép, sync chạy sau xác nhận",
+      "req_ids": [
+       "REQ-AI01EVAL-REVIEW-003"
+      ],
+      "covers": [
+       "BR-AI01EVAL-REVIEW-003-4",
+       "BR-AI01EVAL-REVIEW-003-6"
+      ],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Phân quyền (vai trò được phép: Annotator PC giữ khóa well, Sync AI Data)",
+      "preconditions": [
+       "PC đang giữ khóa well 01 (editor), module AI-01.",
+       "Frame 10:00 slice 30 đang Open, kết quả AI đã đổi, region A (Auto) theo bản AI cũ."
+      ],
+      "test_data": [
+       "Dish DISH5 (TL3), well 01, AI-01, frame 10:00 slice 30 (Open)",
+       "Region A: Source Auto"
+      ],
+      "steps": [
+       {
+        "action": "Bấm Sync AI Data; trong hộp xác nhận chọn xác nhận thực hiện.",
+        "expected": "Hộp xác nhận hiện trước; sau khi xác nhận, Sync chạy, không có toast từ chối."
+       },
+       {
+        "action": "Quan sát region A trên frame 10:00 slice 30.",
+        "expected": "Region A được thay bằng kết quả AI mới."
+       }
+      ],
+      "expected_result": "PC giữ khóa well được phép Sync AI Data: hộp xác nhận hiện trước, sau xác nhận region Auto A được thay bằng kết quả AI mới.",
+      "source_refs": [
+       "§AI01EVAL.0-p1",
+       "§AI01EVAL.14.11-p2"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-REVIEW-003-19",
+      "title": "Frame Locked có region Auto đã bị xóa: Sync không làm region quay lại",
+      "req_ids": [
+       "REQ-AI01EVAL-REVIEW-003"
+      ],
+      "covers": [
+       "BR-AI01EVAL-REVIEW-003-1"
+      ],
+      "type": "exception",
+      "priority": "high",
+      "technique": "Error guessing (trạng thái không hợp lệ cho BR-5: region bị xóa trên frame Locked)",
+      "preconditions": [
+       "PC giữ khóa well (editor), well 01, module AI-01.",
+       "Frame 12:00 slice 30 đang Locked, kết quả AI của frame đã đổi."
+      ],
+      "test_data": [
+       "Dish DISH5 (TL3), well 01, AI-01, frame 12:00 slice 30 (Locked)",
+       "Region E: Source Auto, bị xóa khi frame đang Locked"
+      ],
+      "steps": [
+       {
+        "action": "Xóa region E trên frame 12:00 slice 30 (frame đang Locked), rồi bấm Sync AI Data và xác nhận.",
+        "expected": "Sync hoàn tất."
+       },
+       {
+        "action": "Quan sát frame 12:00 slice 30.",
+        "expected": "Region E vẫn không hiện; nút Frame review vẫn Locked."
+       }
+      ],
+      "expected_result": "Trên frame Locked, region Auto đã bị xóa không quay lại sau Sync; nút Frame review vẫn Locked.",
+      "source_refs": [
+       "§AI01EVAL.0-p1"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-REVIEW-003-20",
+      "title": "Mất khóa well khi đang bấm Frame review: thay đổi khóa frame chưa ghi bị bỏ, có thông báo",
+      "req_ids": [
+       "REQ-AI01EVAL-REVIEW-003"
+      ],
+      "covers": [
+       "BR-AI01EVAL-REVIEW-003-2"
+      ],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "Error guessing (dữ liệu đồng thời: hai PC cùng well)",
+      "preconditions": [
+       "PC-LAB2 (user astec) đang giữ khóa well 03 (editor), frame 10:00 slice 30 Open.",
+       "PC-LAB3 (user astec) đang mở well 03 ở chế độ view only."
+      ],
+      "test_data": [
+       "Dish DISH5 (TL3), well 03, AI-01, frame 10:00 slice 30",
+       "PC-LAB2 (user astec) giữ khóa; PC-LAB3 (user astec) take over"
+      ],
+      "steps": [
+       {
+        "action": "Trên PC-LAB2, bấm Frame review trên frame 10:00 slice 30 để khóa frame.",
+        "expected": "Nút chuyển sang Locked trên PC-LAB2 (thay đổi chưa ghi)."
+       },
+       {
+        "action": "Trước khi PC-LAB2 ghi, PC-LAB3 take over well 03 và xác nhận.",
+        "expected": "PC-LAB3 giữ khóa well 03."
+       },
+       {
+        "action": "PC-LAB2 thực hiện lần ghi tiếp theo (autosave) hoặc làm mới khóa.",
+        "expected": "Toast 'Well 03 was taken over by PC-LAB3 (user astec) – your last changes were not saved'; thay đổi khóa frame chưa ghi bị bỏ."
+       }
+      ],
+      "expected_result": "Khi PC-LAB2 mất khóa well 03 trước khi ghi, hiển thị toast 'Well 03 was taken over by PC-LAB3 (user astec) – your last changes were not saved' và thay đổi khóa frame chưa ghi bị bỏ.",
+      "source_refs": [
+       "§AI01EVAL.14.11-p2",
+       "§AI01EVAL.14.11-p3"
+      ]
+     }
+    ],
+    "not_applicable": [
+     {
+      "type": "boundary",
+      "reason": "business_rules của REQ-AI01EVAL-REVIEW-003 không có giới hạn số, độ dài hay thời gian nào; trạng thái khóa frame chỉ có hai giá trị Open / Locked và các chuyển trạng thái đã được phủ bởi TC-03, TC-04."
+     }
+    ]
+   },
+   {
+    "req_id": "REQ-AI01EVAL-REVIEW-004",
+    "test_cases": [
+     {
+      "id": "TC-AI01EVAL-REVIEW-004-01",
+      "title": "Hàng Frame review và dòng phân cách hiển thị trên AI-01, AI-02, AI-05, AI-09",
+      "req_ids": [
+       "REQ-AI01EVAL-REVIEW-004"
+      ],
+      "covers": [
+       "BR-AI01EVAL-REVIEW-004-1",
+       "AC-AI01EVAL-REVIEW-004-1"
+      ],
+      "type": "happy",
+      "priority": "medium",
+      "technique": "EP (nhóm module hiển thị)",
+      "preconditions": [
+       "Đã mở well 01 của dish TL3 DISH5 trên tab Feedback > AI Annotation.",
+       "Well có frame đang hiển thị (frame 10:00, slice 30)."
+      ],
+      "test_data": [
+       "Dish TL3 DISH5, well 01, frame 10:00 slice 30",
+       "Lần lượt chọn AI-01, AI-02, AI-05, AI-09 trong trường AI Module"
+      ],
+      "steps": [
+       {
+        "action": "Chọn AI-01 trong trường AI Module.",
+        "expected": "Hàng 'Frame review' (tiêu đề + nút 'Open' hoặc 'Locked') và dòng phân cách hiển thị."
+       },
+       {
+        "action": "Chọn AI-02 trong trường AI Module.",
+        "expected": "Hàng 'Frame review' và dòng phân cách hiển thị."
+       },
+       {
+        "action": "Chọn AI-05 trong trường AI Module.",
+        "expected": "Hàng 'Frame review' và dòng phân cách hiển thị."
+       },
+       {
+        "action": "Chọn AI-09 trong trường AI Module.",
+        "expected": "Hàng 'Frame review' và dòng phân cách hiển thị."
+       }
+      ],
+      "expected_result": "Ở cả bốn module AI-01, AI-02, AI-05, AI-09, hàng 'Frame review' (tiêu đề và một nút toggle) và dòng phân cách đều hiển thị.",
+      "source_refs": [
+       "§AI01EVAL.0-p1"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-REVIEW-004-02",
+      "title": "Hàng Frame review và dòng phân cách ẩn trên AI-03, AI-04, AI-06, AI-07",
+      "req_ids": [
+       "REQ-AI01EVAL-REVIEW-004"
+      ],
+      "covers": [
+       "BR-AI01EVAL-REVIEW-004-2",
+       "AC-AI01EVAL-REVIEW-004-2"
+      ],
+      "type": "happy",
+      "priority": "medium",
+      "technique": "EP (nhóm module ẩn)",
+      "preconditions": [
+       "Đã mở well 01 của dish TL3 DISH5 trên tab Feedback > AI Annotation.",
+       "Well có frame đang hiển thị (frame 10:00)."
+      ],
+      "test_data": [
+       "Dish TL3 DISH5, well 01, frame 10:00",
+       "Lần lượt chọn AI-03, AI-04, AI-06, AI-07 trong trường AI Module"
+      ],
+      "steps": [
+       {
+        "action": "Chọn AI-03 trong trường AI Module.",
+        "expected": "Hàng 'Frame review' và dòng phân cách không hiển thị."
+       },
+       {
+        "action": "Chọn AI-04 trong trường AI Module.",
+        "expected": "Hàng 'Frame review' và dòng phân cách không hiển thị."
+       },
+       {
+        "action": "Chọn AI-06 trong trường AI Module.",
+        "expected": "Hàng 'Frame review' và dòng phân cách không hiển thị."
+       },
+       {
+        "action": "Chọn AI-07 trong trường AI Module.",
+        "expected": "Hàng 'Frame review' và dòng phân cách không hiển thị."
+       }
+      ],
+      "expected_result": "Ở cả bốn module AI-03, AI-04, AI-06, AI-07, hàng 'Frame review' và dòng phân cách đều không hiển thị.",
+      "source_refs": [
+       "§AI01EVAL.0-p1"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-REVIEW-004-03",
+      "title": "Chọn AI-08 hoặc AI-10: hiển thị hàng Frame review chưa được spec xác định",
+      "req_ids": [
+       "REQ-AI01EVAL-REVIEW-004"
+      ],
+      "covers": [],
+      "type": "negative",
+      "priority": "medium",
+      "technique": "EP (module ngoài hai nhóm nêu trong spec) / error guessing",
+      "preconditions": [
+       "Đã mở well 01 của dish TL3 DISH5 trên tab Feedback > AI Annotation.",
+       "Well có frame đang hiển thị (frame 10:00)."
+      ],
+      "test_data": [
+       "Dish TL3 DISH5, well 01, frame 10:00",
+       "Module AI-08 (Morphometry) và AI-10 (Gardner)"
+      ],
+      "steps": [
+       {
+        "action": "Chọn AI-08 trong trường AI Module.",
+        "expected": "[CẦN XÁC NHẬN] Spec không nêu hàng Frame review hiển thị hay ẩn trên AI-08 (Q-AI01EVAL-010)."
+       },
+       {
+        "action": "Chọn AI-10 trong trường AI Module.",
+        "expected": "[CẦN XÁC NHẬN] Spec không nêu hàng Frame review hiển thị hay ẩn trên AI-10 (Q-AI01EVAL-010)."
+       }
+      ],
+      "expected_result": "[CẦN XÁC NHẬN] Hành vi hiển thị hàng Frame review và dòng phân cách trên AI-08 và AI-10 (Q-AI01EVAL-010). Theo chữ 'only' của spec thì ẩn, nhưng chưa được xác nhận.",
+      "source_refs": [
+       "§AI01EVAL.0-p1",
+       "§AI01EVAL.3.8-p4",
+       "§AI01EVAL.14.11-p2"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-REVIEW-004-04",
+      "title": "PC giữ khóa well (editor): hàng Frame review hiển thị và nút bấm được trên AI-01, AI-05, AI-09",
+      "req_ids": [
+       "REQ-AI01EVAL-REVIEW-004"
+      ],
+      "covers": [
+       "BR-AI01EVAL-REVIEW-004-1",
+       "AC-AI01EVAL-REVIEW-004-1"
+      ],
+      "type": "authorization",
+      "priority": "medium",
+      "technique": "Phân quyền (vai trò được phép)",
+      "preconditions": [
+       "PC-LAB1 giữ khóa well 01 (vai trò Annotator – PC giữ khóa well, editor) của dish TL3 DISH5.",
+       "Đang ở tab Feedback > AI Annotation, frame 10:00 đang hiển thị."
+      ],
+      "test_data": [
+       "PC-LAB1 (editor), dish TL3 DISH5, well 01, frame 10:00 slice 30",
+       "Module AI-01, AI-05, AI-09"
+      ],
+      "steps": [
+       {
+        "action": "Chọn AI-01 trong trường AI Module.",
+        "expected": "Hàng 'Frame review' và dòng phân cách hiển thị; nút toggle không mờ, bấm được."
+       },
+       {
+        "action": "Chọn AI-05, rồi chọn AI-09.",
+        "expected": "Ở mỗi module, hàng 'Frame review' hiển thị và nút toggle không mờ, bấm được."
+       }
+      ],
+      "expected_result": "PC giữ khóa (editor) thấy hàng 'Frame review' hiển thị và nút toggle bấm được trên AI-01, AI-05, AI-09, không có thông báo 'view only'.",
+      "source_refs": [
+       "§AI01EVAL.0-p1",
+       "§AI01EVAL.14.11-p2"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-REVIEW-004-05",
+      "title": "PC chỉ xem (view only): hàng Frame review vẫn hiển thị nhưng mờ, bấm nút bị chặn",
+      "req_ids": [
+       "REQ-AI01EVAL-REVIEW-004"
+      ],
+      "covers": [
+       "BR-AI01EVAL-REVIEW-004-1",
+       "AC-AI01EVAL-REVIEW-004-1"
+      ],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Phân quyền (vai trò bị cấm)",
+      "preconditions": [
+       "Well 01 của dish TL3 DISH5 đang được PC-LAB2 (user astec) giữ khóa từ 10:15 (held).",
+       "PC hiện tại là view only, đang ở AI-01, frame 10:00 đang hiển thị, trạng thái khóa frame 10:00 là 'Open'."
+      ],
+      "test_data": [
+       "PC hiện tại: PC-LAB3 (view only), well 01, frame 10:00",
+       "Holder: PC-LAB2 (user astec), since 10:15"
+      ],
+      "steps": [
+       {
+        "action": "Quan sát hàng 'Frame review' và dòng phân cách khi đang ở AI-01.",
+        "expected": "Hàng 'Frame review' và dòng phân cách vẫn hiển thị; nút toggle mờ (dimmed)."
+       },
+       {
+        "action": "Bấm nút toggle 'Open'.",
+        "expected": "Nút vẫn 'Open', frame 10:00 không bị khóa; hiện toast từ chối theo mẫu 'Well 01 is being edited on PC-LAB2 (user astec) since 10:15 – view only'."
+       }
+      ],
+      "expected_result": "PC chỉ xem: hàng 'Frame review' và dòng phân cách vẫn hiển thị nhưng mờ; bấm nút không đổi khóa frame và hiện toast từ chối nêu PC đang giữ khóa.",
+      "source_refs": [
+       "§AI01EVAL.0-p1",
+       "§AI01EVAL.14.11-p2",
+       "§AI01EVAL.14.11-p3"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-REVIEW-004-06",
+      "title": "Đổi qua lại giữa module hiển thị và module ẩn: hàng Frame review không sót lại",
+      "req_ids": [
+       "REQ-AI01EVAL-REVIEW-004"
+      ],
+      "covers": [
+       "BR-AI01EVAL-REVIEW-004-1",
+       "BR-AI01EVAL-REVIEW-004-2",
+       "AC-AI01EVAL-REVIEW-004-1",
+       "AC-AI01EVAL-REVIEW-004-2"
+      ],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "Chuyển trạng thái (module hiển thị <-> module ẩn)",
+      "preconditions": [
+       "Đã mở well 01 của dish TL3 DISH5 trên tab Feedback > AI Annotation.",
+       "Well có frame đang hiển thị (frame 10:00)."
+      ],
+      "test_data": [
+       "Dish TL3 DISH5, well 01, frame 10:00",
+       "Chuỗi chuyển module: AI-01 -> AI-03 -> AI-06 -> AI-05"
+      ],
+      "steps": [
+       {
+        "action": "Chọn AI-01.",
+        "expected": "Hàng 'Frame review' và dòng phân cách hiển thị."
+       },
+       {
+        "action": "Chọn AI-03.",
+        "expected": "Hàng 'Frame review' và dòng phân cách không hiển thị."
+       },
+       {
+        "action": "Chọn AI-06.",
+        "expected": "Hàng 'Frame review' và dòng phân cách vẫn không hiển thị, không còn sót lại từ module trước."
+       },
+       {
+        "action": "Chọn AI-05.",
+        "expected": "Hàng 'Frame review' và dòng phân cách hiển thị lại."
+       }
+      ],
+      "expected_result": "Hàng 'Frame review' và dòng phân cách luôn theo module đang chọn: ẩn trên AI-03 và AI-06, hiện lại trên AI-05, không sót lại khi đổi module.",
+      "source_refs": [
+       "§AI01EVAL.0-p1"
+      ]
+     }
+    ],
+    "not_applicable": [
+     {
+      "type": "boundary",
+      "reason": "BR-AI01EVAL-REVIEW-004-1 và -2 là quy tắc hiển thị theo danh sách module, không có giới hạn số, độ dài hay thời gian nào để phân tích giá trị biên."
+     }
+    ]
+   },
+   {
+    "req_id": "REQ-AI01EVAL-REVIEW-005",
+    "test_cases": [
+     {
+      "id": "TC-AI01EVAL-REVIEW-005-01",
+      "title": "Khóa 1 frame tạo file lock đúng cấu trúc",
+      "req_ids": [
+       "REQ-AI01EVAL-REVIEW-005"
+      ],
+      "covers": [
+       "BR-AI01EVAL-REVIEW-005-1",
+       "BR-AI01EVAL-REVIEW-005-3",
+       "AC-AI01EVAL-REVIEW-005-1"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "EP, kiểm nội dung file",
+      "preconditions": [
+       "Dish DISH5 (TL3) có thư mục annotation D:\\data astec\\result\\20200414155606\\DISH5.",
+       "Well 01 đang mở ở module AI-01; chưa có file 01-ai01-lock.json trong thư mục feedback\\.",
+       "Người dùng chưa đổi khóa nào trong session."
+      ],
+      "test_data": [
+       "Well 01, AI-01, frame có time folder 0000061 (TL3, 7 chữ số).",
+       "Đường dẫn kỳ vọng: D:\\data astec\\result\\20200414155606\\DISH5\\feedback\\01-ai01-lock.json"
+      ],
+      "steps": [
+       {
+        "action": "Chọn frame 0000061 của well 01, bấm nút Frame review (Open) để khóa frame.",
+        "expected": "Nút đổi sang Locked; sau độ trễ autosave, file 01-ai01-lock.json xuất hiện trong thư mục feedback\\."
+       },
+       {
+        "action": "Mở file 01-ai01-lock.json bằng trình soạn thảo (chỉ xem, không sửa).",
+        "expected": "File có 3 key: aiModuleType = AI_01; updatedAt gồm 14 chữ số theo yyyyMMddHHmmss; locked_frames = [\"0000061\"]."
+       }
+      ],
+      "expected_result": "File 01-ai01-lock.json nằm trong feedback\\ của dish, aiModuleType = AI_01, locked_frames chứa đúng 1 phần tử \"0000061\", updatedAt có 14 chữ số.",
+      "source_refs": [
+       "§AI01EVAL.0-p1",
+       "§AI01EVAL.14.4-p1"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-REVIEW-005-02",
+      "title": "Mỗi dish + well + module có một file lock riêng",
+      "req_ids": [
+       "REQ-AI01EVAL-REVIEW-005"
+      ],
+      "covers": [
+       "BR-AI01EVAL-REVIEW-005-1"
+      ],
+      "type": "happy",
+      "priority": "medium",
+      "technique": "EP (phân lớp dish/well/module)",
+      "preconditions": [
+       "Dish DISH5 (TL3) có thư mục annotation D:\\data astec\\result\\20200414155606\\DISH5.",
+       "Chưa có file lock nào trong feedback\\."
+      ],
+      "test_data": [
+       "Well 01 AI-01, frame 0000061.",
+       "Well 01 AI-02, frame 0000061.",
+       "Well 02 AI-01, frame 0000005."
+      ],
+      "steps": [
+       {
+        "action": "Khóa frame 0000061 của well 01 ở AI-01, chờ autosave.",
+        "expected": "Tạo file 01-ai01-lock.json trong feedback\\."
+       },
+       {
+        "action": "Chuyển sang well 01 ở AI-02, khóa frame 0000061, chờ autosave.",
+        "expected": "Tạo file 01-ai02-lock.json; file 01-ai01-lock.json không đổi."
+       },
+       {
+        "action": "Chuyển sang well 02 ở AI-01, khóa frame 0000005, chờ autosave.",
+        "expected": "Tạo file 02-ai01-lock.json; hai file well 01 không đổi."
+       }
+      ],
+      "expected_result": "Có đúng 3 file riêng: 01-ai01-lock.json, 01-ai02-lock.json, 02-ai01-lock.json trong feedback\\; mỗi file chỉ chứa khóa của đúng well + module của nó.",
+      "source_refs": [
+       "§AI01EVAL.0-p1",
+       "§AI01EVAL.14.4-p1"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-REVIEW-005-03",
+      "title": "aiModuleType đúng cho AI-02, AI-05, AI-09",
+      "req_ids": [
+       "REQ-AI01EVAL-REVIEW-005"
+      ],
+      "covers": [
+       "BR-AI01EVAL-REVIEW-005-2",
+       "BR-AI01EVAL-REVIEW-005-3",
+       "AC-AI01EVAL-REVIEW-005-1"
+      ],
+      "type": "happy",
+      "priority": "medium",
+      "technique": "EP (từng module được phép)",
+      "preconditions": [
+       "Dish DISH5 (TL3) có thư mục annotation; chưa có file lock của well 01 ở các module dưới đây."
+      ],
+      "test_data": [
+       "Well 01 AI-02, frame 0000061 (kỳ vọng AI_02).",
+       "Well 01 AI-05, frame 0000061 (kỳ vọng AI_05).",
+       "Well 01 AI-09, frame 0000061 (kỳ vọng AI_09)."
+      ],
+      "steps": [
+       {
+        "action": "Ở AI-02, khóa frame 0000061, chờ autosave, mở 01-ai02-lock.json.",
+        "expected": "aiModuleType = AI_02; locked_frames = [\"0000061\"]."
+       },
+       {
+        "action": "Ở AI-05, khóa frame 0000061, chờ autosave, mở 01-ai05-lock.json.",
+        "expected": "aiModuleType = AI_05; locked_frames = [\"0000061\"]."
+       },
+       {
+        "action": "Ở AI-09, khóa frame 0000061, chờ autosave, mở 01-ai09-lock.json.",
+        "expected": "aiModuleType = AI_09; locked_frames = [\"0000061\"]."
+       }
+      ],
+      "expected_result": "Mỗi module AI-02, AI-05, AI-09 có file lock riêng với aiModuleType đúng module (AI_02, AI_05, AI_09).",
+      "source_refs": [
+       "§AI01EVAL.0-p1",
+       "§AI01EVAL.14.4-p1"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-REVIEW-005-04",
+      "title": "Khóa nhiều frame: locked_frames sắp xếp tăng dần",
+      "req_ids": [
+       "REQ-AI01EVAL-REVIEW-005"
+      ],
+      "covers": [
+       "BR-AI01EVAL-REVIEW-005-4",
+       "AC-AI01EVAL-REVIEW-005-2"
+      ],
+      "type": "happy",
+      "priority": "medium",
+      "technique": "EP (thứ tự thao tác)",
+      "preconditions": [
+       "Well 01 AI-01 của DISH5 (TL3) có các frame 0000120, 0000005, 0000061.",
+       "Chưa có file 01-ai01-lock.json."
+      ],
+      "test_data": [
+       "Thứ tự khóa: 0000120, rồi 0000005, rồi 0000061.",
+       "Kỳ vọng locked_frames: [\"0000005\", \"0000061\", \"0000120\"]."
+      ],
+      "steps": [
+       {
+        "action": "Khóa frame 0000120, khóa frame 0000005, khóa frame 0000061 (theo đúng thứ tự này), chờ autosave.",
+        "expected": "Sau autosave, file 01-ai01-lock.json tồn tại."
+       },
+       {
+        "action": "Mở file 01-ai01-lock.json.",
+        "expected": "locked_frames = [\"0000005\", \"0000061\", \"0000120\"] (tăng dần, không theo thứ tự khóa)."
+       }
+      ],
+      "expected_result": "locked_frames gồm đủ 3 time folder và sắp xếp tăng dần: [\"0000005\", \"0000061\", \"0000120\"].",
+      "source_refs": [
+       "§AI01EVAL.14.4-p1"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-REVIEW-005-05",
+      "title": "Gỡ khóa frame cuối cùng: file được ghi với danh sách rỗng, không xóa file",
+      "req_ids": [
+       "REQ-AI01EVAL-REVIEW-005"
+      ],
+      "covers": [
+       "BR-AI01EVAL-REVIEW-005-6",
+       "AC-AI01EVAL-REVIEW-005-3"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "State transition (đã khóa → mở hết khóa)",
+      "preconditions": [
+       "File 01-ai01-lock.json đã có locked_frames = [\"0000005\", \"0000061\"] (đã autosave).",
+       "Hai frame 0000005 và 0000061 đang Locked."
+      ],
+      "test_data": [
+       "Frame 0000005 và 0000061 của well 01 AI-01."
+      ],
+      "steps": [
+       {
+        "action": "Bấm Frame review (Locked → Open) trên frame 0000005, rồi trên frame 0000061; chờ autosave.",
+        "expected": "Hai nút đều về Open."
+       },
+       {
+        "action": "Kiểm tra thư mục feedback\\ và mở 01-ai01-lock.json.",
+        "expected": "File 01-ai01-lock.json vẫn tồn tại (không bị xóa); locked_frames = []."
+       }
+      ],
+      "expected_result": "File 01-ai01-lock.json tồn tại với locked_frames: [] (danh sách rỗng), không bị xóa.",
+      "source_refs": [
+       "§AI01EVAL.14.4-p1"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-REVIEW-005-06",
+      "title": "Mở well mà chưa đổi khóa không tạo hoặc ghi lại file lock",
+      "req_ids": [
+       "REQ-AI01EVAL-REVIEW-005"
+      ],
+      "covers": [
+       "BR-AI01EVAL-REVIEW-005-7",
+       "AC-AI01EVAL-REVIEW-005-5"
+      ],
+      "type": "happy",
+      "priority": "medium",
+      "technique": "EP (well có/không có file lock)",
+      "preconditions": [
+       "Well 02 AI-01 của DISH5: chưa có file 02-ai01-lock.json.",
+       "Well 03 AI-01 của DISH5: có file 03-ai01-lock.json với locked_frames = [\"0000005\"], updatedAt = 20261201093000."
+      ],
+      "test_data": [
+       "Well 02 và well 03, module AI-01, không đổi khóa nào trong session."
+      ],
+      "steps": [
+       {
+        "action": "Mở well 02 ở AI-01, chờ 5 giây, kiểm tra thư mục feedback\\.",
+        "expected": "Không có file 02-ai01-lock.json nào được tạo."
+       },
+       {
+        "action": "Mở well 03 ở AI-01, chờ 5 giây, kiểm tra 03-ai01-lock.json và thư mục feedback\\.",
+        "expected": "03-ai01-lock.json giữ nguyên updatedAt = 20261201093000 và nội dung; không tạo 03-ai01-lock.json.bak."
+       }
+      ],
+      "expected_result": "Mở well không kèm đổi khóa không tạo file lock mới và không ghi lại file lock đã có.",
+      "source_refs": [
+       "§AI01EVAL.14.4-p1"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-REVIEW-005-07",
+      "title": "Khóa rồi hoàn tác trước khi autosave: không ghi lại file",
+      "req_ids": [
+       "REQ-AI01EVAL-REVIEW-005"
+      ],
+      "covers": [
+       "BR-AI01EVAL-REVIEW-005-5",
+       "AC-AI01EVAL-REVIEW-005-4"
+      ],
+      "type": "happy",
+      "priority": "medium",
+      "technique": "State transition (thay đổi rồi hoàn tác)",
+      "preconditions": [
+       "File 01-ai01-lock.json đã có locked_frames = [\"0000061\"], updatedAt = 20261201100000 (đã autosave).",
+       "Frame 0000005 đang Open, frame 0000061 đang Locked."
+      ],
+      "test_data": [
+       "Frame 0000005 của well 01 AI-01."
+      ],
+      "steps": [
+       {
+        "action": "Bấm Frame review trên frame 0000005 (Open → Locked).",
+        "expected": "Nút đổi sang Locked; autosave chưa ghi (chưa hết độ trễ)."
+       },
+       {
+        "action": "Trong độ trễ autosave, nhấn Ctrl+Z để hoàn tác.",
+        "expected": "Nút frame 0000005 về Open; nội dung khóa trở về [\"0000061\"]."
+       },
+       {
+        "action": "Chờ qua độ trễ autosave, kiểm tra 01-ai01-lock.json và thư mục feedback\\.",
+        "expected": "updatedAt vẫn 20261201100000; không có file .bak mới được tạo."
+       }
+      ],
+      "expected_result": "Khi nội dung trở về đúng như file đang có, không ghi lại file lock (updatedAt và .bak không đổi).",
+      "source_refs": [
+       "§AI01EVAL.14.4-p1"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-REVIEW-005-08",
+      "title": "Thay đổi khóa không làm đổi file fb",
+      "req_ids": [
+       "REQ-AI01EVAL-REVIEW-005"
+      ],
+      "covers": [
+       "BR-AI01EVAL-REVIEW-005-8"
+      ],
+      "type": "happy",
+      "priority": "medium",
+      "technique": "Kiểm tách biệt file (side effect)",
+      "preconditions": [
+       "Well 01 AI-01 của DISH5 đã có file feedback 01-ai01-fb.json với ít nhất 1 region Manual.",
+       "Chưa có file 01-ai01-lock.json."
+      ],
+      "test_data": [
+       "Frame 0000061 của well 01 AI-01 (có region trong fb)."
+      ],
+      "steps": [
+       {
+        "action": "Ghi lại nội dung và updatedAt của feedback\\01-ai01-fb.json trước khi thao tác.",
+        "expected": "Có giá trị ban đầu để so sánh."
+       },
+       {
+        "action": "Bấm Frame review để khóa frame 0000061, chờ autosave.",
+        "expected": "Tạo 01-ai01-lock.json; trạng thái khóa không xuất hiện trong 01-ai01-fb.json."
+       },
+       {
+        "action": "So sánh 01-ai01-fb.json với bản ghi lại ở bước 1; kiểm tra không có 01-ai01-fb.json.bak mới.",
+        "expected": "01-ai01-fb.json không đổi nội dung, không có key liên quan lock, không tạo .bak mới do thao tác khóa."
+       }
+      ],
+      "expected_result": "Thay đổi khóa chỉ ghi file 01-ai01-lock.json; file fb giữ nguyên nội dung và định dạng.",
+      "source_refs": [
+       "§AI01EVAL.14.4-p1"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-REVIEW-005-09",
+      "title": "File lock được tạo .bak một thế hệ khi ghi lần 2",
+      "req_ids": [
+       "REQ-AI01EVAL-REVIEW-005"
+      ],
+      "covers": [
+       "BR-AI01EVAL-REVIEW-005-5"
+      ],
+      "type": "happy",
+      "priority": "medium",
+      "technique": "State transition (ghi nhiều lần)",
+      "preconditions": [
+       "Well 01 AI-01 của DISH5, chưa có file 01-ai01-lock.json."
+      ],
+      "test_data": [
+       "Lần ghi 1: locked_frames = [\"0000061\"].",
+       "Lần ghi 2: thêm frame 0000005, kỳ vọng locked_frames = [\"0000005\", \"0000061\"]."
+      ],
+      "steps": [
+       {
+        "action": "Khóa frame 0000061, chờ autosave (lần ghi 1).",
+        "expected": "Tạo 01-ai01-lock.json với locked_frames = [\"0000061\"]."
+       },
+       {
+        "action": "Khóa thêm frame 0000005, chờ autosave (lần ghi 2).",
+        "expected": "01-ai01-lock.json có locked_frames = [\"0000005\", \"0000061\"]; có file .bak của lock (dự kiến 01-ai01-lock.json.bak [CẦN XÁC NHẬN] tên file .bak) chứa nội dung lần ghi 1 [\"0000061\"]."
+       },
+       {
+        "action": "Thực hiện thêm một lần ghi nữa, kiểm tra thư mục feedback\\.",
+        "expected": "Chỉ có một thế hệ .bak; .bak chứa nội dung của lần ghi ngay trước đó."
+       }
+      ],
+      "expected_result": "Ghi lần 2 tạo .bak chứa nội dung lần 1; chỉ giữ một thế hệ .bak cho file lock.",
+      "source_refs": [
+       "§AI01EVAL.14.4-p1"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-REVIEW-005-10",
+      "title": "Time folder TL4 14 chữ số (biên trên) được ghi đúng",
+      "req_ids": [
+       "REQ-AI01EVAL-REVIEW-005"
+      ],
+      "covers": [
+       "BR-AI01EVAL-REVIEW-005-4"
+      ],
+      "type": "boundary",
+      "priority": "medium",
+      "technique": "BVA (độ dài 14 chữ số = max)",
+      "preconditions": [
+       "Dish TL4 có thư mục annotation D:\\data astec\\result\\20191203000000\\DISH7 (ví dụ TL4).",
+       "Well 01 AI-01 có frame với time folder 14 chữ số."
+      ],
+      "test_data": [
+       "Time folder 20191203143300 (14 chữ số, TL4)."
+      ],
+      "steps": [
+       {
+        "action": "Khóa frame 20191203143300 của well 01 AI-01, chờ autosave.",
+        "expected": "Tạo 01-ai01-lock.json trong feedback\\ của DISH7."
+       },
+       {
+        "action": "Mở 01-ai01-lock.json.",
+        "expected": "locked_frames = [\"20191203143300\"] (đủ 14 chữ số, không cắt, không đệm)."
+       }
+      ],
+      "expected_result": "Time folder 14 chữ số được ghi nguyên vẹn trong locked_frames.",
+      "source_refs": [
+       "§AI01EVAL.14.4-p1"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-REVIEW-005-11",
+      "title": "Time folder 6 chữ số (dưới biên TL3) được xử lý theo spec",
+      "req_ids": [
+       "REQ-AI01EVAL-REVIEW-005"
+      ],
+      "covers": [
+       "BR-AI01EVAL-REVIEW-005-4"
+      ],
+      "type": "boundary",
+      "priority": "medium",
+      "technique": "BVA (độ dài min-1 = 6 chữ số)",
+      "preconditions": [
+       "Well 01 AI-01 của DISH5 (TL3) có frame với time folder 6 chữ số (không đúng quy ước TL3 7 chữ số)."
+      ],
+      "test_data": [
+       "Time folder 000061 (6 chữ số)."
+      ],
+      "steps": [
+       {
+        "action": "Khóa frame 000061, chờ autosave.",
+        "expected": "[CẦN XÁC NHẬN] Spec không nêu cách xử lý time folder không đúng 7 hoặc 14 chữ số. Không tự chọn kết quả."
+       }
+      ],
+      "expected_result": "[CẦN XÁC NHẬN] Kết quả khi time folder có 6 chữ số (min-1 của TL3 7 chữ số): được ghi, bị bỏ qua hay báo lỗi.",
+      "source_refs": [
+       "§AI01EVAL.14.4-p1"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-REVIEW-005-12",
+      "title": "Time folder 15 chữ số (trên biên TL4) được xử lý theo spec",
+      "req_ids": [
+       "REQ-AI01EVAL-REVIEW-005"
+      ],
+      "covers": [
+       "BR-AI01EVAL-REVIEW-005-4"
+      ],
+      "type": "boundary",
+      "priority": "medium",
+      "technique": "BVA (độ dài max+1 = 15 chữ số)",
+      "preconditions": [
+       "Well 01 AI-01 của dish TL4 có frame với time folder 15 chữ số (không đúng quy ước TL4 14 chữ số)."
+      ],
+      "test_data": [
+       "Time folder 201912031433000 (15 chữ số)."
+      ],
+      "steps": [
+       {
+        "action": "Khóa frame 201912031433000, chờ autosave.",
+        "expected": "[CẦN XÁC NHẬN] Spec không nêu cách xử lý time folder vượt 14 chữ số."
+       }
+      ],
+      "expected_result": "[CẦN XÁC NHẬN] Kết quả khi time folder có 15 chữ số (max+1 của TL4 14 chữ số): được ghi, bị bỏ qua hay báo lỗi.",
+      "source_refs": [
+       "§AI01EVAL.14.4-p1"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-REVIEW-005-13",
+      "title": "Độ trễ autosave: chưa ghi trước ngưỡng, ghi sau ngưỡng",
+      "req_ids": [
+       "REQ-AI01EVAL-REVIEW-005"
+      ],
+      "covers": [
+       "BR-AI01EVAL-REVIEW-005-5"
+      ],
+      "type": "boundary",
+      "priority": "medium",
+      "technique": "BVA (thời gian: dưới ngưỡng và trên ngưỡng)",
+      "preconditions": [
+       "Well 01 AI-01 của DISH5, chưa có file 01-ai01-lock.json.",
+       "Ngưỡng độ trễ autosave: spec tham chiếu §14.2 (không có trong file spec này); context chung ghi ≈ 1 s. Giá trị chính xác [CẦN XÁC NHẬN]."
+      ],
+      "test_data": [
+       "Khóa frame 0000061 tại t = 0 s; kiểm tra tại t = 0.5 s và t = 3 s."
+      ],
+      "steps": [
+       {
+        "action": "Khóa frame 0000061, kiểm tra thư mục feedback\\ ở t = 0.5 s.",
+        "expected": "Chưa có 01-ai01-lock.json (chưa qua độ trễ)."
+       },
+       {
+        "action": "Kiểm tra lại ở t = 3 s.",
+        "expected": "Đã có 01-ai01-lock.json với locked_frames = [\"0000061\"]. [CẦN XÁC NHẬN] mốc thời gian chính xác của độ trễ."
+       }
+      ],
+      "expected_result": "File lock chỉ xuất hiện sau khi qua độ trễ autosave; trước đó chưa ghi. [CẦN XÁC NHẬN] giá trị độ trễ chính xác để kiểm đúng biên.",
+      "source_refs": [
+       "§AI01EVAL.14.4-p1"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-REVIEW-005-14",
+      "title": "AI-03, AI-04, AI-06, AI-07 không có file lock",
+      "req_ids": [
+       "REQ-AI01EVAL-REVIEW-005"
+      ],
+      "covers": [
+       "BR-AI01EVAL-REVIEW-005-2",
+       "AC-AI01EVAL-REVIEW-005-6"
+      ],
+      "type": "negative",
+      "priority": "medium",
+      "technique": "EP (module ngoài phạm vi)",
+      "preconditions": [
+       "Dish DISH5 (TL3) có thư mục annotation; well 01 đã có dữ liệu ở các module AI-03, AI-04, AI-06, AI-07."
+      ],
+      "test_data": [
+       "Well 01 với AI-03, AI-04, AI-06, AI-07 lần lượt."
+      ],
+      "steps": [
+       {
+        "action": "Mở well 01 ở AI-03, AI-04, AI-06, AI-07 lần lượt, chờ autosave, kiểm tra hàng Frame review.",
+        "expected": "Hàng Frame review ẩn ở cả bốn module; không có nút khóa để bấm."
+       },
+       {
+        "action": "Kiểm tra thư mục feedback\\ của DISH5.",
+        "expected": "Không có file NN-ai03-lock.json, NN-ai04-lock.json, NN-ai06-lock.json, NN-ai07-lock.json nào."
+       }
+      ],
+      "expected_result": "Với AI-03, AI-04, AI-06, AI-07 không có nút Frame review và không có file lock nào được tạo.",
+      "source_refs": [
+       "§AI01EVAL.0-p1",
+       "§AI01EVAL.14.4-p1"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-REVIEW-005-15",
+      "title": "Thư mục annotation của dish không tồn tại khi khóa frame",
+      "req_ids": [
+       "REQ-AI01EVAL-REVIEW-005"
+      ],
+      "covers": [
+       "BR-AI01EVAL-REVIEW-005-1"
+      ],
+      "type": "negative",
+      "priority": "medium",
+      "technique": "Error guessing (thiếu dữ liệu bắt buộc)",
+      "preconditions": [
+       "Dish có mAnnotationFolder trỏ tới thư mục không tồn tại: D:\\data astec\\result\\20200414155606\\DISH9 (đã xóa hoặc không truy cập được)."
+      ],
+      "test_data": [
+       "Well 01 AI-01, frame 0000061."
+      ],
+      "steps": [
+       {
+        "action": "Bấm Frame review để khóa frame 0000061, chờ qua độ trễ autosave.",
+        "expected": "[CẦN XÁC NHẬN] Spec không nêu hành vi của file lock khi thư mục dish không tồn tại (với file fb, spec nêu lỗi và không tạo gì)."
+       }
+      ],
+      "expected_result": "[CẦN XÁC NHẬN] Hành vi khi thư mục annotation của dish không tồn tại: không tạo thư mục/file, thông báo lỗi gì. Không tự chọn.",
+      "source_refs": [
+       "§AI01EVAL.14.4-p1"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-REVIEW-005-16",
+      "title": "PC giữ khóa well (editor) được khóa frame và file lock được ghi",
+      "req_ids": [
+       "REQ-AI01EVAL-REVIEW-005"
+      ],
+      "covers": [
+       "BR-AI01EVAL-REVIEW-005-5",
+       "AC-AI01EVAL-REVIEW-005-1"
+      ],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Phân quyền (vai trò được phép)",
+      "preconditions": [
+       "PC-LAB1 đang giữ khóa well 01 (editor) của DISH5.",
+       "Chưa có file 01-ai01-lock.json."
+      ],
+      "test_data": [
+       "Frame 0000061 của well 01 AI-01."
+      ],
+      "steps": [
+       {
+        "action": "Bấm Frame review để khóa frame 0000061, chờ autosave.",
+        "expected": "Nút đổi sang Locked; file 01-ai01-lock.json được ghi với locked_frames = [\"0000061\"]."
+       }
+      ],
+      "expected_result": "Annotator giữ khóa well (editor) khóa được frame; file 01-ai01-lock.json được tạo đúng nội dung.",
+      "source_refs": [
+       "§AI01EVAL.0-p1",
+       "§AI01EVAL.14.11-p2"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-REVIEW-005-17",
+      "title": "PC chỉ xem (view only) bị chặn khi bấm Frame review",
+      "req_ids": [
+       "REQ-AI01EVAL-REVIEW-005"
+      ],
+      "covers": [
+       "BR-AI01EVAL-REVIEW-005-5"
+      ],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Phân quyền (vai trò bị cấm, truy cập trực tiếp)",
+      "preconditions": [
+       "PC-LAB2 (user astec) đang giữ khóa well 01 từ 10:15 của DISH5.",
+       "PC hiện tại chỉ xem (view only) well 01; chưa có file 01-ai01-lock.json hoặc đã có với locked_frames = []."
+      ],
+      "test_data": [
+       "Frame 0000061 của well 01 AI-01."
+      ],
+      "steps": [
+       {
+        "action": "Quan sát nút Frame review khi đang view only.",
+        "expected": "Nút Frame review bị làm mờ (dimmed)."
+       },
+       {
+        "action": "Bấm nút Frame review (nếu bấm được) để khóa frame 0000061, chờ qua độ trễ autosave.",
+        "expected": "Hành động bị từ chối với toast theo mẫu §14.11: 'Well 01 is being edited on PC-LAB2 (user astec) since 10:15 – view only'; trạng thái khóa không đổi."
+       },
+       {
+        "action": "Kiểm tra thư mục feedback\\ của DISH5.",
+        "expected": "Không có file 01-ai01-lock.json mới và file hiện có không bị ghi."
+       }
+      ],
+      "expected_result": "PC view only không đổi được khóa frame; toast từ chối nêu PC đang giữ well; không ghi file lock.",
+      "source_refs": [
+       "§AI01EVAL.14.11-p2",
+       "§AI01EVAL.14.11-p3"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-REVIEW-005-18",
+      "title": "Ghi file lock lỗi giữa chừng (mất share/đầy đĩa): file cũ giữ nguyên",
+      "req_ids": [
+       "REQ-AI01EVAL-REVIEW-005"
+      ],
+      "covers": [
+       "BR-AI01EVAL-REVIEW-005-5"
+      ],
+      "type": "exception",
+      "priority": "high",
+      "technique": "Error guessing (lỗi ghi giữa chừng)",
+      "preconditions": [
+       "File 01-ai01-lock.json đã có locked_frames = [\"0000061\"] và updatedAt hợp lệ.",
+       "Có thể mô phỏng lỗi ghi (mất share mạng hoặc đầy đĩa) đúng lúc autosave."
+      ],
+      "test_data": [
+       "Frame 0000005 được khóa thêm; lỗi mô phỏng khi ghi."
+      ],
+      "steps": [
+       {
+        "action": "Khóa frame 0000005, mô phỏng mất share mạng ngay khi autosave ghi file.",
+        "expected": "[CẦN XÁC NHẬN] Thông báo lỗi ghi (spec nêu 'Not saved – AI-01: <system error>' cho file fb; chưa nêu cho file lock)."
+       },
+       {
+        "action": "Kiểm tra 01-ai01-lock.json và thư mục feedback\\ sau lỗi.",
+        "expected": "01-ai01-lock.json giữ nguyên locked_frames = [\"0000061\"]; không có file dở hay file tạm còn sót."
+       }
+      ],
+      "expected_result": "Lỗi ghi không để lại file lock dở; file cũ giữ nguyên nội dung. [CẦN XÁC NHẬN] thông báo lỗi và cơ chế thử lại.",
+      "source_refs": [
+       "§AI01EVAL.14.4-p1"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-REVIEW-005-19",
+      "title": "Lock well đã bị PC khác chiếm trước khi ghi: không ghi đè file",
+      "req_ids": [
+       "REQ-AI01EVAL-REVIEW-005"
+      ],
+      "covers": [
+       "BR-AI01EVAL-REVIEW-005-5"
+      ],
+      "type": "exception",
+      "priority": "high",
+      "technique": "Concurrency (hai PC cùng well)",
+      "preconditions": [
+       "PC-LAB1 (editor) đã đổi khóa well 01 nhưng autosave chưa ghi.",
+       "PC-LAB3 (user astec) đã take over well 01 trước khi PC-LAB1 ghi."
+      ],
+      "test_data": [
+       "Frame 0000005 được khóa trên PC-LAB1; file 01-ai01-lock.json hiện tại do PC-LAB3 ghi."
+      ],
+      "steps": [
+       {
+        "action": "Trên PC-LAB1, chờ autosave thực hiện ghi.",
+        "expected": "PC-LAB1 kiểm tra quyền trước khi ghi, thấy khóa không còn của mình; không ghi."
+       },
+       {
+        "action": "Mở 01-ai01-lock.json sau đó.",
+        "expected": "File giữ nội dung của PC-LAB3; thay đổi khóa chưa ghi của PC-LAB1 bị bỏ; PC-LAB1 hiện thông báo 'Well 01 was taken over by PC-LAB3 (user astec) – your last changes were not saved' (theo mẫu §14.11)."
+       }
+      ],
+      "expected_result": "Khi khóa đã bị PC khác chiếm, thay đổi khóa chưa ghi bị bỏ và file lock không bị ghi đè.",
+      "source_refs": [
+       "§AI01EVAL.14.11-p2",
+       "§AI01EVAL.14.11-p3"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-REVIEW-005-20",
+      "title": "Đổi well ngay sau khi khóa: ghi file lock trước khi chuyển well",
+      "req_ids": [
+       "REQ-AI01EVAL-REVIEW-005"
+      ],
+      "covers": [
+       "BR-AI01EVAL-REVIEW-005-5"
+      ],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "State transition (flush khi đổi ngữ cảnh)",
+      "preconditions": [
+       "Well 01 AI-01 của DISH5, chưa có file 01-ai01-lock.json.",
+       "Autosave đang trong độ trễ (chưa ghi)."
+      ],
+      "test_data": [
+       "Khóa frame 0000061 của well 01; chuyển sang well 02 trong vòng 0.5 s."
+      ],
+      "steps": [
+       {
+        "action": "Bấm Frame review để khóa frame 0000061 của well 01, rồi ngay lập tức chọn well 02.",
+        "expected": "Thay đổi khóa của well 01 được ghi trước khi chuyển (không mất)."
+       },
+       {
+        "action": "Kiểm tra thư mục feedback\\ sau khi chuyển well.",
+        "expected": "Có 01-ai01-lock.json với locked_frames = [\"0000061\"]; well 02 không tạo file lock."
+       }
+      ],
+      "expected_result": "Khi đổi well, khóa đang chờ autosave được ghi ngay; file 01-ai01-lock.json có nội dung đúng.",
+      "source_refs": [
+       "§AI01EVAL.14.4-p1"
+      ]
+     }
+    ],
+    "not_applicable": []
+   },
+   {
+    "req_id": "REQ-AI01EVAL-REVIEW-006",
+    "test_cases": [
+     {
+      "id": "TC-AI01EVAL-REVIEW-006-01",
+      "title": "Mở well có file lock hợp lệ: frame trong locked_frames hiển thị Locked",
+      "req_ids": [
+       "REQ-AI01EVAL-REVIEW-006"
+      ],
+      "covers": [
+       "AC-AI01EVAL-REVIEW-006-1"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "EP (file lock hợp lệ, tập frame khóa là tập con của well)",
+      "preconditions": [
+       "Dish DISH5 (TL3) đã mở; well 01 có 3 frame với time folder 0000000, 0003000, 0006000.",
+       "Tồn tại file D:\\data astec\\result\\20200414155606\\DISH5\\feedback\\01-ai01-lock.json với nội dung {\"aiModuleType\":\"AI_01\",\"updatedAt\":\"20261214100000\",\"locked_frames\":[\"0000000\",\"0006000\"]}.",
+       "Chưa có khóa nào của well 01 trong session."
+      ],
+      "test_data": [
+       "Dish DISH5, well 01, module AI-01",
+       "locked_frames trong file: 0000000, 0006000",
+       "Frame không có trong locked_frames: 0003000"
+      ],
+      "steps": [
+       {
+        "action": "Mở dish DISH5, chọn well 01, vào sub-tab AI Annotation, chọn module AI-01.",
+        "expected": "Well 01 hiển thị; dòng Frame review hiển thị trạng thái của frame hiện tại."
+       },
+       {
+        "action": "Chuyển lần lượt tới frame 0000000, 0003000, 0006000 và đọc trạng thái Frame review ở mỗi frame.",
+        "expected": "Frame 0000000: Locked; frame 0003000: Open; frame 0006000: Locked."
+       }
+      ],
+      "expected_result": "Sau khi mở well 01, hai frame 0000000 và 0006000 hiển thị 'Locked' (biểu tượng khóa đóng), frame 0003000 hiển thị 'Open'.",
+      "source_refs": [
+       "§AI01EVAL.14.4-p1"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-REVIEW-006-02",
+      "title": "Mở well có cả file lock và file fb: khóa lấy từ file lock, region Manual trong fb không khóa frame",
+      "req_ids": [
+       "REQ-AI01EVAL-REVIEW-006"
+      ],
+      "covers": [
+       "BR-AI01EVAL-REVIEW-006-1",
+       "AC-AI01EVAL-REVIEW-006-1"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "decision table (file lock có / file fb có region Manual)",
+      "preconditions": [
+       "Well 01 của DISH5 (TL3) có 3 frame: 0000000, 0003000, 0006000.",
+       "File 01-ai01-lock.json có locked_frames [\"0006000\"].",
+       "File D:\\data astec\\result\\20200414155606\\DISH5\\feedback\\01-ai01-fb.json có 1 region source \"manual\" ở frame 0003000.",
+       "Chưa có dữ liệu session của well 01."
+      ],
+      "test_data": [
+       "locked_frames: 0006000",
+       "Region Manual trong fb ở frame 0003000"
+      ],
+      "steps": [
+       {
+        "action": "Mở well 01 của DISH5.",
+        "expected": "Well 01 hiển thị đầy đủ region từ file fb (region Manual ở frame 0003000 hiển thị)."
+       },
+       {
+        "action": "Đọc trạng thái Frame review ở frame 0000000, 0003000, 0006000.",
+        "expected": "Frame 0000000: Open; frame 0003000: Open; frame 0006000: Locked."
+       }
+      ],
+      "expected_result": "Chỉ frame 0006000 (có trong file lock) hiển thị 'Locked'; frame 0003000 có region Manual vẫn 'Open'. Khóa được lấy từ file lock, không bị ảnh hưởng bởi nội dung file fb.",
+      "source_refs": [
+       "§AI01EVAL.14.4-p1"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-REVIEW-006-03",
+      "title": "Khóa trong session thắng khóa đọc từ file khi mở lại well",
+      "req_ids": [
+       "REQ-AI01EVAL-REVIEW-006"
+      ],
+      "covers": [
+       "BR-AI01EVAL-REVIEW-006-2"
+      ],
+      "type": "happy",
+      "priority": "medium",
+      "technique": "state transition (đổi khóa trong session, sau đó mở lại well)",
+      "preconditions": [
+       "Well 01 của DISH5 (TL3) có 3 frame: 0000000, 0003000, 0006000.",
+       "File 01-ai01-lock.json có locked_frames [\"0000000\"] khi mở well lần đầu."
+      ],
+      "test_data": [
+       "Lock ban đầu từ file: 0000000",
+       "Đổi trong session: mở khóa 0000000, khóa 0003000",
+       "Nội dung file sau khi bị sửa ngoài app: locked_frames [\"0006000\"]"
+      ],
+      "steps": [
+       {
+        "action": "Mở well 01; xác nhận frame 0000000 là Locked.",
+        "expected": "Frame 0000000: Locked; 0003000: Open; 0006000: Open."
+       },
+       {
+        "action": "Trong session, bấm Frame review để mở khóa frame 0000000, rồi khóa frame 0003000.",
+        "expected": "Frame 0000000: Open; frame 0003000: Locked."
+       },
+       {
+        "action": "Sửa nội dung file 01-ai01-lock.json bằng công cụ ngoài thành locked_frames [\"0006000\"].",
+        "expected": ""
+       },
+       {
+        "action": "Chuyển sang well 02 rồi quay lại well 01.",
+        "expected": "Well 01 mở lại với khóa của session; không đọc lại khóa từ file đã sửa."
+       }
+      ],
+      "expected_result": "Sau khi mở lại well 01, frame 0003000 là Locked, frame 0000000 là Open, frame 0006000 là Open. Trạng thái khóa trong session được giữ, không bị file đọc từ đĩa thay thế.",
+      "source_refs": [
+       "§AI01EVAL.14.4-p1"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-REVIEW-006-04",
+      "title": "Mở well không có file lock, có region Manual trong fb: không frame nào Locked",
+      "req_ids": [
+       "REQ-AI01EVAL-REVIEW-006"
+      ],
+      "covers": [
+       "BR-AI01EVAL-REVIEW-006-4",
+       "AC-AI01EVAL-REVIEW-006-2"
+      ],
+      "type": "negative",
+      "priority": "high",
+      "technique": "error guessing (thiếu file lock, fb có region Manual cũ)",
+      "preconditions": [
+       "Well 01 của DISH5 (TL3) có 3 frame: 0000000, 0003000, 0006000.",
+       "Không tồn tại file 01-ai01-lock.json trong thư mục feedback của DISH5.",
+       "File 01-ai01-fb.json có region source \"manual\" ở frame 0003000 và 0006000.",
+       "Chưa có dữ liệu session của well 01."
+      ],
+      "test_data": [
+       "Region Manual trong fb: frame 0003000, 0006000",
+       "Không có file lock"
+      ],
+      "steps": [
+       {
+        "action": "Mở well 01 của DISH5.",
+        "expected": "Well 01 hiển thị region từ file fb, gồm cả region Manual."
+       },
+       {
+        "action": "Đọc trạng thái Frame review ở frame 0000000, 0003000, 0006000.",
+        "expected": "Cả 3 frame đều Open."
+       }
+      ],
+      "expected_result": "Không có file lock nên không frame nào 'Locked', kể cả frame 0003000 và 0006000 có region Manual trong file fb.",
+      "source_refs": [
+       "§AI01EVAL.14.4-p1"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-REVIEW-006-05",
+      "title": "File lock có time folder không thuộc well: folder đó bị bỏ qua, folder hợp lệ vẫn được áp dụng",
+      "req_ids": [
+       "REQ-AI01EVAL-REVIEW-006"
+      ],
+      "covers": [
+       "BR-AI01EVAL-REVIEW-006-3",
+       "AC-AI01EVAL-REVIEW-006-5"
+      ],
+      "type": "negative",
+      "priority": "medium",
+      "technique": "EP (time folder hợp lệ / không thuộc well)",
+      "preconditions": [
+       "Well 01 của DISH5 (TL3) có 3 frame: 0000000, 0003000, 0006000; folder 0099999 không thuộc well 01.",
+       "File 01-ai01-lock.json có locked_frames [\"0000000\", \"0099999\", \"0006000\"]."
+      ],
+      "test_data": [
+       "locked_frames: 0000000 (hợp lệ), 0099999 (không thuộc well 01), 0006000 (hợp lệ)"
+      ],
+      "steps": [
+       {
+        "action": "Mở well 01 của DISH5.",
+        "expected": "Không có thông báo lỗi nào hiển thị cho folder 0099999."
+       },
+       {
+        "action": "Đọc trạng thái Frame review ở frame 0000000, 0003000, 0006000; kiểm log ứng dụng.",
+        "expected": "Frame 0000000: Locked; 0003000: Open; 0006000: Locked. Log ghi cảnh báo (qWarning) cho folder 0099999."
+       }
+      ],
+      "expected_result": "Folder 0099999 không thuộc well bị bỏ qua và có qWarning trong log; hai frame hợp lệ 0000000 và 0006000 vẫn 'Locked', frame 0003000 'Open'.",
+      "source_refs": [
+       "§AI01EVAL.14.4-p1"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-REVIEW-006-06",
+      "title": "File lock hỏng (JSON sai cú pháp): toast đúng văn bản hiện một lần, mọi frame Open",
+      "req_ids": [
+       "REQ-AI01EVAL-REVIEW-006"
+      ],
+      "covers": [
+       "BR-AI01EVAL-REVIEW-006-5",
+       "AC-AI01EVAL-REVIEW-006-3"
+      ],
+      "type": "exception",
+      "priority": "high",
+      "technique": "error guessing (file bị cắt cụt khi ghi)",
+      "preconditions": [
+       "Well 01 của DISH5 (TL3) có 3 frame: 0000000, 0003000, 0006000.",
+       "File 01-ai01-lock.json tồn tại nhưng nội dung cắt cụt không hợp lệ: {\"aiModuleType\":\"AI_01\",\"locked_frames\":[\"0000000\"",
+       "Chưa có dữ liệu session của well 01."
+      ],
+      "test_data": [
+       "File lock hỏng: nội dung JSON cắt cụt",
+       "Module AI-01"
+      ],
+      "steps": [
+       {
+        "action": "Mở well 01 của DISH5; quan sát thông báo trên màn hình.",
+        "expected": "Toast hiển thị 'Frame lock file not loaded – AI-01: [CẦN XÁC NHẬN] nội dung lý do lỗi (spec không nêu reason)'."
+       },
+       {
+        "action": "Chuyển frame 0000000 → 0003000 → 0006000 → 0000000, rồi chuyển sang well 02 và quay lại well 01.",
+        "expected": "Toast không hiện lại lần nào thêm."
+       },
+       {
+        "action": "Đọc trạng thái Frame review ở frame 0000000, 0003000, 0006000.",
+        "expected": "Cả 3 frame đều Open."
+       }
+      ],
+      "expected_result": "Toast 'Frame lock file not loaded – AI-01: <reason>' xuất hiện đúng một lần ([CẦN XÁC NHẬN] nội dung reason); không frame nào bị khóa, mọi frame 'Open'.",
+      "source_refs": [
+       "§AI01EVAL.14.4-p1"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-REVIEW-006-07",
+      "title": "Sau khi file lock hỏng bị bỏ qua, đổi khóa trong session không ghi đè file lỗi",
+      "req_ids": [
+       "REQ-AI01EVAL-REVIEW-006"
+      ],
+      "covers": [
+       "BR-AI01EVAL-REVIEW-006-5",
+       "AC-AI01EVAL-REVIEW-006-4"
+      ],
+      "type": "exception",
+      "priority": "high",
+      "technique": "state transition (file hỏng → đổi khóa trong session → autosave)",
+      "preconditions": [
+       "Well 01 của DISH5 (TL3) đã mở; file 01-ai01-lock.json có nội dung cắt cụt không hợp lệ (như TC-06).",
+       "Đã ghi nhận nội dung và thời điểm sửa đổi của file 01-ai01-lock.json trước khi test."
+      ],
+      "test_data": [
+       "Frame đổi khóa trong session: 0003000",
+       "Thời gian chờ autosave: khoảng 1 giây (độ trễ autosave, §14.2)"
+      ],
+      "steps": [
+       {
+        "action": "Bấm Frame review ở frame 0003000 để khóa frame.",
+        "expected": "Frame 0003000: Locked (trong session)."
+       },
+       {
+        "action": "Chờ hơn 1 giây rồi kiểm tra file 01-ai01-lock.json trên đĩa.",
+        "expected": "Nội dung và thời điểm sửa đổi của file không đổi so với trước khi test."
+       }
+      ],
+      "expected_result": "File lock hỏng giữ nguyên nội dung, không bị ghi đè trong session; thay đổi khóa frame 0003000 chỉ tồn tại trong session.",
+      "source_refs": [
+       "§AI01EVAL.14.4-p1"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-REVIEW-006-08",
+      "title": "File lock không đọc được do lỗi truy cập (mất kết nối share / không có quyền đọc): toast và mọi frame Open",
+      "req_ids": [
+       "REQ-AI01EVAL-REVIEW-006"
+      ],
+      "covers": [
+       "BR-AI01EVAL-REVIEW-006-5",
+       "AC-AI01EVAL-REVIEW-006-3"
+      ],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "error guessing (lỗi I/O khi đọc file lock)",
+      "preconditions": [
+       "Well 01 của DISH5 (TL3) có 3 frame: 0000000, 0003000, 0006000.",
+       "File 01-ai01-lock.json tồn tại nhưng không đọc được: share mạng mất kết nối hoặc không có quyền đọc.",
+       "Chưa có dữ liệu session của well 01."
+      ],
+      "test_data": [
+       "Lỗi đọc: mất kết nối share hoặc không có quyền đọc",
+       "Module AI-01"
+      ],
+      "steps": [
+       {
+        "action": "Mở well 01 của DISH5; quan sát thông báo trên màn hình.",
+        "expected": "Toast 'Frame lock file not loaded – AI-01: [CẦN XÁC NHẬN] nội dung lý do lỗi hệ thống'."
+       },
+       {
+        "action": "Đọc trạng thái Frame review ở frame 0000000, 0003000, 0006000.",
+        "expected": "Cả 3 frame đều Open."
+       }
+      ],
+      "expected_result": "Toast lỗi hiện đúng một lần với tiền tố 'Frame lock file not loaded – AI-01: ' ([CẦN XÁC NHẬN] nội dung reason); không frame nào bị khóa.",
+      "source_refs": [
+       "§AI01EVAL.14.4-p1"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-REVIEW-006-09",
+      "title": "File lock đúng cú pháp JSON nhưng locked_frames không phải danh sách: xử lý như file không đọc được",
+      "req_ids": [
+       "REQ-AI01EVAL-REVIEW-006"
+      ],
+      "covers": [
+       "BR-AI01EVAL-REVIEW-006-5"
+      ],
+      "type": "negative",
+      "priority": "medium",
+      "technique": "EP (nội dung sai kiểu dữ liệu)",
+      "preconditions": [
+       "Well 01 của DISH5 (TL3) có 3 frame: 0000000, 0003000, 0006000.",
+       "File 01-ai01-lock.json có nội dung {\"aiModuleType\":\"AI_01\",\"updatedAt\":\"20261214100000\",\"locked_frames\":\"0000000\"} (locked_frames là chuỗi, không phải mảng).",
+       "Chưa có dữ liệu session của well 01."
+      ],
+      "test_data": [
+       "locked_frames có kiểu chuỗi thay vì mảng: \"0000000\""
+      ],
+      "steps": [
+       {
+        "action": "Mở well 01 của DISH5; quan sát thông báo trên màn hình.",
+        "expected": "[CẦN XÁC NHẬN] Spec chưa nói rõ file đúng JSON nhưng sai kiểu locked_frames có được coi là không đọc được hay không; nếu có, toast 'Frame lock file not loaded – AI-01: <reason>' hiện."
+       },
+       {
+        "action": "Đọc trạng thái Frame review ở frame 0000000, 0003000, 0006000.",
+        "expected": "Không frame nào Locked."
+       }
+      ],
+      "expected_result": "Không frame nào bị khóa. [CẦN XÁC NHẬN] có toast 'Frame lock file not loaded – AI-01: <reason>' hay không đối với file có locked_frames sai kiểu.",
+      "source_refs": [
+       "§AI01EVAL.14.4-p1"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-REVIEW-006-10",
+      "title": "Vai trò editor (PC giữ khóa well) mở well có file lock: thấy khóa từ file và bấm mở khóa frame được phép",
+      "req_ids": [
+       "REQ-AI01EVAL-REVIEW-006"
+      ],
+      "covers": [
+       "AC-AI01EVAL-REVIEW-006-1"
+      ],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "phân quyền (vai trò được phép)",
+      "preconditions": [
+       "PC giữ khóa well 01 của DISH5 (vai trò Annotator – PC giữ khóa well, editor).",
+       "File 01-ai01-lock.json có locked_frames [\"0000000\", \"0006000\"] như TC-01."
+      ],
+      "test_data": [
+       "Vai trò: Annotator – PC giữ khóa well (editor)",
+       "Frame 0006000 (Locked) và 0003000 (Open)"
+      ],
+      "steps": [
+       {
+        "action": "Mở well 01; đọc trạng thái Frame review ở frame 0000000 và 0006000.",
+        "expected": "Frame 0000000: Locked; frame 0006000: Locked."
+       },
+       {
+        "action": "Chuyển tới frame 0006000 và bấm Frame review để mở khóa.",
+        "expected": "Frame 0006000 chuyển sang Open; thao tác được chấp nhận, không có thông báo từ chối."
+       }
+      ],
+      "expected_result": "Editor thấy khóa đọc từ file lock (0000000, 0006000 Locked) và được phép đổi trạng thái Frame review của frame 0006000 thành Open.",
+      "source_refs": [
+       "§AI01EVAL.14.4-p1"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-REVIEW-006-11",
+      "title": "Vai trò view only mở well có file lock: thấy khóa đúng như editor nhưng bị chặn đổi Frame review",
+      "req_ids": [
+       "REQ-AI01EVAL-REVIEW-006"
+      ],
+      "covers": [
+       "AC-AI01EVAL-REVIEW-006-1"
+      ],
+      "type": "authorization",
+      "priority": "medium",
+      "technique": "phân quyền (vai trò bị cấm)",
+      "preconditions": [
+       "PC chỉ xem well 01 của DISH5 (vai trò Annotator – PC chỉ xem, view only); well 01 đang được PC khác giữ khóa.",
+       "File 01-ai01-lock.json có locked_frames [\"0000000\", \"0006000\"]."
+      ],
+      "test_data": [
+       "Vai trò: Annotator – PC chỉ xem (view only)",
+       "Frame 0003000 (Open) để thử đổi trạng thái"
+      ],
+      "steps": [
+       {
+        "action": "Mở well 01 trên PC chỉ xem; đọc trạng thái Frame review ở frame 0000000, 0003000, 0006000.",
+        "expected": "Frame 0000000: Locked; frame 0003000: Open; frame 0006000: Locked."
+       },
+       {
+        "action": "Chuyển tới frame 0003000 (điều hướng được phép) và bấm Frame review để khóa frame.",
+        "expected": "[CẦN XÁC NHẬN] Thao tác bị chặn (toast từ chối hoặc nút bị mờ); frame 0003000 vẫn Open."
+       },
+       {
+        "action": "Kiểm tra file 01-ai01-lock.json trên đĩa.",
+        "expected": "File không bị ghi thay đổi."
+       }
+      ],
+      "expected_result": "PC chỉ xem vẫn thấy trạng thái khóa đọc từ file (0000000, 0006000 Locked), điều hướng được, nhưng không đổi được Frame review: frame 0003000 vẫn Open và file lock không bị ghi.",
+      "source_refs": [
+       "§AI01EVAL.14.4-p1"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-REVIEW-006-12",
+      "title": "Well không có time folder hợp lệ nào trong locked_frames: không có frame nào Locked",
+      "req_ids": [
+       "REQ-AI01EVAL-REVIEW-006"
+      ],
+      "covers": [
+       "BR-AI01EVAL-REVIEW-006-3",
+       "BR-AI01EVAL-REVIEW-006-4"
+      ],
+      "type": "negative",
+      "priority": "low",
+      "technique": "EP (tập frame khóa rỗng sau khi bỏ qua folder không thuộc well)",
+      "preconditions": [
+       "Well 01 của DISH5 (TL3) có 3 frame: 0000000, 0003000, 0006000.",
+       "File 01-ai01-lock.json có locked_frames [\"0099999\", \"0088888\"] (cả hai không thuộc well 01)."
+      ],
+      "test_data": [
+       "locked_frames: 0099999, 0088888 (không thuộc well 01)"
+      ],
+      "steps": [
+       {
+        "action": "Mở well 01 của DISH5; đọc trạng thái Frame review ở frame 0000000, 0003000, 0006000.",
+        "expected": "Cả 3 frame đều Open."
+       }
+      ],
+      "expected_result": "Cả hai folder không thuộc well đều bị bỏ qua, không frame nào Locked; không có toast lỗi đọc file.",
+      "source_refs": [
+       "§AI01EVAL.14.4-p1"
+      ]
+     }
+    ],
+    "not_applicable": [
+     {
+      "type": "boundary",
+      "reason": "REQ-AI01EVAL-REVIEW-006 không có giới hạn số, độ dài hay thời gian trong business_rules (BR-1 đến BR-5 chỉ về thứ tự đọc, ưu tiên khóa, bỏ qua folder, không có file, file lỗi). Quy tắc độ dài tên time folder (7 hoặc 14 chữ số) và độ trễ autosave thuộc REQ-AI01EVAL-REVIEW-005, không thuộc requirement này."
+     }
+    ]
+   }
+  ],
+  "automated_checks": []
+ }
+}

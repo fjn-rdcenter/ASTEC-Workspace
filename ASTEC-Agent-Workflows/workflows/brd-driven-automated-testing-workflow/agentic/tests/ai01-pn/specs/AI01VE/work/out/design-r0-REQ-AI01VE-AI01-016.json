@@ -1,0 +1,495 @@
+{
+  "req_id": "REQ-AI01VE-AI01-016",
+  "test_cases": [
+    {
+      "id": "TC-AI01VE-AI01-016-01",
+      "title": "Chuột phải gần đỉnh ở edit mode mở menu có Delete vertex ở trạng thái bật",
+      "req_ids": ["REQ-AI01VE-AI01-016"],
+      "covers": ["BR-AI01VE-AI01-016-2", "AC-AI01VE-AI01-016-1"],
+      "type": "happy",
+      "priority": "high",
+      "technique": "EP (polygon > 3 đỉnh), kiểm tra thứ tự ưu tiên trúng đỉnh",
+      "preconditions": [
+        "Tiền điều kiện chung: region PN đang ở chế độ edit. Zoom vừa."
+      ],
+      "test_data": [
+        "Dish TL3 DISH5, well 01, frame 10:00, slice 30, module AI-01",
+        "Region PN polygon 5 đỉnh, Source = Auto (sau 'Sync AI Data')",
+        "Đỉnh cần nhắm: đỉnh thứ 2 trên màn hình"
+      ],
+      "steps": [
+        {
+          "action": "Di con trỏ cách đỉnh thứ 2 khoảng 4 px (trong vùng 8 px, không trong vùng badge), nhấn chuột phải.",
+          "expected": "Menu ngữ cảnh mở, có mục 'Delete vertex'."
+        },
+        {
+          "action": "Quan sát trạng thái mục 'Delete vertex'.",
+          "expected": "Mục 'Delete vertex' ở trạng thái bật (không xám). [CẦN XÁC NHẬN] nội dung và thứ tự các mục khác của menu AI-01 (spec chưa nêu menu AI-01 chỉ có đúng một mục)."
+        }
+      ],
+      "expected_result": "1. Menu mở có mục 'Delete vertex' ở trạng thái bật (enabled).",
+      "source_refs": ["§AI01VE.5.4-p1"]
+    },
+    {
+      "id": "TC-AI01VE-AI01-016-02",
+      "title": "Chọn Delete vertex trên polygon 5 đỉnh thì đỉnh bị xóa",
+      "req_ids": ["REQ-AI01VE-AI01-016"],
+      "covers": ["AC-AI01VE-AI01-016-1"],
+      "type": "happy",
+      "priority": "high",
+      "technique": "EP (polygon > 3 đỉnh), kiểm tra kết quả hành động",
+      "preconditions": [
+        "Tiền điều kiện chung: region PN đang ở chế độ edit. Menu đang mở từ TC-AI01VE-AI01-016-01."
+      ],
+      "test_data": [
+        "Dish TL3 DISH5, well 01, frame 10:00, slice 30, module AI-01",
+        "Region PN polygon 5 đỉnh, Source = Manual"
+      ],
+      "steps": [
+        {
+          "action": "Nhấn mục 'Delete vertex' trong menu.",
+          "expected": "Menu đóng; đỉnh được nhắm biến mất khỏi đường bao."
+        },
+        {
+          "action": "Đếm số đỉnh của đường bao trên ảnh.",
+          "expected": "Polygon còn 4 đỉnh; hình còn lại đúng các đỉnh khác, không đổi vị trí."
+        }
+      ],
+      "expected_result": "1. Sau khi chọn 'Delete vertex', đỉnh bị xóa; polygon còn 4 đỉnh, các đỉnh còn lại không đổi vị trí.",
+      "source_refs": ["§AI01VE.5.4-p1"]
+    },
+    {
+      "id": "TC-AI01VE-AI01-016-03",
+      "title": "Sau khi mở menu Delete vertex, region vẫn được chọn và ở edit mode",
+      "req_ids": ["REQ-AI01VE-AI01-016"],
+      "covers": ["BR-AI01VE-AI01-016-3", "AC-AI01VE-AI01-016-6"],
+      "type": "happy",
+      "priority": "high",
+      "technique": "State check sau thao tác",
+      "preconditions": [
+        "Tiền điều kiện chung: region PN đang ở chế độ edit, được chọn (viền trắng, hàng bảng tô sáng)."
+      ],
+      "test_data": [
+        "Dish TL3 DISH5, well 01, frame 10:00, slice 30, module AI-01",
+        "Region PN polygon 5 đỉnh, Source = Manual"
+      ],
+      "steps": [
+        {
+          "action": "Nhấn chuột phải gần một đỉnh (trong 8 px) để mở menu.",
+          "expected": "Menu mở có mục 'Delete vertex'."
+        },
+        {
+          "action": "Nhấn Esc để đóng menu mà không chọn mục nào.",
+          "expected": "Menu đóng. Region vẫn được chọn (viền trắng, hàng bảng tô sáng) và vẫn ở edit mode (có tay nắm đỉnh)."
+        }
+      ],
+      "expected_result": "1. Sau khi mở menu, region vẫn được chọn (viền trắng, hàng bảng tô sáng) và vẫn ở edit mode (có tay nắm đỉnh).",
+      "source_refs": ["§AI01VE.5.4-p1"]
+    },
+    {
+      "id": "TC-AI01VE-AI01-016-04",
+      "title": "Delete vertex là một bước undo tên Delete vertex, Ctrl+Z khôi phục đỉnh",
+      "req_ids": ["REQ-AI01VE-AI01-016"],
+      "covers": ["BR-AI01VE-AI01-016-6", "AC-AI01VE-AI01-016-4"],
+      "type": "happy",
+      "priority": "high",
+      "technique": "State transition (undo stack)",
+      "preconditions": [
+        "Tiền điều kiện chung: region PN đang ở chế độ edit, polygon 5 đỉnh, Source = Manual. Chưa có thao tác nào khác trong phiên sau khi mở well."
+      ],
+      "test_data": [
+        "Dish TL3 DISH5, well 01, frame 10:00, slice 30, module AI-01",
+        "Đỉnh xóa: đỉnh thứ 2 của polygon 5 đỉnh"
+      ],
+      "steps": [
+        {
+          "action": "Chuột phải gần đỉnh thứ 2 và chọn 'Delete vertex'.",
+          "expected": "Đỉnh bị xóa, polygon còn 4 đỉnh."
+        },
+        {
+          "action": "Nhấn Ctrl+Z một lần.",
+          "expected": "Đỉnh được khôi phục về đúng vị trí cũ; polygon về 5 đỉnh."
+        },
+        {
+          "action": "Kiểm tra tên bước undo đang có (toast hoặc nhãn undo).",
+          "expected": "Tên bước là 'Delete vertex'. [CẦN XÁC NHẬN] nội dung toast hiển thị sau undo (spec chưa nêu cụ thể)."
+        }
+      ],
+      "expected_result": "1. Một lần Ctrl+Z khôi phục đỉnh về đúng vị trí cũ (polygon 5 đỉnh).\n2. Bước undo có tên 'Delete vertex'.",
+      "source_refs": ["§AI01VE.5.4-p1"]
+    },
+    {
+      "id": "TC-AI01VE-AI01-016-05",
+      "title": "Xóa đỉnh trên region Auto chuyển Source thành Manual và giữ ai_original",
+      "req_ids": ["REQ-AI01VE-AI01-016"],
+      "covers": ["BR-AI01VE-AI01-016-7", "AC-AI01VE-AI01-016-5"],
+      "type": "happy",
+      "priority": "high",
+      "technique": "State transition (Auto → Manual)",
+      "preconditions": [
+        "Tiền điều kiện chung: region PN Source = Auto đang ở chế độ edit, polygon 5 đỉnh. Chưa sửa lần nào trước đó."
+      ],
+      "test_data": [
+        "Dish TL3 DISH5, well 01, frame 10:00, slice 30, module AI-01",
+        "Region Auto polygon 5 đỉnh (sau 'Sync AI Data'), hình gốc ghi nhận được là 5 đỉnh"
+      ],
+      "steps": [
+        {
+          "action": "Chuột phải gần một đỉnh và chọn 'Delete vertex'.",
+          "expected": "Polygon còn 4 đỉnh; cột Source trong bảng đổi từ Auto sang Manual; bộ đếm 'Auto ×' giảm 1, 'Manual ×' tăng 1."
+        },
+        {
+          "action": "Chọn well khác, rồi quay lại well 01 và mở file feedback/01-ai01-fb.json (hoặc kiểm tra dữ liệu region đã lưu).",
+          "expected": "Region vẫn Manual với hình 4 đỉnh đã sửa; trường ai_original của region giữ hình 5 đỉnh trước lần sửa đầu tiên."
+        }
+      ],
+      "expected_result": "1. Source đổi từ Auto sang Manual; bảng và bộ đếm cập nhật.\n2. ai_original giữ hình 5 đỉnh trước lần sửa đầu tiên; region hiện tại là Manual với 4 đỉnh.",
+      "source_refs": ["§AI01VE.5.4-p1"]
+    },
+    {
+      "id": "TC-AI01VE-AI01-016-06",
+      "title": "Phím Delete khi đang nhắm một đỉnh vẫn xóa cả region",
+      "req_ids": ["REQ-AI01VE-AI01-016", "REQ-AI01VE-AI01-022"],
+      "covers": ["BR-AI01VE-AI01-016-8", "AC-AI01VE-AI01-016-8"],
+      "type": "happy",
+      "priority": "medium",
+      "technique": "Error guessing (phím tắt không tồn tại cho xóa đỉnh)",
+      "preconditions": [
+        "Tiền điều kiện chung: region PN đang ở chế độ edit, polygon 5 đỉnh; tab Feedback, module AI-01 (vẽ được bật)."
+      ],
+      "test_data": [
+        "Dish TL3 DISH5, well 01, frame 10:00, slice 30, module AI-01",
+        "Con trỏ đặt cách một đỉnh 4 px (đang nhắm đỉnh)"
+      ],
+      "steps": [
+        {
+          "action": "Đưa con trỏ sát một đỉnh (trong 8 px) rồi nhấn phím Delete.",
+          "expected": "Cả region bị xóa khỏi ảnh và bảng; không chỉ riêng đỉnh bị xóa. Toast 'Region removed' kèm Undo hiện ra."
+        },
+        {
+          "action": "Nhấn Ctrl+Z.",
+          "expected": "Region được khôi phục nguyên 5 đỉnh."
+        }
+      ],
+      "expected_result": "1. Nhấn Delete xóa cả region (không xóa riêng đỉnh), toast 'Region removed' kèm Undo.\n2. Ctrl+Z khôi phục region nguyên 5 đỉnh.",
+      "source_refs": ["§AI01VE.5.4-p1", "§AI01VE.5.4-p3"]
+    },
+    {
+      "id": "TC-AI01VE-AI01-016-07",
+      "title": "Người dùng (annotator) được phép xóa đỉnh ở edit mode",
+      "req_ids": ["REQ-AI01VE-AI01-016"],
+      "covers": ["AC-AI01VE-AI01-016-1"],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Phân quyền: vai trò được phép",
+      "preconditions": [
+        "Tiền điều kiện chung: đăng nhập với vai trò Người dùng (annotator), module AI-01, region PN ở edit mode."
+      ],
+      "test_data": [
+        "Vai trò: Người dùng (annotator)",
+        "Region PN polygon 5 đỉnh, Source = Manual"
+      ],
+      "steps": [
+        {
+          "action": "Chuột phải gần một đỉnh trong edit mode.",
+          "expected": "Menu mở, mục 'Delete vertex' ở trạng thái bật."
+        },
+        {
+          "action": "Chọn 'Delete vertex'.",
+          "expected": "Đỉnh bị xóa, polygon còn 4 đỉnh (thao tác được thực hiện, không bị chặn)."
+        }
+      ],
+      "expected_result": "1. Mục 'Delete vertex' bật và thao tác xóa đỉnh được thực hiện thành công.",
+      "source_refs": ["§AI01VE.5.4-p1"]
+    },
+    {
+      "id": "TC-AI01VE-AI01-016-08",
+      "title": "Vai trò AI (nguồn Auto) đối với thao tác xóa đỉnh",
+      "req_ids": ["REQ-AI01VE-AI01-016"],
+      "covers": [],
+      "type": "authorization",
+      "priority": "medium",
+      "technique": "Phân quyền: kiểm tra vai trò AI trong ma trận",
+      "preconditions": [
+        "Tiền điều kiện chung: region do AI sinh ra có Source = Auto."
+      ],
+      "test_data": [
+        "Vai trò: AI (nguồn Auto)",
+        "Region Auto polygon 5 đỉnh"
+      ],
+      "steps": [
+        {
+          "action": "Đối chiếu ma trận vai trò: vai trò AI chỉ được 'Sinh region có Source = Auto'; không có mục cấm nào được liệt kê.",
+          "expected": "[CẦN XÁC NHẬN] Spec không nêu AI có được hay bị cấm thực hiện xóa đỉnh; thao tác xóa đỉnh chỉ được mô tả cho người dùng."
+        }
+      ],
+      "expected_result": "[CẦN XÁC NHẬN] Quyền của vai trò AI (nguồn Auto) đối với thao tác 'Delete vertex' chưa được spec nêu.",
+      "source_refs": ["§AI01VE.5.4-p1"]
+    },
+    {
+      "id": "TC-AI01VE-AI01-016-09",
+      "title": "Chuột phải gần đỉnh khi region không ở edit mode không mở menu Delete vertex",
+      "req_ids": ["REQ-AI01VE-AI01-016"],
+      "covers": ["BR-AI01VE-AI01-016-1", "AC-AI01VE-AI01-016-7"],
+      "type": "negative",
+      "priority": "high",
+      "technique": "Error guessing (ngoài điều kiện edit mode)",
+      "preconditions": [
+        "Tiền điều kiện chung: region PN được chọn nhưng KHÔNG ở edit mode (không double-click, không có tay nắm đỉnh). Polygon 5 đỉnh."
+      ],
+      "test_data": [
+        "Dish TL3 DISH5, well 01, frame 10:00, slice 30, module AI-01",
+        "Con trỏ cách một đỉnh 4 px"
+      ],
+      "steps": [
+        {
+          "action": "Nhấn chuột phải cách đỉnh 4 px.",
+          "expected": "Không mở menu có mục 'Delete vertex'. [CẦN XÁC NHẬN] hành vi thay thế của chuột phải khi không ở edit mode (spec không nêu)."
+        },
+        {
+          "action": "Kiểm tra số đỉnh của polygon.",
+          "expected": "Polygon vẫn 5 đỉnh, không đổi."
+        }
+      ],
+      "expected_result": "1. Không mở menu 'Delete vertex'.\n2. Polygon vẫn 5 đỉnh.",
+      "source_refs": ["§AI01VE.5.4-p1"]
+    },
+    {
+      "id": "TC-AI01VE-AI01-016-10",
+      "title": "Chuột phải trong region nhưng xa đỉnh và cạnh không mở menu Delete vertex",
+      "req_ids": ["REQ-AI01VE-AI01-016"],
+      "covers": ["BR-AI01VE-AI01-016-9", "AC-AI01VE-AI01-016-7"],
+      "type": "negative",
+      "priority": "medium",
+      "technique": "EP (vùng ngoài 8 px của đỉnh)",
+      "preconditions": [
+        "Tiền điều kiện chung: region PN ở edit mode, polygon 5 đỉnh, zoom vừa."
+      ],
+      "test_data": [
+        "Dish TL3 DISH5, well 01, frame 10:00, slice 30, module AI-01",
+        "Điểm nhấn ở giữa polygon, cách mọi đỉnh > 8 px và cách mọi cạnh > 6 px"
+      ],
+      "steps": [
+        {
+          "action": "Nhấn chuột phải tại giữa polygon.",
+          "expected": "Không mở menu có mục 'Delete vertex'. [CẦN XÁC NHẬN] hành vi chuột phải tại vị trí này (spec chỉ nêu 'không thay đổi')."
+        },
+        {
+          "action": "Kiểm tra số đỉnh và trạng thái edit mode.",
+          "expected": "Polygon vẫn 5 đỉnh; region vẫn ở edit mode, không có đỉnh nào bị xóa."
+        }
+      ],
+      "expected_result": "1. Không mở menu 'Delete vertex'.\n2. Polygon vẫn 5 đỉnh, region vẫn ở edit mode.",
+      "source_refs": ["§AI01VE.5.4-p1"]
+    },
+    {
+      "id": "TC-AI01VE-AI01-016-11",
+      "title": "Chuột phải trên badge gần đỉnh: badge được ưu tiên, không mở menu Delete vertex",
+      "req_ids": ["REQ-AI01VE-AI01-016"],
+      "covers": ["BR-AI01VE-AI01-016-2"],
+      "type": "negative",
+      "priority": "medium",
+      "technique": "Error guessing (xung đột vùng badge và đỉnh)",
+      "preconditions": [
+        "Tiền điều kiện chung: region PN ở edit mode, polygon 5 đỉnh có badge nằm trong 8 px của một đỉnh."
+      ],
+      "test_data": [
+        "Dish TL3 DISH5, well 01, frame 10:00, slice 30, module AI-01",
+        "Điểm nhấn trên badge, cách đỉnh gần nhất 4 px"
+      ],
+      "steps": [
+        {
+          "action": "Nhấn chuột phải vào badge của region (vùng badge chồng lên vùng 8 px của đỉnh).",
+          "expected": "Không mở menu có mục 'Delete vertex' (badge được kiểm tra trước). [CẦN XÁC NHẬN] hành vi chuột phải trên badge (spec không nêu)."
+        }
+      ],
+      "expected_result": "1. Không mở menu 'Delete vertex'; số đỉnh polygon vẫn 5. [CẦN XÁC NHẬN] hành vi thay thế trên badge.",
+      "source_refs": ["§AI01VE.5.4-p1"]
+    },
+    {
+      "id": "TC-AI01VE-AI01-016-12",
+      "title": "Biên 7 px (max-1) của vùng 8 px: mở menu Delete vertex",
+      "req_ids": ["REQ-AI01VE-AI01-016"],
+      "covers": ["BR-AI01VE-AI01-016-2"],
+      "type": "boundary",
+      "priority": "medium",
+      "technique": "BVA (max-1 của 8 px)",
+      "preconditions": [
+        "Tiền điều kiện chung: region PN ở edit mode, polygon 5 đỉnh, zoom vừa."
+      ],
+      "test_data": [
+        "Dish TL3 DISH5, well 01, frame 10:00, slice 30, module AI-01",
+        "Khoảng cách từ con trỏ tới đỉnh: 7 px màn hình"
+      ],
+      "steps": [
+        {
+          "action": "Nhấn chuột phải cách đỉnh 7 px màn hình.",
+          "expected": "Menu mở có mục 'Delete vertex' ở trạng thái bật."
+        }
+      ],
+      "expected_result": "1. Menu mở có mục 'Delete vertex' bật.",
+      "source_refs": ["§AI01VE.5.4-p1"]
+    },
+    {
+      "id": "TC-AI01VE-AI01-016-13",
+      "title": "Biên 8 px (max) của vùng đỉnh: kết quả cần xác nhận",
+      "req_ids": ["REQ-AI01VE-AI01-016"],
+      "covers": ["BR-AI01VE-AI01-016-2"],
+      "type": "boundary",
+      "priority": "medium",
+      "technique": "BVA (max của 8 px)",
+      "preconditions": [
+        "Tiền điều kiện chung: region PN ở edit mode, polygon 5 đỉnh, zoom vừa."
+      ],
+      "test_data": [
+        "Dish TL3 DISH5, well 01, frame 10:00, slice 30, module AI-01",
+        "Khoảng cách từ con trỏ tới đỉnh: đúng 8 px màn hình"
+      ],
+      "steps": [
+        {
+          "action": "Nhấn chuột phải cách đỉnh đúng 8 px màn hình.",
+          "expected": "[CẦN XÁC NHẬN] Spec ghi 'trong 8 px' nhưng không nêu biên 8 px có được tính là trong vùng hay không; QA xác nhận kết quả mong đợi trước khi chạy."
+        }
+      ],
+      "expected_result": "1. [CẦN XÁC NHẬN] Menu có mục 'Delete vertex' hay không khi khoảng cách đúng 8 px.",
+      "source_refs": ["§AI01VE.5.4-p1"]
+    },
+    {
+      "id": "TC-AI01VE-AI01-016-14",
+      "title": "Biên 9 px (max+1) ngoài vùng 8 px: không mở menu Delete vertex",
+      "req_ids": ["REQ-AI01VE-AI01-016"],
+      "covers": ["AC-AI01VE-AI01-016-7"],
+      "type": "boundary",
+      "priority": "medium",
+      "technique": "BVA (max+1 của 8 px)",
+      "preconditions": [
+        "Tiền điều kiện chung: region PN ở edit mode, polygon 5 đỉnh, zoom vừa."
+      ],
+      "test_data": [
+        "Dish TL3 DISH5, well 01, frame 10:00, slice 30, module AI-01",
+        "Khoảng cách từ con trỏ tới đỉnh: 9 px màn hình (vùng cạnh 6 px không ảnh hưởng vì điểm nằm xa cạnh)"
+      ],
+      "steps": [
+        {
+          "action": "Nhấn chuột phải cách đỉnh 9 px màn hình.",
+          "expected": "Không mở menu có mục 'Delete vertex'. [CẦN XÁC NHẬN] hành vi thay thế (spec không nêu)."
+        }
+      ],
+      "expected_result": "1. Không mở menu 'Delete vertex'.",
+      "source_refs": ["§AI01VE.5.4-p1"]
+    },
+    {
+      "id": "TC-AI01VE-AI01-016-15",
+      "title": "Polygon đúng 3 đỉnh: mục Delete vertex bị vô hiệu",
+      "req_ids": ["REQ-AI01VE-AI01-016"],
+      "covers": ["BR-AI01VE-AI01-016-4", "AC-AI01VE-AI01-016-2"],
+      "type": "boundary",
+      "priority": "high",
+      "technique": "BVA (min của số đỉnh: 3 = min, không được xóa)",
+      "preconditions": [
+        "Tiền điều kiện chung: region PN ở edit mode, polygon 3 đỉnh hợp lệ (không tự cắt)."
+      ],
+      "test_data": [
+        "Dish TL3 DISH5, well 01, frame 10:00, slice 30, module AI-01",
+        "Polygon PN 3 đỉnh không tự cắt, Source = Manual"
+      ],
+      "steps": [
+        {
+          "action": "Chuột phải gần một đỉnh (trong 8 px).",
+          "expected": "Menu mở; mục 'Delete vertex' ở trạng thái vô hiệu (disabled, chữ xám)."
+        },
+        {
+          "action": "Thử nhấn mục 'Delete vertex'.",
+          "expected": "Không xóa đỉnh; polygon vẫn 3 đỉnh; không tạo bước undo mới. [CẦN XÁC NHẬN] thông báo nếu có (spec không nêu)."
+        }
+      ],
+      "expected_result": "1. Mục 'Delete vertex' bị vô hiệu (disabled).\n2. Không xóa được đỉnh; polygon vẫn 3 đỉnh.",
+      "source_refs": ["§AI01VE.5.4-p1"]
+    },
+    {
+      "id": "TC-AI01VE-AI01-016-16",
+      "title": "Polygon 4 đỉnh (min+1): mục Delete vertex bật, xóa xong còn 3 đỉnh",
+      "req_ids": ["REQ-AI01VE-AI01-016"],
+      "covers": ["BR-AI01VE-AI01-016-4"],
+      "type": "boundary",
+      "priority": "medium",
+      "technique": "BVA (min+1 của số đỉnh: 4)",
+      "preconditions": [
+        "Tiền điều kiện chung: region PN ở edit mode, polygon 4 đỉnh không tự cắt."
+      ],
+      "test_data": [
+        "Dish TL3 DISH5, well 01, frame 10:00, slice 30, module AI-01",
+        "Polygon PN 4 đỉnh không tự cắt (hình gần chữ nhật), Source = Manual"
+      ],
+      "steps": [
+        {
+          "action": "Chuột phải gần một đỉnh (trong 8 px) và quan sát mục 'Delete vertex'.",
+          "expected": "Mục 'Delete vertex' ở trạng thái bật (enabled)."
+        },
+        {
+          "action": "Chọn 'Delete vertex'.",
+          "expected": "Polygon còn 3 đỉnh (không tự cắt) và đỉnh bị xóa đúng như thao tác."
+        }
+      ],
+      "expected_result": "1. Mục 'Delete vertex' bật khi polygon có 4 đỉnh.\n2. Sau khi xóa, polygon còn 3 đỉnh.",
+      "source_refs": ["§AI01VE.5.4-p1"]
+    },
+    {
+      "id": "TC-AI01VE-AI01-016-17",
+      "title": "Xóa đỉnh làm polygon tự cắt bị từ chối, hiện gợi ý, hình không đổi",
+      "req_ids": ["REQ-AI01VE-AI01-016", "REQ-AI01VE-AI01-007"],
+      "covers": ["BR-AI01VE-AI01-016-5", "AC-AI01VE-AI01-016-3"],
+      "type": "negative",
+      "priority": "high",
+      "technique": "Error guessing (xóa đỉnh làm cạnh nối tắt cắt cạnh khác, vi phạm A-3)",
+      "preconditions": [
+        "Tiền điều kiện chung: region PN ở edit mode. Polygon 5 đỉnh có một đỉnh lõm V sao cho đoạn nối hai đỉnh kề V cắt một cạnh khác (ví dụ hình có 'mũi' lõm); QA chuẩn bị tọa độ cụ thể trước khi chạy."
+      ],
+      "test_data": [
+        "Dish TL3 DISH5, well 01, frame 10:00, slice 30, module AI-01",
+        "Polygon PN 5 đỉnh, đỉnh V là đỉnh lõm cần xóa; sau khi xóa V, cạnh nối hai đỉnh kề cắt cạnh đối diện"
+      ],
+      "steps": [
+        {
+          "action": "Chuột phải gần đỉnh V và chọn 'Delete vertex'.",
+          "expected": "Thao tác bị từ chối; hiện gợi ý. [CẦN XÁC NHẬN] nội dung gợi ý (spec không nêu)."
+        },
+        {
+          "action": "Quan sát hình và bảng.",
+          "expected": "Hình giữ nguyên 5 đỉnh như trước khi xóa, đỉnh V còn nguyên vị trí; bảng không đổi Source (vẫn Manual)."
+        }
+      ],
+      "expected_result": "1. Thao tác xóa bị từ chối, hiện gợi ý ([CẦN XÁC NHẬN] nội dung).\n2. Hình không đổi: vẫn 5 đỉnh, đỉnh V còn nguyên.",
+      "source_refs": ["§AI01VE.5.4-p1"]
+    },
+    {
+      "id": "TC-AI01VE-AI01-016-18",
+      "title": "Sau khi xóa bị từ chối, Ctrl+Z hoàn tác bước trước đó chứ không phải Delete vertex",
+      "req_ids": ["REQ-AI01VE-AI01-016"],
+      "covers": ["BR-AI01VE-AI01-016-5"],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "State transition (trạng thái undo không hợp lệ sau thao tác bị từ chối)",
+      "preconditions": [
+        "Tiền điều kiện chung: region PN ở edit mode, Source = Manual. Trước đó đã kéo đỉnh X một bước hợp lệ (đỉnh X chuyển từ vị trí A sang B)."
+      ],
+      "test_data": [
+        "Dish TL3 DISH5, well 01, frame 10:00, slice 30, module AI-01",
+        "Đỉnh V là đỉnh lõm làm tự cắt khi xóa (như TC-AI01VE-AI01-016-17)"
+      ],
+      "steps": [
+        {
+          "action": "Chuột phải gần đỉnh V và chọn 'Delete vertex' (bị từ chối).",
+          "expected": "Thao tác bị từ chối, hình không đổi (đỉnh X vẫn ở vị trí B)."
+        },
+        {
+          "action": "Nhấn Ctrl+Z một lần.",
+          "expected": "Bước được hoàn tác là thao tác kéo đỉnh X trước đó (X về vị trí A); không có bước 'Delete vertex' nào bị hoàn tác."
+        }
+      ],
+      "expected_result": "1. Thao tác bị từ chối không tạo bước undo mới.\n2. Ctrl+Z hoàn tác thao tác kéo đỉnh X trước đó, đỉnh X về vị trí A.",
+      "source_refs": ["§AI01VE.5.4-p1"]
+    }
+  ],
+  "not_applicable": []
+}

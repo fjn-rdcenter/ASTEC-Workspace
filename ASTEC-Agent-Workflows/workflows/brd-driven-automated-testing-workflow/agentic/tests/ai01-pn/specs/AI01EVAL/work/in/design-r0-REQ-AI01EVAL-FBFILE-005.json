@@ -1,0 +1,366 @@
+{
+ "task_id": "design-r0-REQ-AI01EVAL-FBFILE-005",
+ "agent": "testgen:test-designer",
+ "run_dir": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01EVAL",
+ "output": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01EVAL\\work\\out\\design-r0-REQ-AI01EVAL-FBFILE-005.json",
+ "schema": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\schemas\\design_result.json",
+ "read": [
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01EVAL\\context\\shared.md",
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01EVAL\\spec_tagged.md",
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\templates\\testcases\\tc-ai-01-pn.json"
+ ],
+ "spec_id": "AI01EVAL",
+ "context_hash": "7b478112625162f77cb53cecc22039430711d0858131afa94727456533150ed1",
+ "extra_hash": "baa0e07a3481476f8c2221cf8bf24a8fc1ad078adc9768dd8b73ae9075edfc36",
+ "data": {
+  "requirement": {
+   "id": "REQ-AI01EVAL-FBFILE-005",
+   "title": "Kiểm tra hợp lệ trước khi ghi: lỗi chặn ghi, warning vẫn ghi",
+   "type": "functional",
+   "module": "FBFILE",
+   "description": "Trước mỗi lần ghi, nội dung được kiểm theo luật schema (`FEEDBACK_SCHEMA.md` §9) và luật trong spec. Lỗi: không ghi, dữ liệu vẫn đánh dấu đã đổi, hiện toast `Not saved – AI-01: <reason>`. Warning: vẫn ghi và log.",
+   "source_refs": [
+    "§AI01EVAL.14.4-p1"
+   ],
+   "actors": [
+    "Annotator"
+   ],
+   "preconditions": [],
+   "business_rules": [
+    {
+     "id": "BR-AI01EVAL-FBFILE-005-1",
+     "text": "Lỗi hợp lệ: KHÔNG ghi file, dữ liệu vẫn ở trạng thái đã thay đổi."
+    },
+    {
+     "id": "BR-AI01EVAL-FBFILE-005-2",
+     "text": "Thông báo lỗi: `Not saved – AI-01: <reason>` (toast văn bản, không có nút Undo)."
+    },
+    {
+     "id": "BR-AI01EVAL-FBFILE-005-3",
+     "text": "Warning (ví dụ > 3 PN hoặc > 12 cell tại một `time`, final value null): vẫn ghi file và ghi log."
+    }
+   ],
+   "acceptance_criteria": [
+    {
+     "id": "AC-AI01EVAL-FBFILE-005-1",
+     "text": "Dữ liệu vi phạm luật lỗi: file không đổi, hiện toast `Not saved – AI-01: <reason>` không có nút Undo."
+    },
+    {
+     "id": "AC-AI01EVAL-FBFILE-005-2",
+     "text": "Sau lỗi, dữ liệu vẫn được đánh dấu đã đổi và sẽ ghi lại ở thay đổi/flush kế tiếp khi hợp lệ."
+    },
+    {
+     "id": "AC-AI01EVAL-FBFILE-005-3",
+     "text": "Có 4 PN tại cùng một `time` (AI-01): file vẫn được ghi, có log warning."
+    },
+    {
+     "id": "AC-AI01EVAL-FBFILE-005-4",
+     "text": "Có 13 cell tại cùng một `time` (AI-05): file vẫn được ghi, có log warning."
+    },
+    {
+     "id": "AC-AI01EVAL-FBFILE-005-5",
+     "text": "Có đúng 3 PN hoặc 12 cell tại một `time`: không có warning."
+    }
+   ],
+   "related_req_ids": [
+    "REQ-AI01EVAL-FBFILE-001",
+    "REQ-AI01EVAL-FBFILE-004",
+    "REQ-AI01EVAL-FBFILE-006"
+   ],
+   "ambiguities": [
+    "Danh sách đầy đủ luật lỗi nằm ở `FEEDBACK_SCHEMA.md` §9 (không có trong spec này); spec chỉ nêu các ví dụ warning (xem Q-005).",
+    "Spec không nói rõ `<reason>` cụ thể cho từng loại lỗi."
+   ]
+  },
+  "related_requirements": [
+   {
+    "id": "REQ-AI01EVAL-FBFILE-001",
+    "title": "Trường nội dung file feedback AI-01/AI-02/AI-05",
+    "type": "functional",
+    "module": "FBFILE",
+    "description": "File feedback của AI-01, AI-02, AI-05 chứa các trường cấp file theo bảng §14.4. Định dạng file do đội AI định nghĩa; app điền và đọc theo mục 14.",
+    "source_refs": [
+     "§AI01EVAL.14-p1",
+     "§AI01EVAL.14.4-p1"
+    ],
+    "actors": [
+     "Annotator"
+    ],
+    "preconditions": [
+     "Dish + well + module đã được người dùng thay đổi trong session"
+    ],
+    "business_rules": [
+     {
+      "id": "BR-AI01EVAL-FBFILE-001-1",
+      "text": "`aiModuleType` = `AI_01` / `AI_02` / `AI_05` theo module."
+     },
+     {
+      "id": "BR-AI01EVAL-FBFILE-001-2",
+      "text": "`updatedAt` = giờ local lúc ghi, định dạng `YYYYMMDDhhmmss`."
+     },
+     {
+      "id": "BR-AI01EVAL-FBFILE-001-3",
+      "text": "`image_size` = `{width, height}` của ảnh GỐC (trước khi viewer thu nhỏ; TL4 2048x2048, TL3 964x1288)."
+     },
+     {
+      "id": "BR-AI01EVAL-FBFILE-001-4",
+      "text": "Các region có kích thước hiển thị khác nhau: lỗi, không ghi."
+     },
+     {
+      "id": "BR-AI01EVAL-FBFILE-001-5",
+      "text": "Chưa biết kích thước ảnh: không ghi file."
+     },
+     {
+      "id": "BR-AI01EVAL-FBFILE-001-6",
+      "text": "Mỗi entry `annotations[]` có `time`, `shot_time` (theo §14.3), `type` = `polygonlabels`."
+     },
+     {
+      "id": "BR-AI01EVAL-FBFILE-001-7",
+      "text": "`polygonlabels` = `[\"PN\"]` (AI-01), `[\"MicroPN\"]` (AI-02; label app `microPN` được map), `[\"Cell\"]` (AI-05)."
+     },
+     {
+      "id": "BR-AI01EVAL-FBFILE-001-8",
+      "text": "Khi đọc: AI-02 chấp nhận `Micro PN` / `MicroPN` / `microPN`; một bảng label dùng cho cả đọc và ghi."
+     }
+    ],
+    "acceptance_criteria": [
+     {
+      "id": "AC-AI01EVAL-FBFILE-001-1",
+      "text": "File AI-01 có `aiModuleType` = `AI_01`; AI-02 = `AI_02`; AI-05 = `AI_05`."
+     },
+     {
+      "id": "AC-AI01EVAL-FBFILE-001-2",
+      "text": "`updatedAt` có đúng 14 chữ số `YYYYMMDDhhmmss` theo giờ local."
+     },
+     {
+      "id": "AC-AI01EVAL-FBFILE-001-3",
+      "text": "Dish TL4: `image_size` = 2048 x 2048; dish TL3: 964 x 1288 (kích thước gốc, không phải kích thước hiển thị)."
+     },
+     {
+      "id": "AC-AI01EVAL-FBFILE-001-4",
+      "text": "Region có display size khác nhau: không ghi file, hiện thông báo lỗi `Not saved – ...`."
+     },
+     {
+      "id": "AC-AI01EVAL-FBFILE-001-5",
+      "text": "Chưa biết kích thước ảnh: file không được ghi."
+     },
+     {
+      "id": "AC-AI01EVAL-FBFILE-001-6",
+      "text": "Region AI-02 label `microPN` được ghi là `MicroPN`."
+     },
+     {
+      "id": "AC-AI01EVAL-FBFILE-001-7",
+      "text": "Đọc file AI-02 có label `Micro PN`, `MicroPN` hoặc `microPN`: đều được chấp nhận."
+     }
+    ],
+    "related_req_ids": [
+     "REQ-AI01EVAL-FBFILE-002",
+     "REQ-AI01EVAL-FBFILE-003",
+     "REQ-AI01EVAL-EVAL-009"
+    ],
+    "ambiguities": [
+     "Spec không nêu nội dung thông báo lỗi cụ thể cho 'regions with different display sizes' hoặc 'size not known yet' (xem Q-006).",
+     "§14.3 (định nghĩa `time`/`shot_time`) không nằm trong file spec này; chỉ có trong ngữ cảnh chung."
+    ]
+   },
+   {
+    "id": "REQ-AI01EVAL-FBFILE-004",
+    "title": "Ghi file an toàn: định dạng, QSaveFile, .bak, đường dẫn non-ASCII",
+    "type": "non_functional",
+    "module": "FBFILE",
+    "description": "Dùng writer JSON riêng giữ thứ tự key, ghi qua QSaveFile (file tạm + đổi tên) để không bao giờ để file ghi dở, sao lưu bản trước thành `.bak` một thế hệ, hỗ trợ đường dẫn non-ASCII.",
+    "source_refs": [
+     "§AI01EVAL.14.4-p1"
+    ],
+    "actors": [
+     "Annotator"
+    ],
+    "preconditions": [],
+    "business_rules": [
+     {
+      "id": "BR-AI01EVAL-FBFILE-004-1",
+      "text": "Writer JSON riêng: key giữ thứ tự như file mẫu (không sắp xếp như `QJsonObject`)."
+     },
+     {
+      "id": "BR-AI01EVAL-FBFILE-004-2",
+      "text": "Thụt lề 4 dấu cách, xuống dòng LF, UTF-8 KHÔNG BOM."
+     },
+     {
+      "id": "BR-AI01EVAL-FBFILE-004-3",
+      "text": "Tọa độ luôn có dấu thập phân (`498.0`)."
+     },
+     {
+      "id": "BR-AI01EVAL-FBFILE-004-4",
+      "text": "Ghi qua `QSaveFile` (file tạm + rename): crash, đầy đĩa hoặc mất share mạng không bao giờ để lại file dở; file cũ giữ nguyên."
+     },
+     {
+      "id": "BR-AI01EVAL-FBFILE-004-5",
+      "text": "Trước khi thay thế, bản cũ được copy thành `NN-aiXX-fb.json.bak` (một thế hệ)."
+     },
+     {
+      "id": "BR-AI01EVAL-FBFILE-004-6",
+      "text": "Hỗ trợ đường dẫn có ký tự non-ASCII (dùng `QString` path)."
+     }
+    ],
+    "acceptance_criteria": [
+     {
+      "id": "AC-AI01EVAL-FBFILE-004-1",
+      "text": "File sinh ra: key theo thứ tự mẫu, thụt lề 4 dấu cách, LF, UTF-8 không BOM."
+     },
+     {
+      "id": "AC-AI01EVAL-FBFILE-004-2",
+      "text": "Ghi lần 2: `.bak` chứa nội dung của file lần 1; chỉ giữ 1 thế hệ."
+     },
+     {
+      "id": "AC-AI01EVAL-FBFILE-004-3",
+      "text": "Mô phỏng lỗi giữa chừng khi ghi: file cũ còn nguyên, không có file dở."
+     },
+     {
+      "id": "AC-AI01EVAL-FBFILE-004-4",
+      "text": "Dish nằm trong đường dẫn có ký tự non-ASCII (vd tiếng Việt có dấu): đọc/ghi thành công."
+     }
+    ],
+    "related_req_ids": [
+     "REQ-AI01EVAL-FBFILE-005",
+     "REQ-AI01EVAL-FBFILE-006",
+     "REQ-AI01EVAL-REVIEW-005"
+    ],
+    "ambiguities": [
+     "Mục 14.7 không có ID riêng; căn cứ gần nhất là §AI01EVAL.14.4-p1 (xem Q-001)."
+    ]
+   },
+   {
+    "id": "REQ-AI01EVAL-FBFILE-006",
+    "title": "Xử lý lỗi ghi file: giữ dữ liệu, retry, báo cáo",
+    "type": "functional",
+    "module": "FBFILE",
+    "description": "Khi ghi thất bại (thư mục chỉ đọc, đầy đĩa, mất share mạng): báo `Not saved – AI-01: <system error>`, giữ dữ liệu là đã đổi, thử lại ở thay đổi/flush kế tiếp; cùng một lỗi chỉ báo một lần cho tới khi ghi thành công. File chưa lưu được giữ qua đổi dish, thử lại mỗi 30 giây.",
+    "source_refs": [
+     "§AI01EVAL.14.4-p1"
+    ],
+    "actors": [
+     "Annotator"
+    ],
+    "preconditions": [],
+    "business_rules": [
+     {
+      "id": "BR-AI01EVAL-FBFILE-006-1",
+      "text": "Ghi thất bại: thông báo `Not saved – AI-01: <system error>`; dữ liệu giữ trạng thái đã đổi; thử lại ở thay đổi hoặc flush kế tiếp."
+     },
+     {
+      "id": "BR-AI01EVAL-FBFILE-006-2",
+      "text": "Cùng một lỗi chỉ hiển thị MỘT lần cho đến khi một lần ghi thành công."
+     },
+     {
+      "id": "BR-AI01EVAL-FBFILE-006-3",
+      "text": "[2026-11-25, D-197] File chưa lưu được giữ qua các lần đổi dish; thử lại mỗi 30 giây và khi đổi dish / thoát app (cả từ dish khác)."
+     },
+     {
+      "id": "BR-AI01EVAL-FBFILE-006-4",
+      "text": "Đổi dish khi còn file chưa lưu: hiện `Not saved yet – n file(s) of the previous dish, will retry`."
+     },
+     {
+      "id": "BR-AI01EVAL-FBFILE-006-5",
+      "text": "Đóng app khi còn file chưa lưu: hỏi `n feedback file(s) could not be saved` với hai nút `Retry` / `Quit anyway`."
+     }
+    ],
+    "acceptance_criteria": [
+     {
+      "id": "AC-AI01EVAL-FBFILE-006-1",
+      "text": "Thư mục chỉ đọc: toast `Not saved – AI-01: <system error>`; dữ liệu giữ đã đổi."
+     },
+     {
+      "id": "AC-AI01EVAL-FBFILE-006-2",
+      "text": "Lỗi lặp lại liên tiếp: thông báo chỉ hiện một lần cho đến khi ghi thành công."
+     },
+     {
+      "id": "AC-AI01EVAL-FBFILE-006-3",
+      "text": "Khôi phục quyền ghi: lần thử lại kế tiếp (<= 30 giây hoặc thay đổi/flush) ghi thành công."
+     },
+     {
+      "id": "AC-AI01EVAL-FBFILE-006-4",
+      "text": "Đổi dish khi còn file chưa lưu: hiện `Not saved yet – n file(s) of the previous dish, will retry` với n đúng."
+     },
+     {
+      "id": "AC-AI01EVAL-FBFILE-006-5",
+      "text": "Thoát app khi còn file chưa lưu: hộp thoại `n feedback file(s) could not be saved` có `Retry` và `Quit anyway`."
+     }
+    ],
+    "related_req_ids": [
+     "REQ-AI01EVAL-FBFILE-004",
+     "REQ-AI01EVAL-FBFILE-005",
+     "REQ-AI01EVAL-WELLLOCK-002"
+    ],
+    "ambiguities": [
+     "Spec không nói hành vi cụ thể khi chọn `Retry` mà vẫn thất bại.",
+     "Spec không nói rõ 'the same failure is shown once' tính theo file hay theo dish/lỗi."
+    ]
+   }
+  ],
+  "role_matrix": [
+   {
+    "role": "Annotator – PC giữ khóa well (editor)",
+    "allowed_actions": [
+     "Khóa/mở khóa frame bằng nút Frame review (AI-01/02/05/09)",
+     "Đặt/xóa giá trị annotator trong panel Evaluation (AI-01/02)",
+     "Vẽ, sửa, thêm/xóa đỉnh, đổi label, Delete, paste, Hide/Show, grade, sửa interval/stage, AI-08/AI-10 Save",
+     "Sync AI Data, Undo/Redo",
+     "Upload Annotation Data (gửi thư mục feedback/)",
+     "Điều hướng well/frame/slice/module, timeline, chọn dòng bảng, zoom/pan, copy"
+    ],
+    "denied_actions": [
+     "Ghi file khi khóa đã bị PC khác chiếm (thay đổi chưa ghi bị bỏ)"
+    ]
+   },
+   {
+    "role": "Annotator – PC chỉ xem (view only)",
+    "allowed_actions": [
+     "Điều hướng well/frame/slice/module, timeline",
+     "Chọn dòng trong bảng, zoom/pan, copy",
+     "Retry lấy khóa nếu khóa trống",
+     "Take over khi khóa held hoặc expired (có xác nhận, mặc định No)"
+    ],
+    "denied_actions": [
+     "Vẽ, sửa, thêm/xóa đỉnh, đổi label, Delete, paste, Hide/Show, grade",
+     "Đặt giá trị Evaluation",
+     "Sửa interval/stage, AI-08/AI-10 Save",
+     "Sync AI Data",
+     "Đổi Frame review (khóa/mở khóa frame)",
+     "Undo/Redo"
+    ]
+   }
+  ],
+  "open_questions": [
+   {
+    "id": "Q-AI01EVAL-001",
+    "question": "Nhiều khối nội dung của spec (mục 3.3 Frame review, phần giới thiệu 3.8, bảng §14.4, các mục 14.7, 14.8, 14.9, 14.10) không có ID đoạn [§...] riêng. Các requirement dựa trên các khối này đang trích ID gần nhất (§AI01EVAL.0-p1, §AI01EVAL.3.8-p1, §AI01EVAL.14.4-p1). Có cần gắn ID cho các khối này để truy vết chính xác không?",
+    "source_refs": [
+     "§AI01EVAL.0-p1",
+     "§AI01EVAL.14.4-p1"
+    ],
+    "impacted_req_ids": [
+     "REQ-AI01EVAL-REVIEW-001",
+     "REQ-AI01EVAL-REVIEW-005",
+     "REQ-AI01EVAL-REVIEW-006",
+     "REQ-AI01EVAL-EVAL-001",
+     "REQ-AI01EVAL-FBFILE-004",
+     "REQ-AI01EVAL-FBFILE-005",
+     "REQ-AI01EVAL-FBFILE-006",
+     "REQ-AI01EVAL-FBFILE-007",
+     "REQ-AI01EVAL-FBFILE-008",
+     "REQ-AI01EVAL-FBFILE-009"
+    ]
+   },
+   {
+    "id": "Q-AI01EVAL-005",
+    "question": "Danh sách đầy đủ các luật lỗi/warning khi ghi file nằm ở `FEEDBACK_SCHEMA.md` §9 (ngoài spec); spec chỉ nêu ví dụ warning (> 3 PN hoặc > 12 cell tại một `time`, final value null). Cần danh sách đầy đủ và thông báo `<reason>` cho từng luật.",
+    "source_refs": [
+     "§AI01EVAL.14.4-p1"
+    ],
+    "impacted_req_ids": [
+     "REQ-AI01EVAL-FBFILE-005"
+    ]
+   }
+  ]
+ }
+}

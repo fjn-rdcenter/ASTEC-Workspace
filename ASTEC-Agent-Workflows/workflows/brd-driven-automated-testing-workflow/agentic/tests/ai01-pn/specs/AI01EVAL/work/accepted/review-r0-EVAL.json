@@ -1,0 +1,309 @@
+{
+  "findings": [
+    {
+      "id": "",
+      "kind": "contradicts_spec",
+      "severity": "major",
+      "req_id": "REQ-AI01EVAL-EVAL-001",
+      "tc_ids": [
+        "TC-AI01EVAL-EVAL-001-04"
+      ],
+      "detail": "Bước 2 và expected của TC-001-04 khẳng định khi cuộn trang, khung Evaluation 'dịch lên cùng với Feedback table và các nút Upload'. Spec §2.2 mục 7 (context shared.md, không có ID tag) ghi các nút Upload 'pinned to bottom', tức cố định cuối; §3.8-p1 chỉ nói panel nằm trong phần cuộn. Expected của TC-001-04 mâu thuẫn với §2.2 và không có tiền tố [CẦN XÁC NHẬN], nên người đọc hiểu đây là kết quả đã xác nhận. Cùng điểm này TC-001-13 lại gắn [CẦN XÁC NHẬN], nên bộ test mâu thuẫn với chính nó.",
+      "suggestion": "Sửa expected bước 2 của TC-001-04 thành: khung Evaluation cuộn cùng Feedback table và không cố định. Bỏ vế 'và các nút Upload' khỏi expected đã khẳng định. Nếu cần kiểm hành vi nút Upload khi cuộn thì thêm [CẦN XÁC NHẬN] đúng như TC-001-13, hoặc tách thành case riêng.",
+      "source_refs": [
+        "§AI01EVAL.3.8-p1"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "missing_coverage",
+      "severity": "major",
+      "req_id": "REQ-AI01EVAL-EVAL-004",
+      "tc_ids": [],
+      "detail": "§14.11-p2 quy định Take over (khi khóa đang giữ hoặc đã hết hạn) phải hỏi xác nhận với mặc định No, và §14.11-p3 ghi rõ hộp xác nhận 'Yes / No, default No'. Không có case nào kiểm nhánh No (khóa cũ giữ nguyên, PC hiện tại vẫn view only) hay việc mặc định là No. Nút Retry (lấy khóa khi khóa đang trống) cũng không có case riêng; TC-007-13 chỉ nhắc 'Retry hoặc Take over' trong một bước không xác định nhánh. Các case take over hiện có (TC-005-16, TC-006-23, TC-009-19) đều chọn Yes. Nếu nhánh No hoặc mặc định bị lỗi, PC có thể cướp khóa của người đang sửa và làm mất thay đổi chưa ghi.",
+      "suggestion": "Thêm case REQ-004: (1) Take over khi khóa đang giữ, hộp xác nhận mặc định là No, bấm No thì khóa vẫn của PC cũ và PC hiện tại vẫn view only; (2) Retry khi khóa đang trống thì PC lấy được khóa và chuyển sang editable; (3) Retry khi khóa vẫn đang giữ thì PC vẫn view only và không đổi trạng thái khóa.",
+      "source_refs": [
+        "§AI01EVAL.14.11-p2",
+        "§AI01EVAL.14.11-p3"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "missing_coverage",
+      "severity": "major",
+      "req_id": "REQ-AI01EVAL-EVAL-004",
+      "tc_ids": [],
+      "detail": "Các nhánh vòng đời khóa trong §14.11 chưa có case nào: (a) khóa không refresh quá 5 phút thì coi là hết hạn, banner 'View only – the lock of ... expired' và hộp Take over không có chữ 'active'; (b) không thao tác 10 phút thì khóa được nhả, banner 'released after 10 min', và lần nhấn chuột kế tiếp lấy lại khóa; (c) PC đang view only kiểm lại mỗi 30 s, khi holder nhả thì tự lấy khóa và báo 'Well 03 is now editable'; (d) rời tab AI Annotation hoặc Feedback thì khóa được nhả. Trong bộ không có case nào kiểm các nhánh này.",
+      "suggestion": "Thêm case cho từng nhánh: khóa quá 5 phút không refresh thì banner expired và Take over không hỏi 'active'; idle 10 phút thì banner released và nhấn chuột lại lấy lại khóa; PC view only, holder nhả thì sau tối đa 30 s hiện toast 'Well 03 is now editable'; rời tab AI Annotation thì khóa được nhả.",
+      "source_refs": [
+        "§AI01EVAL.14.11-p2",
+        "§AI01EVAL.14.11-p3"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-AI01EVAL-EVAL-004",
+      "tc_ids": [
+        "TC-AI01EVAL-EVAL-001-12",
+        "TC-AI01EVAL-EVAL-002-15",
+        "TC-AI01EVAL-EVAL-003-13",
+        "TC-AI01EVAL-EVAL-004-09",
+        "TC-AI01EVAL-EVAL-004-10",
+        "TC-AI01EVAL-EVAL-005-15",
+        "TC-AI01EVAL-EVAL-006-18",
+        "TC-AI01EVAL-EVAL-007-11",
+        "TC-AI01EVAL-EVAL-008-13",
+        "TC-AI01EVAL-EVAL-009-17"
+      ],
+      "detail": "Mười case cùng kiểm một lớp: PC view only đặt hoặc xóa giá trị trong Set PN bị chặn, hiện toast 'Well 0x is being edited on ... – view only', và card annotator không đổi. Chúng khác nhau ở REQ đứng tên, giá trị thử hoặc well, nhưng expected giống nhau. Các case này kiểm cùng một hành vi của §14.11-p2 và p3.",
+      "suggestion": "Gộp các case này về một case đại diện cho đặt giá trị bị chặn (ví dụ TC-004-09) và một case cho Undo bị chặn (ví dụ TC-007-11). Xóa các case còn lại, hoặc giữ lại chỉ khi kiểm một khía cạnh khác (ví dụ Sync AI Data bị chặn ở TC-006-19).",
+      "source_refs": [
+        "§AI01EVAL.14.11-p2",
+        "§AI01EVAL.14.11-p3"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-AI01EVAL-EVAL-004",
+      "tc_ids": [
+        "TC-AI01EVAL-EVAL-004-11",
+        "TC-AI01EVAL-EVAL-005-16",
+        "TC-AI01EVAL-EVAL-006-23",
+        "TC-AI01EVAL-EVAL-009-19"
+      ],
+      "detail": "Bốn case cùng kiểm một tình huống: PC đang có thay đổi chưa ghi bị PC khác take over, thay đổi đó bị bỏ, hiện toast 'was taken over by ... – your last changes were not saved' và chuyển sang view only. Expected giống nhau; chỉ REQ đứng tên và số lượng bước khác nhau.",
+      "suggestion": "Giữ TC-009-19 (có kiểm file không ghi giá trị 3). Bỏ TC-004-11 và TC-006-23. TC-005-16 chỉ giữ nếu kiểm một điều khác, ví dụ viền cam biến mất sau khi mất khóa, và khi đó cần bỏ [CẦN XÁC NHẬN] đã dùng sẵn.",
+      "source_refs": [
+        "§AI01EVAL.14.11-p2",
+        "§AI01EVAL.14.11-p3"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-AI01EVAL-EVAL-009",
+      "tc_ids": [
+        "TC-AI01EVAL-EVAL-005-17",
+        "TC-AI01EVAL-EVAL-006-22",
+        "TC-AI01EVAL-EVAL-009-18"
+      ],
+      "detail": "Ba case cùng kiểm lỗi ghi file do thư mục chỉ đọc: hiện 'Not saved – AI-01: <system error>', giá trị được giữ trong phiên, và ghi lại được khi thư mục ghi được. TC-009-18 đầy đủ nhất vì có kiểm file cũ không bị hỏng và ghi lại sau. TC-005-17 và TC-006-22 chỉ lặp lại thông báo và giá trị hiển thị.",
+      "suggestion": "Giữ TC-009-18. Bỏ TC-006-22. TC-005-17 chỉ giữ nếu cần kiểm riêng viền cam khi ghi lỗi; nếu không thì bỏ.",
+      "source_refs": [
+        "§AI01EVAL.14-p1",
+        "§AI01EVAL.14.4-p1"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-AI01EVAL-EVAL-009",
+      "tc_ids": [
+        "TC-AI01EVAL-EVAL-006-21",
+        "TC-AI01EVAL-EVAL-009-20"
+      ],
+      "detail": "Cùng kiểm file feedback AI-01 bị lỗi JSON: hiện 'Feedback file not loaded – AI-01: <reason>', không load, autosave bị tắt và file hỏng không bị ghi đè. TC-006-21 thêm kiểm card AI hiển thị None; TC-009-20 thêm kiểm việc đổi giá trị không ghi đè file. Hai case cùng kiểm một nhánh lỗi.",
+      "suggestion": "Gộp thành một case: mở well có file hỏng thì hiện thông báo, card AI hiển thị None, sau đó đổi giá trị annotator thì file hỏng không bị ghi đè. Bỏ case còn lại.",
+      "source_refs": [
+        "§AI01EVAL.14-p1",
+        "§AI01EVAL.14.4-p1"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-AI01EVAL-EVAL-005",
+      "tc_ids": [
+        "TC-AI01EVAL-EVAL-005-01",
+        "TC-AI01EVAL-EVAL-005-14"
+      ],
+      "detail": "TC-005-14 (PC giữ khóa đặt 3 khi AI = 2 và thấy viền cam 2 px #F28C28) trùng TC-005-01 về dữ liệu, bước và expected. Vai trò editor đã có trong precondition của TC-005-01.",
+      "suggestion": "Bỏ TC-005-14, hoặc đổi thành case khác có ý nghĩa riêng, ví dụ viền cam hiển thị đúng sau khi PC giữ khóa đọc lại well từ file.",
+      "source_refs": [
+        "§AI01EVAL.3.8-p6",
+        "§AI01EVAL.14.11-p2"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-AI01EVAL-EVAL-008",
+      "tc_ids": [
+        "TC-AI01EVAL-EVAL-008-01",
+        "TC-AI01EVAL-EVAL-008-12"
+      ],
+      "detail": "TC-008-12 (PC A giữ khóa đặt 3, file number_of_pns = 3) lặp TC-008-01 (đặt 3 khi AI = 2, file number_of_pns = 3). Khác biệt duy nhất là vai trò editor, đã có trong TC-004-08 và TC-006-16.",
+      "suggestion": "Bỏ TC-008-12, hoặc chuyển vai trò editor thành precondition của TC-008-01.",
+      "source_refs": [
+        "§AI01EVAL.3.8-p6",
+        "§AI01EVAL.14.11-p2"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-AI01EVAL-EVAL-008",
+      "tc_ids": [
+        "TC-AI01EVAL-EVAL-008-05",
+        "TC-AI01EVAL-EVAL-009-15"
+      ],
+      "detail": "Cùng kiểm '4+' được ghi thành số 4 trong file (number_of_pns và number_of_pns_annotator = 4, không phải chuỗi '4+'). TC-009-15 chỉ thêm việc card hiện '4+' và có viền cam khi AI = 2, và cả hai đều kiểm BR-AI01EVAL-EVAL-009-8 / BR-AI01EVAL-EVAL-008-2.",
+      "suggestion": "Giữ TC-009-15 (kiểm cả hai trường và viền cam) và bỏ TC-008-05.",
+      "source_refs": [
+        "§AI01EVAL.14.4-p1",
+        "§AI01EVAL.3.8-p6"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-AI01EVAL-EVAL-008",
+      "tc_ids": [
+        "TC-AI01EVAL-EVAL-008-07",
+        "TC-AI01EVAL-EVAL-008-08",
+        "TC-AI01EVAL-EVAL-009-13",
+        "TC-AI01EVAL-EVAL-009-14"
+      ],
+      "detail": "Hai cặp trùng: (a) annotator = 0, AI = 2 cho file number_of_pns = 0 (TC-008-07 và TC-009-13); (b) AI = 0, annotator chưa đặt cho file number_of_pns = 0, không null (TC-008-08 và TC-009-14). Mỗi cặp cùng kiểm lớp biên 0 khác null.",
+      "suggestion": "Mỗi cặp giữ một case: giữ TC-009-13 và TC-009-14 (có kiểm cả hai trường), bỏ TC-008-07 và TC-008-08.",
+      "source_refs": [
+        "§AI01EVAL.14.4-p1",
+        "§AI01EVAL.3.8-p6"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-AI01EVAL-EVAL-003",
+      "tc_ids": [
+        "TC-AI01EVAL-EVAL-003-12",
+        "TC-AI01EVAL-EVAL-006-14"
+      ],
+      "detail": "Cả hai là cùng một câu hỏi mở: card AI với AI = 4 hiển thị '4' hay '4+'. Cả hai đều có [CẦN XÁC NHẬN] và cùng trỏ tới Ambiguity của REQ-003. TC-006-14 còn lặp phần AI = 3 đã có ở TC-006-02.",
+      "suggestion": "Gộp thành một case [CẦN XÁC NHẬN] trong REQ-003 và bỏ phần câu hỏi khỏi REQ-006 (giữ phần biên 3 của TC-006-14 nếu cần, hoặc bỏ vì TC-006-02 đã có).",
+      "source_refs": [
+        "§AI01EVAL.3.8-p5",
+        "§AI01EVAL.3.8-p7"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "not_traceable",
+      "severity": "minor",
+      "req_id": "REQ-AI01EVAL-EVAL-005",
+      "tc_ids": [
+        "TC-AI01EVAL-EVAL-005-06"
+      ],
+      "detail": "TC-005-06 khai báo covers BR-AI01EVAL-EVAL-005-2 (4+ bằng mọi giá trị AI >= 4 khi tính viền cam), nhưng nội dung kiểm là danh sách dropdown Set PN không có mục '4'. Nội dung đó thuộc BR-AI01EVAL-EVAL-002-4 và không kiểm viền cam. Expected cũng trùng TC-002-04 (danh sách 6 lựa chọn) và TC-002-13 (không có 5).",
+      "suggestion": "Sửa covers thành BR-AI01EVAL-EVAL-002-4 hoặc bỏ case vì đã được TC-002-04 bao phủ. Không dùng case này làm bằng chứng cho viền cam.",
+      "source_refs": [
+        "§AI01EVAL.3.8-p4",
+        "§AI01EVAL.3.8-p6"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "not_traceable",
+      "severity": "minor",
+      "req_id": "REQ-AI01EVAL-EVAL-009",
+      "tc_ids": [
+        "TC-AI01EVAL-EVAL-009-06",
+        "TC-AI01EVAL-EVAL-009-11"
+      ],
+      "detail": "Cả hai case khai báo covers 'BR-AI01EVAL-FBFILE-007-9'. ID này thuộc REQ-AI01EVAL-FBFILE-007 của module khác, không nằm trong data.requirements của module EVAL và không có trong spec EVAL. Nội dung hai case kiểm reload theo AC-AI01EVAL-EVAL-009-5, nên covers phải trỏ tới BR của EVAL.",
+      "suggestion": "Thay 'BR-AI01EVAL-FBFILE-007-9' bằng 'BR-AI01EVAL-EVAL-009-7' (*_ai_predicted = giá trị AI của well) hoặc bỏ. Giữ AC-AI01EVAL-EVAL-009-5.",
+      "source_refs": [
+        "§AI01EVAL.14.4-p1",
+        "§AI01EVAL.3.8-p7"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "ambiguous",
+      "severity": "minor",
+      "req_id": "REQ-AI01EVAL-EVAL-009",
+      "tc_ids": [
+        "TC-AI01EVAL-EVAL-009-08"
+      ],
+      "detail": "Precondition của TC-009-08 phụ thuộc file do 'TC-EVAL-009-01' và 'TC-EVAL-009-03' tạo ra. Hai ID này không tồn tại trong bộ (ID đúng là TC-AI01EVAL-EVAL-009-01 và -03). Case vì vậy phụ thuộc ngầm vào kết quả của case khác: chạy riêng thì không có file để kiểm.",
+      "suggestion": "Viết precondition thành trạng thái cụ thể (well 01 module AI-01 có file với đủ ba key; well 01 module AI-02 có file với đủ ba key), hoặc thêm bước tạo file ngay trong case, và dùng đúng ID nếu vẫn tham chiếu.",
+      "source_refs": [
+        "§AI01EVAL.14.4-p1"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "ambiguous",
+      "severity": "minor",
+      "req_id": "REQ-AI01EVAL-EVAL-007",
+      "tc_ids": [
+        "TC-AI01EVAL-EVAL-007-13"
+      ],
+      "detail": "Bước 1 của TC-007-13 'PC A lấy lại khóa (Retry hoặc Take over có xác nhận)' gồm hai nhánh khác nhau, nên người chạy không biết cần đo nhánh nào. Bước 2 để giá trị card 2 là [CẦN XÁC NHẬN], nên expected không đo được. Covers chỉ có BR-007-1 trong khi nội dung là reload khi take over và xóa lịch sử undo theo §14.11-p2.",
+      "suggestion": "Chọn một nhánh cụ thể (ví dụ Take over, xác nhận Yes) và viết expected đo được: card 2 hiển thị giá trị đọc từ file, và Ctrl+Z không hoàn tác bước Set PN cũ. Sửa covers cho đúng điều khoản đang kiểm.",
+      "source_refs": [
+        "§AI01EVAL.14.11-p2",
+        "§AI01EVAL.14.11-p3"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-AI01EVAL-EVAL-001",
+      "tc_ids": [
+        "TC-AI01EVAL-EVAL-001-01",
+        "TC-AI01EVAL-EVAL-001-02"
+      ],
+      "detail": "TC-001-02 (AI-02) có cùng bước, cùng expected với TC-001-01 (AI-01): thứ tự Feedback table, khung Evaluation, Upload và khoảng cách ngay dưới Feedback table. Panel dùng chung một bố cục cho hai module theo AC-001-1, nên hai case chỉ khác module.",
+      "suggestion": "Gộp thành một case kiểm cả AI-01 và AI-02 trong cùng bước, hoặc giữ một case nếu không có khác biệt riêng nào của AI-02.",
+      "source_refs": [
+        "§AI01EVAL.3.8-p1",
+        "§AI01EVAL.3.8-p4"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-AI01EVAL-EVAL-002",
+      "tc_ids": [
+        "TC-AI01EVAL-EVAL-002-10",
+        "TC-AI01EVAL-EVAL-002-18"
+      ],
+      "detail": "TC-002-18 (click lặp 5 lần vào card AI và card annotator, không đổi gì) lặp TC-002-10 (click một lần vào hai card, không đổi gì). Cùng kiểm BR-AI01EVAL-EVAL-002-6 và AC-AI01EVAL-EVAL-002-4.",
+      "suggestion": "Bỏ TC-002-18, hoặc gộp số lần click vào TC-002-10.",
+      "source_refs": [
+        "§AI01EVAL.3.8-p5",
+        "§AI01EVAL.3.8-p6"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-AI01EVAL-EVAL-002",
+      "tc_ids": [
+        "TC-AI01EVAL-EVAL-002-17",
+        "TC-AI01EVAL-EVAL-003-06"
+      ],
+      "detail": "Cùng kiểm lớp 'AI chưa có giá trị' hiển thị None ở card AI. TC-002-17 kiểm None và tên PN vẫn hiển thị. TC-003-06 kiểm None màu #888, cỡ khoảng 16 px. Hai case không tách được ý.",
+      "suggestion": "Gộp vào TC-003-06 (đã có kiểu chữ) và thêm kiểm tên PN và caption AI Predicted vẫn hiển thị. Bỏ TC-002-17.",
+      "source_refs": [
+        "§AI01EVAL.3.8-p5",
+        "§AI01EVAL.3.8-p7"
+      ]
+    }
+  ]
+}

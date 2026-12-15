@@ -1,0 +1,614 @@
+{
+  "req_id": "REQ-AI01VE-AI01-018",
+  "test_cases": [
+    {
+      "id": "TC-AI01VE-AI01-018-01",
+      "title": "Dán cùng frame + slice: region mới lệch +10 px ảnh theo x và y",
+      "req_ids": ["REQ-AI01VE-AI01-018"],
+      "covers": ["BR-AI01VE-AI01-018-4", "AC-AI01VE-AI01-018-1"],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Error guessing",
+      "preconditions": [
+        "Clipboard của AI-01 có một polygon (đã Ctrl+C từ region nguồn A).",
+        "Đang ở AI-01, frame 10:00, slice 30, cùng frame + slice với region nguồn A."
+      ],
+      "test_data": [
+        "Region nguồn A: Source = Manual, tọa độ ảnh đỉnh thấp nhất/cao nhất đều nằm giữa ảnh (ví dụ đỉnh (300, 200), (400, 200), (350, 280)) trên ảnh 1000 × 800 px.",
+        "Ảnh hiện tại có cùng kích thước 1000 × 800 px với ảnh nguồn."
+      ],
+      "steps": [
+        {
+          "action": "Chọn region A (click hàng A trong bảng), nhấn Ctrl+C.",
+          "expected": "Không có thay đổi trên region A."
+        },
+        {
+          "action": "Nhấn Ctrl+V khi vẫn ở frame 10:00 slice 30.",
+          "expected": "Một region mới xuất hiện trên ảnh."
+        },
+        {
+          "action": "Đo tọa độ ảnh của đỉnh region mới và so với đỉnh tương ứng của region A.",
+          "expected": "Mọi đỉnh của region mới lệch đúng +10 px ảnh theo x và +10 px ảnh theo y so với region A."
+        }
+      ],
+      "expected_result": "Region mới nằm lệch đúng +10 px ảnh theo cả x và y so với region A (cùng frame + slice).",
+      "source_refs": ["§AI01VE.5.4-p1"]
+    },
+    {
+      "id": "TC-AI01VE-AI01-018-02",
+      "title": "Region dán có ID mới và Source = Manual",
+      "req_ids": ["REQ-AI01VE-AI01-018"],
+      "covers": ["BR-AI01VE-AI01-018-2", "AC-AI01VE-AI01-018-1"],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Error guessing",
+      "preconditions": [
+        "Clipboard của AI-01 có polygon copy từ region Manual A (ID = 5).",
+        "Đang ở frame 10:00 slice 30 (cùng frame + slice với A)."
+      ],
+      "test_data": [
+        "Region nguồn A: ID 5, Source = Manual."
+      ],
+      "steps": [
+        {
+          "action": "Nhấn Ctrl+V.",
+          "expected": "Một region mới được tạo."
+        },
+        {
+          "action": "Xem ID và cột Source của region mới trong bảng feedback.",
+          "expected": "ID của region mới khác 5 và là ID mới; cột Source = Manual."
+        }
+      ],
+      "expected_result": "Region mới có ID mới (khác ID 5 của nguồn) và Source = Manual.",
+      "source_refs": ["§AI01VE.5.4-p1"]
+    },
+    {
+      "id": "TC-AI01VE-AI01-018-03",
+      "title": "Region dán ở trạng thái visible",
+      "req_ids": ["REQ-AI01VE-AI01-018"],
+      "covers": ["BR-AI01VE-AI01-018-2", "AC-AI01VE-AI01-018-1"],
+      "type": "happy",
+      "priority": "medium",
+      "technique": "Error guessing",
+      "preconditions": [
+        "Clipboard của AI-01 có polygon copy từ region Manual A, A đang hiển thị (không ẩn).",
+        "Đang ở frame 10:00 slice 30."
+      ],
+      "test_data": [
+        "Region nguồn A: hiển thị (mắt mở)."
+      ],
+      "steps": [
+        {
+          "action": "Nhấn Ctrl+V.",
+          "expected": "Region mới xuất hiện trên ảnh và có dòng mới trong bảng."
+        },
+        {
+          "action": "Quan sát icon mắt của dòng region mới và hình trên ảnh.",
+          "expected": "Icon mắt ở trạng thái hiện; region mới hiển thị trên ảnh."
+        }
+      ],
+      "expected_result": "Region mới ở trạng thái visible (không ẩn): hiển thị trên ảnh và icon mắt ở trạng thái hiện.",
+      "source_refs": ["§AI01VE.5.4-p1"]
+    },
+    {
+      "id": "TC-AI01VE-AI01-018-04",
+      "title": "Region dán được chọn và ở edit mode",
+      "req_ids": ["REQ-AI01VE-AI01-018"],
+      "covers": ["BR-AI01VE-AI01-018-3", "AC-AI01VE-AI01-018-1"],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Error guessing",
+      "preconditions": [
+        "Clipboard của AI-01 có polygon copy từ region A.",
+        "Đang ở frame 10:00 slice 30, region A không ở edit mode."
+      ],
+      "test_data": [
+        "Region nguồn A: Manual, hiển thị."
+      ],
+      "steps": [
+        {
+          "action": "Nhấn Ctrl+V.",
+          "expected": "Region mới được tạo."
+        },
+        {
+          "action": "Kiểm tra trạng thái chọn của region mới và thử kéo một đỉnh của region mới.",
+          "expected": "Region mới được chọn và ở edit mode (đỉnh kéo được); region A không đổi."
+        }
+      ],
+      "expected_result": "Region mới được chọn và đang ở edit mode.",
+      "source_refs": ["§AI01VE.5.4-p1"]
+    },
+    {
+      "id": "TC-AI01VE-AI01-018-05",
+      "title": "Copy region Auto rồi dán: region mới là Manual và không có ai_original",
+      "req_ids": ["REQ-AI01VE-AI01-018"],
+      "covers": ["BR-AI01VE-AI01-018-2", "AC-AI01VE-AI01-018-2"],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Error guessing",
+      "preconditions": [
+        "Có region Auto B do AI sinh ra (dish TL3 DISH5, well 01, sau 'Sync AI Data').",
+        "Đang ở frame 10:00 slice 30 (cùng frame + slice với B)."
+      ],
+      "test_data": [
+        "Region nguồn B: Source = Auto, chưa được sửa (ai_original rỗng)."
+      ],
+      "steps": [
+        {
+          "action": "Chọn region B, nhấn Ctrl+C, rồi nhấn Ctrl+V.",
+          "expected": "Một region mới được tạo."
+        },
+        {
+          "action": "Xem cột Source của region mới và kiểm tra region mới không có ai_original [CẦN XÁC NHẬN cách quan sát ai_original trên giao diện hoặc trong file feedback].",
+          "expected": "Cột Source của region mới = Manual; region mới không có ai_original."
+        }
+      ],
+      "expected_result": "Region mới có Source = Manual và không có ai_original, dù nguồn B là Auto.",
+      "source_refs": ["§AI01VE.5.4-p1"]
+    },
+    {
+      "id": "TC-AI01VE-AI01-018-06",
+      "title": "Dán ở frame/slice khác: region mới ở cùng tọa độ ảnh, không lệch",
+      "req_ids": ["REQ-AI01VE-AI01-018"],
+      "covers": ["BR-AI01VE-AI01-018-1", "AC-AI01VE-AI01-018-3"],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Equivalence partitioning",
+      "preconditions": [
+        "Clipboard của AI-01 có polygon copy từ region A ở frame 10:00 slice 30.",
+        "Đang ở frame 12:00 slice 40 (khác frame và slice của A)."
+      ],
+      "test_data": [
+        "Region nguồn A: đỉnh (300, 200), (400, 200), (350, 280) tọa độ ảnh, ở 10:00 slice 30.",
+        "Ảnh 12:00 slice 40 có cùng kích thước 1000 × 800 px với ảnh nguồn."
+      ],
+      "steps": [
+        {
+          "action": "Nhấn Ctrl+V tại 12:00 slice 40.",
+          "expected": "Một region mới được tạo ở 12:00 slice 40."
+        },
+        {
+          "action": "Đo tọa độ ảnh của các đỉnh region mới.",
+          "expected": "Đỉnh region mới đúng bằng tọa độ ảnh của A: (300, 200), (400, 200), (350, 280), không lệch +10."
+        }
+      ],
+      "expected_result": "Region mới nằm đúng tại cùng tọa độ ảnh với A trên frame + slice hiện tại (12:00 slice 40), không lệch +10 px.",
+      "source_refs": ["§AI01VE.5.4-p1"]
+    },
+    {
+      "id": "TC-AI01VE-AI01-018-07",
+      "title": "Chế độ composite: frame hiện tại và slice của region nguồn",
+      "req_ids": ["REQ-AI01VE-AI01-018"],
+      "covers": ["BR-AI01VE-AI01-018-5"],
+      "type": "happy",
+      "priority": "medium",
+      "technique": "Error guessing",
+      "preconditions": [
+        "Clipboard của AI-01 có polygon copy từ region A ở slice 30.",
+        "Chế độ composite đang bật [CẦN XÁC NHẬN cách bật chế độ composite; spec không định nghĩa].",
+        "Đang ở frame 12:00, slice hiện tại 31 (khác slice của A)."
+      ],
+      "test_data": [
+        "Region nguồn A: frame 10:00, slice 30."
+      ],
+      "steps": [
+        {
+          "action": "Nhấn Ctrl+V tại frame 12:00 slice 31.",
+          "expected": "Một region mới được tạo."
+        },
+        {
+          "action": "Kiểm tra frame và slice của region mới trong bảng feedback.",
+          "expected": "Region mới có frame = 12:00 (frame hiện tại) và slice = 30 (slice của region nguồn A)."
+        }
+      ],
+      "expected_result": "Region mới thuộc frame hiện tại (12:00) và có slice = 30, đúng slice của region nguồn.",
+      "source_refs": ["§AI01VE.5.4-p1"]
+    },
+    {
+      "id": "TC-AI01VE-AI01-018-08",
+      "title": "Clipboard giữ khi đổi frame/slice và dán được tiếp",
+      "req_ids": ["REQ-AI01VE-AI01-018"],
+      "covers": ["BR-AI01VE-AI01-018-7", "AC-AI01VE-AI01-018-6"],
+      "type": "happy",
+      "priority": "high",
+      "technique": "State transition",
+      "preconditions": [
+        "Clipboard của AI-01 có polygon copy từ region A ở 10:00 slice 30.",
+        "Đang ở 10:00 slice 30, slice view bật."
+      ],
+      "test_data": [
+        "Region nguồn A ở 10:00 slice 30; các frame 12:00 và 13:00 cùng well và dish."
+      ],
+      "steps": [
+        {
+          "action": "Đổi sang 12:00 slice 40 bằng thanh trượt frame và slice, rồi nhấn Ctrl+V.",
+          "expected": "Một region mới được tạo tại 12:00 slice 40."
+        },
+        {
+          "action": "Đổi sang 13:00, rồi nhấn Ctrl+V.",
+          "expected": "Thêm một region mới tại 13:00; clipboard vẫn còn hiệu lực."
+        }
+      ],
+      "expected_result": "Sau khi đổi frame/slice, clipboard vẫn còn và mỗi lần Ctrl+V tạo thêm một region mới.",
+      "source_refs": ["§AI01VE.5.4-p1"]
+    },
+    {
+      "id": "TC-AI01VE-AI01-018-09",
+      "title": "Dán liên tiếp nhiều lần trên cùng frame + slice: mỗi lần tạo một region mới",
+      "req_ids": ["REQ-AI01VE-AI01-018"],
+      "covers": ["AC-AI01VE-AI01-018-6"],
+      "type": "happy",
+      "priority": "medium",
+      "technique": "Error guessing",
+      "preconditions": [
+        "Clipboard của AI-01 có polygon copy từ region A.",
+        "Đang ở frame 10:00 slice 30 (cùng frame + slice với A)."
+      ],
+      "test_data": [
+        "Region nguồn A: Manual, tọa độ ảnh đỉnh (300, 200), (400, 200), (350, 280)."
+      ],
+      "steps": [
+        {
+          "action": "Nhấn Ctrl+V lần 1.",
+          "expected": "Một region mới được tạo, số region tăng 1."
+        },
+        {
+          "action": "Nhấn Ctrl+V lần 2 ngay sau đó.",
+          "expected": "Thêm một region mới nữa có ID khác region vừa dán lần 1; số region tăng thêm 1. Vị trí của lần 2 [CẦN XÁC NHẬN: lệch +10 px so với nguồn hay cộng dồn]."
+        }
+      ],
+      "expected_result": "Mỗi lần Ctrl+V tạo đúng một region mới có ID mới; số region tăng 1 mỗi lần. Vị trí lần dán lặp lại [CẦN XÁC NHẬN].",
+      "source_refs": ["§AI01VE.5.4-p1"]
+    },
+    {
+      "id": "TC-AI01VE-AI01-018-10",
+      "title": "Ctrl+Z sau khi dán gỡ region mới",
+      "req_ids": ["REQ-AI01VE-AI01-018"],
+      "covers": ["BR-AI01VE-AI01-018-11", "AC-AI01VE-AI01-018-9"],
+      "type": "happy",
+      "priority": "high",
+      "technique": "State transition",
+      "preconditions": [
+        "Clipboard của AI-01 có polygon copy từ region A.",
+        "Đang ở frame 10:00 slice 30; vừa Ctrl+V tạo region mới N, chưa thao tác gì khác."
+      ],
+      "test_data": [
+        "Region nguồn A ở 10:00 slice 30."
+      ],
+      "steps": [
+        {
+          "action": "Nhấn Ctrl+Z.",
+          "expected": "Region N bị gỡ khỏi ảnh và khỏi bảng; tên bước undo hiển thị [CẦN XÁC NHẬN tên bước undo cho dán một region]."
+        },
+        {
+          "action": "Kiểm tra region A.",
+          "expected": "Region A còn nguyên, không đổi."
+        }
+      ],
+      "expected_result": "Ctrl+Z gỡ region mới N; region nguồn A không bị ảnh hưởng.",
+      "source_refs": ["§AI01VE.5.4-p1"]
+    },
+    {
+      "id": "TC-AI01VE-AI01-018-11",
+      "title": "Dán khi cùng frame + slice, đỉnh cách mép phải ảnh 1 px sau khi dịch: region được tạo",
+      "req_ids": ["REQ-AI01VE-AI01-018"],
+      "covers": ["BR-AI01VE-AI01-018-4", "BR-AI01VE-AI01-018-6"],
+      "type": "boundary",
+      "priority": "high",
+      "technique": "BVA (max-1)",
+      "preconditions": [
+        "Clipboard của AI-01 có polygon nguồn A, cùng frame + slice với đang xem.",
+        "Ảnh hiện tại 1000 × 800 px."
+      ],
+      "test_data": [
+        "Region nguồn A: đỉnh có x lớn nhất = 989 px (sau khi dịch +10 thành 999 px, nằm trong ảnh có chiều rộng 1000 px)."
+      ],
+      "steps": [
+        {
+          "action": "Nhấn Ctrl+V.",
+          "expected": "Region mới được tạo."
+        },
+        {
+          "action": "Đo đỉnh có x lớn nhất của region mới.",
+          "expected": "Đỉnh có x = 999 px, nằm trong ảnh; không có gợi ý ngoài ảnh."
+        }
+      ],
+      "expected_result": "Region mới được tạo với đỉnh x = 999 px (trong ảnh); không có gợi ý ngoài ảnh.",
+      "source_refs": ["§AI01VE.5.4-p1"]
+    },
+    {
+      "id": "TC-AI01VE-AI01-018-12",
+      "title": "Dán khi đỉnh sau khi dịch +10 px đúng bằng mép phải ảnh",
+      "req_ids": ["REQ-AI01VE-AI01-018"],
+      "covers": ["BR-AI01VE-AI01-018-6"],
+      "type": "boundary",
+      "priority": "medium",
+      "technique": "BVA (max)",
+      "preconditions": [
+        "Clipboard của AI-01 có polygon nguồn A, cùng frame + slice với đang xem.",
+        "Ảnh hiện tại 1000 × 800 px."
+      ],
+      "test_data": [
+        "Region nguồn A: đỉnh có x lớn nhất = 990 px (sau khi dịch +10 thành 1000 px, đúng bằng chiều rộng ảnh)."
+      ],
+      "steps": [
+        {
+          "action": "Nhấn Ctrl+V.",
+          "expected": "[CẦN XÁC NHẬN] đỉnh nằm đúng biên ảnh (x = 1000 px) được coi là trong ảnh (dán được) hay ngoài ảnh (bị từ chối)."
+        }
+      ],
+      "expected_result": "[CẦN XÁC NHẬN] Đỉnh x = 1000 px (đúng mép phải) được dán hay bị từ chối với gợi ý ngoài ảnh; spec không nêu rõ biên có tính là trong ảnh.",
+      "source_refs": ["§AI01VE.5.4-p1"]
+    },
+    {
+      "id": "TC-AI01VE-AI01-018-13",
+      "title": "Dán khi đỉnh sau khi dịch +10 px vượt mép phải 1 px: bị từ chối, không tạo region",
+      "req_ids": ["REQ-AI01VE-AI01-018"],
+      "covers": ["BR-AI01VE-AI01-018-6", "AC-AI01VE-AI01-018-4"],
+      "type": "boundary",
+      "priority": "high",
+      "technique": "BVA (max+1)",
+      "preconditions": [
+        "Clipboard của AI-01 có polygon nguồn A, cùng frame + slice với đang xem.",
+        "Ảnh hiện tại 1000 × 800 px."
+      ],
+      "test_data": [
+        "Region nguồn A: đỉnh có x lớn nhất = 991 px (sau khi dịch +10 thành 1001 px, vượt mép phải 1 px)."
+      ],
+      "steps": [
+        {
+          "action": "Nhấn Ctrl+V.",
+          "expected": "Thao tác bị từ chối, hiện gợi ý ngoài ảnh [CẦN XÁC NHẬN nội dung gợi ý khi dán một region]."
+        },
+        {
+          "action": "Kiểm tra số region trên frame + slice và đỉnh region A.",
+          "expected": "Không tạo region mới; region A không đổi; không scale hay cắt theo mép."
+        }
+      ],
+      "expected_result": "Ctrl+V bị từ chối kèm gợi ý ngoài ảnh [CẦN XÁC NHẬN nội dung], không tạo region, không scale hoặc clamp.",
+      "source_refs": ["§AI01VE.5.4-p1"]
+    },
+    {
+      "id": "TC-AI01VE-AI01-018-14",
+      "title": "Dán khi đỉnh sau khi dịch +10 px vượt mép dưới 1 px (trục y): bị từ chối",
+      "req_ids": ["REQ-AI01VE-AI01-018"],
+      "covers": ["BR-AI01VE-AI01-018-6", "AC-AI01VE-AI01-018-4"],
+      "type": "boundary",
+      "priority": "medium",
+      "technique": "BVA (max+1, trục y)",
+      "preconditions": [
+        "Clipboard của AI-01 có polygon nguồn A, cùng frame + slice với đang xem.",
+        "Ảnh hiện tại 1000 × 800 px."
+      ],
+      "test_data": [
+        "Region nguồn A: đỉnh có y lớn nhất = 791 px (sau khi dịch +10 thành 801 px, vượt mép dưới 800 px 1 px)."
+      ],
+      "steps": [
+        {
+          "action": "Nhấn Ctrl+V.",
+          "expected": "Thao tác bị từ chối, hiện gợi ý ngoài ảnh [CẦN XÁC NHẬN nội dung gợi ý]."
+        },
+        {
+          "action": "Kiểm tra số region trên frame + slice.",
+          "expected": "Không tạo region mới."
+        }
+      ],
+      "expected_result": "Ctrl+V bị từ chối kèm gợi ý ngoài ảnh [CẦN XÁC NHẬN nội dung], không tạo region.",
+      "source_refs": ["§AI01VE.5.4-p1"]
+    },
+    {
+      "id": "TC-AI01VE-AI01-018-15",
+      "title": "Dán khi kích thước ảnh khác ảnh nguồn: bị từ chối, không scale",
+      "req_ids": ["REQ-AI01VE-AI01-018"],
+      "covers": ["BR-AI01VE-AI01-018-6", "AC-AI01VE-AI01-018-5"],
+      "type": "negative",
+      "priority": "high",
+      "technique": "Equivalence partitioning (lớp không hợp lệ)",
+      "preconditions": [
+        "Clipboard của AI-01 có polygon copy từ region A trên ảnh 1000 × 800 px.",
+        "Đang xem ảnh khác kích thước: 1200 × 800 px."
+      ],
+      "test_data": [
+        "Region nguồn A: đỉnh (300, 200), (400, 200), (350, 280) trên ảnh 1000 × 800 px.",
+        "Ảnh hiện tại: 1200 × 800 px."
+      ],
+      "steps": [
+        {
+          "action": "Nhấn Ctrl+V.",
+          "expected": "Thao tác bị từ chối, hiện gợi ý ngoài ảnh [CẦN XÁC NHẬN nội dung gợi ý]."
+        },
+        {
+          "action": "Kiểm tra số region và tọa độ đỉnh của region A.",
+          "expected": "Không tạo region mới; region A không bị scale; không có region nào được dán vào ảnh 1200 × 800."
+        }
+      ],
+      "expected_result": "Ctrl+V bị từ chối kèm gợi ý ngoài ảnh [CẦN XÁC NHẬN nội dung], không tạo region, không scale tọa độ.",
+      "source_refs": ["§AI01VE.5.4-p1"]
+    },
+    {
+      "id": "TC-AI01VE-AI01-018-16",
+      "title": "Clipboard rỗng: Ctrl+V im lặng, không thay đổi",
+      "req_ids": ["REQ-AI01VE-AI01-018"],
+      "covers": ["BR-AI01VE-AI01-018-10", "AC-AI01VE-AI01-018-8"],
+      "type": "negative",
+      "priority": "medium",
+      "technique": "Error guessing",
+      "preconditions": [
+        "Clipboard của AI-01 rỗng (chưa copy polygon nào trong module AI-01 từ khi mở well hiện tại).",
+        "Đang ở frame 10:00 slice 30, có 2 region sẵn có."
+      ],
+      "test_data": [
+        "Frame 10:00 slice 30 có 2 region sẵn có."
+      ],
+      "steps": [
+        {
+          "action": "Nhấn Ctrl+V.",
+          "expected": "Không có thông báo, không có gợi ý nào hiện ra."
+        },
+        {
+          "action": "Kiểm tra số region và bảng feedback.",
+          "expected": "Không có region mới; bảng và ảnh không thay đổi."
+        }
+      ],
+      "expected_result": "Ctrl+V với clipboard rỗng không làm gì: không thông báo, không thay đổi region.",
+      "source_refs": ["§AI01VE.5.4-p1"]
+    },
+    {
+      "id": "TC-AI01VE-AI01-018-17",
+      "title": "Clipboard chỉ dùng trong module gốc: Ctrl+V ở AI-02 không dán",
+      "req_ids": ["REQ-AI01VE-AI01-018"],
+      "covers": ["BR-AI01VE-AI01-018-8"],
+      "type": "negative",
+      "priority": "medium",
+      "technique": "Error guessing",
+      "preconditions": [
+        "Vừa Ctrl+C một region A ở AI-01, clipboard của AI-01 có polygon.",
+        "Chuyển sang module AI-02 (microPN) trên cùng well và dish."
+      ],
+      "test_data": [
+        "Region nguồn A của AI-01 ở 10:00 slice 30."
+      ],
+      "steps": [
+        {
+          "action": "Ở AI-02, đưa con trỏ vào vùng ảnh và nhấn Ctrl+V.",
+          "expected": "Không có region mới được tạo ở AI-02."
+        }
+      ],
+      "expected_result": "Ở AI-02, Ctrl+V không tạo region từ clipboard của AI-01.",
+      "source_refs": ["§AI01VE.5.4-p1"]
+    },
+    {
+      "id": "TC-AI01VE-AI01-018-18",
+      "title": "Đổi giếng: clipboard bị xóa, Ctrl+V không làm gì",
+      "req_ids": ["REQ-AI01VE-AI01-018"],
+      "covers": ["BR-AI01VE-AI01-018-9", "AC-AI01VE-AI01-018-7"],
+      "type": "exception",
+      "priority": "high",
+      "technique": "State transition",
+      "preconditions": [
+        "Clipboard của AI-01 có polygon copy từ region A ở well 01, dish TL3 DISH5.",
+        "Có well 02 cùng dish để đổi giếng."
+      ],
+      "test_data": [
+        "Well 01 → well 02 cùng dish DISH5."
+      ],
+      "steps": [
+        {
+          "action": "Chọn well 02 trên lưới well.",
+          "expected": "Well 02 được mở."
+        },
+        {
+          "action": "Quay lại well 01 và nhấn Ctrl+V tại well 01.",
+          "expected": "Không có region mới được tạo từ clipboard cũ."
+        }
+      ],
+      "expected_result": "Sau khi đổi giếng, clipboard bị xóa; Ctrl+V không tạo region.",
+      "source_refs": ["§AI01VE.5.4-p1"]
+    },
+    {
+      "id": "TC-AI01VE-AI01-018-19",
+      "title": "Đổi dish: clipboard bị xóa, Ctrl+V không làm gì",
+      "req_ids": ["REQ-AI01VE-AI01-018"],
+      "covers": ["BR-AI01VE-AI01-018-9", "AC-AI01VE-AI01-018-7"],
+      "type": "exception",
+      "priority": "high",
+      "technique": "State transition",
+      "preconditions": [
+        "Clipboard của AI-01 có polygon copy từ region A ở dish DISH5, well 01.",
+        "Có dish DISH6 để đổi dish."
+      ],
+      "test_data": [
+        "Dish DISH5 → dish DISH6, well 01."
+      ],
+      "steps": [
+        {
+          "action": "Mở dish DISH6, well 01.",
+          "expected": "Dish DISH6 được mở."
+        },
+        {
+          "action": "Nhấn Ctrl+V tại DISH6 well 01.",
+          "expected": "Không có region mới được tạo từ clipboard của DISH5."
+        }
+      ],
+      "expected_result": "Sau khi đổi dish, clipboard bị xóa; Ctrl+V không tạo region.",
+      "source_refs": ["§AI01VE.5.4-p1"]
+    },
+    {
+      "id": "TC-AI01VE-AI01-018-20",
+      "title": "Ctrl+V khi đang vẽ dở Key Point: hình dở bị hủy",
+      "req_ids": ["REQ-AI01VE-AI01-018", "REQ-AI01VE-AI01-010"],
+      "covers": ["BR-AI01VE-AI01-010-6"],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "State transition",
+      "preconditions": [
+        "Clipboard của AI-01 có polygon copy từ region A.",
+        "Đang vẽ dở một hình Key Point (đã click 2 đỉnh, chưa đóng)."
+      ],
+      "test_data": [
+        "Hình dở: 2 đỉnh tại (500, 400) và (560, 420) trên frame 10:00 slice 30."
+      ],
+      "steps": [
+        {
+          "action": "Nhấn Ctrl+V.",
+          "expected": "Hình dở bị hủy; các đỉnh tạm mất."
+        },
+        {
+          "action": "Kiểm tra số region trên ảnh.",
+          "expected": "Không có hình dở còn lại trên ảnh; số region theo kết quả Ctrl+V của spec [CẦN XÁC NHẬN Paste có tạo region trong cùng thao tác không]."
+        }
+      ],
+      "expected_result": "Ctrl+V hủy hình Key Point đang vẽ dở; hình dở không còn trên ảnh.",
+      "source_refs": ["§AI01VE.5.2-p1"]
+    },
+    {
+      "id": "TC-AI01VE-AI01-018-21",
+      "title": "Người dùng (annotator) dán một region thành công",
+      "req_ids": ["REQ-AI01VE-AI01-018"],
+      "covers": ["BR-AI01VE-AI01-018-1"],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Phân quyền (vai trò được phép)",
+      "preconditions": [
+        "Đăng nhập với vai trò Người dùng (annotator).",
+        "Clipboard có polygon copy từ region A; đang ở AI-01 frame 10:00 slice 30."
+      ],
+      "test_data": [
+        "Vai trò: Người dùng (annotator)."
+      ],
+      "steps": [
+        {
+          "action": "Nhấn Ctrl+V.",
+          "expected": "Một region mới được tạo tại cùng tọa độ ảnh với A (lệch +10 px vì cùng frame + slice)."
+        }
+      ],
+      "expected_result": "Người dùng (annotator) dán được region: region mới được tạo.",
+      "source_refs": ["§AI01VE.5.4-p1"]
+    },
+    {
+      "id": "TC-AI01VE-AI01-018-22",
+      "title": "Vai trò AI (nguồn Auto): quyền dán không được spec nêu",
+      "req_ids": ["REQ-AI01VE-AI01-018"],
+      "covers": [],
+      "type": "authorization",
+      "priority": "low",
+      "technique": "Phân quyền (vai trò không có thao tác dán)",
+      "preconditions": [
+        "Vai trò AI (nguồn Auto) đang sinh region Auto cho AI-01.",
+        "Ma trận vai trò không liệt kê thao tác dán cho AI; denied_actions rỗng."
+      ],
+      "test_data": [
+        "Vai trò: AI (nguồn Auto)."
+      ],
+      "steps": [
+        {
+          "action": "Xác nhận AI không có thao tác dán (Ctrl+V) trong ma trận vai trò và cách kiểm thử tác nhân AI.",
+          "expected": "[CẦN XÁC NHẬN] Spec không nêu AI có bị chặn thao tác dán hay không."
+        }
+      ],
+      "expected_result": "[CẦN XÁC NHẬN] Spec không nêu quyền dán của vai trò AI (không có denied_actions); cần xác nhận trước khi viết expected cho case này.",
+      "source_refs": ["§AI01VE.5.4-p1"]
+    }
+  ],
+  "not_applicable": []
+}

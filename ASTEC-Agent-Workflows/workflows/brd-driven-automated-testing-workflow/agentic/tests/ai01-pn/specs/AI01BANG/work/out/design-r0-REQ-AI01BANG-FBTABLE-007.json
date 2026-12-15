@@ -1,0 +1,398 @@
+{
+  "req_id": "REQ-AI01BANG-FBTABLE-007",
+  "test_cases": [
+    {
+      "id": "TC-AI01BANG-FBTABLE-007-01",
+      "title": "Mỗi hàng có biểu tượng mắt ở cột Hide và thùng rác ở cột Remove",
+      "req_ids": ["REQ-AI01BANG-FBTABLE-007"],
+      "covers": ["BR-AI01BANG-FBTABLE-007-1"],
+      "type": "happy",
+      "priority": "low",
+      "technique": "Kiểm tra hiển thị (checklist giao diện)",
+      "preconditions": [
+        "Có region trong bảng",
+        "Module AI-01 PN đã được chọn"
+      ],
+      "test_data": [
+        "Frame 10:00, slice 30/101 có 2 region: A (Manual, PN) và B (Manual, PN), không chồng nhau"
+      ],
+      "steps": [
+        {
+          "action": "Nhìn bảng Feedback table của AI-01 PN.",
+          "expected": "Bảng có cột Hide (biểu tượng mắt) và cột Remove (biểu tượng thùng rác), theo thứ tự # | Source | Label | Time | Slice | Hide | Remove."
+        },
+        {
+          "action": "Nhìn từng hàng A và B.",
+          "expected": "Mỗi hàng có đúng một biểu tượng mắt ở cột Hide và một biểu tượng thùng rác ở cột Remove."
+        }
+      ],
+      "expected_result": "Hàng A và hàng B đều có biểu tượng mắt ở cột Hide và biểu tượng thùng rác ở cột Remove.",
+      "source_refs": ["§AI01BANG.5.5-p1"]
+    },
+    {
+      "id": "TC-AI01BANG-FBTABLE-007-02",
+      "title": "Bấm mắt: region biến mất khỏi ảnh, hàng còn, biểu tượng mờ",
+      "req_ids": ["REQ-AI01BANG-FBTABLE-007"],
+      "covers": ["BR-AI01BANG-FBTABLE-007-2", "AC-AI01BANG-FBTABLE-007-1"],
+      "type": "happy",
+      "priority": "high",
+      "technique": "State transition (hiển thị: hiện -> ẩn)",
+      "preconditions": [
+        "Có region trong bảng",
+        "Module AI-01 PN đã được chọn, đang ở frame 10:00 slice 30/101"
+      ],
+      "test_data": [
+        "Frame 10:00 có đúng 1 region A (Manual, PN), đang hiển thị"
+      ],
+      "steps": [
+        {
+          "action": "Bấm biểu tượng mắt của hàng A.",
+          "expected": "Region A biến mất khỏi ảnh; hàng A vẫn còn trong bảng; biểu tượng mắt của hàng A mờ."
+        }
+      ],
+      "expected_result": "Sau khi bấm mắt hàng A: region A không còn trên ảnh, hàng A còn trong bảng, biểu tượng mắt của hàng A mờ.",
+      "source_refs": ["§AI01BANG.5.5-p1", "§AI01BANG.3.1-p4"]
+    },
+    {
+      "id": "TC-AI01BANG-FBTABLE-007-03",
+      "title": "Ẩn region duy nhất của frame: chấm timeline biến mất",
+      "req_ids": ["REQ-AI01BANG-FBTABLE-007"],
+      "covers": ["BR-AI01BANG-FBTABLE-007-5", "AC-AI01BANG-FBTABLE-007-1"],
+      "type": "happy",
+      "priority": "high",
+      "technique": "State transition (mark trên timeline)",
+      "preconditions": [
+        "Có region trong bảng",
+        "Module AI-01 PN đã được chọn, đang ở frame 10:00"
+      ],
+      "test_data": [
+        "Frame 10:00 có đúng 1 region A (Manual, PN), đang hiển thị; label lane đang có chấm PN tại 10:00"
+      ],
+      "steps": [
+        {
+          "action": "Quan sát label lane của timeline tại frame 10:00.",
+          "expected": "Có chấm PN tại 10:00."
+        },
+        {
+          "action": "Bấm biểu tượng mắt của hàng A.",
+          "expected": "Chấm tại 10:00 biến mất khỏi label lane; không còn mark nào tại frame 10:00."
+        }
+      ],
+      "expected_result": "Sau khi ẩn region A (region duy nhất của frame 10:00), chấm 10:00 biến mất khỏi label lane của timeline.",
+      "source_refs": ["§AI01BANG.3.1-p4"]
+    },
+    {
+      "id": "TC-AI01BANG-FBTABLE-007-04",
+      "title": "Bấm mắt lần thứ hai: region hiện lại",
+      "req_ids": ["REQ-AI01BANG-FBTABLE-007"],
+      "covers": ["AC-AI01BANG-FBTABLE-007-2", "BR-AI01BANG-FBTABLE-007-2"],
+      "type": "happy",
+      "priority": "high",
+      "technique": "State transition (ẩn -> hiện)",
+      "preconditions": [
+        "Có region trong bảng",
+        "Region A đang ở trạng thái ẩn (đã bấm mắt một lần), đang ở frame 10:00"
+      ],
+      "test_data": [
+        "Frame 10:00 có region A (Manual, PN) đang ẩn"
+      ],
+      "steps": [
+        {
+          "action": "Bấm lại biểu tượng mắt của hàng A.",
+          "expected": "Region A hiện lại trên ảnh; biểu tượng mắt của hàng A không còn mờ; hàng A vẫn còn trong bảng."
+        }
+      ],
+      "expected_result": "Region A hiện lại trên ảnh và biểu tượng mắt của hàng A trở lại bình thường.",
+      "source_refs": ["§AI01BANG.5.5-p1", "§AI01BANG.3.1-p4"]
+    },
+    {
+      "id": "TC-AI01BANG-FBTABLE-007-05",
+      "title": "Region đang ẩn vẫn có trong dữ liệu được upload",
+      "req_ids": ["REQ-AI01BANG-FBTABLE-007"],
+      "covers": ["BR-AI01BANG-FBTABLE-007-2"],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Kiểm tra dữ liệu đầu ra sau khi thay đổi trạng thái",
+      "preconditions": [
+        "Có region trong bảng",
+        "Region A đã được bấm mắt và đang ẩn; well 01 đã có dữ liệu AI-01"
+      ],
+      "test_data": [
+        "Well 01, frame 10:00 có region A (Manual, PN) đang ẩn và region B (Manual, PN) đang hiển thị"
+      ],
+      "steps": [
+        {
+          "action": "Thực hiện upload dữ liệu annotation của well 01 (nút Upload Annotation Data).",
+          "expected": "Upload hoàn tất không báo lỗi. [CẦN XÁC NHẬN] thông báo khi upload thành công (spec chưa nêu nội dung)."
+        },
+        {
+          "action": "Mở thư mục feedback của well 01 và kiểm tra dữ liệu frame 10:00.",
+          "expected": "Region A vẫn có trong dữ liệu frame 10:00 của file feedback được upload; [CẦN XÁC NHẬN] cách file thể hiện trạng thái ẩn của region A (spec chưa nêu tên trường)."
+        }
+      ],
+      "expected_result": "Region A (đang ẩn) vẫn có trong dữ liệu được upload, không bị loại bỏ; [CẦN XÁC NHẬN] cách file ghi nhận trạng thái ẩn.",
+      "source_refs": ["§AI01BANG.5.5-p1"]
+    },
+    {
+      "id": "TC-AI01BANG-FBTABLE-007-06",
+      "title": "Bấm thùng rác: hàng và region bị xoá, hàng khác còn nguyên",
+      "req_ids": ["REQ-AI01BANG-FBTABLE-007"],
+      "covers": ["BR-AI01BANG-FBTABLE-007-3", "AC-AI01BANG-FBTABLE-007-3"],
+      "type": "happy",
+      "priority": "high",
+      "technique": "State transition (tồn tại -> đã xoá)",
+      "preconditions": [
+        "Có region trong bảng",
+        "Module AI-01 PN đã được chọn, đang ở frame 10:00"
+      ],
+      "test_data": [
+        "Frame 10:00 có region A (Manual, PN) và region B (Manual, PN), không chồng nhau"
+      ],
+      "steps": [
+        {
+          "action": "Bấm biểu tượng thùng rác của hàng A.",
+          "expected": "Hàng A biến mất khỏi bảng; region A biến mất khỏi ảnh; hàng B và region B còn nguyên."
+        }
+      ],
+      "expected_result": "Hàng A và region A bị xoá; hàng B và region B vẫn còn.",
+      "source_refs": ["§AI01BANG.5.5-p1"]
+    },
+    {
+      "id": "TC-AI01BANG-FBTABLE-007-07",
+      "title": "Undo (Ctrl+Z) khôi phục hàng và region vừa bị xoá",
+      "req_ids": ["REQ-AI01BANG-FBTABLE-007"],
+      "covers": ["BR-AI01BANG-FBTABLE-007-3", "AC-AI01BANG-FBTABLE-007-3"],
+      "type": "happy",
+      "priority": "high",
+      "technique": "State transition (đã xoá -> khôi phục)",
+      "preconditions": [
+        "Vừa xoá hàng A bằng thùng rác (theo TC-AI01BANG-FBTABLE-007-06), chưa thao tác gì thêm"
+      ],
+      "test_data": [
+        "Frame 10:00, region A (Manual, PN) vừa bị xoá; region B còn"
+      ],
+      "steps": [
+        {
+          "action": "Nhấn Ctrl+Z.",
+          "expected": "Hàng A quay lại bảng và region A quay lại ảnh ở đúng vị trí cũ."
+        }
+      ],
+      "expected_result": "Hàng A và region A được khôi phục về đúng vị trí cũ.",
+      "source_refs": ["§AI01BANG.5.5-p1"]
+    },
+    {
+      "id": "TC-AI01BANG-FBTABLE-007-08",
+      "title": "Sau khi xoá có thông báo kèm nút Undo",
+      "req_ids": ["REQ-AI01BANG-FBTABLE-007"],
+      "covers": ["BR-AI01BANG-FBTABLE-007-3"],
+      "type": "happy",
+      "priority": "medium",
+      "technique": "Kiểm tra phản hồi giao diện sau thao tác",
+      "preconditions": [
+        "Có region trong bảng",
+        "Frame 10:00 có region A và region B"
+      ],
+      "test_data": [
+        "Frame 10:00: region A (Manual, PN) và region B (Manual, PN)"
+      ],
+      "steps": [
+        {
+          "action": "Bấm biểu tượng thùng rác của hàng A.",
+          "expected": "Xuất hiện thông báo ngắn kèm nút 'Undo'. [CẦN XÁC NHẬN] nội dung thông báo và thời gian hiển thị (spec chỉ nêu 'Undo')."
+        },
+        {
+          "action": "Bấm nút 'Undo' trên thông báo.",
+          "expected": "Hàng A và region A được khôi phục về vị trí cũ."
+        }
+      ],
+      "expected_result": "Ngay sau khi xoá hiển thị thông báo có nút Undo; bấm Undo khôi phục hàng A. [CẦN XÁC NHẬN] nội dung và thời gian hiển thị của thông báo.",
+      "source_refs": ["§AI01BANG.5.5-p1"]
+    },
+    {
+      "id": "TC-AI01BANG-FBTABLE-007-09",
+      "title": "Bấm mắt hàng khác không đổi hàng đang chọn",
+      "req_ids": ["REQ-AI01BANG-FBTABLE-007"],
+      "covers": ["BR-AI01BANG-FBTABLE-007-4", "AC-AI01BANG-FBTABLE-007-4"],
+      "type": "happy",
+      "priority": "medium",
+      "technique": "Decision table (hàng đang chọn x loại icon)",
+      "preconditions": [
+        "Có region trong bảng",
+        "Frame 10:00 có region A và region B"
+      ],
+      "test_data": [
+        "Frame 10:00: region A (Manual, PN) và region B (Manual, PN); hàng B được chọn"
+      ],
+      "steps": [
+        {
+          "action": "Click hàng B để chọn.",
+          "expected": "Hàng B được chọn; region B có viền nổi bật trên ảnh."
+        },
+        {
+          "action": "Bấm biểu tượng mắt của hàng A.",
+          "expected": "Hàng B vẫn là hàng đang chọn; không hàng nào khác được chọn."
+        }
+      ],
+      "expected_result": "Sau khi bấm mắt hàng A, hàng B vẫn là hàng đang chọn.",
+      "source_refs": ["§AI01BANG.5.5-p1"]
+    },
+    {
+      "id": "TC-AI01BANG-FBTABLE-007-10",
+      "title": "Bấm thùng rác hàng khác không đổi hàng đang chọn",
+      "req_ids": ["REQ-AI01BANG-FBTABLE-007"],
+      "covers": ["BR-AI01BANG-FBTABLE-007-4", "AC-AI01BANG-FBTABLE-007-4"],
+      "type": "happy",
+      "priority": "medium",
+      "technique": "Decision table (hàng đang chọn x loại icon)",
+      "preconditions": [
+        "Có region trong bảng",
+        "Frame 10:00 có region A và region B"
+      ],
+      "test_data": [
+        "Frame 10:00: region A (Manual, PN) và region B (Manual, PN); hàng B được chọn"
+      ],
+      "steps": [
+        {
+          "action": "Click hàng B để chọn.",
+          "expected": "Hàng B được chọn; region B có viền nổi bật trên ảnh."
+        },
+        {
+          "action": "Bấm biểu tượng thùng rác của hàng A.",
+          "expected": "Hàng A và region A bị xoá; hàng B vẫn là hàng đang chọn."
+        }
+      ],
+      "expected_result": "Sau khi xoá hàng A bằng thùng rác, hàng B vẫn là hàng đang chọn.",
+      "source_refs": ["§AI01BANG.5.5-p1"]
+    },
+    {
+      "id": "TC-AI01BANG-FBTABLE-007-11",
+      "title": "Ẩn 1 trong 2 region của frame: chấm timeline vẫn còn",
+      "req_ids": ["REQ-AI01BANG-FBTABLE-007", "REQ-AI01BANG-TIMELINE-007"],
+      "covers": ["BR-AI01BANG-TIMELINE-007-1", "AC-AI01BANG-TIMELINE-007-4"],
+      "type": "happy",
+      "priority": "medium",
+      "technique": "Decision table (số record hiện x chấm timeline)",
+      "preconditions": [
+        "Có region trong bảng",
+        "Frame 10:00 có 2 region A và B, cả hai đang hiển thị"
+      ],
+      "test_data": [
+        "Frame 10:00: region A (Manual, PN) và region B (Manual, PN)"
+      ],
+      "steps": [
+        {
+          "action": "Bấm biểu tượng mắt của hàng A.",
+          "expected": "Region A ẩn khỏi ảnh; chấm tại 10:00 trên label lane vẫn còn vì region B vẫn hiển thị."
+        }
+      ],
+      "expected_result": "Sau khi ẩn region A, chấm tại 10:00 vẫn còn trên label lane vì region B còn hiển thị.",
+      "source_refs": ["§AI01BANG.3.1-p4"]
+    },
+    {
+      "id": "TC-AI01BANG-FBTABLE-007-12",
+      "title": "Người dùng (annotator) được phép ẩn và xoá region",
+      "req_ids": ["REQ-AI01BANG-FBTABLE-007"],
+      "covers": ["BR-AI01BANG-FBTABLE-007-2", "BR-AI01BANG-FBTABLE-007-3"],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Phân quyền: ma trận vai trò (Người dùng (annotator) được phép Hide / Remove; ma trận không liệt kê hành động Hide/Remove nào bị cấm)",
+      "preconditions": [
+        "Đăng nhập với vai trò Người dùng (annotator)",
+        "Có region trong bảng"
+      ],
+      "test_data": [
+        "Frame 10:00: region A (Manual, PN) và region B (Manual, PN)"
+      ],
+      "steps": [
+        {
+          "action": "Bấm biểu tượng mắt của hàng A.",
+          "expected": "Region A bị ẩn khỏi ảnh và timeline; hàng A vẫn còn; không có thông báo từ chối quyền."
+        },
+        {
+          "action": "Bấm biểu tượng thùng rác của hàng B.",
+          "expected": "Hàng B và region B bị xoá; không có thông báo từ chối quyền."
+        }
+      ],
+      "expected_result": "Annotator thực hiện được cả Hide (ẩn region A) và Remove (xoá hàng B).",
+      "source_refs": ["§AI01BANG.5.5-p1", "§AI01BANG.3.1-p4"]
+    },
+    {
+      "id": "TC-AI01BANG-FBTABLE-007-13",
+      "title": "Bảng không có hàng: không có biểu tượng Hide/Remove nào",
+      "req_ids": ["REQ-AI01BANG-FBTABLE-007"],
+      "covers": ["BR-AI01BANG-FBTABLE-007-1"],
+      "type": "negative",
+      "priority": "low",
+      "technique": "Error guessing (thiếu dữ liệu bắt buộc: không có region)",
+      "preconditions": [
+        "Module AI-01 PN đã được chọn",
+        "Frame hiện tại chưa có region nào (vi phạm tiền điều kiện 'Có region trong bảng')"
+      ],
+      "test_data": [
+        "Well 01, frame 10:00 không có region nào"
+      ],
+      "steps": [
+        {
+          "action": "Nhìn bảng Feedback table khi không có hàng.",
+          "expected": "Không có biểu tượng mắt hoặc thùng rác nào hiển thị. [CẦN XÁC NHẬN] nội dung hiển thị của bảng khi trống (spec chưa nêu)."
+        }
+      ],
+      "expected_result": "Không có biểu tượng Hide/Remove nào trên bảng khi không có hàng. [CẦN XÁC NHẬN] trạng thái hiển thị của bảng trống.",
+      "source_refs": ["§AI01BANG.5.5-p1"]
+    },
+    {
+      "id": "TC-AI01BANG-FBTABLE-007-14",
+      "title": "Bấm thùng rác liên tiếp 2 lần nhanh trên cùng một hàng",
+      "req_ids": ["REQ-AI01BANG-FBTABLE-007"],
+      "covers": ["BR-AI01BANG-FBTABLE-007-3"],
+      "type": "exception",
+      "priority": "high",
+      "technique": "Error guessing (thao tác lặp: double-click)",
+      "preconditions": [
+        "Có region trong bảng",
+        "Frame 10:00 có đủ 3 region A, B, C"
+      ],
+      "test_data": [
+        "Frame 10:00: region A, B, C (Manual, PN); double-click biểu tượng thùng rác của hàng B"
+      ],
+      "steps": [
+        {
+          "action": "Double-click biểu tượng thùng rác của hàng B.",
+          "expected": "[CẦN XÁC NHẬN] Kết quả chưa được spec nêu. Kỳ vọng QA: chỉ region B bị xoá một lần; hàng A và hàng C không bị xoá nhầm."
+        }
+      ],
+      "expected_result": "[CẦN XÁC NHẬN] Chỉ region B bị xoá; hàng A và hàng C còn nguyên và không bị xoá nhầm.",
+      "source_refs": ["§AI01BANG.5.5-p1"]
+    },
+    {
+      "id": "TC-AI01BANG-FBTABLE-007-15",
+      "title": "Bấm thùng rác khi region đang ở edit mode",
+      "req_ids": ["REQ-AI01BANG-FBTABLE-007"],
+      "covers": ["BR-AI01BANG-FBTABLE-007-3"],
+      "type": "exception",
+      "priority": "high",
+      "technique": "State transition (trạng thái edit mode x thao tác xoá)",
+      "preconditions": [
+        "Có region trong bảng",
+        "Region A đang ở edit mode (đã double-click hàng A)"
+      ],
+      "test_data": [
+        "Frame 10:00: region A (Manual, PN) đang ở edit mode; region B (Manual, PN) còn hiển thị"
+      ],
+      "steps": [
+        {
+          "action": "Bấm biểu tượng thùng rác của hàng A khi A đang ở edit mode.",
+          "expected": "[CẦN XÁC NHẬN] Kết quả chưa được spec nêu: thao tác bị chặn, hoặc region A bị xoá và thoát edit mode."
+        }
+      ],
+      "expected_result": "[CẦN XÁC NHẬN] Hành vi khi xoá region đang ở edit mode (chặn hay xoá và thoát edit mode).",
+      "source_refs": ["§AI01BANG.5.5-p1"]
+    }
+  ],
+  "not_applicable": [
+    {
+      "type": "boundary",
+      "reason": "REQ-AI01BANG-FBTABLE-007 không có giới hạn số, độ dài hay thời gian nào trong business_rules hoặc acceptance_criteria, nên không có giá trị biên để phân tích. Các trạng thái số record hiển thị (2 -> 1 region ẩn) được phủ bởi TC-AI01BANG-FBTABLE-007-11 thuộc lớp trạng thái/quyết định, không phải biên số."
+    }
+  ]
+}

@@ -1,0 +1,288 @@
+{
+  "req_id": "REQ-AI01BANG-TIMELINE-020",
+  "test_cases": [
+    {
+      "id": "TC-AI01BANG-TIMELINE-020-01",
+      "title": "Đang kéo marker, nhấn ←/→ thì marker vẫn theo con trỏ",
+      "req_ids": ["REQ-AI01BANG-TIMELINE-020"],
+      "covers": ["BR-AI01BANG-TIMELINE-020-1", "AC-AI01BANG-TIMELINE-020-1"],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Chuyển trạng thái (đang kéo / không kéo)",
+      "preconditions": [
+        "Well 01, dish TL3, AI-01 PN đã mở tab Feedback; timeline có frame từ 10:00 đến 14:00.",
+        "Marker đang ở frame 10:00."
+      ],
+      "test_data": [
+        "Frame đang hiển thị: 10:00; frame kế tiếp: 12:00 (ví dụ), frame 14:00.",
+        "Nhấn ← hoặc → khi giữ chuột trái kéo marker."
+      ],
+      "steps": [
+        {
+          "action": "Nhấn giữ chuột trái trên marker tại 10:00 và kéo sang vị trí 12:00 (chưa thả chuột).",
+          "expected": "Marker đi theo con trỏ và dừng tại frame 12:00 (frame gần con trỏ nhất); tooltip đang kéo hiển thị 'HH:MM · Frame n/N' của frame 12:00."
+        },
+        {
+          "action": "Trong khi vẫn giữ chuột, nhấn phím → (frame thay đổi từ bên ngoài).",
+          "expected": "Marker không nhảy sang frame mới do phím →; marker vẫn ở vị trí 12:00 theo con trỏ. [CẦN XÁC NHẬN] Ảnh/viewer hiển thị frame nào trong lúc kéo (frame của marker hay frame của phím →)."
+        },
+        {
+          "action": "Trong khi vẫn giữ chuột, nhấn phím ← hai lần.",
+          "expected": "Marker vẫn theo con trỏ tại 12:00, không bị kéo lùi theo phím ←."
+        },
+        {
+          "action": "Giữ chuột và di con trỏ đến 14:00.",
+          "expected": "Marker tiếp tục bám con trỏ và dừng tại 14:00 (kéo vẫn ưu tiên, các thay đổi từ phím không cản trở)."
+        },
+        {
+          "action": "Thả chuột trái.",
+          "expected": "Kéo kết thúc; marker ở frame 14:00 đúng với vị trí con trỏ khi nhả."
+        }
+      ],
+      "expected_result": "Trong suốt lúc giữ chuột, marker chỉ di chuyển theo con trỏ (snap theo frame gần nhất), không bị thay đổi bởi phím ←/→; sau khi nhả, marker ở frame đúng vị trí con trỏ (14:00).",
+      "source_refs": ["§AI01BANG.3.1-p4"]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-020-02",
+      "title": "Đang kéo marker, đổi frame bằng slider thì marker không di chuyển; nhả chuột thì kéo thắng",
+      "req_ids": ["REQ-AI01BANG-TIMELINE-020"],
+      "covers": ["BR-AI01BANG-TIMELINE-020-1"],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Chuyển trạng thái (đang kéo / không kéo)",
+      "preconditions": [
+        "Well 01, dish TL3, AI-01 PN; timeline có frame 10:00 đến 14:00.",
+        "Marker đang ở frame 10:00."
+      ],
+      "test_data": [
+        "Kéo marker từ 10:00 đến 12:00 (giữ chuột).",
+        "Trong lúc kéo, đổi slider frame sang 14:00."
+      ],
+      "steps": [
+        {
+          "action": "Nhấn giữ chuột trên marker tại 10:00 và kéo đến 12:00 (chưa thả).",
+          "expected": "Marker bám con trỏ, dừng tại 12:00."
+        },
+        {
+          "action": "Trong khi vẫn giữ chuột, kéo slider frame (horizontal slider) sang 14:00.",
+          "expected": "Marker không nhảy tới 14:00; marker vẫn ở 12:00 theo con trỏ."
+        },
+        {
+          "action": "Thả chuột trái ở vị trí 12:00.",
+          "expected": "Marker ở frame 12:00 (frame của lần kéo cuối được yêu cầu khi nhả). [CẦN XÁC NHẬN] Vị trí slider frame sau khi nhả: giữ ở 14:00 hay đồng bộ về 12:00."
+        }
+      ],
+      "expected_result": "Khi đang kéo, đổi frame bằng slider không làm marker di chuyển; marker giữ theo con trỏ tới khi nhả, sau nhả marker ở frame 12:00 (kéo ưu tiên đến khi nhả).",
+      "source_refs": ["§AI01BANG.3.1-p4"]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-020-03",
+      "title": "Không kéo: đổi frame bằng slider thì marker theo frame mới",
+      "req_ids": ["REQ-AI01BANG-TIMELINE-020"],
+      "covers": ["BR-AI01BANG-TIMELINE-020-2", "AC-AI01BANG-TIMELINE-020-2"],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Chuyển trạng thái (đang kéo / không kéo)",
+      "preconditions": [
+        "Well 01, dish TL3, AI-01 PN; timeline có frame 10:00 đến 14:00.",
+        "Không có thao tác kéo nào đang diễn ra; marker ở 10:00."
+      ],
+      "test_data": [
+        "Slider frame kéo từ 10:00 sang 12:00 (đã nhả chuột)."
+      ],
+      "steps": [
+        {
+          "action": "Kéo slider frame từ 10:00 sang 12:00 và thả chuột.",
+          "expected": "Viewer hiển thị frame 12:00."
+        },
+        {
+          "action": "Nhìn marker trên timeline.",
+          "expected": "Marker (đường #333, 1.5 px, có tam giác phía trên) nằm tại 12:00."
+        }
+      ],
+      "expected_result": "Sau khi nhả, đổi frame bằng slider làm marker di chuyển tới 12:00.",
+      "source_refs": ["§AI01BANG.3.1-p4"]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-020-04",
+      "title": "Không kéo: nhấn ←/→ thì marker theo frame mới",
+      "req_ids": ["REQ-AI01BANG-TIMELINE-020"],
+      "covers": ["BR-AI01BANG-TIMELINE-020-2"],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Chuyển trạng thái (đang kéo / không kéo)",
+      "preconditions": [
+        "Well 01, dish TL3, AI-01 PN; marker ở frame 10:00; không có thao tác kéo nào đang diễn ra."
+      ],
+      "test_data": [
+        "Nhấn → một lần (10:00 sang frame kế tiếp), sau đó nhấn ← một lần."
+      ],
+      "steps": [
+        {
+          "action": "Nhấn phím → một lần khi không giữ chuột.",
+          "expected": "Frame hiển thị chuyển sang frame kế tiếp và marker di chuyển tới frame đó."
+        },
+        {
+          "action": "Nhấn phím ← một lần.",
+          "expected": "Frame hiển thị và marker quay lại 10:00."
+        }
+      ],
+      "expected_result": "Khi không kéo, mỗi lần nhấn ←/→ làm marker di chuyển đúng tới frame mới.",
+      "source_refs": ["§AI01BANG.3.1-p4"]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-020-05",
+      "title": "Không kéo: nhảy frame bằng click hàng bảng thì marker theo frame mới",
+      "req_ids": ["REQ-AI01BANG-TIMELINE-020"],
+      "covers": ["BR-AI01BANG-TIMELINE-020-2"],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Chuyển trạng thái (đang kéo / không kéo)",
+      "preconditions": [
+        "Well 01, dish TL3, AI-01 PN; bảng Feedback có hàng region ở frame 12:00 (ví dụ hàng #1 tại 12:00); marker ở 10:00; không có thao tác kéo."
+      ],
+      "test_data": [
+        "Hàng bảng tại frame 12:00, slice 30."
+      ],
+      "steps": [
+        {
+          "action": "Click hàng region tại 12:00 trong bảng.",
+          "expected": "Viewer nhảy tới frame 12:00 và region được chọn."
+        },
+        {
+          "action": "Nhìn marker trên timeline.",
+          "expected": "Marker nằm tại 12:00."
+        }
+      ],
+      "expected_result": "Khi không kéo, nhảy frame từ hàng bảng làm marker di chuyển tới 12:00.",
+      "source_refs": ["§AI01BANG.3.1-p4"]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-020-06",
+      "title": "Nhấn giữ marker chưa vượt ngưỡng kéo, đổi frame bằng slider thì marker theo frame mới",
+      "req_ids": ["REQ-AI01BANG-TIMELINE-020"],
+      "covers": ["BR-AI01BANG-TIMELINE-020-2"],
+      "type": "negative",
+      "priority": "medium",
+      "technique": "Error guessing (thao tác nhấn không đủ để thành kéo)",
+      "preconditions": [
+        "Well 01, dish TL3, AI-01 PN; marker ở 10:00; ngưỡng kéo là QApplication::startDragDistance() (giá trị cụ thể lấy theo cấu hình hệ thống)."
+      ],
+      "test_data": [
+        "Nhấn giữ chuột trên marker và di chuyển dưới ngưỡng kéo (ví dụ 2 px), chưa thả.",
+        "Trong lúc giữ chuột, đổi slider frame sang 12:00."
+      ],
+      "steps": [
+        {
+          "action": "Nhấn giữ chuột trên marker tại 10:00 và di chuyển 2 px (dưới ngưỡng kéo), giữ chuột.",
+          "expected": "Chưa bắt đầu kéo; marker vẫn ở 10:00. [CẦN XÁC NHẬN] Spec chưa nêu rõ trạng thái giữa lúc nhấn và lúc vượt ngưỡng."
+        },
+        {
+          "action": "Trong lúc vẫn giữ chuột, đổi slider frame sang 12:00.",
+          "expected": "Marker di chuyển tới 12:00 theo frame mới (chưa phải trạng thái kéo)."
+        },
+        {
+          "action": "Thả chuột.",
+          "expected": "Không có thay đổi frame nào do thao tác nhấn/thả dưới ngưỡng; marker ở 12:00."
+        }
+      ],
+      "expected_result": "Khi thao tác chưa vượt ngưỡng kéo (chưa tính là đang kéo), đổi frame bằng slider làm marker theo frame mới 12:00. [CẦN XÁC NHẬN] trạng thái trung gian giữa lúc nhấn và lúc vượt ngưỡng.",
+      "source_refs": ["§AI01BANG.3.1-p4"]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-020-07",
+      "title": "Annotator không kéo được đường 現在 trong lúc đổi frame",
+      "req_ids": ["REQ-AI01BANG-TIMELINE-020"],
+      "covers": [],
+      "type": "authorization",
+      "priority": "medium",
+      "technique": "Phân quyền (hành động bị cấm của vai trò Annotator)",
+      "preconditions": [
+        "Đăng nhập với vai trò Người dùng (annotator); well 01, dish TL3; marker ở 10:00; đường 現在 hiển thị trên timeline."
+      ],
+      "test_data": [
+        "Đường 現在 tại vị trí giờ hiện tại (ví dụ 186h)."
+      ],
+      "steps": [
+        {
+          "action": "Nhấn giữ chuột trên đường 現在 và kéo sang trái.",
+          "expected": "Đường 現在 không di chuyển; không bắt đầu kéo marker."
+        },
+        {
+          "action": "Thả chuột, rồi nhấn → để đổi frame.",
+          "expected": "Marker theo frame mới bình thường (theo BR-2); đường 現在 vẫn ở vị trí cũ."
+        }
+      ],
+      "expected_result": "Annotator không kéo được đường 現在; thao tác này không làm marker ngừng theo frame khi không kéo.",
+      "source_refs": ["§AI01BANG.3.1-p4"]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-020-08",
+      "title": "Đang kéo marker, nhấn giữ ←/→ liên tục rồi nhả thì marker không bị kẹt và bám frame khi nhả",
+      "req_ids": ["REQ-AI01BANG-TIMELINE-020"],
+      "covers": ["BR-AI01BANG-TIMELINE-020-1"],
+      "type": "exception",
+      "priority": "high",
+      "technique": "Error guessing (thay đổi frame liên tục trong lúc kéo)",
+      "preconditions": [
+        "Well 01, dish TL3, AI-01 PN; timeline có frame 10:00 đến 14:00; marker đang kéo tại 12:00."
+      ],
+      "test_data": [
+        "Giữ phím → khoảng 2 giây (tạo nhiều thay đổi frame liên tiếp), trong khi chuột vẫn giữ tại 12:00."
+      ],
+      "steps": [
+        {
+          "action": "Trong khi giữ chuột tại 12:00, giữ phím → khoảng 2 giây.",
+          "expected": "Marker vẫn ở 12:00; không nhảy theo từng frame của phím →."
+        },
+        {
+          "action": "Thả phím → và di chuyển chuột sang 14:00 (vẫn giữ chuột).",
+          "expected": "Marker bám con trỏ tới 14:00 (kéo vẫn hoạt động sau khi phím được nhả)."
+        },
+        {
+          "action": "Thả chuột trái.",
+          "expected": "Marker ở 14:00, không kẹt tại vị trí cũ 12:00."
+        }
+      ],
+      "expected_result": "Nhiều thay đổi frame từ bên ngoài liên tiếp trong lúc kéo không làm marker nhảy; kéo vẫn tiếp tục và marker ở frame theo con trỏ khi nhả.",
+      "source_refs": ["§AI01BANG.3.1-p4"]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-020-09",
+      "title": "Đang kéo marker, nhảy frame từ hàng bảng thì marker không di chuyển",
+      "req_ids": ["REQ-AI01BANG-TIMELINE-020"],
+      "covers": ["BR-AI01BANG-TIMELINE-020-1"],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "Error guessing (nguồn đổi frame khác trong lúc kéo)",
+      "preconditions": [
+        "Well 01, dish TL3, AI-01 PN; marker đang kéo tại 10:00; bảng Feedback có hàng region ở frame 14:00. [CẦN XÁC NHẬN] Cách kích hoạt nhảy hàng bảng khi đang giữ chuột kéo marker (spec không nêu)."
+      ],
+      "test_data": [
+        "Hàng region tại frame 14:00, slice 30."
+      ],
+      "steps": [
+        {
+          "action": "Giữ chuột trên marker tại 10:00 và kéo đến 12:00 (chưa thả).",
+          "expected": "Marker bám con trỏ tại 12:00."
+        },
+        {
+          "action": "Trong khi vẫn giữ chuột, kích hoạt nhảy tới hàng region tại 14:00 trong bảng.",
+          "expected": "Marker không nhảy tới 14:00; vẫn ở 12:00 theo con trỏ. [CẦN XÁC NHẬN] Viewer có hiển thị frame của hàng bảng trong lúc kéo hay không."
+        },
+        {
+          "action": "Thả chuột trái.",
+          "expected": "Marker ở 12:00 (frame của lần kéo cuối)."
+        }
+      ],
+      "expected_result": "Khi đang kéo, nhảy frame từ hàng bảng không làm marker di chuyển; marker ở frame kéo cuối (12:00) khi nhả.",
+      "source_refs": ["§AI01BANG.3.1-p4"]
+    }
+  ],
+  "not_applicable": [
+    {
+      "type": "boundary",
+      "reason": "Hai business rule (BR-AI01BANG-TIMELINE-020-1, -2) và hai AC không chứa giới hạn số, độ dài hay thời gian nào để phân tích giá trị biên. Ngưỡng vượt kéo (startDragDistance) và throttle 100 ms nằm ở các requirement khác (không thuộc business_rules của REQ-AI01BANG-TIMELINE-020); chỉ phần ngưỡng kéo được kiểm nhẹ ở TC-AI01BANG-TIMELINE-020-06 (không kiểm biên số)."
+    }
+  ]
+}

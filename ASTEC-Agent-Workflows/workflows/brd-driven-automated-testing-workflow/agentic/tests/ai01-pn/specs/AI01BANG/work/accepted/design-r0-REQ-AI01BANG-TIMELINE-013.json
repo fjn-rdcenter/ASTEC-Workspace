@@ -1,0 +1,402 @@
+{
+  "req_id": "REQ-AI01BANG-TIMELINE-013",
+  "test_cases": [
+    {
+      "id": "TC-AI01BANG-TIMELINE-013-01",
+      "title": "Marker frame hiện tại có đúng kiểu, phạm vi và tam giác phía trên",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-013"
+      ],
+      "covers": [
+        "BR-AI01BANG-TIMELINE-013-1"
+      ],
+      "type": "happy",
+      "priority": "medium",
+      "technique": "Kiểm tra theo đặc tả hiển thị (spec-based)",
+      "preconditions": [
+        "Đã mở well, timeline 0–240 h đã hiển thị.",
+        "Có frame hiện tại."
+      ],
+      "test_data": [
+        "Well 01, dish TL3 DISH5, frame hiện tại 46:11 (HH:MM kể từ insemination)."
+      ],
+      "steps": [
+        {
+          "action": "Nhìn đường dọc trên timeline tại vị trí frame hiện tại 46:11.",
+          "expected": "Có một đường dọc mảnh, màu #333, độ dày 1.5 px."
+        },
+        {
+          "action": "Kiểm tra phạm vi theo chiều dọc của đường.",
+          "expected": "Đường đi qua label lane (y 17–29) và phase band (y 31–53)."
+        },
+        {
+          "action": "Nhìn phần phía trên đường.",
+          "expected": "Có một tam giác nhỏ nằm phía trên đường marker."
+        }
+      ],
+      "expected_result": "Marker là đường dọc màu #333, dày 1.5 px, đi qua label lane (y 17–29) và phase band (y 31–53) tại frame 46:11, có tam giác nhỏ phía trên.",
+      "source_refs": [
+        "§AI01BANG.3.1-p4",
+        "§AI01BANG.3.1-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-013-02",
+      "title": "Đổi frame bằng slider thì marker chuyển tới frame mới",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-013"
+      ],
+      "covers": [
+        "BR-AI01BANG-TIMELINE-013-2",
+        "AC-AI01BANG-TIMELINE-013-1"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Kiểm tra theo cách đổi frame (slider)",
+      "preconditions": [
+        "Có frame hiện tại 46:11.",
+        "Không đang kéo marker."
+      ],
+      "test_data": [
+        "Frame hiện tại 46:11, kéo slider frame ngang sang frame 60:00."
+      ],
+      "steps": [
+        {
+          "action": "Ghi nhận vị trí marker tại frame 46:11.",
+          "expected": "Marker nằm tại frame 46:11."
+        },
+        {
+          "action": "Kéo slider frame ngang sang frame 60:00.",
+          "expected": "Viewer hiển thị frame 60:00."
+        },
+        {
+          "action": "Nhìn vị trí marker trên timeline.",
+          "expected": "Marker di chuyển tới frame 60:00, không còn ở 46:11."
+        }
+      ],
+      "expected_result": "Sau khi đổi frame bằng slider, marker di chuyển tới frame mới 60:00 và không nằm giữa hai frame.",
+      "source_refs": [
+        "§AI01BANG.3.1-p4"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-013-03",
+      "title": "Đổi frame bằng phím ←/→ thì marker di chuyển theo",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-013"
+      ],
+      "covers": [
+        "BR-AI01BANG-TIMELINE-013-2",
+        "AC-AI01BANG-TIMELINE-013-1"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Kiểm tra theo cách đổi frame (phím ←/→)",
+      "preconditions": [
+        "Có frame hiện tại 46:11.",
+        "Không đang kéo marker, focus không ở ô nhập liệu."
+      ],
+      "test_data": [
+        "Frame hiện tại 46:11, nhấn → rồi ← trên bàn phím."
+      ],
+      "steps": [
+        {
+          "action": "Nhấn phím → một lần từ frame 46:11.",
+          "expected": "Viewer chuyển sang frame kế tiếp; marker nhảy tới frame kế tiếp trên timeline."
+        },
+        {
+          "action": "Nhấn phím ← một lần.",
+          "expected": "Viewer quay về frame 46:11; marker quay về vị trí frame 46:11."
+        }
+      ],
+      "expected_result": "Mỗi lần nhấn ←/→ marker di chuyển tới đúng frame đang hiển thị trên viewer.",
+      "source_refs": [
+        "§AI01BANG.3.1-p4"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-013-04",
+      "title": "Chấm mark AI-01 ở frame hiện tại vẫn hiển thị dưới marker",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-013"
+      ],
+      "covers": [
+        "BR-AI01BANG-TIMELINE-013-3",
+        "AC-AI01BANG-TIMELINE-013-2"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Kiểm tra chồng lớp (overlap) giữa marker và mark",
+      "preconditions": [
+        "Module AI-01 PN đang chọn.",
+        "Frame 46:11 có ít nhất 1 region."
+      ],
+      "test_data": [
+        "AI-01, frame 46:11 có 1 region PN (slice 51/101); frame hiện tại là 46:11."
+      ],
+      "steps": [
+        {
+          "action": "Nhìn label lane tại frame 46:11 trên timeline.",
+          "expected": "Chấm mark màu PN hiển thị tại frame 46:11, nằm cùng vị trí x với marker."
+        },
+        {
+          "action": "Quan sát vùng giao giữa marker và chấm mark.",
+          "expected": "Chấm mark vẫn nhìn thấy được, không bị marker che mất."
+        }
+      ],
+      "expected_result": "Chấm mark của frame 46:11 vẫn hiển thị dưới marker và không bị che mất.",
+      "source_refs": [
+        "§AI01BANG.3.1-p4",
+        "§AI01BANG.3.1-p6"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-013-05",
+      "title": "Vạch mark AI-07 ở frame hiện tại vẫn hiển thị dưới marker",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-013"
+      ],
+      "covers": [
+        "BR-AI01BANG-TIMELINE-013-3",
+        "AC-AI01BANG-TIMELINE-013-2"
+      ],
+      "type": "happy",
+      "priority": "medium",
+      "technique": "Kiểm tra chồng lớp với kiểu mark khác (vạch)",
+      "preconditions": [
+        "Module AI-07 Stage đang chọn.",
+        "Frame 46:11 đã có 1 stage được ghi nhận (t5)."
+      ],
+      "test_data": [
+        "AI-07, frame 46:11, stage t5; frame hiện tại là 46:11."
+      ],
+      "steps": [
+        {
+          "action": "Nhìn label lane tại frame 46:11 trên timeline.",
+          "expected": "Vạch mark của stage t5 hiển thị tại frame 46:11 theo kiểu vạch 2 px trên toàn label lane."
+        },
+        {
+          "action": "Quan sát vạch mark tại vị trí của marker.",
+          "expected": "Vạch mark vẫn nhìn thấy được, không bị marker che mất."
+        }
+      ],
+      "expected_result": "Vạch mark stage t5 tại frame 46:11 vẫn hiển thị dưới marker và không bị che mất.",
+      "source_refs": [
+        "§AI01BANG.3.1-p4",
+        "§AI01BANG.3.1-p6"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-013-06",
+      "title": "Marker tại frame đầu tiên (0 h) không vượt trước frame đầu",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-013"
+      ],
+      "covers": [
+        "AC-AI01BANG-TIMELINE-013-1",
+        "BR-AI01BANG-TIMELINE-013-2"
+      ],
+      "type": "boundary",
+      "priority": "medium",
+      "technique": "BVA (biên dưới: frame đầu tiên)",
+      "preconditions": [
+        "Well có nhiều frame, frame đầu tiên là 0 h.",
+        "Không đang kéo marker."
+      ],
+      "test_data": [
+        "Well 01, dish TL3 DISH5, frame đầu tiên (0 h); kéo slider về hết bên trái."
+      ],
+      "steps": [
+        {
+          "action": "Kéo slider frame ngang về hết bên trái để chọn frame đầu tiên.",
+          "expected": "Viewer hiển thị frame đầu tiên."
+        },
+        {
+          "action": "Nhìn vị trí marker trên timeline.",
+          "expected": "Marker nằm tại x = 8 px (tương ứng 0 h), không nằm trước frame đầu."
+        }
+      ],
+      "expected_result": "Marker dừng đúng tại frame đầu tiên (x = 8 px, 0 h), không vẽ trước frame đầu.",
+      "source_refs": [
+        "§AI01BANG.3.1-p3",
+        "§AI01BANG.3.1-p4"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-013-07",
+      "title": "Marker tại frame cuối không vượt sau frame cuối",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-013"
+      ],
+      "covers": [
+        "AC-AI01BANG-TIMELINE-013-1",
+        "BR-AI01BANG-TIMELINE-013-2"
+      ],
+      "type": "boundary",
+      "priority": "medium",
+      "technique": "BVA (biên trên: frame cuối cùng)",
+      "preconditions": [
+        "Well có nhiều frame, frame cuối là 18:30.",
+        "Không đang kéo marker."
+      ],
+      "test_data": [
+        "Well 01, dish TL3 DISH5, frame cuối 18:30; kéo slider về hết bên phải."
+      ],
+      "steps": [
+        {
+          "action": "Kéo slider frame ngang về hết bên phải để chọn frame cuối.",
+          "expected": "Viewer hiển thị frame cuối 18:30."
+        },
+        {
+          "action": "Nhìn vị trí marker trên timeline.",
+          "expected": "Marker nằm tại vị trí frame 18:30 và không vượt sang bên phải."
+        }
+      ],
+      "expected_result": "Marker dừng đúng tại frame cuối 18:30, không vẽ sau frame cuối.",
+      "source_refs": [
+        "§AI01BANG.3.1-p3",
+        "§AI01BANG.3.1-p4"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-013-08",
+      "title": "Không có frame hiện tại thì marker không được vẽ",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-013"
+      ],
+      "covers": [
+        "BR-AI01BANG-TIMELINE-013-1"
+      ],
+      "type": "negative",
+      "priority": "medium",
+      "technique": "Error guessing (vi phạm precondition)",
+      "preconditions": [
+        "Well không có frame nào (không có ảnh)."
+      ],
+      "test_data": [
+        "Well trống, không có frame hiện tại."
+      ],
+      "steps": [
+        {
+          "action": "Mở well không có frame nào và nhìn timeline.",
+          "expected": "[CẦN XÁC NHẬN] Spec không nêu marker có được vẽ hay không khi không có frame hiện tại."
+        }
+      ],
+      "expected_result": "[CẦN XÁC NHẬN] Hành vi hiển thị marker khi không có frame hiện tại (spec chỉ nêu precondition 'Có frame hiện tại').",
+      "source_refs": [
+        "§AI01BANG.3.1-p4"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-013-09",
+      "title": "Annotator đổi frame bằng click hàng bảng thì marker nhảy tới frame của hàng",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-013"
+      ],
+      "covers": [
+        "BR-AI01BANG-TIMELINE-013-2",
+        "AC-AI01BANG-TIMELINE-013-1"
+      ],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Phân quyền: vai trò được phép (Người dùng annotator)",
+      "preconditions": [
+        "Đăng nhập với vai trò Người dùng (annotator).",
+        "Bảng feedback có hàng ở frame 46:11 và hàng ở frame 60:00.",
+        "Frame hiện tại là 46:11."
+      ],
+      "test_data": [
+        "Click hàng có Time 60:00 trong bảng feedback."
+      ],
+      "steps": [
+        {
+          "action": "Click hàng có Time 60:00 trong bảng feedback.",
+          "expected": "Viewer nhảy tới frame 60:00."
+        },
+        {
+          "action": "Nhìn vị trí marker trên timeline.",
+          "expected": "Marker di chuyển tới frame 60:00."
+        }
+      ],
+      "expected_result": "Annotator (vai trò được phép nhảy frame qua bảng) click hàng bảng và marker di chuyển tới frame của hàng đã chọn.",
+      "source_refs": [
+        "§AI01BANG.3.1-p4"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-013-10",
+      "title": "Đổi frame liên tiếp nhanh thì marker khớp frame cuối cùng đang hiển thị",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-013"
+      ],
+      "covers": [
+        "BR-AI01BANG-TIMELINE-013-2",
+        "AC-AI01BANG-TIMELINE-013-1"
+      ],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "Thao tác đồng thời / chuỗi thay đổi nhanh (error guessing)",
+      "preconditions": [
+        "Có frame hiện tại 46:11.",
+        "Không đang kéo marker."
+      ],
+      "test_data": [
+        "Giữ phím → để chuyển qua khoảng 10 frame liên tiếp, rồi thả phím."
+      ],
+      "steps": [
+        {
+          "action": "Giữ phím → cho đến khi viewer chuyển qua khoảng 10 frame, rồi thả phím.",
+          "expected": "Viewer dừng ở một frame cuối cùng."
+        },
+        {
+          "action": "So vị trí marker trên timeline với frame đang hiển thị trên viewer.",
+          "expected": "Marker khớp frame đang hiển thị, không lệch so với frame cuối cùng."
+        }
+      ],
+      "expected_result": "Sau chuỗi đổi frame liên tiếp, marker nằm đúng tại frame đang hiển thị cuối cùng.",
+      "source_refs": [
+        "§AI01BANG.3.1-p4"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-013-11",
+      "title": "Đổi frame bằng slider khi đang kéo marker thì marker không nhảy theo cho tới khi thả",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-013",
+        "REQ-AI01BANG-TIMELINE-015"
+      ],
+      "covers": [
+        "BR-AI01BANG-TIMELINE-013-2"
+      ],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "Trạng thái không hợp lệ / chuyển trạng thái (đang kéo)",
+      "preconditions": [
+        "Có frame hiện tại 46:11.",
+        "Đang kéo marker (nhấn giữ marker và kéo ngang, chưa thả)."
+      ],
+      "test_data": [
+        "Kéo marker từ 46:11 sang phải, đồng thời đổi frame bằng slider sang 60:00 khi chưa thả chuột."
+      ],
+      "steps": [
+        {
+          "action": "Nhấn giữ marker tại 46:11 và kéo ngang, chưa thả chuột.",
+          "expected": "Marker theo con trỏ ngang, vị trí marker được snap tới frame hợp lệ gần nhất."
+        },
+        {
+          "action": "Trong lúc đang kéo, đổi frame bằng slider sang 60:00.",
+          "expected": "Marker không nhảy theo frame của slider; cuộc kéo vẫn theo con trỏ."
+        },
+        {
+          "action": "Thả chuột.",
+          "expected": "Marker dừng ở frame đã snap khi thả; sau khi thả, marker theo mọi lần đổi frame tiếp theo."
+        }
+      ],
+      "expected_result": "Khi đang kéo marker, đổi frame bằng slider không làm marker di chuyển cho tới khi thả chuột; sau đó marker theo mọi thay đổi frame.",
+      "source_refs": [
+        "§AI01BANG.3.1-p4"
+      ]
+    }
+  ],
+  "not_applicable": []
+}

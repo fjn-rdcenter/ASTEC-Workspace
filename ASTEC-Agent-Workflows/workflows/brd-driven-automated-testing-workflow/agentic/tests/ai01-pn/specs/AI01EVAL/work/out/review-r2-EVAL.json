@@ -1,0 +1,291 @@
+{
+  "findings": [
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-AI01EVAL-EVAL-004",
+      "tc_ids": [
+        "TC-AI01EVAL-EVAL-001-12",
+        "TC-AI01EVAL-EVAL-002-15",
+        "TC-AI01EVAL-EVAL-003-13",
+        "TC-AI01EVAL-EVAL-004-09",
+        "TC-AI01EVAL-EVAL-005-15",
+        "TC-AI01EVAL-EVAL-006-18",
+        "TC-AI01EVAL-EVAL-007-11",
+        "TC-AI01EVAL-EVAL-008-13",
+        "TC-AI01EVAL-EVAL-009-17"
+      ],
+      "detail": "Chín case cùng kiểm một ý: PC chỉ xem (view only) chọn giá trị Set bị chặn bằng toast 'Well XX is being edited on ... – view only', card annotator không đổi. Cùng lớp tương đương nhưng nằm ở nhiều requirement (001 đến 009). Căn cứ: mục 14.11 (hành động bị từ chối, mẫu toast).",
+      "suggestion": "Giữ TC-AI01EVAL-EVAL-004-09 làm case chuẩn cho việc chặn đặt giá trị và toast. Các case còn lại: bỏ phần toast trùng và chỉ giữ phần riêng của requirement. Ví dụ 007-11 giữ 'không tạo bước undo', 006-19 giữ 'Sync bị chặn', 008-13 giữ 'file không đổi'. Xóa 001-12, 002-15, 003-13, 005-15 vì trùng hoàn toàn.",
+      "source_refs": [
+        "§AI01EVAL.14.11-p2",
+        "§AI01EVAL.14.11-p3"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "not_traceable",
+      "severity": "minor",
+      "req_id": "REQ-AI01EVAL-EVAL-005",
+      "tc_ids": [
+        "TC-AI01EVAL-EVAL-005-17"
+      ],
+      "detail": "Expected 'toast Not saved – AI-01: <system error>', 'dữ liệu giữ ở trạng thái chưa ghi' và viền cam còn lại lấy từ mục 14.7. Đoạn 14.7 không có thẻ [§...] trong spec_tagged, nhưng source_refs chỉ có §AI01EVAL.3.8-p6, nên case không truy được đúng căn cứ. Cùng dạng lỗi với TC-006-21 và TC-006-22 đã có trong automated_checks (không tính lại).",
+      "suggestion": "Thêm thẻ ID cho các đoạn mục 14.7 và 14.8 trong spec_tagged, rồi trỏ source_refs của case tới đúng đoạn đó (ví dụ cho thông báo 'Not saved' và trạng thái dữ liệu chưa ghi). Nếu chưa thẻ được, ghi rõ 'mục 14.7' trong detail.",
+      "source_refs": [
+        "§AI01EVAL.3.8-p6"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "not_traceable",
+      "severity": "minor",
+      "req_id": "REQ-AI01EVAL-EVAL-009",
+      "tc_ids": [
+        "TC-AI01EVAL-EVAL-009-09",
+        "TC-AI01EVAL-EVAL-009-10",
+        "TC-AI01EVAL-EVAL-009-12",
+        "TC-AI01EVAL-EVAL-009-18",
+        "TC-AI01EVAL-EVAL-009-20"
+      ],
+      "detail": "Các expected về log warning, 'Not saved – AI-01: <system error>', 'Feedback file not loaded – AI-01: <reason>' và việc tắt autosave lấy từ mục 14.7 và 14.8, là các đoạn không có thẻ [§...]. source_refs của các case chỉ trỏ tới §AI01EVAL.14-p1 hoặc §AI01EVAL.3.8-p5/p6/p7, là các đoạn không chứa nội dung được kiểm. Căn cứ thực tế tồn tại nhưng không truy được qua source_refs.",
+      "suggestion": "Gắn thẻ ID cho từng đoạn của mục 14.7 (ghi lỗi, cảnh báo, ghi thất bại) và 14.8 (không load file, tắt autosave) trong spec_tagged. Sau đó cập nhật source_refs của TC-009-09, 009-10, 009-12, 009-18, 009-20 trỏ tới các ID mới.",
+      "source_refs": [
+        "§AI01EVAL.14-p1",
+        "§AI01EVAL.3.8-p6"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "wrong_expected",
+      "severity": "minor",
+      "req_id": "REQ-AI01EVAL-EVAL-005",
+      "tc_ids": [
+        "TC-AI01EVAL-EVAL-005-18"
+      ],
+      "detail": "Step 1 và step 2 kỳ vọng toast 'Undone: Set PN' kèm Redo và 'Redone: Set PN' kèm Undo. §AI01EVAL.3.8-p6 ghi rằng mỗi thay đổi Evaluation là một bước undo, 'No toast', và undo/redo chỉ 'update the cards and the dropdown'. Toast Undone/Redone chỉ được nêu ở §4.3 cho các thao tác vùng (region), không nêu rõ áp dụng cho Evaluation. Expected toast vì vậy là chi tiết không có trong spec.",
+      "suggestion": "Bỏ kiểm toast trong expected của step 1 và step 2, chỉ giữ việc card 2 và dropdown cập nhật đúng và viền cam biến mất/xuất hiện lại. Nếu nhóm muốn kiểm toast, ghi [CẦN XÁC NHẬN] và nêu rõ §4.3 có áp dụng cho Evaluation hay không.",
+      "source_refs": [
+        "§AI01EVAL.3.8-p6"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "ambiguous",
+      "severity": "minor",
+      "req_id": "REQ-AI01EVAL-EVAL-004",
+      "tc_ids": [
+        "TC-AI01EVAL-EVAL-004-13"
+      ],
+      "detail": "Step 1 đánh dấu [CẦN XÁC NHẬN] thông báo khi Retry thành công (spec không nêu riêng). Nhưng §AI01EVAL.14.11-p3 đã có text 'Editable again: Well 03 is now editable' (kèm ' – reloaded, changed on another PC' khi file đổi). Expected chưa dùng đúng text đã có trong spec.",
+      "suggestion": "Thay expected bước 1 bằng toast 'Well 02 is now editable' (không có phần '– reloaded' khi file không đổi) và bỏ [CẦN XÁC NHẬN]. Giữ nguyên các kiểm tra banner biến mất và điều khiển Evaluation sáng lại.",
+      "source_refs": [
+        "§AI01EVAL.14.11-p3",
+        "§AI01EVAL.14.11-p2"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "ambiguous",
+      "severity": "minor",
+      "req_id": "REQ-AI01EVAL-EVAL-007",
+      "tc_ids": [
+        "TC-AI01EVAL-EVAL-007-11",
+        "TC-AI01EVAL-EVAL-007-12"
+      ],
+      "detail": "TC-007-11 bước 2 (Ctrl+Z khi view only) đánh dấu [CẦN XÁC NHẬN] nội dung thông báo. Nhưng §AI01EVAL.14.11-p2 liệt kê Undo / Redo trong các hành động bị từ chối với toast nêu tên máy giữ khóa, và TC-007-12 đã kỳ vọng đúng toast đó. Hai case cùng kiểm Undo ở view only nhưng expected không nhất quán.",
+      "suggestion": "Trong TC-007-11 bước 2, kỳ vọng toast 'Well 01 is being edited on PC-LAB2 (user astec) since 10:15 – view only', card 2 vẫn None, và bỏ [CẦN XÁC NHẬN]. Hoặc bỏ bước 2 vì đã có TC-007-12.",
+      "source_refs": [
+        "§AI01EVAL.14.11-p2",
+        "§AI01EVAL.14.11-p3"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "ambiguous",
+      "severity": "minor",
+      "req_id": "REQ-AI01EVAL-EVAL-004",
+      "tc_ids": [
+        "TC-AI01EVAL-EVAL-003-16",
+        "TC-AI01EVAL-EVAL-005-16",
+        "TC-AI01EVAL-EVAL-006-23"
+      ],
+      "detail": "Sau khi mất khóa (take over), các case vẫn đánh [CẦN XÁC NHẬN] trạng thái card annotator. Nhưng §AI01EVAL.14.11-p2 đã quy định 'its changes not yet written are dropped' và PC chỉ xem 're-reads files the holder changed'. Vì vậy card annotator phải về giá trị đã lưu trong file (None) và không có viền cam. Expected vì thế chưa xác định dù spec đã xác định. TC-003-16 còn cho phép '4+' hoặc 'None', là không đúng với quy định bỏ thay đổi chưa ghi.",
+      "suggestion": "Ghi expected: card annotator về giá trị đã lưu trong file (None), không có viền cam, dropdown về 'Select value...'. Bỏ [CẦN XÁC NHẬN] ở các bước này.",
+      "source_refs": [
+        "§AI01EVAL.14.11-p2",
+        "§AI01EVAL.14.11-p3"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-AI01EVAL-EVAL-004",
+      "tc_ids": [
+        "TC-AI01EVAL-EVAL-003-16",
+        "TC-AI01EVAL-EVAL-005-16",
+        "TC-AI01EVAL-EVAL-006-23",
+        "TC-AI01EVAL-EVAL-009-19"
+      ],
+      "detail": "Bốn case cùng kịch bản: PC đang sửa có giá trị chưa ghi, PC khác take over, toast 'Well XX was taken over by ... – your last changes were not saved', giá trị chưa ghi bị bỏ. Cùng lớp tương đương (mất khóa giữa chừng).",
+      "suggestion": "Giữ TC-AI01EVAL-EVAL-009-19 (kiểm nội dung file sau khi mất khóa) và TC-AI01EVAL-EVAL-005-16 (kiểm card). Gộp hoặc bỏ TC-003-16 và TC-006-23, chỉ giữ phần riêng nếu có (ví dụ 003-16 đã có '4+' và 006-23 đã có 'cards AI không bị ghi đè').",
+      "source_refs": [
+        "§AI01EVAL.14.11-p2",
+        "§AI01EVAL.14.11-p3"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "missing_coverage",
+      "severity": "major",
+      "req_id": "REQ-AI01EVAL-EVAL-003",
+      "tc_ids": [
+        "TC-AI01EVAL-EVAL-003-08"
+      ],
+      "detail": "BR-AI01EVAL-EVAL-003-6 (card annotator hiển thị PN 4 thành '4+') chưa được kiểm đúng. TC-003-08 nói 'giá trị 4 (chọn 4+) hiển thị 4+', nhưng dropdown Set PN không có lựa chọn '4' (§AI01EVAL.3.8-p4: 0, 1, 2, 3, 4+), nên case không kiểm được giá trị 4. Đường đi thực tế để card có giá trị 4 là đọc file có number_of_pns_annotator = 4 (ghi từ 4+, BR-AI01EVAL-EVAL-009-8). Không case nào kiểm đường này: TC-009-06 chỉ dùng giá trị 3. Nếu app hiển thị '4' khi đọc lại, bộ test sẽ không phát hiện.",
+      "suggestion": "Viết lại TC-003-08: chuẩn bị file 'number_of_pns_annotator = 4', mở well, kiểm card annotator hiển thị '4+' (không hiển thị '4') và dropdown Set PN hiển thị '4+'. Bỏ phần 'chọn 3 rồi chọn 4+' vì trùng TC-003-07.",
+      "source_refs": [
+        "§AI01EVAL.3.8-p5",
+        "§AI01EVAL.3.8-p6"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-AI01EVAL-EVAL-002",
+      "tc_ids": [
+        "TC-AI01EVAL-EVAL-002-10",
+        "TC-AI01EVAL-EVAL-002-18"
+      ],
+      "detail": "Cả hai case kiểm việc click card AI và card annotator không làm gì (BR-AI01EVAL-EVAL-002-6, AC-AI01EVAL-EVAL-002-4). TC-002-18 chỉ lặp lại thao tác click 5 lần với cùng expected.",
+      "suggestion": "Gộp 'click lặp 5 lần' vào TC-002-10 như một bước bổ sung, rồi bỏ TC-002-18.",
+      "source_refs": [
+        "§AI01EVAL.3.8-p5",
+        "§AI01EVAL.3.8-p6"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-AI01EVAL-EVAL-002",
+      "tc_ids": [
+        "TC-AI01EVAL-EVAL-002-04",
+        "TC-AI01EVAL-EVAL-002-13"
+      ],
+      "detail": "TC-002-04 đã kiểm dropdown Set PN có đúng 6 lựa chọn (None, 0, 1, 2, 3, 4+) và không có 5. TC-002-13 kiểm lại đúng tập đó (0 và 4+ chọn được, không có 5), cùng lớp tương đương.",
+      "suggestion": "Giữ TC-002-04. Với TC-002-13, bỏ bước kiểm danh sách và chỉ giữ phần card hiển thị đúng khi chọn 0 và 4+ nếu cần, hoặc bỏ case.",
+      "source_refs": [
+        "§AI01EVAL.3.8-p4"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-AI01EVAL-EVAL-003",
+      "tc_ids": [
+        "TC-AI01EVAL-EVAL-003-12",
+        "TC-AI01EVAL-EVAL-006-14"
+      ],
+      "detail": "Cả hai case đặt cùng câu hỏi mở: card AI với AI = 4 hiển thị '4' hay '4+' (đều [CẦN XÁC NHẬN]). Cùng một ý, nằm ở hai requirement.",
+      "suggestion": "Giữ một case, ví dụ TC-006-14 (đã có well 10 và 11), và ghi câu hỏi này vào một Q- duy nhất. Bỏ TC-003-12.",
+      "source_refs": [
+        "§AI01EVAL.3.8-p5",
+        "§AI01EVAL.3.8-p7"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-AI01EVAL-EVAL-009",
+      "tc_ids": [
+        "TC-AI01EVAL-EVAL-009-02",
+        "TC-AI01EVAL-EVAL-008-02",
+        "TC-AI01EVAL-EVAL-009-03",
+        "TC-AI01EVAL-EVAL-008-04",
+        "TC-AI01EVAL-EVAL-009-04",
+        "TC-AI01EVAL-EVAL-008-03",
+        "TC-AI01EVAL-EVAL-009-13",
+        "TC-AI01EVAL-EVAL-008-07"
+      ],
+      "detail": "Bốn cặp case cùng lớp và cùng dữ liệu: (009-02, 008-02) annotator chưa đặt thì number_of_pns = AI 2; (009-03, 008-04) annotator False khác AI True; (009-04, 008-03) annotator null thì giá trị AI True; (009-13, 008-07) annotator 0 được ghi là 0. Mỗi cặp chỉ khác ở việc kiểm một key hay cả ba key.",
+      "suggestion": "Với mỗi cặp, giữ một case và mở rộng để kiểm đủ các key còn lại. Ví dụ giữ bên 009 (kiểm cả ba key) và bỏ bên 008, hoặc ngược lại. Không cần tạo cặp mới.",
+      "source_refs": [
+        "§AI01EVAL.3.8-p6",
+        "§AI01EVAL.14.4-p1"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-AI01EVAL-EVAL-006",
+      "tc_ids": [
+        "TC-AI01EVAL-EVAL-006-06",
+        "TC-AI01EVAL-EVAL-009-06",
+        "TC-AI01EVAL-EVAL-006-07",
+        "TC-AI01EVAL-EVAL-009-07"
+      ],
+      "detail": "Reload AI-01 (006-06 và 009-06) và reload AI-02 (006-07 và 009-07) cùng kiểm: card AI lấy *_ai_predicted, card annotator lấy *_annotator, từ file đã ghi. Expected gần như giống nhau.",
+      "suggestion": "Giữ 009-06 và 009-07 (kiểm đủ ba key và không ghi file). Bỏ 006-06 và 006-07, hoặc giữ 006 và bỏ phần trùng bên 009.",
+      "source_refs": [
+        "§AI01EVAL.14.4-p1",
+        "§AI01EVAL.14-p1",
+        "§AI01EVAL.3.8-p6"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-AI01EVAL-EVAL-005",
+      "tc_ids": [
+        "TC-AI01EVAL-EVAL-005-01",
+        "TC-AI01EVAL-EVAL-005-14"
+      ],
+      "detail": "Cả hai case cùng kiểm: PC giữ khóa (editor), AI = 2, annotator = 3 thì card 2 có viền cam 2 px #F28C28. Preconditions và expected gần như giống nhau; 005-14 chỉ thêm nhãn phân quyền.",
+      "suggestion": "Bỏ TC-005-14 hoặc ghi nhãn phân quyền vào TC-005-01 để tránh lặp.",
+      "source_refs": [
+        "§AI01EVAL.3.8-p6",
+        "§AI01EVAL.14.11-p2"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-AI01EVAL-EVAL-004",
+      "tc_ids": [
+        "TC-AI01EVAL-EVAL-002-14",
+        "TC-AI01EVAL-EVAL-004-08",
+        "TC-AI01EVAL-EVAL-009-16"
+      ],
+      "detail": "Cùng kiểm vai trò editor (PC giữ khóa) được đặt giá trị annotator và card hiển thị giá trị đó. TC-002-14 trùng TC-004-08 về hành vi. TC-009-16 trùng về phân quyền nhưng có kiểm file.",
+      "suggestion": "Bỏ phần 'card hiển thị giá trị' trong TC-002-14 vì đã có TC-004-08, hoặc bỏ TC-002-14. Giữ TC-009-16 vì có kiểm file.",
+      "source_refs": [
+        "§AI01EVAL.3.8-p6",
+        "§AI01EVAL.14.11-p2"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "ambiguous",
+      "severity": "minor",
+      "req_id": "REQ-AI01EVAL-EVAL-005",
+      "tc_ids": [
+        "TC-AI01EVAL-EVAL-005-19"
+      ],
+      "detail": "Step 1 chọn well khác rồi quay lại well 01 và kỳ vọng card 2 '(đọc từ file)'. Theo §AI01EVAL.14.8 (untagged), dữ liệu session thắng: file chỉ được đọc khi dish + well + module chưa có dữ liệu trong session. Well 01 đã mở trong phiên nên giá trị hiển thị đến từ session, không phải từ file. Case không phân biệt được hai trường hợp và expected ghi sai cơ chế.",
+      "suggestion": "Khởi động lại app (hoặc đóng dish) trước khi mở well 01 để buộc đọc từ file, rồi kiểm card 2 = 3 và viền cam. Bỏ cụm '(đọc từ file)' nếu không tách được nguồn.",
+      "source_refs": [
+        "§AI01EVAL.14-p1",
+        "§AI01EVAL.3.8-p6"
+      ]
+    }
+  ]
+}

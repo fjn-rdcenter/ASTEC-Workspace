@@ -1,0 +1,385 @@
+{
+  "req_id": "REQ-AI01VE-AI01-005",
+  "test_cases": [
+    {
+      "id": "TC-AI01VE-AI01-005-01",
+      "title": "Key Point: đặt nhiều key point, ứng dụng dựng đường bao tạo region",
+      "req_ids": ["REQ-AI01VE-AI01-005"],
+      "covers": ["BR-AI01VE-AI01-005-1"],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Luồng chính (happy path)",
+      "preconditions": [
+        "Đã chọn component Key Point và nhãn PN (AI-01).",
+        "Ảnh đang hiển thị frame 10:00, slice 30."
+      ],
+      "test_data": [
+        "Key point K1 (100,100), K2 (300,100), K3 (300,300), K4 (100,300) theo tọa độ ảnh (px).",
+        "Frame 10:00, slice 30, chưa có region nào ở frame + slice này."
+      ],
+      "steps": [
+        {
+          "action": "Chọn component Key Point và nhãn PN.",
+          "expected": "Key Point và PN ở trạng thái đã chọn."
+        },
+        {
+          "action": "Click lần lượt 4 điểm K1, K2, K3, K4 trên ảnh.",
+          "expected": "Mỗi lần click đặt một key point tại vị trí đã click."
+        },
+        {
+          "action": "Kết thúc hình Key Point bằng thao tác [CẦN XÁC NHẬN - Q-AI01VE-002: thao tác kết thúc hình Key Point chưa được nêu].",
+          "expected": "[CẦN XÁC NHẬN] Ứng dụng dựng đường bao từ 4 key point và tạo đúng một region PN; thuật toán dựng đường bao (thứ tự nối, lồi/lõm) chưa có trong spec."
+        }
+      ],
+      "expected_result": "Sau khi kết thúc hình, ứng dụng tự dựng đường bao từ 4 key point và tạo đúng một region PN trên frame 10:00 slice 30. [CẦN XÁC NHẬN] Thao tác kết thúc hình Key Point và hình dạng đường bao chính xác (Q-AI01VE-002).",
+      "source_refs": ["§AI01VE.5.1-p2", "§AI01VE.5.2-p1"]
+    },
+    {
+      "id": "TC-AI01VE-AI01-005-02",
+      "title": "Region vẽ bằng Key Point lưu là polygon outer, inner = null",
+      "req_ids": ["REQ-AI01VE-AI01-005"],
+      "covers": [
+        "BR-AI01VE-AI01-005-2",
+        "BR-AI01VE-AI01-005-3",
+        "AC-AI01VE-AI01-005-1"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Kiểm tra kết quả lưu (state check)",
+      "preconditions": [
+        "Đã chọn Key Point và nhãn PN (AI-01).",
+        "Đã vẽ xong một region bằng Key Point theo TC-AI01VE-AI01-005-01."
+      ],
+      "test_data": [
+        "Region PN vẽ từ 4 key point K1 (100,100), K2 (300,100), K3 (300,300), K4 (100,300) px ảnh, frame 10:00, slice 30."
+      ],
+      "steps": [
+        {
+          "action": "Mở dữ liệu region vừa vẽ (bản ghi lưu của region).",
+          "expected": "Trường outer là một Polygon (đường bao ngoài)."
+        },
+        {
+          "action": "Kiểm tra trường inner của region.",
+          "expected": "inner = null."
+        },
+        {
+          "action": "Kiểm tra label, module và source của region.",
+          "expected": "label = PN, module = AI01, source = Manual."
+        }
+      ],
+      "expected_result": "Region có outer là Polygon, inner = null; kết quả lưu của Key Point là Polygon, không phải loại hình khác.",
+      "source_refs": ["§AI01VE.5.2-p1", "§AI01VE.5.1-p2"]
+    },
+    {
+      "id": "TC-AI01VE-AI01-005-03",
+      "title": "Dữ liệu lưu và bảng không có cột/trường thể hiện công cụ Polygon hay Key Point",
+      "req_ids": ["REQ-AI01VE-AI01-005"],
+      "covers": [
+        "BR-AI01VE-AI01-005-4",
+        "AC-AI01VE-AI01-005-2"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Kiểm tra cấu trúc dữ liệu (state check)",
+      "preconditions": [
+        "Đã vẽ xong một region PN bằng Key Point và một region PN bằng Polygon trên cùng frame 10:00 slice 30."
+      ],
+      "test_data": [
+        "Region A vẽ bằng Key Point, region B vẽ bằng Polygon, cùng frame 10:00, slice 30."
+      ],
+      "steps": [
+        {
+          "action": "Mở bản ghi dữ liệu đã lưu của region A và region B.",
+          "expected": "Không có trường nào lưu tên công cụ vẽ (Polygon / Key Point)."
+        },
+        {
+          "action": "Nhìn bảng Feedback table của frame 10:00 slice 30.",
+          "expected": "Bảng không có cột nào thể hiện công cụ Polygon hay Key Point; hai hàng A và B có cùng các cột."
+        }
+      ],
+      "expected_result": "Trong dữ liệu lưu và bảng không có cột/trường nào thể hiện công cụ Polygon hoặc Key Point; region A và B có cùng cấu trúc dữ liệu.",
+      "source_refs": ["§AI01VE.5.2-p1"]
+    },
+    {
+      "id": "TC-AI01VE-AI01-005-04",
+      "title": "Công cụ đã dùng để vẽ không hiển thị trên ảnh",
+      "req_ids": ["REQ-AI01VE-AI01-005"],
+      "covers": ["BR-AI01VE-AI01-005-4"],
+      "type": "happy",
+      "priority": "medium",
+      "technique": "Kiểm tra hiển thị (state check)",
+      "preconditions": [
+        "Đã vẽ xong một region PN bằng Key Point trên frame 10:00 slice 30."
+      ],
+      "test_data": [
+        "Region vẽ từ 4 key point K1 (100,100), K2 (300,100), K3 (300,300), K4 (100,300) px ảnh."
+      ],
+      "steps": [
+        {
+          "action": "Nhìn region trên ảnh, bao gồm badge và các nhãn đi kèm.",
+          "expected": "Region chỉ hiển thị màu nhãn PN và badge số; không có chữ 'Key Point' hay 'Polygon' trên ảnh."
+        },
+        {
+          "action": "Chọn region bằng click vào region trên ảnh.",
+          "expected": "Region được chọn; không có thông tin nào trên ảnh hay bảng ghi tên công cụ đã dùng để vẽ."
+        }
+      ],
+      "expected_result": "Trên ảnh không có nhãn, badge hay thông tin nào ghi tên công cụ đã dùng để vẽ (Polygon / Key Point) cả khi region đang chọn.",
+      "source_refs": ["§AI01VE.5.2-p1"]
+    },
+    {
+      "id": "TC-AI01VE-AI01-005-05",
+      "title": "Backspace khi đang vẽ Key Point xóa đỉnh cuối cùng (4 đỉnh còn 3)",
+      "req_ids": ["REQ-AI01VE-AI01-005"],
+      "covers": [
+        "BR-AI01VE-AI01-005-5",
+        "AC-AI01VE-AI01-005-3"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Luồng chính (happy path)",
+      "preconditions": [
+        "Đã chọn Key Point và nhãn PN (AI-01).",
+        "Đang vẽ hình Key Point dở, chưa có region nào được tạo."
+      ],
+      "test_data": [
+        "4 đỉnh đặt theo thứ tự P1 (100,100), P2 (300,100), P3 (300,300), P4 (100,300) px ảnh."
+      ],
+      "steps": [
+        {
+          "action": "Click lần lượt 4 điểm P1, P2, P3, P4 trên ảnh.",
+          "expected": "Có 4 đỉnh đã đặt trên ảnh, hình vẫn đang vẽ."
+        },
+        {
+          "action": "Nhấn Backspace 1 lần.",
+          "expected": "Đỉnh P4 (đỉnh vừa đặt cuối cùng) bị xóa; còn 3 đỉnh P1, P2, P3; hình vẫn đang vẽ."
+        },
+        {
+          "action": "Kiểm tra bảng Feedback table.",
+          "expected": "Không có hàng mới được thêm vào bảng."
+        }
+      ],
+      "expected_result": "Backspace xóa đỉnh P4 (đỉnh cuối cùng vừa đặt); còn P1, P2, P3; chưa tạo region và không thêm hàng vào bảng.",
+      "source_refs": ["§AI01VE.5.2-p1"]
+    },
+    {
+      "id": "TC-AI01VE-AI01-005-06",
+      "title": "Backspace khi còn 2 đỉnh xóa đỉnh cuối, còn lại 1 đỉnh",
+      "req_ids": ["REQ-AI01VE-AI01-005"],
+      "covers": [
+        "BR-AI01VE-AI01-005-5",
+        "AC-AI01VE-AI01-005-3"
+      ],
+      "type": "boundary",
+      "priority": "high",
+      "technique": "BVA: số đỉnh 2 (biên trên của vùng 1 đỉnh, min+1 với mốc min = 1)",
+      "preconditions": [
+        "Đã chọn Key Point và nhãn PN (AI-01).",
+        "Đang vẽ hình Key Point, đã đặt đúng 2 đỉnh."
+      ],
+      "test_data": [
+        "2 đỉnh đặt theo thứ tự P1 (100,100), P2 (300,100) px ảnh."
+      ],
+      "steps": [
+        {
+          "action": "Click lần lượt 2 điểm P1, P2 trên ảnh.",
+          "expected": "Có 2 đỉnh P1, P2 trên ảnh."
+        },
+        {
+          "action": "Nhấn Backspace 1 lần.",
+          "expected": "Đỉnh P2 bị xóa; còn đúng 1 đỉnh P1."
+        }
+      ],
+      "expected_result": "Sau Backspace, còn đúng 1 đỉnh là P1 (đỉnh đặt đầu tiên); chưa tạo region.",
+      "source_refs": ["§AI01VE.5.2-p1"]
+    },
+    {
+      "id": "TC-AI01VE-AI01-005-07",
+      "title": "Backspace khi chỉ còn 1 đỉnh (biên dưới)",
+      "req_ids": ["REQ-AI01VE-AI01-005"],
+      "covers": ["BR-AI01VE-AI01-005-5"],
+      "type": "boundary",
+      "priority": "medium",
+      "technique": "BVA: số đỉnh 1 → 0 (min-1 của số đỉnh còn lại)",
+      "preconditions": [
+        "Đã chọn Key Point và nhãn PN (AI-01).",
+        "Đang vẽ hình Key Point, chỉ còn đúng 1 đỉnh P1."
+      ],
+      "test_data": [
+        "1 đỉnh P1 (100,100) px ảnh."
+      ],
+      "steps": [
+        {
+          "action": "Nhấn Backspace 1 lần.",
+          "expected": "[CẦN XÁC NHẬN] Đỉnh P1 bị xóa; spec không nêu hình dở có bị hủy hay vẫn ở trạng thái đang vẽ với 0 đỉnh."
+        },
+        {
+          "action": "Kiểm tra bảng Feedback table.",
+          "expected": "[CẦN XÁC NHẬN] Không có hàng mới được thêm vào bảng."
+        }
+      ],
+      "expected_result": "[CẦN XÁC NHẬN] Kết quả khi Backspace xóa đỉnh cuối cùng khi chỉ còn 1 đỉnh (hình dở bị hủy hay giữ trạng thái đang vẽ) chưa được nêu trong spec (Q-AI01VE-002).",
+      "source_refs": ["§AI01VE.5.2-p1"]
+    },
+    {
+      "id": "TC-AI01VE-AI01-005-08",
+      "title": "Backspace khi chưa đặt đỉnh nào trong hình Key Point",
+      "req_ids": ["REQ-AI01VE-AI01-005"],
+      "covers": [],
+      "type": "negative",
+      "priority": "low",
+      "technique": "Error guessing: thao tác không có dữ liệu để xóa",
+      "preconditions": [
+        "Đã chọn Key Point và nhãn PN (AI-01).",
+        "Chưa đặt đỉnh nào trên ảnh."
+      ],
+      "test_data": [
+        "Không có đỉnh nào; frame 10:00, slice 30."
+      ],
+      "steps": [
+        {
+          "action": "Nhấn Backspace khi chưa click điểm nào trên ảnh.",
+          "expected": "[CẦN XÁC NHẬN] Spec không nêu thông báo hoặc hành vi khi Backspace được nhấn lúc chưa có đỉnh nào."
+        }
+      ],
+      "expected_result": "[CẦN XÁC NHẬN] Hành vi khi Backspace khi chưa có đỉnh nào (spec ghi nhận là điểm mơ hồ, Q-AI01VE-002); không tạo region và không thêm hàng vào bảng.",
+      "source_refs": ["§AI01VE.5.2-p1"]
+    },
+    {
+      "id": "TC-AI01VE-AI01-005-09",
+      "title": "Backspace khi đang vẽ Polygon (ngoài phạm vi Key Point)",
+      "req_ids": ["REQ-AI01VE-AI01-005"],
+      "covers": [],
+      "type": "negative",
+      "priority": "medium",
+      "technique": "Error guessing: thao tác ngoài phạm vi tính năng",
+      "preconditions": [
+        "Đã chọn Polygon và nhãn PN (AI-01).",
+        "Đang vẽ Polygon, đã click 3 đỉnh."
+      ],
+      "test_data": [
+        "3 đỉnh Polygon (100,100), (300,100), (300,300) px ảnh."
+      ],
+      "steps": [
+        {
+          "action": "Nhấn Backspace 1 lần khi đang vẽ Polygon.",
+          "expected": "[CẦN XÁC NHẬN] Spec không nêu Backspace khi vẽ bằng Polygon có làm gì (Q-AI01VE-002)."
+        }
+      ],
+      "expected_result": "[CẦN XÁC NHẬN] Hành vi của Backspace khi đang vẽ bằng Polygon chưa được nêu trong spec; spec chỉ quy định Backspace xóa đỉnh cuối khi vẽ Key Point.",
+      "source_refs": ["§AI01VE.5.1-p2", "§AI01VE.5.2-p1"]
+    },
+    {
+      "id": "TC-AI01VE-AI01-005-10",
+      "title": "Người dùng được vẽ region PN bằng Key Point",
+      "req_ids": ["REQ-AI01VE-AI01-005"],
+      "covers": ["BR-AI01VE-AI01-005-1"],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Phân quyền: vai trò được phép (Người dùng / annotator)",
+      "preconditions": [
+        "Đăng nhập với vai trò Người dùng (annotator) và mở AI-01 ở tab Feedback.",
+        "Chưa có region nào ở frame 10:00 slice 30."
+      ],
+      "test_data": [
+        "Key point K1 (100,100), K2 (300,100), K3 (300,300), K4 (100,300) px ảnh; nhãn PN."
+      ],
+      "steps": [
+        {
+          "action": "Chọn component Key Point và nhãn PN, rồi đặt 4 key point trên ảnh.",
+          "expected": "Các key point được đặt; Key Point và PN giữ trạng thái đã chọn."
+        },
+        {
+          "action": "Kết thúc hình Key Point bằng thao tác [CẦN XÁC NHẬN - Q-AI01VE-002].",
+          "expected": "[CẦN XÁC NHẬN] Region PN được tạo trên ảnh và thêm một hàng vào bảng."
+        }
+      ],
+      "expected_result": "Người dùng (annotator) vẽ được region PN bằng công cụ Key Point; [CẦN XÁC NHẬN] thao tác kết thúc hình để tạo region (Q-AI01VE-002).",
+      "source_refs": ["§AI01VE.5.1-p2", "§AI01VE.5.2-p1"]
+    },
+    {
+      "id": "TC-AI01VE-AI01-005-11",
+      "title": "Region do AI sinh (Auto) có dữ liệu polygon, không có trường công cụ",
+      "req_ids": ["REQ-AI01VE-AI01-005"],
+      "covers": ["BR-AI01VE-AI01-005-3"],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Phân quyền: vai trò AI (nguồn Auto) được phép sinh region",
+      "preconditions": [
+        "Dish TL3 DISH5, well 01 đã thực hiện 'Sync AI Data' và có region PN do AI sinh (Source = Auto)."
+      ],
+      "test_data": [
+        "Well 01, dish DISH5, module AI-01, nhãn PN, region Auto ở một frame bất kỳ."
+      ],
+      "steps": [
+        {
+          "action": "Mở dữ liệu đã lưu của region PN có Source = Auto.",
+          "expected": "Trường outer là Polygon; inner = null; không có trường nào lưu công cụ vẽ."
+        },
+        {
+          "action": "Nhìn bảng Feedback table tại frame của region Auto.",
+          "expected": "Hàng region Auto có Source = Auto và không có cột/ô nào thể hiện công cụ Polygon hay Key Point."
+        }
+      ],
+      "expected_result": "Region do AI sinh (Source = Auto) có dữ liệu là polygon (outer), inner = null, không có trường công cụ vẽ.",
+      "source_refs": ["§AI01VE.5.2-p1", "§AI01VE.5.1-p2"]
+    },
+    {
+      "id": "TC-AI01VE-AI01-005-12",
+      "title": "Mất kết nối hoặc lỗi lưu ngay sau khi hoàn tất region Key Point",
+      "req_ids": ["REQ-AI01VE-AI01-005"],
+      "covers": ["BR-AI01VE-AI01-005-2"],
+      "type": "exception",
+      "priority": "high",
+      "technique": "Error guessing: lỗi tích hợp / mất mạng khi lưu",
+      "preconditions": [
+        "Đã chọn Key Point và nhãn PN (AI-01).",
+        "Đã đặt đủ 4 key point để kết thúc hình."
+      ],
+      "test_data": [
+        "Key point K1 (100,100), K2 (300,100), K3 (300,300), K4 (100,300) px ảnh; mô phỏng mất kết nối đúng lúc lưu."
+      ],
+      "steps": [
+        {
+          "action": "Mô phỏng mất kết nối (hoặc lỗi ghi file) ngay khi kết thúc hình Key Point.",
+          "expected": "[CẦN XÁC NHẬN] Spec không nêu hành vi khi lưu region Key Point gặp lỗi."
+        },
+        {
+          "action": "Khôi phục kết nối, mở lại well và kiểm tra region.",
+          "expected": "[CẦN XÁC NHẬN] Spec không nêu region có được lưu lại dưới dạng polygon sau khi khôi phục hay không."
+        }
+      ],
+      "expected_result": "[CẦN XÁC NHẬN] Khi mất kết nối hoặc lỗi lưu ngay sau khi hoàn tất hình Key Point, thông báo và trạng thái region (không lưu / giữ trong bộ nhớ / lưu lại) chưa được nêu trong spec.",
+      "source_refs": ["§AI01VE.5.2-p1"]
+    },
+    {
+      "id": "TC-AI01VE-AI01-005-13",
+      "title": "Đổi công cụ khi đang có đỉnh Key Point dở rồi nhấn Backspace",
+      "req_ids": ["REQ-AI01VE-AI01-005"],
+      "covers": [],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "State transition: trạng thái không hợp lệ (đổi công cụ giữa chừng)",
+      "preconditions": [
+        "Đã chọn Key Point và nhãn PN (AI-01).",
+        "Đang vẽ Key Point dở với 3 đỉnh P1, P2, P3."
+      ],
+      "test_data": [
+        "3 đỉnh P1 (100,100), P2 (300,100), P3 (300,300) px ảnh."
+      ],
+      "steps": [
+        {
+          "action": "Chọn component Polygon (đổi từ Key Point sang Polygon) khi hình Key Point còn dở.",
+          "expected": "[CẦN XÁC NHẬN] Spec không nêu hình Key Point dở có bị hủy khi đổi công cụ hay không."
+        },
+        {
+          "action": "Nhấn Backspace 1 lần.",
+          "expected": "[CẦN XÁC NHẬN] Spec không nêu Backspace có xóa đỉnh P3 sau khi đổi công cụ hay không; không tạo region mới."
+        }
+      ],
+      "expected_result": "[CẦN XÁC NHẬN] Hành vi của hình Key Point dở khi đổi sang Polygon và khi nhấn Backspace sau đó chưa được nêu trong spec; không được tạo region trong trạng thái không hợp lệ.",
+      "source_refs": ["§AI01VE.5.1-p2", "§AI01VE.5.2-p1"]
+    }
+  ],
+  "not_applicable": []
+}

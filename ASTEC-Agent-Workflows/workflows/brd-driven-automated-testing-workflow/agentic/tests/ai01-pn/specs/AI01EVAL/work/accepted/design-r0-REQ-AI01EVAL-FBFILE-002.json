@@ -1,0 +1,593 @@
+{
+  "req_id": "REQ-AI01EVAL-FBFILE-002",
+  "test_cases": [
+    {
+      "id": "TC-AI01EVAL-FBFILE-002-01",
+      "title": "Mỗi region Polygon và Key Point ghi đúng một entry trong annotations[]",
+      "req_ids": [
+        "REQ-AI01EVAL-FBFILE-002"
+      ],
+      "covers": [
+        "BR-AI01EVAL-FBFILE-002-1"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "EP (lớp Polygon, lớp Key Point; không có lớp Ring)",
+      "preconditions": [
+        "Dish TL3 DISH5, well 01, module AI-01 đã mở; PC đang giữ khóa well 01 (editor)",
+        "Frame 10:00, slice 31/101 chưa có region"
+      ],
+      "test_data": [
+        "Frame 10:00 (time = 0100000), slice 31/101 (slice = 30)",
+        "Region A: Polygon, nhãn PN, 4 đỉnh",
+        "Region B: Key Point, nhãn PN, 4 đỉnh"
+      ],
+      "steps": [
+        {
+          "action": "Chọn Polygon + PN, vẽ region A bằng kéo vòng tròn trên ảnh.",
+          "expected": "Region A hiện trên ảnh, bảng có 1 hàng."
+        },
+        {
+          "action": "Chọn Key Point + PN, click 4 đỉnh rồi double-click để đóng region B.",
+          "expected": "Region B hiện trên ảnh, bảng có 2 hàng."
+        },
+        {
+          "action": "Đợi khoảng 1 giây (autosave), mở file feedback/01-ai01-fb.json.",
+          "expected": "Mảng annotations có đúng 2 entry: một entry cho A và một entry cho B; không có entry thừa."
+        },
+        {
+          "action": "Kiểm tra type và polygonlabels của từng entry.",
+          "expected": "Cả hai entry có type = polygonlabels và polygonlabels là mảng chứa 'PN'; không entry nào biểu diễn Ring."
+        }
+      ],
+      "expected_result": "File có annotations gồm đúng 2 entry, mỗi region (Polygon A, Key Point B) một entry; không có entry Ring và không có entry thừa.",
+      "source_refs": [
+        "§AI01EVAL.14.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-002-02",
+      "title": "Sắp xếp annotations[] theo frame, rồi slice, rồi thứ tự tạo",
+      "req_ids": [
+        "REQ-AI01EVAL-FBFILE-002"
+      ],
+      "covers": [
+        "BR-AI01EVAL-FBFILE-002-2",
+        "AC-AI01EVAL-FBFILE-002-1"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Bảng quyết định / thứ tự sắp xếp 3 khóa (frame > slice > thứ tự tạo)",
+      "preconditions": [
+        "Dish TL3 DISH5, well 01, module AI-01 đã mở; PC đang giữ khóa well 01 (editor)",
+        "Chưa có region nào trong well 01"
+      ],
+      "test_data": [
+        "Region C: frame 12:00 (time = 0120000), slice 61/101 (slice = 60), tạo đầu tiên",
+        "Region D: frame 10:00 (time = 0100000), slice 61/101 (slice = 60), tạo thứ hai",
+        "Region A: frame 10:00 (time = 0100000), slice 31/101 (slice = 30), tạo thứ ba"
+      ],
+      "steps": [
+        {
+          "action": "Ở frame 12:00, slice 61/101, vẽ region C (Polygon, PN).",
+          "expected": "Region C hiện trên ảnh, bảng có 1 hàng."
+        },
+        {
+          "action": "Chuyển về frame 10:00, slice 61/101, vẽ region D (Polygon, PN).",
+          "expected": "Region D hiện trên ảnh ở frame 10:00, slice 61/101."
+        },
+        {
+          "action": "Vẫn ở frame 10:00, chuyển slice 31/101, vẽ region A (Polygon, PN).",
+          "expected": "Region A hiện trên ảnh ở frame 10:00, slice 31/101."
+        },
+        {
+          "action": "Đợi autosave, mở file feedback/01-ai01-fb.json.",
+          "expected": "annotations có 3 entry theo đúng thứ tự: A (time 0100000, slice 30), D (time 0100000, slice 60), C (time 0120000, slice 60)."
+        }
+      ],
+      "expected_result": "Thứ tự trong annotations: A (10:00, slice 30) rồi D (10:00, slice 60) rồi C (12:00, slice 60). Frame được xếp trước slice; C tạo đầu tiên nhưng không đứng đầu file vì frame 12:00 đứng sau frame 10:00.",
+      "source_refs": [
+        "§AI01EVAL.14.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-002-03",
+      "title": "Hai region cùng frame và slice: entry xếp theo thứ tự tạo",
+      "req_ids": [
+        "REQ-AI01EVAL-FBFILE-002"
+      ],
+      "covers": [
+        "BR-AI01EVAL-FBFILE-002-2"
+      ],
+      "type": "boundary",
+      "priority": "medium",
+      "technique": "BVA (khóa sắp xếp thứ ba: thứ tự tạo, khi hai khóa đầu bằng nhau)",
+      "preconditions": [
+        "Dish TL3 DISH5, well 01, module AI-01 đã mở; PC đang giữ khóa well 01 (editor)",
+        "Frame 10:00, slice 31/101 chưa có region"
+      ],
+      "test_data": [
+        "Frame 10:00 (time = 0100000), slice 31/101 (slice = 30)",
+        "Region X: Polygon, nhãn PN, tạo trước",
+        "Region Y: Polygon, nhãn PN, tạo sau, cùng frame và slice với X"
+      ],
+      "steps": [
+        {
+          "action": "Vẽ region X ở frame 10:00, slice 31/101.",
+          "expected": "Region X là region 1 trên bảng."
+        },
+        {
+          "action": "Vẽ region Y ở cùng frame 10:00, cùng slice 31/101.",
+          "expected": "Region Y là region 2 trên bảng."
+        },
+        {
+          "action": "Đợi autosave, mở file feedback/01-ai01-fb.json.",
+          "expected": "annotations có 2 entry cùng time 0100000 và slice 30; entry của X đứng trước entry của Y."
+        }
+      ],
+      "expected_result": "Entry X đứng trước entry Y trong annotations (cùng time và slice 30), tức là xếp theo thứ tự tạo.",
+      "source_refs": [
+        "§AI01EVAL.14.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-002-04",
+      "title": "Ghi region của mọi slice; region ở slice khác slice hiện tại vẫn có trong file",
+      "req_ids": [
+        "REQ-AI01EVAL-FBFILE-002"
+      ],
+      "covers": [
+        "BR-AI01EVAL-FBFILE-002-3",
+        "AC-AI01EVAL-FBFILE-002-5"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "EP (region ở slice hiện tại / region ở slice khác)",
+      "preconditions": [
+        "Dish TL3 DISH5, well 01, module AI-01 đã mở; PC đang giữ khóa well 01 (editor)",
+        "Frame 10:00 chưa có region"
+      ],
+      "test_data": [
+        "Region E: frame 10:00, slice 31/101 (slice = 30), Polygon, nhãn PN",
+        "Region F: frame 10:00, slice 61/101 (slice = 60), Polygon, nhãn PN"
+      ],
+      "steps": [
+        {
+          "action": "Khi slice hiện tại là 31/101, vẽ region E.",
+          "expected": "Region E hiện trên ảnh và có trong bảng."
+        },
+        {
+          "action": "Chuyển slice sang 61/101, vẽ region F.",
+          "expected": "Region F được tạo ở slice 61/101 và có trong bảng."
+        },
+        {
+          "action": "Đợi autosave, mở file feedback/01-ai01-fb.json.",
+          "expected": "annotations có 2 entry: E với slice = 30 và F với slice = 60; E vẫn có trong file dù không còn là slice hiện tại."
+        }
+      ],
+      "expected_result": "File có entry cho cả E (slice 30) và F (slice 60); mỗi entry có key slice, region ở slice khác slice hiện tại không bị bỏ.",
+      "source_refs": [
+        "§AI01EVAL.14.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-002-05",
+      "title": "Region đang ẩn (Hide) vẫn được ghi vào annotations[]",
+      "req_ids": [
+        "REQ-AI01EVAL-FBFILE-002"
+      ],
+      "covers": [
+        "BR-AI01EVAL-FBFILE-002-4",
+        "AC-AI01EVAL-FBFILE-002-2"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "State transition (hiển thị → ẩn)",
+      "preconditions": [
+        "Dish TL3 DISH5, well 01, module AI-01 đã mở; PC đang giữ khóa well 01 (editor)",
+        "Frame 10:00, slice 31/101 có region A (Polygon, PN), đang hiển thị"
+      ],
+      "test_data": [
+        "Region A: frame 10:00, slice 31/101 (slice = 30), Polygon, nhãn PN"
+      ],
+      "steps": [
+        {
+          "action": "Bấm icon mắt của region A (Hide).",
+          "expected": "A không còn hiện trên ảnh; hàng A còn trong bảng với icon mắt mờ."
+        },
+        {
+          "action": "Đợi autosave, mở file feedback/01-ai01-fb.json.",
+          "expected": "annotations vẫn có entry cho A với slice = 30."
+        }
+      ],
+      "expected_result": "Region A đã ẩn vẫn có entry trong annotations; file không loại region ẩn.",
+      "source_refs": [
+        "§AI01EVAL.14.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-002-06",
+      "title": "Region đã xóa không được ghi vào annotations[]",
+      "req_ids": [
+        "REQ-AI01EVAL-FBFILE-002"
+      ],
+      "covers": [
+        "BR-AI01EVAL-FBFILE-002-4",
+        "AC-AI01EVAL-FBFILE-002-3"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "State transition (tồn tại → đã xóa)",
+      "preconditions": [
+        "Dish TL3 DISH5, well 01, module AI-01 đã mở; PC đang giữ khóa well 01 (editor)",
+        "Frame 10:00, slice 31/101 có region A và region B (cả hai Polygon, nhãn PN); file đã ghi cả hai"
+      ],
+      "test_data": [
+        "Region A: frame 10:00, slice 31/101 (slice = 30), Polygon, nhãn PN",
+        "Region B: frame 10:00, slice 31/101 (slice = 30), Polygon, nhãn PN"
+      ],
+      "steps": [
+        {
+          "action": "Click hàng B trong bảng, nhấn Delete.",
+          "expected": "B mất khỏi ảnh và bảng; toast 'Region removed' kèm Undo."
+        },
+        {
+          "action": "Đợi autosave, mở file feedback/01-ai01-fb.json.",
+          "expected": "annotations chỉ còn entry của A; không có entry nào tương ứng với B."
+        }
+      ],
+      "expected_result": "annotations chỉ còn 1 entry (A); region B đã xóa không có trong file.",
+      "source_refs": [
+        "§AI01EVAL.14.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-002-07",
+      "title": "Xóa hết region ở mọi frame: annotations là mảng rỗng",
+      "req_ids": [
+        "REQ-AI01EVAL-FBFILE-002"
+      ],
+      "covers": [
+        "BR-AI01EVAL-FBFILE-002-5",
+        "AC-AI01EVAL-FBFILE-002-4"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "State transition (nhiều region → 0 region, trải qua nhiều frame)",
+      "preconditions": [
+        "Dish TL3 DISH5, well 01, module AI-01 đã mở; PC đang giữ khóa well 01 (editor)",
+        "Frame 10:00 có region A; frame 12:00 có region C; file đã ghi cả hai"
+      ],
+      "test_data": [
+        "Region A: frame 10:00 (time = 0100000), slice 31/101 (slice = 30), Polygon, nhãn PN",
+        "Region C: frame 12:00 (time = 0120000), slice 61/101 (slice = 60), Polygon, nhãn PN"
+      ],
+      "steps": [
+        {
+          "action": "Ở frame 10:00, click hàng A trong bảng, nhấn Delete.",
+          "expected": "A mất khỏi ảnh và bảng; toast 'Region removed' kèm Undo."
+        },
+        {
+          "action": "Chuyển sang frame 12:00, click hàng C trong bảng, nhấn Delete.",
+          "expected": "C mất khỏi ảnh và bảng; frame 12:00 không còn region."
+        },
+        {
+          "action": "Đợi autosave, mở file feedback/01-ai01-fb.json.",
+          "expected": "Trường annotations là mảng rỗng []; không có entry nào ở frame 10:00 hoặc 12:00."
+        }
+      ],
+      "expected_result": "annotations: [] (mảng rỗng), không có đối tượng nào ở bất kỳ frame nào.",
+      "source_refs": [
+        "§AI01EVAL.14.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-002-08",
+      "title": "Xóa region cuối cùng còn lại (1 về 0) ghi annotations: []",
+      "req_ids": [
+        "REQ-AI01EVAL-FBFILE-002"
+      ],
+      "covers": [
+        "BR-AI01EVAL-FBFILE-002-5",
+        "AC-AI01EVAL-FBFILE-002-4"
+      ],
+      "type": "boundary",
+      "priority": "high",
+      "technique": "BVA (số region: 1 → 0, min và min-1)",
+      "preconditions": [
+        "Dish TL3 DISH5, well 01, module AI-01 đã mở; PC đang giữ khóa well 01 (editor)",
+        "Well 01 chỉ có đúng 1 region A (frame 10:00, slice 31/101); file đã ghi entry của A"
+      ],
+      "test_data": [
+        "Region A: frame 10:00 (time = 0100000), slice 31/101 (slice = 30), Polygon, nhãn PN"
+      ],
+      "steps": [
+        {
+          "action": "Đợi autosave, mở file feedback/01-ai01-fb.json.",
+          "expected": "annotations có đúng 1 entry (A)."
+        },
+        {
+          "action": "Click hàng A trong bảng, nhấn Delete; đợi autosave, mở lại file.",
+          "expected": "annotations là mảng rỗng []."
+        }
+      ],
+      "expected_result": "Khi region cuối cùng bị xóa, file ghi annotations: [] thay vì giữ entry cũ hoặc bỏ trường annotations.",
+      "source_refs": [
+        "§AI01EVAL.14.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-002-09",
+      "title": "Region thiếu slice: lỗi, không ghi file",
+      "req_ids": [
+        "REQ-AI01EVAL-FBFILE-002",
+        "REQ-AI01EVAL-FBFILE-003"
+      ],
+      "covers": [
+        "BR-AI01EVAL-FBFILE-002-3",
+        "BR-AI01EVAL-FBFILE-003-2"
+      ],
+      "type": "negative",
+      "priority": "high",
+      "technique": "Error guessing (thiếu dữ liệu bắt buộc: slice)",
+      "preconditions": [
+        "File 01-ai01-fb.json đã ghi trước đó, chứa 1 region A (frame 10:00, slice 31/101)",
+        "[CẦN XÁC NHẬN] Cách tạo region N thiếu slice: giao diện luôn lấy slice từ slider; cần xác nhận cách kiểm (dữ liệu session hoặc tiêm lỗi)"
+      ],
+      "test_data": [
+        "Region N: Polygon, nhãn PN, frame 10:00, không có giá trị slice",
+        "File trước đó: annotations chứa 1 entry (A)"
+      ],
+      "steps": [
+        {
+          "action": "Thực hiện thao tác làm region N được ghi vào file.",
+          "expected": "Hệ thống báo lỗi, không ghi file."
+        },
+        {
+          "action": "Mở file feedback/01-ai01-fb.json.",
+          "expected": "File vẫn là bản trước đó: chỉ có entry của A, không có entry cho N."
+        },
+        {
+          "action": "Đọc thông báo lỗi hiện trên màn hình.",
+          "expected": "[CẦN XÁC NHẬN] Nội dung thông báo lỗi cụ thể cho region thiếu slice (spec chỉ nêu 'lỗi', lý do cụ thể chưa có)."
+        }
+      ],
+      "expected_result": "Không ghi file: file cũ (chỉ có A) giữ nguyên, không có entry cho N; hiện thông báo lỗi [CẦN XÁC NHẬN] nội dung cụ thể.",
+      "source_refs": [
+        "§AI01EVAL.14.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-002-10",
+      "title": "Thứ tự entry sau Undo khi cùng frame và slice",
+      "req_ids": [
+        "REQ-AI01EVAL-FBFILE-002"
+      ],
+      "covers": [
+        "BR-AI01EVAL-FBFILE-002-2"
+      ],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "Error guessing (Undo làm thay đổi thứ tự tạo)",
+      "preconditions": [
+        "Dish TL3 DISH5, well 01, module AI-01 đã mở; PC đang giữ khóa well 01 (editor)",
+        "Frame 10:00, slice 31/101 chưa có region"
+      ],
+      "test_data": [
+        "Region X (Polygon, PN) tạo trước, Region Y (Polygon, PN) tạo sau; cùng frame 10:00, slice 31/101"
+      ],
+      "steps": [
+        {
+          "action": "Vẽ X, rồi vẽ Y; đợi autosave, mở file.",
+          "expected": "annotations có X trước Y."
+        },
+        {
+          "action": "Click hàng X, nhấn Delete; đợi autosave.",
+          "expected": "File chỉ còn entry của Y."
+        },
+        {
+          "action": "Nhấn Ctrl+Z để khôi phục X; đợi autosave, mở lại file.",
+          "expected": "[CẦN XÁC NHẬN] Vị trí của X và Y trong annotations sau Undo: spec chưa nêu thứ tự 'thứ tự tạo' khi có undo/redo."
+        }
+      ],
+      "expected_result": "[CẦN XÁC NHẬN] Thứ tự X, Y trong annotations sau Undo; spec không nêu X giữ vị trí tạo ban đầu (đứng trước Y) hay được xếp sau Y.",
+      "source_refs": [
+        "§AI01EVAL.14.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-002-11",
+      "title": "Lỗi ghi khi xóa hết region: file cũ không bị thay bằng annotations: []",
+      "req_ids": [
+        "REQ-AI01EVAL-FBFILE-002"
+      ],
+      "covers": [
+        "BR-AI01EVAL-FBFILE-002-5"
+      ],
+      "type": "exception",
+      "priority": "high",
+      "technique": "Error guessing (lỗi ghi: mất kết nối share khi autosave)",
+      "preconditions": [
+        "File 01-ai01-fb.json đã ghi trước đó, chứa 1 entry (region A)",
+        "[CẦN XÁC NHẬN] Cách giả lập mất kết nối share hoặc thư mục không ghi được trong môi trường test"
+      ],
+      "test_data": [
+        "Region A: frame 10:00 (time = 0100000), slice 31/101 (slice = 30), Polygon, nhãn PN"
+      ],
+      "steps": [
+        {
+          "action": "Click hàng A, nhấn Delete (đây là region cuối cùng); đợi autosave.",
+          "expected": "A mất khỏi ảnh; việc ghi file thất bại."
+        },
+        {
+          "action": "Đọc thông báo hiện trên màn hình.",
+          "expected": "[CẦN XÁC NHẬN] Thông báo dạng 'Not saved – AI-01: <system error>'; nội dung system error chưa nêu trong spec."
+        },
+        {
+          "action": "Khôi phục kết nối (hoặc quyền ghi), mở file feedback/01-ai01-fb.json.",
+          "expected": "File trên đĩa vẫn chứa entry của A, không bị thay bằng annotations: []."
+        }
+      ],
+      "expected_result": "Thông báo lỗi ghi hiện; dữ liệu giữ trạng thái đã đổi nhưng chưa ghi; file trên đĩa vẫn có entry A, không bị ghi thành annotations: [].",
+      "source_refs": [
+        "§AI01EVAL.14.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-002-12",
+      "title": "Mất khóa well trước khi ghi: thay đổi xóa hết region không được ghi",
+      "req_ids": [
+        "REQ-AI01EVAL-FBFILE-002"
+      ],
+      "covers": [
+        "BR-AI01EVAL-FBFILE-002-5"
+      ],
+      "type": "exception",
+      "priority": "high",
+      "technique": "Error guessing (dữ liệu đồng thời: hai PC cùng well)",
+      "preconditions": [
+        "PC-LAB2 đang giữ khóa well 01 (editor); file 01-ai01-fb.json có entry của region A",
+        "PC-LAB3 cùng dish folder, chưa giữ khóa well 01"
+      ],
+      "test_data": [
+        "Region A: frame 10:00 (time = 0100000), slice 31/101 (slice = 30), Polygon, nhãn PN",
+        "PC-LAB3: người dùng bấm Take over well 01 và xác nhận Yes"
+      ],
+      "steps": [
+        {
+          "action": "Trên PC-LAB2, click hàng A, nhấn Delete (xóa hết region).",
+          "expected": "A mất khỏi ảnh trên PC-LAB2; chưa ghi file."
+        },
+        {
+          "action": "Trên PC-LAB3, Take over well 01 và xác nhận Yes.",
+          "expected": "PC-LAB3 giữ khóa well 01."
+        },
+        {
+          "action": "Trên PC-LAB2, chờ autosave hoặc thao tác để ghi.",
+          "expected": "PC-LAB2 hiện thông báo 'Well 01 was taken over by PC-LAB3 (user astec) – your last changes were not saved' (mẫu §14.11, số well 01); PC-LAB2 chuyển sang view only."
+        },
+        {
+          "action": "Mở file feedback/01-ai01-fb.json.",
+          "expected": "File không bị ghi annotations: []; vẫn chứa entry của A (nội dung trước khi mất khóa)."
+        }
+      ],
+      "expected_result": "PC-LAB2 không ghi annotations: [] khi đã mất khóa; hiện thông báo mất khóa theo §14.11; file giữ entry của A.",
+      "source_refs": [
+        "§AI01EVAL.14.4-p1",
+        "§AI01EVAL.14.11-p2",
+        "§AI01EVAL.14.11-p3"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-002-13",
+      "title": "Annotator PC giữ khóa xóa region: được phép, region biến khỏi file",
+      "req_ids": [
+        "REQ-AI01EVAL-FBFILE-002"
+      ],
+      "covers": [
+        "BR-AI01EVAL-FBFILE-002-4",
+        "AC-AI01EVAL-FBFILE-002-3"
+      ],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Phân quyền (vai trò được phép: Annotator PC giữ khóa, editor)",
+      "preconditions": [
+        "PC editor giữ khóa well 01 (vai trò 'Annotator – PC giữ khóa well (editor)')",
+        "Frame 10:00, slice 31/101 có region A và file đã ghi entry của A"
+      ],
+      "test_data": [
+        "Region A: frame 10:00, slice 31/101 (slice = 30), Polygon, nhãn PN"
+      ],
+      "steps": [
+        {
+          "action": "Click hàng A, nhấn Delete.",
+          "expected": "A bị xóa khỏi ảnh và bảng; toast 'Region removed' kèm Undo."
+        },
+        {
+          "action": "Đợi autosave, mở file feedback/01-ai01-fb.json.",
+          "expected": "annotations không còn entry của A."
+        }
+      ],
+      "expected_result": "Editor xóa được region; file không còn entry của region đã xóa.",
+      "source_refs": [
+        "§AI01EVAL.14.4-p1",
+        "§AI01EVAL.14.11-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-002-14",
+      "title": "PC chỉ xem: Delete region bị chặn, file không đổi",
+      "req_ids": [
+        "REQ-AI01EVAL-FBFILE-002"
+      ],
+      "covers": [
+        "BR-AI01EVAL-FBFILE-002-4",
+        "AC-AI01EVAL-FBFILE-002-3"
+      ],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Phân quyền (vai trò bị cấm: Annotator PC chỉ xem, view only)",
+      "preconditions": [
+        "Well 01 đang được PC-LAB2 giữ khóa (held); PC này ở chế độ view only",
+        "File 01-ai01-fb.json có entry của region A"
+      ],
+      "test_data": [
+        "Region A: frame 10:00, slice 31/101 (slice = 30), Polygon, nhãn PN",
+        "Thông báo từ chối theo §14.11: 'Well 01 is being edited on PC-LAB2 (user astec) since 10:15 – view only'"
+      ],
+      "steps": [
+        {
+          "action": "Click hàng A trong bảng, nhấn Delete.",
+          "expected": "Thao tác bị từ chối với thông báo view only theo §14.11 (nêu PC-LAB2 đang giữ khóa); A vẫn hiện trên ảnh và trong bảng."
+        },
+        {
+          "action": "Đợi autosave (nếu có), mở file feedback/01-ai01-fb.json.",
+          "expected": "File vẫn chứa entry của A; không có thay đổi do thao tác bị chặn."
+        }
+      ],
+      "expected_result": "Delete bị chặn với thông báo view only; region A còn trên ảnh và còn entry trong annotations.",
+      "source_refs": [
+        "§AI01EVAL.14.11-p2",
+        "§AI01EVAL.14.11-p3",
+        "§AI01EVAL.14.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-002-15",
+      "title": "PC chỉ xem: Hide region bị chặn, entry trong file không đổi",
+      "req_ids": [
+        "REQ-AI01EVAL-FBFILE-002"
+      ],
+      "covers": [
+        "BR-AI01EVAL-FBFILE-002-4"
+      ],
+      "type": "authorization",
+      "priority": "medium",
+      "technique": "Phân quyền (vai trò bị cấm: Annotator PC chỉ xem, thao tác Hide)",
+      "preconditions": [
+        "Well 01 đang được PC-LAB2 giữ khóa (held); PC này ở chế độ view only",
+        "Frame 10:00, slice 31/101 có region A; file đã ghi entry của A"
+      ],
+      "test_data": [
+        "Region A: frame 10:00, slice 31/101 (slice = 30), Polygon, nhãn PN"
+      ],
+      "steps": [
+        {
+          "action": "Bấm icon mắt của hàng A (Hide).",
+          "expected": "Thao tác bị từ chối với thông báo view only theo §14.11; A vẫn hiện trên ảnh."
+        },
+        {
+          "action": "Đợi autosave (nếu có), mở file feedback/01-ai01-fb.json.",
+          "expected": "Entry của A vẫn có trong annotations, không đổi so với trước thao tác."
+        }
+      ],
+      "expected_result": "Hide bị chặn; region A không bị loại khỏi annotations và file không thay đổi.",
+      "source_refs": [
+        "§AI01EVAL.14.11-p2",
+        "§AI01EVAL.14.11-p3",
+        "§AI01EVAL.14.4-p1"
+      ]
+    }
+  ],
+  "not_applicable": []
+}

@@ -1,0 +1,318 @@
+{
+ "task_id": "design-r0-REQ-AI01VE-AI01-005",
+ "agent": "testgen:test-designer",
+ "run_dir": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01VE",
+ "output": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01VE\\work\\out\\design-r0-REQ-AI01VE-AI01-005.json",
+ "schema": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\schemas\\design_result.json",
+ "read": [
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01VE\\context\\shared.md",
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01VE\\spec_tagged.md",
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\templates\\testcases\\tc-ai-01-pn.json"
+ ],
+ "spec_id": "AI01VE",
+ "context_hash": "2fbb6a1b44a682f46a69fe57f73b8176a413686bfa35fb06d3be1b4c0d39e410",
+ "extra_hash": "baa0e07a3481476f8c2221cf8bf24a8fc1ad078adc9768dd8b73ae9075edfc36",
+ "data": {
+  "requirement": {
+   "id": "REQ-AI01VE-AI01-005",
+   "title": "Công cụ Key Point: chỉ là phương pháp vẽ, dữ liệu luôn là polygon",
+   "type": "functional",
+   "module": "AI01",
+   "description": "Với Key Point, người dùng đặt các key point và ứng dụng tự dựng đường bao; kết quả lưu luôn là Polygon. Công cụ đã dùng (Polygon/Key Point) không bao giờ được lưu hay hiển thị. Backspace khi đang vẽ Key Point xóa đỉnh cuối.",
+   "source_refs": [
+    "§AI01VE.5.1-p2",
+    "§AI01VE.5.2-p1"
+   ],
+   "actors": [
+    "Người dùng"
+   ],
+   "preconditions": [
+    "Đã chọn Key Point và nhãn PN"
+   ],
+   "business_rules": [
+    {
+     "id": "BR-AI01VE-AI01-005-1",
+     "text": "Key Point: người dùng đặt các key point, ứng dụng tự dựng đường bao."
+    },
+    {
+     "id": "BR-AI01VE-AI01-005-2",
+     "text": "Kết quả lưu của Key Point là Polygon."
+    },
+    {
+     "id": "BR-AI01VE-AI01-005-3",
+     "text": "Key Point chỉ là phương pháp vẽ; dữ liệu luôn là polygon."
+    },
+    {
+     "id": "BR-AI01VE-AI01-005-4",
+     "text": "Công cụ đã dùng để vẽ không bao giờ được lưu và không bao giờ được hiển thị."
+    },
+    {
+     "id": "BR-AI01VE-AI01-005-5",
+     "text": "Backspace khi đang vẽ hình Key Point xóa đỉnh cuối cùng."
+    }
+   ],
+   "acceptance_criteria": [
+    {
+     "id": "AC-AI01VE-AI01-005-1",
+     "text": "Region vẽ bằng Key Point có dữ liệu là polygon (outer), inner = null."
+    },
+    {
+     "id": "AC-AI01VE-AI01-005-2",
+     "text": "Bảng và dữ liệu lưu không có cột/trường thể hiện công cụ Polygon hay Key Point."
+    },
+    {
+     "id": "AC-AI01VE-AI01-005-3",
+     "text": "Đang vẽ Key Point, nhấn Backspace: đỉnh vừa đặt cuối cùng bị xóa."
+    }
+   ],
+   "related_req_ids": [
+    "REQ-AI01VE-AI01-004",
+    "REQ-AI01VE-AI01-009",
+    "REQ-AI01VE-AI01-023"
+   ],
+   "ambiguities": [
+    "Spec không mô tả thuật toán dựng đường bao từ key point (thứ tự nối, lồi/lõm) trong phạm vi các đoạn này.",
+    "Spec không nêu cách kết thúc hình Key Point (double-click, Enter, ...) trong phạm vi các đoạn này.",
+    "Spec không nêu Backspace khi chỉ còn 0/1 đỉnh hoặc khi vẽ bằng Polygon thì làm gì."
+   ]
+  },
+  "related_requirements": [
+   {
+    "id": "REQ-AI01VE-AI01-004",
+    "title": "Công cụ Polygon: click đỉnh và cách kết thúc hình",
+    "type": "functional",
+    "module": "AI01",
+    "description": "Với công cụ Polygon, người dùng click các đỉnh; hình kết thúc bằng double-click, Enter hoặc click vào đỉnh đầu tiên. Kết quả lưu là một Polygon.",
+    "source_refs": [
+     "§AI01VE.5.1-p2"
+    ],
+    "actors": [
+     "Người dùng"
+    ],
+    "preconditions": [
+     "Đã chọn Polygon và nhãn PN",
+     "Ảnh đang hiển thị frame + slice hiện tại"
+    ],
+    "business_rules": [
+     {
+      "id": "BR-AI01VE-AI01-004-1",
+      "text": "Polygon: click lần lượt các đỉnh để vẽ."
+     },
+     {
+      "id": "BR-AI01VE-AI01-004-2",
+      "text": "Polygon kết thúc bằng một trong ba cách: double-click, phím Enter, hoặc click vào đỉnh đầu tiên."
+     },
+     {
+      "id": "BR-AI01VE-AI01-004-3",
+      "text": "Kết quả lưu của công cụ Polygon là Polygon."
+     }
+    ],
+    "acceptance_criteria": [
+     {
+      "id": "AC-AI01VE-AI01-004-1",
+      "text": "Vẽ ≥ 3 đỉnh rồi double-click: hình đóng và region được tạo."
+     },
+     {
+      "id": "AC-AI01VE-AI01-004-2",
+      "text": "Vẽ ≥ 3 đỉnh rồi nhấn Enter: hình đóng và region được tạo."
+     },
+     {
+      "id": "AC-AI01VE-AI01-004-3",
+      "text": "Vẽ ≥ 3 đỉnh rồi click vào đỉnh đầu tiên: hình đóng và region được tạo."
+     }
+    ],
+    "related_req_ids": [
+     "REQ-AI01VE-AI01-006",
+     "REQ-AI01VE-AI01-007",
+     "REQ-AI01VE-AI01-008"
+    ],
+    "ambiguities": [
+     "Spec không nêu bán kính (px) vùng nhận click vào đỉnh đầu tiên.",
+     "Spec không nói double-click có thêm một đỉnh ở vị trí double-click hay không."
+    ]
+   },
+   {
+    "id": "REQ-AI01VE-AI01-009",
+    "title": "Tạo region PN: kết quả sau khi vẽ xong",
+    "type": "functional",
+    "module": "AI01",
+    "description": "Khi vẽ xong một hình hợp lệ, region hiển thị theo màu nhãn kèm badge, thêm đúng một dòng vào bảng với Source = Manual, Time = frame hiện tại, Slice = slice hiện tại; timeline có/giữ một mốc tại frame hiện tại. Component và nhãn vẫn được chọn để vẽ liên tiếp nhiều region. Esc khi đang vẽ hủy hình dở.",
+    "source_refs": [
+     "§AI01VE.5.2-p1"
+    ],
+    "actors": [
+     "Người dùng"
+    ],
+    "preconditions": [
+     "Đã chọn component và nhãn PN",
+     "Hình đã đóng hợp lệ theo A-3 và A-5"
+    ],
+    "business_rules": [
+     {
+      "id": "BR-AI01VE-AI01-009-1",
+      "text": "Khi vẽ xong, region hiển thị bằng màu nhãn kèm badge."
+     },
+     {
+      "id": "BR-AI01VE-AI01-009-2",
+      "text": "Khi vẽ xong, bảng thêm đúng một dòng."
+     },
+     {
+      "id": "BR-AI01VE-AI01-009-3",
+      "text": "Dòng mới có Source = Manual."
+     },
+     {
+      "id": "BR-AI01VE-AI01-009-4",
+      "text": "Dòng mới có Time = frame hiện tại."
+     },
+     {
+      "id": "BR-AI01VE-AI01-009-5",
+      "text": "Dòng mới có Slice = slice hiện tại."
+     },
+     {
+      "id": "BR-AI01VE-AI01-009-6",
+      "text": "Timeline có/giữ một mốc tại frame hiện tại."
+     },
+     {
+      "id": "BR-AI01VE-AI01-009-7",
+      "text": "Sau khi vẽ xong, component và nhãn vẫn được chọn để vẽ liên tiếp nhiều region."
+     },
+     {
+      "id": "BR-AI01VE-AI01-009-8",
+      "text": "Esc khi đang vẽ hủy hình chưa hoàn tất."
+     }
+    ],
+    "acceptance_criteria": [
+     {
+      "id": "AC-AI01VE-AI01-009-1",
+      "text": "Vẽ xong 1 region: có 1 dòng mới với Source = Manual, Time và Slice đúng với frame/slice đang xem."
+     },
+     {
+      "id": "AC-AI01VE-AI01-009-2",
+      "text": "Region mới có màu PN và badge trên ảnh."
+     },
+     {
+      "id": "AC-AI01VE-AI01-009-3",
+      "text": "Timeline có mốc tại frame hiện tại (nếu đã có thì vẫn giữ)."
+     },
+     {
+      "id": "AC-AI01VE-AI01-009-4",
+      "text": "Sau khi vẽ xong, component và PN vẫn ở trạng thái chọn; vẽ tiếp được region thứ hai ngay."
+     },
+     {
+      "id": "AC-AI01VE-AI01-009-5",
+      "text": "Nhấn Esc giữa chừng khi vẽ: hình dở bị hủy, không có dòng nào được thêm."
+     }
+    ],
+    "related_req_ids": [
+     "REQ-AI01VE-AI01-001",
+     "REQ-AI01VE-AI01-006",
+     "REQ-AI01VE-AI01-010",
+     "REQ-AI01VE-AI01-023"
+    ],
+    "ambiguities": [
+     "Spec không nêu nội dung/định dạng badge của PN trong các đoạn này.",
+     "Spec ghi 'Time = current frame' nhưng không nêu định dạng hiển thị của cột Time trong đoạn này."
+    ]
+   },
+   {
+    "id": "REQ-AI01VE-AI01-023",
+    "title": "Mô hình dữ liệu Region của AI-01",
+    "type": "constraint",
+    "module": "AI01",
+    "description": "Region gồm: id, module (AI01 | AI02 | AI05 | AI06), label, frame_time, frame_index, slice, slice_offset (µm), outer: Polygon, inner: Polygon|null (chỉ Ring), source (Auto|Manual), hidden, ai_original: Region|null. Region AI-01 là polygon đơn nên inner = null.",
+    "source_refs": [
+     "§AI01VE.5.4-p3",
+     "§AI01VE.0-p1",
+     "§AI01VE.5.2-p1"
+    ],
+    "actors": [],
+    "preconditions": [],
+    "business_rules": [
+     {
+      "id": "BR-AI01VE-AI01-023-1",
+      "text": "Region có các trường: id, module, label, frame_time, frame_index, slice, slice_offset (µm), outer, inner, source, hidden, ai_original."
+     },
+     {
+      "id": "BR-AI01VE-AI01-023-2",
+      "text": "module nhận một trong các giá trị AI01, AI02, AI05, AI06 (AI-01 PN dùng AI01)."
+     },
+     {
+      "id": "BR-AI01VE-AI01-023-3",
+      "text": "outer là Polygon; inner là Polygon hoặc null và chỉ dùng cho Ring (AI-01 không có Ring nên inner = null)."
+     },
+     {
+      "id": "BR-AI01VE-AI01-023-4",
+      "text": "source nhận Auto hoặc Manual."
+     },
+     {
+      "id": "BR-AI01VE-AI01-023-5",
+      "text": "ai_original là Region hoặc null."
+     },
+     {
+      "id": "BR-AI01VE-AI01-023-6",
+      "text": "Không có trường lưu công cụ vẽ (Polygon / Key Point) trong dữ liệu region."
+     }
+    ],
+    "acceptance_criteria": [
+     {
+      "id": "AC-AI01VE-AI01-023-1",
+      "text": "Region PN do người dùng vẽ có module = AI01, label = PN, source = Manual, inner = null, ai_original = null."
+     },
+     {
+      "id": "AC-AI01VE-AI01-023-2",
+      "text": "Region PN do AI sinh ra có source = Auto và ai_original = null cho đến khi người dùng sửa."
+     },
+     {
+      "id": "AC-AI01VE-AI01-023-3",
+      "text": "Mỗi region lưu frame_time, frame_index, slice, slice_offset của ảnh lúc tạo."
+     }
+    ],
+    "related_req_ids": [
+     "REQ-AI01VE-AI01-005",
+     "REQ-AI01VE-AI01-006",
+     "REQ-AI01VE-AI01-009",
+     "REQ-AI01VE-AI01-020"
+    ],
+    "ambiguities": [
+     "Spec không nêu định dạng/kiểu dữ liệu chi tiết của frame_time, frame_index, slice, slice_offset (đơn vị chỉ nêu µm cho slice_offset).",
+     "Spec không nêu giá trị mặc định của hidden khi tạo region (đoạn Paste chỉ nêu 'visible')."
+    ]
+   }
+  ],
+  "role_matrix": [
+   {
+    "role": "Người dùng (annotator, 'the user' trong spec)",
+    "allowed_actions": [
+     "Chọn component (Polygon, Key Point) và nhãn PN",
+     "Vẽ region PN bằng Polygon hoặc Key Point",
+     "Chọn region bằng click vào region hoặc dòng bảng",
+     "Sửa region ở chế độ edit: kéo đỉnh, kéo cả polygon, kéo bằng badge, thêm đỉnh, xóa đỉnh",
+     "Sao chép / dán một hoặc nhiều region (Ctrl+C / Ctrl+V)",
+     "Ẩn / hiện region bằng biểu tượng mắt",
+     "Xóa region bằng phím Delete hoặc biểu tượng thùng rác, hoàn tác bằng toast Undo"
+    ],
+    "denied_actions": []
+   },
+   {
+    "role": "AI (nguồn Auto)",
+    "allowed_actions": [
+     "Sinh region có Source = Auto"
+    ],
+    "denied_actions": []
+   }
+  ],
+  "open_questions": [
+   {
+    "id": "Q-AI01VE-002",
+    "question": "Công cụ Key Point dựng đường bao từ các key point theo thuật toán nào, và hình Key Point được kết thúc bằng thao tác nào (double-click, Enter, click đỉnh đầu, ...)? Backspace có hiệu lực với hình Polygon và khi còn ít đỉnh không?",
+    "source_refs": [
+     "§AI01VE.5.1-p2",
+     "§AI01VE.5.2-p1"
+    ],
+    "impacted_req_ids": [
+     "REQ-AI01VE-AI01-005"
+    ]
+   }
+  ]
+ }
+}

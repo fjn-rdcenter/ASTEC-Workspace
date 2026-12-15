@@ -1,0 +1,152 @@
+{
+ "task_id": "design-r0-REQ-AI01VE-AI01-001",
+ "agent": "testgen:test-designer",
+ "run_dir": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01VE",
+ "output": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01VE\\work\\out\\design-r0-REQ-AI01VE-AI01-001.json",
+ "schema": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\schemas\\design_result.json",
+ "read": [
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01VE\\context\\shared.md",
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01VE\\spec_tagged.md",
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\templates\\testcases\\tc-ai-01-pn.json"
+ ],
+ "spec_id": "AI01VE",
+ "context_hash": "2fbb6a1b44a682f46a69fe57f73b8176a413686bfa35fb06d3be1b4c0d39e410",
+ "extra_hash": "baa0e07a3481476f8c2221cf8bf24a8fc1ad078adc9768dd8b73ae9075edfc36",
+ "data": {
+  "requirement": {
+   "id": "REQ-AI01VE-AI01-001",
+   "title": "Màu nhãn PN của AI-01 và bảng màu dùng chung",
+   "type": "functional",
+   "module": "AI01",
+   "description": "Nhãn PN của AI-01 có màu nền (base) và màu chữ (text) cố định. Màu nền dùng cho tô/viền region, chấm timeline và nút chưa nhấn; màu chữ (đậm hơn) dùng cho chữ trong bảng và badge. Mọi nơi (ảnh, nút, chữ bảng, timeline) lấy màu từ một bảng màu trung tâm duy nhất để không lệch nhau.",
+   "source_refs": [
+    "§AI01VE.0-p1",
+    "§AI01VE.3.5-p1",
+    "§AI01VE.3.5-p2"
+   ],
+   "actors": [
+    "Người dùng"
+   ],
+   "preconditions": [
+    "Mở module AI-01 PN trên tab Feedback > AI Annotation"
+   ],
+   "business_rules": [
+    {
+     "id": "BR-AI01VE-AI01-001-1",
+     "text": "Nhãn PN của AI-01 có màu nền (Base) = #E53935."
+    },
+    {
+     "id": "BR-AI01VE-AI01-001-2",
+     "text": "Nhãn PN của AI-01 có màu chữ (Text) = #B71C1C."
+    },
+    {
+     "id": "BR-AI01VE-AI01-001-3",
+     "text": "Màu nền dùng cho tô/viền region, chấm timeline và nút chưa nhấn."
+    },
+    {
+     "id": "BR-AI01VE-AI01-001-4",
+     "text": "Màu chữ (đậm hơn màu nền) dùng cho chữ trong bảng và badge."
+    },
+    {
+     "id": "BR-AI01VE-AI01-001-5",
+     "text": "Chip Annotation item của AI-01 giữ màu nền (không dùng màu chữ)."
+    },
+    {
+     "id": "BR-AI01VE-AI01-001-6",
+     "text": "Chỉ có một bảng màu trung tâm dùng chung cho ảnh, nút, chữ bảng và timeline để không bị lệch màu."
+    }
+   ],
+   "acceptance_criteria": [
+    {
+     "id": "AC-AI01VE-AI01-001-1",
+     "text": "Region PN vẽ xong hiển thị với màu tô/viền #E53935."
+    },
+    {
+     "id": "AC-AI01VE-AI01-001-2",
+     "text": "Chữ nhãn PN trong bảng và badge dùng màu #B71C1C."
+    },
+    {
+     "id": "AC-AI01VE-AI01-001-3",
+     "text": "Chấm timeline của PN và chip PN chưa nhấn dùng màu #E53935."
+    }
+   ],
+   "related_req_ids": [
+    "REQ-AI01VE-AI01-008"
+   ],
+   "ambiguities": [
+    "Spec không nói rõ màu của chip PN khi đang được nhấn (pressed) ở AI-01; chỉ nói chip AI-01 giữ màu nền.",
+    "Spec không nêu độ trong suốt/độ dày nét viền của region PN trong phạm vi các đoạn này."
+   ]
+  },
+  "related_requirements": [
+   {
+    "id": "REQ-AI01VE-AI01-008",
+    "title": "Ràng buộc A-5: region phải nằm trong vùng ảnh",
+    "type": "functional",
+    "module": "AI01",
+    "description": "Region phải nằm trong vùng ảnh; vi phạm là lỗi.",
+    "source_refs": [
+     "§AI01VE.5.2-p1"
+    ],
+    "actors": [
+     "Người dùng"
+    ],
+    "preconditions": [
+     "Đang vẽ hình PN"
+    ],
+    "business_rules": [
+     {
+      "id": "BR-AI01VE-AI01-008-1",
+      "text": "A-5: region phải nằm trong vùng ảnh."
+     },
+     {
+      "id": "BR-AI01VE-AI01-008-2",
+      "text": "Vi phạm A-5 (region ra ngoài ảnh) là lỗi."
+     }
+    ],
+    "acceptance_criteria": [
+     {
+      "id": "AC-AI01VE-AI01-008-1",
+      "text": "Vẽ polygon có mọi đỉnh trong vùng ảnh: region được tạo."
+     },
+     {
+      "id": "AC-AI01VE-AI01-008-2",
+      "text": "Vẽ polygon có ít nhất một đỉnh nằm ngoài vùng ảnh: bị báo lỗi, không tạo region."
+     }
+    ],
+    "related_req_ids": [
+     "REQ-AI01VE-AI01-007",
+     "REQ-AI01VE-AI01-014",
+     "REQ-AI01VE-AI01-018"
+    ],
+    "ambiguities": [
+     "Spec không nêu nội dung thông báo lỗi khi vi phạm A-5 lúc tạo mới.",
+     "Spec không nói đỉnh nằm đúng trên biên ảnh có được coi là 'trong ảnh' hay không."
+    ]
+   }
+  ],
+  "role_matrix": [
+   {
+    "role": "Người dùng (annotator, 'the user' trong spec)",
+    "allowed_actions": [
+     "Chọn component (Polygon, Key Point) và nhãn PN",
+     "Vẽ region PN bằng Polygon hoặc Key Point",
+     "Chọn region bằng click vào region hoặc dòng bảng",
+     "Sửa region ở chế độ edit: kéo đỉnh, kéo cả polygon, kéo bằng badge, thêm đỉnh, xóa đỉnh",
+     "Sao chép / dán một hoặc nhiều region (Ctrl+C / Ctrl+V)",
+     "Ẩn / hiện region bằng biểu tượng mắt",
+     "Xóa region bằng phím Delete hoặc biểu tượng thùng rác, hoàn tác bằng toast Undo"
+    ],
+    "denied_actions": []
+   },
+   {
+    "role": "AI (nguồn Auto)",
+    "allowed_actions": [
+     "Sinh region có Source = Auto"
+    ],
+    "denied_actions": []
+   }
+  ],
+  "open_questions": []
+ }
+}

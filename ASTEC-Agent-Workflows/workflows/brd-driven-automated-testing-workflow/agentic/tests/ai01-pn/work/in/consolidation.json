@@ -1,0 +1,2741 @@
+{
+ "task_id": "consolidation",
+ "agent": "testgen:spec-consolidator",
+ "run_dir": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn",
+ "output": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\work\\out\\consolidation.json",
+ "schema": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\schemas\\consolidation_result.json",
+ "read": [
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\context\\shared.md"
+ ],
+ "spec_id": "",
+ "context_hash": "56ecc168cfd7ced5cc1bfd193b9a78aeb6de2db9df66de2a99fb0048da7afe75",
+ "extra_hash": "",
+ "data": {
+  "specs": [
+   {
+    "spec_id": "AI01VE",
+    "role_matrix": [
+     {
+      "role": "Người dùng (annotator, 'the user' trong spec)",
+      "allowed_actions": [
+       "Chọn component (Polygon, Key Point) và nhãn PN",
+       "Vẽ region PN bằng Polygon hoặc Key Point",
+       "Chọn region bằng click vào region hoặc dòng bảng",
+       "Sửa region ở chế độ edit: kéo đỉnh, kéo cả polygon, kéo bằng badge, thêm đỉnh, xóa đỉnh",
+       "Sao chép / dán một hoặc nhiều region (Ctrl+C / Ctrl+V)",
+       "Ẩn / hiện region bằng biểu tượng mắt",
+       "Xóa region bằng phím Delete hoặc biểu tượng thùng rác, hoàn tác bằng toast Undo"
+      ],
+      "denied_actions": []
+     },
+     {
+      "role": "AI (nguồn Auto)",
+      "allowed_actions": [
+       "Sinh region có Source = Auto"
+      ],
+      "denied_actions": []
+     }
+    ],
+    "requirements": [
+     {
+      "id": "REQ-AI01VE-AI01-001",
+      "module": "AI01",
+      "type": "functional",
+      "title": "Màu nhãn PN của AI-01 và bảng màu dùng chung",
+      "description": "Nhãn PN của AI-01 có màu nền (base) và màu chữ (text) cố định. Màu nền dùng cho tô/viền region, chấm timeline và nút chưa nhấn; màu chữ (đậm hơn) dùng cho chữ trong bảng và badge. Mọi nơi (ảnh, nút, chữ bảng, timeline) lấy màu từ một bảng màu trung tâm duy nhất để không lệch nhau.",
+      "actors": [
+       "Người dùng"
+      ],
+      "business_rules": [
+       "Nhãn PN của AI-01 có màu nền (Base) = #E53935.",
+       "Nhãn PN của AI-01 có màu chữ (Text) = #B71C1C.",
+       "Màu nền dùng cho tô/viền region, chấm timeline và nút chưa nhấn.",
+       "Màu chữ (đậm hơn màu nền) dùng cho chữ trong bảng và badge.",
+       "Chip Annotation item của AI-01 giữ màu nền (không dùng màu chữ).",
+       "Chỉ có một bảng màu trung tâm dùng chung cho ảnh, nút, chữ bảng và timeline để không bị lệch màu."
+      ],
+      "acceptance_criteria": [
+       "Region PN vẽ xong hiển thị với màu tô/viền #E53935.",
+       "Chữ nhãn PN trong bảng và badge dùng màu #B71C1C.",
+       "Chấm timeline của PN và chip PN chưa nhấn dùng màu #E53935."
+      ],
+      "source_refs": [
+       "§AI01VE.0-p1",
+       "§AI01VE.3.5-p1",
+       "§AI01VE.3.5-p2"
+      ],
+      "test_cases": 13
+     },
+     {
+      "id": "REQ-AI01VE-AI01-002",
+      "module": "AI01",
+      "type": "functional",
+      "title": "Công cụ (component) và nhãn (annotation item) của AI-01: nhóm nút toggle loại trừ",
+      "description": "AI-01 PN có hai component là Polygon và Key Point (toggle, loại trừ nhau) và một annotation item là PN (toggle). Tối đa một component được chọn; bấm lại component đang chọn thì bỏ chọn. Annotation item PN là chip bật/tắt. Khi mở module thì chưa có gì được chọn.",
+      "actors": [
+       "Người dùng"
+      ],
+      "business_rules": [
+       "Components của AI-01 gồm đúng 2 nút: Polygon và Key Point.",
+       "Annotation items của AI-01 chỉ có 1 chip: PN.",
+       "Components là nhóm loại trừ, tối đa một component được chọn tại một thời điểm.",
+       "Bấm lại component đang được chọn thì bỏ chọn component đó.",
+       "Chip PN (module một nhãn) bật/tắt khi bấm.",
+       "Khi module mở, không có component và không có nhãn nào được chọn.",
+       "Khối Annotate có tiêu đề `Annotate`, các hàng `Components` và `Annotation items` dạng nhãn + hàng nút; không còn biểu tượng Copy / Download."
+      ],
+      "acceptance_criteria": [
+       "Mở module AI-01: Polygon, Key Point và chip PN đều ở trạng thái chưa chọn.",
+       "Chọn Polygon rồi chọn Key Point: chỉ Key Point được chọn, Polygon bỏ chọn.",
+       "Bấm lại component đang chọn: component đó bỏ chọn, không component nào được chọn.",
+       "Bấm chip PN lần 1 thì bật, lần 2 thì tắt.",
+       "Tiêu đề khối là `Annotate` và không có biểu tượng Copy / Download ở góc trên bên phải."
+      ],
+      "source_refs": [
+       "§AI01VE.5.1-p1",
+       "§AI01VE.5.1-p2"
+      ],
+      "test_cases": 13
+     },
+     {
+      "id": "REQ-AI01VE-AI01-003",
+      "module": "AI01",
+      "type": "functional",
+      "title": "Điều kiện bắt đầu vẽ: phải chọn cả component và nhãn",
+      "description": "Chỉ bắt đầu vẽ khi đã chọn cả component và nhãn PN. Nếu thiếu một trong hai, ảnh không bắt đầu hình và hiện gợi ý `Select a component and a label`. Khi đã chọn cả hai, giữ Space và kéo để pan.",
+      "actors": [
+       "Người dùng"
+      ],
+      "business_rules": [
+       "Chỉ bắt đầu vẽ khi cả component và nhãn đều được chọn.",
+       "Nếu thiếu component hoặc nhãn, ảnh không bắt đầu hình mới và hiện gợi ý `Select a component and a label`.",
+       "Khi đã chọn cả component và nhãn, giữ Space và kéo để pan ảnh."
+      ],
+      "acceptance_criteria": [
+       "Chưa chọn gì, click lên ảnh: không có hình nào bắt đầu và hiện gợi ý `Select a component and a label`.",
+       "Chỉ chọn component (chưa chọn PN), click lên ảnh: không vẽ, hiện gợi ý.",
+       "Chỉ chọn chip PN (chưa chọn component), click lên ảnh: không vẽ, hiện gợi ý.",
+       "Chọn đủ component và PN, click lên ảnh: bắt đầu vẽ hình.",
+       "Chọn đủ hai thứ, giữ Space và kéo: ảnh được pan, không tạo hình."
+      ],
+      "source_refs": [
+       "§AI01VE.5.1-p2"
+      ],
+      "test_cases": 10
+     },
+     {
+      "id": "REQ-AI01VE-AI01-004",
+      "module": "AI01",
+      "type": "functional",
+      "title": "Công cụ Polygon: click đỉnh và cách kết thúc hình",
+      "description": "Với công cụ Polygon, người dùng click các đỉnh; hình kết thúc bằng double-click, Enter hoặc click vào đỉnh đầu tiên. Kết quả lưu là một Polygon.",
+      "actors": [
+       "Người dùng"
+      ],
+      "business_rules": [
+       "Polygon: click lần lượt các đỉnh để vẽ.",
+       "Polygon kết thúc bằng một trong ba cách: double-click, phím Enter, hoặc click vào đỉnh đầu tiên.",
+       "Kết quả lưu của công cụ Polygon là Polygon."
+      ],
+      "acceptance_criteria": [
+       "Vẽ ≥ 3 đỉnh rồi double-click: hình đóng và region được tạo.",
+       "Vẽ ≥ 3 đỉnh rồi nhấn Enter: hình đóng và region được tạo.",
+       "Vẽ ≥ 3 đỉnh rồi click vào đỉnh đầu tiên: hình đóng và region được tạo."
+      ],
+      "source_refs": [
+       "§AI01VE.5.1-p2"
+      ],
+      "test_cases": 15
+     },
+     {
+      "id": "REQ-AI01VE-AI01-005",
+      "module": "AI01",
+      "type": "functional",
+      "title": "Công cụ Key Point: chỉ là phương pháp vẽ, dữ liệu luôn là polygon",
+      "description": "Với Key Point, người dùng đặt các key point và ứng dụng tự dựng đường bao; kết quả lưu luôn là Polygon. Công cụ đã dùng (Polygon/Key Point) không bao giờ được lưu hay hiển thị. Backspace khi đang vẽ Key Point xóa đỉnh cuối.",
+      "actors": [
+       "Người dùng"
+      ],
+      "business_rules": [
+       "Key Point: người dùng đặt các key point, ứng dụng tự dựng đường bao.",
+       "Kết quả lưu của Key Point là Polygon.",
+       "Key Point chỉ là phương pháp vẽ; dữ liệu luôn là polygon.",
+       "Công cụ đã dùng để vẽ không bao giờ được lưu và không bao giờ được hiển thị.",
+       "Backspace khi đang vẽ hình Key Point xóa đỉnh cuối cùng."
+      ],
+      "acceptance_criteria": [
+       "Region vẽ bằng Key Point có dữ liệu là polygon (outer), inner = null.",
+       "Bảng và dữ liệu lưu không có cột/trường thể hiện công cụ Polygon hay Key Point.",
+       "Đang vẽ Key Point, nhấn Backspace: đỉnh vừa đặt cuối cùng bị xóa."
+      ],
+      "source_refs": [
+       "§AI01VE.5.1-p2",
+       "§AI01VE.5.2-p1"
+      ],
+      "test_cases": 11
+     },
+     {
+      "id": "REQ-AI01VE-AI01-006",
+      "module": "AI01",
+      "type": "constraint",
+      "title": "Ràng buộc A-1 và A-2: số nhãn/frame/slice của region và số region mỗi frame+slice",
+      "description": "Mỗi region có đúng 1 nhãn, 1 frame, 1 slice (bắt buộc). Một frame + slice có thể chứa nhiều region, kể cả nhiều region cùng nhãn.",
+      "actors": [
+       "Người dùng"
+      ],
+      "business_rules": [
+       "A-1 (bắt buộc): một region có đúng 1 nhãn, 1 frame, 1 slice.",
+       "A-2: một frame + slice có thể chứa nhiều region, kể cả nhiều region cùng nhãn."
+      ],
+      "acceptance_criteria": [
+       "Mỗi region tạo ra chỉ có đúng một giá trị label (PN), một frame và một slice.",
+       "Vẽ nhiều region PN liên tiếp trên cùng frame + slice: tất cả đều được tạo và lưu, không bị từ chối."
+      ],
+      "source_refs": [
+       "§AI01VE.5.2-p1",
+       "§AI01VE.5.4-p3"
+      ],
+      "test_cases": 11
+     },
+     {
+      "id": "REQ-AI01VE-AI01-007",
+      "module": "AI01",
+      "type": "functional",
+      "title": "Ràng buộc A-3: polygon tối thiểu 3 đỉnh và không tự cắt",
+      "description": "Polygon phải có ≥ 3 đỉnh và không tự cắt. Vi phạm là lỗi và không thể đóng hình.",
+      "actors": [
+       "Người dùng"
+      ],
+      "business_rules": [
+       "A-3: polygon có ≥ 3 đỉnh.",
+       "A-3: polygon không tự cắt (self-intersection).",
+       "Vi phạm A-3 là lỗi: không thể đóng hình."
+      ],
+      "acceptance_criteria": [
+       "Cố đóng hình khi mới có 2 đỉnh: không đóng được, không tạo region.",
+       "Đóng hình với đúng 3 đỉnh không tự cắt: region được tạo.",
+       "Đóng hình mà các cạnh tự cắt nhau (ví dụ hình nơ): không đóng được, không tạo region."
+      ],
+      "source_refs": [
+       "§AI01VE.5.2-p1"
+      ],
+      "test_cases": 8
+     },
+     {
+      "id": "REQ-AI01VE-AI01-008",
+      "module": "AI01",
+      "type": "functional",
+      "title": "Ràng buộc A-5: region phải nằm trong vùng ảnh",
+      "description": "Region phải nằm trong vùng ảnh; vi phạm là lỗi.",
+      "actors": [
+       "Người dùng"
+      ],
+      "business_rules": [
+       "A-5: region phải nằm trong vùng ảnh.",
+       "Vi phạm A-5 (region ra ngoài ảnh) là lỗi."
+      ],
+      "acceptance_criteria": [
+       "Vẽ polygon có mọi đỉnh trong vùng ảnh: region được tạo.",
+       "Vẽ polygon có ít nhất một đỉnh nằm ngoài vùng ảnh: bị báo lỗi, không tạo region."
+      ],
+      "source_refs": [
+       "§AI01VE.5.2-p1"
+      ],
+      "test_cases": 11
+     },
+     {
+      "id": "REQ-AI01VE-AI01-009",
+      "module": "AI01",
+      "type": "functional",
+      "title": "Tạo region PN: kết quả sau khi vẽ xong",
+      "description": "Khi vẽ xong một hình hợp lệ, region hiển thị theo màu nhãn kèm badge, thêm đúng một dòng vào bảng với Source = Manual, Time = frame hiện tại, Slice = slice hiện tại; timeline có/giữ một mốc tại frame hiện tại. Component và nhãn vẫn được chọn để vẽ liên tiếp nhiều region. Esc khi đang vẽ hủy hình dở.",
+      "actors": [
+       "Người dùng"
+      ],
+      "business_rules": [
+       "Khi vẽ xong, region hiển thị bằng màu nhãn kèm badge.",
+       "Khi vẽ xong, bảng thêm đúng một dòng.",
+       "Dòng mới có Source = Manual.",
+       "Dòng mới có Time = frame hiện tại.",
+       "Dòng mới có Slice = slice hiện tại.",
+       "Timeline có/giữ một mốc tại frame hiện tại.",
+       "Sau khi vẽ xong, component và nhãn vẫn được chọn để vẽ liên tiếp nhiều region.",
+       "Esc khi đang vẽ hủy hình chưa hoàn tất."
+      ],
+      "acceptance_criteria": [
+       "Vẽ xong 1 region: có 1 dòng mới với Source = Manual, Time và Slice đúng với frame/slice đang xem.",
+       "Region mới có màu PN và badge trên ảnh.",
+       "Timeline có mốc tại frame hiện tại (nếu đã có thì vẫn giữ).",
+       "Sau khi vẽ xong, component và PN vẫn ở trạng thái chọn; vẽ tiếp được region thứ hai ngay.",
+       "Nhấn Esc giữa chừng khi vẽ: hình dở bị hủy, không có dòng nào được thêm."
+      ],
+      "source_refs": [
+       "§AI01VE.5.2-p1"
+      ],
+      "test_cases": 16
+     },
+     {
+      "id": "REQ-AI01VE-AI01-010",
+      "module": "AI01",
+      "type": "functional",
+      "title": "Hình Key Point dở dang được giữ khi đổi frame/slice",
+      "description": "Đổi frame hoặc slice (cuộn chuột, thanh trượt, phím mũi tên, timeline, dòng bảng) không hủy hình Key Point đang vẽ dở: hình được giữ theo frame + slice + giếng và quay lại khi ảnh đó hiển thị lại. Chỉ giữ một hình; bắt đầu hình mới ở ảnh khác thì hình cũ bị bỏ. Chip trên ảnh báo hình đang dở. Một số thao tác vẫn hủy hình dở.",
+      "actors": [
+       "Người dùng"
+      ],
+      "business_rules": [
+       "Đổi frame hoặc slice (wheel, thanh trượt, ← / → / ↑ / ↓, timeline, dòng bảng) không hủy hình Key Point đang vẽ dở.",
+       "Hình dở được giữ theo frame + slice + giếng và quay lại khi ảnh đó hiển thị lại để tiếp tục vẽ.",
+       "Chỉ giữ một hình dở; bắt đầu hình mới trên ảnh khác thì hình cũ bị bỏ và hiện gợi ý `Previous unfinished shape discarded`.",
+       "Khi hình dở đang được giữ, trên đầu ảnh có chip `Unfinished shape on frame F, slice S – Esc to discard`.",
+       "Esc hủy hình dở đang được giữ.",
+       "Đổi giếng / dish, đổi công cụ / nhãn / module / tab, vào chế độ edit, và Paste vẫn hủy hình dở."
+      ],
+      "acceptance_criteria": [
+       "Vẽ dở Key Point, đổi sang frame khác rồi quay lại frame cũ: hình dở vẫn còn và vẽ tiếp được.",
+       "Vẽ dở Key Point, đổi slice rồi quay lại: hình dở vẫn còn.",
+       "Khi hình dở được giữ, chip hiển thị đúng `Unfinished shape on frame F, slice S – Esc to discard` với F và S của hình dở.",
+       "Có hình dở ở ảnh A, bắt đầu hình mới ở ảnh B: hình ở A bị bỏ và hiện gợi ý `Previous unfinished shape discarded`.",
+       "Nhấn Esc khi hình dở đang được giữ: hình bị hủy.",
+       "Đổi giếng, đổi dish, đổi công cụ, đổi nhãn, đổi module, đổi tab, vào edit mode hoặc Paste: hình dở bị hủy."
+      ],
+      "source_refs": [
+       "§AI01VE.5.2-p1"
+      ],
+      "test_cases": 24
+     },
+     {
+      "id": "REQ-AI01VE-AI01-011",
+      "module": "AI01",
+      "type": "functional",
+      "title": "Chọn region và sửa đỉnh (Move vertex) ở chế độ edit",
+      "description": "Chọn region bằng click vào region hoặc dòng bảng. Kéo đỉnh của region đang edit để di chuyển đỉnh, mỗi lần kéo là một bước undo. Các thao tác sửa hình chỉ khả dụng ở chế độ edit.",
+      "actors": [
+       "Người dùng"
+      ],
+      "business_rules": [
+       "Select: click vào region hoặc click dòng bảng của region.",
+       "Move vertex chỉ hoạt động ở chế độ edit: kéo một đỉnh của region đang edit.",
+       "Mỗi lần kéo đỉnh là một bước undo."
+      ],
+      "acceptance_criteria": [
+       "Click region trên ảnh hoặc dòng bảng tương ứng: region được chọn.",
+       "Ở edit mode, kéo một đỉnh sang vị trí hợp lệ: đỉnh di chuyển, hình cập nhật.",
+       "Một lần kéo đỉnh tạo đúng một bước undo; Ctrl+Z hoàn tác cả lần kéo.",
+       "Ngoài edit mode, kéo đỉnh không di chuyển đỉnh."
+      ],
+      "source_refs": [
+       "§AI01VE.5.4-p1"
+      ],
+      "test_cases": 11
+     },
+     {
+      "id": "REQ-AI01VE-AI01-012",
+      "module": "AI01",
+      "type": "functional",
+      "title": "Di chuyển cả polygon bằng kéo bên trong region (edit mode)",
+      "description": "Ở chế độ edit, kéo bên trong region đang edit sẽ di chuyển cả polygon; mỗi lần kéo là một bước undo.",
+      "actors": [
+       "Người dùng"
+      ],
+      "business_rules": [
+       "Move whole polygon chỉ hoạt động ở chế độ edit: kéo bên trong region đang edit.",
+       "Mỗi lần kéo là một bước undo."
+      ],
+      "acceptance_criteria": [
+       "Ở edit mode, kéo bên trong region tới vị trí hợp lệ: toàn bộ polygon tịnh tiến theo.",
+       "Một lần kéo là một bước undo.",
+       "Ngoài edit mode, kéo bên trong region không di chuyển region."
+      ],
+      "source_refs": [
+       "§AI01VE.5.4-p1"
+      ],
+      "test_cases": 12
+     },
+     {
+      "id": "REQ-AI01VE-AI01-013",
+      "module": "AI01",
+      "type": "functional",
+      "title": "Di chuyển cả polygon bằng badge số (edit mode)",
+      "description": "Ở chế độ edit, badge của region đang edit là tay kéo: vòng dày hơn màu nhãn + biểu tượng move nhỏ, con trỏ bàn tay mở khi hover, bàn tay nắm khi kéo. Kéo badge tịnh tiến mọi đỉnh cùng một delta (hình dạng, kích thước, thứ tự đỉnh không đổi) và badge đi theo polygon. Vùng bắt 13 px quanh badge, tính là một phần của region đang edit.",
+      "actors": [
+       "Người dùng"
+      ],
+      "business_rules": [
+       "Chỉ badge của region đang edit là tay kéo; badge của các region khác không tương tác.",
+       "Badge đang edit có vòng dày hơn màu nhãn và biểu tượng move nhỏ.",
+       "Con trỏ là bàn tay mở khi hover badge, bàn tay nắm khi đang kéo.",
+       "Kéo badge tịnh tiến mọi đỉnh cùng một delta; hình dạng, kích thước, thứ tự đỉnh không đổi; badge đi theo polygon.",
+       "Vùng bắt (hit area) là 13 px (màn hình) quanh badge.",
+       "Vùng badge tính là một phần của region đang edit: nhấn vào đó không kết thúc edit mode.",
+       "Chế độ edit thắng công cụ vẽ đang chọn.",
+       "Selection và edit mode được giữ sau khi kéo."
+      ],
+      "acceptance_criteria": [
+       "Ở edit mode, badge hiện vòng dày màu nhãn và biểu tượng move; hover đổi con trỏ thành bàn tay mở; kéo đổi thành bàn tay nắm.",
+       "Kéo badge: mọi đỉnh dịch cùng một delta, hình không biến dạng, badge theo polygon.",
+       "Nhấn trong 13 px quanh badge không kết thúc edit mode.",
+       "Khi đang chọn công cụ vẽ nhưng region ở edit mode, kéo badge vẫn di chuyển region (không bắt đầu hình mới).",
+       "Badge của region không ở edit mode không kéo được.",
+       "Sau khi kéo, region vẫn được chọn và vẫn ở edit mode."
+      ],
+      "source_refs": [
+       "§AI01VE.5.4-p1"
+      ],
+      "test_cases": 19
+     },
+     {
+      "id": "REQ-AI01VE-AI01-014",
+      "module": "AI01",
+      "type": "functional",
+      "title": "Quy tắc chung của các thao tác kéo khi edit: ưu tiên bắt, ngưỡng kéo, cảnh báo trực tiếp, từ chối khi thả",
+      "description": "Thứ tự ưu tiên bắt: badge → đỉnh (8 px) → cạnh (6 px, hai phía đường, thêm đỉnh) → bên trong region. Kéo chỉ bắt đầu sau khi con trỏ di chuyển quá ngưỡng QApplication::startDragDistance(); click dưới ngưỡng không làm gì (trên cạnh thì thêm đỉnh). Khi kéo mà hình ra ngoài ảnh hoặc tự cắt thì hiển thị viền đứt đỏ kèm gợi ý (không clamp trực tiếp). Khi thả, hình vi phạm bị từ chối và quay về hình cũ kèm gợi ý. Kéo hợp lệ là một bước undo và chuyển Auto → Manual.",
+      "actors": [
+       "Người dùng"
+      ],
+      "business_rules": [
+       "Thứ tự ưu tiên bắt: badge, rồi đỉnh (8 px), rồi cạnh (6 px, hai phía đường), rồi bên trong region.",
+       "Kéo chỉ bắt đầu sau khi con trỏ di chuyển quá ngưỡng hệ thống QApplication::startDragDistance().",
+       "Click dưới ngưỡng kéo không làm gì; trên cạnh thì thêm đỉnh.",
+       "Khi đang kéo, hình ra ngoài ảnh hoặc tự cắt được hiển thị bằng viền đứt đỏ kèm gợi ý (cảnh báo trực tiếp, không clamp trực tiếp).",
+       "Khi thả, hình ra ngoài ảnh hoặc tự cắt bị từ chối: region quay về hình trước đó và hiển thị gợi ý.",
+       "Một lần kéo hợp lệ là một bước undo.",
+       "Một lần kéo hợp lệ chuyển Source từ Auto sang Manual."
+      ],
+      "acceptance_criteria": [
+       "Nhấn tại vị trí vừa trong vùng badge vừa gần đỉnh: ưu tiên badge; gần đỉnh (≤ 8 px) và gần cạnh: ưu tiên đỉnh.",
+       "Di chuyển con trỏ dưới ngưỡng kéo hệ thống rồi thả: không có thay đổi hình (trừ thêm đỉnh khi ở trên cạnh).",
+       "Kéo đỉnh ra ngoài ảnh: hiện viền đứt đỏ và gợi ý; thả ra thì region trở về hình cũ và hiện gợi ý.",
+       "Kéo đỉnh khiến hình tự cắt: hiện viền đứt đỏ và gợi ý; thả ra thì region trở về hình cũ.",
+       "Kéo hợp lệ một region Auto: Source chuyển thành Manual và thêm đúng một bước undo."
+      ],
+      "source_refs": [
+       "§AI01VE.5.4-p1"
+      ],
+      "test_cases": 23
+     },
+     {
+      "id": "REQ-AI01VE-AI01-015",
+      "module": "AI01",
+      "type": "functional",
+      "title": "Thêm đỉnh (Add vertex) ở chế độ edit",
+      "description": "Ở chế độ edit, nhấn trong 6 px của một cạnh (không trong 8 px của đỉnh và không trên badge) thêm đỉnh tại điểm gần nhất trên cạnh, ngay sau đỉnh đầu của cạnh (cạnh đóng: thêm vào cuối đường bao). Click thì đỉnh được thêm tại vị trí nhấn và hình không đổi; nhấn + kéo thì đỉnh mới đi theo con trỏ và giữ ở nơi thả. Thả làm vi phạm A-3/A-5 thì bị từ chối. Esc khi kéo thì hủy. Một bước undo `Add vertex`; Auto → Manual. Có hover cue.",
+      "actors": [
+       "Người dùng"
+      ],
+      "business_rules": [
+       "Chỉ hoạt động ở chế độ edit.",
+       "Nhấn trong 6 px của một cạnh (hai phía đường), không trong 8 px của đỉnh và không trên badge, thì thêm một đỉnh tại điểm gần nhất của cạnh đó.",
+       "Đỉnh mới được chèn ngay sau đỉnh đầu của cạnh; với cạnh đóng thì chèn ở cuối đường bao.",
+       "Click (thả dưới ngưỡng kéo): đỉnh được thêm tại chỗ nhấn, hình không đổi nên A-3 / A-5 vẫn đúng.",
+       "Nhấn + kéo (quá ngưỡng): đỉnh mới đi theo con trỏ trong cùng một thao tác, có cảnh báo trực tiếp, và nằm ở nơi thả.",
+       "Thả làm vi phạm A-3 / A-5 thì bị từ chối: region quay về hình trước đó không có đỉnh mới và hiện gợi ý.",
+       "Esc khi đang kéo thì hủy, không thêm đỉnh.",
+       "Một bước undo, tên `Add vertex`.",
+       "Auto → Manual; ai_original giữ hình trước lần sửa đầu tiên.",
+       "Không thêm đỉnh nếu cách một đỉnh hiện có trong 0.001 px ảnh.",
+       "Cạnh ngắn hơn khoảng 16 px trên màn hình không thể bắt ở giữa (vùng đỉnh phủ hết): phải zoom vào.",
+       "Hover cue: khi không nhấn nút, con trỏ trong 6 px của cạnh hiện vòng tròn trắng viền màu nhãn có dấu `+` tại điểm gần nhất của cạnh và con trỏ chữ thập.",
+       "Hover cue không hiện khi gần đỉnh hoặc trên badge, khi đang vẽ hoặc đang kéo, sau khi con trỏ rời ảnh, hoặc ngoài chế độ edit."
+      ],
+      "acceptance_criteria": [
+       "Click trong 6 px của một cạnh ở edit mode: số đỉnh tăng 1, đỉnh nằm tại điểm gần nhất trên cạnh, hình không đổi.",
+       "Click trên cạnh đóng (cạnh cuối nối về đỉnh đầu): đỉnh được thêm vào cuối đường bao.",
+       "Nhấn trên cạnh và kéo tới vị trí hợp lệ: đỉnh mới nằm tại nơi thả.",
+       "Nhấn trên cạnh và kéo ra ngoài ảnh (hoặc làm tự cắt) rồi thả: hình về như cũ không có đỉnh mới, hiện gợi ý.",
+       "Nhấn trên cạnh, kéo rồi nhấn Esc: không có đỉnh nào được thêm.",
+       "Thêm đỉnh trên region Auto: thành Manual, ai_original giữ hình cũ, undo có tên `Add vertex` và là một bước.",
+       "Nhấn cách một đỉnh hiện có ≤ 0.001 px ảnh: không thêm đỉnh.",
+       "Hover trong 6 px của cạnh ở edit mode: hiện vòng tròn trắng có `+` và con trỏ chữ thập; ngoài các điều kiện đó hoặc ngoài edit mode thì không hiện."
+      ],
+      "source_refs": [
+       "§AI01VE.5.4-p1"
+      ],
+      "test_cases": 26
+     },
+     {
+      "id": "REQ-AI01VE-AI01-016",
+      "module": "AI01",
+      "type": "functional",
+      "title": "Xóa đỉnh (Delete vertex) bằng menu chuột phải",
+      "description": "Ở chế độ edit, chuột phải trong 8 px của một đỉnh của region đang edit (badge được kiểm tra trước) mở menu có mục `Delete vertex`; region vẫn được chọn và ở edit mode. Mục bị vô hiệu khi đường bao chỉ còn 3 đỉnh. Xóa làm vi phạm A-3 thì bị từ chối kèm gợi ý. Một bước undo `Delete vertex`; Auto → Manual. Không có phím tắt; Delete vẫn xóa cả region.",
+      "actors": [
+       "Người dùng"
+      ],
+      "business_rules": [
+       "Chỉ hoạt động ở chế độ edit.",
+       "Chuột phải trong 8 px của một đỉnh của region đang edit mở menu có mục `Delete vertex`; badge được kiểm tra trước.",
+       "Sau khi mở menu, region vẫn được chọn và ở edit mode.",
+       "Mục `Delete vertex` bị vô hiệu (disabled) khi đường bao có 3 đỉnh (không cho xóa tại 3 đỉnh).",
+       "Xóa đỉnh làm vi phạm A-3 (tự cắt) thì bị từ chối kèm gợi ý và không có gì thay đổi.",
+       "Một bước undo, tên `Delete vertex`.",
+       "Auto → Manual; ai_original giữ hình trước lần sửa đầu tiên.",
+       "Không có phím tắt xóa đỉnh; phím Delete vẫn xóa cả region.",
+       "Chuột phải ở chỗ khác không thay đổi hành vi."
+      ],
+      "acceptance_criteria": [
+       "Edit mode, chuột phải trong 8 px của đỉnh khi polygon có > 3 đỉnh: menu có `Delete vertex` ở trạng thái bật; chọn thì đỉnh bị xóa.",
+       "Polygon đúng 3 đỉnh: mục `Delete vertex` bị vô hiệu.",
+       "Xóa đỉnh làm hình tự cắt: bị từ chối, hiện gợi ý, hình không đổi.",
+       "Xóa đỉnh hợp lệ: undo có tên `Delete vertex` và là một bước; Ctrl+Z khôi phục đỉnh.",
+       "Xóa đỉnh trên region Auto: thành Manual, ai_original giữ hình cũ.",
+       "Sau khi mở menu, region vẫn được chọn và ở edit mode.",
+       "Chuột phải ngoài edit mode hoặc cách đỉnh > 8 px: không mở menu `Delete vertex`.",
+       "Nhấn phím Delete khi một đỉnh đang được nhắm: xóa cả region (không xóa riêng đỉnh)."
+      ],
+      "source_refs": [
+       "§AI01VE.5.4-p1"
+      ],
+      "test_cases": 18
+     },
+     {
+      "id": "REQ-AI01VE-AI01-017",
+      "module": "AI01",
+      "type": "functional",
+      "title": "Sao chép một polygon (Ctrl+C)",
+      "description": "Ctrl+C khi có region được chọn sao chép hình, nhãn và thuộc tính (không gồm ID) vào clipboard trong ứng dụng của module hiện tại (mỗi module một polygon). Nguồn không bị thay đổi. Không chọn gì thì không có gì xảy ra (im lặng).",
+      "actors": [
+       "Người dùng"
+      ],
+      "business_rules": [
+       "Ctrl+C với một region được chọn sao chép hình, nhãn và thuộc tính (không gồm ID) vào clipboard nội bộ của module hiện tại.",
+       "Mỗi module chỉ giữ một polygon trong clipboard.",
+       "Region nguồn không bao giờ bị thay đổi bởi thao tác copy.",
+       "Không chọn region nào thì Ctrl+C không làm gì (im lặng)."
+      ],
+      "acceptance_criteria": [
+       "Chọn một region, Ctrl+C: clipboard AI-01 chứa hình, nhãn, thuộc tính của region (không có ID); region nguồn không đổi.",
+       "Copy region khác sau đó: clipboard chỉ còn polygon mới nhất.",
+       "Không chọn region nào, Ctrl+C: không có thông báo hay thay đổi nào."
+      ],
+      "source_refs": [
+       "§AI01VE.5.4-p1"
+      ],
+      "test_cases": 9
+     },
+     {
+      "id": "REQ-AI01VE-AI01-018",
+      "module": "AI01",
+      "type": "functional",
+      "title": "Dán một polygon (Ctrl+V)",
+      "description": "Ctrl+V tạo region mới trên frame và slice hiện tại cùng tọa độ ảnh: ID mới, Manual, visible, không có ai_original (kể cả nguồn là Auto). Region mới được chọn và ở edit mode. Cùng frame + slice với nguồn thì lệch +10 px ảnh theo x và y. Chế độ composite: frame hiện tại, slice của region nguồn. Bị từ chối kèm gợi ý ngoài ảnh nếu kích thước ảnh khác nguồn hoặc có đỉnh ra ngoài ảnh (không scale, không clamp). Clipboard sống qua điều hướng frame/slice, chỉ dùng trong module gốc, bị xóa khi đổi giếng hoặc dish. Clipboard rỗng thì im lặng. Có thể undo.",
+      "actors": [
+       "Người dùng"
+      ],
+      "business_rules": [
+       "Ctrl+V tạo một region mới trên frame và slice hiện tại tại cùng tọa độ ảnh.",
+       "Region mới có ID mới, Source = Manual, visible, không có ai_original (kể cả khi nguồn là Auto).",
+       "Region mới được chọn và ở edit mode.",
+       "Nếu cùng frame + slice với nguồn thì region mới lệch +10 px ảnh theo cả x và y.",
+       "Ở chế độ composite: dùng frame hiện tại và chỉ số slice của region nguồn.",
+       "Bị từ chối kèm gợi ý ngoài ảnh nếu kích thước ảnh khác nguồn hoặc có đỉnh nằm ngoài ảnh (không scale, không clamp).",
+       "Clipboard được giữ khi đổi frame/slice (dán nhiều lần được).",
+       "Clipboard chỉ dùng trong module gốc của nó.",
+       "Clipboard bị xóa khi đổi giếng hoặc dish.",
+       "Clipboard rỗng thì Ctrl+V không làm gì (im lặng).",
+       "Thao tác dán có thể undo."
+      ],
+      "acceptance_criteria": [
+       "Copy rồi dán trên cùng frame + slice: region mới lệch +10 px ảnh theo x và y, Source = Manual, ID mới, không có ai_original, được chọn và ở edit mode.",
+       "Copy region Auto rồi dán: region mới là Manual và không có ai_original.",
+       "Dán ở frame/slice khác: region mới nằm tại cùng tọa độ ảnh trên frame + slice hiện tại (không lệch +10).",
+       "Dán khi sau khi dịch +10 px có đỉnh ra ngoài ảnh: bị từ chối, hiện gợi ý ngoài ảnh, không tạo region.",
+       "Dán khi kích thước ảnh khác ảnh nguồn: bị từ chối với gợi ý ngoài ảnh, không scale.",
+       "Dán nhiều lần sau một lần copy (kể cả sau khi đổi frame/slice): mỗi lần tạo một region mới.",
+       "Đổi giếng hoặc dish: clipboard bị xóa, Ctrl+V không làm gì.",
+       "Clipboard rỗng, Ctrl+V: im lặng, không thay đổi.",
+       "Ctrl+Z sau khi dán: region mới bị gỡ."
+      ],
+      "source_refs": [
+       "§AI01VE.5.4-p1"
+      ],
+      "test_cases": 22
+     },
+     {
+      "id": "REQ-AI01VE-AI01-019",
+      "module": "AI01",
+      "type": "functional",
+      "title": "Sao chép / dán nhiều region",
+      "description": "Ctrl+C (hoặc menu bảng `Copy n regions`) sao chép mọi region đang chọn theo thứ tự bảng. Ctrl+V dán tất cả lên frame + slice hiện tại trong một bước undo (`Paste n regions`), mỗi region theo quy tắc dán một region. Region ra ngoài ảnh bị bỏ qua kèm gợi ý. Các region dán đều được chọn, không ở edit mode. Một region copy thì hành vi như dán một region.",
+      "actors": [
+       "Người dùng"
+      ],
+      "business_rules": [
+       "Ctrl+C (hoặc menu bảng `Copy n regions`) sao chép mọi region đang chọn, theo thứ tự bảng.",
+       "Ctrl+V dán tất cả lên frame + slice hiện tại như một bước undo, tên `Paste n regions`.",
+       "Mỗi region dán theo quy tắc dán một region: lệch +10 px khi cùng frame + slice, slice của nguồn khi composite, Manual, không có ai_original.",
+       "Region sẽ ra ngoài ảnh bị bỏ qua kèm gợi ý dạng `2 of 3 regions pasted – 1 outside the image`.",
+       "Các region đã dán đều được chọn và không ở edit mode.",
+       "Khi chỉ copy một region thì hành vi như dán một region (được chọn + edit mode)."
+      ],
+      "acceptance_criteria": [
+       "Chọn 3 region, Ctrl+C rồi Ctrl+V: tạo 3 region mới, một bước undo `Paste 3 regions`; Ctrl+Z gỡ cả 3.",
+       "Menu bảng có `Copy n regions` với n = số region đã chọn.",
+       "Dán 3 region mà 1 region ra ngoài ảnh: 2 region được dán và hiện gợi ý `2 of 3 regions pasted – 1 outside the image`.",
+       "Sau khi dán nhiều region: tất cả được chọn và không ở edit mode.",
+       "Copy đúng 1 region rồi dán: region mới được chọn và ở edit mode."
+      ],
+      "source_refs": [
+       "§AI01VE.5.4-p1"
+      ],
+      "test_cases": 20
+     },
+     {
+      "id": "REQ-AI01VE-AI01-020",
+      "module": "AI01",
+      "type": "functional",
+      "title": "Kết quả sửa: Auto chuyển Manual, giữ hình gốc AI, cập nhật tức thì",
+      "description": "Khi sửa một region Auto, Source chuyển Auto → Manual và hình gốc do AI được lưu trong ai_original; dòng bảng và ảnh cập nhật ngay.",
+      "actors": [
+       "Người dùng",
+       "AI"
+      ],
+      "business_rules": [
+       "Sửa region Auto thì Source chuyển Auto → Manual.",
+       "Hình AI gốc được giữ trong ai_original.",
+       "Dòng bảng và ảnh cập nhật ngay lập tức sau khi sửa."
+      ],
+      "acceptance_criteria": [
+       "Sau khi sửa hợp lệ region Auto: cột Source hiển thị Manual.",
+       "ai_original chứa hình AI trước lần sửa đầu tiên.",
+       "Dòng bảng và hình trên ảnh phản ánh thay đổi ngay mà không cần thao tác thêm."
+      ],
+      "source_refs": [
+       "§AI01VE.5.4-p1",
+       "§AI01VE.5.4-p3"
+      ],
+      "test_cases": 12
+     },
+     {
+      "id": "REQ-AI01VE-AI01-021",
+      "module": "AI01",
+      "type": "functional",
+      "title": "Ẩn/hiện và xóa region qua biểu tượng trên dòng bảng",
+      "description": "Biểu tượng mắt trên dòng bảng ẩn/hiện region. Xóa region bằng chọn + phím Delete hoặc biểu tượng thùng rác, kèm toast Undo.",
+      "actors": [
+       "Người dùng"
+      ],
+      "business_rules": [
+       "Hide / show: dùng biểu tượng mắt trên dòng bảng.",
+       "Remove: chọn region + phím Delete, hoặc biểu tượng thùng rác, kèm toast Undo."
+      ],
+      "acceptance_criteria": [
+       "Bấm biểu tượng mắt trên dòng: region đổi giữa trạng thái ẩn và hiện (trường hidden đổi).",
+       "Bấm biểu tượng thùng rác: region bị xóa và hiện toast có nút Undo.",
+       "Chọn region rồi nhấn Delete: region bị xóa và hiện toast có nút Undo."
+      ],
+      "source_refs": [
+       "§AI01VE.5.4-p2"
+      ],
+      "test_cases": 16
+     },
+     {
+      "id": "REQ-AI01VE-AI01-022",
+      "module": "AI01",
+      "type": "functional",
+      "title": "Phím Delete xóa region đang chọn",
+      "description": "Phím Delete xóa region đang chọn (SelectedRegion) của module hiện tại, giống biểu tượng thùng rác: một bước undo (AiRemoveRegionCommand), toast `Region removed` có Undo. Hoạt động cả khi region không ở frame + slice đang hiển thị hoặc đang ẩn. Region đang edit cũng bị xóa; edit mode và selection kết thúc. Bị bỏ qua trong một số trạng thái; chỉ hoạt động trên tab Feedback, module cho phép vẽ, và không kích hoạt khi đang gõ vào ô văn bản.",
+      "actors": [
+       "Người dùng"
+      ],
+      "business_rules": [
+       "Delete xóa region đang chọn của module hiện tại, giống thùng rác trên dòng.",
+       "Thao tác xóa là một bước undo (AiRemoveRegionCommand).",
+       "Sau khi xóa hiện toast `Region removed` có Undo.",
+       "Hoạt động dù region có nằm trên frame + slice đang hiển thị hay không, và cả khi region đang ẩn.",
+       "Không chọn gì thì Delete không làm gì (im lặng).",
+       "Region đang ở edit mode cũng bị xóa; edit mode và selection kết thúc.",
+       "Delete bị bỏ qua khi đang vẽ hình dở (Key Point / Polygon).",
+       "Delete bị bỏ qua khi một edit drag đang được nhấn hoặc đang diễn ra.",
+       "Delete bị bỏ qua khi một timeline drag đang diễn ra.",
+       "Delete chỉ hoạt động trên tab Feedback và trong module mà việc vẽ được bật.",
+       "Delete không kích hoạt khi đang gõ trong ô văn bản."
+      ],
+      "acceptance_criteria": [
+       "Chọn region, nhấn Delete: region và dòng bảng bị xóa, toast `Region removed` có nút Undo.",
+       "Bấm Undo (hoặc Ctrl+Z): region được khôi phục; một bước undo duy nhất.",
+       "Chọn dòng của region ở frame/slice khác rồi nhấn Delete: region vẫn bị xóa.",
+       "Chọn region đang ẩn rồi nhấn Delete: region vẫn bị xóa.",
+       "Region đang ở edit mode, nhấn Delete: region bị xóa, edit mode và selection kết thúc.",
+       "Không chọn region nào, nhấn Delete: không có gì xảy ra.",
+       "Đang vẽ dở, đang giữ chuột kéo edit, hoặc đang kéo timeline: Delete không xóa gì.",
+       "Đang gõ trong ô văn bản (ví dụ Memo): Delete chỉ xóa ký tự, không xóa region.",
+       "Ở tab khác Feedback: Delete không xóa region."
+      ],
+      "source_refs": [
+       "§AI01VE.5.4-p3"
+      ],
+      "test_cases": 19
+     },
+     {
+      "id": "REQ-AI01VE-AI01-023",
+      "module": "AI01",
+      "type": "constraint",
+      "title": "Mô hình dữ liệu Region của AI-01",
+      "description": "Region gồm: id, module (AI01 | AI02 | AI05 | AI06), label, frame_time, frame_index, slice, slice_offset (µm), outer: Polygon, inner: Polygon|null (chỉ Ring), source (Auto|Manual), hidden, ai_original: Region|null. Region AI-01 là polygon đơn nên inner = null.",
+      "actors": [],
+      "business_rules": [
+       "Region có các trường: id, module, label, frame_time, frame_index, slice, slice_offset (µm), outer, inner, source, hidden, ai_original.",
+       "module nhận một trong các giá trị AI01, AI02, AI05, AI06 (AI-01 PN dùng AI01).",
+       "outer là Polygon; inner là Polygon hoặc null và chỉ dùng cho Ring (AI-01 không có Ring nên inner = null).",
+       "source nhận Auto hoặc Manual.",
+       "ai_original là Region hoặc null.",
+       "Không có trường lưu công cụ vẽ (Polygon / Key Point) trong dữ liệu region."
+      ],
+      "acceptance_criteria": [
+       "Region PN do người dùng vẽ có module = AI01, label = PN, source = Manual, inner = null, ai_original = null.",
+       "Region PN do AI sinh ra có source = Auto và ai_original = null cho đến khi người dùng sửa.",
+       "Mỗi region lưu frame_time, frame_index, slice, slice_offset của ảnh lúc tạo."
+      ],
+      "source_refs": [
+       "§AI01VE.5.4-p3",
+       "§AI01VE.0-p1",
+       "§AI01VE.5.2-p1"
+      ],
+      "test_cases": 11
+     }
+    ]
+   },
+   {
+    "spec_id": "AI01BANG",
+    "role_matrix": [
+     {
+      "role": "Người dùng (annotator)",
+      "allowed_actions": [
+       "Hover timeline để xem tooltip",
+       "Click/nhấn trong phạm vi hợp lệ để nhảy tới frame gần nhất",
+       "Kéo marker frame hiện tại để scrub; Esc để huỷ kéo",
+       "Click hàng bảng để chọn và nhảy tới frame/slice; double-click để vào edit mode",
+       "Sửa region (kéo đỉnh, thêm đỉnh trên cạnh, Delete vertex bằng chuột phải) khi đang ở edit mode",
+       "Hide / Remove region bằng biểu tượng mắt / thùng rác"
+      ],
+      "denied_actions": [
+       "Click vào vùng mờ trước frame đầu / sau frame cuối (bị bỏ qua)",
+       "Kéo đường \"現在\" (không kéo được)",
+       "Sửa record không ở edit mode (chỉ record đang ở edit mode sửa được, §3.6)",
+       "Thao tác kéo vi phạm A-3 / A-5 (bị từ chối khi thả)"
+      ]
+     },
+     {
+      "role": "AI",
+      "allowed_actions": [
+       "Tạo record có Source = Auto (hiển thị trong bảng và timeline)"
+      ],
+      "denied_actions": []
+     }
+    ],
+    "requirements": [
+     {
+      "id": "REQ-AI01BANG-TIMELINE-001",
+      "module": "TIMELINE",
+      "type": "functional",
+      "title": "Dải Legend và cờ \"現在\" của timeline",
+      "description": "Dải ngang trên cùng của timeline (Y 0–14 px) hiển thị chú thích màu của module đang chọn (AI-01) và cờ \"現在\" kèm số giờ.",
+      "actors": [
+       "Người dùng (annotator)"
+      ],
+      "business_rules": [
+       "Các dải ngang xếp từ trên xuống: Legend + cờ \"現在\" (Y 0–14 px), Label lane (Y 17–29 px), Phase band (Y 31–53 px), Image availability (Y 53–59 px), Hour axis (Y 62–80 px).",
+       "Dải Legend hiển thị chú thích màu của module đang hoạt động.",
+       "Cờ \"現在\" có dạng `現在 : <hours>h`, ví dụ `現在 : 186h`."
+      ],
+      "acceptance_criteria": [
+       "Với module AI-01, dải trên cùng hiển thị legend màu và cờ theo đúng định dạng `現在 : <hours>h`.",
+       "Năm dải được vẽ đúng thứ tự trên xuống và đúng khoảng Y quy định, không chồng lấn."
+      ],
+      "source_refs": [
+       "§AI01BANG.3.1-p1",
+       "§AI01BANG.3.1-p2"
+      ],
+      "test_cases": 9
+     },
+     {
+      "id": "REQ-AI01BANG-TIMELINE-002",
+      "module": "TIMELINE",
+      "type": "functional",
+      "title": "Dải Phase band và trục giờ (Hour axis)",
+      "description": "Timeline chia 4 giai đoạn theo giờ và có trục giờ với các vạch cố định.",
+      "actors": [
+       "Người dùng (annotator)"
+      ],
+      "business_rules": [
+       "Phase band (Y 31–53 px) gồm 4 giai đoạn: 0–20 h, 20–68 h, 68–168 h, 168–240 h.",
+       "Hour axis (Y 62–80 px) có vạch (tick) tại 0, 20, 68, 168, 240 h."
+      ],
+      "acceptance_criteria": [
+       "Ranh giới các giai đoạn nằm đúng ở 20 h, 68 h, 168 h theo công thức vị trí.",
+       "Trục giờ hiện đúng 5 vạch 0, 20, 68, 168, 240 h."
+      ],
+      "source_refs": [
+       "§AI01BANG.3.1-p2"
+      ],
+      "test_cases": 10
+     },
+     {
+      "id": "REQ-AI01BANG-TIMELINE-003",
+      "module": "TIMELINE",
+      "type": "functional",
+      "title": "Dải Image availability (có ảnh / chưa có ảnh)",
+      "description": "Dải Y 53–59 px phân biệt vùng thời gian đã có ảnh và chưa có ảnh bằng sắc độ đậm/nhạt.",
+      "actors": [
+       "Người dùng (annotator)"
+      ],
+      "business_rules": [
+       "Màu đậm = đã có ảnh (画像あり); màu nhạt = chưa có ảnh (画像なし)."
+      ],
+      "acceptance_criteria": [
+       "Vùng thời gian có ảnh của giếng được vẽ đậm; vùng chưa có ảnh được vẽ nhạt."
+      ],
+      "source_refs": [
+       "§AI01BANG.3.1-p2"
+      ],
+      "test_cases": 14
+     },
+     {
+      "id": "REQ-AI01BANG-TIMELINE-004",
+      "module": "TIMELINE",
+      "type": "constraint",
+      "title": "Công thức vị trí ngang trên timeline",
+      "description": "Vị trí x của một thời điểm trên timeline được tính theo công thức cố định phụ thuộc chiều rộng widget.",
+      "actors": [],
+      "business_rules": [
+       "x = 8 + hours × (width − 16) / 240.",
+       "Thang thời gian là 0–240 h; lề trái/phải mỗi bên 8 px (suy ra từ công thức)."
+      ],
+      "acceptance_criteria": [
+       "hours = 0 cho x = 8; hours = 240 cho x = width − 8.",
+       "Mark, marker, vạch trục giờ và đường \"現在\" đều đặt theo công thức này ở nhiều độ rộng cửa sổ khác nhau."
+      ],
+      "source_refs": [
+       "§AI01BANG.3.1-p3"
+      ],
+      "test_cases": 19
+     },
+     {
+      "id": "REQ-AI01BANG-TIMELINE-005",
+      "module": "TIMELINE",
+      "type": "functional",
+      "title": "Đường dọc \"現在\" cắt toàn bộ timeline và không kéo được",
+      "description": "Một đường dọc \"現在\" đi qua toàn bộ chiều cao timeline; đường này không phải marker kéo thả.",
+      "actors": [
+       "Người dùng (annotator)"
+      ],
+      "business_rules": [
+       "Đường dọc \"現在\" cắt qua toàn bộ timeline.",
+       "Đường \"現在\" giữ nguyên khi có marker frame hiện tại và không kéo được."
+      ],
+      "acceptance_criteria": [
+       "Đường \"現在\" chạy suốt chiều cao timeline.",
+       "Kéo thử đường \"現在\" không làm đổi frame hay vị trí đường."
+      ],
+      "source_refs": [
+       "§AI01BANG.3.1-p3",
+       "§AI01BANG.3.1-p4"
+      ],
+      "test_cases": 8
+     },
+     {
+      "id": "REQ-AI01BANG-TIMELINE-006",
+      "module": "TIMELINE",
+      "type": "functional",
+      "title": "Label lane: mỗi frame có ≥ 1 region hiển thị có một dấu chấm (AI-01)",
+      "description": "Label lane của AI-01 vẽ đúng một chấm màu nhãn tại mỗi frame có ít nhất một region hiển thị trên bất kỳ slice nào.",
+      "actors": [
+       "Người dùng (annotator)"
+      ],
+      "business_rules": [
+       "AI-01: chấm tròn đặc, màu nhãn theo bảng màu chung, tại mọi frame có ≥ 1 region (visible).",
+       "Tính region trên bất kỳ slice nào của frame đó.",
+       "Nhiều record trên một frame vẫn chỉ một mark; tooltip hiển thị số lượng.",
+       "Frame không có record thì không hiển thị gì.",
+       "Không dùng một màu chung cho mọi module; màu theo nhãn/nhóm của bảng màu chung."
+      ],
+      "acceptance_criteria": [
+       "Frame có 1 region trên 1 slice: có đúng 1 chấm.",
+       "Frame có nhiều region trên nhiều slice: vẫn đúng 1 chấm, tooltip hiển thị số lượng.",
+       "Frame không có region: không có chấm."
+      ],
+      "source_refs": [
+       "§AI01BANG.3.1-p4",
+       "§AI01BANG.3.1-p5",
+       "§AI01BANG.3.1-p6"
+      ],
+      "test_cases": 11
+     },
+     {
+      "id": "REQ-AI01BANG-TIMELINE-007",
+      "module": "TIMELINE",
+      "type": "functional",
+      "title": "Mark của label lane cập nhật trực tiếp và bỏ qua record bị ẩn",
+      "description": "Mark được cập nhật ngay khi dữ liệu thay đổi; record ẩn không được đánh dấu.",
+      "actors": [
+       "Người dùng (annotator)"
+      ],
+      "business_rules": [
+       "Record bị ẩn (Hide) không được đánh dấu; frame mà mọi record đều ẩn thì không có mark.",
+       "Mark cập nhật ngay khi tạo, xoá, dán, chuyển sang frame/slice khác, ẩn/hiện, và undo/redo."
+      ],
+      "acceptance_criteria": [
+       "Tạo region mới trên frame chưa có record: chấm xuất hiện ngay.",
+       "Xoá region cuối cùng của frame: chấm biến mất ngay; undo: chấm xuất hiện lại.",
+       "Ẩn region duy nhất của frame: chấm biến mất; hiện lại: chấm quay lại.",
+       "Frame có 2 region, ẩn 1: vẫn còn chấm.",
+       "Dán region và chuyển region sang frame/slice khác: mark ở frame cũ và mới cập nhật đúng."
+      ],
+      "source_refs": [
+       "§AI01BANG.3.1-p4"
+      ],
+      "test_cases": 16
+     },
+     {
+      "id": "REQ-AI01BANG-TIMELINE-008",
+      "module": "TIMELINE",
+      "type": "functional",
+      "title": "Chấm của frame hiện tại được vẽ lớn hơn kèm vòng",
+      "description": "Tại frame đang hiển thị, chấm AI-01 to hơn và có vòng trắng mảnh cùng vòng ngoài màu chấm.",
+      "actors": [
+       "Người dùng (annotator)"
+      ],
+      "business_rules": [
+       "Chấm của frame hiện tại có bán kính 5 px.",
+       "Chấm có vòng trắng mảnh bên ngoài và một vòng ngoài cùng màu chấm.",
+       "Đường viền nhìn thấy được là màu chấm (làm rõ D-201)."
+      ],
+      "acceptance_criteria": [
+       "Chấm ở frame hiện tại lớn hơn chấm ở các frame khác (bán kính 5 px).",
+       "Khi đổi frame, kiểu chấm lớn chuyển sang frame mới."
+      ],
+      "source_refs": [
+       "§AI01BANG.3.1-p6"
+      ],
+      "test_cases": 8
+     },
+     {
+      "id": "REQ-AI01BANG-TIMELINE-009",
+      "module": "TIMELINE",
+      "type": "constraint",
+      "title": "Mỗi module cung cấp mark cho timeline qua TimelineMarks(currentFrame)",
+      "description": "Table model của module cung cấp mark qua TimelineMarks(currentFrame); timeline chỉ vẽ.",
+      "actors": [],
+      "business_rules": [
+       "Table model của mỗi module cung cấp mark qua `TimelineMarks(currentFrame)`; timeline chỉ vẽ mark đó."
+      ],
+      "acceptance_criteria": [
+       "Mark của AI-01 trên timeline khớp với dữ liệu trong Feedback table (chỉ các record hiển thị)."
+      ],
+      "source_refs": [
+       "§AI01BANG.3.1-p4"
+      ],
+      "test_cases": 11
+     },
+     {
+      "id": "REQ-AI01BANG-TIMELINE-010",
+      "module": "TIMELINE",
+      "type": "functional",
+      "title": "Phạm vi hợp lệ của timeline và vùng bị làm mờ",
+      "description": "Chỉ các frame của giếng hiện tại (từ frame đầu đến frame cuối) là đích hợp lệ; ngoài vùng đó bị làm mờ và bỏ qua click.",
+      "actors": [
+       "Người dùng (annotator)"
+      ],
+      "business_rules": [
+       "Đích hợp lệ là các frame của giếng hiện tại, từ frame đầu đến frame cuối.",
+       "Vùng trước frame đầu và sau frame cuối được vẽ mờ (muted) kèm con trỏ not-allowed.",
+       "Click vào vùng mờ bị bỏ qua.",
+       "Ngoại lệ: press trong hit area của marker vẫn bắt marker, kể cả phần hit area nằm trong vùng mờ."
+      ],
+      "acceptance_criteria": [
+       "Click trước frame đầu: không đổi frame, con trỏ not-allowed khi hover.",
+       "Click sau frame cuối: không đổi frame.",
+       "Tại frame cuối, press phần hit area của marker nằm trong vùng mờ vẫn bắt được marker."
+      ],
+      "source_refs": [
+       "§AI01BANG.3.1-p4"
+      ],
+      "test_cases": 16
+     },
+     {
+      "id": "REQ-AI01BANG-TIMELINE-011",
+      "module": "TIMELINE",
+      "type": "functional",
+      "title": "Tooltip khi hover timeline",
+      "description": "Hover hiển thị tooltip gồm thời gian, số thứ tự frame và các mark dưới con trỏ (nhãn, số lượng).",
+      "actors": [
+       "Người dùng (annotator)"
+      ],
+      "business_rules": [
+       "Tooltip có dạng `HH:MM · Frame n/N` cộng với các mark dưới con trỏ (nhãn và số lượng).",
+       "Tooltip hover bị chặn trong khi đang kéo."
+      ],
+      "acceptance_criteria": [
+       "Hover lên chấm có nhiều region: tooltip hiện thời gian, Frame n/N, nhãn (PN) và số lượng.",
+       "Trong lúc kéo marker, tooltip hover thông thường không hiện."
+      ],
+      "source_refs": [
+       "§AI01BANG.3.1-p3",
+       "§AI01BANG.3.1-p4"
+      ],
+      "test_cases": 9
+     },
+     {
+      "id": "REQ-AI01BANG-TIMELINE-012",
+      "module": "TIMELINE",
+      "type": "functional",
+      "title": "Click/nhấn trên timeline nhảy tới frame gần nhất và bắt marker",
+      "description": "Nhấn trong phạm vi hợp lệ nhưng ngoài hit area của marker nhảy ngay tới frame hợp lệ gần nhất và bắt marker; nhả chuột không di chuyển là click điều hướng, tiếp tục kéo là scrub.",
+      "actors": [
+       "Người dùng (annotator)"
+      ],
+      "business_rules": [
+       "Press trong phạm vi hợp lệ, ngoài hit area marker: nhảy ngay tới frame hợp lệ gần nhất và bắt marker.",
+       "Nhả chuột không di chuyển = click-to-navigate.",
+       "Tiếp tục kéo thì scrub giống kéo marker (press-and-drag scrub từ bất kỳ điểm nào trong phạm vi hợp lệ).",
+       "Con trỏ pointing hand ở vùng hợp lệ còn lại."
+      ],
+      "acceptance_criteria": [
+       "Click giữa hai frame: viewer hiển thị frame gần nhất.",
+       "Press-and-drag từ điểm bất kỳ trong phạm vi hợp lệ: marker và viewer theo con trỏ.",
+       "Press ở vùng mờ (ngoài hit area marker) bị bỏ qua."
+      ],
+      "source_refs": [
+       "§AI01BANG.3.1-p3",
+       "§AI01BANG.3.1-p4"
+      ],
+      "test_cases": 13
+     },
+     {
+      "id": "REQ-AI01BANG-TIMELINE-013",
+      "module": "TIMELINE",
+      "type": "functional",
+      "title": "Marker frame hiện tại",
+      "description": "Một đường dọc mảnh có tam giác nhỏ ở trên thể hiện frame đang hiển thị và theo mọi cách đổi frame.",
+      "actors": [
+       "Người dùng (annotator)"
+      ],
+      "business_rules": [
+       "Marker là đường dọc màu #333, dày 1.5 px, đi qua label lane và phase band, có tam giác nhỏ phía trên.",
+       "Marker theo mọi cách đổi frame khác (slider, ←/→, nhảy từ hàng của bảng).",
+       "Các mark (chấm...) vẫn hiển thị dưới marker."
+      ],
+      "acceptance_criteria": [
+       "Đổi frame bằng slider, phím ←/→ hoặc click hàng bảng: marker di chuyển tới frame mới.",
+       "Marker không che mất chấm mark ở cùng vị trí."
+      ],
+      "source_refs": [
+       "§AI01BANG.3.1-p4"
+      ],
+      "test_cases": 11
+     },
+     {
+      "id": "REQ-AI01BANG-TIMELINE-014",
+      "module": "TIMELINE",
+      "type": "functional",
+      "title": "Kéo marker: vùng bắt (hit area)",
+      "description": "Nhấn vào marker (đường hoặc tam giác) rồi kéo ngang để scrub; hit area là ±6 px quanh đường, cao bằng label lane + phase band, cộng thêm bounding box của tam giác.",
+      "actors": [
+       "Người dùng (annotator)"
+      ],
+      "business_rules": [
+       "Hit area = ±6 px quanh đường marker, toàn bộ chiều cao label lane + phase band, cộng bounding box của tam giác.",
+       "Trong hit area, marker ưu tiên hơn click-to-navigate và hơn quy tắc vùng mờ."
+      ],
+      "acceptance_criteria": [
+       "Press cách đường marker 6 px (biên): bắt marker; cách 7 px: không bắt marker (xử lý như click thường).",
+       "Press vào tam giác bắt được marker.",
+       "Press ở phần hit area nằm ngoài vùng hợp lệ vẫn bắt marker."
+      ],
+      "source_refs": [
+       "§AI01BANG.3.1-p4"
+      ],
+      "test_cases": 11
+     },
+     {
+      "id": "REQ-AI01BANG-TIMELINE-015",
+      "module": "TIMELINE",
+      "type": "functional",
+      "title": "Kéo marker: bám theo con trỏ, snap vào frame hợp lệ",
+      "description": "Marker được vẽ tại frame đã snap (frame hợp lệ gần con trỏ nhất), không bao giờ nằm giữa hai frame và không vượt frame đầu/cuối; kéo bắt đầu từ marker vẫn theo dõi khi con trỏ ra khỏi timeline.",
+      "actors": [
+       "Người dùng (annotator)"
+      ],
+      "business_rules": [
+       "Marker vẽ tại frame đã snap, không nằm giữa hai frame; viewer hiển thị frame đó.",
+       "Marker không đi trước frame đầu hoặc sau frame cuối (vd frame cuối 18:30 thì marker dừng ở 18:30).",
+       "Kéo bắt đầu trên marker vẫn theo dõi con trỏ và snap kể cả khi con trỏ rời timeline theo chiều ngang hoặc dọc.",
+       "Con trỏ kéo ra ngoài phạm vi vẫn snap vào frame hợp lệ gần nhất."
+      ],
+      "acceptance_criteria": [
+       "Kéo giữa hai frame: marker nhảy tới frame gần nhất.",
+       "Kéo quá frame cuối: marker dừng ở frame cuối; quá frame đầu: dừng ở frame đầu.",
+       "Kéo con trỏ ra ngoài timeline theo chiều dọc: marker vẫn theo con trỏ ngang."
+      ],
+      "source_refs": [
+       "§AI01BANG.3.1-p4"
+      ],
+      "test_cases": 12
+     },
+     {
+      "id": "REQ-AI01BANG-TIMELINE-016",
+      "module": "TIMELINE",
+      "type": "non_functional",
+      "title": "Giới hạn tần suất yêu cầu frame khi kéo (throttle 100 ms)",
+      "description": "Khi scrub, chỉ yêu cầu frame mới khi frame snap đổi, tối đa mỗi 100 ms; frame cuối luôn được yêu cầu khi nhả.",
+      "actors": [
+       "Người dùng (annotator)"
+      ],
+      "business_rules": [
+       "Chỉ yêu cầu frame mới khi frame snap thay đổi.",
+       "Tối đa một yêu cầu mỗi 100 ms.",
+       "Thay đổi đang chờ được gửi khi đủ 100 ms, kể cả khi con trỏ đã dừng.",
+       "Khi nhả chuột, frame cuối cùng luôn được yêu cầu."
+      ],
+      "acceptance_criteria": [
+       "Kéo nhanh qua nhiều frame: khoảng cách giữa các yêu cầu frame ≥ 100 ms.",
+       "Dừng con trỏ ở frame mới trước khi hết 100 ms: yêu cầu vẫn được gửi sau khi hết 100 ms.",
+       "Nhả chuột: viewer hiển thị đúng frame snap cuối."
+      ],
+      "source_refs": [
+       "§AI01BANG.3.1-p4"
+      ],
+      "test_cases": 13
+     },
+     {
+      "id": "REQ-AI01BANG-TIMELINE-017",
+      "module": "TIMELINE",
+      "type": "functional",
+      "title": "Ngưỡng bắt đầu kéo marker",
+      "description": "Kéo chỉ bắt đầu sau khoảng cách QApplication::startDragDistance(); press + release trên marker dưới ngưỡng thì không làm gì.",
+      "actors": [
+       "Người dùng (annotator)"
+      ],
+      "business_rules": [
+       "Kéo bắt đầu sau `QApplication::startDragDistance()`.",
+       "Press + release trên marker dưới ngưỡng này: không làm gì (không đổi frame)."
+      ],
+      "acceptance_criteria": [
+       "Press rồi release tại chỗ trên marker: frame không đổi.",
+       "Di chuyển vượt ngưỡng: bắt đầu scrub."
+      ],
+      "source_refs": [
+       "§AI01BANG.3.1-p4"
+      ],
+      "test_cases": 9
+     },
+     {
+      "id": "REQ-AI01BANG-TIMELINE-018",
+      "module": "TIMELINE",
+      "type": "functional",
+      "title": "Con trỏ chuột trên timeline",
+      "description": "Con trỏ thay đổi theo vùng và trạng thái kéo.",
+      "actors": [
+       "Người dùng (annotator)"
+      ],
+      "business_rules": [
+       "Bàn tay mở khi hover hit area marker.",
+       "Bàn tay nắm khi đang kéo.",
+       "not-allowed trên vùng mờ.",
+       "Pointing hand ở nơi khác trong vùng hợp lệ."
+      ],
+      "acceptance_criteria": [
+       "Hover từng vùng cho đúng loại con trỏ.",
+       "Trong khi kéo marker, con trỏ là bàn tay nắm."
+      ],
+      "source_refs": [
+       "§AI01BANG.3.1-p4"
+      ],
+      "test_cases": 13
+     },
+     {
+      "id": "REQ-AI01BANG-TIMELINE-019",
+      "module": "TIMELINE",
+      "type": "functional",
+      "title": "Tooltip khi đang kéo marker",
+      "description": "Trong khi kéo, tooltip hiển thị cạnh marker nội dung `HH:MM · Frame n/N` của frame đã snap.",
+      "actors": [
+       "Người dùng (annotator)"
+      ],
+      "business_rules": [
+       "Tooltip nằm cạnh marker, nội dung `HH:MM · Frame n/N` của frame đã snap.",
+       "Tooltip hover thông thường bị chặn khi kéo."
+      ],
+      "acceptance_criteria": [
+       "Khi kéo, tooltip cập nhật theo frame snap."
+      ],
+      "source_refs": [
+       "§AI01BANG.3.1-p4"
+      ],
+      "test_cases": 16
+     },
+     {
+      "id": "REQ-AI01BANG-TIMELINE-020",
+      "module": "TIMELINE",
+      "type": "functional",
+      "title": "Thay đổi frame từ bên ngoài khi đang kéo",
+      "description": "Khi đang kéo, đổi frame bằng slider, ←/→, nhảy từ hàng bảng không làm marker di chuyển; việc kéo ưu tiên đến khi nhả.",
+      "actors": [
+       "Người dùng (annotator)"
+      ],
+      "business_rules": [
+       "Khi đang kéo, thay đổi frame bên ngoài (slider, ←/→, row jump) không làm marker di chuyển; việc kéo ưu tiên đến khi nhả.",
+       "Khi không kéo, marker theo mọi thay đổi frame."
+      ],
+      "acceptance_criteria": [
+       "Nhấn ←/→ khi đang giữ chuột kéo: marker vẫn theo con trỏ.",
+       "Sau khi nhả/không kéo: đổi frame bằng slider thì marker theo."
+      ],
+      "source_refs": [
+       "§AI01BANG.3.1-p4"
+      ],
+      "test_cases": 9
+     },
+     {
+      "id": "REQ-AI01BANG-TIMELINE-021",
+      "module": "TIMELINE",
+      "type": "functional",
+      "title": "Esc huỷ thao tác kéo timeline",
+      "description": "Esc khi đang kéo (kéo marker hoặc press-elsewhere drag) huỷ việc kéo, marker về frame trước lúc press và frame đó được yêu cầu; Esc này bị tiêu thụ.",
+      "actors": [
+       "Người dùng (annotator)"
+      ],
+      "business_rules": [
+       "Esc trong lúc kéo huỷ thao tác: marker trở về frame hiện hành trước khi press và frame đó được yêu cầu.",
+       "Esc này bị tiêu thụ: không kết thúc chế độ edit, không huỷ shape đang vẽ, không xoá pending event.",
+       "Esc chỉ được bắt khi đang kéo timeline; ngoài lúc kéo giữ nghĩa cũ (§10).",
+       "Edit mode được giữ (D-54)."
+      ],
+      "acceptance_criteria": [
+       "Kéo marker tới frame khác rồi nhấn Esc: marker và viewer về frame trước khi press.",
+       "Đang ở edit mode, kéo timeline rồi Esc: vẫn còn edit mode.",
+       "Không kéo mà nhấn Esc: hành vi Esc cũ (vd kết thúc edit mode) vẫn hoạt động."
+      ],
+      "source_refs": [
+       "§AI01BANG.3.1-p4"
+      ],
+      "test_cases": 17
+     },
+     {
+      "id": "REQ-AI01BANG-TIMELINE-022",
+      "module": "TIMELINE",
+      "type": "functional",
+      "title": "Mất chuột khi đang kéo (đổi cửa sổ, ẩn widget, đổi giếng/dish)",
+      "description": "Khi cửa sổ bị mất kích hoạt hoặc widget bị ẩn, thao tác kéo kết thúc như release tại frame snap cuối; đổi giếng/dish trong khi kéo kết thúc kéo mà không yêu cầu frame.",
+      "actors": [
+       "Người dùng (annotator)"
+      ],
+      "business_rules": [
+       "Cửa sổ mất kích hoạt (Alt+Tab) hoặc widget bị ẩn: kéo kết thúc như release tại frame snap cuối.",
+       "Ngoại lệ: đổi giếng hoặc dish khi kéo thì kết thúc kéo mà không yêu cầu bất kỳ frame nào (danh sách frame cũ không còn hợp lệ)."
+      ],
+      "acceptance_criteria": [
+       "Alt+Tab khi đang kéo: viewer hiển thị frame snap cuối và kéo kết thúc.",
+       "Đổi giếng khi đang kéo: không có yêu cầu frame nào theo danh sách cũ."
+      ],
+      "source_refs": [
+       "§AI01BANG.3.1-p4"
+      ],
+      "test_cases": 5
+     },
+     {
+      "id": "REQ-AI01BANG-TIMELINE-023",
+      "module": "TIMELINE",
+      "type": "functional",
+      "title": "Quy tắc điều hướng của timeline",
+      "description": "Điều hướng bằng timeline giống slider frame: chỉ đổi frame, giữ slice, giữ chế độ composite, giữ shape chưa hoàn tất và giữ edit mode.",
+      "actors": [
+       "Người dùng (annotator)"
+      ],
+      "business_rules": [
+       "Chỉ frame thay đổi; slice được giữ; chế độ composite không đổi (D-31).",
+       "Shape chưa hoàn tất được giữ lại và quay lại ở frame của nó (thay đổi 2026-12-08, D-212; trước đây bị huỷ).",
+       "Edit mode được giữ (D-54)."
+      ],
+      "acceptance_criteria": [
+       "Chuyển frame qua timeline: slice slider giữ nguyên.",
+       "Vẽ dở shape, chuyển frame khác rồi quay lại: shape chưa hoàn tất còn nguyên.",
+       "Đang edit mode, chuyển frame: vẫn edit mode."
+      ],
+      "source_refs": [
+       "§AI01BANG.3.1-p4"
+      ],
+      "test_cases": 10
+     },
+     {
+      "id": "REQ-AI01BANG-TIMELINE-024",
+      "module": "TIMELINE",
+      "type": "functional",
+      "title": "Timeline không có tiêu điểm bàn phím riêng",
+      "description": "Timeline không nhận focus bàn phím; dùng ←/→ toàn ứng dụng để bước frame.",
+      "actors": [
+       "Người dùng (annotator)"
+      ],
+      "business_rules": [
+       "Không có focus bàn phím riêng cho timeline; dùng bước frame ←/→ toàn ứng dụng (D-57)."
+      ],
+      "acceptance_criteria": [
+       "Sau khi click timeline, phím ←/→ vẫn bước frame theo cơ chế toàn ứng dụng."
+      ],
+      "source_refs": [
+       "§AI01BANG.3.1-p4"
+      ],
+      "test_cases": 7
+     },
+     {
+      "id": "REQ-AI01BANG-TIMELINE-025",
+      "module": "TIMELINE",
+      "type": "functional",
+      "title": "Timeline vẽ lại mỗi khi model thay đổi",
+      "description": "Timeline repaint mỗi khi model thay đổi.",
+      "actors": [],
+      "business_rules": [
+       "Repaint trên mọi thay đổi của model."
+      ],
+      "acceptance_criteria": [
+       "Thay đổi dữ liệu (thêm/xoá/ẩn region, đổi frame) được phản ánh ngay trên timeline mà không cần thao tác làm mới."
+      ],
+      "source_refs": [
+       "§AI01BANG.3.1-p7"
+      ],
+      "test_cases": 16
+     },
+     {
+      "id": "REQ-AI01BANG-FBTABLE-001",
+      "module": "FBTABLE",
+      "type": "functional",
+      "title": "Cột và lưới của Feedback table AI-01",
+      "description": "Bảng feedback của AI-01 gồm 7 cột theo thứ tự cố định, cột Label co giãn.",
+      "actors": [
+       "Người dùng (annotator)"
+      ],
+      "business_rules": [
+       "Cột theo thứ tự: # | Source | Label | Time | Slice | Hide | Remove.",
+       "Lưới: 34px 76px 1fr 64px 76px 46px 60px (cột Label co giãn)."
+      ],
+      "acceptance_criteria": [
+       "Header hiển thị đủ 7 cột đúng thứ tự.",
+       "Độ rộng cột cố định theo lưới; khi đổi kích thước panel chỉ cột Label co giãn."
+      ],
+      "source_refs": [
+       "§AI01BANG.5.5-p1"
+      ],
+      "test_cases": 6
+     },
+     {
+      "id": "REQ-AI01BANG-FBTABLE-002",
+      "module": "FBTABLE",
+      "type": "functional",
+      "title": "Cột # là số thứ tự trên frame + slice (khớp badge)",
+      "description": "Cột # hiển thị số của region trên frame + slice của nó, khớp với badge trên ảnh.",
+      "actors": [
+       "Người dùng (annotator)"
+      ],
+      "business_rules": [
+       "Giá trị # = số của region trên frame + slice của nó, khớp với badge trên ảnh (D-200).",
+       "Đánh số theo thứ tự tạo, bắt đầu lại từ 1 ở mỗi frame + slice; region bị ẩn vẫn giữ số (§3.6).",
+       "Nhiều hàng có thể trùng số; cột Time và Slice phân biệt (D-200)."
+      ],
+      "acceptance_criteria": [
+       "Hai region cùng frame + slice có # lần lượt 1, 2 và khớp badge.",
+       "Region đầu tiên trên frame + slice khác bắt đầu lại từ 1.",
+       "Ẩn region số 1: region còn lại không bị đánh số lại."
+      ],
+      "source_refs": [
+       "§AI01BANG.5.5-p1"
+      ],
+      "test_cases": 9
+     },
+     {
+      "id": "REQ-AI01BANG-FBTABLE-003",
+      "module": "FBTABLE",
+      "type": "functional",
+      "title": "Cột Source (Auto / Manual)",
+      "description": "Cột Source hiển thị Auto hoặc Manual theo nguồn tạo region.",
+      "actors": [
+       "Người dùng (annotator)",
+       "AI"
+      ],
+      "business_rules": [
+       "Source chỉ nhận giá trị `Auto` hoặc `Manual`."
+      ],
+      "acceptance_criteria": [
+       "Region do AI tạo hiển thị Auto; region người dùng tạo hiển thị Manual."
+      ],
+      "source_refs": [
+       "§AI01BANG.5.5-p1"
+      ],
+      "test_cases": 7
+     },
+     {
+      "id": "REQ-AI01BANG-FBTABLE-004",
+      "module": "FBTABLE",
+      "type": "functional",
+      "title": "Cột Label: ô màu và tên PN",
+      "description": "Cột Label hiển thị ô màu (swatch) và tên nhãn; với AI-01 chỉ là `PN`.",
+      "actors": [
+       "Người dùng (annotator)"
+      ],
+      "business_rules": [
+       "Ô Label gồm ô màu (swatch) + tên nhãn, tên hiển thị bằng màu chữ của nhãn (in đậm theo §3.6).",
+       "AI-01 chỉ hiển thị `PN`.",
+       "Swatch là ô vuông bo góc 11 px (§3.6)."
+      ],
+      "acceptance_criteria": [
+       "Mọi hàng AI-01 hiển thị swatch + `PN` với màu chữ của nhãn."
+      ],
+      "source_refs": [
+       "§AI01BANG.5.5-p1"
+      ],
+      "test_cases": 6
+     },
+     {
+      "id": "REQ-AI01BANG-FBTABLE-005",
+      "module": "FBTABLE",
+      "type": "functional",
+      "title": "Cột Time hiển thị frame dạng HH:MM",
+      "description": "Cột Time hiển thị thời điểm frame của region dạng HH:MM.",
+      "actors": [
+       "Người dùng (annotator)"
+      ],
+      "business_rules": [
+       "Time = frame, định dạng `HH:MM`, font monospace (Consolas) theo §3.6."
+      ],
+      "acceptance_criteria": [
+       "Region tạo ở frame 46:11 hiển thị `46:11`."
+      ],
+      "source_refs": [
+       "§AI01BANG.5.5-p1"
+      ],
+      "test_cases": 13
+     },
+     {
+      "id": "REQ-AI01BANG-FBTABLE-006",
+      "module": "FBTABLE",
+      "type": "functional",
+      "title": "Cột Slice dạng index/total",
+      "description": "Cột Slice hiển thị `index/total` của slice mà region thuộc về.",
+      "actors": [
+       "Người dùng (annotator)"
+      ],
+      "business_rules": [
+       "Slice hiển thị dạng `index/total`, ví dụ `51/101`."
+      ],
+      "acceptance_criteria": [
+       "Region vẽ ở slice 51 trong 101 slice hiển thị `51/101`."
+      ],
+      "source_refs": [
+       "§AI01BANG.5.5-p1"
+      ],
+      "test_cases": 7
+     },
+     {
+      "id": "REQ-AI01BANG-FBTABLE-007",
+      "module": "FBTABLE",
+      "type": "functional",
+      "title": "Cột Hide (mắt) và Remove (thùng rác)",
+      "description": "Mỗi hàng có biểu tượng mắt (Hide) và thùng rác (Remove); Hide chỉ đổi hiển thị trên ảnh/timeline, Remove xoá record có Undo.",
+      "actors": [
+       "Người dùng (annotator)"
+      ],
+      "business_rules": [
+       "Cột Hide/Remove hiển thị biểu tượng mắt / thùng rác.",
+       "Hide chỉ bật/tắt hiển thị trên ảnh và timeline; dữ liệu giữ nguyên và vẫn được upload; biểu tượng mờ khi đang ẩn (§3.6).",
+       "Remove xoá record, có Undo (§3.6).",
+       "Bấm biểu tượng Hide/Remove không làm đổi lựa chọn hàng (§3.6).",
+       "Record bị ẩn không có mark trên timeline (§3.1)."
+      ],
+      "acceptance_criteria": [
+       "Bấm Hide: region biến mất khỏi ảnh và timeline, hàng vẫn còn, biểu tượng mờ.",
+       "Bấm Hide lần nữa: region hiện lại.",
+       "Bấm Remove: hàng và region bị xoá; Undo khôi phục.",
+       "Bấm Hide/Remove không đổi hàng đang chọn."
+      ],
+      "source_refs": [
+       "§AI01BANG.5.5-p1",
+       "§AI01BANG.3.1-p4"
+      ],
+      "test_cases": 15
+     },
+     {
+      "id": "REQ-AI01BANG-FBTABLE-008",
+      "module": "FBTABLE",
+      "type": "functional",
+      "title": "Chuỗi tóm tắt cạnh tiêu đề bảng",
+      "description": "Bên phải tiêu đề hiển thị chuỗi tóm tắt số region và số Auto/Manual.",
+      "actors": [
+       "Người dùng (annotator)"
+      ],
+      "business_rules": [
+       "Định dạng: `<n> regions · Auto ×a · Manual ×m`.",
+       "Ví dụ: `3 regions · Auto ×2 · Manual ×1`."
+      ],
+      "acceptance_criteria": [
+       "Bảng có 2 Auto và 1 Manual hiển thị `3 regions · Auto ×2 · Manual ×1`.",
+       "Thêm/xoá region cập nhật chuỗi tóm tắt.",
+       "Bảng rỗng hiển thị chuỗi tóm tắt theo cùng định dạng với n = 0."
+      ],
+      "source_refs": [
+       "§AI01BANG.5.5-p2"
+      ],
+      "test_cases": 10
+     },
+     {
+      "id": "REQ-AI01BANG-FBTABLE-009",
+      "module": "FBTABLE",
+      "type": "functional",
+      "title": "Dòng gợi ý (footer) của bảng",
+      "description": "Footer hiển thị gợi ý thao tác.",
+      "actors": [
+       "Người dùng (annotator)"
+      ],
+      "business_rules": [
+       "Nội dung footer: `Click a row to highlight its region · double-click to edit`."
+      ],
+      "acceptance_criteria": [
+       "Footer hiển thị đúng văn bản."
+      ],
+      "source_refs": [
+       "§AI01BANG.5.5-p2"
+      ],
+      "test_cases": 3
+     },
+     {
+      "id": "REQ-AI01BANG-FBTABLE-010",
+      "module": "FBTABLE",
+      "type": "functional",
+      "title": "Click và double-click hàng theo quy ước §3.6",
+      "description": "Click hàng chọn hàng, làm nổi bật region và nhảy tới frame/slice của record; double-click vào edit mode cho record đó.",
+      "actors": [
+       "Người dùng (annotator)"
+      ],
+      "business_rules": [
+       "Row click / double-click tuân theo §3.6.",
+       "Single click: chọn hàng, làm nổi bật region (halo trắng/đen), nhảy tới frame và slice của record; slider frame, con trỏ timeline và slider slice (tay cầm và nhãn index/total) cùng di chuyển; chế độ composite (slice view tắt) chỉ đổi frame (§3.6).",
+       "Double click: như single click rồi vào edit mode cho record đó (hiện tay cầm đỉnh); Esc hoặc click ngoài region kết thúc edit mode, click đó không bắt đầu shape mới (§3.6).",
+       "Chỉ record đang ở edit mode mới sửa được (§3.6)."
+      ],
+      "acceptance_criteria": [
+       "Click hàng ở frame/slice khác: slider frame, timeline và slider slice nhảy tới vị trí của hàng và region được làm nổi bật.",
+       "Ở chế độ composite, click hàng chỉ đổi frame.",
+       "Double-click hàng: vào edit mode, thấy tay cầm đỉnh; Esc thoát edit mode.",
+       "Click ra ngoài region khi đang edit mode: thoát edit mode, không bắt đầu shape mới."
+      ],
+      "source_refs": [
+       "§AI01BANG.5.5-p2"
+      ],
+      "test_cases": 28
+     },
+     {
+      "id": "REQ-AI01BANG-FBTABLE-011",
+      "module": "FBTABLE",
+      "type": "functional",
+      "title": "Chế độ edit: thao tác trên region/đỉnh/cạnh/badge kể cả khi đang chọn công cụ vẽ",
+      "description": "Ở edit mode, nhấn lên region, đỉnh, cạnh (thêm đỉnh) hoặc badge là sửa region dù công cụ vẽ đang được chọn.",
+      "actors": [
+       "Người dùng (annotator)"
+      ],
+      "business_rules": [
+       "Ở edit mode, press lên region, đỉnh, cạnh hoặc badge của nó sẽ sửa region đó dù công cụ vẽ đang chọn.",
+       "Press trên cạnh thêm một đỉnh (D-151)."
+      ],
+      "acceptance_criteria": [
+       "Chọn công cụ vẽ, vào edit mode, kéo đỉnh: đỉnh di chuyển và không bắt đầu shape mới.",
+       "Nhấn trên cạnh: thêm đỉnh mới.",
+       "Kéo badge/region trong edit mode: region được sửa."
+      ],
+      "source_refs": [
+       "§AI01BANG.5.5-p2"
+      ],
+      "test_cases": 9
+     },
+     {
+      "id": "REQ-AI01BANG-FBTABLE-012",
+      "module": "FBTABLE",
+      "type": "functional",
+      "title": "Chuột phải vào đỉnh: Delete vertex",
+      "description": "Trong edit mode, chuột phải vào một đỉnh mở menu `Delete vertex`.",
+      "actors": [
+       "Người dùng (annotator)"
+      ],
+      "business_rules": [
+       "Chuột phải vào một đỉnh cho tuỳ chọn `Delete vertex` (D-158)."
+      ],
+      "acceptance_criteria": [
+       "Chuột phải lên đỉnh hiện menu `Delete vertex`; chọn thì đỉnh bị xoá."
+      ],
+      "source_refs": [
+       "§AI01BANG.5.5-p2"
+      ],
+      "test_cases": 10
+     },
+     {
+      "id": "REQ-AI01BANG-FBTABLE-013",
+      "module": "FBTABLE",
+      "type": "functional",
+      "title": "Kéo vi phạm A-3 / A-5: cảnh báo trực tiếp và từ chối khi thả",
+      "description": "Thao tác kéo làm vi phạm A-3 hoặc A-5 hiển thị cảnh báo trực tiếp, bị từ chối khi thả: region trở về hình dạng trước đó và có gợi ý ngắn; không clamp.",
+      "actors": [
+       "Người dùng (annotator)"
+      ],
+      "business_rules": [
+       "Drag vi phạm A-3 hoặc A-5 hiện cảnh báo trực tiếp (live warning).",
+       "Khi thả (release), thao tác bị từ chối: region trở về hình dạng trước đó.",
+       "Hiện một gợi ý ngắn (short hint).",
+       "Không clamp (không tự kẹp vào vùng hợp lệ)."
+      ],
+      "acceptance_criteria": [
+       "Kéo đỉnh vi phạm: hiện cảnh báo trực tiếp trong lúc kéo.",
+       "Thả khi đang vi phạm: region trở về hình dạng cũ, hiện gợi ý ngắn, không bị clamp."
+      ],
+      "source_refs": [
+       "§AI01BANG.5.5-p2"
+      ],
+      "test_cases": 12
+     },
+     {
+      "id": "REQ-AI01BANG-FBTABLE-014",
+      "module": "FBTABLE",
+      "type": "functional",
+      "title": "Dữ liệu mẫu AI-01 của bảng",
+      "description": "Dữ liệu mẫu cho AI-01: 3 hàng cùng frame 46:11 và chuỗi tóm tắt tương ứng.",
+      "actors": [
+       "Người dùng (annotator)"
+      ],
+      "business_rules": [
+       "Mẫu: `1 Auto PN 46:11 51/101`, `2 Auto PN 46:11 51/101`, `3 Manual PN 46:11 46/101`.",
+       "Chuỗi tóm tắt mẫu: `3 regions · Auto ×2 · Manual ×1`."
+      ],
+      "acceptance_criteria": [
+       "Với dữ liệu mẫu, bảng hiển thị đúng 3 hàng với giá trị cột như trên và chuỗi tóm tắt tương ứng."
+      ],
+      "source_refs": [
+       "§AI01BANG.5.5-p2"
+      ],
+      "test_cases": 9
+     },
+     {
+      "id": "REQ-AI01BANG-FBTABLE-015",
+      "module": "FBTABLE",
+      "type": "functional",
+      "title": "Biến thể bảng cho module Region khác (AI-05, AI-06)",
+      "description": "Bảng dùng chung cho nhóm Region; AI-05 dùng `cells` trong chuỗi tóm tắt; AI-06 có mẫu 5 hàng. Ngoài phạm vi chính của AI-01 nhưng có trong spec.",
+      "actors": [
+       "Người dùng (annotator)"
+      ],
+      "business_rules": [
+       "AI-05 dùng `cells` trong chuỗi tóm tắt, ví dụ `3 cells · Auto ×2 · Manual ×1`.",
+       "Nhãn AI-01/02/05 hiển thị chỉ `PN` / `microPN` / `Cell`.",
+       "Mẫu AI-06: 5 hàng Zona Pellucida, Whole embryo, Blastocoel, ICM (Auto) và Fragment (Manual); ô nhãn = swatch + chữ đậm có màu."
+      ],
+      "acceptance_criteria": [
+       "AI-05 với 2 Auto + 1 Manual hiển thị `3 cells · Auto ×2 · Manual ×1`.",
+       "AI-06 mẫu hiển thị 5 hàng với tên nhãn như trên, Source Auto/Manual theo mẫu."
+      ],
+      "source_refs": [
+       "§AI01BANG.5.5-p1",
+       "§AI01BANG.5.5-p2"
+      ],
+      "test_cases": 11
+     }
+    ]
+   },
+   {
+    "spec_id": "AI01EVAL",
+    "role_matrix": [
+     {
+      "role": "Annotator – PC giữ khóa well (editor)",
+      "allowed_actions": [
+       "Khóa/mở khóa frame bằng nút Frame review (AI-01/02/05/09)",
+       "Đặt/xóa giá trị annotator trong panel Evaluation (AI-01/02)",
+       "Vẽ, sửa, thêm/xóa đỉnh, đổi label, Delete, paste, Hide/Show, grade, sửa interval/stage, AI-08/AI-10 Save",
+       "Sync AI Data, Undo/Redo",
+       "Upload Annotation Data (gửi thư mục feedback/)",
+       "Điều hướng well/frame/slice/module, timeline, chọn dòng bảng, zoom/pan, copy"
+      ],
+      "denied_actions": [
+       "Ghi file khi khóa đã bị PC khác chiếm (thay đổi chưa ghi bị bỏ)"
+      ]
+     },
+     {
+      "role": "Annotator – PC chỉ xem (view only)",
+      "allowed_actions": [
+       "Điều hướng well/frame/slice/module, timeline",
+       "Chọn dòng trong bảng, zoom/pan, copy",
+       "Retry lấy khóa nếu khóa trống",
+       "Take over khi khóa held hoặc expired (có xác nhận, mặc định No)"
+      ],
+      "denied_actions": [
+       "Vẽ, sửa, thêm/xóa đỉnh, đổi label, Delete, paste, Hide/Show, grade",
+       "Đặt giá trị Evaluation",
+       "Sửa interval/stage, AI-08/AI-10 Save",
+       "Sync AI Data",
+       "Đổi Frame review (khóa/mở khóa frame)",
+       "Undo/Redo"
+      ]
+     }
+    ],
+    "requirements": [
+     {
+      "id": "REQ-AI01EVAL-REVIEW-001",
+      "module": "REVIEW",
+      "type": "functional",
+      "title": "Hàng Frame review với một nút toggle khóa/mở frame hiện tại",
+      "description": "Hàng `Frame review` gồm tiêu đề và một nút toggle `Open`/`Locked`. Bấm nút đổi trạng thái khóa của frame hiện tại (mọi slice) của well + module hiện tại. Frame đã được annotator review được khóa; khóa này là cơ chế duy nhất để bảo vệ frame khỏi Sync AI Data.",
+      "actors": [
+       "Annotator"
+      ],
+      "business_rules": [
+       "Hàng có tiêu đề `Frame review` và đúng MỘT nút toggle (`UiToggleButton`) kích thước 124 x 28 px, chữ 15 px, màu `#546E7A`.",
+       "Frame chưa khóa: nút hiển thị `Open` kèm icon khóa mở.",
+       "Frame đã khóa: nút hiển thị `Locked` kèm icon khóa đóng, ở dạng pressed (§3.4).",
+       "Bấm nút đổi khóa của frame hiện tại, áp dụng cho tất cả slice của frame, theo phạm vi well + module hiện tại.",
+       "Nút bị disabled khi chưa có frame nào được hiển thị.",
+       "Tooltip khi `Open`: `Open: Sync AI Data may replace the AI regions of this frame. Click to lock.`",
+       "Tooltip khi `Locked`: `Locked: Sync AI Data does not change this frame. Click to unlock.`",
+       "Hàng Frame review thay cho hàng Feedback Correct/Incorrect cũ; Correct/Incorrect không còn trên UI."
+      ],
+      "acceptance_criteria": [
+       "Frame đang Open: bấm nút thì nút chuyển sang `Locked` + khóa đóng, frame hiện tại (mọi slice) được khóa.",
+       "Frame đang Locked: bấm nút thì nút chuyển về `Open` + khóa mở, frame được mở khóa.",
+       "Khi chưa có frame hiển thị, nút disabled và không bấm được.",
+       "Khóa frame A không làm đổi trạng thái khóa của frame khác, well khác hoặc module khác.",
+       "Tooltip đúng nguyên văn theo từng trạng thái Open / Locked.",
+       "Không còn nút Correct / Incorrect trên giao diện."
+      ],
+      "source_refs": [
+       "§AI01EVAL.0-p1"
+      ],
+      "test_cases": 19
+     },
+     {
+      "id": "REQ-AI01EVAL-REVIEW-002",
+      "module": "REVIEW",
+      "type": "functional",
+      "title": "Khóa/mở khóa frame là một bước undo",
+      "description": "Mỗi lần bấm nút Frame review tạo một bước undo trên stack, tên bước phân biệt khóa và mở khóa.",
+      "actors": [
+       "Annotator"
+      ],
+      "business_rules": [
+       "Khóa frame tạo bước undo tên `Lock frame`; mở khóa tạo bước undo tên `Unlock frame`.",
+       "Undo đưa frame về trạng thái khóa trước đó."
+      ],
+      "acceptance_criteria": [
+       "Sau khi khóa frame rồi Undo, frame trở về `Open`; Redo khóa lại.",
+       "Sau khi mở khóa frame rồi Undo, frame trở về `Locked`."
+      ],
+      "source_refs": [
+       "§AI01EVAL.0-p1"
+      ],
+      "test_cases": 12
+     },
+     {
+      "id": "REQ-AI01EVAL-REVIEW-003",
+      "module": "REVIEW",
+      "type": "functional",
+      "title": "Ngữ nghĩa khóa frame: chỉ nút mới khóa, Sync AI Data không đổi frame đã khóa",
+      "description": "Kết quả AI về theo từng phần và có thể khác nhau giữa các lần chạy. Frame đã khóa không bị Sync AI Data thay đổi. Chỉ nút Frame review mới khóa/mở khóa; mọi thao tác chỉnh sửa khác không tự khóa. Trên frame Open có kết quả AI thay đổi, Sync thay region `Auto` và giữ region `Manual`.",
+      "actors": [
+       "Annotator"
+      ],
+      "business_rules": [
+       "`Sync AI Data` không bao giờ thay đổi frame đang `Locked`.",
+       "Chỉ nút Frame review khóa/mở khóa frame (không còn auto-lock).",
+       "Các thao tác sau KHÔNG khóa frame: thêm / sửa (đỉnh, di chuyển, Move to) / xóa region; AI-09 đặt grade, Move to, xóa group; mở / xem / chọn frame; Hide; `Sync AI Data`.",
+       "Trên frame Open có kết quả AI đã đổi, Sync thay các region `Auto` và giữ các region `Manual`.",
+       "Region `Auto` đã bị sửa sẽ lấy lại bản copy AI sau Sync trên frame Open; region đã bị xóa có thể quay lại.",
+       "Hộp xác nhận của Sync cảnh báo về các frame Open sẽ bị ảnh hưởng như trên."
+      ],
+      "acceptance_criteria": [
+       "Frame Locked: sau Sync AI Data, mọi region (Auto và Manual) của frame giữ nguyên.",
+       "Frame Open, kết quả AI đổi: sau Sync, region Auto được thay bằng kết quả AI mới, region Manual còn nguyên.",
+       "Thêm/sửa/xóa region, đặt grade AI-09, Hide, xem/chọn frame không làm nút chuyển sang Locked.",
+       "Frame Open có region Auto đã sửa: sau Sync, region trở lại bản AI.",
+       "Hộp xác nhận Sync xuất hiện và có cảnh báo về frame Open bị ảnh hưởng."
+      ],
+      "source_refs": [
+       "§AI01EVAL.0-p1"
+      ],
+      "test_cases": 20
+     },
+     {
+      "id": "REQ-AI01EVAL-REVIEW-004",
+      "module": "REVIEW",
+      "type": "constraint",
+      "title": "Hàng Frame review chỉ hiện trên AI-01, AI-02, AI-05, AI-09",
+      "description": "Hàng Frame review và dòng phân cách chỉ hiện trên AI-01, AI-02, AI-05, AI-09. Trên AI-03, AI-04, AI-06, AI-07 thì ẩn.",
+      "actors": [
+       "Annotator"
+      ],
+      "business_rules": [
+       "Hiện hàng Frame review + dòng phân cách trên AI-01, AI-02, AI-05, AI-09.",
+       "Ẩn hàng và dòng phân cách trên AI-03, AI-04, AI-06, AI-07 (interval và stage mark không theo frame; AI-06 không có kết quả AI để sync)."
+      ],
+      "acceptance_criteria": [
+       "Chọn lần lượt AI-01/02/05/09: hàng Frame review hiển thị.",
+       "Chọn lần lượt AI-03/04/06/07: hàng Frame review và dòng phân cách không hiển thị."
+      ],
+      "source_refs": [
+       "§AI01EVAL.0-p1"
+      ],
+      "test_cases": 6
+     },
+     {
+      "id": "REQ-AI01EVAL-REVIEW-005",
+      "module": "REVIEW",
+      "type": "functional",
+      "title": "Lưu trạng thái khóa frame vào file NN-aiXX-lock.json",
+      "description": "Trạng thái khóa frame lưu trong file app-only riêng, tách khỏi file fb, mỗi dish + well + module một file, chỉ cho AI-01/02/05/09. Ghi bằng autosave khi khóa thay đổi.",
+      "actors": [
+       "Annotator"
+      ],
+      "business_rules": [
+       "Đường dẫn: `<DishInfo::mAnnotationFolder>/feedback/NN-aiXX-lock.json`, một file cho mỗi dish + well + module.",
+       "Chỉ áp dụng cho AI-01, AI-02, AI-05, AI-09.",
+       "Nội dung: `{ \"aiModuleType\": \"AI_01\", \"updatedAt\": \"yyyyMMddHHmmss\", \"locked_frames\": [\"<time folder>\", ...] }`.",
+       "Frame xác định bằng tên time folder (TL3: 7 chữ số, TL4: 14 chữ số), sắp xếp tăng dần.",
+       "Ghi bởi autosave (cùng độ trễ, cùng quy tắc `.bak` và file tạm §14.7); nội dung không đổi thì không ghi lại.",
+       "Khi mọi khóa bị gỡ: file được ghi với danh sách rỗng, KHÔNG bị xóa.",
+       "Chưa người dùng đổi khóa thì chưa ghi gì.",
+       "File khóa tách khỏi file fb; định dạng file fb không đổi; không thông báo cho đội AI."
+      ],
+      "acceptance_criteria": [
+       "Khóa 1 frame: sau autosave tồn tại file lock với `locked_frames` chứa time folder của frame đó, `aiModuleType` đúng module.",
+       "Khóa nhiều frame: `locked_frames` sắp xếp tăng dần.",
+       "Gỡ khóa frame cuối cùng: file tồn tại với `locked_frames: []`.",
+       "Khóa rồi hoàn tác về đúng nội dung cũ: không ghi lại file khi nội dung không đổi.",
+       "Mở well mà chưa đổi khóa: không có file lock mới được tạo.",
+       "Không có file lock cho AI-03/04/06/07."
+      ],
+      "source_refs": [
+       "§AI01EVAL.0-p1",
+       "§AI01EVAL.14.4-p1"
+      ],
+      "test_cases": 23
+     },
+     {
+      "id": "REQ-AI01EVAL-REVIEW-006",
+      "module": "REVIEW",
+      "type": "functional",
+      "title": "Đọc file khóa frame khi mở well và xử lý file lỗi",
+      "description": "Khi mở well, file lock được đọc trước file fb; khóa của session thắng; folder không thuộc well bị bỏ qua; không có file thì không frame nào bị khóa; file không đọc được thì báo toast và không ghi đè.",
+      "actors": [
+       "Annotator"
+      ],
+      "business_rules": [
+       "File lock được đọc khi well được mở, TRƯỚC file fb.",
+       "Khóa trong session thắng khóa đọc từ file.",
+       "Time folder không thuộc well bị bỏ qua (`qWarning`).",
+       "Không có file lock thì không frame nào bị khóa (không còn quy tắc 'frame có region Manual coi như khóa').",
+       "File lock không đọc được: toast `Frame lock file not loaded – AI-01: <reason>` hiện một lần, không frame nào bị khóa, file không bị ghi đè trong session."
+      ],
+      "acceptance_criteria": [
+       "Mở well có file lock hợp lệ: các frame trong `locked_frames` hiển thị `Locked`.",
+       "Mở well không có file lock, kể cả có region Manual trong file fb: không frame nào Locked.",
+       "File lock hỏng: toast đúng văn bản xuất hiện đúng một lần, mọi frame `Open`.",
+       "Sau khi file lock hỏng bị bỏ qua, thay đổi khóa trong session không ghi đè file lỗi.",
+       "File lock có time folder không thuộc well: các folder đó bị bỏ qua, các folder hợp lệ vẫn được áp dụng."
+      ],
+      "source_refs": [
+       "§AI01EVAL.14.4-p1"
+      ],
+      "test_cases": 16
+     },
+     {
+      "id": "REQ-AI01EVAL-EVAL-001",
+      "module": "EVAL",
+      "type": "functional",
+      "title": "Panel Evaluation: vị trí, khung chứa và phạm vi module",
+      "description": "Panel Evaluation nằm ngay dưới Feedback table, trên các nút Upload, trong phần cuộn của trang; chỉ có ở AI-01 và AI-02. Panel hiển thị dự đoán tổng quát của AI cho well và cho annotator đặt giá trị của mình khi AI sai.",
+      "actors": [
+       "Annotator"
+      ],
+      "business_rules": [
+       "Vị trí: ngay dưới Feedback table, trên các nút Upload, nằm trong phần có thể cuộn của trang.",
+       "Khung: viền bo góc khoảng 8 px, nền `#f0f0f0`, tiêu đề `Evaluation` căn giữa ở trên cùng (khoảng 21 px, đậm).",
+       "Chỉ hiển thị trên AI-01 và AI-02; các module khác không hiện gì ở vị trí này.",
+       "Panel không có Blastocyst score, Analysis, Treatment... của vùng Evaluation cũ."
+      ],
+      "acceptance_criteria": [
+       "AI-01 và AI-02: panel `Evaluation` hiển thị đúng vị trí giữa Feedback table và các nút Upload.",
+       "Khung có tiêu đề `Evaluation` ở giữa trên cùng, nền `#f0f0f0`, viền bo góc.",
+       "Các module khác (AI-03...AI-07, AI-09): không có panel Evaluation.",
+       "Panel cuộn cùng nội dung trang chứ không cố định."
+      ],
+      "source_refs": [
+       "§AI01EVAL.3.8-p1",
+       "§AI01EVAL.3.8-p2",
+       "§AI01EVAL.3.8-p4"
+      ],
+      "test_cases": 13
+     },
+     {
+      "id": "REQ-AI01EVAL-EVAL-002",
+      "module": "EVAL",
+      "type": "functional",
+      "title": "Bố cục một hàng: card AI value, card Annotator, dropdown Set",
+      "description": "Panel gồm một hàng từ trái sang phải với 3 phần tử: card giá trị AI (read-only, caption `AI Predicted`), card giá trị annotator (caption `Annotator`), label + dropdown (hint `Only if AI is wrong`).",
+      "actors": [
+       "Annotator"
+      ],
+      "business_rules": [
+       "Thứ tự trái → phải: (1) card AI value, (2) card annotator value, (3) label + dropdown.",
+       "Card 1: read-only, caption `AI Predicted` dưới card; AI-01: giá trị = số PN, tên `PN`; AI-02: giá trị `True`/`False`, tên `Micro PN`.",
+       "Card 2: caption `Annotator` dưới card; mặc định `None` cho cả AI-01 và AI-02.",
+       "Phần tử 3: AI-01 label `Set PN`, các lựa chọn `None`, `0`, `1`, `2`, `3`, `4+`; AI-02 label `Set Micro PN`, các lựa chọn `None`, `True`, `False`.",
+       "Hint `Only if AI is wrong` hiển thị dưới dropdown.",
+       "Click vào card không làm gì."
+      ],
+      "acceptance_criteria": [
+       "AI-01: hàng có card `PN` (AI Predicted), card `PN` (Annotator) mặc định `None`, và `Set PN` với đúng 6 lựa chọn `None`, `0`, `1`, `2`, `3`, `4+`.",
+       "AI-02: hàng có card `Micro PN` (AI Predicted), card `Micro PN` (Annotator) mặc định `None`, và `Set Micro PN` với đúng 3 lựa chọn `None`, `True`, `False`.",
+       "Caption `AI Predicted`, `Annotator` và hint `Only if AI is wrong` hiển thị đúng chỗ.",
+       "Click vào card AI hoặc card Annotator: không có thay đổi nào."
+      ],
+      "source_refs": [
+       "§AI01EVAL.3.8-p3",
+       "§AI01EVAL.3.8-p4"
+      ],
+      "test_cases": 18
+     },
+     {
+      "id": "REQ-AI01EVAL-EVAL-003",
+      "module": "EVAL",
+      "type": "functional",
+      "title": "Kiểu hiển thị card và giá trị",
+      "description": "Card nền trắng bo góc, đổ bóng nhẹ, giá trị căn giữa, tên đậm ở dưới. Giá trị hiển thị theo màu, cỡ chữ quy định; giá trị PN `4` trên card annotator hiển thị `4+`.",
+      "actors": [
+       "Annotator"
+      ],
+      "business_rules": [
+       "Card: nền trắng, bo góc 8 px, đổ bóng nhẹ, kích thước khoảng 100 x 90 px.",
+       "Giá trị căn giữa card; tên (`PN`/`Micro PN`) đậm ở dưới, khoảng 15 px.",
+       "Giá trị PN: khoảng 26 px, đậm, xanh `#2E9E4F`, gạch chân.",
+       "`True`: xanh `#2E9E4F`; `False`: đỏ `#C62828`; khoảng 19 px, đậm.",
+       "`None`: khoảng 16 px, xám `#888`.",
+       "Trên card annotator, giá trị PN `4` hiển thị `4+`."
+      ],
+      "acceptance_criteria": [
+       "Card AI-01 có giá trị PN hiển thị cỡ ~26 px đậm, màu `#2E9E4F`, gạch chân.",
+       "Card AI-02 giá trị `True` màu `#2E9E4F`, `False` màu `#C62828`, đậm ~19 px.",
+       "Khi không có giá trị: hiển thị `None` màu `#888`, ~16 px.",
+       "Đặt annotator = `4+` (AI-01): card annotator hiển thị `4+`."
+      ],
+      "source_refs": [
+       "§AI01EVAL.3.8-p5"
+      ],
+      "test_cases": 16
+     },
+     {
+      "id": "REQ-AI01EVAL-EVAL-004",
+      "module": "EVAL",
+      "type": "functional",
+      "title": "Hành vi dropdown Set: đặt/xóa giá trị annotator",
+      "description": "Dropdown hiển thị `Select value...` khi chưa có giá trị annotator; chọn một giá trị hiển thị lên card 2; chọn `None` xóa card 2 về `None` và dropdown về `Select value...`.",
+      "actors": [
+       "Annotator"
+      ],
+      "business_rules": [
+       "Khi giá trị annotator là None, dropdown hiển thị `Select value...` (màu xám).",
+       "Khi đã chọn giá trị, dropdown hiển thị giá trị đó.",
+       "Chọn một giá trị trong dropdown thì hiện giá trị đó ở card 2.",
+       "Chọn `None` thì card 2 về `None` và dropdown về `Select value...`.",
+       "Cho phép chọn giá trị trùng giá trị AI."
+      ],
+      "acceptance_criteria": [
+       "Trạng thái ban đầu: dropdown hiển thị `Select value...` màu xám, card 2 `None`.",
+       "Chọn từng giá trị `0`, `1`, `2`, `3`, `4+` (AI-01) và `True`, `False` (AI-02): card 2 hiển thị đúng giá trị, dropdown hiển thị giá trị đã chọn.",
+       "Sau khi đã có giá trị, chọn `None`: card 2 về `None`, dropdown về `Select value...`.",
+       "Chọn giá trị bằng giá trị AI: được chấp nhận, card 2 hiện giá trị đó."
+      ],
+      "source_refs": [
+       "§AI01EVAL.3.8-p4",
+       "§AI01EVAL.3.8-p5",
+       "§AI01EVAL.3.8-p6"
+      ],
+      "test_cases": 17
+     },
+     {
+      "id": "REQ-AI01EVAL-EVAL-005",
+      "module": "EVAL",
+      "type": "functional",
+      "title": "Viền cam khi giá trị annotator khác giá trị AI (Corrected)",
+      "description": "Khi card 2 có giá trị khác giá trị AI thì card 2 có viền cam 2 px `#F28C28`. Với PN, `4+` bằng mọi giá trị AI >= 4. Giá trị đặt khi AI chưa có giá trị tính là khác. Chọn đúng giá trị AI thì không có viền cam.",
+      "actors": [
+       "Annotator"
+      ],
+      "business_rules": [
+       "Card 2 có giá trị và giá trị đó khác giá trị AI: viền cam dày 2 px, màu `#F28C28`.",
+       "AI-01: `4+` được coi là bằng mọi giá trị AI >= 4 (không viền cam).",
+       "Giá trị annotator đặt khi AI chưa có giá trị (None) được coi là khác (có viền cam).",
+       "Chọn đúng giá trị của AI: cho phép, không có viền cam.",
+       "Card 2 là `None` thì không có viền cam (suy từ điều kiện 'has a value')."
+      ],
+      "acceptance_criteria": [
+       "AI-01 AI=2, annotator=3: card 2 có viền cam 2 px `#F28C28`.",
+       "AI-01 AI=2, annotator=2: không có viền cam.",
+       "AI-01 AI=4 (hoặc 5, ...), annotator=`4+`: không có viền cam.",
+       "AI-01 AI=3, annotator=`4+`: có viền cam.",
+       "AI-01 AI=None, annotator=0: có viền cam.",
+       "AI-02 AI=True, annotator=False: có viền cam; annotator=True: không có viền cam.",
+       "Chọn `None` sau khi có viền cam: viền cam biến mất."
+      ],
+      "source_refs": [
+       "§AI01EVAL.3.8-p6"
+      ],
+      "test_cases": 19
+     },
+     {
+      "id": "REQ-AI01EVAL-EVAL-006",
+      "module": "EVAL",
+      "type": "functional",
+      "title": "Giá trị AI chỉ đọc và nguồn của giá trị AI",
+      "description": "Giá trị AI không bao giờ thay đổi do thao tác của annotator. Card AI hiển thị giá trị AI của well (từ Sync AI Data hoặc đọc lại từ file feedback), `None` khi không có. Không dùng giá trị mẫu.",
+      "actors": [
+       "Annotator"
+      ],
+      "business_rules": [
+       "Giá trị AI (card 1) không bao giờ thay đổi khi annotator đặt/xóa giá trị.",
+       "Giá trị annotator được lưu riêng, theo dish + well + module.",
+       "Giá trị AI AI-01 = `results.number_of_pns` trong `NN-ai01.json` qua `Sync AI Data`, hoặc `number_of_pns_ai_predicted` của file feedback.",
+       "Giá trị AI AI-02 = `results.has_micro_pn` trong `NN-ai02.json` qua `Sync AI Data`, hoặc `has_micro_pn_ai_predicted` của file feedback.",
+       "Không có giá trị AI thì card AI hiển thị `None`.",
+       "Không dùng giá trị mẫu (trước đây AI-01 `PN 2`, AI-02 `Micro PN True`); chuỗi tiếng Anh trong `tr()`."
+      ],
+      "acceptance_criteria": [
+       "Well chưa Sync và chưa có file: card AI hiển thị `None` (không phải `PN 2`/`Micro PN True`).",
+       "Sau Sync AI Data với `number_of_pns` = n: card AI-01 hiển thị n.",
+       "Sau Sync AI Data với `has_micro_pn` = true/false: card AI-02 hiển thị `True`/`False`.",
+       "Đặt/xóa giá trị annotator nhiều lần: card AI giữ nguyên.",
+       "Mở lại well có file feedback chứa `*_ai_predicted`: card AI hiển thị giá trị đó.",
+       "Giá trị annotator của well A không ảnh hưởng well B hay module khác."
+      ],
+      "source_refs": [
+       "§AI01EVAL.3.8-p6",
+       "§AI01EVAL.3.8-p7"
+      ],
+      "test_cases": 23
+     },
+     {
+      "id": "REQ-AI01EVAL-EVAL-007",
+      "module": "EVAL",
+      "type": "functional",
+      "title": "Mỗi thay đổi giá trị Evaluation là một bước undo",
+      "description": "Mỗi lần đổi giá trị annotator tạo đúng một bước undo trên stack (dish, well, module); chọn lại giá trị hiện tại không thêm bước; không có toast; Undo/Redo cập nhật card và dropdown.",
+      "actors": [
+       "Annotator"
+      ],
+      "business_rules": [
+       "Mỗi thay đổi là một bước undo trên stack của (dish, well, module), tên `Set PN` (AI-01) / `Set Micro PN` (AI-02).",
+       "Chọn lại đúng giá trị hiện tại không thêm bước undo.",
+       "Không hiện toast khi đổi giá trị.",
+       "Undo / Redo cập nhật cả card và dropdown."
+      ],
+      "acceptance_criteria": [
+       "Đặt `3` rồi Undo: card 2 về giá trị trước (`None`), dropdown về `Select value...`.",
+       "Sau Undo, Redo: card 2 và dropdown trở lại `3`.",
+       "Chọn lại đúng giá trị hiện tại: Undo không thêm bước nào cho thao tác này.",
+       "Đổi giá trị không hiện toast.",
+       "Tên bước undo là `Set PN` (AI-01) và `Set Micro PN` (AI-02)."
+      ],
+      "source_refs": [
+       "§AI01EVAL.3.8-p6"
+      ],
+      "test_cases": 14
+     },
+     {
+      "id": "REQ-AI01EVAL-EVAL-008",
+      "module": "EVAL",
+      "type": "functional",
+      "title": "Upload Annotation Data mang giá trị Evaluation cuối cùng",
+      "description": "Giá trị mức embryo của module (`number_of_pns` AI-01, `has_micro_pn` AI-02) = giá trị annotator nếu có, ngược lại giá trị AI; `4+` được ghi là `4`. Giá trị đến upload qua file feedback, được gửi cùng thư mục `feedback/`.",
+      "actors": [
+       "Annotator"
+      ],
+      "business_rules": [
+       "Giá trị embryo-level = giá trị annotator nếu đã đặt, nếu không thì giá trị AI.",
+       "Giá trị annotator `4+` được ghi/gửi là `4`.",
+       "Giá trị đến upload thông qua file feedback (§14), được `Upload Annotation Data` gửi như một phần thư mục `feedback/`."
+      ],
+      "acceptance_criteria": [
+       "Annotator=3, AI=2: `number_of_pns` trong file = 3.",
+       "Annotator=None, AI=2: `number_of_pns` = 2.",
+       "Annotator=`4+`: `number_of_pns` = 4.",
+       "AI-02: annotator=False, AI=True: `has_micro_pn` = false.",
+       "Upload Annotation Data gửi thư mục `feedback/` chứa file có giá trị cuối cùng đúng."
+      ],
+      "source_refs": [
+       "§AI01EVAL.3.8-p6"
+      ],
+      "test_cases": 14
+     },
+     {
+      "id": "REQ-AI01EVAL-EVAL-009",
+      "module": "EVAL",
+      "type": "constraint",
+      "title": "Lưu hai giá trị thô (ai_predicted, annotator) và giá trị cuối cho từng embryo",
+      "description": "Mỗi embryo (dish + well + module) lưu cả giá trị AI và giá trị annotator. Đặt giá trị annotator không bao giờ ghi đè `ai_predicted`. Giá trị cuối = annotator nếu có, ngược lại `ai_predicted` (có thể null). Cả ba giá trị ghi vào file feedback AI-01/AI-02 và được đọc lại khi reload.",
+      "actors": [
+       "Annotator"
+      ],
+      "business_rules": [
+       "AI-01: `number_of_pns` = { `ai_predicted`: int hoặc null, `annotator`: int hoặc null }.",
+       "AI-02: `has_micro_pn` = { `ai_predicted`: bool hoặc null, `annotator`: bool hoặc null }; null = chưa đặt.",
+       "Đặt giá trị annotator không ghi đè `ai_predicted`.",
+       "Final value = `annotator` nếu có, nếu không là `ai_predicted` (có thể null).",
+       "File AI-01 ghi `number_of_pns` (final, null được phép: lệch schema, kèm warning), rồi `number_of_pns_ai_predicted`, `number_of_pns_annotator` ngay sau đó.",
+       "File AI-02 ghi `has_micro_pn`, `has_micro_pn_ai_predicted`, `has_micro_pn_annotator` với cùng quy tắc (bool hoặc null).",
+       "`*_ai_predicted` = giá trị AI của well; null khi không có.",
+       "`4+` được ghi là `4` (P-38)."
+      ],
+      "acceptance_criteria": [
+       "AI=2, annotator=3: file có `number_of_pns`=3, `number_of_pns_ai_predicted`=2, `number_of_pns_annotator`=3.",
+       "AI=2, annotator chưa đặt: `number_of_pns`=2, `number_of_pns_annotator`=null.",
+       "Cả AI và annotator đều chưa có: `number_of_pns`=null được ghi, có warning trong log và file vẫn được ghi.",
+       "AI-02 tương tự với `has_micro_pn*` kiểu bool/null.",
+       "Reload file: card AI lấy `*_ai_predicted`, card annotator lấy `*_annotator`.",
+       "Thứ tự key: `number_of_pns`, rồi `*_ai_predicted`, rồi `*_annotator`."
+      ],
+      "source_refs": [
+       "§AI01EVAL.3.8-p6",
+       "§AI01EVAL.3.8-p7",
+       "§AI01EVAL.14.4-p1"
+      ],
+      "test_cases": 24
+     },
+     {
+      "id": "REQ-AI01EVAL-FBFILE-001",
+      "module": "FBFILE",
+      "type": "functional",
+      "title": "Trường nội dung file feedback AI-01/AI-02/AI-05",
+      "description": "File feedback của AI-01, AI-02, AI-05 chứa các trường cấp file theo bảng §14.4. Định dạng file do đội AI định nghĩa; app điền và đọc theo mục 14.",
+      "actors": [
+       "Annotator"
+      ],
+      "business_rules": [
+       "`aiModuleType` = `AI_01` / `AI_02` / `AI_05` theo module.",
+       "`updatedAt` = giờ local lúc ghi, định dạng `YYYYMMDDhhmmss`.",
+       "`image_size` = `{width, height}` của ảnh GỐC (trước khi viewer thu nhỏ; TL4 2048x2048, TL3 964x1288).",
+       "Các region có kích thước hiển thị khác nhau: lỗi, không ghi.",
+       "Chưa biết kích thước ảnh: không ghi file.",
+       "Mỗi entry `annotations[]` có `time`, `shot_time` (theo §14.3), `type` = `polygonlabels`.",
+       "`polygonlabels` = `[\"PN\"]` (AI-01), `[\"MicroPN\"]` (AI-02; label app `microPN` được map), `[\"Cell\"]` (AI-05).",
+       "Khi đọc: AI-02 chấp nhận `Micro PN` / `MicroPN` / `microPN`; một bảng label dùng cho cả đọc và ghi."
+      ],
+      "acceptance_criteria": [
+       "File AI-01 có `aiModuleType` = `AI_01`; AI-02 = `AI_02`; AI-05 = `AI_05`.",
+       "`updatedAt` có đúng 14 chữ số `YYYYMMDDhhmmss` theo giờ local.",
+       "Dish TL4: `image_size` = 2048 x 2048; dish TL3: 964 x 1288 (kích thước gốc, không phải kích thước hiển thị).",
+       "Region có display size khác nhau: không ghi file, hiện thông báo lỗi `Not saved – ...`.",
+       "Chưa biết kích thước ảnh: file không được ghi.",
+       "Region AI-02 label `microPN` được ghi là `MicroPN`.",
+       "Đọc file AI-02 có label `Micro PN`, `MicroPN` hoặc `microPN`: đều được chấp nhận."
+      ],
+      "source_refs": [
+       "§AI01EVAL.14-p1",
+       "§AI01EVAL.14.4-p1"
+      ],
+      "test_cases": 33
+     },
+     {
+      "id": "REQ-AI01EVAL-FBFILE-002",
+      "module": "FBFILE",
+      "type": "functional",
+      "title": "Quy tắc mảng annotations[] của file AI-01/AI-02/AI-05",
+      "description": "Mỗi region là một entry (Polygon hoặc Key Point, không có Ring); sắp xếp theo frame, slice, thứ tự tạo; ghi region của mọi slice; region ẩn được ghi; region đã xóa thì không. Không còn region nào thì `annotations: []`.",
+      "actors": [
+       "Annotator"
+      ],
+      "business_rules": [
+       "Mỗi region một entry trong `annotations[]` (Polygon hoặc Key Point; không có Ring ở các module này).",
+       "Sắp xếp theo frame, rồi slice, rồi thứ tự tạo.",
+       "Region của MỌI slice đều được ghi, mỗi entry có `slice`.",
+       "Region bị ẩn (hidden) vẫn được ghi; region đã xóa thì không được ghi.",
+       "Không còn region nào (người dùng đã xóa hết) thì `annotations: []`, nghĩa là không có đối tượng ở bất kỳ frame nào."
+      ],
+      "acceptance_criteria": [
+       "Vẽ region ở nhiều frame/slice: file chứa tất cả, sắp xếp frame → slice → thứ tự tạo.",
+       "Ẩn một region (Hide): region vẫn có trong file.",
+       "Xóa một region: region không còn trong file.",
+       "Xóa hết region: `annotations: []` được ghi.",
+       "Region ở slice khác slice hiện tại vẫn có mặt trong file."
+      ],
+      "source_refs": [
+       "§AI01EVAL.14.4-p1"
+      ],
+      "test_cases": 15
+     },
+     {
+      "id": "REQ-AI01EVAL-FBFILE-003",
+      "module": "FBFILE",
+      "type": "functional",
+      "title": "Các trường của từng region: slice, source, points",
+      "description": "Mỗi entry có `slice` (0-based), `source` (auto/manual) và `points` là contour ngoài quy đổi sang pixel ảnh gốc, làm tròn 2 chữ số thập phân.",
+      "actors": [
+       "Annotator"
+      ],
+      "business_rules": [
+       "`slice` = slice của region, số nguyên 0-based (UI hiển thị +1), ghi ngay sau `shot_time`.",
+       "Region không có slice: lỗi.",
+       "Khi đọc, key cũ `slice_index` được chấp nhận như alias (không bao giờ ghi).",
+       "`source` = `auto` (từ AI) hoặc `manual` (vẽ/sửa bởi người dùng), ghi ngay sau `slice`; thiếu khi đọc thì coi là `Manual`.",
+       "`points` = contour ngoài (không đóng, giữ thứ tự đỉnh), đổi từ pixel hiển thị sang pixel ảnh GỐC (nhân gốc/hiển thị), làm tròn 2 chữ số thập phân.",
+       "Tọa độ luôn có dấu thập phân (ví dụ `498.0`)."
+      ],
+      "acceptance_criteria": [
+       "Region ở slice hiển thị `51/101` được ghi `slice` = 50.",
+       "Region không có slice: ghi lỗi, không ghi file.",
+       "Đọc file chỉ có `slice_index`: slice được nhận đúng; file ghi lại dùng key `slice`.",
+       "Region Auto ghi `source`=`auto`; Region vẽ tay hoặc đã sửa ghi `manual`.",
+       "Đọc entry thiếu `source`: region là `Manual`.",
+       "`points` được quy đổi theo tỷ lệ gốc/hiển thị, 2 chữ số thập phân, không lặp đỉnh đầu ở cuối.",
+       "Tọa độ nguyên được ghi dạng `498.0`."
+      ],
+      "source_refs": [
+       "§AI01EVAL.14.4-p1"
+      ],
+      "test_cases": 20
+     },
+     {
+      "id": "REQ-AI01EVAL-FBFILE-004",
+      "module": "FBFILE",
+      "type": "non_functional",
+      "title": "Ghi file an toàn: định dạng, QSaveFile, .bak, đường dẫn non-ASCII",
+      "description": "Dùng writer JSON riêng giữ thứ tự key, ghi qua QSaveFile (file tạm + đổi tên) để không bao giờ để file ghi dở, sao lưu bản trước thành `.bak` một thế hệ, hỗ trợ đường dẫn non-ASCII.",
+      "actors": [
+       "Annotator"
+      ],
+      "business_rules": [
+       "Writer JSON riêng: key giữ thứ tự như file mẫu (không sắp xếp như `QJsonObject`).",
+       "Thụt lề 4 dấu cách, xuống dòng LF, UTF-8 KHÔNG BOM.",
+       "Tọa độ luôn có dấu thập phân (`498.0`).",
+       "Ghi qua `QSaveFile` (file tạm + rename): crash, đầy đĩa hoặc mất share mạng không bao giờ để lại file dở; file cũ giữ nguyên.",
+       "Trước khi thay thế, bản cũ được copy thành `NN-aiXX-fb.json.bak` (một thế hệ).",
+       "Hỗ trợ đường dẫn có ký tự non-ASCII (dùng `QString` path)."
+      ],
+      "acceptance_criteria": [
+       "File sinh ra: key theo thứ tự mẫu, thụt lề 4 dấu cách, LF, UTF-8 không BOM.",
+       "Ghi lần 2: `.bak` chứa nội dung của file lần 1; chỉ giữ 1 thế hệ.",
+       "Mô phỏng lỗi giữa chừng khi ghi: file cũ còn nguyên, không có file dở.",
+       "Dish nằm trong đường dẫn có ký tự non-ASCII (vd tiếng Việt có dấu): đọc/ghi thành công."
+      ],
+      "source_refs": [
+       "§AI01EVAL.14.4-p1"
+      ],
+      "test_cases": 15
+     },
+     {
+      "id": "REQ-AI01EVAL-FBFILE-005",
+      "module": "FBFILE",
+      "type": "functional",
+      "title": "Kiểm tra hợp lệ trước khi ghi: lỗi chặn ghi, warning vẫn ghi",
+      "description": "Trước mỗi lần ghi, nội dung được kiểm theo luật schema (`FEEDBACK_SCHEMA.md` §9) và luật trong spec. Lỗi: không ghi, dữ liệu vẫn đánh dấu đã đổi, hiện toast `Not saved – AI-01: <reason>`. Warning: vẫn ghi và log.",
+      "actors": [
+       "Annotator"
+      ],
+      "business_rules": [
+       "Lỗi hợp lệ: KHÔNG ghi file, dữ liệu vẫn ở trạng thái đã thay đổi.",
+       "Thông báo lỗi: `Not saved – AI-01: <reason>` (toast văn bản, không có nút Undo).",
+       "Warning (ví dụ > 3 PN hoặc > 12 cell tại một `time`, final value null): vẫn ghi file và ghi log."
+      ],
+      "acceptance_criteria": [
+       "Dữ liệu vi phạm luật lỗi: file không đổi, hiện toast `Not saved – AI-01: <reason>` không có nút Undo.",
+       "Sau lỗi, dữ liệu vẫn được đánh dấu đã đổi và sẽ ghi lại ở thay đổi/flush kế tiếp khi hợp lệ.",
+       "Có 4 PN tại cùng một `time` (AI-01): file vẫn được ghi, có log warning.",
+       "Có 13 cell tại cùng một `time` (AI-05): file vẫn được ghi, có log warning.",
+       "Có đúng 3 PN hoặc 12 cell tại một `time`: không có warning."
+      ],
+      "source_refs": [
+       "§AI01EVAL.14.4-p1"
+      ],
+      "test_cases": 14
+     },
+     {
+      "id": "REQ-AI01EVAL-FBFILE-006",
+      "module": "FBFILE",
+      "type": "functional",
+      "title": "Xử lý lỗi ghi file: giữ dữ liệu, retry, báo cáo",
+      "description": "Khi ghi thất bại (thư mục chỉ đọc, đầy đĩa, mất share mạng): báo `Not saved – AI-01: <system error>`, giữ dữ liệu là đã đổi, thử lại ở thay đổi/flush kế tiếp; cùng một lỗi chỉ báo một lần cho tới khi ghi thành công. File chưa lưu được giữ qua đổi dish, thử lại mỗi 30 giây.",
+      "actors": [
+       "Annotator"
+      ],
+      "business_rules": [
+       "Ghi thất bại: thông báo `Not saved – AI-01: <system error>`; dữ liệu giữ trạng thái đã đổi; thử lại ở thay đổi hoặc flush kế tiếp.",
+       "Cùng một lỗi chỉ hiển thị MỘT lần cho đến khi một lần ghi thành công.",
+       "[2026-11-25, D-197] File chưa lưu được giữ qua các lần đổi dish; thử lại mỗi 30 giây và khi đổi dish / thoát app (cả từ dish khác).",
+       "Đổi dish khi còn file chưa lưu: hiện `Not saved yet – n file(s) of the previous dish, will retry`.",
+       "Đóng app khi còn file chưa lưu: hỏi `n feedback file(s) could not be saved` với hai nút `Retry` / `Quit anyway`."
+      ],
+      "acceptance_criteria": [
+       "Thư mục chỉ đọc: toast `Not saved – AI-01: <system error>`; dữ liệu giữ đã đổi.",
+       "Lỗi lặp lại liên tiếp: thông báo chỉ hiện một lần cho đến khi ghi thành công.",
+       "Khôi phục quyền ghi: lần thử lại kế tiếp (<= 30 giây hoặc thay đổi/flush) ghi thành công.",
+       "Đổi dish khi còn file chưa lưu: hiện `Not saved yet – n file(s) of the previous dish, will retry` với n đúng.",
+       "Thoát app khi còn file chưa lưu: hộp thoại `n feedback file(s) could not be saved` có `Retry` và `Quit anyway`."
+      ],
+      "source_refs": [
+       "§AI01EVAL.14.4-p1"
+      ],
+      "test_cases": 21
+     },
+     {
+      "id": "REQ-AI01EVAL-FBFILE-007",
+      "module": "FBFILE",
+      "type": "functional",
+      "title": "Reload: đọc file feedback khi mở dish + well",
+      "description": "Khi mở dish + well, file feedback của từng module được đọc nếu dish + well + module chưa có dữ liệu trong session (dữ liệu session thắng). Đọc không tạo bước undo và không kích hoạt ghi. Region/event/mark được khôi phục theo quy tắc nguồn, hiển thị, slice.",
+      "actors": [
+       "Annotator"
+      ],
+      "business_rules": [
+       "Chỉ đọc file nếu dish + well + module chưa có dữ liệu trong session (session thắng).",
+       "Đọc không tạo bước undo và không kích hoạt ghi.",
+       "Region quay lại với Source của file (`source`; thiếu thì `Manual`); event là `Manual`; tất cả hiển thị (visible); không có `ai_original`.",
+       "Slice lấy từ `slice`; entry không có `slice` được đặt vào slice mặc định của frame (slice viewer hiển thị khi mở frame).",
+       "`slice` ngoài các slice của frame, hoặc không biết số slice của frame: file KHÔNG được load.",
+       "`time` / `shot_time` được khớp với frame của well bằng cách tính lại theo §14.3.",
+       "AI-07: mỗi entry → một stage mark `Manual` trên frame của `start_time`.",
+       "AI-03/04: mỗi range → một event với label của pattern (`dc1` → `DC1` ...); `\"none\"` + `[]` → một event `Normal` không có khoảng; `\"dc1\"` + `[]` → một event `DC1` không có khoảng.",
+       "AI-01/AI-02: `*_annotator` → giá trị annotator; `*_ai_predicted` → giá trị AI của Evaluation (null/thiếu → None).",
+       "File không có `*_annotator` (ví dụ ghi bởi tool khác): giá trị cuối của file được lấy làm giá trị annotator.",
+       "File region (AI-01/02/05/09, AI-06) chỉ đọc khi ảnh của well đã hiển thị (đã biết kích thước hiển thị và gốc)."
+      ],
+      "acceptance_criteria": [
+       "Mở well có session data: dữ liệu session không bị file ghi đè.",
+       "Mở well lần đầu: region từ file hiển thị đủ, mọi region visible, Source theo `source` (thiếu → Manual).",
+       "Sau khi reload, ngăn undo trống và không có lần ghi nào được kích hoạt.",
+       "Entry không có `slice`: region nằm ở slice mặc định của frame.",
+       "`slice` vượt phạm vi slice của frame: file không được load, hiện thông báo lỗi.",
+       "File AI-01 chỉ có `number_of_pns` (không có `*_annotator`): card annotator = giá trị đó.",
+       "File AI-07: mỗi entry thành một stage mark Manual ở frame khớp `start_time`.",
+       "File AI-03/04 `\"none\"` + `[]`: một event `Normal` không khoảng; `\"dc1\"` + `[]`: một event `DC1` không khoảng.",
+       "Chưa hiển thị ảnh của well: file region chưa được đọc, đọc sau khi ảnh hiển thị."
+      ],
+      "source_refs": [
+       "§AI01EVAL.14.4-p1"
+      ],
+      "test_cases": 22
+     },
+     {
+      "id": "REQ-AI01EVAL-FBFILE-008",
+      "module": "FBFILE",
+      "type": "functional",
+      "title": "Reload: file không đọc được hoàn toàn hoặc sai kích thước ảnh",
+      "description": "File lỗi (parse error, nội dung không hợp lệ, `time`/`shot_time` không khớp frame) không được load, autosave tắt cho dish + well + module đó trong session và hiện thông báo. File region có `image_size` được quy đổi tọa độ, kích thước lạ thì không load.",
+      "actors": [
+       "Annotator"
+      ],
+      "business_rules": [
+       "File không đọc được hoàn toàn (parse error, nội dung không hợp lệ, `time`/`shot_time` không khớp frame nào) → KHÔNG load.",
+       "Autosave bị TẮT cho dish + well + module đó trong session để không ghi đè file.",
+       "Hiện thông báo `Feedback file not loaded – AI-01: <reason>`.",
+       "`image_size` = kích thước gốc → tọa độ nhân hiển thị / gốc.",
+       "`image_size` = kích thước hiển thị (file TL4 trước D-129) → giữ nguyên.",
+       "`image_size` khác hai trường hợp trên → không load, thông báo `image_size WxH does not match the image (W0xH0)`."
+      ],
+      "acceptance_criteria": [
+       "File JSON hỏng: thông báo `Feedback file not loaded – AI-01: <reason>`, không dữ liệu nào được nạp.",
+       "Sau khi load lỗi, sửa dữ liệu trong session: file lỗi không bị ghi đè (autosave tắt).",
+       "`time`/`shot_time` không khớp frame nào: file không load, có thông báo.",
+       "`image_size` = ảnh gốc: tọa độ quy đổi đúng sang pixel hiển thị.",
+       "`image_size` = kích thước hiển thị (TL4 cũ): tọa độ giữ nguyên.",
+       "`image_size` khác: không load, thông báo `image_size WxH does not match the image (W0xH0)`."
+      ],
+      "source_refs": [
+       "§AI01EVAL.14.4-p1"
+      ],
+      "test_cases": 12
+     },
+     {
+      "id": "REQ-AI01EVAL-FBFILE-009",
+      "module": "FBFILE",
+      "type": "constraint",
+      "title": "Những dữ liệu không ghi vào file và quy ước chưa xác nhận với đội AI",
+      "description": "Một số dữ liệu chỉ tồn tại trong session, không vào file; một số quy ước được ghi nhận là chờ xác nhận với đội AI.",
+      "actors": [
+       "Annotator"
+      ],
+      "business_rules": [
+       "`ai_original`, cờ hidden, nguồn (Source) của event AI-03/04 KHÔNG ghi vào file (chỉ session).",
+       "Frame lock KHÔNG nằm trong file fb mà ở file riêng `NN-aiXX-lock.json`.",
+       "AI-09: `grade`, `ai_grade` không được ghi (chỉ session).",
+       "`time` dùng gốc insemination (không dùng `time == shot_time` như file mẫu).",
+       "Các key mở rộng `*_ai_predicted`, `*_annotator` và final value null (D-118) được ghi.",
+       "`4+` ghi là `4`.",
+       "DC1 + DC2 trong cùng well bị từ chối; ý nghĩa của `dc1`/`dc2`/`rc1`/`rc2` chưa chốt.",
+       "Tọa độ file ở pixel ảnh gốc; file có kích thước hiển thị (trước D-129) vẫn load được.",
+       "`shot_time` 7 hoặc 14 chữ số đều được chấp nhận cho AI-05/AI-09 (D-124).",
+       "AI-06 và AI-07 đều có file (D-214, D-215): AI-06 theo định dạng app tự định nghĩa (bố cục AI-09, label snake_case, Ring cho mọi label, ICM/TE/Blastocoel cũng nằm trong file AI-09); AI-07 theo `results[] = { stage, range { start_frame, end_frame } }` cùng key app `start_time`/`end_time`."
+      ],
+      "acceptance_criteria": [
+       "Ẩn region rồi reload: region hiển thị lại (cờ hidden không lưu) nhưng region vẫn có trong file.",
+       "Khóa frame: file fb không đổi; chỉ file `NN-aiXX-lock.json` đổi.",
+       "AI-09 đặt grade: file không chứa `grade`/`ai_grade`.",
+       "Well có cả DC1 và DC2: ghi bị từ chối (lỗi).",
+       "Đọc `shot_time` 7 hoặc 14 chữ số cho AI-05/AI-09: đều được chấp nhận.",
+       "File chứa `ai_original`/hidden/Source event: không xuất hiện."
+      ],
+      "source_refs": [
+       "§AI01EVAL.14.4-p1"
+      ],
+      "test_cases": 28
+     },
+     {
+      "id": "REQ-AI01EVAL-FBFILE-010",
+      "module": "FBFILE",
+      "type": "functional",
+      "title": "Sync AI Data nạp kết quả NN-ai01.json / NN-ai02.json",
+      "description": "Kết quả AI của AI-01/AI-02 được nạp bằng `Sync AI Data` từ các file `NN-ai01.json` / `NN-ai02.json`; giá trị AI cấp well lấy từ `results.number_of_pns` / `results.has_micro_pn`.",
+      "actors": [
+       "Annotator"
+      ],
+      "business_rules": [
+       "Đọc `results.pn_results` / `micro_pn_results` (thô, không làm mượt); giá trị AI = `number_of_pns` / `has_micro_pn`.",
+       "Entry được khớp với frame theo `shot_time` = tên time folder (`time` TL3 của file đếm từ StartTime).",
+       "Hỗ trợ cả TL3 và TL4 (D-143).",
+       "Chưa xác nhận: không gian tọa độ TL4 (giả định pixel gốc 2048, không offset); định dạng của các module khác."
+      ],
+      "acceptance_criteria": [
+       "Sync AI-01 với file `NN-ai01.json`: region PN xuất hiện đúng frame theo `shot_time`, giá trị AI trên card = `number_of_pns`.",
+       "Sync AI-02: card AI = `has_micro_pn`.",
+       "Chạy được trên dish TL3 và TL4.",
+       "Dữ liệu thô: không làm mượt kết quả."
+      ],
+      "source_refs": [
+       "§AI01EVAL.3.8-p7",
+       "§AI01EVAL.14.4-p1"
+      ],
+      "test_cases": 20
+     },
+     {
+      "id": "REQ-AI01EVAL-WELLLOCK-001",
+      "module": "WELLLOCK",
+      "type": "functional",
+      "title": "File khóa well thư mục feedback-edit/NN-edit.json",
+      "description": "Chỉ một PC được sửa một well tại một thời điểm; các PC khác chỉ xem. Khóa là file app-only trong `feedback-edit/` (cạnh `feedback/`, nên Upload Annotation Data không gửi nó).",
+      "actors": [
+       "Annotator – PC giữ khóa",
+       "Annotator – PC chỉ xem"
+      ],
+      "business_rules": [
+       "Tại một thời điểm chỉ một PC được thay đổi một well; các PC khác chỉ xem (view only).",
+       "File khóa: `<dish folder>/feedback-edit/NN-edit.json`, nằm cạnh `feedback/` nên Upload Annotation Data không gửi nó.",
+       "Nội dung: tên PC, app user, Windows user, token mỗi lần chạy app, thời điểm mở, thời điểm refresh cuối.",
+       "App-only, không có schema."
+      ],
+      "acceptance_criteria": [
+       "PC A chọn well 03: tạo `feedback-edit/03-edit.json` chứa PC name, app user, Windows user, token, opened, last-refresh.",
+       "Upload Annotation Data không đưa `feedback-edit/` lên.",
+       "PC B mở well 03 khi PC A giữ khóa: PC B ở chế độ view only."
+      ],
+      "source_refs": [
+       "§AI01EVAL.14.11-p1",
+       "§AI01EVAL.14.11-p2"
+      ],
+      "test_cases": 17
+     },
+     {
+      "id": "REQ-AI01EVAL-WELLLOCK-002",
+      "module": "WELLLOCK",
+      "type": "functional",
+      "title": "Điều kiện lấy và nhả khóa well",
+      "description": "Khóa được lấy khi chọn well lúc sub-tab AI Annotation hiển thị; được nhả theo các sự kiện được liệt kê, trừ khi well còn file chưa ghi.",
+      "actors": [
+       "Annotator – PC giữ khóa"
+      ],
+      "business_rules": [
+       "Lấy khóa khi chọn một well trong lúc sub-tab AI Annotation đang hiển thị.",
+       "Nhả khóa khi: đổi well; đổi dish; rời sub-tab AI Annotation; rời tab Feedback; thoát app.",
+       "Thu nhỏ (minimise) cửa sổ KHÔNG nhả khóa.",
+       "Nhả khóa sau 10 phút không có input (mouse press, key, wheel ở bất kỳ đâu trong app).",
+       "Well còn file chưa ghi được thì giữ khóa cho đến khi ghi xong."
+      ],
+      "acceptance_criteria": [
+       "Chọn well khi ở sub-tab AI Annotation: khóa được tạo.",
+       "Đổi well/dish, rời sub-tab AI Annotation hoặc tab Feedback, thoát app: khóa well cũ được nhả.",
+       "Thu nhỏ cửa sổ: khóa vẫn giữ.",
+       "10 phút không có chuột/phím/wheel: khóa được nhả; có hoạt động trước mốc đó thì khóa giữ.",
+       "Well có file chưa ghi được: khóa không nhả khi đổi well cho đến khi ghi xong.",
+       "Chọn well khi KHÔNG ở sub-tab AI Annotation: khóa không được lấy."
+      ],
+      "source_refs": [
+       "§AI01EVAL.14.11-p2"
+      ],
+      "test_cases": 27
+     },
+     {
+      "id": "REQ-AI01EVAL-WELLLOCK-003",
+      "module": "WELLLOCK",
+      "type": "functional",
+      "title": "Refresh khóa 30 giây và quy tắc hết hạn 5 phút",
+      "description": "Khóa được refresh mỗi 30 giây; khóa không được refresh quá 5 phút được coi là hết hạn (PC treo/mất mạng).",
+      "actors": [
+       "Annotator – PC giữ khóa",
+       "Annotator – PC chỉ xem"
+      ],
+      "business_rules": [
+       "Refresh khóa mỗi 30 giây.",
+       "Khóa không được refresh trong HƠN 5 phút được coi là hết hạn (expired)."
+      ],
+      "acceptance_criteria": [
+       "Khóa đang giữ: trường last-refresh được cập nhật khoảng mỗi 30 giây.",
+       "Last-refresh cách hiện tại <= 5 phút: khóa vẫn 'held'.",
+       "Last-refresh cách hiện tại > 5 phút (vd 5 phút 1 giây): khóa 'expired'.",
+       "PC giữ khóa bị crash/mất mạng: sau > 5 phút PC khác thấy khóa hết hạn và có thể Take over."
+      ],
+      "source_refs": [
+       "§AI01EVAL.14.11-p2"
+      ],
+      "test_cases": 13
+     },
+     {
+      "id": "REQ-AI01EVAL-WELLLOCK-004",
+      "module": "WELLLOCK",
+      "type": "functional",
+      "title": "Chế độ view only: banner, làm mờ điều khiển, bỏ công cụ vẽ",
+      "description": "Khi khóa do PC khác giữ, hết hạn, hoặc không kiểm tra được, trang AI Annotation chuyển sang view only: hiện banner, làm mờ các điều khiển sửa, xóa công cụ vẽ đang chọn. Banner có các nút Retry / Take over theo ngữ cảnh.",
+      "actors": [
+       "Annotator – PC chỉ xem"
+      ],
+      "business_rules": [
+       "View only khi: khóa do PC khác giữ, khóa hết hạn, hoặc không kiểm tra được.",
+       "Banner ở đầu trang AI Annotation.",
+       "Làm mờ các điều khiển sửa: khối Annotate, Frame review, Sync AI Data, Evaluation.",
+       "Công cụ vẽ đang chọn bị xóa (cleared).",
+       "Banner held: `View only – well 03 is being edited on PC-LAB2 (user astec) since 10:15`.",
+       "Banner expired: `View only – the lock of PC-LAB2 (user astec) expired, last seen 10:15`.",
+       "Banner not checkable: `View only – the well lock cannot be checked: <error>`.",
+       "Banner idle: `View only – the lock was released after 10 min without input`.",
+       "Nút trên banner: `Retry` và `Take over`; `Take over` chỉ có khi held hoặc expired."
+      ],
+      "acceptance_criteria": [
+       "Khóa do PC-LAB2 giữ: banner `View only – well 03 is being edited on PC-LAB2 (user astec) since 10:15`, có `Retry` + `Take over`.",
+       "Khóa hết hạn: banner `View only – the lock of PC-LAB2 (user astec) expired, last seen 10:15`, có `Retry` + `Take over`.",
+       "Không kiểm tra được khóa: banner `View only – the well lock cannot be checked: <error>`, chỉ có `Retry`.",
+       "Nhả do idle: banner `View only – the lock was released after 10 min without input`, chỉ có `Retry`.",
+       "Ở view only: khối Annotate, Frame review, Sync AI Data, Evaluation bị làm mờ; công cụ vẽ bị bỏ chọn."
+      ],
+      "source_refs": [
+       "§AI01EVAL.14.11-p2",
+       "§AI01EVAL.14.11-p3"
+      ],
+      "test_cases": 12
+     },
+     {
+      "id": "REQ-AI01EVAL-WELLLOCK-005",
+      "module": "WELLLOCK",
+      "type": "functional",
+      "title": "Từ chối mọi hành động đổi dữ liệu ở view only; giữ điều hướng",
+      "description": "Ở view only, mọi hành động làm đổi dữ liệu bị từ chối kèm toast nêu người đang giữ khóa; các thao tác điều hướng vẫn hoạt động.",
+      "actors": [
+       "Annotator – PC chỉ xem"
+      ],
+      "business_rules": [
+       "Bị từ chối (kèm toast): vẽ, sửa, thêm/xóa đỉnh, đổi label, Delete, paste, Hide/Show, grade, Evaluation, sửa interval/stage, AI-08/AI-10 Save, Sync AI Data, Frame review, Undo/Redo.",
+       "Toast khi khóa do PC khác giữ: `Well 03 is being edited on PC-LAB2 (user astec) since 10:15 – view only`.",
+       "Toast khi không kiểm tra được: `Well 03: the well lock cannot be checked – view only`.",
+       "Vẫn dùng được: chuyển well / frame / slice / module, timeline, chọn dòng trong bảng, zoom / pan, copy."
+      ],
+      "acceptance_criteria": [
+       "Ở view only thử từng hành động đổi dữ liệu trong danh sách: bị từ chối, dữ liệu không đổi, hiện toast đúng văn bản.",
+       "Undo/Redo bị từ chối (Ctrl+Z / Ctrl+Y) ở view only.",
+       "Điều hướng (well, frame, slice, module, timeline), chọn dòng bảng, zoom/pan, copy vẫn hoạt động.",
+       "Thao tác bằng phím tắt hoặc trực tiếp trên ảnh (không qua nút) vẫn bị từ chối."
+      ],
+      "source_refs": [
+       "§AI01EVAL.14.11-p2",
+       "§AI01EVAL.14.11-p3"
+      ],
+      "test_cases": 13
+     },
+     {
+      "id": "REQ-AI01EVAL-WELLLOCK-006",
+      "module": "WELLLOCK",
+      "type": "functional",
+      "title": "Retry và Take over",
+      "description": "`Retry` lấy khóa nếu khóa đang trống. `Take over` (khi held hoặc expired) hỏi xác nhận trước, mặc định No; PC bị chiếm chuyển sang view only ở lần refresh kế hoặc trước lần ghi kế, các thay đổi chưa ghi bị bỏ.",
+      "actors": [
+       "Annotator – PC chỉ xem",
+       "Annotator – PC giữ khóa"
+      ],
+      "business_rules": [
+       "`Retry`: lấy khóa nếu khóa đang trống.",
+       "`Take over` (khi held hoặc expired) hỏi xác nhận trước; Yes/No, mặc định No.",
+       "Hỏi khi held: `Take over well 03 from PC-LAB2 (user astec) (active 1 min ago)?` + `Their unsaved changes may be lost.`",
+       "Hỏi khi expired: `Take over well 03 from PC-LAB2 (user astec) (last seen 10:15)?`",
+       "PC bị chiếm chuyển sang view only ở lần refresh kế tiếp hoặc trước lần ghi kế tiếp; thay đổi chưa ghi bị bỏ.",
+       "Thông báo trên PC bị chiếm: `Well 03 was taken over by PC-LAB3 (user astec) – your last changes were not saved`; well khác: `Not saved – n file(s): the well is now edited on PC-LAB3`.",
+       "Khi PC lấy được khóa: `Well 03 is now editable` (+ ` – reloaded, changed on another PC` nếu reload)."
+      ],
+      "acceptance_criteria": [
+       "Retry khi khóa còn do PC khác giữ: vẫn view only; khi khóa trống: lấy được khóa, `Well 03 is now editable`.",
+       "Take over (held): hộp xác nhận đúng văn bản, nút mặc định là No; chọn No thì không có thay đổi.",
+       "Take over (expired): hộp xác nhận `Take over well 03 from PC-LAB2 (user astec) (last seen 10:15)?`.",
+       "Chọn Yes: PC mới lấy được khóa; PC cũ thành view only ở refresh kế/ trước lần ghi kế.",
+       "PC cũ: thay đổi chưa ghi bị bỏ và hiện thông báo `Well 03 was taken over by PC-LAB3 ... your last changes were not saved`.",
+       "Take over không khả dụng khi lock không kiểm tra được hoặc đã idle (chỉ Retry)."
+      ],
+      "source_refs": [
+       "§AI01EVAL.14.11-p2",
+       "§AI01EVAL.14.11-p3"
+      ],
+      "test_cases": 16
+     },
+     {
+      "id": "REQ-AI01EVAL-WELLLOCK-007",
+      "module": "WELLLOCK",
+      "type": "functional",
+      "title": "PC chỉ xem tự kiểm tra lại mỗi 30 giây",
+      "description": "Khi đang xem, PC kiểm tra lại mỗi 30 giây: khi người giữ nhả khóa thì tự lấy khóa và hiện toast; khi khóa còn giữ thì đọc lại các file mà người giữ đã đổi.",
+      "actors": [
+       "Annotator – PC chỉ xem"
+      ],
+      "business_rules": [
+       "Re-check mỗi 30 giây khi đang xem.",
+       "Người giữ nhả khóa: PC tự lấy khóa và hiện toast `Well 03 is now editable`.",
+       "Khóa vẫn còn giữ: đọc lại các file mà người giữ đã đổi."
+      ],
+      "acceptance_criteria": [
+       "PC A nhả khóa: trong <= khoảng 30 giây PC B (view only) tự lấy khóa và hiện toast.",
+       "PC A đang sửa và lưu file: PC B (view only) sau re-check thấy dữ liệu mới."
+      ],
+      "source_refs": [
+       "§AI01EVAL.14.11-p2",
+       "§AI01EVAL.14.11-p3"
+      ],
+      "test_cases": 15
+     },
+     {
+      "id": "REQ-AI01EVAL-WELLLOCK-008",
+      "module": "WELLLOCK",
+      "type": "functional",
+      "title": "Reload khi lấy khóa và kiểm tra khóa trước mỗi lần ghi",
+      "description": "Khi lấy khóa mà file của well khác với lần cuối PC này đọc/ghi thì đọc lại well từ file và xóa lịch sử undo. Mỗi lần ghi trước hết kiểm tra khóa vẫn thuộc PC này.",
+      "actors": [
+       "Annotator"
+      ],
+      "business_rules": [
+       "Khi lấy khóa và một file của well khác lần cuối PC này đọc/ghi: đọc lại well từ file, xóa lịch sử undo.",
+       "Mỗi lần ghi kiểm tra trước rằng khóa vẫn là của PC này.",
+       "Thông báo `Well 03 is now editable – reloaded, changed on another PC` khi reload lúc lấy khóa.",
+       "Thông báo `Well 03 reloaded – changed on another PC` khi reload lúc chọn well."
+      ],
+      "acceptance_criteria": [
+       "File đã bị PC khác đổi: sau khi lấy khóa, dữ liệu well khớp file mới và Undo không còn bước cũ.",
+       "File không đổi: không reload, undo giữ nguyên.",
+       "Khóa bị PC khác chiếm trước khi ghi: lần ghi bị chặn, thay đổi chưa ghi bị bỏ.",
+       "Thông báo `... – reloaded, changed on another PC` / `Well 03 reloaded – changed on another PC` đúng văn bản."
+      ],
+      "source_refs": [
+       "§AI01EVAL.14.11-p2",
+       "§AI01EVAL.14.11-p3"
+      ],
+      "test_cases": 12
+     },
+     {
+      "id": "REQ-AI01EVAL-WELLLOCK-009",
+      "module": "WELLLOCK",
+      "type": "functional",
+      "title": "Sau khi nhả do idle: click chuột kế tiếp lấy lại khóa",
+      "description": "Sau khi khóa bị nhả vì idle, lần nhấn chuột tiếp theo lấy lại khóa; nếu file đã đổi trong lúc đó thì well được đọc lại và lần nhấn đó không được sử dụng.",
+      "actors": [
+       "Annotator"
+      ],
+      "business_rules": [
+       "Sau khi nhả vì idle, lần mouse press tiếp theo lấy lại khóa.",
+       "Nếu file đã đổi trong thời gian đó: well được đọc lại và lần nhấn đó KHÔNG được dùng (không thực hiện thao tác)."
+      ],
+      "acceptance_criteria": [
+       "Sau idle 10 phút, file không đổi: click chuột kế tiếp lấy lại khóa.",
+       "Sau idle, file đã bị PC khác đổi: click kế tiếp lấy lại khóa, well được reload, thao tác của click đó không thực hiện.",
+       "Sau idle, khóa đã bị PC khác giữ: click kế tiếp không lấy được, trang ở view only."
+      ],
+      "source_refs": [
+       "§AI01EVAL.14.11-p2"
+      ],
+      "test_cases": 13
+     },
+     {
+      "id": "REQ-AI01EVAL-WELLLOCK-010",
+      "module": "WELLLOCK",
+      "type": "constraint",
+      "title": "Không dùng khóa well khi không có thư mục annotation",
+      "description": "Khi không có thư mục annotation thì không sử dụng khóa well (vì không có gì để lưu).",
+      "actors": [
+       "Annotator"
+      ],
+      "business_rules": [
+       "Không có thư mục annotation thì khóa well không được dùng (không tạo file khóa, không view only do khóa)."
+      ],
+      "acceptance_criteria": [
+       "Dish không có thư mục annotation: không tạo `feedback-edit/NN-edit.json`, không hiện banner view only vì khóa."
+      ],
+      "source_refs": [
+       "§AI01EVAL.14.11-p2"
+      ],
+      "test_cases": 9
+     },
+     {
+      "id": "REQ-AI01EVAL-WELLLOCK-011",
+      "module": "WELLLOCK",
+      "type": "functional",
+      "title": "Bảng thông báo khóa well (tiếng Anh, tr())",
+      "description": "Các văn bản banner, từ chối, hỏi xác nhận, mất khóa, có thể sửa lại và reload phải dùng đúng chuỗi tiếng Anh của bảng thông báo.",
+      "actors": [
+       "Annotator – PC giữ khóa",
+       "Annotator – PC chỉ xem"
+      ],
+      "business_rules": [
+       "Banner, held: `View only – well 03 is being edited on PC-LAB2 (user astec) since 10:15`.",
+       "Banner, expired: `View only – the lock of PC-LAB2 (user astec) expired, last seen 10:15`.",
+       "Banner, not checkable: `View only – the well lock cannot be checked: <error>`.",
+       "Banner, idle: `View only – the lock was released after 10 min without input`.",
+       "Banner buttons: `Retry` · `Take over` (Take over chỉ cho held / expired).",
+       "Refused action: `Well 03 is being edited on PC-LAB2 (user astec) since 10:15 – view only`; not checkable: `Well 03: the well lock cannot be checked – view only`.",
+       "Take over, held: `Take over well 03 from PC-LAB2 (user astec) (active 1 min ago)?` + `Their unsaved changes may be lost.` (Yes / No, mặc định No).",
+       "Take over, expired: `Take over well 03 from PC-LAB2 (user astec) (last seen 10:15)?`.",
+       "Lock lost: `Well 03 was taken over by PC-LAB3 (user astec) – your last changes were not saved`.",
+       "Lock lost, other well: `Not saved – n file(s): the well is now edited on PC-LAB3`.",
+       "Editable again: `Well 03 is now editable` (+ ` – reloaded, changed on another PC`).",
+       "Reloaded on select: `Well 03 reloaded – changed on another PC`."
+      ],
+      "acceptance_criteria": [
+       "Mỗi tình huống kích hoạt đúng một chuỗi thông báo tương ứng, đúng nguyên văn, đúng dấu gạch ngang `–`.",
+       "Các giá trị thay đổi theo ngữ cảnh (số well `03`, tên PC, user, giờ, n) được điền đúng.",
+       "Hộp Take over held có hai nút Yes/No và No là mặc định."
+      ],
+      "source_refs": [
+       "§AI01EVAL.14.11-p3"
+      ],
+      "test_cases": 24
+     },
+     {
+      "id": "REQ-AI01EVAL-WELLLOCK-012",
+      "module": "WELLLOCK",
+      "type": "functional",
+      "title": "Cách hiển thị tên người giữ khóa và định dạng giờ",
+      "description": "Người giữ khóa hiển thị là tên PC kèm ` (user <app user>)` khi có app user đăng nhập, hoặc `an unknown PC` khi file khóa không đọc được. Thời gian hiển thị `HH:mm` nếu là hôm nay, ngược lại `yyyy-MM-dd HH:mm`.",
+      "actors": [
+       "Annotator"
+      ],
+      "business_rules": [
+       "Holder = tên PC + ` (user <app user>)` khi có app user đăng nhập.",
+       "Không có app user: chỉ hiển thị tên PC (suy từ điều kiện 'when an app user is logged in').",
+       "File khóa không đọc được: holder là `an unknown PC`.",
+       "Giờ trong ngày hôm nay: `HH:mm`.",
+       "Giờ ở ngày khác: `yyyy-MM-dd HH:mm`."
+      ],
+      "acceptance_criteria": [
+       "PC-LAB2 với app user astec: hiển thị `PC-LAB2 (user astec)`.",
+       "PC-LAB2 không có app user: hiển thị `PC-LAB2`.",
+       "File khóa hỏng: hiển thị `an unknown PC`.",
+       "Khóa mở lúc 10:15 hôm nay: `10:15`; mở ngày hôm trước: `yyyy-MM-dd 10:15`."
+      ],
+      "source_refs": [
+       "§AI01EVAL.14.11-p4"
+      ],
+      "test_cases": 15
+     }
+    ]
+   }
+  ],
+  "depends_on": {}
+ }
+}

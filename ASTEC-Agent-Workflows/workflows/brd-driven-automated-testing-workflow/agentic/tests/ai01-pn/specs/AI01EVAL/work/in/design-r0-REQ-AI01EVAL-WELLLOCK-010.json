@@ -1,0 +1,146 @@
+{
+ "task_id": "design-r0-REQ-AI01EVAL-WELLLOCK-010",
+ "agent": "testgen:test-designer",
+ "run_dir": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01EVAL",
+ "output": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01EVAL\\work\\out\\design-r0-REQ-AI01EVAL-WELLLOCK-010.json",
+ "schema": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\schemas\\design_result.json",
+ "read": [
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01EVAL\\context\\shared.md",
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01EVAL\\spec_tagged.md",
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\templates\\testcases\\tc-ai-01-pn.json"
+ ],
+ "spec_id": "AI01EVAL",
+ "context_hash": "7b478112625162f77cb53cecc22039430711d0858131afa94727456533150ed1",
+ "extra_hash": "baa0e07a3481476f8c2221cf8bf24a8fc1ad078adc9768dd8b73ae9075edfc36",
+ "data": {
+  "requirement": {
+   "id": "REQ-AI01EVAL-WELLLOCK-010",
+   "title": "Không dùng khóa well khi không có thư mục annotation",
+   "type": "constraint",
+   "module": "WELLLOCK",
+   "description": "Khi không có thư mục annotation thì không sử dụng khóa well (vì không có gì để lưu).",
+   "source_refs": [
+    "§AI01EVAL.14.11-p2"
+   ],
+   "actors": [
+    "Annotator"
+   ],
+   "preconditions": [
+    "Dish không có thư mục annotation"
+   ],
+   "business_rules": [
+    {
+     "id": "BR-AI01EVAL-WELLLOCK-010-1",
+     "text": "Không có thư mục annotation thì khóa well không được dùng (không tạo file khóa, không view only do khóa)."
+    }
+   ],
+   "acceptance_criteria": [
+    {
+     "id": "AC-AI01EVAL-WELLLOCK-010-1",
+     "text": "Dish không có thư mục annotation: không tạo `feedback-edit/NN-edit.json`, không hiện banner view only vì khóa."
+    }
+   ],
+   "related_req_ids": [
+    "REQ-AI01EVAL-WELLLOCK-001"
+   ],
+   "ambiguities": [
+    "Spec không nói rõ hành vi UI khác (vd báo lỗi) khi không có thư mục annotation (chỉ nói 'as before')."
+   ]
+  },
+  "related_requirements": [
+   {
+    "id": "REQ-AI01EVAL-WELLLOCK-001",
+    "title": "File khóa well thư mục feedback-edit/NN-edit.json",
+    "type": "functional",
+    "module": "WELLLOCK",
+    "description": "Chỉ một PC được sửa một well tại một thời điểm; các PC khác chỉ xem. Khóa là file app-only trong `feedback-edit/` (cạnh `feedback/`, nên Upload Annotation Data không gửi nó).",
+    "source_refs": [
+     "§AI01EVAL.14.11-p1",
+     "§AI01EVAL.14.11-p2"
+    ],
+    "actors": [
+     "Annotator – PC giữ khóa",
+     "Annotator – PC chỉ xem"
+    ],
+    "preconditions": [
+     "Nhiều PC làm việc trên cùng thư mục dish trên share"
+    ],
+    "business_rules": [
+     {
+      "id": "BR-AI01EVAL-WELLLOCK-001-1",
+      "text": "Tại một thời điểm chỉ một PC được thay đổi một well; các PC khác chỉ xem (view only)."
+     },
+     {
+      "id": "BR-AI01EVAL-WELLLOCK-001-2",
+      "text": "File khóa: `<dish folder>/feedback-edit/NN-edit.json`, nằm cạnh `feedback/` nên Upload Annotation Data không gửi nó."
+     },
+     {
+      "id": "BR-AI01EVAL-WELLLOCK-001-3",
+      "text": "Nội dung: tên PC, app user, Windows user, token mỗi lần chạy app, thời điểm mở, thời điểm refresh cuối."
+     },
+     {
+      "id": "BR-AI01EVAL-WELLLOCK-001-4",
+      "text": "App-only, không có schema."
+     }
+    ],
+    "acceptance_criteria": [
+     {
+      "id": "AC-AI01EVAL-WELLLOCK-001-1",
+      "text": "PC A chọn well 03: tạo `feedback-edit/03-edit.json` chứa PC name, app user, Windows user, token, opened, last-refresh."
+     },
+     {
+      "id": "AC-AI01EVAL-WELLLOCK-001-2",
+      "text": "Upload Annotation Data không đưa `feedback-edit/` lên."
+     },
+     {
+      "id": "AC-AI01EVAL-WELLLOCK-001-3",
+      "text": "PC B mở well 03 khi PC A giữ khóa: PC B ở chế độ view only."
+     }
+    ],
+    "related_req_ids": [
+     "REQ-AI01EVAL-WELLLOCK-002",
+     "REQ-AI01EVAL-WELLLOCK-003",
+     "REQ-AI01EVAL-WELLLOCK-004"
+    ],
+    "ambiguities": [
+     "Spec không nêu định dạng/khóa JSON cụ thể của file khóa (chỉ liệt kê nội dung).",
+     "Chi tiết kỹ thuật nằm ở tài liệu kiến trúc 05 §14 (ngoài spec)."
+    ]
+   }
+  ],
+  "role_matrix": [
+   {
+    "role": "Annotator – PC giữ khóa well (editor)",
+    "allowed_actions": [
+     "Khóa/mở khóa frame bằng nút Frame review (AI-01/02/05/09)",
+     "Đặt/xóa giá trị annotator trong panel Evaluation (AI-01/02)",
+     "Vẽ, sửa, thêm/xóa đỉnh, đổi label, Delete, paste, Hide/Show, grade, sửa interval/stage, AI-08/AI-10 Save",
+     "Sync AI Data, Undo/Redo",
+     "Upload Annotation Data (gửi thư mục feedback/)",
+     "Điều hướng well/frame/slice/module, timeline, chọn dòng bảng, zoom/pan, copy"
+    ],
+    "denied_actions": [
+     "Ghi file khi khóa đã bị PC khác chiếm (thay đổi chưa ghi bị bỏ)"
+    ]
+   },
+   {
+    "role": "Annotator – PC chỉ xem (view only)",
+    "allowed_actions": [
+     "Điều hướng well/frame/slice/module, timeline",
+     "Chọn dòng trong bảng, zoom/pan, copy",
+     "Retry lấy khóa nếu khóa trống",
+     "Take over khi khóa held hoặc expired (có xác nhận, mặc định No)"
+    ],
+    "denied_actions": [
+     "Vẽ, sửa, thêm/xóa đỉnh, đổi label, Delete, paste, Hide/Show, grade",
+     "Đặt giá trị Evaluation",
+     "Sửa interval/stage, AI-08/AI-10 Save",
+     "Sync AI Data",
+     "Đổi Frame review (khóa/mở khóa frame)",
+     "Undo/Redo"
+    ]
+   }
+  ],
+  "open_questions": []
+ }
+}

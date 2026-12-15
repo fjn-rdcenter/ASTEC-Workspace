@@ -1,0 +1,699 @@
+{
+  "req_id": "REQ-AI01EVAL-FBFILE-009",
+  "test_cases": [
+    {
+      "id": "TC-AI01EVAL-FBFILE-009-01",
+      "title": "Ẩn region, thoát và mở lại well: region hiện lại nhưng vẫn có trong file, file không có cờ hidden",
+      "req_ids": ["REQ-AI01EVAL-FBFILE-009"],
+      "covers": ["BR-AI01EVAL-FBFILE-009-1", "AC-AI01EVAL-FBFILE-009-1"],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Luồng chính (scenario) kết hợp kiểm nội dung file",
+      "preconditions": [
+        "AI-01 của well 01, dish TL4 DISH5 đã 'Sync AI Data' và có region Auto A.",
+        "Region A nằm ở frame có time folder 20191203153300, slice 30."
+      ],
+      "test_data": [
+        "Dish TL4 DISH5, well 01, AI-01",
+        "Region A: Source Auto, frame 20191203153300, slice 30",
+        "File: <annotation folder>/feedback/01-ai01-fb.json"
+      ],
+      "steps": [
+        {
+          "action": "Bấm icon mắt của region A để ẩn.",
+          "expected": "Region A mất khỏi ảnh, icon mắt của A chuyển sang trạng thái ẩn, hàng A vẫn còn trong bảng."
+        },
+        {
+          "action": "Đợi autosave (khoảng 1 giây), mở file 01-ai01-fb.json bằng trình soạn thảo.",
+          "expected": "Entry của region A vẫn có trong annotations[]; không có key nào tên 'hidden' trong file."
+        },
+        {
+          "action": "Thoát app (flush ghi), mở lại app, mở dish TL4 DISH5, well 01, module AI-01.",
+          "expected": "Region A hiện lại trên ảnh ở frame 20191203153300 slice 30 (cờ hidden không được lưu nên không được khôi phục)."
+        }
+      ],
+      "expected_result": "Sau khi ẩn region A rồi reload, region A hiển thị lại; file 01-ai01-fb.json vẫn chứa entry của A và không có key hidden.",
+      "source_refs": ["§AI01EVAL.14.4-p1", "§AI01EVAL.14-p1"]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-009-02",
+      "title": "PC giữ khóa well (editor) khóa frame: chỉ 01-ai01-lock.json đổi, file fb không đổi",
+      "req_ids": ["REQ-AI01EVAL-FBFILE-009", "REQ-AI01EVAL-REVIEW-005"],
+      "covers": ["BR-AI01EVAL-FBFILE-009-2", "AC-AI01EVAL-FBFILE-009-2"],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Phân quyền (vai trò editor được phép) kết hợp so sánh file trước/sau",
+      "preconditions": [
+        "PC đang giữ khóa well 01 (vai trò editor).",
+        "Well 01 đã có file 01-ai01-fb.json, không có file 01-ai01-lock.json.",
+        "Frame 20191203153300 chưa khóa."
+      ],
+      "test_data": [
+        "Dish TL4 DISH5, well 01, AI-01",
+        "Frame 20191203153300 (time folder)",
+        "Ghi lại nội dung và updatedAt của 01-ai01-fb.json trước thao tác"
+      ],
+      "steps": [
+        {
+          "action": "Ghi lại nội dung và updatedAt của 01-ai01-fb.json trước khi thao tác.",
+          "expected": "Có bản ghi lại để so sánh sau."
+        },
+        {
+          "action": "Bấm nút Frame review (Open) để chuyển frame 20191203153300 sang Locked.",
+          "expected": "Nút hiển thị 'Locked' với icon khóa đóng."
+        },
+        {
+          "action": "Đợi autosave, mở 01-ai01-lock.json trong thư mục feedback/.",
+          "expected": "File tồn tại; aiModuleType = 'AI_01'; locked_frames = ['20191203153300']; updatedAt gồm 14 chữ số yyyyMMddHHmmss."
+        },
+        {
+          "action": "So sánh 01-ai01-fb.json với bản đã ghi ở bước 1.",
+          "expected": "Nội dung và updatedAt không đổi; file fb không có key liên quan đến khóa (lock)."
+        }
+      ],
+      "expected_result": "Khóa frame: 01-ai01-lock.json được tạo với locked_frames chứa 20191203153300; 01-ai01-fb.json không đổi.",
+      "source_refs": ["§AI01EVAL.14.4-p1", "§AI01EVAL.0-p1"]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-009-03",
+      "title": "AI-09 đặt grade: file không chứa grade / ai_grade, grade không được khôi phục sau khi mở lại",
+      "req_ids": ["REQ-AI01EVAL-FBFILE-009"],
+      "covers": ["BR-AI01EVAL-FBFILE-009-3", "AC-AI01EVAL-FBFILE-009-3"],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Luồng chính (scenario) kết hợp kiểm nội dung file",
+      "preconditions": [
+        "AI-09 của dish TL4 DISH5, well 01 có group ICM gồm region Auto ở frame 20191203153300, slice 30.",
+        "PC đang giữ khóa well 01."
+      ],
+      "test_data": [
+        "Dish TL4 DISH5, well 01, AI-09",
+        "Group ICM, grade đặt: 'B'",
+        "File: feedback/01-ai09-fb.json"
+      ],
+      "steps": [
+        {
+          "action": "Đặt grade 'B' cho group ICM trên panel AI-09.",
+          "expected": "Group ICM hiển thị grade B trong session."
+        },
+        {
+          "action": "Đợi autosave, mở file 01-ai09-fb.json.",
+          "expected": "File không chứa key 'grade' và không chứa key 'ai_grade' ở bất kỳ cấp nào (kể cả trong entry của region ICM)."
+        },
+        {
+          "action": "Thoát app, mở lại dish TL4 DISH5, well 01, module AI-09.",
+          "expected": "Group ICM không có grade B (grade không được đọc lại vì file không lưu grade)."
+        }
+      ],
+      "expected_result": "Sau khi đặt grade AI-09, file 01-ai09-fb.json không chứa grade hay ai_grade; grade chỉ tồn tại trong session.",
+      "source_refs": ["§AI01EVAL.14.4-p1"]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-009-04",
+      "title": "AI-01 annotator đặt 3 (AI = 2): file ghi đủ key mở rộng number_of_pns, *_ai_predicted, *_annotator theo thứ tự",
+      "req_ids": ["REQ-AI01EVAL-FBFILE-009", "REQ-AI01EVAL-EVAL-009"],
+      "covers": ["BR-AI01EVAL-FBFILE-009-5"],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Luồng chính (scenario) kết hợp kiểm cấu trúc file",
+      "preconditions": [
+        "AI-01 của well 01, dish TL4 DISH5 đã 'Sync AI Data' và có giá trị AI PN = 2.",
+        "Annotator chưa đặt (None)."
+      ],
+      "test_data": [
+        "Dish TL4 DISH5, well 01, AI-01",
+        "AI value (ai_predicted) = 2; annotator = 3",
+        "File: feedback/01-ai01-fb.json"
+      ],
+      "steps": [
+        {
+          "action": "Trong panel Evaluation, chọn 3 trong dropdown 'Set PN'.",
+          "expected": "Card Annotator hiển thị 3; card AI Predicted vẫn hiển thị 2."
+        },
+        {
+          "action": "Đợi autosave, mở file 01-ai01-fb.json.",
+          "expected": "number_of_pns = 3; number_of_pns_ai_predicted = 2; number_of_pns_annotator = 3."
+        },
+        {
+          "action": "Kiểm thứ tự key ở cấp file.",
+          "expected": "Ba key nằm liền nhau theo thứ tự: number_of_pns, rồi number_of_pns_ai_predicted, rồi number_of_pns_annotator."
+        }
+      ],
+      "expected_result": "File AI-01 ghi number_of_pns = 3 (final), number_of_pns_ai_predicted = 2, number_of_pns_annotator = 3 theo đúng thứ tự key.",
+      "source_refs": ["§AI01EVAL.14.4-p1", "§AI01EVAL.3.8-p6"]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-009-05",
+      "title": "Region vẽ trên dish TL4 được ghi theo pixel ảnh gốc 2048 x 2048",
+      "req_ids": ["REQ-AI01EVAL-FBFILE-009", "REQ-AI01EVAL-FBFILE-001"],
+      "covers": ["BR-AI01EVAL-FBFILE-009-8"],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Luồng chính (scenario) kết hợp kiểm giá trị tọa độ",
+      "preconditions": [
+        "Dish TL4 DISH5, well 01, AI-01, frame 20191203153300 slice 30.",
+        "Ảnh đang hiển thị ở kích thước hiển thị W_disp x H_disp (ghi lại trên máy test trước khi chạy)."
+      ],
+      "test_data": [
+        "Key Point + PN, 3 đỉnh; một đỉnh đặt đúng tâm ảnh hiển thị",
+        "Ảnh gốc TL4: 2048 x 2048"
+      ],
+      "steps": [
+        {
+          "action": "Vẽ một region Key Point + PN có 3 đỉnh, trong đó một đỉnh đặt đúng tâm ảnh hiển thị, rồi nhấn Enter.",
+          "expected": "Region được tạo, Source = Manual."
+        },
+        {
+          "action": "Đợi autosave, mở file 01-ai01-fb.json.",
+          "expected": "image_size = {width: 2048, height: 2048}."
+        },
+        {
+          "action": "Kiểm mảng points của region vừa vẽ.",
+          "expected": "Có một cặp tọa độ [1024.0, 1024.0] (tâm ảnh gốc), số có dấu thập phân, tối đa 2 chữ số sau dấu phẩy."
+        }
+      ],
+      "expected_result": "Tọa độ trong file là pixel ảnh gốc: tâm ảnh hiển thị được ghi là [1024.0, 1024.0] với image_size 2048 x 2048.",
+      "source_refs": ["§AI01EVAL.14.4-p1"]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-009-06",
+      "title": "Trường time tính từ insemination, khác shot_time của frame",
+      "req_ids": ["REQ-AI01EVAL-FBFILE-009", "REQ-AI01EVAL-FBFILE-001"],
+      "covers": ["BR-AI01EVAL-FBFILE-009-4"],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Luồng chính (scenario) kết hợp tính toán mẫu",
+      "preconditions": [
+        "Dish TL4 DISH5 có thời điểm insemination 2019-12-03 14:33:00.",
+        "Frame có time folder 20191206153300 (TL4)."
+      ],
+      "test_data": [
+        "Insemination: 2019-12-03 14:33:00",
+        "Shot time frame: 2019-12-06 15:33:00 (folder 20191206153300)",
+        "Thời gian trôi qua = 3 ngày 1 giờ 0 phút 0 giây"
+      ],
+      "steps": [
+        {
+          "action": "Vẽ một region PN ở frame 20191206153300, đợi autosave.",
+          "expected": "Region được ghi, Time hiển thị trên bảng là 3 ngày 01:00."
+        },
+        {
+          "action": "Mở file 01-ai01-fb.json, xem entry của region vừa vẽ.",
+          "expected": "time = '3010000' (7 chữ số dhhmmss, tính từ insemination); shot_time = '20191206153300'."
+        },
+        {
+          "action": "So sánh time và shot_time.",
+          "expected": "time khác shot_time; không ghi time bằng shot_time."
+        }
+      ],
+      "expected_result": "File ghi time = '3010000' (gốc insemination), không phải time == shot_time.",
+      "source_refs": ["§AI01EVAL.14-p1", "§AI01EVAL.14.4-p1"]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-009-07",
+      "title": "File AI-06: bố cục như AI-09, label snake_case, mọi region là Ring, ICM/TE/Blastocoel nằm trong file AI-09",
+      "req_ids": ["REQ-AI01EVAL-FBFILE-009"],
+      "covers": ["BR-AI01EVAL-FBFILE-009-10"],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Luồng chính (scenario) kết hợp kiểm định dạng file",
+      "preconditions": [
+        "Dish TL4 DISH5, well 01, PC đang giữ khóa well.",
+        "Danh sách nhãn AI-06 chưa có trong spec [CẦN XÁC NHẬN]; dùng nhãn đầu tiên trong danh sách AI-06 của app."
+      ],
+      "test_data": [
+        "Module AI-06: 1 region ESS với nhãn đầu tiên trong danh sách AI-06",
+        "Module AI-09: 1 group ICM (ICM là mục của AI-06, ghi vào file AI-09)",
+        "File: feedback/01-ai06-fb.json và feedback/01-ai09-fb.json"
+      ],
+      "steps": [
+        {
+          "action": "Vẽ 1 region AI-06 với nhãn đầu tiên trong danh sách, đợi autosave, mở file 01-ai06-fb.json.",
+          "expected": "Bố cục key cấp file giống file 01-ai09-fb.json (cùng các key và thứ tự key)."
+        },
+        {
+          "action": "Kiểm tên label trong entry của region vừa vẽ.",
+          "expected": "Tên label dạng snake_case [CẦN XÁC NHẬN: tên snake_case cụ thể của nhãn AI-06]."
+        },
+        {
+          "action": "Kiểm kiểu hình của region vừa vẽ trong file.",
+          "expected": "Kiểu hình là Ring, đúng với mọi nhãn AI-06 [CẦN XÁC NHẬN: tên key thể hiện kiểu Ring trong file AI-06]."
+        },
+        {
+          "action": "Kiểm region ICM/TE/Blastocoel (nếu có) của AI-06 trong file 01-ai06-fb.json và 01-ai09-fb.json.",
+          "expected": "Region ICM/TE/Blastocoel nằm trong 01-ai09-fb.json; không nằm trong 01-ai06-fb.json."
+        }
+      ],
+      "expected_result": "File AI-06 theo định dạng app: bố cục AI-09, label snake_case, mọi region là Ring; ICM/TE/Blastocoel ghi trong file AI-09 [CẦN XÁC NHẬN: định dạng chờ đội AI xác nhận].",
+      "source_refs": ["§AI01EVAL.14-p1"]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-009-08",
+      "title": "File AI-07: results[] gồm stage và range { start_frame, end_frame }, cùng key start_time / end_time",
+      "req_ids": ["REQ-AI01EVAL-FBFILE-009"],
+      "covers": ["BR-AI01EVAL-FBFILE-009-10"],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Luồng chính (scenario) kết hợp kiểm định dạng file",
+      "preconditions": [
+        "Dish TL4 DISH5, well 01, PC đang giữ khóa well.",
+        "Stage AI-07 chưa được đặt ở well 01."
+      ],
+      "test_data": [
+        "Mark AI-07: stage [CẦN XÁC NHẬN: tên stage trong 17 stage], frame 20191203153300",
+        "File: feedback/01-ai07-fb.json"
+      ],
+      "steps": [
+        {
+          "action": "Bấm nút stage đã chọn để đặt mark ở frame 20191203153300.",
+          "expected": "Mark hiển thị trên timeline (1 mark cho stage này)."
+        },
+        {
+          "action": "Đợi autosave, mở file 01-ai07-fb.json.",
+          "expected": "File có mảng results[]; mỗi phần tử có key stage và key range, range có start_frame và end_frame [CẦN XÁC NHẬN: quy ước giá trị start_frame / end_frame cho một mark]."
+        },
+        {
+          "action": "Kiểm start_time và end_time của phần tử vừa ghi.",
+          "expected": "Có key start_time và end_time (key app); giá trị start_time là time 7 chữ số (dhhmmss) của frame đặt mark, không phải shot_time [CẦN XÁC NHẬN: giá trị end_time cho một mark đơn]."
+        }
+      ],
+      "expected_result": "File AI-07 có results[] = { stage, range { start_frame, end_frame } } và key app start_time / end_time [CẦN XÁC NHẬN: chờ đội AI xác nhận định dạng].",
+      "source_refs": ["§AI01EVAL.14-p1"]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-009-09",
+      "title": "Well có cả DC1 và DC2: ghi bị từ chối bằng thông báo lỗi, file không bị ghi",
+      "req_ids": ["REQ-AI01EVAL-FBFILE-009"],
+      "covers": ["BR-AI01EVAL-FBFILE-009-7", "AC-AI01EVAL-FBFILE-009-4"],
+      "type": "negative",
+      "priority": "high",
+      "technique": "Bảng quyết định (điều kiện: có DC1, có DC2)",
+      "preconditions": [
+        "AI-03 của dish TL4 DISH5, well 01 đã có event DC1 được lưu.",
+        "Dữ liệu trước đó: file 01-ai03-fb.json đã có (ghi lại nội dung và updatedAt) hoặc chưa có."
+      ],
+      "test_data": [
+        "Event DC1: Start 20191203153300, End 20191206153300",
+        "Event DC2: Start 20191207153300, End 20191208153300 (cùng well 01)"
+      ],
+      "steps": [
+        {
+          "action": "Thêm event DC2 (cùng well 01, khi event DC1 đã có) rồi bấm Save event.",
+          "expected": "Ghi bị từ chối; hiện thông báo lỗi [CẦN XÁC NHẬN: nội dung thông báo lỗi cho DC1 + DC2, spec không nêu]."
+        },
+        {
+          "action": "Kiểm file 01-ai03-fb.json (hoặc kiểm là không có file mới nếu chưa tồn tại).",
+          "expected": "Nội dung và updatedAt của file không đổi; không tạo file mới."
+        },
+        {
+          "action": "Kiểm trạng thái event DC2 trong session.",
+          "expected": "Event DC2 vẫn hiển thị trong session và được đánh dấu chưa ghi (dữ liệu giữ nguyên trong bộ nhớ)."
+        }
+      ],
+      "expected_result": "Well có cả DC1 và DC2: ghi bị từ chối và báo lỗi [CẦN XÁC NHẬN: nội dung thông báo]; không có dữ liệu nào được ghi vào file.",
+      "source_refs": ["§AI01EVAL.14.4-p1"]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-009-10",
+      "title": "Sửa region Auto thành Manual: file có source = manual và không có key ai_original",
+      "req_ids": ["REQ-AI01EVAL-FBFILE-009", "REQ-AI01EVAL-FBFILE-001"],
+      "covers": ["BR-AI01EVAL-FBFILE-009-1", "AC-AI01EVAL-FBFILE-009-6"],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Luồng chính (scenario) kết hợp kiểm nội dung file",
+      "preconditions": [
+        "AI-01 của dish TL4 DISH5, well 01 đã 'Sync AI Data'; có region Auto A ở frame 20191203153300 slice 30.",
+        "PC đang giữ khóa well 01."
+      ],
+      "test_data": [
+        "Region A: Source Auto",
+        "File: feedback/01-ai01-fb.json"
+      ],
+      "steps": [
+        {
+          "action": "Kéo 1 đỉnh của region A (Auto) sang vị trí mới.",
+          "expected": "Source của A chuyển từ Auto sang Manual trên bảng."
+        },
+        {
+          "action": "Đợi autosave, mở file 01-ai01-fb.json.",
+          "expected": "Entry của A có \"source\": \"manual\"."
+        },
+        {
+          "action": "Tìm trong toàn file key 'ai_original'.",
+          "expected": "Không có key 'ai_original' trong file (ở cấp entry và cấp file)."
+        }
+      ],
+      "expected_result": "File ghi source = manual cho region đã sửa; không có key ai_original.",
+      "source_refs": ["§AI01EVAL.14.4-p1"]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-009-11",
+      "title": "Event AI-03 có Source Auto, sửa rồi lưu: file không có Source, mở lại event là Manual",
+      "req_ids": ["REQ-AI01EVAL-FBFILE-009"],
+      "covers": ["BR-AI01EVAL-FBFILE-009-1", "AC-AI01EVAL-FBFILE-009-6"],
+      "type": "happy",
+      "priority": "medium",
+      "technique": "Luồng chính (scenario) kết hợp kiểm nội dung file",
+      "preconditions": [
+        "AI-03 của dish TL4 DISH5, well 01 có event Auto (Source Auto) từ AI.",
+        "Định dạng đầy đủ file AI-03 không có trong spec [CẦN XÁC NHẬN]."
+      ],
+      "test_data": [
+        "Event Auto: Start frame 20191203153300, End frame 20191206153300",
+        "Sửa: đổi End sang frame 20191207153300",
+        "File: feedback/01-ai03-fb.json"
+      ],
+      "steps": [
+        {
+          "action": "Sửa End của event Auto sang frame 20191207153300 rồi bấm Save event.",
+          "expected": "Source của event chuyển từ Auto sang Manual trên bảng."
+        },
+        {
+          "action": "Đợi autosave, mở file 01-ai03-fb.json.",
+          "expected": "Entry của event không có key Source (hoặc source) thể hiện trạng thái nguồn; không có key ai_original [CẦN XÁC NHẬN: cấu trúc đầy đủ của file AI-03]."
+        },
+        {
+          "action": "Thoát app, mở lại dish TL4 DISH5, well 01, module AI-03.",
+          "expected": "Event đọc lại có Source = Manual."
+        }
+      ],
+      "expected_result": "Source của event AI-03/04 không được ghi vào file; khi đọc lại event có Source = Manual.",
+      "source_refs": ["§AI01EVAL.14.4-p1", "§AI01EVAL.14-p1"]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-009-12",
+      "title": "shot_time của AI-05 (TL3): 7 chữ số được chấp nhận; 6 và 8 chữ số không khớp frame nào",
+      "req_ids": ["REQ-AI01EVAL-FBFILE-009"],
+      "covers": ["BR-AI01EVAL-FBFILE-009-9", "AC-AI01EVAL-FBFILE-009-5"],
+      "type": "boundary",
+      "priority": "high",
+      "technique": "BVA (độ dài shot_time: 6, 7, 8 chữ số quanh giới hạn 7)",
+      "preconditions": [
+        "Dish TL3 DISH3, well 07, AI-05 có frame với time folder TL3 '0001230' (7 chữ số).",
+        "Chuẩn bị 3 bản file 07-ai05-fb.json chỉ khác shot_time."
+      ],
+      "test_data": [
+        "Bản 1: shot_time = '0001230' (7 chữ số)",
+        "Bản 2: shot_time = '000123' (6 chữ số)",
+        "Bản 3: shot_time = '00012300' (8 chữ số)"
+      ],
+      "steps": [
+        {
+          "action": "Đặt bản 1 vào feedback/07-ai05-fb.json, mở well 07 của dish TL3 DISH3.",
+          "expected": "File được đọc; region hiển thị đúng frame; không có thông báo 'Feedback file not loaded'."
+        },
+        {
+          "action": "Thay bằng bản 2 (6 chữ số), mở lại well 07.",
+          "expected": "Hiện thông báo 'Feedback file not loaded – AI-05: [CẦN XÁC NHẬN: lý do cụ thể]'; autosave bị tắt cho well này trong session; file không bị ghi đè."
+        },
+        {
+          "action": "Thay bằng bản 3 (8 chữ số), mở lại well 07.",
+          "expected": "Hiện thông báo 'Feedback file not loaded – AI-05: [CẦN XÁC NHẬN: lý do cụ thể]' như bước 2."
+        }
+      ],
+      "expected_result": "shot_time 7 chữ số được chấp nhận cho AI-05; 6 và 8 chữ số không được đọc (file không được load).",
+      "source_refs": ["§AI01EVAL.14-p1"]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-009-13",
+      "title": "shot_time của AI-09 (TL4): 14 chữ số được chấp nhận; 13 và 15 chữ số không khớp frame nào",
+      "req_ids": ["REQ-AI01EVAL-FBFILE-009"],
+      "covers": ["BR-AI01EVAL-FBFILE-009-9", "AC-AI01EVAL-FBFILE-009-5"],
+      "type": "boundary",
+      "priority": "high",
+      "technique": "BVA (độ dài shot_time: 13, 14, 15 chữ số quanh giới hạn 14)",
+      "preconditions": [
+        "Dish TL4 DISH5, well 01, AI-09 có group ICM với frame 20191206153300 (TL4).",
+        "Chuẩn bị 3 bản file 01-ai09-fb.json chỉ khác shot_time."
+      ],
+      "test_data": [
+        "Bản 1: shot_time = '20191206153300' (14 chữ số)",
+        "Bản 2: shot_time = '2019120615330' (13 chữ số)",
+        "Bản 3: shot_time = '201912061533001' (15 chữ số)"
+      ],
+      "steps": [
+        {
+          "action": "Đặt bản 1 vào feedback/01-ai09-fb.json, mở well 01 của dish TL4 DISH5, module AI-09.",
+          "expected": "File được đọc; region ICM hiển thị ở frame 20191206153300; không có thông báo lỗi."
+        },
+        {
+          "action": "Thay bằng bản 2 (13 chữ số), mở lại well 01.",
+          "expected": "Hiện thông báo 'Feedback file not loaded – AI-09: [CẦN XÁC NHẬN: lý do cụ thể]'; autosave tắt cho well này trong session."
+        },
+        {
+          "action": "Thay bằng bản 3 (15 chữ số), mở lại well 01.",
+          "expected": "Hiện thông báo 'Feedback file not loaded – AI-09: [CẦN XÁC NHẬN: lý do cụ thể]' như bước 2."
+        }
+      ],
+      "expected_result": "shot_time 14 chữ số được chấp nhận cho AI-09; 13 và 15 chữ số không được đọc.",
+      "source_refs": ["§AI01EVAL.14-p1"]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-009-14",
+      "title": "Giá trị PN annotator 3 và 4+: 3 ghi là 3, 4+ ghi là 4, không ghi chuỗi '4+'",
+      "req_ids": ["REQ-AI01EVAL-FBFILE-009", "REQ-AI01EVAL-EVAL-009"],
+      "covers": ["BR-AI01EVAL-FBFILE-009-6"],
+      "type": "boundary",
+      "priority": "medium",
+      "technique": "BVA (ngưỡng 4+ quanh giá trị 3 và 4)",
+      "preconditions": [
+        "AI-01 của well 01, dish TL4 DISH5 có AI value PN = 2.",
+        "PC đang giữ khóa well 01."
+      ],
+      "test_data": [
+        "Annotator = 3",
+        "Annotator = 4+ (dropdown 'Set PN' chọn '4+')"
+      ],
+      "steps": [
+        {
+          "action": "Chọn 3 trong dropdown 'Set PN', đợi autosave, mở file 01-ai01-fb.json.",
+          "expected": "number_of_pns_annotator = 3; number_of_pns = 3."
+        },
+        {
+          "action": "Chọn 4+ trong dropdown 'Set PN', đợi autosave, mở lại file 01-ai01-fb.json.",
+          "expected": "number_of_pns = 4 (final); number_of_pns_annotator = 4 [CẦN XÁC NHẬN: spec chưa nói rõ trường annotator ghi 4 hay 4+]; không có chuỗi '4+' trong file."
+        }
+      ],
+      "expected_result": "Giá trị 3 được ghi là 3; giá trị 4+ được ghi là 4 (không ghi chuỗi '4+') ở number_of_pns.",
+      "source_refs": ["§AI01EVAL.3.8-p6"]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-009-15",
+      "title": "Chưa có giá trị AI và annotator: number_of_pns và các key *_ai_predicted, *_annotator được ghi null, file vẫn được ghi",
+      "req_ids": ["REQ-AI01EVAL-FBFILE-009", "REQ-AI01EVAL-EVAL-009"],
+      "covers": ["BR-AI01EVAL-FBFILE-009-5"],
+      "type": "boundary",
+      "priority": "medium",
+      "technique": "BVA (giá trị null ở biên dưới: không có giá trị nào)",
+      "preconditions": [
+        "AI-01 của dish TL4 DISH5, well 02 chưa 'Sync AI Data' (không có giá trị AI).",
+        "Annotator chưa đặt (None)."
+      ],
+      "test_data": [
+        "Dish TL4 DISH5, well 02, AI-01",
+        "Thay đổi để kích hoạt ghi: vẽ 1 region PN ở frame 20191203153300"
+      ],
+      "steps": [
+        {
+          "action": "Vẽ 1 region PN ở frame 20191203153300, không đặt giá trị trong panel Evaluation.",
+          "expected": "Region được tạo; không có thông báo 'Not saved'."
+        },
+        {
+          "action": "Đợi autosave, mở file 02-ai01-fb.json (well 02) và kiểm log của app.",
+          "expected": "File được ghi; number_of_pns = null; number_of_pns_ai_predicted = null; number_of_pns_annotator = null; log có cảnh báo (warning) về giá trị null."
+        }
+      ],
+      "expected_result": "Khi cả AI và annotator đều chưa có, number_of_pns = null được ghi, file vẫn được ghi, có warning trong log.",
+      "source_refs": ["§AI01EVAL.3.8-p6", "§AI01EVAL.3.8-p7"]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-009-16",
+      "title": "File TL4 ghi trước D-129 với image_size bằng kích thước hiển thị: vẫn load được, sửa lại thì ghi theo ảnh gốc",
+      "req_ids": ["REQ-AI01EVAL-FBFILE-009", "REQ-AI01EVAL-FBFILE-001"],
+      "covers": ["BR-AI01EVAL-FBFILE-009-8"],
+      "type": "boundary",
+      "priority": "medium",
+      "technique": "BVA (image_size: bằng kích thước hiển thị so với kích thước gốc 2048 x 2048)",
+      "preconditions": [
+        "Dish TL4 DISH5, well 01, AI-01 có file 01-ai01-fb.json ghi trước D-129.",
+        "image_size trong file = kích thước hiển thị của viewer trên máy test (ghi số đo thực tế trước khi chạy)."
+      ],
+      "test_data": [
+        "image_size = W_disp x H_disp (số đo thực tế trên máy test)",
+        "Region A trong file có points ở hệ hiển thị"
+      ],
+      "steps": [
+        {
+          "action": "Mở dish TL4 DISH5, well 01, module AI-01.",
+          "expected": "File được đọc; không có thông báo 'Feedback file not loaded'."
+        },
+        {
+          "action": "Quan sát vị trí region A trên ảnh so với points trong file.",
+          "expected": "Region A hiển thị đúng vị trí tương ứng với points trong file (không nhân hệ số, vì image_size bằng kích thước hiển thị)."
+        },
+        {
+          "action": "Sửa 1 đỉnh của region A, đợi autosave, mở lại file.",
+          "expected": "image_size = {width: 2048, height: 2048}; points của region A được ghi theo pixel ảnh gốc."
+        }
+      ],
+      "expected_result": "File có image_size bằng kích thước hiển thị vẫn được load; khi ghi lại, tọa độ và image_size theo ảnh gốc 2048 x 2048.",
+      "source_refs": ["§AI01EVAL.14.4-p1", "§AI01EVAL.14-p1"]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-009-17",
+      "title": "Well chỉ có 1 event DC1 (không DC2): ghi thành công",
+      "req_ids": ["REQ-AI01EVAL-FBFILE-009"],
+      "covers": ["BR-AI01EVAL-FBFILE-009-7"],
+      "type": "boundary",
+      "priority": "medium",
+      "technique": "BVA / EP (số nhãn DC trong well: 1 được chấp nhận, 2 bị từ chối)",
+      "preconditions": [
+        "AI-03 của dish TL4 DISH5, well 03 chưa có event DC nào.",
+        "PC đang giữ khóa well 03."
+      ],
+      "test_data": [
+        "Event DC1 duy nhất: Start 20191203153300, End 20191206153300 (well 03)"
+      ],
+      "steps": [
+        {
+          "action": "Tạo event DC1 ở well 03 rồi bấm Save event.",
+          "expected": "Event được lưu, không có thông báo lỗi."
+        },
+        {
+          "action": "Đợi autosave, mở file 03-ai03-fb.json.",
+          "expected": "File có 1 entry với nhãn 'dc1' tương ứng DC1; không có entry DC2 [CẦN XÁC NHẬN: ý nghĩa dc1 / dc2 / rc1 / rc2 chưa được chốt]."
+        }
+      ],
+      "expected_result": "Well chỉ có một nhãn DC1 được ghi bình thường; số nhãn DC trong well bằng 1 là hợp lệ.",
+      "source_refs": ["§AI01EVAL.14.4-p1", "§AI01EVAL.14-p1"]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-009-18",
+      "title": "PC chỉ xem (view only) bấm Frame review: bị chặn, lock file và fb file không đổi",
+      "req_ids": ["REQ-AI01EVAL-FBFILE-009", "REQ-AI01EVAL-REVIEW-005"],
+      "covers": ["BR-AI01EVAL-FBFILE-009-2", "AC-AI01EVAL-FBFILE-009-2"],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Phân quyền (vai trò view only bị cấm đổi khóa frame)",
+      "preconditions": [
+        "Well 01 đang được PC-LAB2 (user astec) giữ khóa; PC này ở chế độ view only, có banner 'View only – well 01 is being edited on PC-LAB2 (user astec) since 10:15'.",
+        "Frame 20191203153300 chưa khóa; ghi lại nội dung 01-ai01-fb.json và trạng thái 01-ai01-lock.json (nếu có)."
+      ],
+      "test_data": [
+        "Holder: PC-LAB2 (user astec), since 10:15",
+        "Frame 20191203153300"
+      ],
+      "steps": [
+        {
+          "action": "Bấm nút Frame review để chuyển frame 20191203153300 sang Locked.",
+          "expected": "Thao tác bị từ chối; toast 'Well 01 is being edited on PC-LAB2 (user astec) since 10:15 – view only'; nút vẫn ở trạng thái Open."
+        },
+        {
+          "action": "Đợi qua 2 chu kỳ autosave, kiểm 01-ai01-lock.json và 01-ai01-fb.json trên share.",
+          "expected": "01-ai01-fb.json không đổi (nội dung và updatedAt); 01-ai01-lock.json không được tạo mới hoặc không đổi."
+        }
+      ],
+      "expected_result": "View only bị chặn đổi khóa frame; không có file nào (lock hay fb) bị ghi thay đổi.",
+      "source_refs": ["§AI01EVAL.14.11-p2", "§AI01EVAL.14.11-p3", "§AI01EVAL.0-p1"]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-009-19",
+      "title": "PC chỉ xem (view only) đặt grade AI-09: bị chặn, file không có grade",
+      "req_ids": ["REQ-AI01EVAL-FBFILE-009"],
+      "covers": ["BR-AI01EVAL-FBFILE-009-3", "AC-AI01EVAL-FBFILE-009-3"],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Phân quyền (vai trò view only bị cấm đặt grade)",
+      "preconditions": [
+        "Well 01 đang được PC-LAB2 (user astec) giữ khóa; PC này ở chế độ view only.",
+        "AI-09 well 01 có group ICM; file 01-ai09-fb.json đã có (ghi lại nội dung)."
+      ],
+      "test_data": [
+        "Group ICM, grade thử: 'B'"
+      ],
+      "steps": [
+        {
+          "action": "Trên group ICM, đặt grade 'B'.",
+          "expected": "Thao tác bị từ chối; toast 'Well 01 is being edited on PC-LAB2 (user astec) since 10:15 – view only'; grade không đổi trên group."
+        },
+        {
+          "action": "Đợi autosave, mở file 01-ai09-fb.json.",
+          "expected": "File không chứa key 'grade' và 'ai_grade'; nội dung không đổi."
+        }
+      ],
+      "expected_result": "View only không đặt được grade; file AI-09 không chứa grade hay ai_grade.",
+      "source_refs": ["§AI01EVAL.14.11-p2", "§AI01EVAL.14.11-p3"]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-009-20",
+      "title": "Mất khóa well trước khi autosave: thay đổi khóa frame chưa ghi bị bỏ, lock file và fb không đổi",
+      "req_ids": ["REQ-AI01EVAL-FBFILE-009", "REQ-AI01EVAL-REVIEW-005"],
+      "covers": ["BR-AI01EVAL-FBFILE-009-2"],
+      "type": "exception",
+      "priority": "high",
+      "technique": "Error guessing (lock bị chiếm giữa chừng khi thay đổi chưa ghi)",
+      "preconditions": [
+        "PC này giữ khóa well 01 (editor); file 01-ai01-lock.json và 01-ai01-fb.json đã có; ghi lại nội dung hai file.",
+        "PC-LAB3 (user astec) sẵn sàng take over well 01."
+      ],
+      "test_data": [
+        "Frame 20191203153300 chưa khóa trước thao tác",
+        "Holder mới: PC-LAB3 (user astec)"
+      ],
+      "steps": [
+        {
+          "action": "Trên PC này, bấm Frame review để khóa frame 20191203153300; chưa đợi autosave.",
+          "expected": "Nút hiển thị Locked; thay đổi chưa được ghi ra file."
+        },
+        {
+          "action": "Trước khi autosave chạy, PC-LAB3 take over well 01 (chọn Yes ở hộp xác nhận).",
+          "expected": "PC-LAB3 giữ khóa well 01."
+        },
+        {
+          "action": "Trên PC này, đợi lần refresh (30 giây) hoặc lần ghi kế tiếp.",
+          "expected": "Hiện thông báo 'Well 01 was taken over by PC-LAB3 (user astec) – your last changes were not saved'; PC này chuyển sang view only."
+        },
+        {
+          "action": "Kiểm 01-ai01-lock.json và 01-ai01-fb.json.",
+          "expected": "locked_frames không chứa 20191203153300 (thay đổi bị bỏ); 01-ai01-fb.json không đổi."
+        }
+      ],
+      "expected_result": "Khi mất khóa well, thay đổi khóa frame chưa ghi bị bỏ; không file nào được ghi thay đổi.",
+      "source_refs": ["§AI01EVAL.14.11-p2", "§AI01EVAL.14.11-p3"]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-009-21",
+      "title": "Lỗi ghi file lock (thuộc tính read-only): file fb không bị ảnh hưởng, thay đổi khóa được giữ để ghi lại",
+      "req_ids": ["REQ-AI01EVAL-FBFILE-009", "REQ-AI01EVAL-REVIEW-005"],
+      "covers": ["BR-AI01EVAL-FBFILE-009-2"],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "Error guessing (ghi lỗi một file, file kia vẫn ghi được)",
+      "preconditions": [
+        "PC giữ khóa well 01 (editor); well 01 có 01-ai01-fb.json và 01-ai01-lock.json.",
+        "Ghi lại nội dung và updatedAt của 01-ai01-fb.json."
+      ],
+      "test_data": [
+        "01-ai01-lock.json đặt thuộc tính Read-only",
+        "Frame 20191203153300 để khóa"
+      ],
+      "steps": [
+        {
+          "action": "Đặt thuộc tính Read-only cho 01-ai01-lock.json, rồi bấm Frame review để khóa frame 20191203153300.",
+          "expected": "Nút hiển thị Locked."
+        },
+        {
+          "action": "Đợi autosave và xem thông báo của app.",
+          "expected": "Hiện thông báo lỗi ghi file lock [CẦN XÁC NHẬN: nội dung thông báo cho lỗi ghi file lock]; 01-ai01-fb.json không bị ghi (nội dung và updatedAt không đổi)."
+        },
+        {
+          "action": "Bỏ thuộc tính Read-only của 01-ai01-lock.json, rồi đổi một khóa khác hoặc flush (chuyển well và quay lại).",
+          "expected": "01-ai01-lock.json được ghi với locked_frames chứa 20191203153300; thay đổi được giữ trong session và ghi lại ở lần ghi kế tiếp."
+        }
+      ],
+      "expected_result": "Lỗi ghi file lock không làm thay đổi file fb; dữ liệu khóa được giữ và ghi lại khi lỗi hết [CẦN XÁC NHẬN: thông báo lỗi riêng cho file lock].",
+      "source_refs": ["§AI01EVAL.14.4-p1"]
+    }
+  ],
+  "not_applicable": []
+}

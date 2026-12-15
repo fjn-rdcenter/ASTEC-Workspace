@@ -1,0 +1,120 @@
+{
+ "task_id": "design-r0-REQ-AI01BANG-TIMELINE-019",
+ "agent": "testgen:test-designer",
+ "run_dir": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01BANG",
+ "output": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01BANG\\work\\out\\design-r0-REQ-AI01BANG-TIMELINE-019.json",
+ "schema": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\schemas\\design_result.json",
+ "read": [
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01BANG\\context\\shared.md",
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01BANG\\spec_tagged.md",
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\templates\\testcases\\tc-ai-01-pn.json"
+ ],
+ "spec_id": "AI01BANG",
+ "context_hash": "c7bb568cc0dd6d901b545b578315698a60a0f2c04612650ad4f0e6a05837c506",
+ "extra_hash": "baa0e07a3481476f8c2221cf8bf24a8fc1ad078adc9768dd8b73ae9075edfc36",
+ "data": {
+  "requirement": {
+   "id": "REQ-AI01BANG-TIMELINE-019",
+   "title": "Tooltip khi đang kéo marker",
+   "type": "functional",
+   "module": "TIMELINE",
+   "description": "Trong khi kéo, tooltip hiển thị cạnh marker nội dung `HH:MM · Frame n/N` của frame đã snap.",
+   "source_refs": [
+    "§AI01BANG.3.1-p4"
+   ],
+   "actors": [
+    "Người dùng (annotator)"
+   ],
+   "preconditions": [
+    "Đang kéo marker"
+   ],
+   "business_rules": [
+    {
+     "id": "BR-AI01BANG-TIMELINE-019-1",
+     "text": "Tooltip nằm cạnh marker, nội dung `HH:MM · Frame n/N` của frame đã snap."
+    },
+    {
+     "id": "BR-AI01BANG-TIMELINE-019-2",
+     "text": "Tooltip hover thông thường bị chặn khi kéo."
+    }
+   ],
+   "acceptance_criteria": [
+    {
+     "id": "AC-AI01BANG-TIMELINE-019-1",
+     "text": "Khi kéo, tooltip cập nhật theo frame snap."
+    }
+   ],
+   "related_req_ids": [
+    "REQ-AI01BANG-TIMELINE-011"
+   ],
+   "ambiguities": []
+  },
+  "related_requirements": [
+   {
+    "id": "REQ-AI01BANG-TIMELINE-011",
+    "title": "Tooltip khi hover timeline",
+    "type": "functional",
+    "module": "TIMELINE",
+    "description": "Hover hiển thị tooltip gồm thời gian, số thứ tự frame và các mark dưới con trỏ (nhãn, số lượng).",
+    "source_refs": [
+     "§AI01BANG.3.1-p3",
+     "§AI01BANG.3.1-p4"
+    ],
+    "actors": [
+     "Người dùng (annotator)"
+    ],
+    "preconditions": [
+     "Module AI-01 được chọn"
+    ],
+    "business_rules": [
+     {
+      "id": "BR-AI01BANG-TIMELINE-011-1",
+      "text": "Tooltip có dạng `HH:MM · Frame n/N` cộng với các mark dưới con trỏ (nhãn và số lượng)."
+     },
+     {
+      "id": "BR-AI01BANG-TIMELINE-011-2",
+      "text": "Tooltip hover bị chặn trong khi đang kéo."
+     }
+    ],
+    "acceptance_criteria": [
+     {
+      "id": "AC-AI01BANG-TIMELINE-011-1",
+      "text": "Hover lên chấm có nhiều region: tooltip hiện thời gian, Frame n/N, nhãn (PN) và số lượng."
+     },
+     {
+      "id": "AC-AI01BANG-TIMELINE-011-2",
+      "text": "Trong lúc kéo marker, tooltip hover thông thường không hiện."
+     }
+    ],
+    "related_req_ids": [
+     "REQ-AI01BANG-TIMELINE-019",
+     "REQ-AI01BANG-TIMELINE-006"
+    ],
+    "ambiguities": [
+     "Spec không nêu định dạng đúng của phần nhãn × số lượng cho AI-01 (chỉ có ví dụ cho module khác).",
+     "Spec không nêu tooltip khi hover chỗ không có mark."
+    ]
+   }
+  ],
+  "role_matrix": [
+   {
+    "role": "Người dùng (annotator)",
+    "allowed_actions": [
+     "Hover timeline để xem tooltip",
+     "Click/nhấn trong phạm vi hợp lệ để nhảy tới frame gần nhất",
+     "Kéo marker frame hiện tại để scrub; Esc để huỷ kéo",
+     "Click hàng bảng để chọn và nhảy tới frame/slice; double-click để vào edit mode",
+     "Sửa region (kéo đỉnh, thêm đỉnh trên cạnh, Delete vertex bằng chuột phải) khi đang ở edit mode",
+     "Hide / Remove region bằng biểu tượng mắt / thùng rác"
+    ],
+    "denied_actions": [
+     "Click vào vùng mờ trước frame đầu / sau frame cuối (bị bỏ qua)",
+     "Kéo đường \"現在\" (không kéo được)",
+     "Sửa record không ở edit mode (chỉ record đang ở edit mode sửa được, §3.6)",
+     "Thao tác kéo vi phạm A-3 / A-5 (bị từ chối khi thả)"
+    ]
+   }
+  ],
+  "open_questions": []
+ }
+}

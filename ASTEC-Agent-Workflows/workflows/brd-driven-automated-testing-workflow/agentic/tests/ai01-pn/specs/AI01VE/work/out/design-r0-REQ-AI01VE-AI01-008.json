@@ -1,0 +1,256 @@
+{
+  "req_id": "REQ-AI01VE-AI01-008",
+  "test_cases": [
+    {
+      "id": "TC-AI01VE-AI01-008-01",
+      "title": "Vẽ polygon có mọi đỉnh trong ảnh: region được tạo",
+      "req_ids": ["REQ-AI01VE-AI01-008"],
+      "covers": ["BR-AI01VE-AI01-008-1", "AC-AI01VE-AI01-008-1"],
+      "type": "happy",
+      "priority": "high",
+      "technique": "EP (lớp hợp lệ: mọi đỉnh nằm trong ảnh)",
+      "preconditions": [
+        "Người dùng đang vẽ hình PN ở AI-01.",
+        "Đã chọn component Polygon và nhãn PN.",
+        "Ảnh đang mở có kích thước W × H px (W, H đọc từ ảnh đang mở; spec không nêu kích thước ảnh)."
+      ],
+      "test_data": [
+        "Đỉnh 1 (x=100, y=100); đỉnh 2 (x=400, y=100); đỉnh 3 (x=400, y=300); đỉnh 4 (x=100, y=300), tọa độ ảnh, đều cách mọi mép ảnh ≥ 50 px."
+      ],
+      "steps": [
+        {"action": "Click lần lượt 4 đỉnh tại tọa độ ảnh đã cho.", "expected": "Mỗi đỉnh hiện lên ảnh; chưa tạo region."},
+        {"action": "Double-click để đóng hình.", "expected": "Region PN được tạo trên ảnh, có badge số."},
+        {"action": "Nhìn bảng Feedback.", "expected": "Thêm 1 hàng Source = Manual, Label = PN; không có thông báo lỗi."}
+      ],
+      "expected_result": "Region PN được tạo với đúng 4 đỉnh đã đặt; bảng thêm 1 hàng Source = Manual; không có thông báo lỗi.",
+      "source_refs": ["§AI01VE.5.2-p1"]
+    },
+    {
+      "id": "TC-AI01VE-AI01-008-02",
+      "title": "Đóng hình có một đỉnh ngoài ảnh: bị báo lỗi, không tạo region",
+      "req_ids": ["REQ-AI01VE-AI01-008"],
+      "covers": ["BR-AI01VE-AI01-008-1", "BR-AI01VE-AI01-008-2", "AC-AI01VE-AI01-008-2"],
+      "type": "negative",
+      "priority": "high",
+      "technique": "EP (lớp không hợp lệ: ≥ 1 đỉnh ngoài ảnh); error guessing",
+      "preconditions": [
+        "Người dùng đang vẽ hình PN ở AI-01.",
+        "Đã chọn component Key Point và nhãn PN.",
+        "Frame + slice hiện tại chưa có region."
+      ],
+      "test_data": [
+        "Đỉnh 1 (x=200, y=200); đỉnh 2 (x=300, y=200); đỉnh 3 (x=250, y=300) trong ảnh; đỉnh 4 (x=-40, y=250), nằm ngoài mép trái ảnh (vùng viewer xám)."
+      ],
+      "steps": [
+        {"action": "Click 3 đỉnh trong ảnh, rồi click đỉnh 4 ngoài mép trái ảnh.", "expected": "Đỉnh được ghi nhận trên hình đang vẽ."},
+        {"action": "Nhấn Enter để đóng hình.", "expected": "Hình không được tạo; hiển thị thông báo lỗi [CẦN XÁC NHẬN nội dung thông báo: spec không nêu thông báo khi vi phạm A-5 lúc tạo mới]."},
+        {"action": "Nhìn ảnh và bảng Feedback.", "expected": "Không có region mới trên ảnh; bảng không thêm hàng."}
+      ],
+      "expected_result": "Hình không được đóng thành region; hiển thị lỗi [CẦN XÁC NHẬN nội dung thông báo]; bảng Feedback không thêm hàng.",
+      "source_refs": ["§AI01VE.5.2-p1"]
+    },
+    {
+      "id": "TC-AI01VE-AI01-008-03",
+      "title": "Đỉnh đúng trên mép ảnh (x = 0): kết quả theo quy tắc chưa xác nhận",
+      "req_ids": ["REQ-AI01VE-AI01-008"],
+      "covers": ["BR-AI01VE-AI01-008-1"],
+      "type": "boundary",
+      "priority": "medium",
+      "technique": "BVA (điểm biên: đỉnh nằm đúng trên mép trái ảnh)",
+      "preconditions": [
+        "Người dùng đang vẽ hình PN ở AI-01.",
+        "Đã chọn component Polygon và nhãn PN.",
+        "Ảnh đang mở có chiều rộng W px."
+      ],
+      "test_data": [
+        "Đỉnh 1 (x=0, y=100) đúng trên mép trái ảnh; đỉnh 2 (x=300, y=100); đỉnh 3 (x=300, y=300); đỉnh 4 (x=0, y=300) đúng trên mép trái ảnh."
+      ],
+      "steps": [
+        {"action": "Click lần lượt 4 đỉnh tại tọa độ ảnh đã cho.", "expected": "Các đỉnh hiện lên ảnh."},
+        {"action": "Double-click để đóng hình.", "expected": "[CẦN XÁC NHẬN] theo Q-AI01VE-005: nếu đỉnh trên mép được coi là trong ảnh thì region được tạo; nếu coi là ngoài ảnh thì bị báo lỗi, không tạo region."}
+      ],
+      "expected_result": "[CẦN XÁC NHẬN] Q-AI01VE-005 chưa trả lời: region được tạo nếu đỉnh trên mép là trong ảnh, hoặc bị báo lỗi và không tạo region nếu là ngoài ảnh.",
+      "source_refs": ["§AI01VE.5.2-p1"]
+    },
+    {
+      "id": "TC-AI01VE-AI01-008-04",
+      "title": "Đỉnh cách mép trái 1 px (x = 1, trong ảnh): region được tạo",
+      "req_ids": ["REQ-AI01VE-AI01-008"],
+      "covers": ["BR-AI01VE-AI01-008-1", "AC-AI01VE-AI01-008-1"],
+      "type": "boundary",
+      "priority": "medium",
+      "technique": "BVA (min+1 so với mép trái ảnh)",
+      "preconditions": [
+        "Người dùng đang vẽ hình PN ở AI-01.",
+        "Đã chọn component Polygon và nhãn PN.",
+        "Ảnh đang mở; phóng to đủ để đặt đỉnh chính xác đến 1 px."
+      ],
+      "test_data": [
+        "Đỉnh 1 (x=1, y=100); đỉnh 2 (x=300, y=100); đỉnh 3 (x=300, y=300); đỉnh 4 (x=1, y=300), tất cả là tọa độ ảnh."
+      ],
+      "steps": [
+        {"action": "Click lần lượt 4 đỉnh tại tọa độ ảnh đã cho.", "expected": "Các đỉnh hiện lên ảnh."},
+        {"action": "Double-click để đóng hình.", "expected": "Region PN được tạo đúng 4 đỉnh; không có thông báo lỗi."}
+      ],
+      "expected_result": "Region PN được tạo với đỉnh tại x = 1; bảng thêm 1 hàng Source = Manual; không có thông báo lỗi.",
+      "source_refs": ["§AI01VE.5.2-p1"]
+    },
+    {
+      "id": "TC-AI01VE-AI01-008-05",
+      "title": "Đỉnh cách mép trái 1 px ra ngoài (x = -1): bị báo lỗi, không tạo region",
+      "req_ids": ["REQ-AI01VE-AI01-008"],
+      "covers": ["BR-AI01VE-AI01-008-2", "AC-AI01VE-AI01-008-2"],
+      "type": "boundary",
+      "priority": "high",
+      "technique": "BVA (min-1 so với mép trái ảnh)",
+      "preconditions": [
+        "Người dùng đang vẽ hình PN ở AI-01.",
+        "Đã chọn component Polygon và nhãn PN.",
+        "Ảnh đang mở; phóng to đủ để đặt đỉnh chính xác đến 1 px."
+      ],
+      "test_data": [
+        "Đỉnh 1 (x=-1, y=100); đỉnh 2 (x=300, y=100); đỉnh 3 (x=300, y=300); đỉnh 4 (x=1, y=300), tọa độ ảnh; đỉnh 1 ngay ngoài mép trái."
+      ],
+      "steps": [
+        {"action": "Click lần lượt 4 đỉnh tại tọa độ ảnh đã cho.", "expected": "Các đỉnh hiện lên ảnh."},
+        {"action": "Double-click để đóng hình.", "expected": "Hình không được tạo; hiển thị thông báo lỗi [CẦN XÁC NHẬN nội dung thông báo]."},
+        {"action": "Nhìn bảng Feedback.", "expected": "Không thêm hàng."}
+      ],
+      "expected_result": "Không tạo region; hiển thị lỗi [CẦN XÁC NHẬN nội dung thông báo]; bảng không thêm hàng.",
+      "source_refs": ["§AI01VE.5.2-p1"]
+    },
+    {
+      "id": "TC-AI01VE-AI01-008-06",
+      "title": "AI (nguồn Auto) sinh region có mọi đỉnh trong ảnh: region Auto được hiển thị",
+      "req_ids": ["REQ-AI01VE-AI01-008"],
+      "covers": ["BR-AI01VE-AI01-008-1", "AC-AI01VE-AI01-008-1"],
+      "type": "authorization",
+      "priority": "medium",
+      "technique": "Phân quyền (vai trò AI, được phép: sinh region Source = Auto)",
+      "preconditions": [
+        "Dish TL3 DISH5, well 01 có kết quả AI-01 (AI = 2 PN).",
+        "Chưa chạy 'Sync AI Data' cho well khác."
+      ],
+      "test_data": [
+        "Kết quả AI-01 của well 01 có 2 region; mọi đỉnh của cả 2 region nằm trong ảnh (cách mép ≥ 1 px)."
+      ],
+      "steps": [
+        {"action": "Chạy 'Sync AI Data' cho dish TL3 DISH5, well 01.", "expected": "Hai region PN được hiển thị trên ảnh."},
+        {"action": "Nhìn cột Source trong bảng Feedback.", "expected": "Cả 2 hàng có Source = Auto; hình trùng với kết quả AI."}
+      ],
+      "expected_result": "2 region có Source = Auto được tạo và hiển thị đúng hình AI sinh ra.",
+      "source_refs": ["§AI01VE.5.2-p1"]
+    },
+    {
+      "id": "TC-AI01VE-AI01-008-07",
+      "title": "AI (nguồn Auto) sinh region có đỉnh ngoài ảnh: xử lý chưa xác nhận",
+      "req_ids": ["REQ-AI01VE-AI01-008"],
+      "covers": ["BR-AI01VE-AI01-008-1", "BR-AI01VE-AI01-008-2"],
+      "type": "authorization",
+      "priority": "medium",
+      "technique": "Phân quyền (vai trò AI: A-5 áp dụng cho mọi region); error guessing",
+      "preconditions": [
+        "Dish TL3 DISH5, well 01 có kết quả AI-01 chứa 1 region có một đỉnh ngoài ảnh (dữ liệu kiểm thử được chuẩn bị sẵn)."
+      ],
+      "test_data": [
+        "Region AI có 4 đỉnh, trong đó đỉnh 4 có x = -5 (ngoài mép trái ảnh), các đỉnh còn lại trong ảnh."
+      ],
+      "steps": [
+        {"action": "Chạy 'Sync AI Data' cho dish TL3 DISH5, well 01.", "expected": "[CẦN XÁC NHẬN] Spec không nêu region Auto có đỉnh ngoài ảnh được hiển thị, bỏ qua hay đánh dấu lỗi."}
+      ],
+      "expected_result": "[CẦN XÁC NHẬN] Spec không nêu cách xử lý region Auto có đỉnh ngoài ảnh (hiển thị, bỏ qua hay báo lỗi).",
+      "source_refs": ["§AI01VE.5.2-p1"]
+    },
+    {
+      "id": "TC-AI01VE-AI01-008-08",
+      "title": "Kéo đỉnh ra ngoài ảnh: viền đứt đỏ khi kéo, thả thì region quay về hình cũ",
+      "req_ids": ["REQ-AI01VE-AI01-008", "REQ-AI01VE-AI01-014"],
+      "covers": ["BR-AI01VE-AI01-008-1", "BR-AI01VE-AI01-008-2", "BR-AI01VE-AI01-014-4", "BR-AI01VE-AI01-014-5", "AC-AI01VE-AI01-014-3"],
+      "type": "negative",
+      "priority": "high",
+      "technique": "State transition (region ở edit mode → kéo đỉnh ra ngoài → thả); error guessing",
+      "preconditions": [
+        "Region PN Manual có 4 đỉnh (100,100), (400,100), (400,300), (100,300), đang ở edit mode.",
+        "Zoom vừa; đỉnh (100,100) cách mép trái ảnh ≥ 50 px."
+      ],
+      "test_data": [
+        "Kéo đỉnh (100,100) sang tọa độ ảnh (x=-30, y=100), ngoài mép trái ảnh."
+      ],
+      "steps": [
+        {"action": "Nhấn giữ đỉnh (100,100) và kéo ra ngoài mép trái ảnh, không thả.", "expected": "Viền region chuyển thành nét đứt đỏ; hiển thị gợi ý [CẦN XÁC NHẬN nội dung gợi ý]; đỉnh vẫn theo chuột."},
+        {"action": "Thả chuột.", "expected": "Region quay về hình cũ với đỉnh (100,100); hiển thị gợi ý [CẦN XÁC NHẬN nội dung gợi ý]."},
+        {"action": "Nhìn Source và thao tác Ctrl+Z.", "expected": "Source không đổi (vẫn Manual); không có bước undo mới từ thao tác bị từ chối."}
+      ],
+      "expected_result": "Khi kéo: viền đứt đỏ và gợi ý; khi thả: region về hình cũ đỉnh (100,100), hiển thị gợi ý [CẦN XÁC NHẬN], không tạo bước undo mới.",
+      "source_refs": ["§AI01VE.5.4-p1"]
+    },
+    {
+      "id": "TC-AI01VE-AI01-008-09",
+      "title": "Nhấn Enter lặp lại khi hình có đỉnh ngoài ảnh: không tạo region, không thêm hàng trùng",
+      "req_ids": ["REQ-AI01VE-AI01-008"],
+      "covers": ["BR-AI01VE-AI01-008-2", "AC-AI01VE-AI01-008-2"],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "Error guessing (thao tác lặp, submit nhiều lần)",
+      "preconditions": [
+        "Người dùng đang vẽ hình PN ở AI-01, đã chọn Key Point và nhãn PN.",
+        "Hình đang vẽ có 3 đỉnh trong ảnh và 1 đỉnh ngoài mép phải ảnh (x = W + 40)."
+      ],
+      "test_data": [
+        "Đỉnh 1 (x=200, y=200); đỉnh 2 (x=300, y=200); đỉnh 3 (x=250, y=300) trong ảnh; đỉnh 4 (x=W+40, y=250) ngoài mép phải ảnh."
+      ],
+      "steps": [
+        {"action": "Nhấn Enter để đóng hình.", "expected": "Hình không được tạo; hiển thị lỗi [CẦN XÁC NHẬN nội dung thông báo]."},
+        {"action": "Nhấn Enter lần thứ 2 liên tiếp.", "expected": "Vẫn không tạo region; không thêm hàng mới vào bảng."},
+        {"action": "Nhìn ảnh và bảng Feedback.", "expected": "Không có region mới; số hàng bảng không đổi so với trước bước 1."}
+      ],
+      "expected_result": "Mỗi lần nhấn Enter đều bị từ chối; không tạo region và không thêm hàng nào vào bảng.",
+      "source_refs": ["§AI01VE.5.2-p1"]
+    },
+    {
+      "id": "TC-AI01VE-AI01-008-10",
+      "title": "Dán cùng frame + slice, đỉnh bị đẩy +10 px ra ngoài ảnh (cách mép 9 px): bị từ chối",
+      "req_ids": ["REQ-AI01VE-AI01-008", "REQ-AI01VE-AI01-018"],
+      "covers": ["BR-AI01VE-AI01-008-2", "AC-AI01VE-AI01-018-4"],
+      "type": "boundary",
+      "priority": "medium",
+      "technique": "BVA (biên của độ lệch +10 px so với mép phải: còn 1 px trong ảnh là hợp lệ, vượt 1 px là không)",
+      "preconditions": [
+        "Clipboard AI-01 có 1 polygon nguồn, đã Ctrl+C.",
+        "Region nguồn nằm trên frame + slice hiện tại; đỉnh bên phải nhất cách mép phải ảnh đúng 9 px."
+      ],
+      "test_data": [
+        "Region nguồn 4 đỉnh: (W-9, 100), (W-9, 200), (W-60, 200), (W-60, 100), tọa độ ảnh; W là chiều rộng ảnh."
+      ],
+      "steps": [
+        {"action": "Chọn region nguồn, Ctrl+C, rồi Ctrl+V trên cùng frame + slice.", "expected": "Region mới không được tạo; hiển thị gợi ý ngoài ảnh [CẦN XÁC NHẬN nội dung gợi ý]."},
+        {"action": "Nhìn ảnh và bảng Feedback.", "expected": "Không có region mới; region nguồn không đổi."}
+      ],
+      "expected_result": "Ctrl+V bị từ chối vì đỉnh (W-9+10 = W+1) ra ngoài ảnh; hiển thị gợi ý [CẦN XÁC NHẬN nội dung]; không tạo region, region nguồn không đổi.",
+      "source_refs": ["§AI01VE.5.4-p1"]
+    },
+    {
+      "id": "TC-AI01VE-AI01-008-11",
+      "title": "Dán cùng frame + slice, đỉnh bị đẩy +10 px vẫn trong ảnh (cách mép 11 px): region được tạo",
+      "req_ids": ["REQ-AI01VE-AI01-008", "REQ-AI01VE-AI01-018"],
+      "covers": ["BR-AI01VE-AI01-008-1", "AC-AI01VE-AI01-018-1"],
+      "type": "boundary",
+      "priority": "medium",
+      "technique": "BVA (biên của độ lệch +10 px: đúng 1 px còn trong ảnh)",
+      "preconditions": [
+        "Clipboard AI-01 có 1 polygon nguồn, đã Ctrl+C.",
+        "Region nguồn nằm trên frame + slice hiện tại; đỉnh bên phải nhất cách mép phải ảnh đúng 11 px."
+      ],
+      "test_data": [
+        "Region nguồn 4 đỉnh: (W-11, 100), (W-11, 200), (W-60, 200), (W-60, 100), tọa độ ảnh; W là chiều rộng ảnh."
+      ],
+      "steps": [
+        {"action": "Chọn region nguồn, Ctrl+C, rồi Ctrl+V trên cùng frame + slice.", "expected": "Region mới được tạo, lệch +10 px theo x và y so với nguồn."},
+        {"action": "Nhìn bảng Feedback.", "expected": "Thêm 1 hàng Source = Manual; không có thông báo lỗi."}
+      ],
+      "expected_result": "Region mới được tạo với đỉnh bên phải tại x = W-1 (trong ảnh), Source = Manual; không có thông báo lỗi.",
+      "source_refs": ["§AI01VE.5.4-p1"]
+    }
+  ],
+  "not_applicable": []
+}

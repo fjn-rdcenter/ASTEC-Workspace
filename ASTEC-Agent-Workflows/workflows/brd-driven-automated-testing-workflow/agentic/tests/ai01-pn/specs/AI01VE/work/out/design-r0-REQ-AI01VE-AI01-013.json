@@ -1,0 +1,588 @@
+{
+  "req_id": "REQ-AI01VE-AI01-013",
+  "test_cases": [
+    {
+      "id": "TC-AI01VE-AI01-013-01",
+      "title": "Badge của region đang edit hiển thị vòng dày và biểu tượng move",
+      "req_ids": ["REQ-AI01VE-AI01-013"],
+      "covers": ["BR-AI01VE-AI01-013-2", "AC-AI01VE-AI01-013-1"],
+      "type": "happy",
+      "priority": "medium",
+      "technique": "Kiểm tra trạng thái giao diện theo spec",
+      "preconditions": [
+        "Region PN đang ở chế độ edit",
+        "Dish TL3 DISH5, well 01, frame 10:00, slice 30 đã có region PN 'A' (Source = Manual)"
+      ],
+      "test_data": [
+        "Region A: nhãn PN, màu nhãn base #E53935, 6 đỉnh, badge số 1 trên ảnh"
+      ],
+      "steps": [
+        {
+          "action": "Đưa region A vào chế độ edit (double-click hàng A trong bảng).",
+          "expected": "A ở chế độ edit."
+        },
+        {
+          "action": "Quan sát badge số 1 của A khi chuột không nằm trên badge.",
+          "expected": "Badge có vòng dày hơn viền màu nhãn #E53935 và có biểu tượng move nhỏ. [CẦN XÁC NHẬN] độ dày vòng và kích thước biểu tượng move (spec không nêu)."
+        }
+      ],
+      "expected_result": "Badge của A ở chế độ edit có vòng dày màu nhãn #E53935 và biểu tượng move nhỏ. [CẦN XÁC NHẬN] độ dày vòng và kích thước biểu tượng move.",
+      "source_refs": [
+        "§AI01VE.5.4-p1",
+        "§AI01VE.3.5-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-013-02",
+      "title": "Hover badge ở edit mode: con trỏ là bàn tay mở",
+      "req_ids": ["REQ-AI01VE-AI01-013"],
+      "covers": ["BR-AI01VE-AI01-013-3", "AC-AI01VE-AI01-013-1"],
+      "type": "happy",
+      "priority": "medium",
+      "technique": "Kiểm tra trạng thái giao diện theo spec",
+      "preconditions": [
+        "Region PN 'A' đang ở chế độ edit, frame 10:00, slice 30, zoom 100%",
+        "Không nhấn chuột"
+      ],
+      "test_data": [
+        "Badge số 1 của A nằm ở góc trên phải bounding box của A"
+      ],
+      "steps": [
+        {
+          "action": "Rê chuột vào giữa badge số 1 của A, không nhấn.",
+          "expected": "Con trỏ là bàn tay mở."
+        },
+        {
+          "action": "Rê chuột ra khỏi badge, vào vùng trống của ảnh.",
+          "expected": "Con trỏ trở về con trỏ thường của vùng ảnh."
+        }
+      ],
+      "expected_result": "Khi hover trên badge của A, con trỏ là bàn tay mở; khi rời badge, con trỏ không còn là bàn tay mở. Hình và badge của A không đổi.",
+      "source_refs": [
+        "§AI01VE.5.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-013-03",
+      "title": "Kéo badge ở edit mode: con trỏ là bàn tay nắm",
+      "req_ids": ["REQ-AI01VE-AI01-013"],
+      "covers": ["BR-AI01VE-AI01-013-3", "AC-AI01VE-AI01-013-1"],
+      "type": "happy",
+      "priority": "medium",
+      "technique": "Kiểm tra trạng thái giao diện theo spec",
+      "preconditions": [
+        "Region PN 'A' đang ở chế độ edit, frame 10:00, slice 30, zoom 100%"
+      ],
+      "test_data": [
+        "Kéo badge số 1 của A sang phải 30 px màn hình rồi giữ chuột"
+      ],
+      "steps": [
+        {
+          "action": "Nhấn giữ chuột trái trên badge số 1 của A.",
+          "expected": "Con trỏ là bàn tay nắm."
+        },
+        {
+          "action": "Giữ chuột và kéo sang phải 30 px màn hình.",
+          "expected": "Con trỏ vẫn là bàn tay nắm trong suốt quá trình kéo."
+        }
+      ],
+      "expected_result": "Trong khi nhấn giữ và kéo badge của A, con trỏ là bàn tay nắm.",
+      "source_refs": [
+        "§AI01VE.5.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-013-04",
+      "title": "Kéo badge tịnh tiến mọi đỉnh cùng một delta, hình không đổi",
+      "req_ids": ["REQ-AI01VE-AI01-013"],
+      "covers": ["BR-AI01VE-AI01-013-4", "AC-AI01VE-AI01-013-2"],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Kiểm tra quy tắc nghiệp vụ theo spec",
+      "preconditions": [
+        "Region PN 'A' đang ở chế độ edit, frame 10:00, slice 30, zoom 100% (1 px màn hình = 1 px ảnh)",
+        "Region Manual đã được vẽ trước, không chạm mép ảnh"
+      ],
+      "test_data": [
+        "Tọa độ đỉnh A trước khi kéo (px ảnh, theo thứ tự): P1(100,100), P2(200,100), P3(220,180), P4(150,220), P5(90,180), P6(80,130)",
+        "Kéo badge của A: sang phải 30 px, xuống dưới 20 px (delta = (30, 20))"
+      ],
+      "steps": [
+        {
+          "action": "Ghi lại tọa độ 6 đỉnh của A (đọc từ dữ liệu region hoặc đo trên ảnh).",
+          "expected": "Tọa độ khớp test_data."
+        },
+        {
+          "action": "Nhấn giữ badge của A, kéo delta (30, 20), thả chuột.",
+          "expected": "Mỗi đỉnh dịch đúng delta (30, 20): P1(130,120), P2(230,120), P3(250,200), P4(180,240), P5(120,200), P6(110,150)."
+        },
+        {
+          "action": "Kiểm tra số đỉnh và thứ tự đỉnh của A.",
+          "expected": "Vẫn 6 đỉnh, đúng thứ tự P1 → P6; cạnh và góc của hình không đổi."
+        }
+      ],
+      "expected_result": "Sau khi kéo badge, mọi đỉnh của A dịch cùng delta (30, 20); số đỉnh, thứ tự đỉnh, kích thước và hình dạng không đổi.",
+      "source_refs": [
+        "§AI01VE.5.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-013-05",
+      "title": "Badge đi theo polygon sau khi kéo badge",
+      "req_ids": ["REQ-AI01VE-AI01-013"],
+      "covers": ["BR-AI01VE-AI01-013-4", "AC-AI01VE-AI01-013-2"],
+      "type": "happy",
+      "priority": "medium",
+      "technique": "Kiểm tra quy tắc nghiệp vụ theo spec",
+      "preconditions": [
+        "Region PN 'A' đang ở chế độ edit, frame 10:00, slice 30, zoom 100%"
+      ],
+      "test_data": [
+        "Badge số 1 của A nằm tại (x0, y0) trước khi kéo; kéo badge delta (30, 20)"
+      ],
+      "steps": [
+        {
+          "action": "Ghi lại vị trí badge so với đỉnh P1 của A trước khi kéo.",
+          "expected": "Badge nằm ở vị trí tương đối đã ghi nhận."
+        },
+        {
+          "action": "Nhấn giữ badge của A, kéo delta (30, 20), thả chuột.",
+          "expected": "Badge dịch theo cùng delta (30, 20) và vẫn nằm ở cùng vị trí tương đối so với polygon."
+        }
+      ],
+      "expected_result": "Sau khi kéo, badge của A dịch đúng delta (30, 20) và giữ nguyên vị trí tương đối với polygon.",
+      "source_refs": [
+        "§AI01VE.5.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-013-06",
+      "title": "Sau khi kéo badge, region vẫn được chọn và vẫn ở edit mode",
+      "req_ids": ["REQ-AI01VE-AI01-013"],
+      "covers": ["BR-AI01VE-AI01-013-8", "AC-AI01VE-AI01-013-6"],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Kiểm tra quy tắc nghiệp vụ theo spec",
+      "preconditions": [
+        "Region PN 'A' đang ở chế độ edit và đang được chọn, frame 10:00, slice 30"
+      ],
+      "test_data": [
+        "Kéo badge của A sang phải 30 px, thả chuột"
+      ],
+      "steps": [
+        {
+          "action": "Nhấn giữ badge của A, kéo sang phải 30 px, thả chuột.",
+          "expected": "A dịch chuyển theo chuột."
+        },
+        {
+          "action": "Quan sát viền A trên ảnh và hàng A trong bảng.",
+          "expected": "A vẫn có viền chọn (viền trắng), hàng A vẫn được tô sáng."
+        },
+        {
+          "action": "Quan sát tay nắm đỉnh của A.",
+          "expected": "A vẫn ở chế độ edit (có tay nắm đỉnh)."
+        }
+      ],
+      "expected_result": "Sau khi kéo badge, A vẫn được chọn (viền trắng, hàng tô sáng trong bảng) và vẫn ở chế độ edit.",
+      "source_refs": [
+        "§AI01VE.5.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-013-07",
+      "title": "Chế độ edit thắng công cụ vẽ đang chọn khi kéo badge",
+      "req_ids": ["REQ-AI01VE-AI01-013"],
+      "covers": ["BR-AI01VE-AI01-013-7", "AC-AI01VE-AI01-013-4"],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Bảng quyết định (công cụ vẽ x chế độ edit)",
+      "preconditions": [
+        "Module AI-01 đang mở, tab Feedback",
+        "Region PN 'A' đang ở chế độ edit, frame 10:00, slice 30",
+        "Component Polygon và nhãn PN đang được chọn (công cụ vẽ đang bật)"
+      ],
+      "test_data": [
+        "Kéo badge của A sang phải 30 px, thả chuột"
+      ],
+      "steps": [
+        {
+          "action": "Nhấn giữ badge của A, kéo sang phải 30 px, thả chuột.",
+          "expected": "A dịch chuyển theo delta (30, 0); không có hình mới bắt đầu vẽ."
+        },
+        {
+          "action": "Quan sát bảng Feedback và số lượng region trong summary.",
+          "expected": "Không thêm hàng mới; summary không đổi."
+        },
+        {
+          "action": "Quan sát vùng Annotate.",
+          "expected": "Polygon và PN vẫn được chọn."
+        }
+      ],
+      "expected_result": "Khi công cụ vẽ Polygon + PN đang chọn, kéo badge của A vẫn di chuyển A, không bắt đầu hình mới, không thêm hàng; Polygon và PN vẫn được chọn.",
+      "source_refs": [
+        "§AI01VE.5.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-013-08",
+      "title": "Nhấn (không kéo) trong vùng badge không kết thúc edit mode",
+      "req_ids": ["REQ-AI01VE-AI01-013"],
+      "covers": ["BR-AI01VE-AI01-013-6", "AC-AI01VE-AI01-013-3"],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Kiểm tra quy tắc nghiệp vụ theo spec",
+      "preconditions": [
+        "Region PN 'A' đang ở chế độ edit, frame 10:00, slice 30"
+      ],
+      "test_data": [
+        "Nhấn và thả chuột tại tâm badge số 1 của A, không di chuyển"
+      ],
+      "steps": [
+        {
+          "action": "Nhấn và thả chuột trái tại tâm badge của A, không kéo.",
+          "expected": "A vẫn ở chế độ edit (có tay nắm đỉnh)."
+        },
+        {
+          "action": "Quan sát hình và bảng.",
+          "expected": "Hình A không đổi; không thêm hàng; A vẫn được chọn."
+        }
+      ],
+      "expected_result": "Nhấn trong vùng badge của A (không kéo) không kết thúc chế độ edit; hình A không đổi.",
+      "source_refs": [
+        "§AI01VE.5.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-013-09",
+      "title": "Ưu tiên badge khi điểm nhấn vừa trong vùng badge vừa gần đỉnh",
+      "req_ids": ["REQ-AI01VE-AI01-013", "REQ-AI01VE-AI01-014"],
+      "covers": ["BR-AI01VE-AI01-014-1", "AC-AI01VE-AI01-014-1"],
+      "type": "happy",
+      "priority": "medium",
+      "technique": "Error guessing (chồng lấn vùng bắt)",
+      "preconditions": [
+        "Region PN 'A' đang ở chế độ edit, frame 10:00, slice 30, zoom 100%",
+        "Điểm nhấn cách tâm badge 4 px và cách đỉnh P1 của A 5 px (nằm trong cả vùng badge 13 px và vùng đỉnh 8 px)"
+      ],
+      "test_data": [
+        "Nhấn giữ tại điểm nằm trong cả vùng badge và vùng đỉnh P1, kéo 30 px sang phải"
+      ],
+      "steps": [
+        {
+          "action": "Nhấn giữ tại điểm đã mô tả, kéo 30 px sang phải, thả chuột.",
+          "expected": "Toàn bộ polygon A dịch chuyển theo delta (30, 0)."
+        },
+        {
+          "action": "Kiểm tra vị trí các đỉnh còn lại so với P1.",
+          "expected": "Không có đỉnh nào đi lệch khỏi hình tịnh tiến; hình không biến dạng."
+        }
+      ],
+      "expected_result": "Khi điểm nhấn vừa trong vùng badge vừa gần đỉnh, hệ thống ưu tiên badge: cả polygon tịnh tiến, không kéo riêng đỉnh.",
+      "source_refs": [
+        "§AI01VE.5.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-013-10",
+      "title": "Ctrl+Z hoàn tác một lần kéo badge",
+      "req_ids": ["REQ-AI01VE-AI01-013", "REQ-AI01VE-AI01-014"],
+      "covers": ["BR-AI01VE-AI01-014-6"],
+      "type": "happy",
+      "priority": "medium",
+      "technique": "Kiểm tra quy tắc nghiệp vụ theo spec",
+      "preconditions": [
+        "Region PN 'A' đang ở chế độ edit, Source = Manual, frame 10:00, slice 30",
+        "Tọa độ đỉnh A trước khi kéo: P1(100,100), P2(200,100), P3(220,180), P4(150,220), P5(90,180), P6(80,130)"
+      ],
+      "test_data": [
+        "Kéo badge của A delta (30, 20), thả chuột, sau đó nhấn Ctrl+Z một lần"
+      ],
+      "steps": [
+        {
+          "action": "Nhấn giữ badge của A, kéo delta (30, 20), thả chuột.",
+          "expected": "A dịch chuyển theo delta (30, 20)."
+        },
+        {
+          "action": "Nhấn Ctrl+Z một lần.",
+          "expected": "A trở về đúng tọa độ cũ P1(100,100) … P6(80,130) chỉ với một lần Ctrl+Z. [CẦN XÁC NHẬN] spec chung ghi kéo hợp lệ là một bước undo, nhưng spec chưa nêu riêng cho kéo badge."
+        }
+      ],
+      "expected_result": "Một lần Ctrl+Z hoàn tác toàn bộ lần kéo badge; A trở về hình cũ. [CẦN XÁC NHẬN] kéo badge có được tính là một bước undo riêng hay không (spec chưa nêu riêng cho badge).",
+      "source_refs": [
+        "§AI01VE.5.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-013-11",
+      "title": "Badge của region không ở edit mode không kéo được",
+      "req_ids": ["REQ-AI01VE-AI01-013"],
+      "covers": ["BR-AI01VE-AI01-013-1", "AC-AI01VE-AI01-013-5"],
+      "type": "negative",
+      "priority": "high",
+      "technique": "Error guessing (đối tượng không hợp lệ)",
+      "preconditions": [
+        "Region PN 'A' đang ở chế độ edit, frame 10:00, slice 30",
+        "Region PN 'B' không ở chế độ edit, không chồng lên A, có badge số 2"
+      ],
+      "test_data": [
+        "Nhấn giữ badge số 2 của B, kéo 30 px sang phải, thả chuột"
+      ],
+      "steps": [
+        {
+          "action": "Nhấn giữ badge số 2 của B, kéo 30 px sang phải, thả chuột.",
+          "expected": "B không di chuyển; hình B giữ nguyên; không có tay nắm trên B."
+        },
+        {
+          "action": "Quan sát trạng thái edit của A.",
+          "expected": "[CẦN XÁC NHẬN] A có thoát chế độ edit hay không khi nhấn vào badge của region khác (spec không nêu rõ cho trường hợp này)."
+        }
+      ],
+      "expected_result": "Badge của region B (không ở edit mode) không kéo được: B không di chuyển. [CẦN XÁC NHẬN] trạng thái edit mode của A sau thao tác này.",
+      "source_refs": [
+        "§AI01VE.5.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-013-12",
+      "title": "Kéo dưới ngưỡng kéo hệ thống không làm badge di chuyển",
+      "req_ids": ["REQ-AI01VE-AI01-013", "REQ-AI01VE-AI01-014"],
+      "covers": ["BR-AI01VE-AI01-014-2", "AC-AI01VE-AI01-014-2"],
+      "type": "negative",
+      "priority": "medium",
+      "technique": "EP (lớp dưới ngưỡng kéo)",
+      "preconditions": [
+        "Region PN 'A' đang ở chế độ edit, Source = Manual, frame 10:00, slice 30"
+      ],
+      "test_data": [
+        "Nhấn giữ badge của A, di chuyển chuột 1 px rồi thả (1 px nhỏ hơn QApplication::startDragDistance(); giá trị ngưỡng cụ thể [CẦN XÁC NHẬN])"
+      ],
+      "steps": [
+        {
+          "action": "Nhấn giữ badge của A, di chuyển chuột 1 px, thả chuột.",
+          "expected": "A và badge không đổi vị trí; hình A không đổi."
+        }
+      ],
+      "expected_result": "Di chuyển dưới ngưỡng kéo hệ thống rồi thả: badge và polygon không đổi, không tạo thay đổi hình.",
+      "source_refs": [
+        "§AI01VE.5.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-013-13",
+      "title": "Kéo badge làm hình ra ngoài ảnh bị từ chối khi thả",
+      "req_ids": ["REQ-AI01VE-AI01-013", "REQ-AI01VE-AI01-014"],
+      "covers": ["BR-AI01VE-AI01-014-4", "BR-AI01VE-AI01-014-5"],
+      "type": "negative",
+      "priority": "high",
+      "technique": "EP (lớp không hợp lệ: ra ngoài ảnh)",
+      "preconditions": [
+        "Region PN 'A' đang ở chế độ edit, Source = Manual, frame 10:00, slice 30",
+        "A nằm sát mép phải ảnh (khoảng cách từ bounding box của A đến mép phải ảnh 20 px)"
+      ],
+      "test_data": [
+        "Nhấn giữ badge của A, kéo sang phải 60 px (làm một phần A ra ngoài ảnh), giữ chuột, rồi thả"
+      ],
+      "steps": [
+        {
+          "action": "Nhấn giữ badge của A, kéo sang phải 60 px, giữ chuột.",
+          "expected": "Viền A thành nét đứt đỏ kèm gợi ý; A đi theo chuột ra ngoài ảnh, không bị giới hạn (clamp) tại mép ảnh. [CẦN XÁC NHẬN] nội dung gợi ý."
+        },
+        {
+          "action": "Thả chuột.",
+          "expected": "A trở về hình trước khi kéo; hiển thị gợi ý. [CẦN XÁC NHẬN] nội dung gợi ý (spec không nêu)."
+        }
+      ],
+      "expected_result": "Khi kéo badge làm A ra ngoài ảnh: viền đứt đỏ kèm gợi ý khi đang kéo; khi thả, A bị từ chối và trở về hình cũ kèm gợi ý. [CẦN XÁC NHẬN] nội dung gợi ý.",
+      "source_refs": [
+        "§AI01VE.5.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-013-14",
+      "title": "Vùng bắt badge 13 px: biên 12 px, 13 px, 14 px",
+      "req_ids": ["REQ-AI01VE-AI01-013"],
+      "covers": ["BR-AI01VE-AI01-013-5"],
+      "type": "boundary",
+      "priority": "medium",
+      "technique": "BVA (max-1, max, max+1 của vùng bắt 13 px)",
+      "preconditions": [
+        "Region PN 'A' đang ở chế độ edit, frame 10:00, slice 30, zoom 100%",
+        "Khoảng cách đo từ mép ngoài badge số 1 của A (spec không nêu cách đo: [CẦN XÁC NHẬN])"
+      ],
+      "test_data": [
+        "Điểm nhấn 12 px từ mép badge",
+        "Điểm nhấn 13 px từ mép badge",
+        "Điểm nhấn 14 px từ mép badge",
+        "Kéo 30 px sang phải sau mỗi lần nhấn"
+      ],
+      "steps": [
+        {
+          "action": "Nhấn tại điểm 12 px từ mép badge, kéo 30 px sang phải, thả.",
+          "expected": "Badge được bắt: A tịnh tiến delta (30, 0)."
+        },
+        {
+          "action": "Hoàn tác (Ctrl+Z) nếu cần, rồi nhấn tại điểm 13 px từ mép badge, kéo 30 px sang phải, thả.",
+          "expected": "Badge được bắt (13 px thuộc vùng bắt). [CẦN XÁC NHẬN] 13 px có được tính là trong vùng hay không (spec ghi 'vùng bắt 13 px' nhưng không nói rõ biên có bao gồm hay không)."
+        },
+        {
+          "action": "Hoàn tác (Ctrl+Z) nếu cần, rồi nhấn tại điểm 14 px từ mép badge, kéo 30 px sang phải, thả.",
+          "expected": "Không tịnh tiến polygon bằng badge. [CẦN XÁC NHẬN] hành vi thay thế tại 14 px (ví dụ kết thúc edit mode) nếu có."
+        }
+      ],
+      "expected_result": "Điểm nhấn 12 px và 13 px từ badge kéo được badge (A tịnh tiến); điểm nhấn 14 px không kéo được badge. [CẦN XÁC NHẬN] biên 13 px có nằm trong vùng bắt hay không và hành vi tại 14 px.",
+      "source_refs": [
+        "§AI01VE.5.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-013-15",
+      "title": "Vùng bắt badge 13 px tính theo màn hình, không đổi theo zoom",
+      "req_ids": ["REQ-AI01VE-AI01-013"],
+      "covers": ["BR-AI01VE-AI01-013-5"],
+      "type": "boundary",
+      "priority": "medium",
+      "technique": "BVA (biên theo mức zoom)",
+      "preconditions": [
+        "Region PN 'A' đang ở chế độ edit, frame 10:00, slice 30"
+      ],
+      "test_data": [
+        "Zoom 400%: điểm nhấn cách mép badge 13 px màn hình",
+        "Zoom 50%: điểm nhấn cách mép badge 13 px màn hình"
+      ],
+      "steps": [
+        {
+          "action": "Zoom 400%, nhấn tại điểm cách mép badge 13 px màn hình, kéo 30 px màn hình sang phải, thả.",
+          "expected": "Badge được bắt; A tịnh tiến."
+        },
+        {
+          "action": "Zoom 50%, nhấn tại điểm cách mép badge 13 px màn hình, kéo 30 px màn hình sang phải, thả.",
+          "expected": "Badge được bắt; A tịnh tiến."
+        }
+      ],
+      "expected_result": "Vùng bắt badge là 13 px màn hình: ở cả zoom 400% và 50%, điểm nhấn cách mép badge 13 px màn hình vẫn bắt được badge.",
+      "source_refs": [
+        "§AI01VE.5.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-013-16",
+      "title": "Người dùng kéo badge region Auto: hình đổi và Source chuyển Manual",
+      "req_ids": ["REQ-AI01VE-AI01-013", "REQ-AI01VE-AI01-014"],
+      "covers": ["BR-AI01VE-AI01-014-7"],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Phân quyền (vai trò Người dùng, region do AI sinh)",
+      "preconditions": [
+        "Dish TL3 DISH5, well 01, sau 'Sync AI Data', frame 10:00, slice 30",
+        "Region 'A' có Source = Auto (do AI sinh), đang ở chế độ edit"
+      ],
+      "test_data": [
+        "Kéo badge của A sang phải 30 px, thả chuột"
+      ],
+      "steps": [
+        {
+          "action": "Nhấn giữ badge của A, kéo sang phải 30 px, thả chuột.",
+          "expected": "A tịnh tiến theo delta (30, 0); badge đi theo."
+        },
+        {
+          "action": "Quan sát cột Source của A trong bảng và summary.",
+          "expected": "Source A chuyển từ Auto sang Manual; summary Auto giảm 1, Manual tăng 1."
+        }
+      ],
+      "expected_result": "Vai trò Người dùng được phép kéo badge region Auto: A tịnh tiến, và Source chuyển Auto → Manual.",
+      "source_refs": [
+        "§AI01VE.5.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-013-17",
+      "title": "Vai trò AI: region Auto không tự thay đổi khi không có thao tác kéo",
+      "req_ids": ["REQ-AI01VE-AI01-013"],
+      "covers": [],
+      "type": "authorization",
+      "priority": "medium",
+      "technique": "Phân quyền (vai trò AI, nguồn Auto)",
+      "preconditions": [
+        "Dish TL3 DISH5, well 01, frame 10:00, slice 30 chưa 'Sync AI Data'",
+        "AI đã sinh region 'A' có Source = Auto; không có người dùng thao tác với A"
+      ],
+      "test_data": [
+        "Đọc trạng thái A sau khi AI sinh và sau khi mở lại well"
+      ],
+      "steps": [
+        {
+          "action": "Quan sát region A ngay sau khi AI sinh kết quả và tải lại well.",
+          "expected": "A không ở chế độ edit, không có tay nắm badge; hình và vị trí A giữ nguyên như AI sinh."
+        },
+        {
+          "action": "Quan sát Source của A.",
+          "expected": "Source vẫn là Auto. [CẦN XÁC NHẬN] spec không liệt kê thao tác bị cấm cho vai trò AI; kiểm chỉ việc AI không tự sửa hình."
+        }
+      ],
+      "expected_result": "Vai trò AI chỉ sinh region Auto: A giữ hình, vị trí và Source = Auto, không có tay nắm badge khi không có thao tác người dùng. [CẦN XÁC NHẬN] cơ chế chặn đối với vai trò AI.",
+      "source_refs": [
+        "§AI01VE.5.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-013-18",
+      "title": "Badge của region khác không có tay kéo và không đổi con trỏ",
+      "req_ids": ["REQ-AI01VE-AI01-013"],
+      "covers": ["BR-AI01VE-AI01-013-1"],
+      "type": "negative",
+      "priority": "medium",
+      "technique": "Error guessing (đối tượng không hợp lệ)",
+      "preconditions": [
+        "Region PN 'A' đang ở chế độ edit, frame 10:00, slice 30",
+        "Region PN 'B' không ở chế độ edit, có badge số 2"
+      ],
+      "test_data": [
+        "Rê chuột vào giữa badge số 2 của B, không nhấn"
+      ],
+      "steps": [
+        {
+          "action": "Rê chuột vào giữa badge số 2 của B, không nhấn.",
+          "expected": "Con trỏ không đổi thành bàn tay mở."
+        },
+        {
+          "action": "Quan sát badge số 2 của B.",
+          "expected": "Badge B hiển thị như badge thường: không có vòng dày và không có biểu tượng move."
+        }
+      ],
+      "expected_result": "Badge của region không ở chế độ edit không là tay kéo: không đổi con trỏ, không có vòng dày và biểu tượng move.",
+      "source_refs": [
+        "§AI01VE.5.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-013-19",
+      "title": "Nhấn Delete khi đang kéo badge không xóa region",
+      "req_ids": ["REQ-AI01VE-AI01-013"],
+      "covers": [],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "Trạng thái không hợp lệ (thao tác đồng thời khi đang kéo)",
+      "preconditions": [
+        "Region PN 'A' đang ở chế độ edit, frame 10:00, slice 30"
+      ],
+      "test_data": [
+        "Nhấn giữ badge của A, kéo 30 px sang phải (chưa thả), nhấn phím Delete"
+      ],
+      "steps": [
+        {
+          "action": "Nhấn giữ badge của A, kéo 30 px sang phải, giữ chuột, nhấn phím Delete.",
+          "expected": "A không bị xóa; A vẫn hiển thị trên ảnh và trong bảng."
+        },
+        {
+          "action": "Thả chuột.",
+          "expected": "A nằm ở vị trí mới theo delta (30, 0)."
+        }
+      ],
+      "expected_result": "Phím Delete bị bỏ qua khi đang kéo badge: A không bị xóa và thả chuột thì A dịch chuyển bình thường.",
+      "source_refs": [
+        "§AI01VE.5.4-p1"
+      ]
+    }
+  ],
+  "not_applicable": []
+}

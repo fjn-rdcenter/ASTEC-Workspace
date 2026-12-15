@@ -1,0 +1,619 @@
+{
+  "req_id": "REQ-AI01EVAL-EVAL-002",
+  "test_cases": [
+    {
+      "id": "TC-AI01EVAL-EVAL-002-01",
+      "title": "AI-01: ba phần tử trên một hàng, đúng thứ tự trái → phải",
+      "req_ids": [
+        "REQ-AI01EVAL-EVAL-002"
+      ],
+      "covers": [
+        "BR-AI01EVAL-EVAL-002-1",
+        "AC-AI01EVAL-EVAL-002-1"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Error guessing (kiểm bố cục) / kiểm tra theo spec bảng 3.8",
+      "preconditions": [
+        "Module AI-01 đang mở, panel Evaluation hiển thị dưới Feedback table.",
+        "Annotator có quyền xem well (PC giữ khóa well hoặc PC chỉ xem)."
+      ],
+      "test_data": [
+        "Well 01, dish DISH5 (TL3), module AI-01, đã Sync AI Data (number_of_pns = 2)."
+      ],
+      "steps": [
+        {
+          "action": "Mở panel Evaluation của well 01 ở module AI-01, quan sát hàng phần tử từ trái sang phải.",
+          "expected": "Hàng có đúng 3 phần tử theo thứ tự: (1) card AI value, (2) card annotator value, (3) label `Set PN` + dropdown, nằm trên cùng một hàng ngang."
+        }
+      ],
+      "expected_result": "Trái → phải: card AI value, card annotator value, label + dropdown; cả ba nằm trên một hàng.",
+      "source_refs": [
+        "§AI01EVAL.3.8-p3",
+        "§AI01EVAL.3.8-p4"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-EVAL-002-02",
+      "title": "AI-01: card AI value hiển thị số PN và tên `PN`",
+      "req_ids": [
+        "REQ-AI01EVAL-EVAL-002"
+      ],
+      "covers": [
+        "BR-AI01EVAL-EVAL-002-2",
+        "AC-AI01EVAL-EVAL-002-1"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "EP (lớp AI-01 có giá trị AI)",
+      "preconditions": [
+        "Module AI-01 đang mở, panel Evaluation hiển thị."
+      ],
+      "test_data": [
+        "Well 01, dish DISH5 (TL3), module AI-01, đã Sync AI Data với results.number_of_pns = 2 trong NN-ai01.json."
+      ],
+      "steps": [
+        {
+          "action": "Mở well 01 ở module AI-01 và nhìn card thứ nhất (bên trái) của panel Evaluation.",
+          "expected": "Card hiển thị giá trị `2` ở giữa card; tên `PN` đậm ở phía dưới card."
+        }
+      ],
+      "expected_result": "Card AI value hiển thị `2` (giá trị số PN của well) và tên `PN` đậm ở dưới card.",
+      "source_refs": [
+        "§AI01EVAL.3.8-p4",
+        "§AI01EVAL.3.8-p5",
+        "§AI01EVAL.3.8-p7"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-EVAL-002-03",
+      "title": "AI-01: card annotator mặc định `None`",
+      "req_ids": [
+        "REQ-AI01EVAL-EVAL-002"
+      ],
+      "covers": [
+        "BR-AI01EVAL-EVAL-002-3",
+        "AC-AI01EVAL-EVAL-002-1"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "EP (lớp chưa có giá trị annotator)",
+      "preconditions": [
+        "Module AI-01 đang mở, panel Evaluation hiển thị.",
+        "Well chưa có giá trị annotator đã lưu."
+      ],
+      "test_data": [
+        "Well 02, dish DISH5 (TL3), module AI-01, chưa đặt giá trị Set PN (annotator = None)."
+      ],
+      "steps": [
+        {
+          "action": "Mở well 02 ở module AI-01 và nhìn card thứ hai (ở giữa) của panel Evaluation.",
+          "expected": "Card annotator hiển thị `None`."
+        }
+      ],
+      "expected_result": "Card annotator hiển thị `None` khi chưa đặt giá trị.",
+      "source_refs": [
+        "§AI01EVAL.3.8-p4",
+        "§AI01EVAL.3.8-p5"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-EVAL-002-04",
+      "title": "AI-01: label `Set PN` và dropdown có đúng 6 lựa chọn",
+      "req_ids": [
+        "REQ-AI01EVAL-EVAL-002"
+      ],
+      "covers": [
+        "BR-AI01EVAL-EVAL-002-4",
+        "AC-AI01EVAL-EVAL-002-1"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "EP / kiểm tập lựa chọn theo spec",
+      "preconditions": [
+        "Module AI-01 đang mở, Annotator có quyền sửa well (PC giữ khóa)."
+      ],
+      "test_data": [
+        "Well 02, dish DISH5 (TL3), module AI-01, annotator = None."
+      ],
+      "steps": [
+        {
+          "action": "Nhìn label ở phần tử thứ ba, rồi mở dropdown.",
+          "expected": "Label hiển thị `Set PN`."
+        },
+        {
+          "action": "Đếm và đọc các lựa chọn trong dropdown.",
+          "expected": "Đúng 6 lựa chọn theo thứ tự: `None`, `0`, `1`, `2`, `3`, `4+`."
+        }
+      ],
+      "expected_result": "Label `Set PN`; dropdown có đúng 6 lựa chọn: `None`, `0`, `1`, `2`, `3`, `4+`.",
+      "source_refs": [
+        "§AI01EVAL.3.8-p4"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-EVAL-002-05",
+      "title": "AI-02: card AI value hiển thị True/False và tên `Micro PN`",
+      "req_ids": [
+        "REQ-AI01EVAL-EVAL-002"
+      ],
+      "covers": [
+        "BR-AI01EVAL-EVAL-002-2",
+        "AC-AI01EVAL-EVAL-002-2"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "EP (lớp True và lớp False)",
+      "preconditions": [
+        "Module AI-02 đang mở, panel Evaluation hiển thị."
+      ],
+      "test_data": [
+        "Well 03, dish DISH5 (TL3), module AI-02, đã Sync AI Data với results.has_micro_pn = true.",
+        "Well 04, dish DISH5 (TL3), module AI-02, đã Sync AI Data với results.has_micro_pn = false."
+      ],
+      "steps": [
+        {
+          "action": "Mở well 03 ở module AI-02 và nhìn card thứ nhất.",
+          "expected": "Card hiển thị `True`; tên `Micro PN` đậm ở dưới card."
+        },
+        {
+          "action": "Mở well 04 ở module AI-02 và nhìn card thứ nhất.",
+          "expected": "Card hiển thị `False`; tên `Micro PN` đậm ở dưới card."
+        }
+      ],
+      "expected_result": "Card AI value hiển thị `True` (well có has_micro_pn = true) hoặc `False` (has_micro_pn = false), tên `Micro PN` ở dưới card.",
+      "source_refs": [
+        "§AI01EVAL.3.8-p4",
+        "§AI01EVAL.3.8-p5",
+        "§AI01EVAL.3.8-p7"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-EVAL-002-06",
+      "title": "AI-02: card annotator mặc định `None`",
+      "req_ids": [
+        "REQ-AI01EVAL-EVAL-002"
+      ],
+      "covers": [
+        "BR-AI01EVAL-EVAL-002-3",
+        "AC-AI01EVAL-EVAL-002-2"
+      ],
+      "type": "happy",
+      "priority": "medium",
+      "technique": "EP (lớp chưa có giá trị annotator)",
+      "preconditions": [
+        "Module AI-02 đang mở, panel Evaluation hiển thị.",
+        "Well chưa có giá trị annotator đã lưu."
+      ],
+      "test_data": [
+        "Well 05, dish DISH5 (TL3), module AI-02, annotator = None."
+      ],
+      "steps": [
+        {
+          "action": "Mở well 05 ở module AI-02 và nhìn card thứ hai.",
+          "expected": "Card annotator hiển thị `None`."
+        }
+      ],
+      "expected_result": "Card annotator của AI-02 hiển thị `None` khi chưa đặt giá trị.",
+      "source_refs": [
+        "§AI01EVAL.3.8-p4",
+        "§AI01EVAL.3.8-p5"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-EVAL-002-07",
+      "title": "AI-02: label `Set Micro PN` và dropdown có đúng 3 lựa chọn",
+      "req_ids": [
+        "REQ-AI01EVAL-EVAL-002"
+      ],
+      "covers": [
+        "BR-AI01EVAL-EVAL-002-4",
+        "AC-AI01EVAL-EVAL-002-2"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "EP / kiểm tập lựa chọn theo spec",
+      "preconditions": [
+        "Module AI-02 đang mở, Annotator có quyền sửa well (PC giữ khóa)."
+      ],
+      "test_data": [
+        "Well 05, dish DISH5 (TL3), module AI-02, annotator = None."
+      ],
+      "steps": [
+        {
+          "action": "Nhìn label ở phần tử thứ ba, rồi mở dropdown.",
+          "expected": "Label hiển thị `Set Micro PN`."
+        },
+        {
+          "action": "Đếm và đọc các lựa chọn trong dropdown.",
+          "expected": "Đúng 3 lựa chọn theo thứ tự: `None`, `True`, `False`."
+        }
+      ],
+      "expected_result": "Label `Set Micro PN`; dropdown có đúng 3 lựa chọn: `None`, `True`, `False`.",
+      "source_refs": [
+        "§AI01EVAL.3.8-p4"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-EVAL-002-08",
+      "title": "Caption `AI Predicted` nằm dưới card AI, caption `Annotator` nằm dưới card annotator",
+      "req_ids": [
+        "REQ-AI01EVAL-EVAL-002"
+      ],
+      "covers": [
+        "BR-AI01EVAL-EVAL-002-2",
+        "BR-AI01EVAL-EVAL-002-3",
+        "AC-AI01EVAL-EVAL-002-3"
+      ],
+      "type": "happy",
+      "priority": "low",
+      "technique": "Kiểm hiển thị theo spec",
+      "preconditions": [
+        "Module AI-01 đang mở, panel Evaluation hiển thị."
+      ],
+      "test_data": [
+        "Well 01, dish DISH5 (TL3), module AI-01, đã Sync AI Data (number_of_pns = 2)."
+      ],
+      "steps": [
+        {
+          "action": "Nhìn chữ nằm ngay dưới card thứ nhất (card AI value).",
+          "expected": "Caption `AI Predicted` nằm dưới card AI value."
+        },
+        {
+          "action": "Nhìn chữ nằm ngay dưới card thứ hai (card annotator).",
+          "expected": "Caption `Annotator` nằm dưới card annotator value."
+        }
+      ],
+      "expected_result": "Caption `AI Predicted` nằm dưới card AI value; caption `Annotator` nằm dưới card annotator value.",
+      "source_refs": [
+        "§AI01EVAL.3.8-p4"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-EVAL-002-09",
+      "title": "Hint `Only if AI is wrong` hiển thị dưới dropdown",
+      "req_ids": [
+        "REQ-AI01EVAL-EVAL-002"
+      ],
+      "covers": [
+        "BR-AI01EVAL-EVAL-002-5",
+        "AC-AI01EVAL-EVAL-002-3"
+      ],
+      "type": "happy",
+      "priority": "low",
+      "technique": "Kiểm hiển thị theo spec",
+      "preconditions": [
+        "Module AI-01 đang mở, panel Evaluation hiển thị."
+      ],
+      "test_data": [
+        "Well 02, dish DISH5 (TL3), module AI-01, annotator = None."
+      ],
+      "steps": [
+        {
+          "action": "Nhìn vùng dưới dropdown `Set PN` của phần tử thứ ba.",
+          "expected": "Hint `Only if AI is wrong` hiển thị ngay dưới dropdown, nằm trong phần tử thứ ba."
+        }
+      ],
+      "expected_result": "Hint `Only if AI is wrong` hiển thị dưới dropdown.",
+      "source_refs": [
+        "§AI01EVAL.3.8-p4"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-EVAL-002-10",
+      "title": "Click vào card AI hoặc card annotator không làm thay đổi gì",
+      "req_ids": [
+        "REQ-AI01EVAL-EVAL-002"
+      ],
+      "covers": [
+        "BR-AI01EVAL-EVAL-002-6",
+        "AC-AI01EVAL-EVAL-002-4"
+      ],
+      "type": "happy",
+      "priority": "medium",
+      "technique": "Kiểm hành vi theo spec",
+      "preconditions": [
+        "Module AI-01 đang mở, well 01 có AI = 2, annotator = None."
+      ],
+      "test_data": [
+        "Well 01, dish DISH5 (TL3), module AI-01, number_of_pns = 2, annotator = None."
+      ],
+      "steps": [
+        {
+          "action": "Click một lần vào card AI value (card thứ nhất).",
+          "expected": "Không có thay đổi: card AI vẫn `2`, không mở menu, không có thông báo."
+        },
+        {
+          "action": "Click một lần vào card annotator (card thứ hai).",
+          "expected": "Không có thay đổi: card annotator vẫn `None`, dropdown không đổi, không mở menu."
+        }
+      ],
+      "expected_result": "Click card AI và card annotator không làm gì: giá trị hai card và dropdown không đổi.",
+      "source_refs": [
+        "§AI01EVAL.3.8-p5",
+        "§AI01EVAL.3.8-p6"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-EVAL-002-11",
+      "title": "AI-02: dropdown `Set Micro PN` không chứa lựa chọn của PN",
+      "req_ids": [
+        "REQ-AI01EVAL-EVAL-002"
+      ],
+      "covers": [
+        "BR-AI01EVAL-EVAL-002-4",
+        "AC-AI01EVAL-EVAL-002-2"
+      ],
+      "type": "negative",
+      "priority": "medium",
+      "technique": "Error guessing (lẫn cấu hình giữa AI-01 và AI-02)",
+      "preconditions": [
+        "Module AI-02 đang mở, Annotator có quyền sửa well (PC giữ khóa)."
+      ],
+      "test_data": [
+        "Well 05, dish DISH5 (TL3), module AI-02, annotator = None."
+      ],
+      "steps": [
+        {
+          "action": "Mở dropdown `Set Micro PN` của well 05 và đọc toàn bộ lựa chọn.",
+          "expected": "Chỉ có `None`, `True`, `False`; không có `0`, `1`, `2`, `3`, `4+`."
+        }
+      ],
+      "expected_result": "Dropdown AI-02 không chứa lựa chọn số PN (`0`, `1`, `2`, `3`, `4+`); chỉ có `None`, `True`, `False`.",
+      "source_refs": [
+        "§AI01EVAL.3.8-p4"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-EVAL-002-12",
+      "title": "Card AI value là read-only: double-click và kéo không sửa được giá trị",
+      "req_ids": [
+        "REQ-AI01EVAL-EVAL-002"
+      ],
+      "covers": [
+        "BR-AI01EVAL-EVAL-002-2"
+      ],
+      "type": "negative",
+      "priority": "high",
+      "technique": "Error guessing (thao tác sửa trên trường chỉ đọc)",
+      "preconditions": [
+        "Module AI-01 đang mở, well 01 có AI = 2, Annotator có quyền sửa well (PC giữ khóa)."
+      ],
+      "test_data": [
+        "Well 01, dish DISH5 (TL3), module AI-01, number_of_pns = 2."
+      ],
+      "steps": [
+        {
+          "action": "Double-click vào card AI value (card thứ nhất).",
+          "expected": "Không mở ô nhập hoặc danh sách để sửa; giá trị card vẫn `2`."
+        },
+        {
+          "action": "Kéo chuột hoặc gõ số `5` khi card AI đang được chọn.",
+          "expected": "Giá trị card AI vẫn `2`; không xuất hiện giá trị `5`; dropdown và card annotator không đổi."
+        }
+      ],
+      "expected_result": "Card AI value là read-only: không mở được ô sửa, giá trị AI vẫn `2` sau thao tác.",
+      "source_refs": [
+        "§AI01EVAL.3.8-p5",
+        "§AI01EVAL.3.8-p6"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-EVAL-002-13",
+      "title": "Biên lựa chọn PN: `0` (nhỏ nhất) và `4+` (lớn nhất) được chấp nhận, không có `5`",
+      "req_ids": [
+        "REQ-AI01EVAL-EVAL-002"
+      ],
+      "covers": [
+        "BR-AI01EVAL-EVAL-002-4",
+        "AC-AI01EVAL-EVAL-002-1"
+      ],
+      "type": "boundary",
+      "priority": "high",
+      "technique": "BVA (min, max, max+1 của tập lựa chọn PN)",
+      "preconditions": [
+        "Module AI-01 đang mở, Annotator có quyền sửa well (PC giữ khóa), annotator = None."
+      ],
+      "test_data": [
+        "Well 02, dish DISH5 (TL3), module AI-01, annotator = None."
+      ],
+      "steps": [
+        {
+          "action": "Mở dropdown `Set PN`, chọn `0` (giá trị nhỏ nhất của PN).",
+          "expected": "Lựa chọn `0` được chấp nhận; card annotator hiển thị `0`."
+        },
+        {
+          "action": "Mở dropdown `Set PN`, chọn `4+` (giá trị lớn nhất của PN).",
+          "expected": "Lựa chọn `4+` được chấp nhận; card annotator hiển thị `4+`."
+        },
+        {
+          "action": "Mở dropdown `Set PN` và kiểm tra có lựa chọn `5` hay không.",
+          "expected": "Không có lựa chọn `5` (và không có lựa chọn lớn hơn `4+`)."
+        }
+      ],
+      "expected_result": "`0` và `4+` chọn được; dropdown không có `5`; giá trị lớn nhất là `4+`.",
+      "source_refs": [
+        "§AI01EVAL.3.8-p4",
+        "§AI01EVAL.3.8-p6"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-EVAL-002-14",
+      "title": "Annotator có quyền sửa well: chọn giá trị trong dropdown thì card annotator hiển thị giá trị đó",
+      "req_ids": [
+        "REQ-AI01EVAL-EVAL-002",
+        "REQ-AI01EVAL-EVAL-004"
+      ],
+      "covers": [
+        "BR-AI01EVAL-EVAL-002-4"
+      ],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Phân quyền (vai trò được phép)",
+      "preconditions": [
+        "Module AI-01 đang mở.",
+        "Vai trò: Annotator – PC giữ khóa well (editor)."
+      ],
+      "test_data": [
+        "Well 02, dish DISH5 (TL3), module AI-01, PC giữ khóa well, annotator = None."
+      ],
+      "steps": [
+        {
+          "action": "Kiểm dropdown `Set PN` có sử dụng được không.",
+          "expected": "Dropdown bật (không bị làm mờ), mở được."
+        },
+        {
+          "action": "Chọn `2` trong dropdown `Set PN`.",
+          "expected": "Card annotator hiển thị `2`; dropdown hiển thị `2`."
+        }
+      ],
+      "expected_result": "Vai trò PC giữ khóa được đặt giá trị: dropdown dùng được, card annotator hiển thị `2` sau khi chọn.",
+      "source_refs": [
+        "§AI01EVAL.3.8-p6",
+        "§AI01EVAL.14.11-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-EVAL-002-15",
+      "title": "PC chỉ xem (view only): chọn giá trị trong dropdown bị chặn, hiện thông báo view only",
+      "req_ids": [
+        "REQ-AI01EVAL-EVAL-002",
+        "REQ-AI01EVAL-EVAL-004"
+      ],
+      "covers": [
+        "BR-AI01EVAL-EVAL-002-4"
+      ],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Phân quyền (vai trò bị cấm) / kiểm đồng thời khóa well",
+      "preconditions": [
+        "Module AI-01 đang mở.",
+        "Vai trò: Annotator – PC chỉ xem (view only).",
+        "Well 02 đang bị PC-LAB2 (user astec) giữ khóa chỉnh sửa, lần refresh cuối 10:15."
+      ],
+      "test_data": [
+        "Well 02, dish DISH5 (TL3), module AI-01, PC-LAB2 giữ khóa, annotator = None."
+      ],
+      "steps": [
+        {
+          "action": "Chọn `3` trong dropdown `Set PN` của PC chỉ xem.",
+          "expected": "Thao tác bị chặn; hiện thông báo theo spec dạng `Well 02 is being edited on PC-LAB2 (user astec) since 10:15 – view only`."
+        },
+        {
+          "action": "Quan sát card annotator sau khi thao tác bị chặn.",
+          "expected": "Card annotator vẫn `None`; dropdown vẫn `Select value...`."
+        }
+      ],
+      "expected_result": "Đặt giá trị bị chặn bằng toast `Well 02 is being edited on PC-LAB2 (user astec) since 10:15 – view only`; card annotator vẫn `None`.",
+      "source_refs": [
+        "§AI01EVAL.14.11-p2",
+        "§AI01EVAL.14.11-p3",
+        "§AI01EVAL.3.8-p6"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-EVAL-002-16",
+      "title": "PC chỉ xem (view only): panel vẫn hiển thị giá trị AI và annotator, các điều khiển Evaluation bị làm mờ",
+      "req_ids": [
+        "REQ-AI01EVAL-EVAL-002"
+      ],
+      "covers": [
+        "BR-AI01EVAL-EVAL-002-2",
+        "BR-AI01EVAL-EVAL-002-3"
+      ],
+      "type": "authorization",
+      "priority": "medium",
+      "technique": "Phân quyền (vai trò bị cấm, kiểm hiển thị)",
+      "preconditions": [
+        "Module AI-01 đang mở.",
+        "Vai trò: Annotator – PC chỉ xem (view only).",
+        "Well 01 có AI = 2 và annotator đã đặt = 3 (trước đó đặt bởi PC giữ khóa)."
+      ],
+      "test_data": [
+        "Well 01, dish DISH5 (TL3), module AI-01, number_of_pns = 2, annotator = 3."
+      ],
+      "steps": [
+        {
+          "action": "Mở well 01 ở PC chỉ xem và nhìn panel Evaluation.",
+          "expected": "Card AI hiển thị `2` với tên `PN`; card annotator hiển thị `3`."
+        },
+        {
+          "action": "Nhìn dropdown `Set PN`.",
+          "expected": "Dropdown bị làm mờ (dimmed) và hiển thị `3`; không dùng được để đổi giá trị."
+        }
+      ],
+      "expected_result": "PC chỉ xem vẫn thấy card AI `2` và card annotator `3`; dropdown bị làm mờ.",
+      "source_refs": [
+        "§AI01EVAL.3.8-p5",
+        "§AI01EVAL.14.11-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-EVAL-002-17",
+      "title": "Well chưa có dữ liệu AI: card AI hiển thị `None`",
+      "req_ids": [
+        "REQ-AI01EVAL-EVAL-002"
+      ],
+      "covers": [
+        "BR-AI01EVAL-EVAL-002-2"
+      ],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "Error guessing (thiếu dữ liệu AI, trạng thái không hợp lệ)",
+      "preconditions": [
+        "Module AI-01 đang mở.",
+        "Well X chưa có file NN-ai01.json, chưa Sync AI Data."
+      ],
+      "test_data": [
+        "Well X (ví dụ well 06), dish DISH5 (TL3), module AI-01, không có kết quả AI."
+      ],
+      "steps": [
+        {
+          "action": "Mở well X ở module AI-01 và nhìn card AI value.",
+          "expected": "Card AI hiển thị `None` (xám); tên `PN` và caption `AI Predicted` vẫn hiển thị."
+        }
+      ],
+      "expected_result": "Card AI value hiển thị `None` khi well chưa có dữ liệu AI; tên `PN` vẫn hiển thị.",
+      "source_refs": [
+        "§AI01EVAL.3.8-p7",
+        "§AI01EVAL.3.8-p5"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-EVAL-002-18",
+      "title": "Click lặp lại nhiều lần trên card không tạo thay đổi",
+      "req_ids": [
+        "REQ-AI01EVAL-EVAL-002"
+      ],
+      "covers": [
+        "BR-AI01EVAL-EVAL-002-6",
+        "AC-AI01EVAL-EVAL-002-4"
+      ],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "Error guessing (thao tác lặp)",
+      "preconditions": [
+        "Module AI-02 đang mở, well 03 có AI = True, annotator = None."
+      ],
+      "test_data": [
+        "Well 03, dish DISH5 (TL3), module AI-02, has_micro_pn = true, annotator = None."
+      ],
+      "steps": [
+        {
+          "action": "Click liên tiếp 5 lần vào card AI value (`True`).",
+          "expected": "Card AI vẫn `True`; không mở menu, không thay đổi."
+        },
+        {
+          "action": "Click liên tiếp 5 lần vào card annotator.",
+          "expected": "Card annotator vẫn `None`; dropdown vẫn `Select value...`; không tạo bước hoàn tác mới."
+        }
+      ],
+      "expected_result": "Click lặp lại trên card AI và card annotator không làm gì; giá trị không đổi.",
+      "source_refs": [
+        "§AI01EVAL.3.8-p5",
+        "§AI01EVAL.3.8-p6"
+      ]
+    }
+  ],
+  "not_applicable": []
+}
