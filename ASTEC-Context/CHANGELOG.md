@@ -9,6 +9,7 @@ Each version lists its changes with a scope label, `[shared]` or `[<scope>]`. A 
 - [shared] Add Viewer, Engine and Transfer database file names to the cross-system investigation how-to
 - [shared] Update the TL4 AIIC design documents line in system-overview to rev 0.04
 - [shared] Fix a broken link in domain/embryology/index.md
+- [shared] Add editions and dates of TL4 vendor documents, slice imaging and Embryo Pod to the external documents register
 - [tl4] Restore the power-off order and other dropped facts of the TRANSPORT notes
 - [tl4] Update the BD / DD revision history to rev 0.04 (2026-11-26, internal only) in aiic-basic-design, system-overview and C-92, C-93
 - [tl4] Restore the library steps and Copilot environment names in env-setup; rewrite C-55 with all three Qt versions
@@ -16,6 +17,7 @@ Each version lists its changes with a scope label, `[shared]` or `[<scope>]`. A 
 - [tl4] Add back-references to design-vs-software conflicts in 17 external document pages
 - [image-intelligence] Add the database file names (Viewer database.sqlite3, Engine database400.sqlite3, Transfer database_transfer.sqlite3) to internal-channels and engine-settings
 - [image-intelligence] Add the old Viewer build-PC setup guide (VW-INSTALL) as viewer-install-guide-old
+- [image-intelligence] Add component facts from the old index to system-overview (CNTK 2.3, EMR API FastAPI, Transfer mails, WiX v4 installer)
 
 ## 2026.12.10-01 (2026-12-10)
 
