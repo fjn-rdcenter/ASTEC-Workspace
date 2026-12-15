@@ -1,7 +1,7 @@
 ---
 type: explanation
 owner: quan-nm2
-updated: 2026-12-10
+updated: 2026-12-15
 sources: [doc:MANUAL-CHRONOS, doc:DS610, doc:DS653, doc:DE630-boards, doc:SYSREQ-250415, doc:PCU-ADJ, doc:astec-tl4#4-11, user:quan-nm2@2026-11-03, user:quan-nm2@2026-11-04, user:quan-nm2@2026-11-16]
 ---
 # System overview
@@ -101,7 +101,7 @@ As recorded in the old KB on 2026-12-08:
 | Product | Version |
 |---|---|
 | TL4 software | The delivery of 2026-11-14 for ASTEC review was the base of the Phase 3 test at ASD.LC. A newer source was received on 2026-12-01. The application version string is still 0.1.0 |
-| TL4 AIIC design documents | Basic design rev 0.02, detail design rev 0.03, on a source of early November 2026. They are not moved to newer sources for now (PL-BrSE, 2026-11-04) |
+| TL4 AIIC design documents | Basic design + 4 detail designs rev 0.04, rebuilt 2026-11-26 (`*_20261126.xlsx`). Internal only, not sent to ASTEC ([aiic-basic-design.md](../../tl4/knowledge/aiic-basic-design.md)) |
 | Image Intelligence Engine | 1.0.80 (2026-11-12). Previous: 1.0.79 |
 | Image Intelligence Viewer | 1.0.80 (2026-11-12) |
 

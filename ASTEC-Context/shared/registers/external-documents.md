@@ -1,6 +1,6 @@
 ---
 owner: quan-nm2
-updated: 2026-12-10
+updated: 2026-12-15
 ---
 # External documents
 
@@ -28,6 +28,7 @@ Catalogue of the source documents behind this context. The files stay in the pro
 | AI R&D work process slides `20251118_Quytrinhlamviec.pptx` | 2025-11-18 | AIIC | AI R&D process and milestones |
 | Milestone report `VN-Astec-Milestone-2026-07.pdf` | 2026-07 | AIIC | AI R&D process and milestones |
 | Preparation notes for the meeting of 2026-07-17 (docx) | before 2026-07-17 | AIIC | Meeting preparation |
+| `Cấu hình máy lập trình.pdf` (development PC configuration of 5 products, Japanese labels) | not stated (received 2026-11-18) | not stated | [dev-pc-config.md](../knowledge/external-docs/dev-pc-config.md) |
 | Slide plan `VN_ASTEC-AI-RD_SlidePlan_20260313.xlsx` (headers only) | 2026-03-13 | AIIC | AI R&D process |
 | `Present&Target-ASTEC-Overview_20250212.xlsx` (summary and model sheets) | 2025-03 to 2026-03 | AIIC | Targets versus present results |
 | Development PC configuration (PDF, versions only) | not stated | not stated | Development environment |
@@ -60,20 +61,20 @@ Catalogue of the source documents behind this context. The files stay in the pro
 | ソフトウェアドキュメント トレース (2 PDF) | not stated | customer-old-design | Traceability |
 | CHRONOS取説 | 2026-07-29 | customer-old-design | Operator manual |
 | CHRONOS輸送関連 (2 xlsx) | 2026-08-18 | customer-old-design | Transport and gas cylinders |
-| Slice spacing documents ("Docs - TL4 - Khoảng cách slice") | 2026-05 | not stated | Slice imaging |
-| Embryo Pod / Grid dish dimensions (manual, Confidential) | 2025-07 / 2025-11 | not stated | Dish dimensions |
+| Slice spacing documents ("Docs - TL4 - Khoảng cách slice", 2 xlsx) | 2026-05-19 / 2026-05-28 (file dates) | not stated | Slice imaging |
+| Embryo Pod / Grid dish dimensions (manual, Confidential) | manual 2025.11, drawing rev 2025-07-01 | not stated | Dish dimensions |
 | アステック様代替 Z1 Tower G9 4060 構成 | not stated | not stated | Replacement PC configurations |
 | VN_TL-4_TimeLapse の環境構築手順 | 2026-02-25 | not stated | Old environment setup. ⚠️ Installs GitHub Copilot, which is not used |
 | VN-TL4_ThietKeMotorXYZ_20260505 | 2026-05-05 | AIIC | Old Excel design of the XYZ motor |
 | VN-TL4_XuLyHinhAnh_20260505 | 2026-05-05 | AIIC | Old Excel design of image processing |
 | TL4 coding standard ACS-CPP v1.0 | 2026-10-30 | FJS | Coding rules (MISRA cited by number) |
-| HM-60262E (Oriental Motor AZ driver manual) | 2026-11-02 (copy) | vendor | Main manual for the stage |
-| HM-60423J, HM-60423J-3, HM-60252J, V-209 | 2026-02 to 2026-05 | vendor | Motor drivers |
-| AZ series: origin preset method, VCS08 USB–RS-485 module | 2026-05-12 | vendor | Motor setup |
-| MEXE02 manuals HM-60130J, HM-60378J | 2026-05-12 | vendor | Motor support software |
+| HM-60262E (Oriental Motor AZ driver manual, English, 484 p.) | edition 2014 (copy of 2026-11-02) | vendor | Main manual for the stage |
+| HM-60423J (edition HM-60423-6), HM-60423J-3 (edition HM-60423-3, 64 p.), HM-60252J (edition HM-60252-13, Japanese 機能編, 508 p.), V-209 (edition V-209-4, catalogue) | editions: HM-60423-6 2025-03, HM-60423-3 2022-04, HM-60252-13 2022-06, V-209-4 2022-09 (files received 2026-02 to 2026-05) | vendor | Motor drivers |
+| AZ series: origin preset method, VCS08 USB–RS-485 module (leaflet) | VCS08 leaflet 2023-02 (files received 2026-05-12) | vendor | Motor setup |
+| MEXE02 manuals HM-60130J (edition HM-60130-7, Ver.3), HM-60378J (Ver.4) | received 2026-05-12 | vendor | Motor support software |
 | STC-BxS500xx spec manuals (21S012 EN, 20S103 JP), outline drawing | 2022 / 2023 | vendor | Sentech GigE camera |
 | COGNEX VisionPro driver installation ver1.0 | 2026-11-16 (received) | vendor | Camera driver |
-| 21S001-03 USB Camera Start-up Guide | 2026-11-16 (received) | vendor | Camera. Unlock password masked |
+| 21S001-03 USB Camera Start-up Guide | edition 2022-09-20 (received 2026-11-16) | vendor | Camera. Unlock password masked |
 | aaeonEAPI v1.10 | not stated | vendor | Board PC API |
 | GT-1Pass 解説 | 2023-10-31 | vendor | Third-party tool guide |
 
@@ -86,7 +87,7 @@ Excluded on purpose: the SD830 documents (MD14-DS61002M-1, MD14-DS65301M-0) desc
 | AstecImageIntelligence の改修仕様 | 2026-01-14 | customer-old-design | Revision proposal. 5 embedded images not opened |
 | Application development report `VI-ASTEC-ApplicationDevelopementReport.pptx` | 2026-03-12 | AIIC | Application development |
 | `20251027_Report.pptx` (61-slide edition, slides 44–61) | 2025-10-27 | AIIC | Application development |
-| Viewer installation guide (`Install_guide.txt`) | not stated | not stated | Server address masked |
+| Viewer installation guide (`Install_guide.txt`) | not stated (received 2026-11-18) | not stated | Old Viewer build-PC setup: [viewer-install-guide-old.md](../../image-intelligence/knowledge/external-docs/viewer-install-guide-old.md). Server address masked |
 | Viewer handover document (`Handover Document.docx`) | not stated | not stated | Sample values in screenshots not copied |
 | ASTEC License Server: basic design, database design, user guide, user-management manual | 2024-04 to 2025-12 | not stated | Old licence server. E-mails, names, URL not copied |
 | Feedback demo set (3 mp4, 3 png, 1 xlsx) | 2025-06 / 2025-07 | not stated | Feedback polygons. Fake demo data. Videos not viewed |

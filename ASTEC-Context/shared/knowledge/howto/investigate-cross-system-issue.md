@@ -1,7 +1,7 @@
 ---
 type: how-to
 owner: quan-nm2
-updated: 2026-12-10
+updated: 2026-12-15
 sources: [doc:astec-kb-bug-investigation-tl4-image-intelligence, doc:astec-kb-data-flow-tl4-image-intelligence]
 ---
 # Investigate an issue across TL4 and Image Intelligence
@@ -26,9 +26,9 @@ Use this when a dish, an image or an AI result goes missing or looks wrong somew
 | Part | Logs | Settings |
 |---|---|---|
 | TL4 | `D:/Astec/TL-4/Log/` (event log, communication log, debug and UI logs), with a NAS copy in `<NAS>/UnitInfo/<serial>/Log/`. Debug log by day in `D:/Astec/TL-4/LogDebugApp/<yyyyMMdd>/`, with timing lines when timing logging is on | `TL-4.ini`, `ImageProcessing.ini`, one `DishInfo.ini` per dish |
-| Engine | `%APPDATA%/Astec/image analyzer engine/logs/<yyyy-MM>/<dd>.log` | `AnalysisParam_ver700.ini` in the same folder. Its own database there too |
-| Viewer | `<AppData>/Astec/image analyzer/log/Astec_image_intelligence_yyyyMMdd.log` (`C` info, `E` error, Shift-JIS) | `image analyzer_<name>.ini` files (device, cloud, mail, global …). Its own database |
-| Transfer | `%APPDATA%/Astec/image transfer/LOG/log_yyyyMMdd.log` | `TransferParam.ini` and the Viewer's cloud settings file, section `[S3]` |
+| Engine | `%APPDATA%/Astec/image analyzer engine/logs/<yyyy-MM>/<dd>.log` | `AnalysisParam_ver700.ini` in the same folder. Its own database `database400.sqlite3` there too |
+| Viewer | `<AppData>/Astec/image analyzer/log/Astec_image_intelligence_yyyyMMdd.log` (`C` info, `E` error, Shift-JIS) | `image analyzer_<name>.ini` files (device, cloud, mail, global …). Its own database `database.sqlite3` in the same `image analyzer` folder. It never opens the Engine database |
+| Transfer | `%APPDATA%/Astec/image transfer/LOG/log_yyyyMMdd.log` | `TransferParam.ini` and the Viewer's cloud settings file, section `[S3]`. Its own database `database_transfer.sqlite3` |
 | EMR API | `access.log`, `error.log`, `startup_error.log` | `.env` (credentials: never copy) |
 
 No component deletes its daily logs: old files stay.

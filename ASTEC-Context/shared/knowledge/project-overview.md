@@ -1,7 +1,7 @@
 ---
 type: explanation
 owner: quan-nm2
-updated: 2026-12-10
+updated: 2026-12-15
 sources: [doc:astec-kb-readme#ownership, doc:astec-tl4#1-3, doc:astec-tl4#10, doc:openproject-snapshot-20261208, user:quan-nm2@2026-11-02, user:quan-nm2@2026-11-03, user:quan-nm2@2026-11-16, user:quan-nm2@2026-11-26]
 ---
 # ASTEC project overview
@@ -97,4 +97,4 @@ AIIC design documents describe Khối 3 parts only as call context. AutoFocus me
 - Record both sources. Never overwrite one in silence. Ask the owner of that part (table above).
 - When one must be chosen, the order is in [knowledge/README.md](README.md).
 - ASTEC approves code changes in high-risk areas ([ai-policy.md](../rules/ai-policy.md)).
-- Changes to this context go through a PR. The context leader of the folder reviews it (`CODEOWNERS`).
+- Changes to this context go through a PR. The context leader of the folder reviews it (`CODEOWNERS`). Members only read the context and send change requests to the context leader ([context-changes.md](../rules/context-changes.md)).
