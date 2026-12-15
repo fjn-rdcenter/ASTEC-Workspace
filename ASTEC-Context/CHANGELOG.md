@@ -13,7 +13,7 @@ Each version lists its changes with a scope label, `[shared]` or `[<scope>]`. A 
 - [tl4] Update the BD / DD revision history to rev 0.04 (2026-11-26, internal only) in aiic-basic-design, system-overview and C-92, C-93
 - [tl4] Restore the library steps and Copilot environment names in env-setup; rewrite C-55 with all three Qt versions
 - [tl4] Add the internal conflicts of DSD0011 (pressure changeover delay 5 min vs 1 min) with a pointer to C-71; rewrite C-69 and C-70 at behaviour level
-- [tl4] Add back-references to design-vs-software conflicts in 19 external document pages
+- [tl4] Add back-references to design-vs-software conflicts in 17 external document pages
 - [image-intelligence] Add the database file names (Viewer database.sqlite3, Engine database400.sqlite3, Transfer database_transfer.sqlite3) to internal-channels and engine-settings
 - [image-intelligence] Add the old Viewer build-PC setup guide (VW-INSTALL) as viewer-install-guide-old
 
