@@ -1,0 +1,547 @@
+{
+  "req_id": "REQ-AI01EVAL-WELLLOCK-005",
+  "test_cases": [
+    {
+      "id": "TC-AI01EVAL-WELLLOCK-005-01",
+      "title": "View only: điều hướng well, frame, slice, module và timeline vẫn hoạt động",
+      "req_ids": [
+        "REQ-AI01EVAL-WELLLOCK-005"
+      ],
+      "covers": [
+        "BR-AI01EVAL-WELLLOCK-005-4",
+        "AC-AI01EVAL-WELLLOCK-005-3"
+      ],
+      "type": "happy",
+      "priority": "medium",
+      "technique": "Luồng chính (đối chiếu BR-4, AC-3)",
+      "preconditions": [
+        "Well 03 đang bị PC-LAB2 (user astec) giữ khóa từ 10:15; PC hiện tại ở view only, banner held hiển thị.",
+        "Well 01 có dữ liệu AI-01; well 03 có frame 10:00 và 12:00, có timeline mark ở 12:00."
+      ],
+      "test_data": [
+        "Well 03 → well 01",
+        "Frame 10:00 → 12:00",
+        "Slice 30 → 31",
+        "Module AI-01 → AI-02 → AI-01"
+      ],
+      "steps": [
+        {
+          "action": "Chọn well 01 trong lưới well (cột Well grid bên trái).",
+          "expected": "Chuyển sang well 01 và hiển thị dữ liệu của well 01; không có toast từ chối."
+        },
+        {
+          "action": "Quay lại well 03, kéo slider frame sang 12:00, rồi bấm mark 12:00 trên timeline.",
+          "expected": "Frame hiển thị 12:00; không có toast từ chối."
+        },
+        {
+          "action": "Đổi slice bằng slider dọc (↑) sang slice 31.",
+          "expected": "Slice hiển thị 31/…; không có toast từ chối."
+        },
+        {
+          "action": "Chọn module AI-02, rồi chọn lại AI-01.",
+          "expected": "Module đổi sang AI-02 rồi về AI-01 đúng; không có toast từ chối."
+        }
+      ],
+      "expected_result": "Mọi thao tác điều hướng (well, frame, slice, module, timeline) đều thực hiện được, hiển thị đúng đích, không có toast từ chối.",
+      "source_refs": [
+        "§AI01EVAL.14.11-p2",
+        "§AI01EVAL.14.11-p3"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-WELLLOCK-005-02",
+      "title": "View only: chọn dòng bảng, zoom/pan và copy vẫn hoạt động",
+      "req_ids": [
+        "REQ-AI01EVAL-WELLLOCK-005"
+      ],
+      "covers": [
+        "BR-AI01EVAL-WELLLOCK-005-4",
+        "AC-AI01EVAL-WELLLOCK-005-3"
+      ],
+      "type": "happy",
+      "priority": "medium",
+      "technique": "Luồng chính (đối chiếu BR-4, AC-3)",
+      "preconditions": [
+        "Well 03 đang bị PC-LAB2 (user astec) giữ khóa từ 10:15; PC hiện tại ở view only, banner held hiển thị.",
+        "Frame 10:00 có 2 region A và B không chồng nhau (Source = Auto)."
+      ],
+      "test_data": [
+        "Hàng A trong Feedback table",
+        "Lăn bánh xe chuột 3 nấc, kéo ảnh 50 px",
+        "Region A, Ctrl+C"
+      ],
+      "steps": [
+        {
+          "action": "Click hàng A trong Feedback table.",
+          "expected": "Region A được chọn trên ảnh (viền trắng), hàng A tô sáng; không có toast từ chối."
+        },
+        {
+          "action": "Lăn bánh xe chuột để zoom vào, rồi kéo ảnh để pan.",
+          "expected": "Ảnh zoom và pan đúng; không có toast từ chối."
+        },
+        {
+          "action": "Với region A đang chọn, nhấn Ctrl+C.",
+          "expected": "Copy thực hiện được (không có toast từ chối); region A và bảng không đổi."
+        }
+      ],
+      "expected_result": "Chọn dòng bảng, zoom/pan và copy hoạt động bình thường khi view only, không có toast từ chối và dữ liệu không đổi.",
+      "source_refs": [
+        "§AI01EVAL.14.11-p2",
+        "§AI01EVAL.14.11-p3"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-WELLLOCK-005-03",
+      "title": "View only: vẽ, sửa, thêm/xóa đỉnh và đổi label bị từ chối kèm toast PC giữ khóa",
+      "req_ids": [
+        "REQ-AI01EVAL-WELLLOCK-005"
+      ],
+      "covers": [
+        "BR-AI01EVAL-WELLLOCK-005-1",
+        "BR-AI01EVAL-WELLLOCK-005-2",
+        "AC-AI01EVAL-WELLLOCK-005-1"
+      ],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Phân quyền (vai trò PC chỉ xem × hành động đổi dữ liệu)",
+      "preconditions": [
+        "Well 03 đang bị PC-LAB2 (user astec) giữ khóa từ 10:15; PC hiện tại ở view only, banner held hiển thị.",
+        "Frame 10:00, slice 30 có region A (PN, Source = Manual) với 4 đỉnh."
+      ],
+      "test_data": [
+        "Toast held: Well 03 is being edited on PC-LAB2 (user astec) since 10:15 – view only",
+        "Region A (PN, 4 đỉnh)"
+      ],
+      "steps": [
+        {
+          "action": "Thử vẽ region mới: kéo vòng tròn trên ảnh (vùng trống).",
+          "expected": "Không tạo region; toast 'Well 03 is being edited on PC-LAB2 (user astec) since 10:15 – view only'; bảng không đổi."
+        },
+        {
+          "action": "Kéo 1 đỉnh của region A ra 20 px rồi thả.",
+          "expected": "Region A không đổi hình; toast như bước 1."
+        },
+        {
+          "action": "Click lên cạnh của region A để thêm đỉnh, rồi thử xóa 1 đỉnh của A.",
+          "expected": "Số đỉnh của A vẫn là 4; toast như bước 1."
+        },
+        {
+          "action": "Đổi label của region A (PN) sang nhãn khác qua menu/hàng bảng.",
+          "expected": "Label của A vẫn PN; toast như bước 1."
+        }
+      ],
+      "expected_result": "Mọi thao tác vẽ, sửa, thêm/xóa đỉnh và đổi label đều bị từ chối, dữ liệu (hình, số đỉnh, label) không đổi, toast hiển thị đúng 'Well 03 is being edited on PC-LAB2 (user astec) since 10:15 – view only'.",
+      "source_refs": [
+        "§AI01EVAL.14.11-p2",
+        "§AI01EVAL.14.11-p3"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-WELLLOCK-005-04",
+      "title": "View only: thùng rác, Hide/Show và grade bị từ chối kèm toast PC giữ khóa",
+      "req_ids": [
+        "REQ-AI01EVAL-WELLLOCK-005"
+      ],
+      "covers": [
+        "BR-AI01EVAL-WELLLOCK-005-1",
+        "BR-AI01EVAL-WELLLOCK-005-2",
+        "AC-AI01EVAL-WELLLOCK-005-1"
+      ],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Phân quyền (vai trò PC chỉ xem × hành động đổi dữ liệu)",
+      "preconditions": [
+        "Well 03 đang bị PC-LAB2 (user astec) giữ khóa từ 10:15; PC hiện tại ở view only, banner held hiển thị.",
+        "Frame 10:00 có region A và B (AI-01). Module AI-09 có group ICM với 1 region, grade chưa đặt."
+      ],
+      "test_data": [
+        "Toast held: Well 03 is being edited on PC-LAB2 (user astec) since 10:15 – view only",
+        "Hàng A (AI-01), group ICM (AI-09)"
+      ],
+      "steps": [
+        {
+          "action": "Bấm thùng rác ở hàng A.",
+          "expected": "A còn trên ảnh và trong bảng; toast held; không có toast 'Region removed'."
+        },
+        {
+          "action": "Bấm icon mắt (Hide) của hàng B.",
+          "expected": "B vẫn hiển thị trên ảnh; trạng thái icon mắt không đổi; toast held."
+        },
+        {
+          "action": "Chuyển sang module AI-09, bấm grade cho group ICM (chọn 1 grade).",
+          "expected": "Grade của group ICM vẫn chưa đặt; toast held."
+        }
+      ],
+      "expected_result": "Xóa bằng thùng rác, ẩn/hiện bằng icon mắt và đặt grade đều bị từ chối, dữ liệu không đổi, toast đúng văn bản 'Well 03 is being edited on PC-LAB2 (user astec) since 10:15 – view only'.",
+      "source_refs": [
+        "§AI01EVAL.14.11-p2",
+        "§AI01EVAL.14.11-p3"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-WELLLOCK-005-05",
+      "title": "View only: sửa interval/stage, Evaluation, AI-08/AI-10 Save bị từ chối kèm toast PC giữ khóa",
+      "req_ids": [
+        "REQ-AI01EVAL-WELLLOCK-005"
+      ],
+      "covers": [
+        "BR-AI01EVAL-WELLLOCK-005-1",
+        "BR-AI01EVAL-WELLLOCK-005-2",
+        "AC-AI01EVAL-WELLLOCK-005-1"
+      ],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Phân quyền (vai trò PC chỉ xem × hành động đổi dữ liệu)",
+      "preconditions": [
+        "Well 03 đang bị PC-LAB2 (user astec) giữ khóa từ 10:15; PC hiện tại ở view only, banner held hiển thị.",
+        "Module AI-03 có 1 event [Start 10:00, End 12:00]; module AI-07 có 1 stage mark; AI-01 có Evaluation Annotator = None; AI-08 có 13 giá trị nhập sẵn chưa Save; AI-10 có điểm Gardner đã lưu 2AA."
+      ],
+      "test_data": [
+        "Event AI-03 [10:00, 12:00]",
+        "Dropdown Set PN: chọn 3",
+        "AI-08: nhập lại 1 giá trị rồi bấm Save",
+        "AI-10: đổi điểm Gardner từ 2AA sang 3BB rồi bấm Save"
+      ],
+      "steps": [
+        {
+          "action": "Module AI-03: kéo đầu mút End của event từ 12:00 sang 14:00.",
+          "expected": "Event giữ [10:00, 12:00]; toast held."
+        },
+        {
+          "action": "Module AI-07: bấm đổi stage của mark đang có.",
+          "expected": "Stage giữ nguyên; toast held."
+        },
+        {
+          "action": "Module AI-01: mở dropdown 'Set PN', chọn 3.",
+          "expected": "Card Annotator vẫn 'None', dropdown vẫn 'Select value...'; toast held."
+        },
+        {
+          "action": "Module AI-08: sửa 1 giá trị, bấm Save (hoặc Enter).",
+          "expected": "Không lưu; giá trị đã lưu trước đó không đổi; toast held."
+        },
+        {
+          "action": "Module AI-10: đổi điểm Gardner từ 2AA sang 3BB, bấm Save (hoặc Enter).",
+          "expected": "Không lưu; điểm Gardner đã lưu vẫn 2AA; toast held."
+        }
+      ],
+      "expected_result": "Sửa interval/stage, chọn giá trị Evaluation và Save của AI-08/AI-10 đều bị từ chối, dữ liệu không đổi, toast đúng văn bản 'Well 03 is being edited on PC-LAB2 (user astec) since 10:15 – view only'.",
+      "source_refs": [
+        "§AI01EVAL.14.11-p2",
+        "§AI01EVAL.14.11-p3"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-WELLLOCK-005-06",
+      "title": "View only: Sync AI Data và Frame review bị từ chối kèm toast PC giữ khóa",
+      "req_ids": [
+        "REQ-AI01EVAL-WELLLOCK-005"
+      ],
+      "covers": [
+        "BR-AI01EVAL-WELLLOCK-005-1",
+        "BR-AI01EVAL-WELLLOCK-005-2",
+        "AC-AI01EVAL-WELLLOCK-005-1"
+      ],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Phân quyền (vai trò PC chỉ xem × hành động đổi dữ liệu)",
+      "preconditions": [
+        "Well 03 đang bị PC-LAB2 (user astec) giữ khóa từ 10:15; PC hiện tại ở view only, banner held hiển thị.",
+        "Frame 10:00 đang ở trạng thái Frame review 'Open'; file AI-01 của well 03 có kết quả khác dữ liệu hiện tại."
+      ],
+      "test_data": [
+        "Nút Sync AI Data",
+        "Nút Frame review (Open → Locked)"
+      ],
+      "steps": [
+        {
+          "action": "Bấm Sync AI Data.",
+          "expected": "Không đồng bộ; region Auto của well 03 không đổi; toast held."
+        },
+        {
+          "action": "Bấm nút Frame review của frame 10:00 (Open).",
+          "expected": "Trạng thái vẫn 'Open' (không chuyển 'Locked'); toast held."
+        }
+      ],
+      "expected_result": "Sync AI Data và Frame review bị từ chối, dữ liệu AI và trạng thái khóa frame không đổi, toast đúng văn bản 'Well 03 is being edited on PC-LAB2 (user astec) since 10:15 – view only'.",
+      "source_refs": [
+        "§AI01EVAL.14.11-p2",
+        "§AI01EVAL.14.11-p3"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-WELLLOCK-005-07",
+      "title": "View only: Undo (Ctrl+Z) và Redo (Ctrl+Y) bị từ chối kèm toast PC giữ khóa",
+      "req_ids": [
+        "REQ-AI01EVAL-WELLLOCK-005"
+      ],
+      "covers": [
+        "BR-AI01EVAL-WELLLOCK-005-1",
+        "BR-AI01EVAL-WELLLOCK-005-2",
+        "AC-AI01EVAL-WELLLOCK-005-2"
+      ],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Phân quyền (vai trò PC chỉ xem × hành động đổi dữ liệu)",
+      "preconditions": [
+        "Well 03 đang bị PC-LAB2 (user astec) giữ khóa từ 10:15; PC hiện tại ở view only, banner held hiển thị.",
+        "Giả định cần xác nhận: stack undo còn 1 bước 'Remove region' (region A đã xóa trước khi chuyển view only). Spec không nói rõ stack có được giữ khi chuyển sang view only."
+      ],
+      "test_data": [
+        "Ctrl+Z",
+        "Ctrl+Y"
+      ],
+      "steps": [
+        {
+          "action": "Nhấn Ctrl+Z.",
+          "expected": "Region A không được khôi phục; toast held hiển thị; không có toast 'Undone: ...'."
+        },
+        {
+          "action": "Nhấn Ctrl+Y.",
+          "expected": "Không có thay đổi dữ liệu; toast held hiển thị; không có toast 'Redone: ...'."
+        }
+      ],
+      "expected_result": "Ctrl+Z và Ctrl+Y đều bị từ chối, dữ liệu không đổi, toast đúng văn bản 'Well 03 is being edited on PC-LAB2 (user astec) since 10:15 – view only'.",
+      "source_refs": [
+        "§AI01EVAL.14.11-p2",
+        "§AI01EVAL.14.11-p3"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-WELLLOCK-005-08",
+      "title": "View only: phím tắt Delete và Ctrl+V bị từ chối, không xóa hoặc dán dữ liệu",
+      "req_ids": [
+        "REQ-AI01EVAL-WELLLOCK-005"
+      ],
+      "covers": [
+        "BR-AI01EVAL-WELLLOCK-005-1",
+        "BR-AI01EVAL-WELLLOCK-005-2",
+        "AC-AI01EVAL-WELLLOCK-005-4"
+      ],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Error guessing (thao tác bằng phím tắt để bỏ qua nút)",
+      "preconditions": [
+        "Well 03 đang bị PC-LAB2 (user astec) giữ khóa từ 10:15; PC hiện tại ở view only, banner held hiển thị.",
+        "Frame 10:00 có region A (Auto→Manual trước khi khóa, đã xác định trong dữ liệu) và clipboard rỗng."
+      ],
+      "test_data": [
+        "Hàng A đang chọn",
+        "Phím Delete",
+        "Ctrl+C rồi Ctrl+V"
+      ],
+      "steps": [
+        {
+          "action": "Click hàng A trong bảng, nhấn Ctrl+C.",
+          "expected": "Copy thực hiện được, không toast từ chối; A không đổi."
+        },
+        {
+          "action": "Nhấn phím Delete khi hàng A đang chọn.",
+          "expected": "A còn trên ảnh và trong bảng; toast held."
+        },
+        {
+          "action": "Nhấn Ctrl+V.",
+          "expected": "Không tạo region mới; bảng không thêm hàng; toast held."
+        }
+      ],
+      "expected_result": "Phím Delete và Ctrl+V bị từ chối, không xóa được A và không dán được region mới; Ctrl+C vẫn copy được; toast đúng văn bản 'Well 03 is being edited on PC-LAB2 (user astec) since 10:15 – view only'.",
+      "source_refs": [
+        "§AI01EVAL.14.11-p2",
+        "§AI01EVAL.14.11-p3"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-WELLLOCK-005-09",
+      "title": "View only: kéo đỉnh, kéo region qua badge và thêm đỉnh trực tiếp trên ảnh bị từ chối",
+      "req_ids": [
+        "REQ-AI01EVAL-WELLLOCK-005"
+      ],
+      "covers": [
+        "BR-AI01EVAL-WELLLOCK-005-1",
+        "BR-AI01EVAL-WELLLOCK-005-2",
+        "AC-AI01EVAL-WELLLOCK-005-4"
+      ],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Error guessing (thao tác trực tiếp trên ảnh, không qua nút)",
+      "preconditions": [
+        "Well 03 đang bị PC-LAB2 (user astec) giữ khóa từ 10:15; PC hiện tại ở view only, banner held hiển thị.",
+        "Frame 10:00 có region A (4 đỉnh, badge số 1) đang được chọn."
+      ],
+      "test_data": [
+        "Đỉnh thứ 2 của A, kéo 20 px",
+        "Badge của A, kéo 30 px",
+        "Giữa cạnh thứ nhất của A (cách đỉnh > 8 px)"
+      ],
+      "steps": [
+        {
+          "action": "Nhấn giữ đỉnh thứ 2 của A và kéo 20 px, rồi thả.",
+          "expected": "Hình A không đổi; toast held."
+        },
+        {
+          "action": "Nhấn giữ badge của A và kéo 30 px, rồi thả.",
+          "expected": "A không dịch chuyển; toast held."
+        },
+        {
+          "action": "Click giữa cạnh thứ nhất của A.",
+          "expected": "Không thêm đỉnh (A vẫn 4 đỉnh); toast held."
+        }
+      ],
+      "expected_result": "Kéo đỉnh, kéo badge và thêm đỉnh trực tiếp trên ảnh đều bị từ chối, hình A không đổi, toast đúng văn bản 'Well 03 is being edited on PC-LAB2 (user astec) since 10:15 – view only'.",
+      "source_refs": [
+        "§AI01EVAL.14.11-p2",
+        "§AI01EVAL.14.11-p3"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-WELLLOCK-005-10",
+      "title": "View only khi không kiểm tra được khóa: thao tác đổi dữ liệu bị từ chối kèm toast 'cannot be checked'",
+      "req_ids": [
+        "REQ-AI01EVAL-WELLLOCK-005"
+      ],
+      "covers": [
+        "BR-AI01EVAL-WELLLOCK-005-1",
+        "BR-AI01EVAL-WELLLOCK-005-3",
+        "AC-AI01EVAL-WELLLOCK-005-1"
+      ],
+      "type": "negative",
+      "priority": "high",
+      "technique": "Error guessing (trạng thái không kiểm tra được khóa)",
+      "preconditions": [
+        "Well 03; file khóa well không đọc được (mô phỏng lỗi đọc file khóa), PC hiện tại ở view only, banner 'not checkable' hiển thị.",
+        "Frame 10:00 có region A (PN)."
+      ],
+      "test_data": [
+        "Toast not checkable: Well 03: the well lock cannot be checked – view only",
+        "Thao tác: kéo vòng tròn trên ảnh; Delete hàng A"
+      ],
+      "steps": [
+        {
+          "action": "Thử vẽ region mới bằng kéo vòng tròn trên ảnh.",
+          "expected": "Không tạo region; toast 'Well 03: the well lock cannot be checked – view only'."
+        },
+        {
+          "action": "Click hàng A, nhấn Delete.",
+          "expected": "A còn trên ảnh và trong bảng; toast 'Well 03: the well lock cannot be checked – view only'."
+        }
+      ],
+      "expected_result": "Khi không kiểm tra được khóa, mọi thao tác đổi dữ liệu bị từ chối, dữ liệu không đổi, toast đúng văn bản 'Well 03: the well lock cannot be checked – view only' (không dùng văn bản 'held').",
+      "source_refs": [
+        "§AI01EVAL.14.11-p2",
+        "§AI01EVAL.14.11-p3"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-WELLLOCK-005-11",
+      "title": "PC giữ khóa vẫn vẽ, Undo và Redo được (đối chứng vai trò editor)",
+      "req_ids": [
+        "REQ-AI01EVAL-WELLLOCK-005"
+      ],
+      "covers": [],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Phân quyền (vai trò PC giữ khóa - được phép)",
+      "preconditions": [
+        "Well 03 đang được PC hiện tại giữ khóa (edit mode, không ở view only, không có banner view only).",
+        "Frame 10:00 có 2 region A và B, chưa chọn công cụ."
+      ],
+      "test_data": [
+        "Polygon + PN, kéo vòng tròn ~50 px",
+        "Ctrl+Z, Ctrl+Y"
+      ],
+      "steps": [
+        {
+          "action": "Chọn Polygon + PN, kéo vòng tròn trên vùng trống của ảnh.",
+          "expected": "Region mới được tạo, bảng thêm 1 hàng Source = Manual; không có toast 'view only'."
+        },
+        {
+          "action": "Nhấn Ctrl+Z.",
+          "expected": "Region mới mất; không có toast 'view only'."
+        },
+        {
+          "action": "Nhấn Ctrl+Y.",
+          "expected": "Region mới trở lại; không có toast 'view only'."
+        }
+      ],
+      "expected_result": "Khi PC giữ khóa, vẽ, Undo và Redo thực hiện được bình thường, không có toast từ chối; việc từ chối chỉ áp dụng khi view only.",
+      "source_refs": [
+        "§AI01EVAL.14.11-p2",
+        "§AI01EVAL.14.11-p3"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-WELLLOCK-005-12",
+      "title": "Khóa hết hạn (expired): thao tác đổi dữ liệu vẫn bị từ chối, toast chưa có văn bản",
+      "req_ids": [
+        "REQ-AI01EVAL-WELLLOCK-005"
+      ],
+      "covers": [
+        "BR-AI01EVAL-WELLLOCK-005-1",
+        "AC-AI01EVAL-WELLLOCK-005-1"
+      ],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "Chuyển trạng thái (held → expired) và kiểm tra trạng thái không hợp lệ",
+      "preconditions": [
+        "Well 03: khóa của PC-LAB2 (user astec) đã hết hạn (last seen 10:15, không refresh quá 5 phút); PC hiện tại ở view only, banner expired hiển thị.",
+        "Frame 10:00 có region A (PN)."
+      ],
+      "test_data": [
+        "Kéo vòng tròn trên ảnh",
+        "Delete hàng A"
+      ],
+      "steps": [
+        {
+          "action": "Thử vẽ region mới bằng kéo vòng tròn trên ảnh.",
+          "expected": "Không tạo region; hiển thị toast từ chối, nội dung [CẦN XÁC NHẬN] (spec chưa nêu văn bản toast khi expired, xem Q-AI01EVAL-009)."
+        },
+        {
+          "action": "Click hàng A, nhấn Delete.",
+          "expected": "A còn trên ảnh và trong bảng; toast từ chối như bước 1 [CẦN XÁC NHẬN]."
+        }
+      ],
+      "expected_result": "Khi khóa expired, thao tác đổi dữ liệu bị từ chối và dữ liệu không đổi; nội dung toast [CẦN XÁC NHẬN] (Q-AI01EVAL-009), không tự đặt văn bản.",
+      "source_refs": [
+        "§AI01EVAL.14.11-p2",
+        "§AI01EVAL.14.11-p3"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-WELLLOCK-005-13",
+      "title": "Đã nhả khóa do idle: Ctrl+Z bị từ chối, toast chưa có văn bản",
+      "req_ids": [
+        "REQ-AI01EVAL-WELLLOCK-005"
+      ],
+      "covers": [
+        "BR-AI01EVAL-WELLLOCK-005-1",
+        "AC-AI01EVAL-WELLLOCK-005-2"
+      ],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "Chuyển trạng thái (held → idle release) và kiểm tra trạng thái không hợp lệ",
+      "preconditions": [
+        "Well 03: PC đã nhả khóa do 10 phút không có thao tác (banner idle hiển thị); PC hiện tại ở view only.",
+        "Stack undo còn 1 bước 'Remove region' (giả định cần xác nhận, xem TC-AI01EVAL-WELLLOCK-005-07)."
+      ],
+      "test_data": [
+        "Ctrl+Z (chỉ dùng bàn phím, không click chuột)"
+      ],
+      "steps": [
+        {
+          "action": "Không thao tác chuột; nhấn Ctrl+Z.",
+          "expected": "Region không được khôi phục; hiển thị toast từ chối, nội dung [CẦN XÁC NHẬN] (spec chưa nêu văn bản toast khi idle, xem Q-AI01EVAL-009)."
+        }
+      ],
+      "expected_result": "Khi khóa đã nhả do idle, Ctrl+Z bị từ chối và dữ liệu không đổi; nội dung toast [CẦN XÁC NHẬN] (Q-AI01EVAL-009), không tự đặt văn bản.",
+      "source_refs": [
+        "§AI01EVAL.14.11-p2",
+        "§AI01EVAL.14.11-p3"
+      ]
+    }
+  ],
+  "not_applicable": [
+    {
+      "type": "boundary",
+      "reason": "BR-AI01EVAL-WELLLOCK-005-1 đến -4 và AC-1 đến -4 không chứa giới hạn số, độ dài hay thời gian nào. Các mốc 10 phút và 5 phút nằm ở REQ-AI01EVAL-WELLLOCK-004 và §14.11 (phạm vi requirement khác), không thuộc business_rules của requirement này."
+    }
+  ]
+}

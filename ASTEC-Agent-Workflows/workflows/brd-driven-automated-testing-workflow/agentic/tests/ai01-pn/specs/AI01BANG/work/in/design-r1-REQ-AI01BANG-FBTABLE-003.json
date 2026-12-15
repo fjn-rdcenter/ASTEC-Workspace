@@ -1,0 +1,364 @@
+{
+ "task_id": "design-r1-REQ-AI01BANG-FBTABLE-003",
+ "agent": "testgen:test-designer",
+ "run_dir": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01BANG",
+ "output": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01BANG\\work\\out\\design-r1-REQ-AI01BANG-FBTABLE-003.json",
+ "schema": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\schemas\\design_result.json",
+ "read": [
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01BANG\\context\\shared.md",
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01BANG\\spec_tagged.md",
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\templates\\testcases\\tc-ai-01-pn.json"
+ ],
+ "spec_id": "AI01BANG",
+ "context_hash": "c7bb568cc0dd6d901b545b578315698a60a0f2c04612650ad4f0e6a05837c506",
+ "extra_hash": "baa0e07a3481476f8c2221cf8bf24a8fc1ad078adc9768dd8b73ae9075edfc36",
+ "data": {
+  "requirement": {
+   "id": "REQ-AI01BANG-FBTABLE-003",
+   "title": "Cột Source (Auto / Manual)",
+   "type": "functional",
+   "module": "FBTABLE",
+   "description": "Cột Source hiển thị Auto hoặc Manual theo nguồn tạo region.",
+   "source_refs": [
+    "§AI01BANG.5.5-p1"
+   ],
+   "actors": [
+    "Người dùng (annotator)",
+    "AI"
+   ],
+   "preconditions": [
+    "Có region trong bảng"
+   ],
+   "business_rules": [
+    {
+     "id": "BR-AI01BANG-FBTABLE-003-1",
+     "text": "Source chỉ nhận giá trị `Auto` hoặc `Manual`."
+    }
+   ],
+   "acceptance_criteria": [
+    {
+     "id": "AC-AI01BANG-FBTABLE-003-1",
+     "text": "Region do AI tạo hiển thị Auto; region người dùng tạo hiển thị Manual."
+    }
+   ],
+   "related_req_ids": [
+    "REQ-AI01BANG-FBTABLE-008"
+   ],
+   "ambiguities": [
+    "Quy tắc Auto chuyển thành Manual khi chỉnh sửa nằm ở §4.1 (không thuộc spec này); hiển thị cột Source sau khi sửa chưa thể kiểm theo spec này."
+   ]
+  },
+  "related_requirements": [
+   {
+    "id": "REQ-AI01BANG-FBTABLE-008",
+    "title": "Chuỗi tóm tắt cạnh tiêu đề bảng",
+    "type": "functional",
+    "module": "FBTABLE",
+    "description": "Bên phải tiêu đề hiển thị chuỗi tóm tắt số region và số Auto/Manual.",
+    "source_refs": [
+     "§AI01BANG.5.5-p2"
+    ],
+    "actors": [
+     "Người dùng (annotator)"
+    ],
+    "preconditions": [
+     "Module AI-01 được chọn"
+    ],
+    "business_rules": [
+     {
+      "id": "BR-AI01BANG-FBTABLE-008-1",
+      "text": "Định dạng: `<n> regions · Auto ×a · Manual ×m`."
+     },
+     {
+      "id": "BR-AI01BANG-FBTABLE-008-2",
+      "text": "Ví dụ: `3 regions · Auto ×2 · Manual ×1`."
+     }
+    ],
+    "acceptance_criteria": [
+     {
+      "id": "AC-AI01BANG-FBTABLE-008-1",
+      "text": "Bảng có 2 Auto và 1 Manual hiển thị `3 regions · Auto ×2 · Manual ×1`."
+     },
+     {
+      "id": "AC-AI01BANG-FBTABLE-008-2",
+      "text": "Thêm/xoá region cập nhật chuỗi tóm tắt."
+     },
+     {
+      "id": "AC-AI01BANG-FBTABLE-008-3",
+      "text": "Bảng rỗng hiển thị chuỗi tóm tắt theo cùng định dạng với n = 0."
+     }
+    ],
+    "related_req_ids": [
+     "REQ-AI01BANG-FBTABLE-003"
+    ],
+    "ambiguities": [
+     "Spec không nêu số ít (1 region), trường hợp 0 region, hoặc cách tính region ẩn."
+    ]
+   }
+  ],
+  "role_matrix": [
+   {
+    "role": "Người dùng (annotator)",
+    "allowed_actions": [
+     "Hover timeline để xem tooltip",
+     "Click/nhấn trong phạm vi hợp lệ để nhảy tới frame gần nhất",
+     "Kéo marker frame hiện tại để scrub; Esc để huỷ kéo",
+     "Click hàng bảng để chọn và nhảy tới frame/slice; double-click để vào edit mode",
+     "Sửa region (kéo đỉnh, thêm đỉnh trên cạnh, Delete vertex bằng chuột phải) khi đang ở edit mode",
+     "Hide / Remove region bằng biểu tượng mắt / thùng rác"
+    ],
+    "denied_actions": [
+     "Click vào vùng mờ trước frame đầu / sau frame cuối (bị bỏ qua)",
+     "Kéo đường \"現在\" (không kéo được)",
+     "Sửa record không ở edit mode (chỉ record đang ở edit mode sửa được, §3.6)",
+     "Thao tác kéo vi phạm A-3 / A-5 (bị từ chối khi thả)"
+    ]
+   },
+   {
+    "role": "AI",
+    "allowed_actions": [
+     "Tạo record có Source = Auto (hiển thị trong bảng và timeline)"
+    ],
+    "denied_actions": []
+   }
+  ],
+  "open_questions": [],
+  "rework": {
+   "current_design": {
+    "req_id": "REQ-AI01BANG-FBTABLE-003",
+    "test_cases": [
+     {
+      "id": "TC-AI01BANG-FBTABLE-003-01",
+      "title": "Bảng có region hỗn hợp: region AI hiển thị Auto, region người dùng hiển thị Manual",
+      "req_ids": [
+       "REQ-AI01BANG-FBTABLE-003"
+      ],
+      "covers": [
+       "BR-AI01BANG-FBTABLE-003-1",
+       "AC-AI01BANG-FBTABLE-003-1"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Phân vùng tương đương theo nguồn tạo region (AI / người dùng)",
+      "preconditions": [
+       "Có region trong bảng",
+       "Đã chọn AI-01, well 01 của dish DISH5 (TL3) đã nạp dữ liệu AI-01"
+      ],
+      "test_data": [
+       "Frame 46:11, slice 51/101: 2 region PN do AI tạo (Source Auto)",
+       "Frame 46:11, slice 46/101: 1 region PN do người dùng vẽ bằng Polygon (Source Manual)"
+      ],
+      "steps": [
+       {
+        "action": "Mở tab Feedback, chọn AI-01 và well 01, đặt frame 46:11.",
+        "expected": "Bảng hiển thị các region của frame 46:11 trên cả hai slice 51/101 và 46/101."
+       },
+       {
+        "action": "Đọc cột Source của từng hàng.",
+        "expected": "Hai hàng của slice 51/101 (#1, #2) ghi Auto; hàng của slice 46/101 (#1) ghi Manual."
+       }
+      ],
+      "expected_result": "Cột Source: hai region do AI tạo ghi Auto, region do người dùng vẽ ghi Manual; không hàng nào để trống hoặc ghi giá trị khác.",
+      "source_refs": [
+       "§AI01BANG.5.5-p1"
+      ]
+     },
+     {
+      "id": "TC-AI01BANG-FBTABLE-003-02",
+      "title": "AI tạo region: hàng trong bảng có Source = Auto",
+      "req_ids": [
+       "REQ-AI01BANG-FBTABLE-003"
+      ],
+      "covers": [
+       "BR-AI01BANG-FBTABLE-003-1",
+       "AC-AI01BANG-FBTABLE-003-1"
+      ],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Phân quyền: vai trò AI được phép tạo record Source = Auto",
+      "preconditions": [
+       "Có region trong bảng",
+       "Đã chọn AI-01, well 01 của dish DISH5 (TL3); frame 46:11 slice 51/101 chưa có region PN do AI tạo"
+      ],
+      "test_data": [
+       "AI-01, DISH5 well 01 TL3, frame 46:11, slice 51/101, kết quả AI có 1 polygon nhãn PN"
+      ],
+      "steps": [
+       {
+        "action": "Nạp dữ liệu AI-01 cho well 01 (Sync AI Data) để AI tạo region PN ở frame 46:11, slice 51/101.",
+        "expected": "Region PN xuất hiện trên ảnh và trong bảng."
+       },
+       {
+        "action": "Đọc hàng của region do AI tạo trong bảng.",
+        "expected": "Source = Auto; Label = PN; Time = 46:11; Slice = 51/101."
+       }
+      ],
+      "expected_result": "Hàng của region do AI tạo có Source = Auto, Label PN, Time 46:11, Slice 51/101.",
+      "source_refs": [
+       "§AI01BANG.5.5-p1"
+      ]
+     },
+     {
+      "id": "TC-AI01BANG-FBTABLE-003-03",
+      "title": "Người dùng vẽ region mới: hàng trong bảng có Source = Manual",
+      "req_ids": [
+       "REQ-AI01BANG-FBTABLE-003"
+      ],
+      "covers": [
+       "BR-AI01BANG-FBTABLE-003-1",
+       "AC-AI01BANG-FBTABLE-003-1"
+      ],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Phân quyền: vai trò người dùng (annotator) được phép tạo region",
+      "preconditions": [
+       "Có region trong bảng",
+       "Đã chọn AI-01, đã chọn Polygon và nhãn PN; frame 46:11, slice 46/101 chưa có region"
+      ],
+      "test_data": [
+       "Frame 46:11, slice 46/101, nhãn PN, nhấn giữ chuột trên ảnh rồi kéo ~50 px"
+      ],
+      "steps": [
+       {
+        "action": "Nhấn giữ chuột trên ảnh, kéo ~50 px rồi thả.",
+        "expected": "Region PN được tạo trên ảnh và có badge số."
+       },
+       {
+        "action": "Đọc hàng mới trong bảng.",
+        "expected": "Source = Manual; Label = PN; Time = 46:11; Slice = 46/101."
+       }
+      ],
+      "expected_result": "Hàng của region do người dùng vẽ có Source = Manual, không ghi Auto.",
+      "source_refs": [
+       "§AI01BANG.5.5-p1"
+      ]
+     },
+     {
+      "id": "TC-AI01BANG-FBTABLE-003-04",
+      "title": "Người dùng không sửa được region Auto khi không ở edit mode, Source giữ Auto",
+      "req_ids": [
+       "REQ-AI01BANG-FBTABLE-003"
+      ],
+      "covers": [
+       "AC-AI01BANG-FBTABLE-003-1"
+      ],
+      "type": "authorization",
+      "priority": "medium",
+      "technique": "Phân quyền: thao tác bị cấm của người dùng (sửa record không ở edit mode)",
+      "preconditions": [
+       "Có region trong bảng",
+       "Region PN có Source = Auto ở frame 46:11, slice 51/101; region không ở edit mode"
+      ],
+      "test_data": [
+       "Region Auto PN frame 46:11 slice 51/101, kéo một đỉnh ~20 px khi chưa double-click hàng"
+      ],
+      "steps": [
+       {
+        "action": "Nhấn giữ một đỉnh của region Auto rồi kéo ~20 px và thả.",
+        "expected": "Region không đổi hình."
+       },
+       {
+        "action": "Đọc cột Source của hàng region đó.",
+        "expected": "Source vẫn Auto, không chuyển sang Manual."
+       }
+      ],
+      "expected_result": "Region không đổi hình; cột Source của hàng vẫn Auto.",
+      "source_refs": [
+       "§AI01BANG.5.5-p1"
+      ]
+     },
+     {
+      "id": "TC-AI01BANG-FBTABLE-003-05",
+      "title": "Giá trị Source ngoài Auto / Manual không được hiển thị",
+      "req_ids": [
+       "REQ-AI01BANG-FBTABLE-003"
+      ],
+      "covers": [
+       "BR-AI01BANG-FBTABLE-003-1"
+      ],
+      "type": "negative",
+      "priority": "medium",
+      "technique": "Phân vùng tương đương (lớp không hợp lệ) và error guessing",
+      "preconditions": [
+       "Có dữ liệu record với trường Source không thuộc {Auto, Manual}"
+      ],
+      "test_data": [
+       "Source = 'AI'",
+       "Source = 'auto' (chữ thường)",
+       "Source = '' (chuỗi rỗng)"
+      ],
+      "steps": [
+       {
+        "action": "Nạp record có Source = 'AI' vào well 01 của AI-01 (ví dụ qua dữ liệu feedback) rồi mở bảng.",
+        "expected": "[CẦN XÁC NHẬN] Spec không nêu cách xử lý (từ chối, báo lỗi hay bỏ qua). Cột Source không hiển thị 'AI'."
+       },
+       {
+        "action": "Lặp lại với Source = 'auto' và Source = '' (chuỗi rỗng).",
+        "expected": "[CẦN XÁC NHẬN] Spec không nêu cách xử lý và không nêu có phân biệt chữ hoa / chữ thường ('auto' có được coi là 'Auto' hay không). Cột Source không hiển thị giá trị ngoài {Auto, Manual}."
+       }
+      ],
+      "expected_result": "[CẦN XÁC NHẬN] Spec không nêu cách xử lý giá trị Source ngoài {Auto, Manual} và quy tắc hoa / thường. Theo BR, cột Source chỉ hiển thị Auto hoặc Manual.",
+      "source_refs": [
+       "§AI01BANG.5.5-p1"
+      ]
+     },
+     {
+      "id": "TC-AI01BANG-FBTABLE-003-06",
+      "title": "Lưu region do người dùng vẽ thất bại: không ghi Source Auto",
+      "req_ids": [
+       "REQ-AI01BANG-FBTABLE-003"
+      ],
+      "covers": [
+       "BR-AI01BANG-FBTABLE-003-1",
+       "AC-AI01BANG-FBTABLE-003-1"
+      ],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "Error guessing: mất kết nối / lỗi ghi khi lưu",
+      "preconditions": [
+       "Đã chọn AI-01, đã chọn Polygon và nhãn PN; frame 46:11, slice 46/101 chưa có region"
+      ],
+      "test_data": [
+       "Frame 46:11, slice 46/101, nhãn PN, kéo ~50 px rồi thả",
+       "Ngắt mạng hoặc làm thư mục feedback không ghi được ngay sau khi thả chuột"
+      ],
+      "steps": [
+       {
+        "action": "Vẽ 1 region PN rồi ngắt mạng / gây lỗi ghi ngay sau khi thả chuột.",
+        "expected": "[CẦN XÁC NHẬN] Spec không nêu thông báo lỗi hay trạng thái hiển thị khi lưu thất bại."
+       },
+       {
+        "action": "Đọc hàng vừa tạo trong bảng (nếu còn hiển thị).",
+        "expected": "Nếu hàng còn hiển thị thì Source = Manual, không ghi Auto."
+       }
+      ],
+      "expected_result": "[CẦN XÁC NHẬN] Thông báo và trạng thái khi lưu lỗi chưa có trong spec. Nếu hàng còn hiển thị, Source = Manual, không ghi Auto.",
+      "source_refs": [
+       "§AI01BANG.5.5-p1"
+      ]
+     }
+    ],
+    "not_applicable": [
+     {
+      "type": "boundary",
+      "reason": "BR-AI01BANG-FBTABLE-003-1 không có giới hạn số, độ dài hay thời gian. Tập giá trị {Auto, Manual} là enum, các lớp không hợp lệ đã được phủ ở TC-AI01BANG-FBTABLE-003-05."
+     }
+    ]
+   },
+   "findings": [
+    {
+     "id": "F-AI01BANG-015",
+     "kind": "missing_coverage",
+     "severity": "major",
+     "req_id": "REQ-AI01BANG-FBTABLE-003",
+     "tc_ids": [],
+     "detail": "Quy tắc §4.1 (context/shared.md, không có ID): khi người dùng sửa hình một record Auto thì Source chuyển thành Manual (ai_original được giữ lại). Đây là giá trị cột Source hiển thị sau khi sửa, nhưng không TC nào của REQ-003 kiểm chuyển Auto sang Manual trên cột Source. Ambiguity của REQ-003 loại điều này 'không thuộc spec này', trong khi §4.1 nằm trong context được nạp. Chỉ TC-AI01BANG-FBTABLE-012-02 (thuộc REQ-012, covers rỗng) kiểm gián tiếp qua thao tác xoá đỉnh.",
+     "suggestion": "Thêm TC thuộc REQ-003: region Auto ở frame 46:11 slice 51/101, double-click hàng, kéo một đỉnh rồi thả. Kỳ vọng: cột Source của hàng đổi từ Auto sang Manual; Time và Slice không đổi; chuỗi tóm tắt giảm Auto ×1 và tăng Manual ×1. Bỏ câu 'Quy tắc Auto chuyển thành Manual ... không thuộc spec này' khỏi ambiguities của REQ-003 hoặc ghi rõ nguồn §4.1.",
+     "source_refs": [
+      "§AI01BANG.5.5-p1"
+     ]
+    }
+   ]
+  }
+ }
+}

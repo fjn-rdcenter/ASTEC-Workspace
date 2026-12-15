@@ -1,0 +1,186 @@
+{
+  "req_id": "REQ-AI01BANG-TIMELINE-022",
+  "test_cases": [
+    {
+      "id": "TC-AI01BANG-TIMELINE-022-01",
+      "title": "Alt+Tab khi đang kéo: viewer hiển thị frame snap cuối và kéo kết thúc",
+      "req_ids": ["REQ-AI01BANG-TIMELINE-022"],
+      "covers": ["BR-AI01BANG-TIMELINE-022-1", "AC-AI01BANG-TIMELINE-022-1"],
+      "type": "happy",
+      "priority": "high",
+      "technique": "State transition (đang kéo → kết thúc khi cửa sổ mất kích hoạt)",
+      "preconditions": [
+        "AI-01 đang mở, well 01 của dish TL3 DISH5 có frame 10:00, 12:00 và frame cuối 18:30 trên timeline.",
+        "Marker đang ở frame 10:00."
+      ],
+      "test_data": [
+        "Well 01, dish TL3 DISH5",
+        "Frame xuất phát 10:00; frame snap cuối 12:00",
+        "Tổ hợp phím Alt+Tab"
+      ],
+      "steps": [
+        {
+          "action": "Nhấn giữ chuột trên marker tại 10:00, kéo sang phải tới khi marker snap ở 12:00. Giữ chuột.",
+          "expected": "Marker nằm đúng frame 12:00, không nằm giữa hai frame; viewer hiển thị frame 12:00."
+        },
+        {
+          "action": "Khi vẫn giữ chuột, nhấn Alt+Tab để chuyển sang cửa sổ khác.",
+          "expected": "Kéo kết thúc như release tại frame snap cuối: viewer hiển thị frame 12:00 và marker dừng ở 12:00."
+        },
+        {
+          "action": "Quay lại cửa sổ ứng dụng, di chuyển chuột ngang trên timeline tới 14:00 mà không nhấn.",
+          "expected": "Marker và viewer không đổi, vẫn ở 12:00 (kéo đã kết thúc)."
+        }
+      ],
+      "expected_result": "Sau Alt+Tab, viewer hiển thị frame snap cuối 12:00 và kéo kết thúc: marker giữ ở 12:00, di chuyển chuột tiếp không đổi frame.",
+      "source_refs": ["§AI01BANG.3.1-p4"]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-022-02",
+      "title": "Alt+Tab khi con trỏ đã kéo ra ngoài timeline: lấy frame snap cuối đã snap trước đó",
+      "req_ids": ["REQ-AI01BANG-TIMELINE-022"],
+      "covers": ["BR-AI01BANG-TIMELINE-022-1", "AC-AI01BANG-TIMELINE-022-1"],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "Error guessing (mất kích hoạt khi con trỏ ngoài phạm vi timeline)",
+      "preconditions": [
+        "AI-01 đang mở, well 01 của dish TL3 DISH5 có frame 10:00 và 14:00 hợp lệ.",
+        "Marker đang ở frame 10:00."
+      ],
+      "test_data": [
+        "Well 01, dish TL3 DISH5",
+        "Frame xuất phát 10:00; frame snap cuối 14:00",
+        "Tổ hợp phím Alt+Tab"
+      ],
+      "steps": [
+        {
+          "action": "Nhấn giữ chuột trên marker tại 10:00, kéo sang phải tới khi marker snap ở 14:00. Giữ chuột.",
+          "expected": "Marker ở 14:00; viewer hiển thị frame 14:00."
+        },
+        {
+          "action": "Vẫn giữ chuột, kéo con trỏ theo chiều dọc ra ngoài timeline (xuống dưới dải label), giữ nguyên toạ độ ngang.",
+          "expected": "Marker vẫn ở 14:00 và kéo vẫn đang diễn ra."
+        },
+        {
+          "action": "Khi con trỏ đang ngoài timeline, nhấn Alt+Tab.",
+          "expected": "Kéo kết thúc như release tại frame snap cuối 14:00: viewer hiển thị frame 14:00 và marker dừng ở 14:00."
+        }
+      ],
+      "expected_result": "Alt+Tab khi con trỏ ngoài timeline: kéo kết thúc tại frame snap cuối 14:00 và viewer hiển thị 14:00.",
+      "source_refs": ["§AI01BANG.3.1-p4"]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-022-03",
+      "title": "Widget timeline bị ẩn khi đang kéo: kéo kết thúc như release tại frame snap cuối",
+      "req_ids": ["REQ-AI01BANG-TIMELINE-022"],
+      "covers": ["BR-AI01BANG-TIMELINE-022-1"],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "State transition (đang kéo → widget bị ẩn)",
+      "preconditions": [
+        "AI-01 đang mở, well 01 của dish TL3 DISH5 có frame 10:00 và 12:00 hợp lệ.",
+        "Marker đang ở frame 10:00."
+      ],
+      "test_data": [
+        "Well 01, dish TL3 DISH5",
+        "Frame xuất phát 10:00; frame snap cuối 12:00"
+      ],
+      "steps": [
+        {
+          "action": "Nhấn giữ chuột trên marker tại 10:00, kéo sang phải tới khi marker snap ở 12:00. Giữ chuột.",
+          "expected": "Marker ở 12:00; viewer hiển thị frame 12:00."
+        },
+        {
+          "action": "Khi đang giữ chuột, làm widget timeline bị ẩn (thao tác cụ thể: [CẦN XÁC NHẬN] spec không nêu cách ẩn widget trong lúc kéo).",
+          "expected": "Kéo kết thúc như release tại frame snap cuối 12:00: viewer hiển thị frame 12:00."
+        },
+        {
+          "action": "Hiện lại widget timeline, di chuyển chuột trên timeline tới 14:00 mà không nhấn.",
+          "expected": "Marker không đổi, vẫn ở 12:00; kéo không tiếp tục theo con trỏ."
+        }
+      ],
+      "expected_result": "Khi widget timeline bị ẩn trong lúc kéo, kéo kết thúc như release tại frame snap cuối 12:00; viewer hiển thị 12:00 và marker không theo con trỏ sau đó.",
+      "source_refs": ["§AI01BANG.3.1-p4"]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-022-04",
+      "title": "Đổi giếng khi đang kéo: kéo kết thúc ngay, không yêu cầu frame theo danh sách cũ",
+      "req_ids": ["REQ-AI01BANG-TIMELINE-022"],
+      "covers": ["BR-AI01BANG-TIMELINE-022-2", "AC-AI01BANG-TIMELINE-022-2"],
+      "type": "exception",
+      "priority": "high",
+      "technique": "State transition (đang kéo → đổi giếng); error guessing",
+      "preconditions": [
+        "AI-01 đang mở, dish TL3 DISH5 có well 01 và well 02 đều có frame.",
+        "Đang xem well 01, marker đang ở frame 10:00."
+      ],
+      "test_data": [
+        "Well 01 → well 02, cùng dish TL3 DISH5",
+        "Frame xuất phát 10:00; frame kéo tới 12:00"
+      ],
+      "steps": [
+        {
+          "action": "Trên well 01, nhấn giữ chuột trên marker tại 10:00, kéo sang phải tới khi marker snap ở 12:00. Giữ chuột.",
+          "expected": "Marker ở 12:00; viewer hiển thị frame 12:00 của well 01."
+        },
+        {
+          "action": "Khi đang giữ chuột, chọn well 02 trong lưới Well.",
+          "expected": "Kéo kết thúc ngay; không có yêu cầu frame nào theo danh sách frame cũ của well 01."
+        },
+        {
+          "action": "Thả chuột và quan sát viewer.",
+          "expected": "Không có frame nào của well 01 được yêu cầu sau khi đổi giếng. [CẦN XÁC NHẬN] frame hiển thị của well 02 sau khi đổi giếng (spec không nêu)."
+        }
+      ],
+      "expected_result": "Đổi giếng khi đang kéo: kéo kết thúc ngay mà không yêu cầu frame nào theo danh sách frame cũ; [CẦN XÁC NHẬN] frame hiển thị của well 02.",
+      "source_refs": ["§AI01BANG.3.1-p4"]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-022-05",
+      "title": "Đổi dish khi đang kéo: kéo kết thúc ngay, không yêu cầu frame theo danh sách cũ",
+      "req_ids": ["REQ-AI01BANG-TIMELINE-022"],
+      "covers": ["BR-AI01BANG-TIMELINE-022-2"],
+      "type": "exception",
+      "priority": "high",
+      "technique": "State transition (đang kéo → đổi dish); error guessing",
+      "preconditions": [
+        "AI-01 đang mở, well 01 của dish TL3 DISH5 và well 01 của dish TL3 DISH3 đều có frame.",
+        "Đang xem well 01 của DISH5, marker đang ở frame 10:00."
+      ],
+      "test_data": [
+        "Dish TL3 DISH5 → dish TL3 DISH3, cùng well 01",
+        "Frame xuất phát 10:00; frame kéo tới 12:00"
+      ],
+      "steps": [
+        {
+          "action": "Trên dish TL3 DISH5, nhấn giữ chuột trên marker tại 10:00, kéo sang phải tới khi marker snap ở 12:00. Giữ chuột.",
+          "expected": "Marker ở 12:00; viewer hiển thị frame 12:00 của DISH5."
+        },
+        {
+          "action": "Khi đang giữ chuột, chuyển sang dish TL3 DISH3.",
+          "expected": "Kéo kết thúc ngay; không có yêu cầu frame nào theo danh sách frame cũ của DISH5."
+        },
+        {
+          "action": "Thả chuột và quan sát viewer.",
+          "expected": "Không có frame nào của DISH5 được yêu cầu sau khi đổi dish. [CẦN XÁC NHẬN] frame hiển thị của DISH3 sau khi đổi dish (spec không nêu)."
+        }
+      ],
+      "expected_result": "Đổi dish khi đang kéo: kéo kết thúc ngay mà không yêu cầu frame nào theo danh sách frame cũ; [CẦN XÁC NHẬN] frame hiển thị của dish DISH3.",
+      "source_refs": ["§AI01BANG.3.1-p4"]
+    }
+  ],
+  "not_applicable": [
+    {
+      "type": "negative",
+      "reason": "Requirement chỉ mô tả hành vi kết thúc kéo khi cửa sổ mất kích hoạt, widget bị ẩn hoặc đổi giếng/dish; không có trường nhập, định dạng hay dữ liệu bắt buộc. Hành vi khi mất kích hoạt cửa sổ mà không có thao tác kéo không được spec nêu, nên không thiết kế case negative (cần xác nhận: [CẦN XÁC NHẬN])."
+    },
+    {
+      "type": "boundary",
+      "reason": "BR-AI01BANG-TIMELINE-022-1 và BR-AI01BANG-TIMELINE-022-2 không chứa giới hạn số, độ dài hay thời gian nào. Các ngưỡng trong §3.1-p4 (throttle 100 ms, startDragDistance, biên frame đầu/cuối) không nằm trong business_rules của REQ-AI01BANG-TIMELINE-022."
+    },
+    {
+      "type": "authorization",
+      "reason": "Ma trận vai trò chỉ có Người dùng (annotator), và hành động kéo marker của vai trò này đã được TC-AI01BANG-TIMELINE-022-01 đến -03 kiểm. Ma trận không có hành động bị cấm nào liên quan đến việc kết thúc kéo khi mất kích hoạt cửa sổ, ẩn widget hay đổi giếng/dish."
+    }
+  ]
+}

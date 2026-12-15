@@ -1,0 +1,684 @@
+{
+  "findings": [
+    {
+      "id": "",
+      "kind": "contradicts_spec",
+      "severity": "major",
+      "req_id": "REQ-AI01VE-AI01-001",
+      "tc_ids": ["TC-AI01VE-AI01-001-01"],
+      "detail": "Step vẽ Polygon bằng thao tác kéo chuột khoảng 50 px. §5.2 quy định Polygon là click từng đỉnh, kết thúc bằng double-click, Enter hoặc click đỉnh đầu. Thao tác kéo không tạo đúng region theo spec, nên expected không thể đạt theo đúng bước.",
+      "suggestion": "Đổi bước vẽ thành click lần lượt từ 3 đỉnh trở lên trên ảnh, rồi double-click để kết thúc, và cập nhật expected tương ứng.",
+      "source_refs": ["§AI01VE.5.2-p1"]
+    },
+    {
+      "id": "",
+      "kind": "ambiguous",
+      "severity": "minor",
+      "req_id": "REQ-AI01VE-AI01-001",
+      "tc_ids": ["TC-AI01VE-AI01-001-09"],
+      "detail": "Key Point được đóng bằng cách click lại đỉnh đầu trong bán kính 8 px. §5.2 chỉ quy định Key Point là đặt các điểm, app tự dựng đường bao, không nêu cách kết thúc (Q-AI01VE-002). Bước đóng hình không xác định được theo spec.",
+      "suggestion": "Ghi rõ cách kết thúc Key Point đã được chốt, hoặc đánh dấu bước đóng và expected là [CẦN XÁC NHẬN] cho đến khi Q-AI01VE-002 được trả lời.",
+      "source_refs": ["§AI01VE.5.2-p1"]
+    },
+    {
+      "id": "",
+      "kind": "not_traceable",
+      "severity": "minor",
+      "req_id": "REQ-AI01VE-AI01-001",
+      "tc_ids": ["TC-AI01VE-AI01-001-10"],
+      "detail": "Case gắn type authorization và dựa trên vai trò người dùng, nhưng spec không có quy định vai trò nào cho thao tác vẽ region. Căn cứ phân quyền không truy được trong spec.",
+      "suggestion": "Đổi thành case thường không gắn vai trò, hoặc bỏ case nếu không có quy tắc phân quyền trong spec.",
+      "source_refs": ["§AI01VE.0-p1"]
+    },
+    {
+      "id": "",
+      "kind": "not_traceable",
+      "severity": "minor",
+      "req_id": "REQ-AI01VE-AI01-001",
+      "tc_ids": ["TC-AI01VE-AI01-001-14"],
+      "detail": "Case error guessing có toàn bộ expected là [CẦN XÁC NHẬN] và không nêu quy tắc spec nào bị kiểm. Với các trường hợp chưa có quy định, case không xác định được điều gì cần đạt.",
+      "suggestion": "Gắn case với quy tắc spec cụ thể đang bị kiểm (ví dụ A-3 hoặc §5.4 Add vertex), hoặc bỏ case cho đến khi spec có quy định.",
+      "source_refs": ["§AI01VE.5.2-p1"]
+    },
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-AI01VE-AI01-002",
+      "tc_ids": ["TC-AI01VE-AI01-002-10", "TC-AI01VE-AI01-002-03", "TC-AI01VE-AI01-002-05"],
+      "detail": "TC-AI01VE-AI01-002-10 kiểm cùng một ý với TC-002-03 và TC-002-05 (chọn nhãn và công cụ). Chỉ khác type authorization không có căn cứ vai trò trong spec.",
+      "suggestion": "Bỏ TC-AI01VE-AI01-002-10 hoặc gộp vào TC-002-03 / TC-002-05.",
+      "source_refs": ["§AI01VE.5.1-p1"]
+    },
+    {
+      "id": "",
+      "kind": "not_traceable",
+      "severity": "minor",
+      "req_id": "REQ-AI01VE-AI01-002",
+      "tc_ids": ["TC-AI01VE-AI01-002-11"],
+      "detail": "Case có covers rỗng và mô tả tương tác của vai trò AI. Spec không định nghĩa vai trò AI nào trong thao tác vẽ, nên không có căn cứ kiểm.",
+      "suggestion": "Bỏ case hoặc chỉ giữ khi spec có quy định vai trò AI cho thao tác này.",
+      "source_refs": ["§AI01VE.0-p1"]
+    },
+    {
+      "id": "",
+      "kind": "not_traceable",
+      "severity": "minor",
+      "req_id": "REQ-AI01VE-AI01-003",
+      "tc_ids": ["TC-AI01VE-AI01-003-10"],
+      "detail": "Case có covers rỗng và dựa trên vai trò AI với ma trận vai trò. Spec và ngữ cảnh chung không có ma trận vai trò nào, nên căn cứ không truy được.",
+      "suggestion": "Bỏ case hoặc thay bằng quy tắc spec có thật.",
+      "source_refs": ["§AI01VE.0-p1"]
+    },
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-AI01VE-AI01-003",
+      "tc_ids": ["TC-AI01VE-AI01-003-09", "TC-AI01VE-AI01-003-02"],
+      "detail": "TC-AI01VE-AI01-003-09 lặp lại TC-AI01VE-AI01-003-02 với nhãn authorization. Không có khác biệt về điều kiện hay kết quả kiểm.",
+      "suggestion": "Bỏ TC-AI01VE-AI01-003-09 hoặc gộp vào TC-AI01VE-AI01-003-02.",
+      "source_refs": ["§AI01VE.5.1-p1"]
+    },
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-AI01VE-AI01-003",
+      "tc_ids": ["TC-AI01VE-AI01-003-05", "TC-AI01VE-AI01-004-09", "TC-AI01VE-AI01-006-05"],
+      "detail": "Ba case cùng kiểm một ý: chưa chọn nhãn thì không bắt đầu vẽ và hiện hint 'Select a component and a label'. Spec §5.1-p2 quy định điều này một lần.",
+      "suggestion": "Giữ một case (ví dụ TC-AI01VE-AI01-003-05) và bỏ hai case còn lại, hoặc giữ mỗi case trên một module khác nhau có lý do rõ.",
+      "source_refs": ["§AI01VE.5.1-p2"]
+    },
+    {
+      "id": "",
+      "kind": "contradicts_spec",
+      "severity": "minor",
+      "req_id": "REQ-AI01VE-AI01-006",
+      "tc_ids": ["TC-AI01VE-AI01-006-05"],
+      "detail": "Step dùng thao tác kéo chuột để vẽ Polygon. §5.2 quy định Polygon là click từng đỉnh. Expected (không có region, hiện hint) vẫn đúng nhưng bước thao tác không đúng spec.",
+      "suggestion": "Đổi thao tác thành click đỉnh (không chọn nhãn) và giữ expected không tạo region và hiện hint.",
+      "source_refs": ["§AI01VE.5.2-p1"]
+    },
+    {
+      "id": "",
+      "kind": "ambiguous",
+      "severity": "minor",
+      "req_id": "REQ-AI01VE-AI01-004",
+      "tc_ids": ["TC-AI01VE-AI01-004-01"],
+      "detail": "Step double-click tại đỉnh thứ 4 và expected 'region từ 4 đỉnh', nhưng không nêu double-click có thêm đỉnh hay không. Spec không làm rõ điều này (điểm mở của REQ-004), nên expected có thể đúng hoặc sai tùy cách hiểu.",
+      "suggestion": "Ghi rõ double-click có thêm đỉnh hay không, hoặc đánh expected là [CẦN XÁC NHẬN] cho đến khi làm rõ.",
+      "source_refs": ["§AI01VE.5.2-p1"]
+    },
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-AI01VE-AI01-004",
+      "tc_ids": ["TC-AI01VE-AI01-004-06", "TC-AI01VE-AI01-007-01"],
+      "detail": "Hai case cùng kiểm double-click ở đỉnh thứ 3 để đóng hình tạo region 3 đỉnh.",
+      "suggestion": "Giữ một case và bỏ case còn lại.",
+      "source_refs": ["§AI01VE.5.2-p1"]
+    },
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-AI01VE-AI01-004",
+      "tc_ids": ["TC-AI01VE-AI01-004-01", "TC-AI01VE-AI01-007-05"],
+      "detail": "Hai case cùng kiểm việc vẽ và đóng polygon 4 đỉnh tạo đúng một region.",
+      "suggestion": "Giữ một case và bỏ case còn lại.",
+      "source_refs": ["§AI01VE.5.2-p1"]
+    },
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-AI01VE-AI01-004",
+      "tc_ids": ["TC-AI01VE-AI01-004-07", "TC-AI01VE-AI01-007-02"],
+      "detail": "Hai case cùng kiểm biên 2 đỉnh (không tạo region). Cùng lớp tương đương.",
+      "suggestion": "Giữ một case và bỏ case còn lại.",
+      "source_refs": ["§AI01VE.5.2-p1"]
+    },
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-AI01VE-AI01-004",
+      "tc_ids": ["TC-AI01VE-AI01-004-10", "TC-AI01VE-AI01-007-04", "TC-AI01VE-AI01-007-07"],
+      "detail": "Ba case cùng kiểm polygon tự cắt (bowtie) bị chặn. Cùng lớp tương đương.",
+      "suggestion": "Giữ một case (ví dụ TC-AI01VE-AI01-004-10) và bỏ hai case còn lại.",
+      "source_refs": ["§AI01VE.5.2-p1"]
+    },
+    {
+      "id": "",
+      "kind": "not_traceable",
+      "severity": "minor",
+      "req_id": "REQ-AI01VE-AI01-004",
+      "tc_ids": ["TC-AI01VE-AI01-004-12", "TC-AI01VE-AI01-004-13"],
+      "detail": "Hai case dựa trên vai trò, và TC-004-13 cite 'ma trận vai trò' với denied_actions. Spec và ngữ cảnh chung không có ma trận vai trò nên căn cứ không truy được.",
+      "suggestion": "Bỏ hai case hoặc thay bằng quy tắc spec có thật.",
+      "source_refs": ["§AI01VE.0-p1"]
+    },
+    {
+      "id": "",
+      "kind": "ambiguous",
+      "severity": "minor",
+      "req_id": "REQ-AI01VE-AI01-007",
+      "tc_ids": ["TC-AI01VE-AI01-007-03"],
+      "detail": "Key Point được kết thúc bằng Enter. Spec không nêu Enter là cách kết thúc Key Point (Q-AI01VE-002), nên bước này không xác định được.",
+      "suggestion": "Dùng cách kết thúc đã chốt, hoặc đánh [CẦN XÁC NHẬN] cho đến khi Q-AI01VE-002 được trả lời.",
+      "source_refs": ["§AI01VE.5.2-p1"]
+    },
+    {
+      "id": "",
+      "kind": "ambiguous",
+      "severity": "major",
+      "req_id": "REQ-AI01VE-AI01-005",
+      "tc_ids": ["TC-AI01VE-AI01-005-01", "TC-AI01VE-AI01-005-02", "TC-AI01VE-AI01-005-03", "TC-AI01VE-AI01-005-04", "TC-AI01VE-AI01-005-10"],
+      "detail": "Step 3 của TC-005-01 có hành động là placeholder '[CẦN XÁC NHẬN - Q-AI01VE-002]' thay vì thao tác cụ thể, nên Key Point không thể hoàn tất. TC-005-02, -03, -04 và -10 phụ thuộc vào cùng bước này, nên không thực thi được.",
+      "suggestion": "Thay placeholder bằng cách kết thúc Key Point đã chốt. Nếu chưa chốt, đánh các case phụ thuộc là [CẦN XÁC NHẬN] thay vì để bước không thực thi được.",
+      "source_refs": ["§AI01VE.5.2-p1"]
+    },
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-AI01VE-AI01-005",
+      "tc_ids": ["TC-AI01VE-AI01-005-03", "TC-AI01VE-AI01-005-04", "TC-AI01VE-AI01-004-05"],
+      "detail": "Ba case cùng kiểm ý: ảnh và bảng không hiển thị tên công cụ. Spec §5.2-p1 quy định công cụ không được lưu hay hiển thị.",
+      "suggestion": "Giữ một case và bỏ hai case còn lại, hoặc gộp các điều kiện vào một case.",
+      "source_refs": ["§AI01VE.5.2-p1"]
+    },
+    {
+      "id": "",
+      "kind": "not_traceable",
+      "severity": "minor",
+      "req_id": "REQ-AI01VE-AI01-005",
+      "tc_ids": ["TC-AI01VE-AI01-005-12"],
+      "detail": "Case mô phỏng mất kết nối mạng, toàn bộ expected là [CẦN XÁC NHẬN] và không có quy tắc spec nào về mất kết nối.",
+      "suggestion": "Bỏ case hoặc gắn với quy tắc spec thực sự liên quan.",
+      "source_refs": ["§AI01VE.0-p1"]
+    },
+    {
+      "id": "",
+      "kind": "wrong_expected",
+      "severity": "major",
+      "req_id": "REQ-AI01VE-AI01-006",
+      "tc_ids": ["TC-AI01VE-AI01-006-10"],
+      "detail": "Expected khẳng định chắc chắn 'Region PN thứ nhất đã tạo không bị mất khi mất kết nối'. Spec không nêu hành vi lưu hay mất region khi mất kết nối, nên expected là tự bịa.",
+      "suggestion": "Đổi expected thành [CẦN XÁC NHẬN] cho đến khi spec quy định hành vi khi mất kết nối.",
+      "source_refs": ["§AI01VE.0-p1"]
+    },
+    {
+      "id": "",
+      "kind": "other",
+      "severity": "minor",
+      "req_id": "REQ-AI01VE-AI01-006",
+      "tc_ids": ["TC-AI01VE-AI01-006-11"],
+      "detail": "Case khai báo covers BR-006-1 nhưng bước thực tế chỉ kiểm double-click không tạo region trùng. Phạm vi kiểm không khớp với BR khai báo.",
+      "suggestion": "Sửa covers cho khớp với hành vi kiểm, hoặc đổi nội dung kiểm cho khớp BR-006-1.",
+      "source_refs": ["§AI01VE.5.2-p1"]
+    },
+    {
+      "id": "",
+      "kind": "ambiguous",
+      "severity": "minor",
+      "req_id": "REQ-AI01VE-AI01-008",
+      "tc_ids": ["TC-AI01VE-AI01-008-02", "TC-AI01VE-AI01-008-09"],
+      "detail": "Hai case đóng Key Point bằng Enter. Spec không nêu Enter là cách kết thúc Key Point (Q-AI01VE-002).",
+      "suggestion": "Dùng cách kết thúc đã chốt, hoặc đánh [CẦN XÁC NHẬN] cho đến khi làm rõ.",
+      "source_refs": ["§AI01VE.5.2-p1"]
+    },
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-AI01VE-AI01-008",
+      "tc_ids": ["TC-AI01VE-AI01-008-02", "TC-AI01VE-AI01-008-09"],
+      "detail": "TC-AI01VE-AI01-008-02 và TC-AI01VE-AI01-008-09 kiểm cùng một ý: Key Point khi đóng bằng Enter tạo region đúng.",
+      "suggestion": "Giữ một case và bỏ case còn lại.",
+      "source_refs": ["§AI01VE.5.2-p1"]
+    },
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-AI01VE-AI01-008",
+      "tc_ids": ["TC-AI01VE-AI01-008-08", "TC-AI01VE-AI01-014-07", "TC-AI01VE-AI01-014-08", "TC-AI01VE-AI01-020-08"],
+      "detail": "Bốn case cùng kiểm việc kéo đỉnh ra ngoài ảnh (hoặc tự cắt) bị từ chối và hình trả về trạng thái cũ. Spec §5.4-p1 quy định một lần.",
+      "suggestion": "Giữ một case (ví dụ TC-AI01VE-AI01-014-07) và bỏ các case còn lại.",
+      "source_refs": ["§AI01VE.5.4-p1"]
+    },
+    {
+      "id": "",
+      "kind": "not_traceable",
+      "severity": "minor",
+      "req_id": "REQ-AI01VE-AI01-008",
+      "tc_ids": ["TC-AI01VE-AI01-008-06", "TC-AI01VE-AI01-008-07"],
+      "detail": "Hai case dựa trên vai trò AI và quyền trên region AI. Spec không có quy định vai trò nào cho thao tác này.",
+      "suggestion": "Bỏ hai case hoặc gắn với quy tắc spec có thật.",
+      "source_refs": ["§AI01VE.0-p1"]
+    },
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-AI01VE-AI01-009",
+      "tc_ids": ["TC-AI01VE-AI01-009-05", "TC-AI01VE-AI01-001-01", "TC-AI01VE-AI01-001-03"],
+      "detail": "TC-AI01VE-AI01-009-05 khai báo covers AC-001-1 và AC-001-2 nhưng kiểm cùng ý với TC-001-01 và TC-001-03 (vẽ Polygon tạo region).",
+      "suggestion": "Bỏ TC-AI01VE-AI01-009-05 hoặc sửa covers và gộp vào TC-001-01.",
+      "source_refs": ["§AI01VE.5.2-p1"]
+    },
+    {
+      "id": "",
+      "kind": "ambiguous",
+      "severity": "minor",
+      "req_id": "REQ-AI01VE-AI01-009",
+      "tc_ids": ["TC-AI01VE-AI01-009-08", "TC-AI01VE-AI01-009-12", "TC-AI01VE-AI01-009-15"],
+      "detail": "Các case đóng Key Point bằng Enter hoặc double-click. Spec không nêu cách kết thúc Key Point (Q-AI01VE-002) nên bước đóng không xác định được theo spec.",
+      "suggestion": "Dùng cách kết thúc đã chốt, hoặc đánh [CẦN XÁC NHẬN] cho đến khi làm rõ.",
+      "source_refs": ["§AI01VE.5.2-p1"]
+    },
+    {
+      "id": "",
+      "kind": "ambiguous",
+      "severity": "minor",
+      "req_id": "REQ-AI01VE-AI01-010",
+      "tc_ids": ["TC-AI01VE-AI01-010-01", "TC-AI01VE-AI01-010-04"],
+      "detail": "Hai case đóng Key Point bằng Enter. Spec không nêu cách kết thúc Key Point (Q-AI01VE-002).",
+      "suggestion": "Dùng cách kết thúc đã chốt, hoặc đánh [CẦN XÁC NHẬN] cho đến khi làm rõ.",
+      "source_refs": ["§AI01VE.5.2-p1"]
+    },
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-AI01VE-AI01-010",
+      "tc_ids": ["TC-AI01VE-AI01-010-21", "TC-AI01VE-AI01-018-20"],
+      "detail": "Cả hai case kiểm Ctrl+V hủy Key Point dở. Spec §5.4-p1 quy định một lần.",
+      "suggestion": "Giữ một case và bỏ case còn lại.",
+      "source_refs": ["§AI01VE.5.4-p1"]
+    },
+    {
+      "id": "",
+      "kind": "not_traceable",
+      "severity": "minor",
+      "req_id": "REQ-AI01VE-AI01-010",
+      "tc_ids": ["TC-AI01VE-AI01-010-22"],
+      "detail": "Case cite 'role_matrix' và 'denied_actions', không có trong spec hay ngữ cảnh chung. Happy path của case trùng TC-010-01 và TC-010-02.",
+      "suggestion": "Bỏ case hoặc gắn với quy tắc spec thực sự kiểm.",
+      "source_refs": ["§AI01VE.0-p1"]
+    },
+    {
+      "id": "",
+      "kind": "not_traceable",
+      "severity": "minor",
+      "req_id": "REQ-AI01VE-AI01-011",
+      "tc_ids": ["TC-AI01VE-AI01-011-09"],
+      "detail": "Case khai báo covers BR-AI01VE-AI01-011-2, nhưng hành vi kiểm (Delete trong lúc kéo vertex) thuộc BR-AI01VE-AI01-022-8. Covers sai BR.",
+      "suggestion": "Sửa covers cho khớp với BR-AI01VE-AI01-022-8, hoặc bỏ case vì đã có TC-022-11 kiểm cùng ý.",
+      "source_refs": ["§AI01VE.5.4-p3"]
+    },
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-AI01VE-AI01-011",
+      "tc_ids": ["TC-AI01VE-AI01-011-09", "TC-AI01VE-AI01-012-12", "TC-AI01VE-AI01-013-19", "TC-AI01VE-AI01-021-12", "TC-AI01VE-AI01-022-11"],
+      "detail": "Năm case cùng kiểm: Delete bị bỏ qua khi đang kéo đỉnh hoặc vùng (edit drag). Spec §5.4-p3 quy định một lần.",
+      "suggestion": "Giữ TC-AI01VE-AI01-022-11 và bỏ các case còn lại, hoặc gộp điều kiện vào một case.",
+      "source_refs": ["§AI01VE.5.4-p3"]
+    },
+    {
+      "id": "",
+      "kind": "not_traceable",
+      "severity": "minor",
+      "req_id": "REQ-AI01VE-AI01-011",
+      "tc_ids": ["TC-AI01VE-AI01-011-11"],
+      "detail": "Case dựa trên 'ma trận vai trò' không có trong spec hay ngữ cảnh chung.",
+      "suggestion": "Bỏ case hoặc gắn với quy tắc spec có thật.",
+      "source_refs": ["§AI01VE.0-p1"]
+    },
+    {
+      "id": "",
+      "kind": "not_traceable",
+      "severity": "minor",
+      "req_id": "REQ-AI01VE-AI01-012",
+      "tc_ids": ["TC-AI01VE-AI01-012-11"],
+      "detail": "Case dựa trên 'ma trận vai trò' không có trong spec hay ngữ cảnh chung.",
+      "suggestion": "Bỏ case hoặc gắn với quy tắc spec có thật.",
+      "source_refs": ["§AI01VE.0-p1"]
+    },
+    {
+      "id": "",
+      "kind": "other",
+      "severity": "minor",
+      "req_id": "REQ-AI01VE-AI01-012",
+      "tc_ids": ["TC-AI01VE-AI01-012-07"],
+      "detail": "Case khai báo covers AC-AI01VE-AI01-012-1 (kéo hợp lệ), nhưng bước kiểm chính là kéo bị từ chối. AC khai báo không được kiểm đúng.",
+      "suggestion": "Sửa covers cho khớp với nội dung kiểm (từ chối), hoặc bổ sung bước kiểm kéo hợp lệ.",
+      "source_refs": ["§AI01VE.5.4-p1"]
+    },
+    {
+      "id": "",
+      "kind": "ambiguous",
+      "severity": "minor",
+      "req_id": "REQ-AI01VE-AI01-012",
+      "tc_ids": ["TC-AI01VE-AI01-012-09", "TC-AI01VE-AI01-014-20", "TC-AI01VE-AI01-015-13"],
+      "detail": "Ba case giả định độ lệch kéo là T+1 px từ điểm nhấn, nhưng spec không quy định độ lệch cụ thể. Expected dựa trên giả định này nên không kiểm được rõ.",
+      "suggestion": "Dùng giá trị kéo cụ thể đã được spec xác nhận, hoặc viết expected dạng so sánh (dưới ngưỡng / trên ngưỡng).",
+      "source_refs": ["§AI01VE.5.4-p1"]
+    },
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-AI01VE-AI01-013",
+      "tc_ids": ["TC-AI01VE-AI01-013-09", "TC-AI01VE-AI01-014-02", "TC-AI01VE-AI01-015-10"],
+      "detail": "Ba case cùng kiểm ưu tiên badge/đỉnh khi click gần cả hai. Spec §5.4-p1 quy định thứ tự ưu tiên một lần.",
+      "suggestion": "Giữ một case và bỏ hai case còn lại.",
+      "source_refs": ["§AI01VE.5.4-p1"]
+    },
+    {
+      "id": "",
+      "kind": "not_traceable",
+      "severity": "minor",
+      "req_id": "REQ-AI01VE-AI01-013",
+      "tc_ids": ["TC-AI01VE-AI01-013-17"],
+      "detail": "Case dựa trên vai trò AI với expected [CẦN XÁC NHẬN]. Spec không có quy định vai trò AI cho thao tác này.",
+      "suggestion": "Bỏ case cho đến khi spec có quy định vai trò.",
+      "source_refs": ["§AI01VE.0-p1"]
+    },
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-AI01VE-AI01-013",
+      "tc_ids": ["TC-AI01VE-AI01-013-12", "TC-AI01VE-AI01-014-19", "TC-AI01VE-AI01-020-09"],
+      "detail": "Ba case cùng kiểm: kéo dưới ngưỡng drag (1 px) không làm thay đổi region. Spec §5.4-p1 quy định một lần.",
+      "suggestion": "Giữ một case và bỏ hai case còn lại.",
+      "source_refs": ["§AI01VE.5.4-p1"]
+    },
+    {
+      "id": "",
+      "kind": "ambiguous",
+      "severity": "minor",
+      "req_id": "REQ-AI01VE-AI01-014",
+      "tc_ids": ["TC-AI01VE-AI01-013-14", "TC-AI01VE-AI01-014-15", "TC-AI01VE-AI01-014-17", "TC-AI01VE-AI01-015-11", "TC-AI01VE-AI01-015-21"],
+      "detail": "Không nhất quán khi kiểm biên ngưỡng. TC-013-14 đánh biên 13 px là [CẦN XÁC NHẬN], trong khi TC-014-15 (biên 8 px), TC-014-17 (biên 6 px), TC-015-11 và TC-015-21 khẳng định biên bao gồm mà không xác nhận. Spec §5.4-p1 không nêu biên có bao gồm hay không.",
+      "suggestion": "Đánh [CẦN XÁC NHẬN] cho tất cả các biên ngưỡng (8 px, 6 px, 13 px) hoặc xác nhận chung quy tắc biên trong spec.",
+      "source_refs": ["§AI01VE.5.4-p1"]
+    },
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-AI01VE-AI01-014",
+      "tc_ids": ["TC-AI01VE-AI01-014-04", "TC-AI01VE-AI01-012-01"],
+      "detail": "Hai case cùng kiểm kéo vùng bên trong region là một undo step và chuyển Auto sang Manual.",
+      "suggestion": "Giữ một case và bỏ case còn lại.",
+      "source_refs": ["§AI01VE.5.4-p1"]
+    },
+    {
+      "id": "",
+      "kind": "not_traceable",
+      "severity": "minor",
+      "req_id": "REQ-AI01VE-AI01-014",
+      "tc_ids": ["TC-AI01VE-AI01-014-22", "TC-AI01VE-AI01-014-23"],
+      "detail": "Hai case dựa trên vai trò, và TC-014-23 cite 'ma trận vai trò'. Spec không có quy định vai trò. TC-014-22 còn trùng TC-011-03.",
+      "suggestion": "Bỏ hai case hoặc gắn với quy tắc spec có thật.",
+      "source_refs": ["§AI01VE.0-p1"]
+    },
+    {
+      "id": "",
+      "kind": "wrong_expected",
+      "severity": "minor",
+      "req_id": "REQ-AI01VE-AI01-015",
+      "tc_ids": ["TC-AI01VE-AI01-015-09"],
+      "detail": "Test data ghi giao điểm của cạnh A→M và B→C là (300,180), nhưng giao điểm tính đúng là (300,260). Dữ liệu sai nhưng polygon vẫn tự cắt nên kết quả không đổi.",
+      "suggestion": "Sửa test_data thành giao điểm đúng (300,260), hoặc bỏ phần ghi tọa độ giao điểm.",
+      "source_refs": ["§AI01VE.5.4-p1"]
+    },
+    {
+      "id": "",
+      "kind": "wrong_expected",
+      "severity": "minor",
+      "req_id": "REQ-AI01VE-AI01-015",
+      "tc_ids": ["TC-AI01VE-AI01-015-10"],
+      "detail": "Test data ghi khoảng cách tới đỉnh B khoảng 5.4 px, nhưng khoảng cách tính được khoảng 5.83 px. Số liệu sai so với dữ liệu thực.",
+      "suggestion": "Sửa số liệu thành khoảng 5.8 px, hoặc bỏ số liệu nếu không cần.",
+      "source_refs": ["§AI01VE.5.4-p1"]
+    },
+    {
+      "id": "",
+      "kind": "other",
+      "severity": "minor",
+      "req_id": "REQ-AI01VE-AI01-015",
+      "tc_ids": ["TC-AI01VE-AI01-015-14"],
+      "detail": "Các điểm kiểm (khoảng 0.001 px từ đỉnh) nằm trong vùng 8 px của đỉnh. Kết quả do vùng đỉnh gây ra, không tách được quy tắc 0.001 px. Case không kiểm đúng quy tắc khai báo.",
+      "suggestion": "Chọn điểm nằm ngoài vùng 8 px của đỉnh để kiểm quy tắc 0.001 px, hoặc đổi mô tả thành kiểm vùng đỉnh.",
+      "source_refs": ["§AI01VE.5.4-p1"]
+    },
+    {
+      "id": "",
+      "kind": "not_traceable",
+      "severity": "minor",
+      "req_id": "REQ-AI01VE-AI01-015",
+      "tc_ids": ["TC-AI01VE-AI01-015-16", "TC-AI01VE-AI01-015-17"],
+      "detail": "Hai case cite 'ma trận vai trò' không có trong spec hay ngữ cảnh chung.",
+      "suggestion": "Bỏ hai case hoặc gắn với quy tắc spec có thật.",
+      "source_refs": ["§AI01VE.0-p1"]
+    },
+    {
+      "id": "",
+      "kind": "not_traceable",
+      "severity": "minor",
+      "req_id": "REQ-AI01VE-AI01-016",
+      "tc_ids": ["TC-AI01VE-AI01-016-07", "TC-AI01VE-AI01-016-08"],
+      "detail": "TC-016-07 là authorization trùng TC-016-06 về điều kiện. TC-016-08 dựa trên vai trò AI với covers rỗng và ma trận vai trò không có trong spec.",
+      "suggestion": "Bỏ hai case hoặc gắn với quy tắc spec có thật.",
+      "source_refs": ["§AI01VE.0-p1"]
+    },
+    {
+      "id": "",
+      "kind": "not_traceable",
+      "severity": "minor",
+      "req_id": "REQ-AI01VE-AI01-013",
+      "tc_ids": ["TC-AI01VE-AI01-013-16", "TC-AI01VE-AI01-016-05"],
+      "detail": "Hai case kiểm một bộ đếm trên UI ('summary' ở TC-013-16, 'Auto ×' / 'Manual ×' ở TC-016-05). Spec không mô tả bộ đếm này nên expected không có căn cứ.",
+      "suggestion": "Bỏ bộ đếm khỏi expected, hoặc thêm vào spec trước khi kiểm.",
+      "source_refs": ["§AI01VE.5.4-p1"]
+    },
+    {
+      "id": "",
+      "kind": "ambiguous",
+      "severity": "minor",
+      "req_id": "REQ-AI01VE-AI01-017",
+      "tc_ids": ["TC-AI01VE-AI01-017-01", "TC-AI01VE-AI01-017-08"],
+      "detail": "Bước có expected rỗng: TC-017-01 bước 2 (Ctrl+C) và TC-017-08 bước 1. Không có kết quả nào để so sánh nên bước không đo được.",
+      "suggestion": "Điền expected theo §5.4-p1 (Ctrl+C không làm gì khi chưa chọn, hoặc sao chép vào clipboard) hoặc viết kết quả kiểm cụ thể.",
+      "source_refs": ["§AI01VE.5.4-p1"]
+    },
+    {
+      "id": "",
+      "kind": "not_traceable",
+      "severity": "minor",
+      "req_id": "REQ-AI01VE-AI01-017",
+      "tc_ids": ["TC-AI01VE-AI01-017-05", "TC-AI01VE-AI01-017-06"],
+      "detail": "TC-017-05 là authorization dựa trên vai trò. TC-017-06 dựa trên vai trò AI với ma trận vai trò không có trong spec và covers rỗng.",
+      "suggestion": "Bỏ hai case hoặc gắn với quy tắc spec có thật.",
+      "source_refs": ["§AI01VE.0-p1"]
+    },
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-AI01VE-AI01-018",
+      "tc_ids": ["TC-AI01VE-AI01-018-15", "TC-AI01VE-AI01-019-19"],
+      "detail": "Hai case cùng kiểm paste bị từ chối khi kích thước ảnh khác nguồn. Spec §5.4-p1 quy định một lần.",
+      "suggestion": "Giữ TC-AI01VE-AI01-018-15 và bỏ TC-AI01VE-AI01-019-19.",
+      "source_refs": ["§AI01VE.5.4-p1"]
+    },
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-AI01VE-AI01-018",
+      "tc_ids": ["TC-AI01VE-AI01-018-20", "TC-AI01VE-AI01-010-21"],
+      "detail": "Cả hai case kiểm Ctrl+V hủy Key Point dở. (Trùng với finding của REQ-010.)",
+      "suggestion": "Giữ một case và bỏ case còn lại.",
+      "source_refs": ["§AI01VE.5.4-p1"]
+    },
+    {
+      "id": "",
+      "kind": "not_traceable",
+      "severity": "minor",
+      "req_id": "REQ-AI01VE-AI01-018",
+      "tc_ids": ["TC-AI01VE-AI01-018-21", "TC-AI01VE-AI01-018-22"],
+      "detail": "TC-018-21 là authorization trùng TC-018-01. TC-018-22 dựa trên vai trò AI với ma trận vai trò không có trong spec.",
+      "suggestion": "Bỏ hai case hoặc gắn với quy tắc spec có thật.",
+      "source_refs": ["§AI01VE.0-p1"]
+    },
+    {
+      "id": "",
+      "kind": "ambiguous",
+      "severity": "minor",
+      "req_id": "REQ-AI01VE-AI01-019",
+      "tc_ids": ["TC-AI01VE-AI01-019-05"],
+      "detail": "Case nói kiểm thứ tự sao chép theo bảng, nhưng chỉ kiểm tập region được dán. Expected thứ tự là [CẦN XÁC NHẬN], nên kết quả chính không quan sát được.",
+      "suggestion": "Bỏ phần thứ tự khỏi mục tiêu kiểm, hoặc kiểm thứ tự trên bảng sau khi dán.",
+      "source_refs": ["§AI01VE.5.4-p1"]
+    },
+    {
+      "id": "",
+      "kind": "ambiguous",
+      "severity": "minor",
+      "req_id": "REQ-AI01VE-AI01-019",
+      "tc_ids": ["TC-AI01VE-AI01-019-07"],
+      "detail": "Precondition chế độ composite không được đánh [CẦN XÁC NHẬN], trong khi TC-018-07 cùng điều kiện được đánh. Không nhất quán về mức độ xác nhận.",
+      "suggestion": "Đánh [CẦN XÁC NHẬN] cho precondition composite như TC-018-07.",
+      "source_refs": ["§AI01VE.5.4-p1"]
+    },
+    {
+      "id": "",
+      "kind": "not_traceable",
+      "severity": "minor",
+      "req_id": "REQ-AI01VE-AI01-019",
+      "tc_ids": ["TC-AI01VE-AI01-019-15", "TC-AI01VE-AI01-019-16"],
+      "detail": "TC-019-15 là authorization trùng về điều kiện với case khác. TC-019-16 dựa trên vai trò AI với covers rỗng và ma trận vai trò không có trong spec.",
+      "suggestion": "Bỏ hai case hoặc gắn với quy tắc spec có thật.",
+      "source_refs": ["§AI01VE.0-p1"]
+    },
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-AI01VE-AI01-020",
+      "tc_ids": ["TC-AI01VE-AI01-020-10", "TC-AI01VE-AI01-011-06"],
+      "detail": "Hai case cùng kiểm kéo ở chế độ không edit không thay đổi region.",
+      "suggestion": "Giữ một case và bỏ case còn lại.",
+      "source_refs": ["§AI01VE.5.4-p1"]
+    },
+    {
+      "id": "",
+      "kind": "not_traceable",
+      "severity": "minor",
+      "req_id": "REQ-AI01VE-AI01-020",
+      "tc_ids": ["TC-AI01VE-AI01-020-11"],
+      "detail": "Case dựa trên vai trò AI với ma trận vai trò không có trong spec.",
+      "suggestion": "Bỏ case hoặc gắn với quy tắc spec có thật.",
+      "source_refs": ["§AI01VE.0-p1"]
+    },
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-AI01VE-AI01-021",
+      "tc_ids": ["TC-AI01VE-AI01-021-03", "TC-AI01VE-AI01-021-05", "TC-AI01VE-AI01-021-06", "TC-AI01VE-AI01-022-01", "TC-AI01VE-AI01-022-05", "TC-AI01VE-AI01-022-06"],
+      "detail": "Các case Delete region được chọn (ở frame hiện tại, frame khác, region ẩn) bị kiểm lặp giữa REQ-021 và REQ-022: TC-021-03 với TC-022-01, TC-021-05 với TC-022-06, TC-021-06 với TC-022-05.",
+      "suggestion": "Giữ một bộ case cho mỗi điều kiện (REQ-022 là nguồn chính) và bỏ bản trùng ở REQ-021.",
+      "source_refs": ["§AI01VE.5.4-p3"]
+    },
+    {
+      "id": "",
+      "kind": "not_traceable",
+      "severity": "minor",
+      "req_id": "REQ-AI01VE-AI01-021",
+      "tc_ids": ["TC-AI01VE-AI01-021-08"],
+      "detail": "Case dựa trên vai trò AI với ma trận vai trò không có trong spec và covers rỗng.",
+      "suggestion": "Bỏ case hoặc gắn với quy tắc spec có thật.",
+      "source_refs": ["§AI01VE.0-p1"]
+    },
+    {
+      "id": "",
+      "kind": "contradicts_spec",
+      "severity": "major",
+      "req_id": "REQ-AI01VE-AI01-022",
+      "tc_ids": ["TC-AI01VE-AI01-022-10"],
+      "detail": "Precondition và test data dựa trên thao tác giữ chuột kéo vòng tròn để vẽ Polygon. §5.2 quy định Polygon là click từng đỉnh, không phải kéo. Expected 'hình vẽ được xử lý theo quy tắc vẽ Polygon bình thường' cũng không xác định được kết quả cụ thể.",
+      "suggestion": "Đổi thành click từng đỉnh tạo Polygon dở (chưa double-click), rồi nhấn Delete và kiểm region không bị xóa.",
+      "source_refs": ["§AI01VE.5.2-p1", "§AI01VE.5.4-p3"]
+    },
+    {
+      "id": "",
+      "kind": "ambiguous",
+      "severity": "minor",
+      "req_id": "REQ-AI01VE-AI01-022",
+      "tc_ids": ["TC-AI01VE-AI01-022-14"],
+      "detail": "Bước 'Chọn một region trong module có vẽ bị tắt (nếu có)' có điều kiện, và module cùng region đều là [CẦN XÁC NHẬN]. Bước không chắc chắn được thực thi nên kết quả có thể không kiểm được gì.",
+      "suggestion": "Xác định module có vẽ bị tắt cụ thể trong điều kiện trước, rồi bỏ điều kiện 'nếu có'.",
+      "source_refs": ["§AI01VE.5.4-p3"]
+    },
+    {
+      "id": "",
+      "kind": "contradicts_spec",
+      "severity": "major",
+      "req_id": "REQ-AI01VE-AI01-023",
+      "tc_ids": ["TC-AI01VE-AI01-023-01", "TC-AI01VE-AI01-023-02", "TC-AI01VE-AI01-023-03", "TC-AI01VE-AI01-023-08", "TC-AI01VE-AI01-023-16"],
+      "detail": "Năm case tạo region Polygon bằng thao tác kéo chuột ~50 px. §5.2 quy định Polygon là click từng đỉnh, không phải kéo. Thao tác tạo region không đúng spec nên các expected về region được tạo không truy được.",
+      "suggestion": "Đổi bước tạo region thành click từ 3 đỉnh trở lên rồi double-click để kết thúc, giữ nguyên expected.",
+      "source_refs": ["§AI01VE.5.2-p1"]
+    },
+    {
+      "id": "",
+      "kind": "ambiguous",
+      "severity": "minor",
+      "req_id": "REQ-AI01VE-AI01-023",
+      "tc_ids": ["TC-AI01VE-AI01-023-07", "TC-AI01VE-AI01-023-08"],
+      "detail": "Hai case tạo Key Point và đóng bằng double-click. Spec không nêu cách kết thúc Key Point (Q-AI01VE-002), nên bước đóng không xác định được theo spec.",
+      "suggestion": "Dùng cách kết thúc Key Point đã chốt, hoặc đánh [CẦN XÁC NHẬN] cho bước đóng.",
+      "source_refs": ["§AI01VE.5.2-p1"]
+    },
+    {
+      "id": "",
+      "kind": "not_traceable",
+      "severity": "minor",
+      "req_id": "REQ-AI01VE-AI01-023",
+      "tc_ids": ["TC-AI01VE-AI01-023-04", "TC-AI01VE-AI01-023-09", "TC-AI01VE-AI01-023-10"],
+      "detail": "Các precondition dùng thao tác 'Sync AI Data' và vai trò AI / Người dùng. Spec không định nghĩa thao tác Sync AI Data, và không có quy định vai trò nào, nên điều kiện chuẩn bị không truy được.",
+      "suggestion": "Thay 'Sync AI Data' bằng cách chuẩn bị dữ liệu region Auto đã được spec mô tả, và bỏ điều kiện vai trò không có căn cứ.",
+      "source_refs": ["§AI01VE.5.4-p1"]
+    },
+    {
+      "id": "",
+      "kind": "not_traceable",
+      "severity": "minor",
+      "req_id": "REQ-AI01VE-AI01-023",
+      "tc_ids": ["TC-AI01VE-AI01-023-11", "TC-AI01VE-AI01-023-12", "TC-AI01VE-AI01-023-13", "TC-AI01VE-AI01-023-14", "TC-AI01VE-AI01-023-15"],
+      "detail": "Năm case kiểm việc nạp file feedback có giá trị source, module, inner, ai_original hoặc slice không hợp lệ. Spec §5.4-p3 là quy tắc Delete và không có quy định xác thực khi nạp file. Các expected đều là [CẦN XÁC NHẬN], nên không có căn cứ kiểm. Giá trị hợp lệ có thể suy ra từ §5.6 (chưa được gắn thẻ).",
+      "suggestion": "Thêm câu hỏi mở về xác thực khi nạp file vào spec, hoặc bỏ các case cho đến khi có quy định. Nếu giữ, trích §5.6 làm căn cứ cho giá trị hợp lệ.",
+      "source_refs": ["§AI01VE.5.4-p3"]
+    },
+    {
+      "id": "",
+      "kind": "not_traceable",
+      "severity": "minor",
+      "req_id": "REQ-AI01VE-AI01-023",
+      "tc_ids": ["TC-AI01VE-AI01-023-01", "TC-AI01VE-AI01-023-03", "TC-AI01VE-AI01-023-05", "TC-AI01VE-AI01-023-06", "TC-AI01VE-AI01-023-17", "TC-AI01VE-AI01-023-18"],
+      "detail": "Các expected về 12 trường của Region, source = Manual khi tạo, frame_time / slice_offset lúc tạo đều dựa vào mục 5.4 Create và mục 5.6 Data model, là các đoạn không được gắn thẻ. source_refs chỉ trỏ đến §5.4-p3 (quy tắc Delete) hoặc §5.2-p1 nên không chứng minh được expected.",
+      "suggestion": "Trích đúng đoạn có thật (mục 5.4 Create và 5.6) bằng ID được gắn thẻ trong spec, hoặc yêu cầu spec gắn thẻ các đoạn này.",
+      "source_refs": ["§AI01VE.5.4-p3"]
+    }
+  ]
+}

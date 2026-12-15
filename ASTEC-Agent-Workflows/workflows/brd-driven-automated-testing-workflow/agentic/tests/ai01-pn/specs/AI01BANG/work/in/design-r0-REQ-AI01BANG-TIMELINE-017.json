@@ -1,0 +1,141 @@
+{
+ "task_id": "design-r0-REQ-AI01BANG-TIMELINE-017",
+ "agent": "testgen:test-designer",
+ "run_dir": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01BANG",
+ "output": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01BANG\\work\\out\\design-r0-REQ-AI01BANG-TIMELINE-017.json",
+ "schema": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\schemas\\design_result.json",
+ "read": [
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01BANG\\context\\shared.md",
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01BANG\\spec_tagged.md",
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\templates\\testcases\\tc-ai-01-pn.json"
+ ],
+ "spec_id": "AI01BANG",
+ "context_hash": "c7bb568cc0dd6d901b545b578315698a60a0f2c04612650ad4f0e6a05837c506",
+ "extra_hash": "baa0e07a3481476f8c2221cf8bf24a8fc1ad078adc9768dd8b73ae9075edfc36",
+ "data": {
+  "requirement": {
+   "id": "REQ-AI01BANG-TIMELINE-017",
+   "title": "Ngưỡng bắt đầu kéo marker",
+   "type": "functional",
+   "module": "TIMELINE",
+   "description": "Kéo chỉ bắt đầu sau khoảng cách QApplication::startDragDistance(); press + release trên marker dưới ngưỡng thì không làm gì.",
+   "source_refs": [
+    "§AI01BANG.3.1-p4"
+   ],
+   "actors": [
+    "Người dùng (annotator)"
+   ],
+   "preconditions": [
+    "Press trên marker"
+   ],
+   "business_rules": [
+    {
+     "id": "BR-AI01BANG-TIMELINE-017-1",
+     "text": "Kéo bắt đầu sau `QApplication::startDragDistance()`."
+    },
+    {
+     "id": "BR-AI01BANG-TIMELINE-017-2",
+     "text": "Press + release trên marker dưới ngưỡng này: không làm gì (không đổi frame)."
+    }
+   ],
+   "acceptance_criteria": [
+    {
+     "id": "AC-AI01BANG-TIMELINE-017-1",
+     "text": "Press rồi release tại chỗ trên marker: frame không đổi."
+    },
+    {
+     "id": "AC-AI01BANG-TIMELINE-017-2",
+     "text": "Di chuyển vượt ngưỡng: bắt đầu scrub."
+    }
+   ],
+   "related_req_ids": [
+    "REQ-AI01BANG-TIMELINE-014"
+   ],
+   "ambiguities": [
+    "Giá trị startDragDistance phụ thuộc nền tảng, spec không nêu số px."
+   ]
+  },
+  "related_requirements": [
+   {
+    "id": "REQ-AI01BANG-TIMELINE-014",
+    "title": "Kéo marker: vùng bắt (hit area)",
+    "type": "functional",
+    "module": "TIMELINE",
+    "description": "Nhấn vào marker (đường hoặc tam giác) rồi kéo ngang để scrub; hit area là ±6 px quanh đường, cao bằng label lane + phase band, cộng thêm bounding box của tam giác.",
+    "source_refs": [
+     "§AI01BANG.3.1-p4"
+    ],
+    "actors": [
+     "Người dùng (annotator)"
+    ],
+    "preconditions": [
+     "Có frame hiện tại"
+    ],
+    "business_rules": [
+     {
+      "id": "BR-AI01BANG-TIMELINE-014-1",
+      "text": "Hit area = ±6 px quanh đường marker, toàn bộ chiều cao label lane + phase band, cộng bounding box của tam giác."
+     },
+     {
+      "id": "BR-AI01BANG-TIMELINE-014-2",
+      "text": "Trong hit area, marker ưu tiên hơn click-to-navigate và hơn quy tắc vùng mờ."
+     }
+    ],
+    "acceptance_criteria": [
+     {
+      "id": "AC-AI01BANG-TIMELINE-014-1",
+      "text": "Press cách đường marker 6 px (biên): bắt marker; cách 7 px: không bắt marker (xử lý như click thường)."
+     },
+     {
+      "id": "AC-AI01BANG-TIMELINE-014-2",
+      "text": "Press vào tam giác bắt được marker."
+     },
+     {
+      "id": "AC-AI01BANG-TIMELINE-014-3",
+      "text": "Press ở phần hit area nằm ngoài vùng hợp lệ vẫn bắt marker."
+     }
+    ],
+    "related_req_ids": [
+     "REQ-AI01BANG-TIMELINE-010",
+     "REQ-AI01BANG-TIMELINE-015"
+    ],
+    "ambiguities": [
+     "Spec không nêu rõ ±6 px bao gồm hay loại trừ giá trị biên chính xác."
+    ]
+   }
+  ],
+  "role_matrix": [
+   {
+    "role": "Người dùng (annotator)",
+    "allowed_actions": [
+     "Hover timeline để xem tooltip",
+     "Click/nhấn trong phạm vi hợp lệ để nhảy tới frame gần nhất",
+     "Kéo marker frame hiện tại để scrub; Esc để huỷ kéo",
+     "Click hàng bảng để chọn và nhảy tới frame/slice; double-click để vào edit mode",
+     "Sửa region (kéo đỉnh, thêm đỉnh trên cạnh, Delete vertex bằng chuột phải) khi đang ở edit mode",
+     "Hide / Remove region bằng biểu tượng mắt / thùng rác"
+    ],
+    "denied_actions": [
+     "Click vào vùng mờ trước frame đầu / sau frame cuối (bị bỏ qua)",
+     "Kéo đường \"現在\" (không kéo được)",
+     "Sửa record không ở edit mode (chỉ record đang ở edit mode sửa được, §3.6)",
+     "Thao tác kéo vi phạm A-3 / A-5 (bị từ chối khi thả)"
+    ]
+   }
+  ],
+  "open_questions": [
+   {
+    "id": "Q-AI01BANG-010",
+    "question": "Giá trị QApplication::startDragDistance() mong đợi (px) cho ngưỡng kéo, và xử lý khi con trỏ cách đều hai frame khi snap là gì?",
+    "source_refs": [
+     "§AI01BANG.3.1-p4"
+    ],
+    "impacted_req_ids": [
+     "REQ-AI01BANG-TIMELINE-017",
+     "REQ-AI01BANG-TIMELINE-012",
+     "REQ-AI01BANG-TIMELINE-015"
+    ]
+   }
+  ]
+ }
+}

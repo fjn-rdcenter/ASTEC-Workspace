@@ -1,0 +1,539 @@
+{
+  "req_id": "REQ-AI01VE-AI01-004",
+  "test_cases": [
+    {
+      "id": "TC-AI01VE-AI01-004-01",
+      "title": "Double-click đóng hình Polygon với 4 đỉnh tạo region PN",
+      "req_ids": [
+        "REQ-AI01VE-AI01-004"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-004-1",
+        "BR-AI01VE-AI01-004-2",
+        "AC-AI01VE-AI01-004-1"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "State transition (đang vẽ -> đã đóng)",
+      "preconditions": [
+        "Đã chọn component Polygon và nhãn PN.",
+        "Ảnh đang hiển thị frame F và slice S hiện tại; frame + slice này chưa có region nào."
+      ],
+      "test_data": [
+        "Đỉnh 1 (200,200), đỉnh 2 (400,200), đỉnh 3 (400,400), đỉnh 4 (200,400) tọa độ màn hình.",
+        "Double-click tại đỉnh 4 (200,400)."
+      ],
+      "steps": [
+        {
+          "action": "Click lần lượt 4 đỉnh: (200,200), (400,200), (400,400), (200,400).",
+          "expected": "Mỗi click thêm 1 đỉnh đúng vị trí; hình chưa đóng, chưa có region."
+        },
+        {
+          "action": "Double-click tại (200,400).",
+          "expected": "Hình đóng; region PN được tạo. [CẦN XÁC NHẬN] số đỉnh của region sau double-click (spec không nêu double-click có thêm đỉnh hay không)."
+        },
+        {
+          "action": "Quan sát ảnh và bảng Feedback.",
+          "expected": "Region hiện trên ảnh với màu nhãn PN (base #E53935) và có badge số; bảng thêm 1 hàng cho region mới."
+        }
+      ],
+      "expected_result": "1. Hình đóng ngay sau double-click; region PN được tạo. [CẦN XÁC NHẬN] số đỉnh của region sau double-click.\n2. Ảnh hiện region màu PN có badge số; bảng có thêm đúng 1 hàng.",
+      "source_refs": [
+        "§AI01VE.5.1-p2",
+        "§AI01VE.5.2-p1",
+        "§AI01VE.3.5-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-004-02",
+      "title": "Phím Enter đóng hình Polygon với 4 đỉnh tạo region",
+      "req_ids": [
+        "REQ-AI01VE-AI01-004"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-004-2",
+        "AC-AI01VE-AI01-004-2"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "State transition (đang vẽ -> đã đóng)",
+      "preconditions": [
+        "Đã chọn component Polygon và nhãn PN.",
+        "Ảnh đang hiển thị frame F và slice S hiện tại; frame + slice này chưa có region nào."
+      ],
+      "test_data": [
+        "Đỉnh 1 (200,200), đỉnh 2 (400,200), đỉnh 3 (400,400), đỉnh 4 (200,400) tọa độ màn hình.",
+        "Phím Enter sau đỉnh 4."
+      ],
+      "steps": [
+        {
+          "action": "Click lần lượt 4 đỉnh: (200,200), (400,200), (400,400), (200,400).",
+          "expected": "Mỗi click thêm 1 đỉnh; hình chưa đóng."
+        },
+        {
+          "action": "Nhấn phím Enter.",
+          "expected": "Hình đóng; region được tạo từ 4 đỉnh đã click."
+        }
+      ],
+      "expected_result": "1. Hình đóng khi nhấn Enter, region PN được tạo với 4 đỉnh đã click; bảng có thêm 1 hàng.",
+      "source_refs": [
+        "§AI01VE.5.1-p2",
+        "§AI01VE.5.2-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-004-03",
+      "title": "Click vào đỉnh đầu tiên đóng hình Polygon với 4 đỉnh tạo region",
+      "req_ids": [
+        "REQ-AI01VE-AI01-004"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-004-2",
+        "AC-AI01VE-AI01-004-3"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "State transition (đang vẽ -> đã đóng)",
+      "preconditions": [
+        "Đã chọn component Polygon và nhãn PN.",
+        "Ảnh đang hiển thị frame F và slice S hiện tại; frame + slice này chưa có region nào."
+      ],
+      "test_data": [
+        "Đỉnh 1 (200,200), đỉnh 2 (400,200), đỉnh 3 (400,400), đỉnh 4 (200,400) tọa độ màn hình.",
+        "Click tiếp tại đỉnh đầu tiên (200,200)."
+      ],
+      "steps": [
+        {
+          "action": "Click lần lượt 4 đỉnh: (200,200), (400,200), (400,400), (200,400).",
+          "expected": "Mỗi click thêm 1 đỉnh; hình chưa đóng."
+        },
+        {
+          "action": "Click đúng vào đỉnh đầu tiên (200,200).",
+          "expected": "Hình đóng; region PN được tạo. [CẦN XÁC NHẬN] số đỉnh của region sau thao tác click đỉnh đầu tiên (spec không nêu)."
+        }
+      ],
+      "expected_result": "1. Hình đóng khi click vào đỉnh đầu tiên, region PN được tạo; bảng có thêm 1 hàng. [CẦN XÁC NHẬN] số đỉnh của region.",
+      "source_refs": [
+        "§AI01VE.5.1-p2",
+        "§AI01VE.5.2-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-004-04",
+      "title": "Mỗi click thêm đỉnh theo đúng thứ tự, chưa đóng thì chưa có region",
+      "req_ids": [
+        "REQ-AI01VE-AI01-004"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-004-1"
+      ],
+      "type": "happy",
+      "priority": "medium",
+      "technique": "Error guessing (kiểm thứ tự đỉnh)",
+      "preconditions": [
+        "Đã chọn component Polygon và nhãn PN.",
+        "Frame + slice hiện tại chưa có region nào."
+      ],
+      "test_data": [
+        "Click theo thứ tự: (200,200), (400,200), (300,400)."
+      ],
+      "steps": [
+        {
+          "action": "Click đỉnh thứ nhất (200,200).",
+          "expected": "Đỉnh 1 xuất hiện tại đúng vị trí click."
+        },
+        {
+          "action": "Click đỉnh thứ hai (400,200), rồi đỉnh thứ ba (300,400).",
+          "expected": "Mỗi đỉnh xuất hiện ngay sau click, nối theo đúng thứ tự click (1 -> 2 -> 3); chưa có region trong bảng."
+        }
+      ],
+      "expected_result": "1. Mỗi click thêm đúng 1 đỉnh tại vị trí click, nối theo thứ tự click; khi chưa đóng hình, chưa có region và bảng không có hàng mới.",
+      "source_refs": [
+        "§AI01VE.5.2-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-004-05",
+      "title": "Region lưu kết quả là Polygon, không hiển thị tên công cụ",
+      "req_ids": [
+        "REQ-AI01VE-AI01-004"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-004-3"
+      ],
+      "type": "happy",
+      "priority": "medium",
+      "technique": "Decision table (công cụ -> kết quả lưu)",
+      "preconditions": [
+        "Đã chọn component Polygon và nhãn PN.",
+        "Frame + slice hiện tại chưa có region nào."
+      ],
+      "test_data": [
+        "Vẽ 4 đỉnh (200,200), (400,200), (400,400), (200,400), đóng bằng phím Enter."
+      ],
+      "steps": [
+        {
+          "action": "Vẽ và đóng hình bằng công cụ Polygon như test data.",
+          "expected": "Region PN được tạo."
+        },
+        {
+          "action": "Kiểm tra dữ liệu region được lưu và nhãn trên ảnh, bảng.",
+          "expected": "Region lưu dưới dạng Polygon; trên ảnh, bảng và vùng Annotate không hiển thị tên công cụ 'Polygon'."
+        }
+      ],
+      "expected_result": "1. Region được lưu là một Polygon; tên công cụ Polygon không xuất hiện trên ảnh, trong bảng hay vùng Annotate.",
+      "source_refs": [
+        "§AI01VE.5.2-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-004-06",
+      "title": "Ranh giới đúng 3 đỉnh rồi double-click: hình đóng tạo region",
+      "req_ids": [
+        "REQ-AI01VE-AI01-004",
+        "REQ-AI01VE-AI01-007"
+      ],
+      "covers": [
+        "AC-AI01VE-AI01-004-1",
+        "BR-AI01VE-AI01-004-2",
+        "AC-AI01VE-AI01-007-2"
+      ],
+      "type": "boundary",
+      "priority": "high",
+      "technique": "BVA (min = 3 đỉnh)",
+      "preconditions": [
+        "Đã chọn component Polygon và nhãn PN.",
+        "Frame + slice hiện tại chưa có region nào."
+      ],
+      "test_data": [
+        "3 đỉnh (200,200), (400,200), (300,400) không tự cắt; double-click tại đỉnh 3 (300,400)."
+      ],
+      "steps": [
+        {
+          "action": "Click lần lượt 3 đỉnh (200,200), (400,200), (300,400).",
+          "expected": "3 đỉnh hiện đúng vị trí; hình chưa đóng."
+        },
+        {
+          "action": "Double-click tại (300,400).",
+          "expected": "Hình đóng; region PN được tạo."
+        }
+      ],
+      "expected_result": "1. Với đúng 3 đỉnh (giá trị min), double-click đóng hình và region PN được tạo.",
+      "source_refs": [
+        "§AI01VE.5.2-p1",
+        "§AI01VE.5.1-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-004-07",
+      "title": "Dưới 3 đỉnh: Enter, click đỉnh đầu và double-click đều không đóng hình",
+      "req_ids": [
+        "REQ-AI01VE-AI01-004",
+        "REQ-AI01VE-AI01-007"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-004-2",
+        "AC-AI01VE-AI01-007-1"
+      ],
+      "type": "boundary",
+      "priority": "high",
+      "technique": "BVA (min - 1 = 2 đỉnh)",
+      "preconditions": [
+        "Đã chọn component Polygon và nhãn PN.",
+        "Frame + slice hiện tại chưa có region nào."
+      ],
+      "test_data": [
+        "2 đỉnh (200,200), (400,200).",
+        "Lặp lại 3 lần, mỗi lần bắt đầu bằng 2 đỉnh mới (hủy shape dở bằng Esc trước mỗi lần)."
+      ],
+      "steps": [
+        {
+          "action": "Click 2 đỉnh (200,200), (400,200), nhấn Enter.",
+          "expected": "[CẦN XÁC NHẬN] nội dung thông báo lỗi; hình không đóng, không tạo region, còn 2 đỉnh."
+        },
+        {
+          "action": "Esc hủy shape dở; click lại 2 đỉnh (200,200), (400,200), click đúng đỉnh đầu (200,200).",
+          "expected": "Không đóng hình, không tạo region; [CẦN XÁC NHẬN] thông báo lỗi."
+        },
+        {
+          "action": "Esc hủy shape dở; click lại 2 đỉnh (200,200), (400,200), double-click tại (400,200).",
+          "expected": "Không đóng hình, không tạo region; [CẦN XÁC NHẬN] thông báo lỗi."
+        }
+      ],
+      "expected_result": "1. Ở 2 đỉnh (dưới giá trị min 3), cả Enter, click đỉnh đầu và double-click đều không đóng hình và không tạo region; thông báo lỗi [CẦN XÁC NHẬN].",
+      "source_refs": [
+        "§AI01VE.5.2-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-004-08",
+      "title": "Vùng nhận click đỉnh đầu tiên: tại đúng đỉnh đóng hình, cách xa không xác định",
+      "req_ids": [
+        "REQ-AI01VE-AI01-004"
+      ],
+      "covers": [
+        "AC-AI01VE-AI01-004-3",
+        "BR-AI01VE-AI01-004-2"
+      ],
+      "type": "boundary",
+      "priority": "medium",
+      "technique": "BVA (khoảng cách tới đỉnh đầu tiên)",
+      "preconditions": [
+        "Đã chọn component Polygon và nhãn PN.",
+        "Frame + slice hiện tại chưa có region nào."
+      ],
+      "test_data": [
+        "3 đỉnh (200,200), (400,200), (400,400); đỉnh đầu (200,200).",
+        "Điểm cách đỉnh đầu 50 px: (250,200)."
+      ],
+      "steps": [
+        {
+          "action": "Click 3 đỉnh (200,200), (400,200), (400,400), rồi click đúng tâm đỉnh đầu (200,200).",
+          "expected": "Hình đóng; region được tạo."
+        },
+        {
+          "action": "Esc hủy shape dở; vẽ lại 3 đỉnh như trên, rồi click tại (250,200) cách đỉnh đầu 50 px.",
+          "expected": "[CẦN XÁC NHẬN] bán kính (px) vùng nhận click đỉnh đầu tiên chưa có trong spec; kết quả tại 50 px là đóng hình hay thêm đỉnh phải xác nhận."
+        }
+      ],
+      "expected_result": "1. Click đúng tâm đỉnh đầu tiên đóng hình và tạo region.\n2. [CẦN XÁC NHẬN] bán kính vùng nhận đỉnh đầu tiên (px) và hành vi tại khoảng cách 50 px.",
+      "source_refs": [
+        "§AI01VE.5.2-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-004-09",
+      "title": "Chưa chọn nhãn PN thì click lên ảnh không thêm đỉnh",
+      "req_ids": [
+        "REQ-AI01VE-AI01-004"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-004-1"
+      ],
+      "type": "negative",
+      "priority": "medium",
+      "technique": "EP (thiếu dữ liệu bắt buộc: nhãn)",
+      "preconditions": [
+        "Đã chọn component Polygon; chưa chọn nhãn PN.",
+        "Frame + slice hiện tại chưa có region nào."
+      ],
+      "test_data": [
+        "Click 3 vị trí (200,200), (400,200), (400,400) trên ảnh."
+      ],
+      "steps": [
+        {
+          "action": "Click lần lượt 3 vị trí trên ảnh.",
+          "expected": "Không thêm đỉnh nào; hiện hint 'Select a component and a label'."
+        },
+        {
+          "action": "Nhấn Enter.",
+          "expected": "Không tạo region."
+        }
+      ],
+      "expected_result": "1. Không thêm đỉnh; hint 'Select a component and a label' hiện.\n2. Không tạo region.",
+      "source_refs": [
+        "§AI01VE.5.1-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-004-10",
+      "title": "Double-click khi các cạnh tự cắt nhau (hình nơ) không đóng được",
+      "req_ids": [
+        "REQ-AI01VE-AI01-004",
+        "REQ-AI01VE-AI01-007"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-004-2",
+        "BR-AI01VE-AI01-007-2",
+        "BR-AI01VE-AI01-007-3",
+        "AC-AI01VE-AI01-007-3"
+      ],
+      "type": "negative",
+      "priority": "high",
+      "technique": "Error guessing (polygon tự cắt)",
+      "preconditions": [
+        "Đã chọn component Polygon và nhãn PN.",
+        "Frame + slice hiện tại chưa có region nào."
+      ],
+      "test_data": [
+        "4 đỉnh hình nơ: (200,200), (400,400), (400,200), (200,400); double-click tại (200,400)."
+      ],
+      "steps": [
+        {
+          "action": "Click lần lượt 4 đỉnh (200,200), (400,400), (400,200), (200,400).",
+          "expected": "Các đỉnh hiện đúng vị trí; hình chưa đóng."
+        },
+        {
+          "action": "Double-click tại (200,400).",
+          "expected": "Hình không đóng, không tạo region; hiển thị lỗi 'cannot close shape' với nội dung [CẦN XÁC NHẬN]."
+        }
+      ],
+      "expected_result": "1. Double-click không đóng được hình tự cắt; không tạo region; hiển thị lỗi 'cannot close shape' ([CẦN XÁC NHẬN] nội dung thông báo và việc giữ hay hủy các đỉnh để sửa).",
+      "source_refs": [
+        "§AI01VE.5.2-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-004-11",
+      "title": "Enter khi có đỉnh nằm ngoài ảnh: region bị từ chối",
+      "req_ids": [
+        "REQ-AI01VE-AI01-004",
+        "REQ-AI01VE-AI01-008"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-008-1",
+        "BR-AI01VE-AI01-008-2",
+        "AC-AI01VE-AI01-008-2"
+      ],
+      "type": "negative",
+      "priority": "high",
+      "technique": "Error guessing (đỉnh ngoài vùng ảnh)",
+      "preconditions": [
+        "Đã chọn component Polygon và nhãn PN.",
+        "Ảnh đã pan để mép trái ảnh nằm trong vùng hiển thị; frame + slice chưa có region."
+      ],
+      "test_data": [
+        "3 đỉnh trong ảnh (200,200), (400,200), (400,400); đỉnh thứ 4 đặt ngoài mép trái ảnh (vùng trống bên trái ảnh)."
+      ],
+      "steps": [
+        {
+          "action": "Click 3 đỉnh trong ảnh, click đỉnh thứ 4 ngoài mép trái ảnh, nhấn Enter.",
+          "expected": "Không tạo region; hiển thị lỗi vi phạm vùng ảnh với nội dung [CẦN XÁC NHẬN]; không thêm hàng vào bảng."
+        }
+      ],
+      "expected_result": "1. Region không được tạo khi có đỉnh ngoài ảnh; bảng không thêm hàng; thông báo lỗi [CẦN XÁC NHẬN].",
+      "source_refs": [
+        "§AI01VE.5.2-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-004-12",
+      "title": "Vai trò Người dùng vẽ và đóng hình Polygon được phép",
+      "req_ids": [
+        "REQ-AI01VE-AI01-004"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-004-1",
+        "BR-AI01VE-AI01-004-2"
+      ],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Phân quyền (vai trò Người dùng: được phép)",
+      "preconditions": [
+        "Đăng nhập với vai trò Người dùng (annotator).",
+        "Đã chọn Polygon và nhãn PN; frame + slice chưa có region."
+      ],
+      "test_data": [
+        "4 đỉnh (200,200), (400,200), (400,400), (200,400); double-click tại (200,400)."
+      ],
+      "steps": [
+        {
+          "action": "Vẽ 4 đỉnh và double-click tại (200,400).",
+          "expected": "Hình đóng; region PN được tạo."
+        }
+      ],
+      "expected_result": "1. Vai trò Người dùng vẽ và đóng hình Polygon thành công; region PN được tạo.",
+      "source_refs": [
+        "§AI01VE.5.1-p2",
+        "§AI01VE.5.2-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-004-13",
+      "title": "Vai trò AI (nguồn Auto) với công cụ Polygon: quyền chưa được spec",
+      "req_ids": [
+        "REQ-AI01VE-AI01-004"
+      ],
+      "covers": [],
+      "type": "authorization",
+      "priority": "medium",
+      "technique": "Phân quyền (vai trò AI: ma trận không nêu cấm)",
+      "preconditions": [
+        "Frame hiện tại có region do AI sinh (Source = Auto)."
+      ],
+      "test_data": [
+        "Đối chiếu ma trận vai trò: AI chỉ được 'Sinh region có Source = Auto'; denied_actions trống."
+      ],
+      "steps": [
+        {
+          "action": "Đối chiếu ma trận vai trò với thao tác đóng hình Polygon (double-click, Enter, click đỉnh đầu).",
+          "expected": "[CẦN XÁC NHẬN] Ma trận không nêu AI có bị cấm đóng hình Polygon thủ công hay không; region do AI sinh giữ Source = Auto."
+        }
+      ],
+      "expected_result": "1. [CẦN XÁC NHẬN] Quyền của vai trò AI với thao tác vẽ / đóng hình Polygon chưa được spec; cần QA lead xác nhận trước khi chốt case phân quyền cho AI.",
+      "source_refs": [
+        "§AI01VE.5.1-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-004-14",
+      "title": "Double-click ở vị trí không có đỉnh khi đóng hình",
+      "req_ids": [
+        "REQ-AI01VE-AI01-004"
+      ],
+      "covers": [
+        "AC-AI01VE-AI01-004-1",
+        "BR-AI01VE-AI01-004-2"
+      ],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "Error guessing (double-click lặp, vị trí không trùng đỉnh)",
+      "preconditions": [
+        "Đã chọn component Polygon và nhãn PN.",
+        "Frame + slice hiện tại chưa có region nào."
+      ],
+      "test_data": [
+        "3 đỉnh (200,200), (400,200), (300,400); double-click tại (100,300), không trùng đỉnh nào."
+      ],
+      "steps": [
+        {
+          "action": "Click 3 đỉnh (200,200), (400,200), (300,400).",
+          "expected": "3 đỉnh hiện đúng vị trí; hình chưa đóng."
+        },
+        {
+          "action": "Double-click tại (100,300).",
+          "expected": "Hình đóng và region được tạo; [CẦN XÁC NHẬN] double-click có thêm một đỉnh tại (100,300) hay không (spec không nêu)."
+        }
+      ],
+      "expected_result": "1. Double-click ở vị trí khác mọi đỉnh vẫn đóng hình và tạo region PN.\n2. [CẦN XÁC NHẬN] số đỉnh của region (3 hay 4) khi double-click không trùng đỉnh nào.",
+      "source_refs": [
+        "§AI01VE.5.2-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-004-15",
+      "title": "Đổi frame khi đang vẽ Polygon dở: đỉnh tạm được giữ hay mất",
+      "req_ids": [
+        "REQ-AI01VE-AI01-004"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-004-1"
+      ],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "State transition (đang vẽ -> đổi frame -> quay lại)",
+      "preconditions": [
+        "Đã chọn component Polygon và nhãn PN.",
+        "Đang ở frame F, slice S; đã click 2 đỉnh (200,200), (400,200), chưa đóng."
+      ],
+      "test_data": [
+        "Đổi sang frame F+1 bằng phím →, rồi quay lại frame F."
+      ],
+      "steps": [
+        {
+          "action": "Nhấn → đổi sang frame F+1, rồi nhấn ← quay lại frame F.",
+          "expected": "[CẦN XÁC NHẬN] đỉnh tạm (200,200), (400,200) còn hay đã mất; spec chỉ nêu việc giữ shape dở cho Key Point / Ring."
+        },
+        {
+          "action": "Click tiếp 2 đỉnh (400,400), (200,400), nhấn Enter.",
+          "expected": "[CẦN XÁC NHẬN] hình đóng hay bắt đầu hình mới theo trạng thái đỉnh tạm ở bước trên."
+        }
+      ],
+      "expected_result": "1. [CẦN XÁC NHẬN] Trạng thái đỉnh tạm của Polygon khi đổi frame (giữ lại hay hủy) chưa được spec; hành vi đóng hình sau đó phụ thuộc kết quả này.",
+      "source_refs": [
+        "§AI01VE.5.2-p1"
+      ]
+    }
+  ],
+  "not_applicable": []
+}

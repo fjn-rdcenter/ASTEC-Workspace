@@ -1,0 +1,202 @@
+{
+ "task_id": "design-r0-REQ-AI01BANG-TIMELINE-016",
+ "agent": "testgen:test-designer",
+ "run_dir": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01BANG",
+ "output": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01BANG\\work\\out\\design-r0-REQ-AI01BANG-TIMELINE-016.json",
+ "schema": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\schemas\\design_result.json",
+ "read": [
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01BANG\\context\\shared.md",
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01BANG\\spec_tagged.md",
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\templates\\testcases\\tc-ai-01-pn.json"
+ ],
+ "spec_id": "AI01BANG",
+ "context_hash": "c7bb568cc0dd6d901b545b578315698a60a0f2c04612650ad4f0e6a05837c506",
+ "extra_hash": "baa0e07a3481476f8c2221cf8bf24a8fc1ad078adc9768dd8b73ae9075edfc36",
+ "data": {
+  "requirement": {
+   "id": "REQ-AI01BANG-TIMELINE-016",
+   "title": "Giới hạn tần suất yêu cầu frame khi kéo (throttle 100 ms)",
+   "type": "non_functional",
+   "module": "TIMELINE",
+   "description": "Khi scrub, chỉ yêu cầu frame mới khi frame snap đổi, tối đa mỗi 100 ms; frame cuối luôn được yêu cầu khi nhả.",
+   "source_refs": [
+    "§AI01BANG.3.1-p4"
+   ],
+   "actors": [
+    "Người dùng (annotator)"
+   ],
+   "preconditions": [
+    "Đang scrub (kéo marker hoặc press-and-drag)"
+   ],
+   "business_rules": [
+    {
+     "id": "BR-AI01BANG-TIMELINE-016-1",
+     "text": "Chỉ yêu cầu frame mới khi frame snap thay đổi."
+    },
+    {
+     "id": "BR-AI01BANG-TIMELINE-016-2",
+     "text": "Tối đa một yêu cầu mỗi 100 ms."
+    },
+    {
+     "id": "BR-AI01BANG-TIMELINE-016-3",
+     "text": "Thay đổi đang chờ được gửi khi đủ 100 ms, kể cả khi con trỏ đã dừng."
+    },
+    {
+     "id": "BR-AI01BANG-TIMELINE-016-4",
+     "text": "Khi nhả chuột, frame cuối cùng luôn được yêu cầu."
+    }
+   ],
+   "acceptance_criteria": [
+    {
+     "id": "AC-AI01BANG-TIMELINE-016-1",
+     "text": "Kéo nhanh qua nhiều frame: khoảng cách giữa các yêu cầu frame ≥ 100 ms."
+    },
+    {
+     "id": "AC-AI01BANG-TIMELINE-016-2",
+     "text": "Dừng con trỏ ở frame mới trước khi hết 100 ms: yêu cầu vẫn được gửi sau khi hết 100 ms."
+    },
+    {
+     "id": "AC-AI01BANG-TIMELINE-016-3",
+     "text": "Nhả chuột: viewer hiển thị đúng frame snap cuối."
+    }
+   ],
+   "related_req_ids": [
+    "REQ-AI01BANG-TIMELINE-012",
+    "REQ-AI01BANG-TIMELINE-015"
+   ],
+   "ambiguities": []
+  },
+  "related_requirements": [
+   {
+    "id": "REQ-AI01BANG-TIMELINE-012",
+    "title": "Click/nhấn trên timeline nhảy tới frame gần nhất và bắt marker",
+    "type": "functional",
+    "module": "TIMELINE",
+    "description": "Nhấn trong phạm vi hợp lệ nhưng ngoài hit area của marker nhảy ngay tới frame hợp lệ gần nhất và bắt marker; nhả chuột không di chuyển là click điều hướng, tiếp tục kéo là scrub.",
+    "source_refs": [
+     "§AI01BANG.3.1-p3",
+     "§AI01BANG.3.1-p4"
+    ],
+    "actors": [
+     "Người dùng (annotator)"
+    ],
+    "preconditions": [
+     "Giếng hiện tại có nhiều frame"
+    ],
+    "business_rules": [
+     {
+      "id": "BR-AI01BANG-TIMELINE-012-1",
+      "text": "Press trong phạm vi hợp lệ, ngoài hit area marker: nhảy ngay tới frame hợp lệ gần nhất và bắt marker."
+     },
+     {
+      "id": "BR-AI01BANG-TIMELINE-012-2",
+      "text": "Nhả chuột không di chuyển = click-to-navigate."
+     },
+     {
+      "id": "BR-AI01BANG-TIMELINE-012-3",
+      "text": "Tiếp tục kéo thì scrub giống kéo marker (press-and-drag scrub từ bất kỳ điểm nào trong phạm vi hợp lệ)."
+     },
+     {
+      "id": "BR-AI01BANG-TIMELINE-012-4",
+      "text": "Con trỏ pointing hand ở vùng hợp lệ còn lại."
+     }
+    ],
+    "acceptance_criteria": [
+     {
+      "id": "AC-AI01BANG-TIMELINE-012-1",
+      "text": "Click giữa hai frame: viewer hiển thị frame gần nhất."
+     },
+     {
+      "id": "AC-AI01BANG-TIMELINE-012-2",
+      "text": "Press-and-drag từ điểm bất kỳ trong phạm vi hợp lệ: marker và viewer theo con trỏ."
+     },
+     {
+      "id": "AC-AI01BANG-TIMELINE-012-3",
+      "text": "Press ở vùng mờ (ngoài hit area marker) bị bỏ qua."
+     }
+    ],
+    "related_req_ids": [
+     "REQ-AI01BANG-TIMELINE-010",
+     "REQ-AI01BANG-TIMELINE-015",
+     "REQ-AI01BANG-TIMELINE-016"
+    ],
+    "ambiguities": [
+     "Spec không nêu cách chọn khi con trỏ cách đều hai frame."
+    ]
+   },
+   {
+    "id": "REQ-AI01BANG-TIMELINE-015",
+    "title": "Kéo marker: bám theo con trỏ, snap vào frame hợp lệ",
+    "type": "functional",
+    "module": "TIMELINE",
+    "description": "Marker được vẽ tại frame đã snap (frame hợp lệ gần con trỏ nhất), không bao giờ nằm giữa hai frame và không vượt frame đầu/cuối; kéo bắt đầu từ marker vẫn theo dõi khi con trỏ ra khỏi timeline.",
+    "source_refs": [
+     "§AI01BANG.3.1-p4"
+    ],
+    "actors": [
+     "Người dùng (annotator)"
+    ],
+    "preconditions": [
+     "Đang kéo marker"
+    ],
+    "business_rules": [
+     {
+      "id": "BR-AI01BANG-TIMELINE-015-1",
+      "text": "Marker vẽ tại frame đã snap, không nằm giữa hai frame; viewer hiển thị frame đó."
+     },
+     {
+      "id": "BR-AI01BANG-TIMELINE-015-2",
+      "text": "Marker không đi trước frame đầu hoặc sau frame cuối (vd frame cuối 18:30 thì marker dừng ở 18:30)."
+     },
+     {
+      "id": "BR-AI01BANG-TIMELINE-015-3",
+      "text": "Kéo bắt đầu trên marker vẫn theo dõi con trỏ và snap kể cả khi con trỏ rời timeline theo chiều ngang hoặc dọc."
+     },
+     {
+      "id": "BR-AI01BANG-TIMELINE-015-4",
+      "text": "Con trỏ kéo ra ngoài phạm vi vẫn snap vào frame hợp lệ gần nhất."
+     }
+    ],
+    "acceptance_criteria": [
+     {
+      "id": "AC-AI01BANG-TIMELINE-015-1",
+      "text": "Kéo giữa hai frame: marker nhảy tới frame gần nhất."
+     },
+     {
+      "id": "AC-AI01BANG-TIMELINE-015-2",
+      "text": "Kéo quá frame cuối: marker dừng ở frame cuối; quá frame đầu: dừng ở frame đầu."
+     },
+     {
+      "id": "AC-AI01BANG-TIMELINE-015-3",
+      "text": "Kéo con trỏ ra ngoài timeline theo chiều dọc: marker vẫn theo con trỏ ngang."
+     }
+    ],
+    "related_req_ids": [
+     "REQ-AI01BANG-TIMELINE-014",
+     "REQ-AI01BANG-TIMELINE-016"
+    ],
+    "ambiguities": []
+   }
+  ],
+  "role_matrix": [
+   {
+    "role": "Người dùng (annotator)",
+    "allowed_actions": [
+     "Hover timeline để xem tooltip",
+     "Click/nhấn trong phạm vi hợp lệ để nhảy tới frame gần nhất",
+     "Kéo marker frame hiện tại để scrub; Esc để huỷ kéo",
+     "Click hàng bảng để chọn và nhảy tới frame/slice; double-click để vào edit mode",
+     "Sửa region (kéo đỉnh, thêm đỉnh trên cạnh, Delete vertex bằng chuột phải) khi đang ở edit mode",
+     "Hide / Remove region bằng biểu tượng mắt / thùng rác"
+    ],
+    "denied_actions": [
+     "Click vào vùng mờ trước frame đầu / sau frame cuối (bị bỏ qua)",
+     "Kéo đường \"現在\" (không kéo được)",
+     "Sửa record không ở edit mode (chỉ record đang ở edit mode sửa được, §3.6)",
+     "Thao tác kéo vi phạm A-3 / A-5 (bị từ chối khi thả)"
+    ]
+   }
+  ],
+  "open_questions": []
+ }
+}

@@ -1,0 +1,224 @@
+{
+ "task_id": "design-r0-REQ-AI01BANG-TIMELINE-010",
+ "agent": "testgen:test-designer",
+ "run_dir": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01BANG",
+ "output": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01BANG\\work\\out\\design-r0-REQ-AI01BANG-TIMELINE-010.json",
+ "schema": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\schemas\\design_result.json",
+ "read": [
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01BANG\\context\\shared.md",
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01BANG\\spec_tagged.md",
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\templates\\testcases\\tc-ai-01-pn.json"
+ ],
+ "spec_id": "AI01BANG",
+ "context_hash": "c7bb568cc0dd6d901b545b578315698a60a0f2c04612650ad4f0e6a05837c506",
+ "extra_hash": "baa0e07a3481476f8c2221cf8bf24a8fc1ad078adc9768dd8b73ae9075edfc36",
+ "data": {
+  "requirement": {
+   "id": "REQ-AI01BANG-TIMELINE-010",
+   "title": "Phạm vi hợp lệ của timeline và vùng bị làm mờ",
+   "type": "functional",
+   "module": "TIMELINE",
+   "description": "Chỉ các frame của giếng hiện tại (từ frame đầu đến frame cuối) là đích hợp lệ; ngoài vùng đó bị làm mờ và bỏ qua click.",
+   "source_refs": [
+    "§AI01BANG.3.1-p4"
+   ],
+   "actors": [
+    "Người dùng (annotator)"
+   ],
+   "preconditions": [
+    "Giếng hiện tại có nhiều frame"
+   ],
+   "business_rules": [
+    {
+     "id": "BR-AI01BANG-TIMELINE-010-1",
+     "text": "Đích hợp lệ là các frame của giếng hiện tại, từ frame đầu đến frame cuối."
+    },
+    {
+     "id": "BR-AI01BANG-TIMELINE-010-2",
+     "text": "Vùng trước frame đầu và sau frame cuối được vẽ mờ (muted) kèm con trỏ not-allowed."
+    },
+    {
+     "id": "BR-AI01BANG-TIMELINE-010-3",
+     "text": "Click vào vùng mờ bị bỏ qua."
+    },
+    {
+     "id": "BR-AI01BANG-TIMELINE-010-4",
+     "text": "Ngoại lệ: press trong hit area của marker vẫn bắt marker, kể cả phần hit area nằm trong vùng mờ."
+    }
+   ],
+   "acceptance_criteria": [
+    {
+     "id": "AC-AI01BANG-TIMELINE-010-1",
+     "text": "Click trước frame đầu: không đổi frame, con trỏ not-allowed khi hover."
+    },
+    {
+     "id": "AC-AI01BANG-TIMELINE-010-2",
+     "text": "Click sau frame cuối: không đổi frame."
+    },
+    {
+     "id": "AC-AI01BANG-TIMELINE-010-3",
+     "text": "Tại frame cuối, press phần hit area của marker nằm trong vùng mờ vẫn bắt được marker."
+    }
+   ],
+   "related_req_ids": [
+    "REQ-AI01BANG-TIMELINE-012",
+    "REQ-AI01BANG-TIMELINE-014"
+   ],
+   "ambiguities": [
+    "§AI01BANG.3.1-p3 nêu chung \"Click → jump to nearest frame\", không nói gì về vùng ngoài phạm vi; coi §3.1-p4 là quy tắc chi tiết (xem Q-011).",
+    "Spec không nêu tooltip khi hover trong vùng mờ."
+   ]
+  },
+  "related_requirements": [
+   {
+    "id": "REQ-AI01BANG-TIMELINE-012",
+    "title": "Click/nhấn trên timeline nhảy tới frame gần nhất và bắt marker",
+    "type": "functional",
+    "module": "TIMELINE",
+    "description": "Nhấn trong phạm vi hợp lệ nhưng ngoài hit area của marker nhảy ngay tới frame hợp lệ gần nhất và bắt marker; nhả chuột không di chuyển là click điều hướng, tiếp tục kéo là scrub.",
+    "source_refs": [
+     "§AI01BANG.3.1-p3",
+     "§AI01BANG.3.1-p4"
+    ],
+    "actors": [
+     "Người dùng (annotator)"
+    ],
+    "preconditions": [
+     "Giếng hiện tại có nhiều frame"
+    ],
+    "business_rules": [
+     {
+      "id": "BR-AI01BANG-TIMELINE-012-1",
+      "text": "Press trong phạm vi hợp lệ, ngoài hit area marker: nhảy ngay tới frame hợp lệ gần nhất và bắt marker."
+     },
+     {
+      "id": "BR-AI01BANG-TIMELINE-012-2",
+      "text": "Nhả chuột không di chuyển = click-to-navigate."
+     },
+     {
+      "id": "BR-AI01BANG-TIMELINE-012-3",
+      "text": "Tiếp tục kéo thì scrub giống kéo marker (press-and-drag scrub từ bất kỳ điểm nào trong phạm vi hợp lệ)."
+     },
+     {
+      "id": "BR-AI01BANG-TIMELINE-012-4",
+      "text": "Con trỏ pointing hand ở vùng hợp lệ còn lại."
+     }
+    ],
+    "acceptance_criteria": [
+     {
+      "id": "AC-AI01BANG-TIMELINE-012-1",
+      "text": "Click giữa hai frame: viewer hiển thị frame gần nhất."
+     },
+     {
+      "id": "AC-AI01BANG-TIMELINE-012-2",
+      "text": "Press-and-drag từ điểm bất kỳ trong phạm vi hợp lệ: marker và viewer theo con trỏ."
+     },
+     {
+      "id": "AC-AI01BANG-TIMELINE-012-3",
+      "text": "Press ở vùng mờ (ngoài hit area marker) bị bỏ qua."
+     }
+    ],
+    "related_req_ids": [
+     "REQ-AI01BANG-TIMELINE-010",
+     "REQ-AI01BANG-TIMELINE-015",
+     "REQ-AI01BANG-TIMELINE-016"
+    ],
+    "ambiguities": [
+     "Spec không nêu cách chọn khi con trỏ cách đều hai frame."
+    ]
+   },
+   {
+    "id": "REQ-AI01BANG-TIMELINE-014",
+    "title": "Kéo marker: vùng bắt (hit area)",
+    "type": "functional",
+    "module": "TIMELINE",
+    "description": "Nhấn vào marker (đường hoặc tam giác) rồi kéo ngang để scrub; hit area là ±6 px quanh đường, cao bằng label lane + phase band, cộng thêm bounding box của tam giác.",
+    "source_refs": [
+     "§AI01BANG.3.1-p4"
+    ],
+    "actors": [
+     "Người dùng (annotator)"
+    ],
+    "preconditions": [
+     "Có frame hiện tại"
+    ],
+    "business_rules": [
+     {
+      "id": "BR-AI01BANG-TIMELINE-014-1",
+      "text": "Hit area = ±6 px quanh đường marker, toàn bộ chiều cao label lane + phase band, cộng bounding box của tam giác."
+     },
+     {
+      "id": "BR-AI01BANG-TIMELINE-014-2",
+      "text": "Trong hit area, marker ưu tiên hơn click-to-navigate và hơn quy tắc vùng mờ."
+     }
+    ],
+    "acceptance_criteria": [
+     {
+      "id": "AC-AI01BANG-TIMELINE-014-1",
+      "text": "Press cách đường marker 6 px (biên): bắt marker; cách 7 px: không bắt marker (xử lý như click thường)."
+     },
+     {
+      "id": "AC-AI01BANG-TIMELINE-014-2",
+      "text": "Press vào tam giác bắt được marker."
+     },
+     {
+      "id": "AC-AI01BANG-TIMELINE-014-3",
+      "text": "Press ở phần hit area nằm ngoài vùng hợp lệ vẫn bắt marker."
+     }
+    ],
+    "related_req_ids": [
+     "REQ-AI01BANG-TIMELINE-010",
+     "REQ-AI01BANG-TIMELINE-015"
+    ],
+    "ambiguities": [
+     "Spec không nêu rõ ±6 px bao gồm hay loại trừ giá trị biên chính xác."
+    ]
+   }
+  ],
+  "role_matrix": [
+   {
+    "role": "Người dùng (annotator)",
+    "allowed_actions": [
+     "Hover timeline để xem tooltip",
+     "Click/nhấn trong phạm vi hợp lệ để nhảy tới frame gần nhất",
+     "Kéo marker frame hiện tại để scrub; Esc để huỷ kéo",
+     "Click hàng bảng để chọn và nhảy tới frame/slice; double-click để vào edit mode",
+     "Sửa region (kéo đỉnh, thêm đỉnh trên cạnh, Delete vertex bằng chuột phải) khi đang ở edit mode",
+     "Hide / Remove region bằng biểu tượng mắt / thùng rác"
+    ],
+    "denied_actions": [
+     "Click vào vùng mờ trước frame đầu / sau frame cuối (bị bỏ qua)",
+     "Kéo đường \"現在\" (không kéo được)",
+     "Sửa record không ở edit mode (chỉ record đang ở edit mode sửa được, §3.6)",
+     "Thao tác kéo vi phạm A-3 / A-5 (bị từ chối khi thả)"
+    ]
+   }
+  ],
+  "open_questions": [
+   {
+    "id": "Q-AI01BANG-007",
+    "question": "Định dạng phần \"label và count\" trong tooltip hover của AI-01 (ví dụ `PN ×2`?) và tooltip khi hover chỗ không có mark hoặc vùng mờ là gì?",
+    "source_refs": [
+     "§AI01BANG.3.1-p3",
+     "§AI01BANG.3.1-p4"
+    ],
+    "impacted_req_ids": [
+     "REQ-AI01BANG-TIMELINE-011",
+     "REQ-AI01BANG-TIMELINE-010"
+    ]
+   },
+   {
+    "id": "Q-AI01BANG-011",
+    "question": "§3.1-p3 nêu chung \"Click → jump to nearest frame\", trong khi §3.1-p4 nói click trong vùng mờ bị bỏ qua. Có xác nhận §3.1-p4 là quy tắc chi tiết áp dụng không?",
+    "source_refs": [
+     "§AI01BANG.3.1-p3",
+     "§AI01BANG.3.1-p4"
+    ],
+    "impacted_req_ids": [
+     "REQ-AI01BANG-TIMELINE-010",
+     "REQ-AI01BANG-TIMELINE-012"
+    ]
+   }
+  ]
+ }
+}

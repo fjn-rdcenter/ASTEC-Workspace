@@ -1,0 +1,324 @@
+{
+ "task_id": "design-r0-REQ-AI01VE-AI01-007",
+ "agent": "testgen:test-designer",
+ "run_dir": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01VE",
+ "output": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01VE\\work\\out\\design-r0-REQ-AI01VE-AI01-007.json",
+ "schema": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\schemas\\design_result.json",
+ "read": [
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01VE\\context\\shared.md",
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01VE\\spec_tagged.md",
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\templates\\testcases\\tc-ai-01-pn.json"
+ ],
+ "spec_id": "AI01VE",
+ "context_hash": "2fbb6a1b44a682f46a69fe57f73b8176a413686bfa35fb06d3be1b4c0d39e410",
+ "extra_hash": "baa0e07a3481476f8c2221cf8bf24a8fc1ad078adc9768dd8b73ae9075edfc36",
+ "data": {
+  "requirement": {
+   "id": "REQ-AI01VE-AI01-007",
+   "title": "Ràng buộc A-3: polygon tối thiểu 3 đỉnh và không tự cắt",
+   "type": "functional",
+   "module": "AI01",
+   "description": "Polygon phải có ≥ 3 đỉnh và không tự cắt. Vi phạm là lỗi và không thể đóng hình.",
+   "source_refs": [
+    "§AI01VE.5.2-p1"
+   ],
+   "actors": [
+    "Người dùng"
+   ],
+   "preconditions": [
+    "Đang vẽ hình PN bằng Polygon hoặc Key Point"
+   ],
+   "business_rules": [
+    {
+     "id": "BR-AI01VE-AI01-007-1",
+     "text": "A-3: polygon có ≥ 3 đỉnh."
+    },
+    {
+     "id": "BR-AI01VE-AI01-007-2",
+     "text": "A-3: polygon không tự cắt (self-intersection)."
+    },
+    {
+     "id": "BR-AI01VE-AI01-007-3",
+     "text": "Vi phạm A-3 là lỗi: không thể đóng hình."
+    }
+   ],
+   "acceptance_criteria": [
+    {
+     "id": "AC-AI01VE-AI01-007-1",
+     "text": "Cố đóng hình khi mới có 2 đỉnh: không đóng được, không tạo region."
+    },
+    {
+     "id": "AC-AI01VE-AI01-007-2",
+     "text": "Đóng hình với đúng 3 đỉnh không tự cắt: region được tạo."
+    },
+    {
+     "id": "AC-AI01VE-AI01-007-3",
+     "text": "Đóng hình mà các cạnh tự cắt nhau (ví dụ hình nơ): không đóng được, không tạo region."
+    }
+   ],
+   "related_req_ids": [
+    "REQ-AI01VE-AI01-004",
+    "REQ-AI01VE-AI01-005",
+    "REQ-AI01VE-AI01-014"
+   ],
+   "ambiguities": [
+    "Spec không nêu nội dung thông báo lỗi / gợi ý khi vi phạm A-3.",
+    "Spec không nêu hình bị giữ lại (để sửa tiếp) hay bị hủy sau khi đóng hình thất bại; chỉ nói `Error (cannot close shape)`.",
+    "Spec không nêu cách xử lý đỉnh trùng nhau hoặc các đỉnh thẳng hàng (diện tích bằng 0)."
+   ]
+  },
+  "related_requirements": [
+   {
+    "id": "REQ-AI01VE-AI01-004",
+    "title": "Công cụ Polygon: click đỉnh và cách kết thúc hình",
+    "type": "functional",
+    "module": "AI01",
+    "description": "Với công cụ Polygon, người dùng click các đỉnh; hình kết thúc bằng double-click, Enter hoặc click vào đỉnh đầu tiên. Kết quả lưu là một Polygon.",
+    "source_refs": [
+     "§AI01VE.5.1-p2"
+    ],
+    "actors": [
+     "Người dùng"
+    ],
+    "preconditions": [
+     "Đã chọn Polygon và nhãn PN",
+     "Ảnh đang hiển thị frame + slice hiện tại"
+    ],
+    "business_rules": [
+     {
+      "id": "BR-AI01VE-AI01-004-1",
+      "text": "Polygon: click lần lượt các đỉnh để vẽ."
+     },
+     {
+      "id": "BR-AI01VE-AI01-004-2",
+      "text": "Polygon kết thúc bằng một trong ba cách: double-click, phím Enter, hoặc click vào đỉnh đầu tiên."
+     },
+     {
+      "id": "BR-AI01VE-AI01-004-3",
+      "text": "Kết quả lưu của công cụ Polygon là Polygon."
+     }
+    ],
+    "acceptance_criteria": [
+     {
+      "id": "AC-AI01VE-AI01-004-1",
+      "text": "Vẽ ≥ 3 đỉnh rồi double-click: hình đóng và region được tạo."
+     },
+     {
+      "id": "AC-AI01VE-AI01-004-2",
+      "text": "Vẽ ≥ 3 đỉnh rồi nhấn Enter: hình đóng và region được tạo."
+     },
+     {
+      "id": "AC-AI01VE-AI01-004-3",
+      "text": "Vẽ ≥ 3 đỉnh rồi click vào đỉnh đầu tiên: hình đóng và region được tạo."
+     }
+    ],
+    "related_req_ids": [
+     "REQ-AI01VE-AI01-006",
+     "REQ-AI01VE-AI01-007",
+     "REQ-AI01VE-AI01-008"
+    ],
+    "ambiguities": [
+     "Spec không nêu bán kính (px) vùng nhận click vào đỉnh đầu tiên.",
+     "Spec không nói double-click có thêm một đỉnh ở vị trí double-click hay không."
+    ]
+   },
+   {
+    "id": "REQ-AI01VE-AI01-005",
+    "title": "Công cụ Key Point: chỉ là phương pháp vẽ, dữ liệu luôn là polygon",
+    "type": "functional",
+    "module": "AI01",
+    "description": "Với Key Point, người dùng đặt các key point và ứng dụng tự dựng đường bao; kết quả lưu luôn là Polygon. Công cụ đã dùng (Polygon/Key Point) không bao giờ được lưu hay hiển thị. Backspace khi đang vẽ Key Point xóa đỉnh cuối.",
+    "source_refs": [
+     "§AI01VE.5.1-p2",
+     "§AI01VE.5.2-p1"
+    ],
+    "actors": [
+     "Người dùng"
+    ],
+    "preconditions": [
+     "Đã chọn Key Point và nhãn PN"
+    ],
+    "business_rules": [
+     {
+      "id": "BR-AI01VE-AI01-005-1",
+      "text": "Key Point: người dùng đặt các key point, ứng dụng tự dựng đường bao."
+     },
+     {
+      "id": "BR-AI01VE-AI01-005-2",
+      "text": "Kết quả lưu của Key Point là Polygon."
+     },
+     {
+      "id": "BR-AI01VE-AI01-005-3",
+      "text": "Key Point chỉ là phương pháp vẽ; dữ liệu luôn là polygon."
+     },
+     {
+      "id": "BR-AI01VE-AI01-005-4",
+      "text": "Công cụ đã dùng để vẽ không bao giờ được lưu và không bao giờ được hiển thị."
+     },
+     {
+      "id": "BR-AI01VE-AI01-005-5",
+      "text": "Backspace khi đang vẽ hình Key Point xóa đỉnh cuối cùng."
+     }
+    ],
+    "acceptance_criteria": [
+     {
+      "id": "AC-AI01VE-AI01-005-1",
+      "text": "Region vẽ bằng Key Point có dữ liệu là polygon (outer), inner = null."
+     },
+     {
+      "id": "AC-AI01VE-AI01-005-2",
+      "text": "Bảng và dữ liệu lưu không có cột/trường thể hiện công cụ Polygon hay Key Point."
+     },
+     {
+      "id": "AC-AI01VE-AI01-005-3",
+      "text": "Đang vẽ Key Point, nhấn Backspace: đỉnh vừa đặt cuối cùng bị xóa."
+     }
+    ],
+    "related_req_ids": [
+     "REQ-AI01VE-AI01-004",
+     "REQ-AI01VE-AI01-009",
+     "REQ-AI01VE-AI01-023"
+    ],
+    "ambiguities": [
+     "Spec không mô tả thuật toán dựng đường bao từ key point (thứ tự nối, lồi/lõm) trong phạm vi các đoạn này.",
+     "Spec không nêu cách kết thúc hình Key Point (double-click, Enter, ...) trong phạm vi các đoạn này.",
+     "Spec không nêu Backspace khi chỉ còn 0/1 đỉnh hoặc khi vẽ bằng Polygon thì làm gì."
+    ]
+   },
+   {
+    "id": "REQ-AI01VE-AI01-014",
+    "title": "Quy tắc chung của các thao tác kéo khi edit: ưu tiên bắt, ngưỡng kéo, cảnh báo trực tiếp, từ chối khi thả",
+    "type": "functional",
+    "module": "AI01",
+    "description": "Thứ tự ưu tiên bắt: badge → đỉnh (8 px) → cạnh (6 px, hai phía đường, thêm đỉnh) → bên trong region. Kéo chỉ bắt đầu sau khi con trỏ di chuyển quá ngưỡng QApplication::startDragDistance(); click dưới ngưỡng không làm gì (trên cạnh thì thêm đỉnh). Khi kéo mà hình ra ngoài ảnh hoặc tự cắt thì hiển thị viền đứt đỏ kèm gợi ý (không clamp trực tiếp). Khi thả, hình vi phạm bị từ chối và quay về hình cũ kèm gợi ý. Kéo hợp lệ là một bước undo và chuyển Auto → Manual.",
+    "source_refs": [
+     "§AI01VE.5.4-p1"
+    ],
+    "actors": [
+     "Người dùng"
+    ],
+    "preconditions": [
+     "Region PN đang ở chế độ edit"
+    ],
+    "business_rules": [
+     {
+      "id": "BR-AI01VE-AI01-014-1",
+      "text": "Thứ tự ưu tiên bắt: badge, rồi đỉnh (8 px), rồi cạnh (6 px, hai phía đường), rồi bên trong region."
+     },
+     {
+      "id": "BR-AI01VE-AI01-014-2",
+      "text": "Kéo chỉ bắt đầu sau khi con trỏ di chuyển quá ngưỡng hệ thống QApplication::startDragDistance()."
+     },
+     {
+      "id": "BR-AI01VE-AI01-014-3",
+      "text": "Click dưới ngưỡng kéo không làm gì; trên cạnh thì thêm đỉnh."
+     },
+     {
+      "id": "BR-AI01VE-AI01-014-4",
+      "text": "Khi đang kéo, hình ra ngoài ảnh hoặc tự cắt được hiển thị bằng viền đứt đỏ kèm gợi ý (cảnh báo trực tiếp, không clamp trực tiếp)."
+     },
+     {
+      "id": "BR-AI01VE-AI01-014-5",
+      "text": "Khi thả, hình ra ngoài ảnh hoặc tự cắt bị từ chối: region quay về hình trước đó và hiển thị gợi ý."
+     },
+     {
+      "id": "BR-AI01VE-AI01-014-6",
+      "text": "Một lần kéo hợp lệ là một bước undo."
+     },
+     {
+      "id": "BR-AI01VE-AI01-014-7",
+      "text": "Một lần kéo hợp lệ chuyển Source từ Auto sang Manual."
+     }
+    ],
+    "acceptance_criteria": [
+     {
+      "id": "AC-AI01VE-AI01-014-1",
+      "text": "Nhấn tại vị trí vừa trong vùng badge vừa gần đỉnh: ưu tiên badge; gần đỉnh (≤ 8 px) và gần cạnh: ưu tiên đỉnh."
+     },
+     {
+      "id": "AC-AI01VE-AI01-014-2",
+      "text": "Di chuyển con trỏ dưới ngưỡng kéo hệ thống rồi thả: không có thay đổi hình (trừ thêm đỉnh khi ở trên cạnh)."
+     },
+     {
+      "id": "AC-AI01VE-AI01-014-3",
+      "text": "Kéo đỉnh ra ngoài ảnh: hiện viền đứt đỏ và gợi ý; thả ra thì region trở về hình cũ và hiện gợi ý."
+     },
+     {
+      "id": "AC-AI01VE-AI01-014-4",
+      "text": "Kéo đỉnh khiến hình tự cắt: hiện viền đứt đỏ và gợi ý; thả ra thì region trở về hình cũ."
+     },
+     {
+      "id": "AC-AI01VE-AI01-014-5",
+      "text": "Kéo hợp lệ một region Auto: Source chuyển thành Manual và thêm đúng một bước undo."
+     }
+    ],
+    "related_req_ids": [
+     "REQ-AI01VE-AI01-007",
+     "REQ-AI01VE-AI01-008",
+     "REQ-AI01VE-AI01-011",
+     "REQ-AI01VE-AI01-012",
+     "REQ-AI01VE-AI01-013",
+     "REQ-AI01VE-AI01-015",
+     "REQ-AI01VE-AI01-020"
+    ],
+    "ambiguities": [
+     "Spec không nêu nội dung gợi ý (hint) khi hình ra ngoài ảnh hoặc tự cắt lúc kéo/từ chối.",
+     "Giá trị ngưỡng startDragDistance phụ thuộc hệ thống, spec không nêu số px cụ thể.",
+     "Spec không nêu vùng bắt 'cạnh 6 px' khi hai cạnh/đỉnh chồng lấn nhau ngoài quy tắc ưu tiên đỉnh trước cạnh."
+    ]
+   }
+  ],
+  "role_matrix": [
+   {
+    "role": "Người dùng (annotator, 'the user' trong spec)",
+    "allowed_actions": [
+     "Chọn component (Polygon, Key Point) và nhãn PN",
+     "Vẽ region PN bằng Polygon hoặc Key Point",
+     "Chọn region bằng click vào region hoặc dòng bảng",
+     "Sửa region ở chế độ edit: kéo đỉnh, kéo cả polygon, kéo bằng badge, thêm đỉnh, xóa đỉnh",
+     "Sao chép / dán một hoặc nhiều region (Ctrl+C / Ctrl+V)",
+     "Ẩn / hiện region bằng biểu tượng mắt",
+     "Xóa region bằng phím Delete hoặc biểu tượng thùng rác, hoàn tác bằng toast Undo"
+    ],
+    "denied_actions": []
+   },
+   {
+    "role": "AI (nguồn Auto)",
+    "allowed_actions": [
+     "Sinh region có Source = Auto"
+    ],
+    "denied_actions": []
+   }
+  ],
+  "open_questions": [
+   {
+    "id": "Q-AI01VE-001",
+    "question": "Thông báo lỗi / gợi ý cụ thể khi vi phạm A-3 (polygon < 3 đỉnh hoặc tự cắt) và A-5 (ra ngoài ảnh) lúc đóng hình, lúc kéo (cảnh báo trực tiếp và từ chối khi thả), lúc thêm/xóa đỉnh và lúc dán một region là gì? Sau khi đóng hình thất bại thì hình được giữ lại hay hủy?",
+    "source_refs": [
+     "§AI01VE.5.2-p1",
+     "§AI01VE.5.4-p1"
+    ],
+    "impacted_req_ids": [
+     "REQ-AI01VE-AI01-007",
+     "REQ-AI01VE-AI01-008",
+     "REQ-AI01VE-AI01-014",
+     "REQ-AI01VE-AI01-015",
+     "REQ-AI01VE-AI01-016",
+     "REQ-AI01VE-AI01-018"
+    ]
+   },
+   {
+    "id": "Q-AI01VE-005",
+    "question": "Đỉnh nằm đúng trên biên ảnh có được coi là nằm trong vùng ảnh (A-5) không? Giới hạn số đỉnh tối đa, số region tối đa mỗi frame + slice, và xử lý đỉnh trùng/thẳng hàng là gì?",
+    "source_refs": [
+     "§AI01VE.5.2-p1"
+    ],
+    "impacted_req_ids": [
+     "REQ-AI01VE-AI01-006",
+     "REQ-AI01VE-AI01-007",
+     "REQ-AI01VE-AI01-008"
+    ]
+   }
+  ]
+ }
+}

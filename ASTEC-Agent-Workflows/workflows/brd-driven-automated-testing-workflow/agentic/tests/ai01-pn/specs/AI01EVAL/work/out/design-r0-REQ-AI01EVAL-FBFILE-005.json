@@ -1,0 +1,396 @@
+{
+  "req_id": "REQ-AI01EVAL-FBFILE-005",
+  "test_cases": [
+    {
+      "id": "TC-AI01EVAL-FBFILE-005-01",
+      "title": "Dữ liệu hợp lệ được ghi, không có toast lỗi và không có warning",
+      "req_ids": ["REQ-AI01EVAL-FBFILE-005"],
+      "covers": [],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Luồng chính",
+      "preconditions": [
+        "Dish DISH5 (TL3) đã mở, well 01, module AI-01, sub-tab AI Annotation đang hiển thị.",
+        "Người dùng đang giữ khóa well 01 (editor)."
+      ],
+      "test_data": [
+        "Frame time 0001230, slice 30: 2 region PN (Source Manual), kích thước ảnh gốc TL3 964x1288.",
+        "Evaluation: Set PN = 2 (annotator)."
+      ],
+      "steps": [
+        {
+          "action": "Vẽ 2 region PN ở frame 0001230 slice 30, rồi chờ khoảng 1 giây (debounce).",
+          "expected": "Không hiện toast 'Not saved'. File feedback/01-ai01-fb.json được ghi."
+        },
+        {
+          "action": "Mở file feedback/01-ai01-fb.json bằng trình soạn thảo.",
+          "expected": "number_of_pns = 2; annotations có 2 entry với polygonlabels [\"PN\"]; không có log warning."
+        }
+      ],
+      "expected_result": "File 01-ai01-fb.json được ghi với number_of_pns = 2 và 2 entry PN; không hiện toast 'Not saved', không có log warning.",
+      "source_refs": ["§AI01EVAL.14.4-p1"]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-005-02",
+      "title": "Lỗi hợp lệ (region có display size khác nhau): không ghi file, toast Not saved không có Undo",
+      "req_ids": ["REQ-AI01EVAL-FBFILE-005"],
+      "covers": ["BR-AI01EVAL-FBFILE-005-1", "BR-AI01EVAL-FBFILE-005-2", "AC-AI01EVAL-FBFILE-005-1"],
+      "type": "negative",
+      "priority": "high",
+      "technique": "EP (lớp không hợp lệ: vi phạm luật lỗi)",
+      "preconditions": [
+        "Dish DISH5 (TL3), well 01, module AI-01 đã mở; file feedback/01-ai01-fb.json đã có nội dung hợp lệ từ trước.",
+        "Người dùng đang giữ khóa well 01."
+      ],
+      "test_data": [
+        "Frame 0001230 slice 30 có region A vẽ ở cỡ hiển thị 500x400 px.",
+        "Region B được vẽ ở cỡ hiển thị khác (ví dụ 300x250 px) trên cùng frame/slice, tạo lỗi 'region có display size khác nhau' (§14.4)."
+      ],
+      "steps": [
+        {
+          "action": "Thực hiện thao tác làm dữ liệu vi phạm luật lỗi (thêm region B có display size khác region A), rồi chờ debounce.",
+          "expected": "Không ghi file. Hiện toast 'Not saved – AI-01: <reason>' [CẦN XÁC NHẬN: nội dung <reason> cụ thể cho luật này chưa có trong spec]."
+        },
+        {
+          "action": "Kiểm tra file feedback/01-ai01-fb.json trên đĩa (nội dung và thời điểm sửa).",
+          "expected": "File không đổi so với trước thao tác; không có file dở và không tạo mới."
+        },
+        {
+          "action": "Quan sát toast vừa hiện.",
+          "expected": "Toast là văn bản, không có nút Undo."
+        }
+      ],
+      "expected_result": "Dữ liệu vi phạm luật lỗi: file 01-ai01-fb.json không đổi; hiện toast 'Not saved – AI-01: <reason>' [CẦN XÁC NHẬN: <reason>] không có nút Undo.",
+      "source_refs": ["§AI01EVAL.14.4-p1"]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-005-03",
+      "title": "Thiếu kích thước ảnh gốc (chưa biết): không ghi file",
+      "req_ids": ["REQ-AI01EVAL-FBFILE-005"],
+      "covers": ["BR-AI01EVAL-FBFILE-005-1", "AC-AI01EVAL-FBFILE-005-1"],
+      "type": "negative",
+      "priority": "high",
+      "technique": "EP (lớp thiếu dữ liệu bắt buộc: image_size chưa biết)",
+      "preconditions": [
+        "Dish DISH5 (TL3), well 01, module AI-01; ảnh của well chưa được load nên kích thước ảnh gốc chưa biết.",
+        "Người dùng đang giữ khóa well 01."
+      ],
+      "test_data": [
+        "Frame 0001230 slice 30: 1 region PN vẽ mới (Source Manual)."
+      ],
+      "steps": [
+        {
+          "action": "Vẽ 1 region PN khi kích thước ảnh gốc chưa biết, rồi chờ debounce.",
+          "expected": "File không được ghi. Thông báo hiển thị [CẦN XÁC NHẬN: spec chưa nêu toast/nội dung cho trường hợp này]."
+        },
+        {
+          "action": "Kiểm tra file feedback/01-ai01-fb.json trên đĩa.",
+          "expected": "File cũ giữ nguyên; không tạo file mới cho well này."
+        }
+      ],
+      "expected_result": "Kích thước ảnh chưa biết: file 01-ai01-fb.json không được ghi và giữ nguyên nội dung cũ; thông báo [CẦN XÁC NHẬN].",
+      "source_refs": ["§AI01EVAL.14.4-p1"]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-005-04",
+      "title": "Sau lỗi, dữ liệu vẫn đánh dấu đã đổi và được ghi lại ở thay đổi kế tiếp khi hợp lệ",
+      "req_ids": ["REQ-AI01EVAL-FBFILE-005"],
+      "covers": ["BR-AI01EVAL-FBFILE-005-1", "AC-AI01EVAL-FBFILE-005-2"],
+      "type": "exception",
+      "priority": "high",
+      "technique": "State transition (đã đổi -> lỗi -> hợp lệ -> ghi)",
+      "preconditions": [
+        "Đã thực hiện TC-AI01EVAL-FBFILE-005-02: file 01-ai01-fb.json không đổi, toast 'Not saved' đã hiện, region B vẫn tồn tại trong session."
+      ],
+      "test_data": [
+        "Region B được sửa về cùng cỡ hiển thị với region A (hợp lệ).",
+        "Thêm 1 region PN mới ở frame 0001300 slice 30 để tạo thay đổi kế tiếp."
+      ],
+      "steps": [
+        {
+          "action": "Sau lỗi, không tải lại well; kiểm tra trạng thái dữ liệu trong session.",
+          "expected": "Dữ liệu vẫn ở trạng thái đã thay đổi (region B còn trong session, chưa bị hoàn lại)."
+        },
+        {
+          "action": "Sửa region B về cùng cỡ với region A, rồi vẽ thêm region PN ở frame 0001300 slice 30; chờ debounce.",
+          "expected": "File 01-ai01-fb.json được ghi với toàn bộ nội dung hiện tại, gồm cả region B đã sửa và region mới."
+        }
+      ],
+      "expected_result": "Sau lỗi, dữ liệu vẫn được đánh dấu đã đổi; thay đổi kế tiếp khi hợp lệ ghi lại toàn bộ nội dung vào 01-ai01-fb.json.",
+      "source_refs": ["§AI01EVAL.14.4-p1"]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-005-05",
+      "title": "Sau lỗi, sửa về hợp lệ rồi đổi well: flush ghi file ngay",
+      "req_ids": ["REQ-AI01EVAL-FBFILE-005"],
+      "covers": ["AC-AI01EVAL-FBFILE-005-2"],
+      "type": "exception",
+      "priority": "high",
+      "technique": "State transition (lỗi -> hợp lệ -> flush khi đổi well)",
+      "preconditions": [
+        "Đã thực hiện TC-AI01EVAL-FBFILE-005-02: dữ liệu well 01 đang ở trạng thái đã đổi nhưng chưa ghi."
+      ],
+      "test_data": [
+        "Sửa region B về cùng cỡ với region A (hợp lệ) rồi chọn well 02 trong vòng 1 giây (trước khi debounce kết thúc)."
+      ],
+      "steps": [
+        {
+          "action": "Sửa dữ liệu về hợp lệ, rồi chọn well 02 ngay (trước khi debounce kết thúc).",
+          "expected": "Flush khi đổi well ghi file well 01 ngay; không hiện toast 'Not saved' cho well 01."
+        },
+        {
+          "action": "Mở file feedback/01-ai01-fb.json của well 01.",
+          "expected": "File chứa dữ liệu đã sửa hợp lệ (region B cùng cỡ với region A)."
+        }
+      ],
+      "expected_result": "Dữ liệu đã hợp lệ được flush khi đổi well và ghi vào 01-ai01-fb.json; không còn toast lỗi.",
+      "source_refs": ["§AI01EVAL.14.4-p1"]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-005-06",
+      "title": "Lỗi và warning cùng lúc: lỗi chặn ghi, warning không làm file được ghi",
+      "req_ids": ["REQ-AI01EVAL-FBFILE-005"],
+      "covers": ["BR-AI01EVAL-FBFILE-005-1", "BR-AI01EVAL-FBFILE-005-2", "AC-AI01EVAL-FBFILE-005-1"],
+      "type": "exception",
+      "priority": "high",
+      "technique": "Decision table (lỗi x warning)",
+      "preconditions": [
+        "Dish DISH5 (TL3), well 01, module AI-01; file 01-ai01-fb.json đã có nội dung hợp lệ từ trước.",
+        "Người dùng đang giữ khóa well 01."
+      ],
+      "test_data": [
+        "Frame 0001230 slice 30: 4 region PN tại cùng time (điều kiện warning > 3 PN).",
+        "Đồng thời 1 region có display size khác các region còn lại (điều kiện lỗi)."
+      ],
+      "steps": [
+        {
+          "action": "Tạo đồng thời điều kiện lỗi và warning rồi chờ debounce.",
+          "expected": "File không được ghi; file cũ giữ nguyên."
+        },
+        {
+          "action": "Quan sát thông báo trên màn hình.",
+          "expected": "Hiện toast 'Not saved – AI-01: <reason>' [CẦN XÁC NHẬN: <reason>], không có nút Undo. Việc có log warning cho phần 4 PN [CẦN XÁC NHẬN]."
+        }
+      ],
+      "expected_result": "Khi có lỗi, file không được ghi dù có warning; hiện toast 'Not saved – AI-01: <reason>' không có nút Undo.",
+      "source_refs": ["§AI01EVAL.14.4-p1"]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-005-07",
+      "title": "Biên warning PN: đúng 3 PN tại một time không có warning",
+      "req_ids": ["REQ-AI01EVAL-FBFILE-005"],
+      "covers": ["AC-AI01EVAL-FBFILE-005-5"],
+      "type": "boundary",
+      "priority": "high",
+      "technique": "BVA (ngưỡng > 3 PN: giá trị 3)",
+      "preconditions": [
+        "Dish DISH5 (TL3), well 01, module AI-01, người dùng đang giữ khóa well."
+      ],
+      "test_data": [
+        "Frame 0001230 slice 30: đúng 3 region PN (Source Manual), kích thước ảnh gốc TL3 964x1288."
+      ],
+      "steps": [
+        {
+          "action": "Vẽ đủ 3 region PN ở frame 0001230, chờ debounce.",
+          "expected": "File 01-ai01-fb.json được ghi với 3 entry PN."
+        },
+        {
+          "action": "Kiểm tra log ứng dụng.",
+          "expected": "Không có log warning về số PN tại time 0001230."
+        }
+      ],
+      "expected_result": "Đúng 3 PN tại một time: file được ghi, không có warning và không có toast 'Not saved'.",
+      "source_refs": ["§AI01EVAL.14.4-p1"]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-005-08",
+      "title": "Biên warning PN: 4 PN tại một time vẫn ghi file và ghi log warning",
+      "req_ids": ["REQ-AI01EVAL-FBFILE-005"],
+      "covers": ["AC-AI01EVAL-FBFILE-005-3", "BR-AI01EVAL-FBFILE-005-3"],
+      "type": "boundary",
+      "priority": "high",
+      "technique": "BVA (ngưỡng > 3 PN: giá trị 4)",
+      "preconditions": [
+        "Dish DISH5 (TL3), well 01, module AI-01, người dùng đang giữ khóa well."
+      ],
+      "test_data": [
+        "Frame 0001230 slice 30: 4 region PN (Source Manual) tại cùng time 0001230."
+      ],
+      "steps": [
+        {
+          "action": "Vẽ 4 region PN ở frame 0001230, chờ debounce.",
+          "expected": "File 01-ai01-fb.json được ghi với 4 entry PN."
+        },
+        {
+          "action": "Kiểm tra log ứng dụng.",
+          "expected": "Có log warning về số PN tại time 0001230."
+        }
+      ],
+      "expected_result": "4 PN tại cùng time: file vẫn được ghi và có log warning; không hiện toast 'Not saved'.",
+      "source_refs": ["§AI01EVAL.14.4-p1"]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-005-09",
+      "title": "Biên warning cell: đúng 12 cell tại một time không có warning",
+      "req_ids": ["REQ-AI01EVAL-FBFILE-005"],
+      "covers": ["AC-AI01EVAL-FBFILE-005-5"],
+      "type": "boundary",
+      "priority": "high",
+      "technique": "BVA (ngưỡng > 12 cell: giá trị 12)",
+      "preconditions": [
+        "Dish DISH5 (TL3), well 01, module AI-05, người dùng đang giữ khóa well."
+      ],
+      "test_data": [
+        "Frame 0001230 slice 30: đúng 12 region Cell (Source Manual) tại cùng time 0001230."
+      ],
+      "steps": [
+        {
+          "action": "Vẽ đủ 12 region Cell ở frame 0001230, chờ debounce.",
+          "expected": "File 01-ai05-fb.json được ghi với 12 entry Cell."
+        },
+        {
+          "action": "Kiểm tra log ứng dụng.",
+          "expected": "Không có log warning về số cell tại time 0001230."
+        }
+      ],
+      "expected_result": "Đúng 12 cell tại một time: file được ghi, không có warning và không có toast 'Not saved'.",
+      "source_refs": ["§AI01EVAL.14.4-p1"]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-005-10",
+      "title": "Biên warning cell: 13 cell tại một time vẫn ghi file và ghi log warning",
+      "req_ids": ["REQ-AI01EVAL-FBFILE-005"],
+      "covers": ["AC-AI01EVAL-FBFILE-005-4", "BR-AI01EVAL-FBFILE-005-3"],
+      "type": "boundary",
+      "priority": "high",
+      "technique": "BVA (ngưỡng > 12 cell: giá trị 13)",
+      "preconditions": [
+        "Dish DISH5 (TL3), well 01, module AI-05, người dùng đang giữ khóa well."
+      ],
+      "test_data": [
+        "Frame 0001230 slice 30: 13 region Cell (Source Manual) tại cùng time 0001230."
+      ],
+      "steps": [
+        {
+          "action": "Vẽ 13 region Cell ở frame 0001230, chờ debounce.",
+          "expected": "File 01-ai05-fb.json được ghi với 13 entry Cell."
+        },
+        {
+          "action": "Kiểm tra log ứng dụng.",
+          "expected": "Có log warning về số cell tại time 0001230."
+        }
+      ],
+      "expected_result": "13 cell tại cùng time: file vẫn được ghi và có log warning; không hiện toast 'Not saved'.",
+      "source_refs": ["§AI01EVAL.14.4-p1"]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-005-11",
+      "title": "Warning khi giá trị cuối (final value) là null: vẫn ghi file và ghi log",
+      "req_ids": ["REQ-AI01EVAL-FBFILE-005"],
+      "covers": ["BR-AI01EVAL-FBFILE-005-3"],
+      "type": "boundary",
+      "priority": "medium",
+      "technique": "EP (lớp final value null)",
+      "preconditions": [
+        "Dish DISH5 (TL3), well 02, module AI-01 (well chưa có kết quả AI, Sync AI Data chưa chạy).",
+        "Người dùng đang giữ khóa well 02."
+      ],
+      "test_data": [
+        "Evaluation: Annotator = None, AI Predicted = None, nên number_of_pns = null.",
+        "Frame 0001230 slice 30: 1 region PN (Source Manual)."
+      ],
+      "steps": [
+        {
+          "action": "Vẽ 1 region PN, chờ debounce.",
+          "expected": "File 02-ai01-fb.json được ghi với number_of_pns = null."
+        },
+        {
+          "action": "Kiểm tra log ứng dụng.",
+          "expected": "Có log warning về giá trị cuối null."
+        }
+      ],
+      "expected_result": "Final value null: file vẫn được ghi với number_of_pns = null và có log warning; không hiện toast 'Not saved'.",
+      "source_refs": ["§AI01EVAL.14.4-p1"]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-005-12",
+      "title": "Phân quyền: PC giữ khóa (editor) thay đổi hợp lệ thì được ghi file",
+      "req_ids": ["REQ-AI01EVAL-FBFILE-005"],
+      "covers": [],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Phân quyền (vai trò được phép)",
+      "preconditions": [
+        "Dish DISH5 (TL3), well 01, module AI-01; PC-A đang giữ khóa well 01 (editor)."
+      ],
+      "test_data": [
+        "Frame 0001230 slice 30: 2 region PN hợp lệ (Source Manual)."
+      ],
+      "steps": [
+        {
+          "action": "Trên PC-A (editor), vẽ 2 region PN hợp lệ, chờ debounce.",
+          "expected": "Thay đổi được chấp nhận; file 01-ai01-fb.json được ghi."
+        }
+      ],
+      "expected_result": "PC giữ khóa thay đổi hợp lệ: file được ghi, không có toast 'Not saved'.",
+      "source_refs": ["§AI01EVAL.14.4-p1", "§AI01EVAL.14.11-p1"]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-005-13",
+      "title": "Phân quyền: PC chỉ xem (view only) bị chặn thay đổi, không phát sinh ghi file",
+      "req_ids": ["REQ-AI01EVAL-FBFILE-005"],
+      "covers": [],
+      "type": "authorization",
+      "priority": "medium",
+      "technique": "Phân quyền (vai trò bị cấm)",
+      "preconditions": [
+        "Dish DISH5 (TL3), well 01, module AI-01; well 01 đang được PC-LAB2 (user astec) giữ khóa từ 10:15.",
+        "PC-B ở chế độ view only."
+      ],
+      "test_data": [
+        "Frame 0001230 slice 30: 1 region PN hiện có."
+      ],
+      "steps": [
+        {
+          "action": "Trên PC-B (view only), thử vẽ 1 region PN mới trên ảnh.",
+          "expected": "Thao tác bị từ chối với thông báo 'Well 01 is being edited on PC-LAB2 (user astec) since 10:15 – view only' (theo §AI01EVAL.14.11-p3); không tạo region."
+        },
+        {
+          "action": "Kiểm tra file feedback/01-ai01-fb.json và thông báo trên PC-B.",
+          "expected": "Không có file nào được ghi từ PC-B; không hiện toast 'Not saved – AI-01'."
+        }
+      ],
+      "expected_result": "PC view only: thao tác vẽ bị từ chối, không phát sinh ghi file và không có toast 'Not saved – AI-01'.",
+      "source_refs": ["§AI01EVAL.14.11-p1", "§AI01EVAL.14.11-p3"]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-005-14",
+      "title": "Phân quyền: PC bị PC khác chiếm khóa thì thay đổi chưa ghi bị bỏ, không ghi file",
+      "req_ids": ["REQ-AI01EVAL-FBFILE-005"],
+      "covers": [],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Phân quyền (vai trò bị cấm ghi sau khi mất khóa)",
+      "preconditions": [
+        "PC-A đang là editor của well 01, có thay đổi chưa ghi (region PN vừa vẽ, chưa debounce xong).",
+        "Khóa của PC-A không được làm mới quá 5 phút (hết hạn) để PC-LAB3 (user astec) có thể chiếm khóa."
+      ],
+      "test_data": [
+        "Frame 0001230 slice 30: 1 region PN vừa vẽ trên PC-A."
+      ],
+      "steps": [
+        {
+          "action": "Trên PC-LAB3 (user astec), chiếm khóa well 01 (Take over) trước khi PC-A ghi.",
+          "expected": "PC-A nhận thông báo 'Well 01 was taken over by PC-LAB3 (user astec) – your last changes were not saved'."
+        },
+        {
+          "action": "Kiểm tra file feedback/01-ai01-fb.json sau khi PC-A bị mất khóa.",
+          "expected": "PC-A không ghi file; thay đổi chưa ghi của PC-A bị bỏ; file không bị ghi đè bởi PC-A."
+        }
+      ],
+      "expected_result": "Khi PC khác chiếm khóa, PC-A không ghi file và thay đổi chưa ghi bị bỏ; file giữ nội dung của PC đang giữ khóa.",
+      "source_refs": ["§AI01EVAL.14.4-p1", "§AI01EVAL.14.11-p2", "§AI01EVAL.14.11-p3"]
+    }
+  ],
+  "not_applicable": []
+}

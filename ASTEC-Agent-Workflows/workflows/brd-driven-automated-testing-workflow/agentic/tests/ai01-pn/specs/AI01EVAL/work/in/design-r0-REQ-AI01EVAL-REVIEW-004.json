@@ -1,0 +1,195 @@
+{
+ "task_id": "design-r0-REQ-AI01EVAL-REVIEW-004",
+ "agent": "testgen:test-designer",
+ "run_dir": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01EVAL",
+ "output": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01EVAL\\work\\out\\design-r0-REQ-AI01EVAL-REVIEW-004.json",
+ "schema": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\schemas\\design_result.json",
+ "read": [
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01EVAL\\context\\shared.md",
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01EVAL\\spec_tagged.md",
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\templates\\testcases\\tc-ai-01-pn.json"
+ ],
+ "spec_id": "AI01EVAL",
+ "context_hash": "7b478112625162f77cb53cecc22039430711d0858131afa94727456533150ed1",
+ "extra_hash": "baa0e07a3481476f8c2221cf8bf24a8fc1ad078adc9768dd8b73ae9075edfc36",
+ "data": {
+  "requirement": {
+   "id": "REQ-AI01EVAL-REVIEW-004",
+   "title": "Hàng Frame review chỉ hiện trên AI-01, AI-02, AI-05, AI-09",
+   "type": "constraint",
+   "module": "REVIEW",
+   "description": "Hàng Frame review và dòng phân cách chỉ hiện trên AI-01, AI-02, AI-05, AI-09. Trên AI-03, AI-04, AI-06, AI-07 thì ẩn.",
+   "source_refs": [
+    "§AI01EVAL.0-p1"
+   ],
+   "actors": [
+    "Annotator"
+   ],
+   "preconditions": [],
+   "business_rules": [
+    {
+     "id": "BR-AI01EVAL-REVIEW-004-1",
+     "text": "Hiện hàng Frame review + dòng phân cách trên AI-01, AI-02, AI-05, AI-09."
+    },
+    {
+     "id": "BR-AI01EVAL-REVIEW-004-2",
+     "text": "Ẩn hàng và dòng phân cách trên AI-03, AI-04, AI-06, AI-07 (interval và stage mark không theo frame; AI-06 không có kết quả AI để sync)."
+    }
+   ],
+   "acceptance_criteria": [
+    {
+     "id": "AC-AI01EVAL-REVIEW-004-1",
+     "text": "Chọn lần lượt AI-01/02/05/09: hàng Frame review hiển thị."
+    },
+    {
+     "id": "AC-AI01EVAL-REVIEW-004-2",
+     "text": "Chọn lần lượt AI-03/04/06/07: hàng Frame review và dòng phân cách không hiển thị."
+    }
+   ],
+   "related_req_ids": [
+    "REQ-AI01EVAL-REVIEW-001"
+   ],
+   "ambiguities": [
+    "Spec không nói về AI-08 và AI-10 (có trong §14.11) nhưng không nêu hàng Frame review hiển thị hay ẩn ở đó; theo 'only' thì ẩn, cần xác nhận (xem Q-010)."
+   ]
+  },
+  "related_requirements": [
+   {
+    "id": "REQ-AI01EVAL-REVIEW-001",
+    "title": "Hàng Frame review với một nút toggle khóa/mở frame hiện tại",
+    "type": "functional",
+    "module": "REVIEW",
+    "description": "Hàng `Frame review` gồm tiêu đề và một nút toggle `Open`/`Locked`. Bấm nút đổi trạng thái khóa của frame hiện tại (mọi slice) của well + module hiện tại. Frame đã được annotator review được khóa; khóa này là cơ chế duy nhất để bảo vệ frame khỏi Sync AI Data.",
+    "source_refs": [
+     "§AI01EVAL.0-p1"
+    ],
+    "actors": [
+     "Annotator"
+    ],
+    "preconditions": [
+     "Module hiện tại là AI-01, AI-02, AI-05 hoặc AI-09",
+     "Đã chọn một well và module",
+     "Có frame đang hiển thị (để nút được bật)"
+    ],
+    "business_rules": [
+     {
+      "id": "BR-AI01EVAL-REVIEW-001-1",
+      "text": "Hàng có tiêu đề `Frame review` và đúng MỘT nút toggle (`UiToggleButton`) kích thước 124 x 28 px, chữ 15 px, màu `#546E7A`."
+     },
+     {
+      "id": "BR-AI01EVAL-REVIEW-001-2",
+      "text": "Frame chưa khóa: nút hiển thị `Open` kèm icon khóa mở."
+     },
+     {
+      "id": "BR-AI01EVAL-REVIEW-001-3",
+      "text": "Frame đã khóa: nút hiển thị `Locked` kèm icon khóa đóng, ở dạng pressed (§3.4)."
+     },
+     {
+      "id": "BR-AI01EVAL-REVIEW-001-4",
+      "text": "Bấm nút đổi khóa của frame hiện tại, áp dụng cho tất cả slice của frame, theo phạm vi well + module hiện tại."
+     },
+     {
+      "id": "BR-AI01EVAL-REVIEW-001-5",
+      "text": "Nút bị disabled khi chưa có frame nào được hiển thị."
+     },
+     {
+      "id": "BR-AI01EVAL-REVIEW-001-6",
+      "text": "Tooltip khi `Open`: `Open: Sync AI Data may replace the AI regions of this frame. Click to lock.`"
+     },
+     {
+      "id": "BR-AI01EVAL-REVIEW-001-7",
+      "text": "Tooltip khi `Locked`: `Locked: Sync AI Data does not change this frame. Click to unlock.`"
+     },
+     {
+      "id": "BR-AI01EVAL-REVIEW-001-8",
+      "text": "Hàng Frame review thay cho hàng Feedback Correct/Incorrect cũ; Correct/Incorrect không còn trên UI."
+     }
+    ],
+    "acceptance_criteria": [
+     {
+      "id": "AC-AI01EVAL-REVIEW-001-1",
+      "text": "Frame đang Open: bấm nút thì nút chuyển sang `Locked` + khóa đóng, frame hiện tại (mọi slice) được khóa."
+     },
+     {
+      "id": "AC-AI01EVAL-REVIEW-001-2",
+      "text": "Frame đang Locked: bấm nút thì nút chuyển về `Open` + khóa mở, frame được mở khóa."
+     },
+     {
+      "id": "AC-AI01EVAL-REVIEW-001-3",
+      "text": "Khi chưa có frame hiển thị, nút disabled và không bấm được."
+     },
+     {
+      "id": "AC-AI01EVAL-REVIEW-001-4",
+      "text": "Khóa frame A không làm đổi trạng thái khóa của frame khác, well khác hoặc module khác."
+     },
+     {
+      "id": "AC-AI01EVAL-REVIEW-001-5",
+      "text": "Tooltip đúng nguyên văn theo từng trạng thái Open / Locked."
+     },
+     {
+      "id": "AC-AI01EVAL-REVIEW-001-6",
+      "text": "Không còn nút Correct / Incorrect trên giao diện."
+     }
+    ],
+    "related_req_ids": [
+     "REQ-AI01EVAL-REVIEW-002",
+     "REQ-AI01EVAL-REVIEW-003",
+     "REQ-AI01EVAL-REVIEW-004",
+     "REQ-AI01EVAL-WELLLOCK-004"
+    ],
+    "ambiguities": [
+     "Spec nói 'a locked frame counts as correct' nhưng không nói điều này ảnh hưởng đến dữ liệu/thống kê/hiển thị nào (xem Q-003).",
+     "Đoạn mô tả mục 3.3 không có ID riêng; căn cứ gần nhất là phần phạm vi §AI01EVAL.0-p1 (xem Q-001)."
+    ]
+   }
+  ],
+  "role_matrix": [
+   {
+    "role": "Annotator – PC giữ khóa well (editor)",
+    "allowed_actions": [
+     "Khóa/mở khóa frame bằng nút Frame review (AI-01/02/05/09)",
+     "Đặt/xóa giá trị annotator trong panel Evaluation (AI-01/02)",
+     "Vẽ, sửa, thêm/xóa đỉnh, đổi label, Delete, paste, Hide/Show, grade, sửa interval/stage, AI-08/AI-10 Save",
+     "Sync AI Data, Undo/Redo",
+     "Upload Annotation Data (gửi thư mục feedback/)",
+     "Điều hướng well/frame/slice/module, timeline, chọn dòng bảng, zoom/pan, copy"
+    ],
+    "denied_actions": [
+     "Ghi file khi khóa đã bị PC khác chiếm (thay đổi chưa ghi bị bỏ)"
+    ]
+   },
+   {
+    "role": "Annotator – PC chỉ xem (view only)",
+    "allowed_actions": [
+     "Điều hướng well/frame/slice/module, timeline",
+     "Chọn dòng trong bảng, zoom/pan, copy",
+     "Retry lấy khóa nếu khóa trống",
+     "Take over khi khóa held hoặc expired (có xác nhận, mặc định No)"
+    ],
+    "denied_actions": [
+     "Vẽ, sửa, thêm/xóa đỉnh, đổi label, Delete, paste, Hide/Show, grade",
+     "Đặt giá trị Evaluation",
+     "Sửa interval/stage, AI-08/AI-10 Save",
+     "Sync AI Data",
+     "Đổi Frame review (khóa/mở khóa frame)",
+     "Undo/Redo"
+    ]
+   }
+  ],
+  "open_questions": [
+   {
+    "id": "Q-AI01EVAL-010",
+    "question": "Hàng Frame review và panel Evaluation có hiển thị/ẩn ra sao trên AI-08 và AI-10 (được nhắc ở §14.11 nhưng không có trong các quy tắc 3.3 / 3.8)? Spec chỉ nói AI-01/02/05/09 (Frame review) và AI-01/02 (Evaluation) 'only'.",
+    "source_refs": [
+     "§AI01EVAL.0-p1",
+     "§AI01EVAL.3.8-p4",
+     "§AI01EVAL.14.11-p2"
+    ],
+    "impacted_req_ids": [
+     "REQ-AI01EVAL-REVIEW-004",
+     "REQ-AI01EVAL-EVAL-001"
+    ]
+   }
+  ]
+ }
+}

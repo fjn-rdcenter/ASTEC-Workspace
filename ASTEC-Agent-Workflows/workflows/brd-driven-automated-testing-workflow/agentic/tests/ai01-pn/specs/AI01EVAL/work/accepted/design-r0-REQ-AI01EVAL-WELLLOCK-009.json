@@ -1,0 +1,493 @@
+{
+  "req_id": "REQ-AI01EVAL-WELLLOCK-009",
+  "test_cases": [
+    {
+      "id": "TC-AI01EVAL-WELLLOCK-009-01",
+      "title": "Sau idle 10 phút, file không đổi: click kế tiếp lấy lại khóa",
+      "req_ids": [
+        "REQ-AI01EVAL-WELLLOCK-009"
+      ],
+      "covers": [
+        "BR-AI01EVAL-WELLLOCK-009-1",
+        "AC-AI01EVAL-WELLLOCK-009-1"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "State transition (editor → nhả do idle → editor)",
+      "preconditions": [
+        "PC A đang giữ khóa well 03 của DISH5, đang ở sub-tab AI Annotation.",
+        "PC A không có input chuột, phím, wheel trong 10 phút; khóa đã nhả, banner view only hiển thị.",
+        "File well 03 không đổi so với lần cuối PC A đọc / ghi."
+      ],
+      "test_data": [
+        "Dish DISH5, well 03, module AI-01, PC A",
+        "Banner kỳ vọng: 'View only – the lock was released after 10 min without input'"
+      ],
+      "steps": [
+        {
+          "action": "Không thao tác 10 phút trên PC A. Quan sát đầu trang AI Annotation và khung Annotate.",
+          "expected": "Banner hiển thị đúng 'View only – the lock was released after 10 min without input'; khung Annotate, Frame review, Sync AI Data, Evaluation bị làm mờ."
+        },
+        {
+          "action": "Nhấn chuột trái một lần lên ảnh (click, không kéo).",
+          "expected": "Khóa được lấy lại: trạng thái view only kết thúc, các điều khiển chỉnh sửa dùng được; không có thông báo reload vì file không đổi."
+        }
+      ],
+      "expected_result": "1. Banner 'View only – the lock was released after 10 min without input' hiển thị; các điều khiển chỉnh sửa bị làm mờ.\n2. Click lấy lại khóa: trạng thái view only kết thúc, điều khiển chỉnh sửa dùng được, không có thông báo reload.",
+      "source_refs": [
+        "§AI01EVAL.14.11-p2",
+        "§AI01EVAL.14.11-p3"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-WELLLOCK-009-02",
+      "title": "Sau idle, file đã bị PC khác đổi: click lấy lại khóa, well được reload và click đó không được thực hiện",
+      "req_ids": [
+        "REQ-AI01EVAL-WELLLOCK-009",
+        "REQ-AI01EVAL-WELLLOCK-008"
+      ],
+      "covers": [
+        "BR-AI01EVAL-WELLLOCK-009-2",
+        "AC-AI01EVAL-WELLLOCK-009-2",
+        "AC-AI01EVAL-WELLLOCK-008-1"
+      ],
+      "type": "exception",
+      "priority": "high",
+      "technique": "Error guessing (dữ liệu đồng thời: hai PC cùng well)",
+      "preconditions": [
+        "PC A đã nhả khóa well 03 do idle 10 phút; PC A đã đọc well 03 lần cuối lúc 10:05.",
+        "PC-LAB2 (user astec) đã ghi feedback/03-ai01-fb.json sau khi PC A nhả khóa, nên file khác lần cuối PC A đọc / ghi.",
+        "Trước idle, well 03 của PC A có ít nhất 1 bước undo."
+      ],
+      "test_data": [
+        "Dish DISH5, well 03, module AI-01",
+        "File feedback/03-ai01-fb.json do PC-LAB2 ghi",
+        "Click: Polygon + PN đã chọn, kéo chuột trái khoảng 50 px trên ảnh (lần nhấn đầu tiên sau idle)"
+      ],
+      "steps": [
+        {
+          "action": "Trên PC A, sau idle, nhấn chuột trái và kéo khoảng 50 px trên ảnh (Polygon + PN đã chọn).",
+          "expected": "Khóa được lấy lại; well 03 được đọc lại từ file; lần nhấn này không tạo region và không thực hiện thao tác nào."
+        },
+        {
+          "action": "Quan sát toast và dữ liệu well 03 trên màn hình.",
+          "expected": "Toast 'Well 03 is now editable – reloaded, changed on another PC'; dữ liệu well khớp nội dung file mới (số region, nhãn, Source bằng file mới)."
+        },
+        {
+          "action": "Nhấn Ctrl+Z.",
+          "expected": "Không có gì để undo (lịch sử undo đã bị xóa), không hiển thị toast."
+        }
+      ],
+      "expected_result": "1. Lần nhấn chuột đó không tạo region, không thực hiện thao tác nào; khóa được lấy lại.\n2. Toast 'Well 03 is now editable – reloaded, changed on another PC'; dữ liệu well khớp file mới.\n3. Ctrl+Z không làm gì, không có toast; lịch sử undo cũ đã bị xóa.",
+      "source_refs": [
+        "§AI01EVAL.14.11-p2",
+        "§AI01EVAL.14.11-p3"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-WELLLOCK-009-03",
+      "title": "Sau reload do idle, lần nhấn chuột tiếp theo được thực hiện bình thường",
+      "req_ids": [
+        "REQ-AI01EVAL-WELLLOCK-009"
+      ],
+      "covers": [
+        "BR-AI01EVAL-WELLLOCK-009-2",
+        "AC-AI01EVAL-WELLLOCK-009-2"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "State transition (sau reload → editor hoạt động lại)",
+      "preconditions": [
+        "Đã thực hiện TC-WELLLOCK-009-02 bước 1–2: khóa đã lấy lại, well 03 đã reload, lần nhấn trước không được dùng.",
+        "Polygon + PN vẫn đang được chọn."
+      ],
+      "test_data": [
+        "Click thứ hai: kéo chuột trái khoảng 50 px trên ảnh tại vị trí trống"
+      ],
+      "steps": [
+        {
+          "action": "Nhấn chuột trái và kéo khoảng 50 px trên ảnh tại vị trí trống.",
+          "expected": "Region mới được vẽ, có badge số; bảng thêm một hàng Source = Manual, Label = PN, Time = frame hiện tại."
+        }
+      ],
+      "expected_result": "Region mới được tạo ở frame và slice hiện tại, bảng thêm hàng Manual; lần nhấn bị bỏ trước đó không để lại region nào.",
+      "source_refs": [
+        "§AI01EVAL.14.11-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-WELLLOCK-009-04",
+      "title": "Sau idle, khóa đã bị PC khác giữ: click không lấy được khóa, trang ở view only",
+      "req_ids": [
+        "REQ-AI01EVAL-WELLLOCK-009"
+      ],
+      "covers": [
+        "BR-AI01EVAL-WELLLOCK-009-1",
+        "AC-AI01EVAL-WELLLOCK-009-3"
+      ],
+      "type": "exception",
+      "priority": "high",
+      "technique": "Error guessing (dữ liệu đồng thời: khóa bị chiếm trong lúc idle)",
+      "preconditions": [
+        "PC A đã nhả khóa well 03 do idle 10 phút.",
+        "Trong lúc PC A idle, PC-LAB2 (user astec) đã lấy khóa well 03 lúc 10:15 và còn hoạt động (không hết hạn)."
+      ],
+      "test_data": [
+        "Dish DISH5, well 03, PC A, PC-LAB2 (user astec), lấy khóa lúc 10:15"
+      ],
+      "steps": [
+        {
+          "action": "Trên PC A nhấn chuột trái lên ảnh (click kế tiếp sau idle).",
+          "expected": "Khóa không được lấy; PC A vẫn ở view only."
+        },
+        {
+          "action": "Đọc banner đầu trang AI Annotation.",
+          "expected": "Banner 'View only – well 03 is being edited on PC-LAB2 (user astec) since 10:15'."
+        }
+      ],
+      "expected_result": "1. PC A không lấy được khóa, vẫn ở view only.\n2. Banner 'View only – well 03 is being edited on PC-LAB2 (user astec) since 10:15' hiển thị.",
+      "source_refs": [
+        "§AI01EVAL.14.11-p2",
+        "§AI01EVAL.14.11-p3"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-WELLLOCK-009-05",
+      "title": "Ở view only do khóa bị PC khác giữ: thao tác vẽ bị chặn, Take over mặc định No",
+      "req_ids": [
+        "REQ-AI01EVAL-WELLLOCK-009"
+      ],
+      "covers": [
+        "AC-AI01EVAL-WELLLOCK-009-3"
+      ],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Phân quyền: vai trò view only × thao tác ghi (chặn) và Take over (xác nhận)",
+      "preconditions": [
+        "Đã thực hiện TC-WELLLOCK-009-04: PC A ở view only, well 03 do PC-LAB2 (user astec) giữ, banner held hiển thị.",
+        "Khóa đang held (không hết hạn), PC-LAB2 active 1 phút trước."
+      ],
+      "test_data": [
+        "Polygon + PN, kéo chuột trái trên ảnh để vẽ",
+        "Holder: PC-LAB2 (user astec)"
+      ],
+      "steps": [
+        {
+          "action": "Chọn Polygon + PN, kéo chuột trái khoảng 50 px trên ảnh để vẽ.",
+          "expected": "Không vẽ region; toast 'Well 03 is being edited on PC-LAB2 (user astec) since 10:15 – view only'."
+        },
+        {
+          "action": "Nhấn nút 'Take over' trên banner.",
+          "expected": "Hộp xác nhận 'Take over well 03 from PC-LAB2 (user astec) (active 1 min ago)?' kèm 'Their unsaved changes may be lost.', nút Yes / No, mặc định No."
+        },
+        {
+          "action": "Chọn No.",
+          "expected": "Hộp đóng; PC A vẫn ở view only; well 03 vẫn do PC-LAB2 giữ."
+        }
+      ],
+      "expected_result": "1. Không vẽ region; toast view only nêu PC-LAB2 (user astec).\n2. Hộp xác nhận Take over hiển thị với Yes / No, mặc định No.\n3. Chọn No: PC A vẫn view only, well 03 vẫn do PC-LAB2 giữ.",
+      "source_refs": [
+        "§AI01EVAL.14.11-p3"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-WELLLOCK-009-06",
+      "title": "Sau khi lấy lại khóa, vai trò PC giữ khóa được thực hiện thao tác chỉnh sửa",
+      "req_ids": [
+        "REQ-AI01EVAL-WELLLOCK-009"
+      ],
+      "covers": [
+        "BR-AI01EVAL-WELLLOCK-009-1",
+        "AC-AI01EVAL-WELLLOCK-009-1"
+      ],
+      "type": "authorization",
+      "priority": "medium",
+      "technique": "Phân quyền: vai trò Annotator PC giữ khóa (được phép)",
+      "preconditions": [
+        "Đã thực hiện TC-WELLLOCK-009-01: PC A đã lấy lại khóa sau idle, file không đổi.",
+        "Frame hiện tại chưa có region."
+      ],
+      "test_data": [
+        "Polygon + PN, kéo chuột trái khoảng 50 px trên ảnh"
+      ],
+      "steps": [
+        {
+          "action": "Chọn Polygon + PN, kéo chuột trái khoảng 50 px trên ảnh để vẽ một region.",
+          "expected": "Region được vẽ, bảng thêm hàng Source = Manual."
+        },
+        {
+          "action": "Nhấn nút Frame review (Open).",
+          "expected": "Nút chuyển sang Locked (thao tác được phép với vai trò PC giữ khóa)."
+        }
+      ],
+      "expected_result": "1. Region được vẽ, bảng có hàng Source = Manual.\n2. Frame review chuyển sang Locked.",
+      "source_refs": [
+        "§AI01EVAL.14.11-p2",
+        "§AI01EVAL.14.11-p3"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-WELLLOCK-009-07",
+      "title": "Ở view only sau idle, khi khóa đã trống: Retry lấy được khóa",
+      "req_ids": [
+        "REQ-AI01EVAL-WELLLOCK-009"
+      ],
+      "covers": [
+        "BR-AI01EVAL-WELLLOCK-009-1"
+      ],
+      "type": "authorization",
+      "priority": "medium",
+      "technique": "Phân quyền: vai trò view only × Retry khi khóa trống",
+      "preconditions": [
+        "PC A đã nhả khóa well 03 do idle; banner 'View only – the lock was released after 10 min without input' hiển thị.",
+        "Well 03 không còn bị giữ bởi PC khác (khóa trống)."
+      ],
+      "test_data": [
+        "Nút 'Retry' trên banner",
+        "Polygon + PN, kéo chuột trái khoảng 50 px trên ảnh"
+      ],
+      "steps": [
+        {
+          "action": "Nhấn nút 'Retry' trên banner.",
+          "expected": "Khóa được lấy; banner view only kết thúc; các điều khiển chỉnh sửa dùng được."
+        },
+        {
+          "action": "Chọn Polygon + PN, kéo chuột trái khoảng 50 px trên ảnh để vẽ.",
+          "expected": "Region được vẽ."
+        }
+      ],
+      "expected_result": "1. Khóa được lấy, banner view only kết thúc.\n2. Region được vẽ.",
+      "source_refs": [
+        "§AI01EVAL.14.11-p3"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-WELLLOCK-009-08",
+      "title": "Sau idle, input không phải mouse press (phím, wheel, di chuyển chuột) không lấy lại khóa",
+      "req_ids": [
+        "REQ-AI01EVAL-WELLLOCK-009"
+      ],
+      "covers": [
+        "BR-AI01EVAL-WELLLOCK-009-1"
+      ],
+      "type": "negative",
+      "priority": "medium",
+      "technique": "Error guessing (loại input không hợp lệ để lấy lại khóa)",
+      "preconditions": [
+        "PC A đã nhả khóa well 03 do idle; banner idle hiển thị; file không đổi.",
+        "Không có thao tác nào khác từ lúc nhả khóa."
+      ],
+      "test_data": [
+        "Nhấn phím → (key press)",
+        "Lăn bánh xe chuột trên ảnh (wheel)",
+        "Di chuyển chuột qua ảnh, không nhấn (mouse move)"
+      ],
+      "steps": [
+        {
+          "action": "Nhấn phím → rồi quan sát banner và các điều khiển.",
+          "expected": "Khóa chưa được lấy lại; banner view only còn hiển thị. [CẦN XÁC NHẬN] spec chỉ nêu mouse press lấy lại khóa; cần xác nhận phím có bị bỏ qua hay không."
+        },
+        {
+          "action": "Lăn bánh xe chuột trên ảnh rồi quan sát.",
+          "expected": "Khóa chưa được lấy lại; banner view only còn hiển thị. [CẦN XÁC NHẬN] như bước 1 cho wheel."
+        },
+        {
+          "action": "Di chuyển chuột qua ảnh không nhấn rồi quan sát.",
+          "expected": "Khóa chưa được lấy lại; banner view only còn hiển thị."
+        }
+      ],
+      "expected_result": "1–3. Khóa không được lấy lại; banner view only vẫn hiển thị. [CẦN XÁC NHẬN] spec chỉ nêu lần mouse press lấy lại khóa; chưa rõ key / wheel có lấy lại khóa hay không.",
+      "source_refs": [
+        "§AI01EVAL.14.11-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-WELLLOCK-009-09",
+      "title": "Idle 9 phút 59 giây: khóa còn giữ, click bình thường không cần lấy lại",
+      "req_ids": [
+        "REQ-AI01EVAL-WELLLOCK-009",
+        "REQ-AI01EVAL-WELLLOCK-002"
+      ],
+      "covers": [
+        "BR-AI01EVAL-WELLLOCK-002-4"
+      ],
+      "type": "boundary",
+      "priority": "medium",
+      "technique": "BVA (min-1 của ngưỡng 10 phút idle)",
+      "preconditions": [
+        "PC A giữ khóa well 03, mouse press cuối cùng lúc T0 (T0 = thời điểm có input cuối).",
+        "Polygon + PN đã chọn."
+      ],
+      "test_data": [
+        "Không có input từ T0 đến T0 + 9 phút 59 giây",
+        "Click tại T0 + 9 phút 59 giây"
+      ],
+      "steps": [
+        {
+          "action": "Không thao tác đến T0 + 9 phút 59 giây, rồi quan sát đầu trang AI Annotation.",
+          "expected": "Không có banner view only; khóa vẫn được giữ."
+        },
+        {
+          "action": "Tại T0 + 9 phút 59 giây, chọn Polygon + PN và kéo chuột trái khoảng 50 px trên ảnh để vẽ.",
+          "expected": "Region được vẽ ngay; không có toast reload; không có thông báo lấy lại khóa."
+        }
+      ],
+      "expected_result": "1. Không có banner view only; khóa vẫn giữ.\n2. Region được vẽ ngay, không có toast reload.",
+      "source_refs": [
+        "§AI01EVAL.14.11-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-WELLLOCK-009-10",
+      "title": "Idle đúng 10 phút: khóa được nhả, banner view only xuất hiện",
+      "req_ids": [
+        "REQ-AI01EVAL-WELLLOCK-009",
+        "REQ-AI01EVAL-WELLLOCK-002"
+      ],
+      "covers": [
+        "BR-AI01EVAL-WELLLOCK-002-4"
+      ],
+      "type": "boundary",
+      "priority": "high",
+      "technique": "BVA (ngưỡng 10 phút idle)",
+      "preconditions": [
+        "PC A giữ khóa well 03, mouse press cuối cùng lúc T0.",
+        "File well 03 không đổi; không có file chưa ghi."
+      ],
+      "test_data": [
+        "Không có input từ T0 đến T0 + 10 phút 00 giây"
+      ],
+      "steps": [
+        {
+          "action": "Không thao tác đến T0 + 10 phút 00 giây, rồi quan sát đầu trang AI Annotation.",
+          "expected": "Khóa được nhả; banner 'View only – the lock was released after 10 min without input' hiển thị. [CẦN XÁC NHẬN] spec ghi 'sau 10 phút'; cần xác nhận khóa nhả đúng tại 10:00 hay vài giây sau."
+        },
+        {
+          "action": "Quan sát các điều khiển Annotate, Frame review, Sync AI Data, Evaluation.",
+          "expected": "Các điều khiển bị làm mờ."
+        }
+      ],
+      "expected_result": "1. Khóa đã nhả; banner 'View only – the lock was released after 10 min without input' hiển thị. [CẦN XÁC NHẬN] thời điểm nhả chính xác tại mốc 10 phút.\n2. Các điều khiển chỉnh sửa bị làm mờ.",
+      "source_refs": [
+        "§AI01EVAL.14.11-p2",
+        "§AI01EVAL.14.11-p3"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-WELLLOCK-009-11",
+      "title": "Sau idle, khóa của PC khác đã hết hạn: click không tự lấy khóa, cần Take over có xác nhận",
+      "req_ids": [
+        "REQ-AI01EVAL-WELLLOCK-009"
+      ],
+      "covers": [
+        "AC-AI01EVAL-WELLLOCK-009-3"
+      ],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "State transition (khóa của PC khác: giữ → hết hạn); suy ra từ quy định Take over khi expired",
+      "preconditions": [
+        "PC A đã nhả khóa well 03 do idle.",
+        "PC-LAB2 (user astec) giữ khóa well 03 nhưng không làm mới quá 5 phút (last seen 10:15) nên khóa hết hạn."
+      ],
+      "test_data": [
+        "Holder: PC-LAB2 (user astec), last seen 10:15",
+        "Nhấn chuột trái lên ảnh"
+      ],
+      "steps": [
+        {
+          "action": "Trên PC A nhấn chuột trái lên ảnh.",
+          "expected": "Khóa không được lấy tự động; PC A vẫn ở view only."
+        },
+        {
+          "action": "Đọc banner đầu trang AI Annotation.",
+          "expected": "Banner 'View only – the lock of PC-LAB2 (user astec) expired, last seen 10:15'."
+        },
+        {
+          "action": "Nhấn nút 'Take over' trên banner.",
+          "expected": "Hộp xác nhận 'Take over well 03 from PC-LAB2 (user astec) (last seen 10:15)?' với mặc định No."
+        }
+      ],
+      "expected_result": "1. Khóa không được lấy tự động; PC A vẫn ở view only.\n2. Banner 'View only – the lock of PC-LAB2 (user astec) expired, last seen 10:15' hiển thị.\n3. Hộp xác nhận Take over hiển thị, mặc định No.",
+      "source_refs": [
+        "§AI01EVAL.14.11-p2",
+        "§AI01EVAL.14.11-p3"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-WELLLOCK-009-12",
+      "title": "Sau idle, không kiểm tra được trạng thái khóa (mất kết nối share): click không lấy khóa",
+      "req_ids": [
+        "REQ-AI01EVAL-WELLLOCK-009"
+      ],
+      "covers": [
+        "BR-AI01EVAL-WELLLOCK-009-1"
+      ],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "Error guessing (mất kết nối share khi kiểm tra khóa)",
+      "preconditions": [
+        "PC A đã nhả khóa well 03 do idle.",
+        "Thư mục feedback-edit trên share không truy cập được (mất kết nối)."
+      ],
+      "test_data": [
+        "Nhấn chuột trái khoảng 50 px trên ảnh (click đầu tiên sau idle)",
+        "Polygon + PN đã chọn"
+      ],
+      "steps": [
+        {
+          "action": "Nhấn chuột trái lên ảnh sau idle.",
+          "expected": "Khóa không được lấy; PC A ở view only."
+        },
+        {
+          "action": "Đọc banner đầu trang AI Annotation.",
+          "expected": "Banner 'View only – the well lock cannot be checked: <error>'. [CẦN XÁC NHẬN] nội dung lỗi <error> chưa được spec nêu."
+        },
+        {
+          "action": "Chọn Polygon + PN và kéo chuột trái khoảng 50 px trên ảnh để vẽ.",
+          "expected": "Không vẽ region; toast 'Well 03: the well lock cannot be checked – view only'."
+        }
+      ],
+      "expected_result": "1. Khóa không được lấy; PC A ở view only.\n2. Banner 'View only – the well lock cannot be checked: <error>' hiển thị. [CẦN XÁC NHẬN] nội dung <error>.\n3. Không vẽ region; toast 'Well 03: the well lock cannot be checked – view only'.",
+      "source_refs": [
+        "§AI01EVAL.14.11-p3"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-WELLLOCK-009-13",
+      "title": "Well còn file chưa ghi khi hết 10 phút idle: khóa được giữ đến khi ghi xong",
+      "req_ids": [
+        "REQ-AI01EVAL-WELLLOCK-009",
+        "REQ-AI01EVAL-WELLLOCK-002"
+      ],
+      "covers": [
+        "BR-AI01EVAL-WELLLOCK-002-5"
+      ],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "Error guessing (trạng thái không hợp lệ: idle kết hợp file chưa ghi)",
+      "preconditions": [
+        "Well 03 có file chưa ghi được (ví dụ do share tạm thời không ghi được) trên PC A.",
+        "PC A không có input trong 10 phút."
+      ],
+      "test_data": [
+        "Dish DISH5, well 03, module AI-01",
+        "Không có input từ T0 đến T0 + 10 phút 00 giây"
+      ],
+      "steps": [
+        {
+          "action": "Không thao tác 10 phút trong khi file vẫn chưa ghi được, rồi quan sát banner.",
+          "expected": "Khóa được giữ, không có banner view only do idle. [CẦN XÁC NHẬN] spec chỉ nêu khóa giữ đến khi ghi xong; chưa nêu rõ thứ tự với rule idle 10 phút."
+        },
+        {
+          "action": "Khôi phục share, để file ghi xong, rồi không thao tác thêm 10 phút.",
+          "expected": "Sau khi file ghi xong, khóa được nhả theo rule idle. [CẦN XÁC NHẬN] thứ tự và thời điểm nhả chưa được spec nêu rõ."
+        }
+      ],
+      "expected_result": "1. Khóa được giữ khi file còn chưa ghi, không có banner view only do idle. [CẦN XÁC NHẬN] thứ tự với rule idle.\n2. Sau khi ghi xong, khóa được nhả theo rule idle. [CẦN XÁC NHẬN] thời điểm nhả.",
+      "source_refs": [
+        "§AI01EVAL.14.11-p2"
+      ]
+    }
+  ],
+  "not_applicable": []
+}

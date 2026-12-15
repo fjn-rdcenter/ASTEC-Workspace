@@ -1,0 +1,480 @@
+{
+  "req_id": "REQ-AI01EVAL-WELLLOCK-004",
+  "test_cases": [
+    {
+      "id": "TC-AI01EVAL-WELLLOCK-004-01",
+      "title": "Khóa do PC-LAB2 giữ: banner held ở đầu trang và có Retry + Take over",
+      "req_ids": [
+        "REQ-AI01EVAL-WELLLOCK-004"
+      ],
+      "covers": [
+        "BR-AI01EVAL-WELLLOCK-004-1",
+        "BR-AI01EVAL-WELLLOCK-004-2",
+        "BR-AI01EVAL-WELLLOCK-004-5",
+        "BR-AI01EVAL-WELLLOCK-004-9",
+        "AC-AI01EVAL-WELLLOCK-004-1"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "State transition (trạng thái khóa held)",
+      "preconditions": [
+        "PC này đã mở dish DISH5 (TL3), chọn module AI-01, đang ở tab AI Annotation.",
+        "PC-LAB2 (user astec) đang giữ khóa well 03, lần refresh gần nhất trong 5 phút."
+      ],
+      "test_data": [
+        "Dish DISH5, well 03, PC giữ khóa: PC-LAB2, app user astec, giữ từ 10:15.",
+        "PC này không giữ khóa well 03."
+      ],
+      "steps": [
+        {
+          "action": "Chọn well 03 trên PC này khi PC-LAB2 đang giữ khóa.",
+          "expected": "Trang AI Annotation hiển thị ở chế độ view only."
+        },
+        {
+          "action": "Nhìn vùng đầu trang AI Annotation.",
+          "expected": "Banner ở đầu trang hiển thị đúng nguyên văn: 'View only – well 03 is being edited on PC-LAB2 (user astec) since 10:15'."
+        },
+        {
+          "action": "Nhìn các nút trên banner.",
+          "expected": "Có đúng hai nút 'Retry' và 'Take over', cả hai hiển thị."
+        }
+      ],
+      "expected_result": "Banner đầu trang AI Annotation có nội dung 'View only – well 03 is being edited on PC-LAB2 (user astec) since 10:15', kèm nút Retry và Take over.",
+      "source_refs": [
+        "§AI01EVAL.14.11-p2",
+        "§AI01EVAL.14.11-p3"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-WELLLOCK-004-02",
+      "title": "Khóa hết hạn: banner expired có Retry + Take over",
+      "req_ids": [
+        "REQ-AI01EVAL-WELLLOCK-004"
+      ],
+      "covers": [
+        "BR-AI01EVAL-WELLLOCK-004-1",
+        "BR-AI01EVAL-WELLLOCK-004-6",
+        "BR-AI01EVAL-WELLLOCK-004-9",
+        "AC-AI01EVAL-WELLLOCK-004-2"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "State transition (khóa held sang expired)",
+      "preconditions": [
+        "PC này đang ở tab AI Annotation, well 03 đang được PC-LAB2 (user astec) giữ khóa.",
+        "PC-LAB2 ngừng refresh khóa từ 10:15 (mất mạng), không có PC nào khác lấy khóa."
+      ],
+      "test_data": [
+        "Dish DISH5, well 03, khóa PC-LAB2 (user astec), refresh cuối lúc 10:15.",
+        "Thời điểm PC này kiểm tra: 10:21 (quá 5 phút kể từ lần refresh cuối)."
+      ],
+      "steps": [
+        {
+          "action": "Chọn well 03 (hoặc chờ PC này kiểm tra lại khóa) lúc 10:21.",
+          "expected": "Trang AI Annotation ở chế độ view only."
+        },
+        {
+          "action": "Nhìn banner đầu trang AI Annotation.",
+          "expected": "Banner hiển thị đúng nguyên văn: 'View only – the lock of PC-LAB2 (user astec) expired, last seen 10:15'."
+        },
+        {
+          "action": "Nhìn các nút trên banner.",
+          "expected": "Có hai nút 'Retry' và 'Take over'."
+        }
+      ],
+      "expected_result": "Banner đầu trang có nội dung 'View only – the lock of PC-LAB2 (user astec) expired, last seen 10:15', kèm nút Retry và Take over.",
+      "source_refs": [
+        "§AI01EVAL.14.11-p2",
+        "§AI01EVAL.14.11-p3"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-WELLLOCK-004-03",
+      "title": "Không kiểm tra được khóa: banner not checkable chỉ có Retry",
+      "req_ids": [
+        "REQ-AI01EVAL-WELLLOCK-004"
+      ],
+      "covers": [
+        "BR-AI01EVAL-WELLLOCK-004-1",
+        "BR-AI01EVAL-WELLLOCK-004-7",
+        "BR-AI01EVAL-WELLLOCK-004-9",
+        "AC-AI01EVAL-WELLLOCK-004-3"
+      ],
+      "type": "exception",
+      "priority": "high",
+      "technique": "Error guessing (lỗi kết nối share khi đọc khóa)",
+      "preconditions": [
+        "PC này đang ở tab AI Annotation, well 03 chưa được PC này giữ khóa.",
+        "Thư mục dish DISH5 trên share không truy cập được khi kiểm tra khóa."
+      ],
+      "test_data": [
+        "Dish DISH5 (TL3), well 03, share bị ngắt kết nối (rút cáp mạng NAS).",
+        "Nội dung lỗi thực tế thay cho <error>: [CẦN XÁC NHẬN] spec không nêu văn bản lỗi."
+      ],
+      "steps": [
+        {
+          "action": "Ngắt kết nối share, chọn well 03 trên PC này.",
+          "expected": "Trang AI Annotation ở chế độ view only."
+        },
+        {
+          "action": "Nhìn banner đầu trang AI Annotation.",
+          "expected": "Banner hiển thị 'View only – the well lock cannot be checked: <error>', với <error> là nội dung lỗi thực tế; banner không hiển thị tên PC hay user giữ khóa. [CẦN XÁC NHẬN] nội dung lỗi hiển thị."
+        },
+        {
+          "action": "Nhìn các nút trên banner.",
+          "expected": "Chỉ có nút 'Retry'; không có nút 'Take over'."
+        }
+      ],
+      "expected_result": "Banner đầu trang có nội dung 'View only – the well lock cannot be checked: <error>' (<error> = [CẦN XÁC NHẬN] nội dung lỗi thực tế), không hiển thị tên PC giữ khóa; chỉ có nút Retry, không có Take over.",
+      "source_refs": [
+        "§AI01EVAL.14.11-p2",
+        "§AI01EVAL.14.11-p3"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-WELLLOCK-004-04",
+      "title": "Khóa nhả do idle: banner idle chỉ có Retry",
+      "req_ids": [
+        "REQ-AI01EVAL-WELLLOCK-004"
+      ],
+      "covers": [
+        "BR-AI01EVAL-WELLLOCK-004-8",
+        "BR-AI01EVAL-WELLLOCK-004-9",
+        "AC-AI01EVAL-WELLLOCK-004-4"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "State transition (khóa đang giữ sang nhả do idle)",
+      "preconditions": [
+        "PC này đang giữ khóa well 03 và đang ở tab AI Annotation.",
+        "Không có PC nào khác giữ khóa well 03."
+      ],
+      "test_data": [
+        "Dish DISH5, well 03, PC này là PC giữ khóa.",
+        "Không có input chuột, phím hoặc cuộn trong toàn app trong 10 phút."
+      ],
+      "steps": [
+        {
+          "action": "Không thao tác trên app trong 10 phút (không chuột, phím, cuộn).",
+          "expected": "Khóa được nhả và trang AI Annotation chuyển sang view only."
+        },
+        {
+          "action": "Nhìn banner đầu trang AI Annotation.",
+          "expected": "Banner hiển thị đúng nguyên văn: 'View only – the lock was released after 10 min without input'."
+        },
+        {
+          "action": "Nhìn các nút trên banner.",
+          "expected": "Chỉ có nút 'Retry'; không có nút 'Take over'."
+        }
+      ],
+      "expected_result": "Banner đầu trang có nội dung 'View only – the lock was released after 10 min without input', chỉ có nút Retry, không có Take over.",
+      "source_refs": [
+        "§AI01EVAL.14.11-p2",
+        "§AI01EVAL.14.11-p3"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-WELLLOCK-004-05",
+      "title": "Chuyển view only: khối sửa bị làm mờ và công cụ vẽ bị bỏ chọn",
+      "req_ids": [
+        "REQ-AI01EVAL-WELLLOCK-004"
+      ],
+      "covers": [
+        "BR-AI01EVAL-WELLLOCK-004-3",
+        "BR-AI01EVAL-WELLLOCK-004-4",
+        "AC-AI01EVAL-WELLLOCK-004-5"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "State transition (từ chế độ sửa sang view only)",
+      "preconditions": [
+        "PC này đang giữ khóa well 03, module AI-01, đang ở tab AI Annotation.",
+        "Công cụ vẽ đang chọn: component Polygon và label PN."
+      ],
+      "test_data": [
+        "Dish DISH5, well 03, module AI-01.",
+        "Công cụ đang chọn: Polygon, chip PN đang bật."
+      ],
+      "steps": [
+        {
+          "action": "Trên PC này, chọn Polygon và chip PN, rồi để PC-LAB2 lấy khóa well 03 (hoặc khóa hết hạn).",
+          "expected": "PC này chuyển sang view only, banner đầu trang hiển thị."
+        },
+        {
+          "action": "Nhìn nút Polygon và chip PN.",
+          "expected": "Polygon không còn nhấn; chip PN không còn bật (công cụ vẽ đã bị bỏ chọn)."
+        },
+        {
+          "action": "Nhìn các khối Annotate, Frame review, Sync AI Data và Evaluation.",
+          "expected": "Bốn khối được làm mờ (dimmed). [CẦN XÁC NHẬN] mức độ mờ: chỉ làm mờ hay disabled hoàn toàn."
+        }
+      ],
+      "expected_result": "Ở view only: Polygon không còn nhấn và chip PN không còn bật; bốn khối Annotate, Frame review, Sync AI Data, Evaluation được làm mờ ([CẦN XÁC NHẬN] mức độ mờ).",
+      "source_refs": [
+        "§AI01EVAL.14.11-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-WELLLOCK-004-06",
+      "title": "Biên thời gian hết hạn khóa: 5 phút không refresh",
+      "req_ids": [
+        "REQ-AI01EVAL-WELLLOCK-004"
+      ],
+      "covers": [
+        "BR-AI01EVAL-WELLLOCK-004-1",
+        "BR-AI01EVAL-WELLLOCK-004-6"
+      ],
+      "type": "boundary",
+      "priority": "high",
+      "technique": "BVA (min-1, min, min+1 của 5 phút không refresh)",
+      "preconditions": [
+        "PC-LAB2 (user astec) giữ khóa well 03, lần refresh cuối lúc 10:15:00.",
+        "PC-LAB2 ngừng refresh từ 10:15:00, PC này đang ở tab AI Annotation của well 03."
+      ],
+      "test_data": [
+        "Thời điểm kiểm tra: 10:19:59 (min-1), 10:20:00 (min), 10:20:01 (min+1).",
+        "Quy tắc: khóa không refresh quá 5 phút thì tính là hết hạn (quá 5 phút, nghĩa là 10:20:00 chưa hết hạn)."
+      ],
+      "steps": [
+        {
+          "action": "Kiểm tra khóa lúc 10:19:59 (4 phút 59 giây sau refresh cuối).",
+          "expected": "Banner held: 'View only – well 03 is being edited on PC-LAB2 (user astec) since 10:15'; không có banner expired."
+        },
+        {
+          "action": "Kiểm tra khóa lúc 10:20:00 (đúng 5 phút sau refresh cuối).",
+          "expected": "Vẫn là banner held, chưa chuyển sang expired."
+        },
+        {
+          "action": "Kiểm tra khóa lúc 10:20:01 (5 phút 1 giây sau refresh cuối).",
+          "expected": "Banner chuyển sang expired: 'View only – the lock of PC-LAB2 (user astec) expired, last seen 10:15'."
+        }
+      ],
+      "expected_result": "Ở 10:19:59 và 10:20:00 banner là held; từ 10:20:01 banner là expired với nội dung 'View only – the lock of PC-LAB2 (user astec) expired, last seen 10:15'.",
+      "source_refs": [
+        "§AI01EVAL.14.11-p2",
+        "§AI01EVAL.14.11-p3"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-WELLLOCK-004-07",
+      "title": "Biên thời gian nhả do idle: 10 phút không thao tác",
+      "req_ids": [
+        "REQ-AI01EVAL-WELLLOCK-004"
+      ],
+      "covers": [
+        "BR-AI01EVAL-WELLLOCK-004-8"
+      ],
+      "type": "boundary",
+      "priority": "high",
+      "technique": "BVA (min-1, min, min+1 của 10 phút idle)",
+      "preconditions": [
+        "PC này đang giữ khóa well 03, đang ở tab AI Annotation.",
+        "Input cuối cùng trên app lúc 10:00:00."
+      ],
+      "test_data": [
+        "Thời điểm kiểm tra: 10:09:59 (min-1), 10:10:00 (min), 10:10:01 (min+1).",
+        "Không có input (chuột, phím, cuộn) từ 10:00:00 trở đi."
+      ],
+      "steps": [
+        {
+          "action": "Kiểm tra lúc 10:09:59 (9 phút 59 giây không input).",
+          "expected": "Khóa còn giữ: không có banner view only, các khối sửa hoạt động bình thường."
+        },
+        {
+          "action": "Kiểm tra lúc 10:10:00 (đúng 10 phút không input).",
+          "expected": "Khóa được nhả, banner: 'View only – the lock was released after 10 min without input'."
+        },
+        {
+          "action": "Kiểm tra lúc 10:10:01 (10 phút 1 giây không input).",
+          "expected": "Vẫn view only, banner idle giữ nguyên, không có nút Take over."
+        }
+      ],
+      "expected_result": "Ở 10:09:59 khóa còn giữ (không view only); từ 10:10:00 trang view only với banner 'View only – the lock was released after 10 min without input', chỉ có Retry.",
+      "source_refs": [
+        "§AI01EVAL.14.11-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-WELLLOCK-004-08",
+      "title": "Phân quyền PC chỉ xem: nút Retry và Take over (held) bấm được",
+      "req_ids": [
+        "REQ-AI01EVAL-WELLLOCK-004",
+        "REQ-AI01EVAL-WELLLOCK-006"
+      ],
+      "covers": [
+        "BR-AI01EVAL-WELLLOCK-004-9"
+      ],
+      "type": "authorization",
+      "priority": "medium",
+      "technique": "Phân quyền (vai trò Annotator – PC chỉ xem, khóa held)",
+      "preconditions": [
+        "PC này là PC chỉ xem (view only), PC-LAB2 (user astec) đang giữ khóa well 03 (held).",
+        "Banner đang hiển thị với nút Retry và Take over."
+      ],
+      "test_data": [
+        "Dish DISH5, well 03, PC-LAB2 giữ khóa từ 10:15."
+      ],
+      "steps": [
+        {
+          "action": "Bấm nút 'Retry' trên banner khi khóa vẫn do PC-LAB2 giữ.",
+          "expected": "Nút bấm được; PC này vẫn view only, không lấy được khóa."
+        },
+        {
+          "action": "Bấm nút 'Take over' trên banner.",
+          "expected": "Nút bấm được; hộp xác nhận hiện ra, mặc định No, PC này vẫn view only khi chưa chọn Yes."
+        }
+      ],
+      "expected_result": "Với PC chỉ xem khi khóa held: Retry và Take over đều bấm được; Retry không lấy khóa; Take over chỉ mở hộp xác nhận mặc định No.",
+      "source_refs": [
+        "§AI01EVAL.14.11-p2",
+        "§AI01EVAL.14.11-p3"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-WELLLOCK-004-09",
+      "title": "Phân quyền PC giữ khóa: không có banner view only, khối sửa không mờ",
+      "req_ids": [
+        "REQ-AI01EVAL-WELLLOCK-004"
+      ],
+      "covers": [
+        "BR-AI01EVAL-WELLLOCK-004-1"
+      ],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Phân quyền (vai trò Annotator – PC giữ khóa, phủ định)",
+      "preconditions": [
+        "PC này đang giữ khóa well 03 (không có PC khác giữ, không hết hạn, không lỗi kiểm tra).",
+        "PC này đang ở tab AI Annotation."
+      ],
+      "test_data": [
+        "Dish DISH5, well 03, module AI-01, PC này là PC giữ khóa."
+      ],
+      "steps": [
+        {
+          "action": "Chọn well 03 trên PC này và nhìn đầu trang AI Annotation.",
+          "expected": "Không có banner 'View only'; trang không ở chế độ view only."
+        },
+        {
+          "action": "Nhìn các khối Annotate, Frame review, Sync AI Data và Evaluation.",
+          "expected": "Các khối không bị làm mờ, nút Frame review ở trạng thái bật được."
+        }
+      ],
+      "expected_result": "PC giữ khóa không thấy banner view only và các khối Annotate, Frame review, Sync AI Data, Evaluation không bị làm mờ.",
+      "source_refs": [
+        "§AI01EVAL.14.11-p2",
+        "§AI01EVAL.14.11-p3"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-WELLLOCK-004-10",
+      "title": "Phân quyền PC chỉ xem: thao tác sửa bị chặn và báo toast người giữ khóa",
+      "req_ids": [
+        "REQ-AI01EVAL-WELLLOCK-004",
+        "REQ-AI01EVAL-WELLLOCK-005"
+      ],
+      "covers": [
+        "BR-AI01EVAL-WELLLOCK-004-3",
+        "AC-AI01EVAL-WELLLOCK-004-5",
+        "BR-AI01EVAL-WELLLOCK-005-1"
+      ],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Phân quyền (vai trò bị cấm: Sync AI Data, Frame review)",
+      "preconditions": [
+        "PC này là PC chỉ xem (view only), PC-LAB2 (user astec) đang giữ khóa well 03.",
+        "Frame đang hiển thị, well 03 có dữ liệu AI."
+      ],
+      "test_data": [
+        "Dish DISH5, well 03, module AI-01, khóa held từ 10:15."
+      ],
+      "steps": [
+        {
+          "action": "Bấm nút 'Sync AI Data'.",
+          "expected": "Dữ liệu không đổi; hiện toast 'Well 03 is being edited on PC-LAB2 (user astec) since 10:15 – view only'."
+        },
+        {
+          "action": "Bấm nút toggle 'Open' của Frame review.",
+          "expected": "Trạng thái khóa frame không đổi (vẫn 'Open'); hiện toast 'Well 03 is being edited on PC-LAB2 (user astec) since 10:15 – view only'."
+        }
+      ],
+      "expected_result": "Sync AI Data và Frame review bị từ chối ở view only: dữ liệu và trạng thái khóa frame không đổi, toast nêu 'Well 03 is being edited on PC-LAB2 (user astec) since 10:15 – view only'.",
+      "source_refs": [
+        "§AI01EVAL.14.11-p2",
+        "§AI01EVAL.14.11-p3"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-WELLLOCK-004-11",
+      "title": "Refresh thất bại của PC giữ khóa do mất mạng ngắn (câu hỏi mở Q-AI01EVAL-008)",
+      "req_ids": [
+        "REQ-AI01EVAL-WELLLOCK-004",
+        "REQ-AI01EVAL-WELLLOCK-003"
+      ],
+      "covers": [
+        "BR-AI01EVAL-WELLLOCK-004-1"
+      ],
+      "type": "exception",
+      "priority": "high",
+      "technique": "Error guessing (mất mạng ngắn khi refresh 30 giây)",
+      "preconditions": [
+        "PC này đang giữ khóa well 03 và đang ở tab AI Annotation.",
+        "Lần refresh 30 giây tiếp theo của khóa thất bại do share không truy cập được."
+      ],
+      "test_data": [
+        "Dish DISH5, well 03, mất mạng ngắn (dưới 5 phút) rồi có lại.",
+        "Q-AI01EVAL-008: [CẦN XÁC NHẬN] chưa có quyết định về thời điểm chuyển view only."
+      ],
+      "steps": [
+        {
+          "action": "Ngắt share ngay khi refresh 30 giây thất bại, quan sát trạng thái trang AI Annotation.",
+          "expected": "[CẦN XÁC NHẬN] Q-AI01EVAL-008: chuyển sang view only ngay hay đợi hết hạn 5 phút; banner 'not checkable' có áp dụng cho PC giữ khóa không."
+        },
+        {
+          "action": "Khôi phục share trước khi quá 5 phút kể từ lần refresh thành công cuối.",
+          "expected": "[CẦN XÁC NHẬN] trạng thái trang sau khi share phục hồi (spec chưa nêu)."
+        }
+      ],
+      "expected_result": "[CẦN XÁC NHẬN] Q-AI01EVAL-008: thời điểm chuyển view only và việc banner 'View only – the well lock cannot be checked: <error>' có hiển thị cho PC giữ khóa khi refresh thất bại hay không.",
+      "source_refs": [
+        "§AI01EVAL.14.11-p2",
+        "§AI01EVAL.14.11-p3"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-WELLLOCK-004-12",
+      "title": "File khóa không đọc được: holder hiển thị 'an unknown PC'",
+      "req_ids": [
+        "REQ-AI01EVAL-WELLLOCK-004"
+      ],
+      "covers": [
+        "BR-AI01EVAL-WELLLOCK-004-1"
+      ],
+      "type": "negative",
+      "priority": "medium",
+      "technique": "Error guessing (dữ liệu khóa sai định dạng)",
+      "preconditions": [
+        "PC này đang ở tab AI Annotation, well 03 đang có file khóa feedback-edit/03-edit.json.",
+        "File khóa bị hỏng (nội dung không phải JSON hợp lệ)."
+      ],
+      "test_data": [
+        "Dish DISH5, well 03, file <dish>/feedback-edit/03-edit.json nội dung sai định dạng."
+      ],
+      "steps": [
+        {
+          "action": "Chọn well 03 trên PC này.",
+          "expected": "Trang AI Annotation ở chế độ view only."
+        },
+        {
+          "action": "Nhìn banner đầu trang AI Annotation.",
+          "expected": "Người giữ khóa hiển thị là 'an unknown PC'. [CẦN XÁC NHẬN] dạng banner (held hay not checkable) và câu đầy đủ của banner."
+        }
+      ],
+      "expected_result": "Trang ở view only; holder trên banner là 'an unknown PC'. [CẦN XÁC NHẬN] dạng banner và nội dung đầy đủ.",
+      "source_refs": [
+        "§AI01EVAL.14.11-p4",
+        "§AI01EVAL.14.11-p2"
+      ]
+    }
+  ],
+  "not_applicable": []
+}

@@ -1,0 +1,350 @@
+{
+  "req_id": "REQ-AI01EVAL-WELLLOCK-008",
+  "test_cases": [
+    {
+      "id": "TC-AI01EVAL-WELLLOCK-008-01",
+      "title": "Lấy khóa khi file well đã đổi: well được đọc lại và lịch sử Undo bị xóa",
+      "req_ids": ["REQ-AI01EVAL-WELLLOCK-008"],
+      "covers": ["BR-AI01EVAL-WELLLOCK-008-1", "AC-AI01EVAL-WELLLOCK-008-1"],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Bảng quyết định (file đổi x lần cuối PC này đọc/ghi)",
+      "preconditions": [
+        "PC A (PC-LAB1, user astec) đã sửa well 03 của DISH5 lúc 10:00 (AI-01): có bước Undo 'Set PN' 3.",
+        "PC A đã nhả khóa well 03 sau đó; khóa well 03 đang trống.",
+        "PC-LAB2 ghi file well 03 lúc 10:20 (file khác lần cuối PC A đọc/ghi)."
+      ],
+      "test_data": [
+        "Dish DISH5, well 03, AI-01",
+        "PC A: PC-LAB1, user astec",
+        "PC-LAB2: ghi well 03 lúc 10:20, đổi Evaluation của well 03 thành 1"
+      ],
+      "steps": [
+        {
+          "action": "Trên PC A, chọn well 03 (khóa đang trống).",
+          "expected": "PC A lấy được khóa well 03; well 03 được đọc lại từ file, hiển thị giá trị của PC-LAB2 (Evaluation = 1)."
+        },
+        {
+          "action": "Nhấn Ctrl+Z trên PC A.",
+          "expected": "Không có bước nào để hoàn tác: không toast Undo, giá trị well 03 vẫn là giá trị file mới (1); bước 'Set PN' 3 cũ không còn."
+        }
+      ],
+      "expected_result": "Sau khi PC A lấy khóa well 03 và file đã đổi, dữ liệu well 03 khớp file mới (Evaluation = 1) và Ctrl+Z không còn hoàn tác bước cũ (không toast, không đổi dữ liệu).",
+      "source_refs": ["§AI01EVAL.14.11-p2"]
+    },
+    {
+      "id": "TC-AI01EVAL-WELLLOCK-008-02",
+      "title": "Lấy khóa khi file well không đổi: không reload, lịch sử Undo giữ nguyên",
+      "req_ids": ["REQ-AI01EVAL-WELLLOCK-008"],
+      "covers": ["BR-AI01EVAL-WELLLOCK-008-1", "AC-AI01EVAL-WELLLOCK-008-2"],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Bảng quyết định (file đổi x lần cuối PC này đọc/ghi)",
+      "preconditions": [
+        "PC A (PC-LAB1, user astec) đã sửa well 03 của DISH5 lúc 10:00 (AI-01): có bước Undo 'Set PN' 3.",
+        "PC A đã nhả khóa well 03; không PC nào ghi file well 03 sau lần ghi cuối của PC A (10:00)."
+      ],
+      "test_data": [
+        "Dish DISH5, well 03, AI-01",
+        "PC A: PC-LAB1, user astec",
+        "Bước Undo: 'Set PN' 3"
+      ],
+      "steps": [
+        {
+          "action": "Trên PC A, chọn well 03 (khóa đang trống) để lấy khóa.",
+          "expected": "PC A lấy được khóa well 03; không có thông báo 'reloaded, changed on another PC'; dữ liệu well 03 không đổi (Evaluation = 3)."
+        },
+        {
+          "action": "Nhấn Ctrl+Z trên PC A.",
+          "expected": "Bước 'Set PN' 3 được hoàn tác: Evaluation trở về 'None', toast 'Undone: Set PN' kèm Redo."
+        }
+      ],
+      "expected_result": "Khi file well 03 không đổi so với lần cuối PC A đọc/ghi, PC A lấy khóa mà không reload: không có thông báo reload và Ctrl+Z vẫn hoàn tác bước 'Set PN' 3.",
+      "source_refs": ["§AI01EVAL.14.11-p2"]
+    },
+    {
+      "id": "TC-AI01EVAL-WELLLOCK-008-03",
+      "title": "Thông báo khi lấy khóa và well được reload do file đổi",
+      "req_ids": ["REQ-AI01EVAL-WELLLOCK-008"],
+      "covers": ["BR-AI01EVAL-WELLLOCK-008-3", "AC-AI01EVAL-WELLLOCK-008-4"],
+      "type": "happy",
+      "priority": "medium",
+      "technique": "EP (thông điệp theo lớp: reload khi lấy khóa)",
+      "preconditions": [
+        "Cùng tiền điều kiện như TC-AI01EVAL-WELLLOCK-008-01: file well 03 đã đổi, PC A lấy khóa well 03 đang trống."
+      ],
+      "test_data": [
+        "Dish DISH5, well 03, AI-01",
+        "PC A: PC-LAB1, user astec"
+      ],
+      "steps": [
+        {
+          "action": "Trên PC A, chọn well 03 và lấy khóa thành công.",
+          "expected": "Hiển thị đúng thông báo: 'Well 03 is now editable – reloaded, changed on another PC'."
+        }
+      ],
+      "expected_result": "Khi PC A lấy được khóa và well 03 được reload, thông báo hiển thị đúng văn bản 'Well 03 is now editable – reloaded, changed on another PC'.",
+      "source_refs": ["§AI01EVAL.14.11-p3"]
+    },
+    {
+      "id": "TC-AI01EVAL-WELLLOCK-008-04",
+      "title": "Thông báo khi chọn well và well được reload do file đổi",
+      "req_ids": ["REQ-AI01EVAL-WELLLOCK-008"],
+      "covers": ["BR-AI01EVAL-WELLLOCK-008-4", "AC-AI01EVAL-WELLLOCK-008-4"],
+      "type": "happy",
+      "priority": "medium",
+      "technique": "EP (thông điệp theo lớp: reload khi chọn well)",
+      "preconditions": [
+        "PC A (PC-LAB1, user astec) đang xem well 02 của DISH5 (AI-01).",
+        "PC-LAB2 đã ghi file well 03 sau lần đọc/ghi cuối của PC A trên well 03."
+      ],
+      "test_data": [
+        "Dish DISH5, well 02 đang mở, well 03 là well chọn",
+        "PC A: PC-LAB1, user astec"
+      ],
+      "steps": [
+        {
+          "action": "Trên PC A, chọn well 03.",
+          "expected": "Hiển thị đúng thông báo 'Well 03 reloaded – changed on another PC'; dữ liệu well 03 khớp file mới. [CẦN XÁC NHẬN] Spec không phân biệt rõ khi well được chọn kèm lấy khóa thì dùng thông báo này hay hậu tố 'Editable again' (điểm mơ hồ đã nêu trong requirement)."
+        }
+      ],
+      "expected_result": "Khi chọn well 03 và well được reload do file đổi, thông báo hiển thị đúng văn bản 'Well 03 reloaded – changed on another PC'. [CẦN XÁC NHẬN] Trường hợp chọn well đồng thời lấy khóa.",
+      "source_refs": ["§AI01EVAL.14.11-p3"]
+    },
+    {
+      "id": "TC-AI01EVAL-WELLLOCK-008-05",
+      "title": "Ghi khi khóa vẫn thuộc PC này: kiểm tra khóa trước khi ghi và ghi thành công",
+      "req_ids": ["REQ-AI01EVAL-WELLLOCK-008"],
+      "covers": ["BR-AI01EVAL-WELLLOCK-008-2"],
+      "type": "happy",
+      "priority": "high",
+      "technique": "State transition (giữ khóa -> kiểm tra -> ghi)",
+      "preconditions": [
+        "PC A (PC-LAB1, user astec) đang giữ khóa well 03 của DISH5 (AI-01), khóa được refresh trong 30 giây gần nhất.",
+        "File well 03 không do PC khác ghi."
+      ],
+      "test_data": [
+        "Dish DISH5, well 03, AI-01",
+        "Thay đổi: Evaluation = 2 trên well 03"
+      ],
+      "steps": [
+        {
+          "action": "Trên PC A, đặt Evaluation 'Set PN' = 2 cho well 03.",
+          "expected": "PC A kiểm tra khóa trước khi ghi: khóa vẫn của PC-LAB1; thay đổi được ghi vào file well 03 (file feedback/ của well 03 chứa Evaluation = 2)."
+        }
+      ],
+      "expected_result": "Trước mỗi lần ghi PC A kiểm tra khóa còn là của PC này; khi đúng, lần ghi được thực hiện và file well 03 cập nhật giá trị mới.",
+      "source_refs": ["§AI01EVAL.14.11-p2"]
+    },
+    {
+      "id": "TC-AI01EVAL-WELLLOCK-008-06",
+      "title": "PC chỉ xem nhấn Retry khi khóa trống: lấy được khóa và reload khi file đã đổi",
+      "req_ids": ["REQ-AI01EVAL-WELLLOCK-008", "REQ-AI01EVAL-WELLLOCK-006"],
+      "covers": ["BR-AI01EVAL-WELLLOCK-008-1", "AC-AI01EVAL-WELLLOCK-008-1"],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Phân quyền (Annotator - PC chỉ xem được Retry)",
+      "preconditions": [
+        "PC B (PC-LAB3, user astec) đang view only trên well 03 của DISH5; khóa well 03 đang trống.",
+        "PC-LAB2 đã ghi file well 03 sau lần đọc/ghi cuối của PC B."
+      ],
+      "test_data": [
+        "Dish DISH5, well 03, AI-01",
+        "PC B: PC-LAB3, user astec"
+      ],
+      "steps": [
+        {
+          "action": "Trên PC B, nhấn Retry trên banner.",
+          "expected": "PC B lấy được khóa well 03 (không còn banner view only); well 03 được đọc lại từ file, dữ liệu khớp file mới."
+        },
+        {
+          "action": "Nhấn Ctrl+Z trên PC B.",
+          "expected": "Không có bước nào để hoàn tác: không toast Undo, không quay về dữ liệu cũ."
+        }
+      ],
+      "expected_result": "Annotator PC chỉ xem được phép Retry; khi khóa trống và file đã đổi, PC B lấy khóa, well được reload và lịch sử Undo cũ bị xóa.",
+      "source_refs": ["§AI01EVAL.14.11-p2"]
+    },
+    {
+      "id": "TC-AI01EVAL-WELLLOCK-008-07",
+      "title": "PC chỉ xem bị chặn ghi: thao tác ghi bị từ chối và không ghi file",
+      "req_ids": ["REQ-AI01EVAL-WELLLOCK-008"],
+      "covers": ["BR-AI01EVAL-WELLLOCK-008-2"],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Phân quyền (Annotator - PC chỉ xem bị chặn thao tác ghi)",
+      "preconditions": [
+        "PC B (PC-LAB3, user astec) đang view only trên well 03 của DISH5; PC-LAB2 đang giữ khóa well 03 từ 10:15.",
+        "Frame và slice hiện tại của well 03 có vùng trống để vẽ."
+      ],
+      "test_data": [
+        "Dish DISH5, well 03, AI-01",
+        "Thao tác: vẽ 1 region Polygon + PN trên PC B"
+      ],
+      "steps": [
+        {
+          "action": "Trên PC B, chọn Polygon + PN và vẽ 1 region trên ảnh.",
+          "expected": "Toast: 'Well 03 is being edited on PC-LAB2 (user astec) since 10:15 – view only'; không có region mới, không có bước Undo mới."
+        },
+        {
+          "action": "Kiểm tra file well 03 trên thư mục feedback/.",
+          "expected": "File không thay đổi so với trước thao tác (PC B không ghi)."
+        }
+      ],
+      "expected_result": "PC chỉ xem bị chặn thao tác ghi: toast 'Well 03 is being edited on PC-LAB2 (user astec) since 10:15 – view only' hiển thị, không region mới và file well 03 không bị ghi.",
+      "source_refs": ["§AI01EVAL.14.11-p3"]
+    },
+    {
+      "id": "TC-AI01EVAL-WELLLOCK-008-08",
+      "title": "Retry khi khóa còn do PC khác giữ: không lấy khóa, không reload",
+      "req_ids": ["REQ-AI01EVAL-WELLLOCK-008", "REQ-AI01EVAL-WELLLOCK-006"],
+      "covers": ["BR-AI01EVAL-WELLLOCK-008-1"],
+      "type": "negative",
+      "priority": "medium",
+      "technique": "Error guessing (thao tác lấy khóa khi khóa đang bị giữ)",
+      "preconditions": [
+        "PC B (PC-LAB3, user astec) đang view only trên well 03 của DISH5; PC-LAB2 đang giữ khóa well 03 (held).",
+        "File well 03 đã đổi so với lần đọc cuối của PC B."
+      ],
+      "test_data": [
+        "Dish DISH5, well 03, AI-01",
+        "PC B: PC-LAB3, user astec; khóa held bởi PC-LAB2 (user astec)"
+      ],
+      "steps": [
+        {
+          "action": "Trên PC B, nhấn Retry trên banner.",
+          "expected": "Banner view only vẫn hiện: 'View only – well 03 is being edited on PC-LAB2 (user astec) since 10:15'; well 03 không được đọc lại."
+        },
+        {
+          "action": "Kiểm tra thông báo và dữ liệu well 03 trên PC B.",
+          "expected": "Không hiện 'Well 03 is now editable – reloaded, changed on another PC'; dữ liệu well 03 trên PC B giữ nguyên như trước khi nhấn Retry."
+        }
+      ],
+      "expected_result": "Khi khóa vẫn do PC khác giữ, Retry không lấy được khóa: PC B vẫn view only, well 03 không reload và không hiện thông báo editable.",
+      "source_refs": ["§AI01EVAL.14.11-p2", "§AI01EVAL.14.11-p3"]
+    },
+    {
+      "id": "TC-AI01EVAL-WELLLOCK-008-09",
+      "title": "Khóa bị PC khác chiếm trước khi ghi: lần ghi bị chặn và thay đổi chưa ghi bị bỏ",
+      "req_ids": ["REQ-AI01EVAL-WELLLOCK-008"],
+      "covers": ["BR-AI01EVAL-WELLLOCK-008-2", "AC-AI01EVAL-WELLLOCK-008-3"],
+      "type": "exception",
+      "priority": "high",
+      "technique": "Error guessing (chiếm khóa giữa chừng, trước lần ghi)",
+      "preconditions": [
+        "PC A (PC-LAB1, user astec) đang giữ khóa well 03 của DISH5 (AI-01).",
+        "PC A có thay đổi chưa ghi trên well 03 (đã đặt Evaluation = 3, chưa đến lần ghi).",
+        "PC-LAB3 (user astec) chiếm khóa well 03 (take over) trước lần ghi kế tiếp của PC A."
+      ],
+      "test_data": [
+        "Dish DISH5, well 03, AI-01",
+        "PC A: PC-LAB1, user astec; PC-LAB3: user astec",
+        "Thay đổi chưa ghi: Evaluation = 3"
+      ],
+      "steps": [
+        {
+          "action": "Trên PC A, thực hiện thao tác ghi (vd xác nhận Evaluation = 3 hoặc vẽ region) khi khóa đã thuộc PC-LAB3.",
+          "expected": "Lần ghi bị chặn; toast 'Well 03 was taken over by PC-LAB3 (user astec) – your last changes were not saved'."
+        },
+        {
+          "action": "Kiểm tra file well 03 trên thư mục feedback/ và giá trị well 03 trên PC A.",
+          "expected": "File well 03 không chứa Evaluation = 3 (thay đổi chưa ghi bị bỏ); PC A chuyển sang view only."
+        }
+      ],
+      "expected_result": "Khi khóa bị PC khác chiếm trước lần ghi, PC A không ghi: thay đổi chưa ghi bị bỏ, file không đổi và PC A hiện thông báo 'Well 03 was taken over by PC-LAB3 (user astec) – your last changes were not saved'.",
+      "source_refs": ["§AI01EVAL.14.11-p2", "§AI01EVAL.14.11-p3"]
+    },
+    {
+      "id": "TC-AI01EVAL-WELLLOCK-008-10",
+      "title": "Khóa không kiểm tra được khi ghi: lần ghi bị chặn",
+      "req_ids": ["REQ-AI01EVAL-WELLLOCK-008"],
+      "covers": ["BR-AI01EVAL-WELLLOCK-008-2", "AC-AI01EVAL-WELLLOCK-008-3"],
+      "type": "exception",
+      "priority": "high",
+      "technique": "Error guessing (lỗi mạng/share khi kiểm tra khóa)",
+      "preconditions": [
+        "PC A (PC-LAB1, user astec) đang giữ khóa well 03 của DISH5 (AI-01).",
+        "PC A có thay đổi chưa ghi trên well 03 (Evaluation = 3).",
+        "Thư mục feedback-edit/ trên share không đọc được (mất kết nối share) khi PC A kiểm tra khóa trước ghi."
+      ],
+      "test_data": [
+        "Dish DISH5, well 03, AI-01",
+        "PC A: PC-LAB1, user astec",
+        "Lỗi: lock file không đọc được (mất share)"
+      ],
+      "steps": [
+        {
+          "action": "Trên PC A, thực hiện thao tác ghi (Evaluation = 3).",
+          "expected": "Lần ghi bị chặn; toast 'Well 03: the well lock cannot be checked – view only'."
+        },
+        {
+          "action": "Kiểm tra file well 03 trên thư mục feedback/ sau khi share hoạt động lại.",
+          "expected": "File well 03 không chứa Evaluation = 3; thay đổi chưa ghi không được ghi."
+        }
+      ],
+      "expected_result": "Khi không kiểm tra được khóa trước lần ghi, lần ghi bị chặn: toast 'Well 03: the well lock cannot be checked – view only' hiển thị và file well 03 không bị ghi.",
+      "source_refs": ["§AI01EVAL.14.11-p2", "§AI01EVAL.14.11-p3"]
+    },
+    {
+      "id": "TC-AI01EVAL-WELLLOCK-008-11",
+      "title": "Đọc lại file thất bại khi reload lúc lấy khóa",
+      "req_ids": ["REQ-AI01EVAL-WELLLOCK-008"],
+      "covers": ["BR-AI01EVAL-WELLLOCK-008-1"],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "Error guessing (lỗi đọc file khi reload)",
+      "preconditions": [
+        "PC A (PC-LAB1, user astec) đã nhả khóa well 03; khóa đang trống.",
+        "File well 03 đã đổi so với lần cuối PC A đọc/ghi.",
+        "File well 03 không đọc được (mất kết nối share) tại thời điểm reload."
+      ],
+      "test_data": [
+        "Dish DISH5, well 03, AI-01",
+        "PC A: PC-LAB1, user astec"
+      ],
+      "steps": [
+        {
+          "action": "Trên PC A, chọn well 03 để lấy khóa khi file không đọc được.",
+          "expected": "[CẦN XÁC NHẬN] Spec không nêu PC A hiển thị gì và well 03 ở trạng thái nào (dữ liệu cũ, trống, hay view only) khi reload thất bại."
+        }
+      ],
+      "expected_result": "[CẦN XÁC NHẬN] Hành vi khi đọc lại file thất bại trong lúc lấy khóa (thông báo và trạng thái well) chưa được spec nêu.",
+      "source_refs": ["§AI01EVAL.14.11-p2"]
+    },
+    {
+      "id": "TC-AI01EVAL-WELLLOCK-008-12",
+      "title": "File của well khác đổi: lấy khóa well 03 không reload well 03",
+      "req_ids": ["REQ-AI01EVAL-WELLLOCK-008"],
+      "covers": ["BR-AI01EVAL-WELLLOCK-008-1"],
+      "type": "negative",
+      "priority": "medium",
+      "technique": "EP (lớp không hợp lệ: file đổi thuộc well khác)",
+      "preconditions": [
+        "PC A (PC-LAB1, user astec) đã sửa well 03 lúc 10:00 và có bước Undo 'Set PN' 3; đã nhả khóa well 03.",
+        "PC-LAB2 ghi file well 02 (không phải well 03) lúc 10:20; file well 03 không đổi."
+      ],
+      "test_data": [
+        "Dish DISH5, well 03 (lấy khóa), well 02 (file đổi)",
+        "Bước Undo: 'Set PN' 3"
+      ],
+      "steps": [
+        {
+          "action": "Trên PC A, chọn well 03 để lấy khóa.",
+          "expected": "PC A lấy khóa well 03; không reload well 03, không có thông báo 'reloaded, changed on another PC'."
+        },
+        {
+          "action": "Nhấn Ctrl+Z trên PC A.",
+          "expected": "Bước 'Set PN' 3 của well 03 được hoàn tác, toast 'Undone: Set PN' kèm Redo."
+        }
+      ],
+      "expected_result": "Khi chỉ file của well khác đổi, lấy khóa well 03 không reload well 03 và lịch sử Undo của well 03 được giữ.",
+      "source_refs": ["§AI01EVAL.14.11-p2"]
+    }
+  ],
+  "not_applicable": [
+    {
+      "type": "boundary",
+      "reason": "Business rules của REQ-AI01EVAL-WELLLOCK-008 không có giới hạn số, độ dài hay thời gian (BR-1 đến BR-4 là quy tắc luồng reload/kiểm tra khóa và thông điệp). Các mốc 30 giây và 10 phút thuộc REQ-007 và REQ-009, không thuộc requirement này."
+    }
+  ]
+}

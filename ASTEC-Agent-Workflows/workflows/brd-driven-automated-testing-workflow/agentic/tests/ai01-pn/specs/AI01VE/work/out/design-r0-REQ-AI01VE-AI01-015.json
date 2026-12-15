@@ -1,0 +1,604 @@
+{
+  "req_id": "REQ-AI01VE-AI01-015",
+  "test_cases": [
+    {
+      "id": "TC-AI01VE-AI01-015-01",
+      "title": "Click đúng trên cạnh mở: thêm đỉnh ngay sau đỉnh đầu của cạnh",
+      "req_ids": ["REQ-AI01VE-AI01-015"],
+      "covers": ["BR-AI01VE-AI01-015-2", "BR-AI01VE-AI01-015-3", "BR-AI01VE-AI01-015-4", "AC-AI01VE-AI01-015-1"],
+      "type": "happy",
+      "priority": "high",
+      "technique": "EP (lớp: click trên cạnh mở, ở edit mode)",
+      "preconditions": [
+        "Region PN Manual 4 đỉnh đang ở chế độ edit",
+        "Zoom 100 % (1 px ảnh = 1 px màn hình)"
+      ],
+      "test_data": [
+        "Polygon PN 4 đỉnh: A(100,100), B(300,100), C(300,300), D(100,300) (tọa độ px ảnh)",
+        "Điểm nhấn (200,100): nằm đúng trên cạnh AB, cách cạnh 0 px"
+      ],
+      "steps": [
+        {"action": "Ghi lại danh sách đỉnh hiện tại và hình trên ảnh.", "expected": "4 đỉnh theo thứ tự A, B, C, D."},
+        {"action": "Nhấn chuột trái tại (200,100) rồi thả ngay, không kéo.", "expected": "Thêm một đỉnh M tại (200,100); hình trên ảnh không đổi."},
+        {"action": "Đọc danh sách đỉnh theo thứ tự.", "expected": "Thứ tự là A, M, B, C, D (M đứng ngay sau A)."}
+      ],
+      "expected_result": "Số đỉnh tăng từ 4 lên 5; đỉnh mới M nằm tại (200,100) trên cạnh AB, chèn ngay sau đỉnh đầu A; hình trên ảnh không đổi.",
+      "source_refs": ["§AI01VE.5.4-p1"]
+    },
+    {
+      "id": "TC-AI01VE-AI01-015-02",
+      "title": "Click trên cạnh đóng: đỉnh được thêm vào cuối đường bao",
+      "req_ids": ["REQ-AI01VE-AI01-015"],
+      "covers": ["BR-AI01VE-AI01-015-2", "BR-AI01VE-AI01-015-3", "AC-AI01VE-AI01-015-2"],
+      "type": "happy",
+      "priority": "high",
+      "technique": "EP (lớp: cạnh đóng nối đỉnh cuối về đỉnh đầu)",
+      "preconditions": [
+        "Region PN Manual 4 đỉnh đang ở chế độ edit",
+        "Zoom 100 %"
+      ],
+      "test_data": [
+        "Polygon PN như TC-AI01VE-AI01-015-01: A(100,100), B(300,100), C(300,300), D(100,300)",
+        "Điểm nhấn (100,200): trung điểm cạnh đóng DA (nối D về A), cách cạnh 0 px"
+      ],
+      "steps": [
+        {"action": "Nhấn chuột trái tại (100,200) rồi thả ngay, không kéo.", "expected": "Thêm đỉnh M tại (100,200); hình trên ảnh không đổi."},
+        {"action": "Đọc danh sách đỉnh theo thứ tự.", "expected": "Thứ tự là A, B, C, D, M (M là đỉnh cuối của đường bao, nằm giữa D và A)."}
+      ],
+      "expected_result": "Số đỉnh tăng lên 5; đỉnh M nằm tại (100,200) ở cuối danh sách đỉnh (sau D, trước A); hình trên ảnh không đổi.",
+      "source_refs": ["§AI01VE.5.4-p1"]
+    },
+    {
+      "id": "TC-AI01VE-AI01-015-03",
+      "title": "Nhấn và kéo cạnh tới vị trí hợp lệ: đỉnh mới đi theo con trỏ và dừng tại nơi thả",
+      "req_ids": ["REQ-AI01VE-AI01-015"],
+      "covers": ["BR-AI01VE-AI01-015-5", "AC-AI01VE-AI01-015-3"],
+      "type": "happy",
+      "priority": "high",
+      "technique": "EP (lớp: kéo quá ngưỡng, thả ở vị trí hợp lệ)",
+      "preconditions": [
+        "Region PN Manual 4 đỉnh đang ở chế độ edit",
+        "Ảnh 1000 × 1000 px, zoom 100 %"
+      ],
+      "test_data": [
+        "Polygon PN như TC-AI01VE-AI01-015-01: A(100,100), B(300,100), C(300,300), D(100,300)",
+        "Nhấn (200,100) trên cạnh AB, kéo lên (200,50): quãng kéo 50 px (lớn hơn ngưỡng kéo); vị trí (200,50) nằm trong ảnh và không làm cạnh nào cắt nhau"
+      ],
+      "steps": [
+        {"action": "Nhấn chuột trái tại (200,100) và giữ; kéo dần lên tới (200,50).", "expected": "Trong lúc kéo, đỉnh mới đi theo con trỏ và hình cập nhật theo chuột."},
+        {"action": "Thả chuột tại (200,50).", "expected": "Đỉnh mới M dừng tại (200,50); không còn viền đỏ hay gợi ý cảnh báo."},
+        {"action": "Đọc danh sách đỉnh theo thứ tự.", "expected": "Thứ tự là A, M, B, C, D; có 5 đỉnh."}
+      ],
+      "expected_result": "Đỉnh mới đi theo con trỏ trong suốt thao tác kéo và dừng đúng tại nơi thả (200,50); số đỉnh là 5 với thứ tự A, M, B, C, D.",
+      "source_refs": ["§AI01VE.5.4-p1"]
+    },
+    {
+      "id": "TC-AI01VE-AI01-015-04",
+      "title": "Ctrl+Z sau khi thêm đỉnh: một bước undo tên 'Add vertex'",
+      "req_ids": ["REQ-AI01VE-AI01-015"],
+      "covers": ["BR-AI01VE-AI01-015-8", "AC-AI01VE-AI01-015-6"],
+      "type": "happy",
+      "priority": "high",
+      "technique": "State transition (thêm đỉnh → undo → redo)",
+      "preconditions": [
+        "Region PN Manual 4 đỉnh A, B, C, D đang ở chế độ edit, lịch sử undo đang trống cho region này"
+      ],
+      "test_data": [
+        "Thêm đỉnh M bằng click tại (200,100) trên cạnh AB, như TC-AI01VE-AI01-015-01"
+      ],
+      "steps": [
+        {"action": "Sau khi thêm M, kiểm tra tên bước undo vừa tạo.", "expected": "Tên bước là 'Add vertex'; chỉ có một bước mới được tạo."},
+        {"action": "Nhấn Ctrl+Z một lần.", "expected": "Region trở lại 4 đỉnh A, B, C, D đúng tọa độ ban đầu; M biến mất."},
+        {"action": "Nhấn Ctrl+Y một lần.", "expected": "M quay lại tại (200,100); thứ tự A, M, B, C, D."}
+      ],
+      "expected_result": "Thêm đỉnh tạo đúng một bước undo tên 'Add vertex'; một lần Ctrl+Z khôi phục đúng 4 đỉnh ban đầu và Ctrl+Y thêm lại đỉnh tại (200,100).",
+      "source_refs": ["§AI01VE.5.4-p1"]
+    },
+    {
+      "id": "TC-AI01VE-AI01-015-05",
+      "title": "Thêm đỉnh trên region Auto: Source chuyển Manual, ai_original giữ hình AI gốc",
+      "req_ids": ["REQ-AI01VE-AI01-015"],
+      "covers": ["BR-AI01VE-AI01-015-9", "AC-AI01VE-AI01-015-6"],
+      "type": "happy",
+      "priority": "high",
+      "technique": "State transition (Auto → Manual)",
+      "preconditions": [
+        "Region PN Source = Auto do AI sinh ra, đang ở chế độ edit",
+        "Zoom 100 %"
+      ],
+      "test_data": [
+        "Hình AI gốc: 4 đỉnh A(100,100), B(300,100), C(300,300), D(100,300)",
+        "Click tại (200,100) trên cạnh AB, cách cạnh 0 px"
+      ],
+      "steps": [
+        {"action": "Kiểm tra cột Source của region trên bảng.", "expected": "Source = Auto."},
+        {"action": "Nhấn chuột trái tại (200,100) rồi thả ngay.", "expected": "Thêm đỉnh M; cột Source chuyển thành Manual; bảng và ảnh cập nhật ngay."},
+        {"action": "Kiểm tra dữ liệu ai_original của region.", "expected": "ai_original chứa polygon 4 đỉnh A, B, C, D (hình AI trước lần sửa đầu tiên), không chứa M."}
+      ],
+      "expected_result": "Source chuyển Auto → Manual ngay sau khi thêm đỉnh; ai_original giữ đúng 4 đỉnh gốc, không chứa đỉnh M.",
+      "source_refs": ["§AI01VE.5.4-p1"]
+    },
+    {
+      "id": "TC-AI01VE-AI01-015-06",
+      "title": "Thêm đỉnh lần thứ hai trên region đã Manual: ai_original vẫn là hình trước lần sửa đầu tiên",
+      "req_ids": ["REQ-AI01VE-AI01-015"],
+      "covers": ["BR-AI01VE-AI01-015-9"],
+      "type": "happy",
+      "priority": "medium",
+      "technique": "State transition (Manual → Manual)",
+      "preconditions": [
+        "Tiếp TC-AI01VE-AI01-015-05: region đã có đỉnh M tại (200,100), Source = Manual, ai_original = 4 đỉnh gốc A, B, C, D",
+        "Region đang ở chế độ edit"
+      ],
+      "test_data": [
+        "Click tại (100,200) trên cạnh đóng DA, cách cạnh 0 px"
+      ],
+      "steps": [
+        {"action": "Nhấn chuột trái tại (100,200) rồi thả ngay.", "expected": "Thêm đỉnh thứ hai; số đỉnh là 6; Source vẫn Manual."},
+        {"action": "Kiểm tra dữ liệu ai_original.", "expected": "ai_original vẫn là 4 đỉnh gốc A, B, C, D; không được ghi đè bằng hình 6 đỉnh."}
+      ],
+      "expected_result": "Region vẫn Manual; ai_original giữ hình trước lần sửa đầu tiên (4 đỉnh gốc), không cập nhật theo lần thêm đỉnh thứ hai.",
+      "source_refs": ["§AI01VE.5.4-p1"]
+    },
+    {
+      "id": "TC-AI01VE-AI01-015-07",
+      "title": "Ngoài chế độ edit: nhấn trên cạnh không thêm đỉnh",
+      "req_ids": ["REQ-AI01VE-AI01-015"],
+      "covers": ["BR-AI01VE-AI01-015-1"],
+      "type": "negative",
+      "priority": "high",
+      "technique": "Error guessing (thao tác sai ngữ cảnh)",
+      "preconditions": [
+        "Region PN Manual 4 đỉnh đang được chọn nhưng KHÔNG ở chế độ edit",
+        "Zoom 100 %"
+      ],
+      "test_data": [
+        "Polygon PN như TC-AI01VE-AI01-015-01; nhấn (200,100) trên cạnh AB, thả ngay"
+      ],
+      "steps": [
+        {"action": "Nhấn chuột trái tại (200,100) rồi thả ngay.", "expected": "Không thêm đỉnh; số đỉnh vẫn 4."},
+        {"action": "Kiểm tra lịch sử undo của region.", "expected": "Không có bước 'Add vertex' mới."}
+      ],
+      "expected_result": "Ngoài chế độ edit, click trên cạnh không thêm đỉnh; hình và Source không đổi; không có bước undo mới.",
+      "source_refs": ["§AI01VE.5.4-p1"]
+    },
+    {
+      "id": "TC-AI01VE-AI01-015-08",
+      "title": "Kéo đỉnh mới ra ngoài ảnh rồi thả: hình về như cũ, không có đỉnh mới, có gợi ý",
+      "req_ids": ["REQ-AI01VE-AI01-015"],
+      "covers": ["BR-AI01VE-AI01-015-5", "BR-AI01VE-AI01-015-6", "AC-AI01VE-AI01-015-4"],
+      "type": "negative",
+      "priority": "high",
+      "technique": "Error guessing (kéo ra ngoài ảnh)",
+      "preconditions": [
+        "Region PN Manual 4 đỉnh đang ở chế độ edit",
+        "Ảnh 1000 × 1000 px, zoom 100 %"
+      ],
+      "test_data": [
+        "Polygon PN: A(100,100), B(300,100), C(300,300), D(100,300)",
+        "Nhấn (200,100) trên cạnh AB, kéo lên (200,-20): nằm ngoài mép trên của ảnh, quãng kéo 120 px"
+      ],
+      "steps": [
+        {"action": "Nhấn giữ tại (200,100), kéo tới (200,-20).", "expected": "Trong lúc kéo: viền polygon chuyển nét đứt đỏ kèm gợi ý; đỉnh mới đi theo con trỏ, không bị kẹp vào ảnh."},
+        {"action": "Thả chuột tại (200,-20).", "expected": "Region quay về 4 đỉnh A, B, C, D như cũ; không có đỉnh M; hiện gợi ý [CẦN XÁC NHẬN] nội dung gợi ý, spec không nêu."},
+        {"action": "Kiểm tra lịch sử undo của region.", "expected": "Không có bước 'Add vertex' mới."}
+      ],
+      "expected_result": "Khi kéo ra ngoài ảnh hiện viền đứt đỏ và gợi ý; khi thả, region về đúng 4 đỉnh cũ, không có đỉnh mới, gợi ý hiển thị ([CẦN XÁC NHẬN] nội dung); không có bước undo mới.",
+      "source_refs": ["§AI01VE.5.4-p1", "§AI01VE.5.2-p1"]
+    },
+    {
+      "id": "TC-AI01VE-AI01-015-09",
+      "title": "Kéo đỉnh mới làm hình tự cắt rồi thả: bị từ chối",
+      "req_ids": ["REQ-AI01VE-AI01-015"],
+      "covers": ["BR-AI01VE-AI01-015-5", "BR-AI01VE-AI01-015-6", "AC-AI01VE-AI01-015-4"],
+      "type": "negative",
+      "priority": "high",
+      "technique": "Error guessing (vi phạm A-3 khi thêm đỉnh)",
+      "preconditions": [
+        "Region PN Manual 4 đỉnh đang ở chế độ edit",
+        "Ảnh 1000 × 1000 px, zoom 100 %"
+      ],
+      "test_data": [
+        "Polygon PN: A(100,100), B(300,100), C(300,300), D(100,300)",
+        "Nhấn (200,100) trên cạnh AB, kéo tới (350,200): đoạn A → M cắt cạnh B → C tại (300,180)"
+      ],
+      "steps": [
+        {"action": "Nhấn giữ tại (200,100), kéo tới (350,200) và dừng.", "expected": "Viền polygon chuyển nét đứt đỏ kèm gợi ý (cảnh báo đường tự cắt)."},
+        {"action": "Thả chuột tại (350,200).", "expected": "Region quay về 4 đỉnh A, B, C, D cũ; không có đỉnh M; hiện gợi ý [CẦN XÁC NHẬN] nội dung gợi ý khi tự cắt, spec không nêu."},
+        {"action": "Kiểm tra lịch sử undo của region.", "expected": "Không có bước 'Add vertex' mới."}
+      ],
+      "expected_result": "Thêm đỉnh làm hình tự cắt bị từ chối: khi kéo hiện viền đứt đỏ; khi thả region về đúng hình 4 đỉnh cũ, hiện gợi ý ([CẦN XÁC NHẬN] nội dung), không có bước undo mới.",
+      "source_refs": ["§AI01VE.5.4-p1", "§AI01VE.5.2-p1"]
+    },
+    {
+      "id": "TC-AI01VE-AI01-015-10",
+      "title": "Nhấn trên badge ở chế độ edit: badge được ưu tiên, không thêm đỉnh",
+      "req_ids": ["REQ-AI01VE-AI01-015"],
+      "covers": ["BR-AI01VE-AI01-015-2"],
+      "type": "negative",
+      "priority": "medium",
+      "technique": "Decision table (thứ tự ưu tiên badge → đỉnh → cạnh)",
+      "preconditions": [
+        "Region PN Manual 4 đỉnh đang ở chế độ edit",
+        "Badge của region có tâm tại (307,93), nằm sát góc B(300,100)"
+      ],
+      "test_data": [
+        "Điểm nhấn (303,95): nằm trong vùng badge, đồng thời cách cạnh BC 3 px, cách cạnh AB 5 px và cách đỉnh B khoảng 5,4 px"
+      ],
+      "steps": [
+        {"action": "Nhấn chuột trái tại (303,95) rồi thả, không kéo.", "expected": "Không thêm đỉnh; số đỉnh vẫn 4."},
+        {"action": "Nhấn tại (303,95) và kéo khoảng 30 px rồi thả.", "expected": "Thao tác là kéo theo badge: cả polygon dịch chuyển theo badge; không có đỉnh mới, số đỉnh vẫn 4."}
+      ],
+      "expected_result": "Khi điểm nhấn nằm trong vùng badge, badge được ưu tiên: không thêm đỉnh và số đỉnh vẫn 4.",
+      "source_refs": ["§AI01VE.5.4-p1"]
+    },
+    {
+      "id": "TC-AI01VE-AI01-015-11",
+      "title": "Biên 6 px hai phía cạnh: 6 px thêm đỉnh, 7 px không thêm",
+      "req_ids": ["REQ-AI01VE-AI01-015"],
+      "covers": ["BR-AI01VE-AI01-015-2"],
+      "type": "boundary",
+      "priority": "high",
+      "technique": "BVA (biên 6 px, hai phía đường)",
+      "preconditions": [
+        "Region PN Manual 4 đỉnh A(100,100), B(300,100), C(300,300), D(100,300) đang ở chế độ edit",
+        "Zoom 100 %"
+      ],
+      "test_data": [
+        "(200,94): cách cạnh AB 6 px phía trên",
+        "(200,93): cách cạnh AB 7 px phía trên",
+        "(200,106): cách cạnh AB 6 px phía dưới",
+        "(200,107): cách cạnh AB 7 px phía dưới"
+      ],
+      "steps": [
+        {"action": "Nhấn thả tại (200,94).", "expected": "Thêm đỉnh M tại điểm gần nhất trên AB; số đỉnh là 5. [CẦN XÁC NHẬN] vị trí chính xác khi nhấn cách cạnh > 0 px: spec ghi cả 'điểm gần nhất' lẫn 'chỗ nhấn'."},
+        {"action": "Ctrl+Z.", "expected": "Trở lại 4 đỉnh A, B, C, D."},
+        {"action": "Nhấn thả tại (200,106).", "expected": "Thêm đỉnh M; số đỉnh là 5 (vị trí theo [CẦN XÁC NHẬN] như bước 1)."},
+        {"action": "Ctrl+Z.", "expected": "Trở lại 4 đỉnh A, B, C, D."},
+        {"action": "Nhấn thả tại (200,93).", "expected": "Không thêm đỉnh; số đỉnh vẫn 4."},
+        {"action": "Nhấn thả tại (200,107).", "expected": "Không thêm đỉnh; số đỉnh vẫn 4."}
+      ],
+      "expected_result": "Cách cạnh 6 px ở cả hai phía đường thì thêm đỉnh (số đỉnh 5); cách cạnh 7 px ở cả hai phía thì không thêm đỉnh (số đỉnh 4).",
+      "source_refs": ["§AI01VE.5.4-p1"]
+    },
+    {
+      "id": "TC-AI01VE-AI01-015-12",
+      "title": "Biên vùng đỉnh 8 px: cách đỉnh 7 px không thêm, cách đỉnh 9 px thêm đỉnh",
+      "req_ids": ["REQ-AI01VE-AI01-015"],
+      "covers": ["BR-AI01VE-AI01-015-2"],
+      "type": "boundary",
+      "priority": "medium",
+      "technique": "BVA (biên 8 px của vùng đỉnh)",
+      "preconditions": [
+        "Region PN Manual 4 đỉnh A(100,100), B(300,100), C(300,300), D(100,300) đang ở chế độ edit",
+        "Zoom 100 %"
+      ],
+      "test_data": [
+        "(107,100): nằm trên cạnh AB, cách đỉnh A 7 px (trong 8 px của đỉnh)",
+        "(109,100): nằm trên cạnh AB, cách đỉnh A 9 px (ngoài 8 px của đỉnh, trong 6 px của cạnh)"
+      ],
+      "steps": [
+        {"action": "Nhấn thả tại (107,100).", "expected": "Không thêm đỉnh; số đỉnh vẫn 4."},
+        {"action": "Nhấn thả tại (109,100).", "expected": "Thêm đỉnh M tại (109,100), chèn ngay sau A; thứ tự A, M, B, C, D; số đỉnh là 5."}
+      ],
+      "expected_result": "Điểm cách đỉnh 7 px không thêm đỉnh; điểm cách đỉnh 9 px thêm đỉnh tại (109,100) ngay sau A.",
+      "source_refs": ["§AI01VE.5.4-p1"]
+    },
+    {
+      "id": "TC-AI01VE-AI01-015-13",
+      "title": "Ngưỡng kéo: dưới ngưỡng là click thêm đỉnh tại chỗ nhấn, vượt ngưỡng là kéo đỉnh theo con trỏ",
+      "req_ids": ["REQ-AI01VE-AI01-015"],
+      "covers": ["BR-AI01VE-AI01-015-4", "BR-AI01VE-AI01-015-5"],
+      "type": "boundary",
+      "priority": "medium",
+      "technique": "BVA (ngưỡng QApplication::startDragDistance(), d = [CẦN XÁC NHẬN] số px)",
+      "preconditions": [
+        "Region PN Manual 4 đỉnh A(100,100), B(300,100), C(300,300), D(100,300) đang ở chế độ edit",
+        "Zoom 100 %"
+      ],
+      "test_data": [
+        "Ngưỡng d = QApplication::startDragDistance() = [CẦN XÁC NHẬN] giá trị px; spec không nêu số cụ thể",
+        "Nhấn (200,100) trên cạnh AB; thử với di chuyển d−1 px và d+1 px theo hướng xuống"
+      ],
+      "steps": [
+        {"action": "Nhấn tại (200,100), di chuyển xuống d−1 px rồi thả.", "expected": "Coi là click: thêm đỉnh M tại chỗ nhấn (200,100); không có đỉnh đi theo con trỏ."},
+        {"action": "Ctrl+Z. Nhấn tại (200,100), di chuyển xuống d+1 px rồi thả.", "expected": "Vượt ngưỡng: đỉnh mới đi theo con trỏ và dừng tại nơi thả (200, 100 + d + 1)."}
+      ],
+      "expected_result": "Dưới ngưỡng kéo, thao tác là click: đỉnh thêm tại chỗ nhấn (200,100). Vượt ngưỡng, đỉnh mới đi theo con trỏ và dừng tại nơi thả. Giá trị d [CẦN XÁC NHẬN].",
+      "source_refs": ["§AI01VE.5.4-p1"]
+    },
+    {
+      "id": "TC-AI01VE-AI01-015-14",
+      "title": "Điểm cách đỉnh không quá 0.001 px ảnh: không thêm đỉnh",
+      "req_ids": ["REQ-AI01VE-AI01-015"],
+      "covers": ["BR-AI01VE-AI01-015-10", "AC-AI01VE-AI01-015-7"],
+      "type": "boundary",
+      "priority": "medium",
+      "technique": "BVA (biên 0.001 px ảnh)",
+      "preconditions": [
+        "Region PN Manual 4 đỉnh đang ở chế độ edit",
+        "Zoom đủ lớn để 0.001 px ảnh đo được trên màn hình: [CẦN XÁC NHẬN] mức zoom tối đa"
+      ],
+      "test_data": [
+        "Đỉnh A tọa độ (100.000, 100.000) px ảnh, cạnh AB",
+        "Điểm nhấn (100.001, 100.000): cách A đúng 0.001 px ảnh",
+        "Điểm nhấn (100.0005, 100.000): cách A 0.0005 px ảnh"
+      ],
+      "steps": [
+        {"action": "Nhấn thả tại điểm cách A 0.001 px ảnh.", "expected": "Không thêm đỉnh; số đỉnh vẫn 4."},
+        {"action": "Nhấn thả tại điểm cách A 0.0005 px ảnh.", "expected": "Không thêm đỉnh; số đỉnh vẫn 4."}
+      ],
+      "expected_result": "Điểm cách đỉnh không quá 0.001 px ảnh không tạo đỉnh mới; số đỉnh vẫn 4.",
+      "source_refs": ["§AI01VE.5.4-p1"]
+    },
+    {
+      "id": "TC-AI01VE-AI01-015-15",
+      "title": "Cạnh ngắn khoảng 16 px: giữa cạnh không bắt được ở zoom thường, zoom vào thì bắt được",
+      "req_ids": ["REQ-AI01VE-AI01-015"],
+      "covers": ["BR-AI01VE-AI01-015-11"],
+      "type": "boundary",
+      "priority": "medium",
+      "technique": "BVA (ngưỡng độ dài cạnh khoảng 16 px; giá trị chính xác [CẦN XÁC NHẬN])",
+      "preconditions": [
+        "Region PN Manual đang ở chế độ edit"
+      ],
+      "test_data": [
+        "Tam giác 1: A(100,100), B(114,100), C(107,200). Cạnh AB dài 14 px, giữa AB (107,100) cách mỗi đầu 7 px",
+        "Tam giác 2: A(100,100), B(118,100), C(109,200). Cạnh AB dài 18 px, giữa AB (109,100) cách mỗi đầu 9 px",
+        "Zoom 100 % cho tam giác 1 và 2; sau đó zoom 200 % cho tam giác 1"
+      ],
+      "steps": [
+        {"action": "Tam giác 1, zoom 100 %: nhấn thả tại giữa AB (107,100).", "expected": "Không thêm đỉnh (điểm giữa nằm trong vùng 8 px của đỉnh A hoặc B, vùng đỉnh phủ hết cạnh)."},
+        {"action": "Tam giác 2, zoom 100 %: nhấn thả tại giữa AB (109,100).", "expected": "Thêm đỉnh M tại (109,100) ngay sau A; số đỉnh là 4."},
+        {"action": "Tam giác 1, zoom 200 %: nhấn thả tại giữa AB.", "expected": "Thêm đỉnh tại giữa AB; giữa AB cách đỉnh 14 px trên màn hình nên không nằm trong vùng đỉnh."}
+      ],
+      "expected_result": "Cạnh 14 px (giữa cách đỉnh 7 px) không bắt giữa được ở zoom 100 % và bắt được sau khi zoom vào; cạnh 18 px (giữa cách đỉnh 9 px) bắt được. Ngưỡng chính xác quanh 'khoảng 16 px' [CẦN XÁC NHẬN].",
+      "source_refs": ["§AI01VE.5.4-p1"]
+    },
+    {
+      "id": "TC-AI01VE-AI01-015-16",
+      "title": "Vai trò Người dùng (annotator) thêm đỉnh ở chế độ edit: được phép",
+      "req_ids": ["REQ-AI01VE-AI01-015"],
+      "covers": ["BR-AI01VE-AI01-015-1", "AC-AI01VE-AI01-015-1"],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Phân quyền (vai trò Người dùng: được phép)",
+      "preconditions": [
+        "Đăng nhập với vai trò Người dùng (annotator)",
+        "Region PN Manual 4 đỉnh đang ở chế độ edit"
+      ],
+      "test_data": [
+        "Polygon PN như TC-AI01VE-AI01-015-01; click (200,100) trên cạnh AB"
+      ],
+      "steps": [
+        {"action": "Xác nhận region đang ở chế độ edit.", "expected": "Region ở chế độ edit."},
+        {"action": "Click chuột trái tại (200,100) rồi thả ngay.", "expected": "Thêm đỉnh M tại (200,100); số đỉnh là 5; hình không đổi."}
+      ],
+      "expected_result": "Vai trò Người dùng thêm đỉnh được ở chế độ edit, đúng như ma trận vai trò cho phép.",
+      "source_refs": ["§AI01VE.5.4-p1"]
+    },
+    {
+      "id": "TC-AI01VE-AI01-015-17",
+      "title": "Vai trò AI (nguồn Auto): quyền thêm đỉnh chưa được spec quy định",
+      "req_ids": ["REQ-AI01VE-AI01-015"],
+      "covers": [],
+      "type": "authorization",
+      "priority": "medium",
+      "technique": "Phân quyền (đối chiếu ma trận vai trò)",
+      "preconditions": [
+        "Ma trận vai trò của AI-01 đã có vai trò AI (nguồn Auto)"
+      ],
+      "test_data": [
+        "Vai trò AI (nguồn Auto): allowed_actions = 'Sinh region có Source = Auto'; denied_actions rỗng"
+      ],
+      "steps": [
+        {"action": "Đối chiếu ma trận vai trò với thao tác thêm đỉnh.", "expected": "Ma trận không liệt kê thao tác thêm đỉnh cho AI và không liệt kê hành vi bị cấm nào của AI."},
+        {"action": "Xác nhận với BA / QA lead: AI có được thêm đỉnh hay bị chặn.", "expected": "[CẦN XÁC NHẬN] Spec không nêu AI có được hay bị chặn thêm đỉnh; không suy đoán kết quả."}
+      ],
+      "expected_result": "[CẦN XÁC NHẬN] Quyền của vai trò AI đối với thao tác thêm đỉnh chưa được spec nêu; chưa thể xác định kết quả kiểm chặn.",
+      "source_refs": ["§AI01VE.5.4-p1"]
+    },
+    {
+      "id": "TC-AI01VE-AI01-015-18",
+      "title": "Esc khi đang kéo đỉnh mới: hủy, không thêm đỉnh",
+      "req_ids": ["REQ-AI01VE-AI01-015"],
+      "covers": ["BR-AI01VE-AI01-015-7", "AC-AI01VE-AI01-015-5"],
+      "type": "exception",
+      "priority": "high",
+      "technique": "Error guessing (hủy giữa chừng)",
+      "preconditions": [
+        "Region PN Manual 4 đỉnh đang ở chế độ edit",
+        "Zoom 100 %"
+      ],
+      "test_data": [
+        "Nhấn (200,100) trên cạnh AB, kéo lên (200,50): đỉnh mới đang theo con trỏ"
+      ],
+      "steps": [
+        {"action": "Trong khi vẫn giữ chuột, nhấn Esc.", "expected": "Đỉnh mới biến mất khỏi hình; hình trở lại 4 đỉnh A, B, C, D."},
+        {"action": "Thả chuột tại (200,50).", "expected": "Không thêm đỉnh; số đỉnh vẫn 4; không có bước undo 'Add vertex' mới."}
+      ],
+      "expected_result": "Esc khi đang kéo hủy thao tác; sau khi thả, region vẫn 4 đỉnh A, B, C, D và không có bước undo mới.",
+      "source_refs": ["§AI01VE.5.4-p1"]
+    },
+    {
+      "id": "TC-AI01VE-AI01-015-19",
+      "title": "Nhấn đúp trên cạnh: chỉ thêm đúng một đỉnh",
+      "req_ids": ["REQ-AI01VE-AI01-015"],
+      "covers": ["BR-AI01VE-AI01-015-2"],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "Error guessing (thao tác lặp)",
+      "preconditions": [
+        "Region PN Manual 4 đỉnh đang ở chế độ edit",
+        "Zoom 100 %"
+      ],
+      "test_data": [
+        "Nhấn đúp tại (200,100) trên cạnh AB, trong khoảng thời gian double-click của hệ thống"
+      ],
+      "steps": [
+        {"action": "Nhấn đúp tại (200,100).", "expected": "Thêm đúng một đỉnh M tại (200,100); số đỉnh là 5. Lần nhấn thứ hai nằm trong vùng 8 px của M nên không thêm đỉnh thứ hai."},
+        {"action": "Kiểm tra lịch sử undo của region.", "expected": "Chỉ có một bước 'Add vertex'; không có bước undo thừa."}
+      ],
+      "expected_result": "Nhấn đúp trên cạnh tạo đúng một đỉnh (5 đỉnh), không tạo đỉnh thứ hai và không có bước undo thừa.",
+      "source_refs": ["§AI01VE.5.4-p1"]
+    },
+    {
+      "id": "TC-AI01VE-AI01-015-20",
+      "title": "Hover cue: rê chuột trong 6 px của cạnh hiện vòng tròn trắng có dấu '+' và con trỏ chữ thập",
+      "req_ids": ["REQ-AI01VE-AI01-015"],
+      "covers": ["BR-AI01VE-AI01-015-12", "AC-AI01VE-AI01-015-8"],
+      "type": "happy",
+      "priority": "medium",
+      "technique": "EP (lớp: con trỏ trong 6 px của cạnh, không nhấn nút)",
+      "preconditions": [
+        "Region PN Manual 4 đỉnh đang ở chế độ edit",
+        "Không nhấn nút chuột; zoom 100 %"
+      ],
+      "test_data": [
+        "Rê tới (200,103): cách cạnh AB 3 px, cách đỉnh gần nhất trên 8 px",
+        "Màu nhãn PN: viền #E53935 (§AI01VE.3.5-p1)"
+      ],
+      "steps": [
+        {"action": "Rê chuột tới (200,103), không nhấn nút.", "expected": "Hiện vòng tròn trắng viền #E53935 có dấu '+' tại điểm gần nhất (200,100) trên cạnh; con trỏ là chữ thập."},
+        {"action": "Rê chuột ra xa cạnh tới (200,80).", "expected": "Vòng tròn cue biến mất."}
+      ],
+      "expected_result": "Rê trong 6 px của cạnh ở edit mode: hiện vòng tròn trắng viền #E53935 có '+' tại điểm gần nhất và con trỏ chữ thập; ra ngoài 6 px thì cue biến mất.",
+      "source_refs": ["§AI01VE.5.4-p1", "§AI01VE.3.5-p1"]
+    },
+    {
+      "id": "TC-AI01VE-AI01-015-21",
+      "title": "Biên 6 px của hover cue: cách cạnh 6 px có cue, 7 px không có",
+      "req_ids": ["REQ-AI01VE-AI01-015"],
+      "covers": ["BR-AI01VE-AI01-015-12", "AC-AI01VE-AI01-015-8"],
+      "type": "boundary",
+      "priority": "low",
+      "technique": "BVA (biên 6 px, hai phía đường)",
+      "preconditions": [
+        "Region PN Manual 4 đỉnh đang ở chế độ edit",
+        "Không nhấn nút chuột; zoom 100 %"
+      ],
+      "test_data": [
+        "(200,94): cách AB 6 px phía trên",
+        "(200,93): cách AB 7 px phía trên",
+        "(200,106): cách AB 6 px phía dưới",
+        "(200,107): cách AB 7 px phía dưới"
+      ],
+      "steps": [
+        {"action": "Rê chuột tới (200,94).", "expected": "Có vòng tròn cue với '+' tại (200,100)."},
+        {"action": "Rê chuột tới (200,93).", "expected": "Không có vòng tròn cue."},
+        {"action": "Rê chuột tới (200,106).", "expected": "Có vòng tròn cue với '+' tại (200,100)."},
+        {"action": "Rê chuột tới (200,107).", "expected": "Không có vòng tròn cue."}
+      ],
+      "expected_result": "Cue hiện khi con trỏ cách cạnh 6 px ở cả hai phía; không hiện khi cách 7 px.",
+      "source_refs": ["§AI01VE.5.4-p1"]
+    },
+    {
+      "id": "TC-AI01VE-AI01-015-22",
+      "title": "Hover gần đỉnh trong 8 px: không hiện cue",
+      "req_ids": ["REQ-AI01VE-AI01-015"],
+      "covers": ["BR-AI01VE-AI01-015-13"],
+      "type": "negative",
+      "priority": "medium",
+      "technique": "Error guessing (con trỏ gần đỉnh)",
+      "preconditions": [
+        "Region PN Manual 4 đỉnh đang ở chế độ edit",
+        "Không nhấn nút chuột; zoom 100 %"
+      ],
+      "test_data": [
+        "Rê tới (105,103): cách đỉnh A(100,100) khoảng 5,8 px (trong 8 px của đỉnh), cách cạnh AB 3 px"
+      ],
+      "steps": [
+        {"action": "Rê chuột tới (105,103), không nhấn nút.", "expected": "Không có vòng tròn cue và không có dấu '+' trên cạnh."}
+      ],
+      "expected_result": "Con trỏ gần đỉnh (trong 8 px) không hiện hover cue.",
+      "source_refs": ["§AI01VE.5.4-p1"]
+    },
+    {
+      "id": "TC-AI01VE-AI01-015-23",
+      "title": "Hover trên badge: không hiện cue",
+      "req_ids": ["REQ-AI01VE-AI01-015"],
+      "covers": ["BR-AI01VE-AI01-015-13"],
+      "type": "negative",
+      "priority": "medium",
+      "technique": "Error guessing (con trỏ trên badge)",
+      "preconditions": [
+        "Region PN Manual 4 đỉnh đang ở chế độ edit",
+        "Không nhấn nút chuột; zoom 100 %"
+      ],
+      "test_data": [
+        "Rê tới (303,95): nằm trong vùng badge (tâm (307,93)), đồng thời cách cạnh BC 3 px"
+      ],
+      "steps": [
+        {"action": "Rê chuột tới (303,95), không nhấn nút.", "expected": "Không có vòng tròn cue '+'; con trỏ là bàn tay mở (hover của badge, §AI01VE.5.4-p1)."}
+      ],
+      "expected_result": "Con trỏ trên badge không hiện hover cue dù đang trong 6 px của cạnh.",
+      "source_refs": ["§AI01VE.5.4-p1"]
+    },
+    {
+      "id": "TC-AI01VE-AI01-015-24",
+      "title": "Ngoài chế độ edit: rê gần cạnh không hiện cue",
+      "req_ids": ["REQ-AI01VE-AI01-015"],
+      "covers": ["AC-AI01VE-AI01-015-8", "BR-AI01VE-AI01-015-13"],
+      "type": "negative",
+      "priority": "medium",
+      "technique": "Error guessing (trạng thái không đúng: không edit)",
+      "preconditions": [
+        "Region PN Manual 4 đỉnh đang được chọn nhưng KHÔNG ở chế độ edit",
+        "Không nhấn nút chuột; zoom 100 %"
+      ],
+      "test_data": [
+        "Rê tới (200,103): cách cạnh AB 3 px"
+      ],
+      "steps": [
+        {"action": "Rê chuột tới (200,103), không nhấn nút.", "expected": "Không có vòng tròn cue và không có dấu '+'; con trỏ không đổi thành chữ thập."}
+      ],
+      "expected_result": "Ngoài chế độ edit, rê trong 6 px của cạnh không hiện hover cue và không đổi con trỏ thành chữ thập.",
+      "source_refs": ["§AI01VE.5.4-p1"]
+    },
+    {
+      "id": "TC-AI01VE-AI01-015-25",
+      "title": "Đang kéo (nhấn giữ): hover cue bị ẩn",
+      "req_ids": ["REQ-AI01VE-AI01-015"],
+      "covers": ["BR-AI01VE-AI01-015-12", "BR-AI01VE-AI01-015-13"],
+      "type": "negative",
+      "priority": "medium",
+      "technique": "State transition (không nhấn → nhấn và kéo)",
+      "preconditions": [
+        "Region PN Manual 4 đỉnh đang ở chế độ edit",
+        "Zoom 100 %"
+      ],
+      "test_data": [
+        "Nhấn (200,100) trên cạnh AB, giữ, kéo lên (200,60) (vượt ngưỡng kéo)"
+      ],
+      "steps": [
+        {"action": "Nhấn giữ tại (200,100) và kéo tới (200,60).", "expected": "Trong lúc kéo: đỉnh mới đi theo con trỏ; không có vòng tròn cue '+' trên cạnh."},
+        {"action": "Thả chuột tại (200,60).", "expected": "Đỉnh M dừng tại (200,60); số đỉnh là 5."}
+      ],
+      "expected_result": "Khi đang kéo, hover cue không hiện; đỉnh mới dừng tại nơi thả (200,60).",
+      "source_refs": ["§AI01VE.5.4-p1"]
+    },
+    {
+      "id": "TC-AI01VE-AI01-015-26",
+      "title": "Con trỏ rời ảnh: hover cue bị ẩn",
+      "req_ids": ["REQ-AI01VE-AI01-015"],
+      "covers": ["BR-AI01VE-AI01-015-13"],
+      "type": "exception",
+      "priority": "low",
+      "technique": "State transition (đang hiện cue → con trỏ rời ảnh)",
+      "preconditions": [
+        "Region PN Manual 4 đỉnh đang ở chế độ edit",
+        "Ảnh 1000 × 1000 px, zoom 100 %, không nhấn nút chuột"
+      ],
+      "test_data": [
+        "Rê tới (200,103) để cue hiện; rồi đưa con trỏ ra ngoài ảnh tới (1100,103)"
+      ],
+      "steps": [
+        {"action": "Rê chuột tới (200,103) và quan sát cue.", "expected": "Cue hiện tại điểm (200,100)."},
+        {"action": "Đưa con trỏ ra ngoài ảnh tới (1100,103).", "expected": "Cue biến mất."}
+      ],
+      "expected_result": "Sau khi con trỏ rời ảnh, hover cue không còn hiển thị.",
+      "source_refs": ["§AI01VE.5.4-p1"]
+    }
+  ],
+  "not_applicable": []
+}

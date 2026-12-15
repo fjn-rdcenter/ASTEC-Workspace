@@ -1,0 +1,1172 @@
+{
+  "test_cases": [
+    {
+      "id": "AI01-01",
+      "title": "Trạng thái ban đầu",
+      "req_ids": [],
+      "covers": [],
+      "type": "",
+      "priority": "high",
+      "technique": "",
+      "preconditions": [
+        "Tiền điều kiện chung. Vừa chọn AI-01."
+      ],
+      "test_data": [],
+      "steps": [
+        {
+          "action": "Nhìn vùng Annotate.",
+          "expected": "Components: Polygon, Key Point; Annotation items: 1 chip 'PN'; không nút nào đang nhấn."
+        },
+        {
+          "action": "Kéo chuột trái trên ảnh, rồi click 1 lần lên ảnh.",
+          "expected": "Không vẽ (kéo chỉ pan ảnh), hint 'Select a component and a label' ở giữa phía trên ảnh."
+        }
+      ],
+      "expected_result": "1. Components: Polygon, Key Point; Annotation items: 1 chip 'PN'; không nút nào đang nhấn.\n2. Không vẽ (kéo chỉ pan ảnh), hint 'Select a component and a label' ở giữa phía trên ảnh.",
+      "source_refs": [
+        "5.1 D-20/21"
+      ]
+    },
+    {
+      "id": "AI01-02",
+      "title": "Chọn component / label",
+      "req_ids": [],
+      "covers": [],
+      "type": "",
+      "priority": "high",
+      "technique": "",
+      "preconditions": [
+        "Tiền điều kiện chung. AI-01, chưa chọn component / label."
+      ],
+      "test_data": [],
+      "steps": [
+        {
+          "action": "Nhấn Polygon.",
+          "expected": "Polygon được nhấn."
+        },
+        {
+          "action": "Nhấn Key Point.",
+          "expected": "Key Point được nhấn, Polygon tự nhả."
+        },
+        {
+          "action": "Nhấn lại Key Point.",
+          "expected": "Key Point nhả, không component nào được chọn."
+        },
+        {
+          "action": "Nhấn chip PN, rồi nhấn lại chip PN.",
+          "expected": "Chip bật rồi tắt."
+        },
+        {
+          "action": "Chỉ chọn Key Point (không nhãn), click lên ảnh.",
+          "expected": "Không vẽ, hint 'Select a component and a label'."
+        },
+        {
+          "action": "Chọn Key Point + PN, click lên ảnh.",
+          "expected": "Đỉnh đầu tiên xuất hiện."
+        }
+      ],
+      "expected_result": "1. Polygon được nhấn.\n2. Key Point được nhấn, Polygon tự nhả.\n3. Key Point nhả, không component nào được chọn.\n4. Chip bật rồi tắt.\n5. Không vẽ, hint 'Select a component and a label'.\n6. Đỉnh đầu tiên xuất hiện.",
+      "source_refs": [
+        "5.1"
+      ]
+    },
+    {
+      "id": "AI01-03",
+      "title": "Vẽ Polygon bằng kéo vòng tròn",
+      "req_ids": [],
+      "covers": [],
+      "type": "",
+      "priority": "high",
+      "technique": "",
+      "preconditions": [
+        "Tiền điều kiện chung. AI-01, đã chọn Polygon + PN. Slice view bật, nhớ frame và slice hiện tại."
+      ],
+      "test_data": [],
+      "steps": [
+        {
+          "action": "Nhấn giữ chuột trên ảnh, kéo ~50 px rồi thả.",
+          "expected": "Lúc kéo có vòng tròn theo chuột; thả → region đa giác (≥ 8 đỉnh, gần tròn) màu PN, có badge số; bảng thêm hàng Source = Manual, Label = PN, Time = frame hiện tại (HH:MM), Slice = slice hiện tại (index/total); timeline có mark ở frame này; Polygon + PN vẫn được chọn."
+        },
+        {
+          "action": "Nhấn rồi thả gần như tại chỗ (< 5 px).",
+          "expected": "Không tạo region (vòng tròn quá nhỏ)."
+        },
+        {
+          "action": "Kéo vẽ thêm 1 region.",
+          "expected": "Vẽ được ngay, không cần chọn lại công cụ."
+        }
+      ],
+      "expected_result": "1. Lúc kéo có vòng tròn theo chuột; thả → region đa giác (≥ 8 đỉnh, gần tròn) màu PN, có badge số; bảng thêm hàng Source = Manual, Label = PN, Time = frame hiện tại (HH:MM), Slice = slice hiện tại (index/total); timeline có mark ở frame này; Polygon + PN vẫn được chọn.\n2. Không tạo region (vòng tròn quá nhỏ).\n3. Vẽ được ngay, không cần chọn lại công cụ.",
+      "source_refs": [
+        "5.2",
+        "5.4"
+      ]
+    },
+    {
+      "id": "AI01-04",
+      "title": "Key Point: 3 cách đóng, Backspace",
+      "req_ids": [],
+      "covers": [],
+      "type": "",
+      "priority": "high",
+      "technique": "",
+      "preconditions": [
+        "Tiền điều kiện chung. AI-01, đã chọn Key Point + PN."
+      ],
+      "test_data": [],
+      "steps": [
+        {
+          "action": "Click 4 đỉnh, click lại đỉnh đầu (trong 8 px).",
+          "expected": "Tạo 1 region theo các đỉnh, thêm 1 hàng Manual; bảng và ảnh không ghi tên công cụ."
+        },
+        {
+          "action": "Click 4 đỉnh, double-click để đóng.",
+          "expected": "Như bước 1."
+        },
+        {
+          "action": "Click 4 đỉnh, nhấn Enter.",
+          "expected": "Như bước 1."
+        },
+        {
+          "action": "Click 3 đỉnh, nhấn Backspace.",
+          "expected": "Bỏ đỉnh cuối, còn 2 đỉnh, vẫn đang vẽ."
+        },
+        {
+          "action": "Nhấn Backspace tới khi hết đỉnh.",
+          "expected": "Shape bị hủy, không thêm hàng."
+        }
+      ],
+      "expected_result": "1. Tạo 1 region theo các đỉnh, thêm 1 hàng Manual; bảng và ảnh không ghi tên công cụ.\n2. Như bước 1.\n3. Như bước 1.\n4. Bỏ đỉnh cuối, còn 2 đỉnh, vẫn đang vẽ.\n5. Shape bị hủy, không thêm hàng.",
+      "source_refs": [
+        "5.2",
+        "D-91"
+      ]
+    },
+    {
+      "id": "AI01-05",
+      "title": "Esc hủy shape dở",
+      "req_ids": [],
+      "covers": [],
+      "type": "",
+      "priority": "high",
+      "technique": "",
+      "preconditions": [
+        "Tiền điều kiện chung. AI-01, Key Point + PN, đã click 3 đỉnh (chưa đóng)."
+      ],
+      "test_data": [],
+      "steps": [
+        {
+          "action": "Nhấn Esc.",
+          "expected": "Các đỉnh tạm mất, không thêm hàng."
+        },
+        {
+          "action": "Click lên ảnh.",
+          "expected": "Bắt đầu shape mới (công cụ vẫn được chọn)."
+        }
+      ],
+      "expected_result": "1. Các đỉnh tạm mất, không thêm hàng.\n2. Bắt đầu shape mới (công cụ vẫn được chọn).",
+      "source_refs": [
+        "5.4"
+      ]
+    },
+    {
+      "id": "AI01-06",
+      "title": "Vẽ nhiều region liên tiếp",
+      "req_ids": [],
+      "covers": [],
+      "type": "",
+      "priority": "high",
+      "technique": "",
+      "preconditions": [
+        "Tiền điều kiện chung. AI-01, Polygon + PN. Frame + slice hiện tại chưa có region."
+      ],
+      "test_data": [],
+      "steps": [
+        {
+          "action": "Vẽ liên tiếp 3 region không chồng nhau.",
+          "expected": ""
+        }
+      ],
+      "expected_result": "Badge 1, 2, 3 trên ảnh, bảng có # 1, 2, 3 khớp badge, summary tăng 3 (ví dụ '3 regions · Auto ×0 · Manual ×3' nếu trước đó trống).",
+      "source_refs": [
+        "A-2"
+      ]
+    },
+    {
+      "id": "AI01-07",
+      "title": "Từ chối dưới 3 đỉnh, cạnh cắt",
+      "req_ids": [],
+      "covers": [],
+      "type": "",
+      "priority": "high",
+      "technique": "",
+      "preconditions": [
+        "Tiền điều kiện chung. AI-01, Key Point + PN."
+      ],
+      "test_data": [],
+      "steps": [
+        {
+          "action": "Click 2 đỉnh, nhấn Enter.",
+          "expected": "Không đóng, hint 'A polygon needs at least 3 vertices', 2 đỉnh vẫn còn."
+        },
+        {
+          "action": "Esc. Click 4 đỉnh hình số 8 (2 cạnh cắt nhau), nhấn Enter.",
+          "expected": "Không đóng, hint 'Polygon edges must not cross', các đỉnh giữ nguyên để sửa."
+        },
+        {
+          "action": "Nhấn Backspace 2 lần, click lại 2 đỉnh không cắt nhau, nhấn Enter.",
+          "expected": "Đóng được, tạo region."
+        }
+      ],
+      "expected_result": "1. Không đóng, hint 'A polygon needs at least 3 vertices', 2 đỉnh vẫn còn.\n2. Không đóng, hint 'Polygon edges must not cross', các đỉnh giữ nguyên để sửa.\n3. Đóng được, tạo region.",
+      "source_refs": [
+        "A-3",
+        "D-173"
+      ]
+    },
+    {
+      "id": "AI01-08",
+      "title": "Từ chối region ra ngoài ảnh",
+      "req_ids": [],
+      "covers": [],
+      "type": "",
+      "priority": "high",
+      "technique": "",
+      "preconditions": [
+        "Tiền điều kiện chung. AI-01. Chưa chọn công cụ, pan ảnh để mép ảnh vào giữa vùng hiển thị."
+      ],
+      "test_data": [],
+      "steps": [
+        {
+          "action": "Chọn Key Point + PN, click 3 đỉnh trong ảnh và 1 đỉnh ngoài mép, nhấn Enter.",
+          "expected": "Không tạo region, hint 'The region must lie inside the image', không thêm hàng."
+        },
+        {
+          "action": "Esc. Chọn Polygon, kéo vòng tròn từ sát mép sao cho một phần ra ngoài ảnh.",
+          "expected": "Không tạo region (không cắt theo mép), hint như bước 1."
+        }
+      ],
+      "expected_result": "1. Không tạo region, hint 'The region must lie inside the image', không thêm hàng.\n2. Không tạo region (không cắt theo mép), hint như bước 1.",
+      "source_refs": [
+        "A-5",
+        "D-21"
+      ]
+    },
+    {
+      "id": "AI01-09",
+      "title": "Hủy shape dở khi đổi ngữ cảnh",
+      "req_ids": [],
+      "covers": [],
+      "type": "",
+      "priority": "high",
+      "technique": "",
+      "preconditions": [
+        "Tiền điều kiện chung. AI-01, Key Point + PN, slice view bật. Trước mỗi bước click 2 đỉnh (chọn lại công cụ nếu bị bỏ)."
+      ],
+      "test_data": [],
+      "steps": [
+        {
+          "action": "Đổi frame (→).",
+          "expected": ""
+        },
+        {
+          "action": "Đổi slice (↑).",
+          "expected": ""
+        },
+        {
+          "action": "Nhấn Polygon.",
+          "expected": ""
+        },
+        {
+          "action": "Nhấn chip PN để bỏ nhãn.",
+          "expected": ""
+        },
+        {
+          "action": "Đổi sang AI-02 rồi quay lại.",
+          "expected": ""
+        },
+        {
+          "action": "Mở tab Image rồi quay lại tab Feedback.",
+          "expected": ""
+        },
+        {
+          "action": "Chọn well khác rồi quay lại.",
+          "expected": ""
+        },
+        {
+          "action": "Mở dish khác rồi quay lại.",
+          "expected": ""
+        }
+      ],
+      "expected_result": "Sau mỗi bước 1–8: đỉnh tạm mất, không có hàng mới, quay lại không còn đỉnh dở, click tiếp bắt đầu shape mới ở frame / slice / well hiện tại.",
+      "source_refs": [
+        "5.7",
+        "Report F-12"
+      ]
+    },
+    {
+      "id": "AI01-10",
+      "title": "Cấu trúc bảng và summary",
+      "req_ids": [],
+      "covers": [],
+      "type": "",
+      "priority": "medium",
+      "technique": "",
+      "preconditions": [
+        "Tiền điều kiện chung. AI-01, frame có ≥ 2 region, 1 là Auto (dish TL3 DISH5 well 01 sau 'Sync AI Data')."
+      ],
+      "test_data": [],
+      "steps": [
+        {
+          "action": "Nhìn tiêu đề, cột, các hàng và chân bảng.",
+          "expected": ""
+        }
+      ],
+      "expected_result": "Trái 'Feedback table:', phải summary '<n> regions · Auto ×a · Manual ×m' (ví dụ '3 regions · Auto ×2 · Manual ×1'); cột # | Source | Label | Time | Slice | Hide | Remove; Label = ô màu + tên nhãn màu, in đậm; Time HH:MM (font đều nét), Slice index/total (ví dụ 51/101); hàng xen kẽ 2 màu xám nhạt; chân bảng 'Click a row to highlight its region · double-click to edit'.",
+      "source_refs": [
+        "5.5",
+        "3.6"
+      ]
+    },
+    {
+      "id": "AI01-11",
+      "title": "Click hàng tô nổi bật region",
+      "req_ids": [],
+      "covers": [],
+      "type": "",
+      "priority": "medium",
+      "technique": "",
+      "preconditions": [
+        "Tiền điều kiện chung. AI-01, frame + slice có 2 region không chồng nhau."
+      ],
+      "test_data": [],
+      "steps": [
+        {
+          "action": "Click hàng region 1.",
+          "expected": "Region 1 viền 3 px màu nhãn, ngoài viền có dải trắng 2 px mép ngoài tối 1 px, dải nằm ngoài region không che phần tô / viền; region 2 không đổi."
+        },
+        {
+          "action": "Zoom vào / ra bằng bánh xe.",
+          "expected": "Độ dày viền và dải trắng trên màn hình không đổi."
+        },
+        {
+          "action": "Bấm mắt của region 1 khi vẫn chọn.",
+          "expected": "Region 1 mất, không còn dải trắng."
+        }
+      ],
+      "expected_result": "1. Region 1 viền 3 px màu nhãn, ngoài viền có dải trắng 2 px mép ngoài tối 1 px, dải nằm ngoài region không che phần tô / viền; region 2 không đổi.\n2. Độ dày viền và dải trắng trên màn hình không đổi.\n3. Region 1 mất, không còn dải trắng.",
+      "source_refs": [
+        "2.3 D-64..69"
+      ]
+    },
+    {
+      "id": "AI01-12",
+      "title": "Hover hàng bảng",
+      "req_ids": [],
+      "covers": [],
+      "type": "",
+      "priority": "low",
+      "technique": "",
+      "preconditions": [
+        "Tiền điều kiện chung. AI-01, slice view bật. 10:00 slice 30: A, B (không chồng, A đang chọn) và D đang ẩn; 12:00: C. Đang ở 10:00 slice 30."
+      ],
+      "test_data": [],
+      "steps": [
+        {
+          "action": "Rê chuột qua hàng B (không click).",
+          "expected": "B viền 3 px màu nhãn, nằm trên region khác, không có dải trắng; lựa chọn A không đổi, không nhảy frame; hover không đổi ẩn / hiện, Undo, file."
+        },
+        {
+          "action": "Rê chuột ra khỏi bảng.",
+          "expected": "B về viền thường ngay."
+        },
+        {
+          "action": "Rê qua hàng A.",
+          "expected": "A giữ kiểu đang chọn (viền 3 px + dải trắng)."
+        },
+        {
+          "action": "Rê qua hàng C và hàng D.",
+          "expected": "Không gì sáng trên ảnh, không nhảy frame / slice."
+        },
+        {
+          "action": "Để chuột trên hàng B, cuộn bảng bằng bánh xe.",
+          "expected": "Region sáng theo hàng đang dưới chuột sau khi cuộn (không kẹt ở B)."
+        },
+        {
+          "action": "Để chuột yên trên hàng B, nhấn Delete (A bị xóa, các hàng dịch lên).",
+          "expected": "Region sáng là của hàng đang dưới chuột sau khi xóa (không kẹt ở B)."
+        }
+      ],
+      "expected_result": "1. B viền 3 px màu nhãn, nằm trên region khác, không có dải trắng; lựa chọn A không đổi, không nhảy frame; hover không đổi ẩn / hiện, Undo, file.\n2. B về viền thường ngay.\n3. A giữ kiểu đang chọn (viền 3 px + dải trắng).\n4. Không gì sáng trên ảnh, không nhảy frame / slice.\n5. Region sáng theo hàng đang dưới chuột sau khi cuộn (không kẹt ở B).\n6. Region sáng là của hàng đang dưới chuột sau khi xóa (không kẹt ở B).",
+      "source_refs": [
+        "2.3",
+        "4.4",
+        "D-164",
+        "H.1–H.3",
+        "H.5"
+      ]
+    },
+    {
+      "id": "AI01-13",
+      "title": "Đồng bộ chọn ảnh và bảng",
+      "req_ids": [],
+      "covers": [],
+      "type": "",
+      "priority": "low",
+      "technique": "",
+      "preconditions": [
+        "Tiền điều kiện chung. AI-01, chưa chọn component / label. Frame có 2 region, bảng đủ dài phải cuộn."
+      ],
+      "test_data": [],
+      "steps": [
+        {
+          "action": "Cuộn bảng cho hàng region 1 khuất, click trong region 1 trên ảnh.",
+          "expected": "Region 1 được chọn (viền trắng), hàng tô sáng, bảng tự cuộn tới."
+        },
+        {
+          "action": "Click trong region 2.",
+          "expected": "Chọn chuyển sang region 2 trên ảnh và trong bảng."
+        },
+        {
+          "action": "Click hàng region 1 trong bảng.",
+          "expected": "Region 1 tô nổi bật trên ảnh."
+        }
+      ],
+      "expected_result": "1. Region 1 được chọn (viền trắng), hàng tô sáng, bảng tự cuộn tới.\n2. Chọn chuyển sang region 2 trên ảnh và trong bảng.\n3. Region 1 tô nổi bật trên ảnh.",
+      "source_refs": [
+        "4.4"
+      ]
+    },
+    {
+      "id": "AI01-14",
+      "title": "Đánh số lại sau khi xóa",
+      "req_ids": [],
+      "covers": [],
+      "type": "",
+      "priority": "medium",
+      "technique": "",
+      "preconditions": [
+        "Tiền điều kiện chung. AI-01, frame + slice có 3 region (# 1, 2, 3), frame trước đó chưa có region."
+      ],
+      "test_data": [],
+      "steps": [
+        {
+          "action": "Bấm thùng rác hàng #2.",
+          "expected": "Còn 2 hàng # 1, 2, badge 1, 2 khớp bảng (#3 cũ thành #2)."
+        },
+        {
+          "action": "Nhấn Ctrl+Z.",
+          "expected": "Region quay lại số 2, region kia lại là 3."
+        },
+        {
+          "action": "Sang frame trước đó, vẽ 1 region.",
+          "expected": "Region mới có badge 1, bảng thêm 1 hàng #1 ở frame đó (bảng có 2 hàng #1, khác cột Time)."
+        },
+        {
+          "action": "Quay lại frame ban đầu.",
+          "expected": "Badge vẫn 1, 2, 3, khớp bảng, không bị tăng 1."
+        },
+        {
+          "action": "Ẩn region #1 (icon mắt).",
+          "expected": "Ảnh còn badge 2, 3, hàng ẩn trong bảng vẫn là #1."
+        }
+      ],
+      "expected_result": "1. Còn 2 hàng # 1, 2, badge 1, 2 khớp bảng (#3 cũ thành #2).\n2. Region quay lại số 2, region kia lại là 3.\n3. Region mới có badge 1, bảng thêm 1 hàng #1 ở frame đó (bảng có 2 hàng #1, khác cột Time).\n4. Badge vẫn 1, 2, 3, khớp bảng, không bị tăng 1.\n5. Ảnh còn badge 2, 3, hàng ẩn trong bảng vẫn là #1.",
+      "source_refs": [
+        "3.6",
+        "D-200"
+      ]
+    },
+    {
+      "id": "AI01-15",
+      "title": "Chỉ sửa được region đang ở edit mode",
+      "req_ids": [],
+      "covers": [],
+      "type": "",
+      "priority": "high",
+      "technique": "",
+      "preconditions": [
+        "Tiền điều kiện chung. AI-01, chưa chọn component / label. Frame có A và B không chồng nhau. A ở edit mode (double-click hàng A)."
+      ],
+      "test_data": [],
+      "steps": [
+        {
+          "action": "Kéo 1 đỉnh của A.",
+          "expected": "A có tay nắm đỉnh, đỉnh di chuyển, A đổi hình."
+        },
+        {
+          "action": "Nhấn giữ 1 đỉnh của B và kéo.",
+          "expected": "B không đổi hình / vị trí (không có tay nắm), A thoát edit mode, B được chọn (viền trắng, hàng tô sáng) nhưng không edit mode, kéo chỉ pan ảnh."
+        }
+      ],
+      "expected_result": "1. A có tay nắm đỉnh, đỉnh di chuyển, A đổi hình.\n2. B không đổi hình / vị trí (không có tay nắm), A thoát edit mode, B được chọn (viền trắng, hàng tô sáng) nhưng không edit mode, kéo chỉ pan ảnh.",
+      "source_refs": [
+        "3.6 D-32",
+        "D-45",
+        "D-153"
+      ]
+    },
+    {
+      "id": "AI01-16",
+      "title": "Kéo đỉnh",
+      "req_ids": [],
+      "covers": [],
+      "type": "",
+      "priority": "high",
+      "technique": "",
+      "preconditions": [
+        "Tiền điều kiện chung. AI-01, region Auto (dish TL3 DISH5 well 01 sau 'Sync AI Data') ở edit mode. Zoom vừa."
+      ],
+      "test_data": [],
+      "steps": [
+        {
+          "action": "Nhấn 1 đỉnh, di 1–2 px rồi thả.",
+          "expected": "Không gì thay đổi."
+        },
+        {
+          "action": "Nhấn đỉnh, kéo ~20 px rồi thả.",
+          "expected": "Hình đổi theo chuột, thả → đỉnh ở chỗ mới, ảnh và bảng cập nhật ngay, Source Auto → Manual."
+        },
+        {
+          "action": "Ctrl+Z.",
+          "expected": "1 lần Ctrl+Z về đúng hình cũ."
+        },
+        {
+          "action": "Ctrl+Y.",
+          "expected": "Đỉnh lại ở chỗ mới."
+        }
+      ],
+      "expected_result": "1. Không gì thay đổi.\n2. Hình đổi theo chuột, thả → đỉnh ở chỗ mới, ảnh và bảng cập nhật ngay, Source Auto → Manual.\n3. 1 lần Ctrl+Z về đúng hình cũ.\n4. Đỉnh lại ở chỗ mới.",
+      "source_refs": [
+        "5.4 D-43/44"
+      ]
+    },
+    {
+      "id": "AI01-17",
+      "title": "Kéo cả region (bên trong và badge)",
+      "req_ids": [],
+      "covers": [],
+      "type": "",
+      "priority": "high",
+      "technique": "",
+      "preconditions": [
+        "Tiền điều kiện chung. AI-01, đã chọn Polygon + PN. Frame có A và B. A ở edit mode."
+      ],
+      "test_data": [],
+      "steps": [
+        {
+          "action": "Nhấn trong A (cách cạnh > 6 px), kéo ~30 px, thả.",
+          "expected": "Cả A dịch chuyển, giữ hình, badge đi theo, không vẽ shape mới, vẫn edit mode."
+        },
+        {
+          "action": "Ctrl+Z.",
+          "expected": "A về chỗ cũ với 1 lần Ctrl+Z."
+        },
+        {
+          "action": "Hover badge của A, rồi kéo badge và thả.",
+          "expected": "Badge A có vòng dày màu nhãn + icon di chuyển; hover: bàn tay mở, kéo: bàn tay nắm; A dịch theo, vẫn edit mode."
+        },
+        {
+          "action": "Nhấn giữ badge của B và kéo.",
+          "expected": "B không di chuyển; A thoát edit mode, B được chọn (viền trắng), không edit mode, không bắt đầu vẽ."
+        }
+      ],
+      "expected_result": "1. Cả A dịch chuyển, giữ hình, badge đi theo, không vẽ shape mới, vẫn edit mode.\n2. A về chỗ cũ với 1 lần Ctrl+Z.\n3. Badge A có vòng dày màu nhãn + icon di chuyển; hover: bàn tay mở, kéo: bàn tay nắm; A dịch theo, vẫn edit mode.\n4. B không di chuyển; A thoát edit mode, B được chọn (viền trắng), không edit mode, không bắt đầu vẽ.",
+      "source_refs": [
+        "5.4 D-28/36/45..47",
+        "D-153",
+        "D-148"
+      ]
+    },
+    {
+      "id": "AI01-18",
+      "title": "Cảnh báo khi kéo đỉnh sai",
+      "req_ids": [],
+      "covers": [],
+      "type": "",
+      "priority": "high",
+      "technique": "",
+      "preconditions": [
+        "Tiền điều kiện chung. AI-01, region A (≥ 4 đỉnh) gần mép ảnh, ở edit mode."
+      ],
+      "test_data": [],
+      "steps": [
+        {
+          "action": "Kéo 1 đỉnh ra ngoài mép ảnh, giữ chuột.",
+          "expected": "Viền thành nét đứt đỏ, có hint, đỉnh vẫn theo chuột ra ngoài ảnh."
+        },
+        {
+          "action": "Thả chuột.",
+          "expected": "Về hình cũ, hint 'The region must lie inside the image', không có bước undo mới."
+        },
+        {
+          "action": "Kéo 1 đỉnh sang bên kia làm 2 cạnh cắt nhau, thả.",
+          "expected": "Nét đứt đỏ khi kéo, thả → về hình cũ, hint 'Polygon edges must not cross'."
+        }
+      ],
+      "expected_result": "1. Viền thành nét đứt đỏ, có hint, đỉnh vẫn theo chuột ra ngoài ảnh.\n2. Về hình cũ, hint 'The region must lie inside the image', không có bước undo mới.\n3. Nét đứt đỏ khi kéo, thả → về hình cũ, hint 'Polygon edges must not cross'.",
+      "source_refs": [
+        "D-34",
+        "D-43"
+      ]
+    },
+    {
+      "id": "AI01-19",
+      "title": "Thêm đỉnh bằng click trên cạnh",
+      "req_ids": [],
+      "covers": [],
+      "type": "",
+      "priority": "high",
+      "technique": "",
+      "preconditions": [
+        "Tiền điều kiện chung. AI-01, region ≥ 3 đỉnh ở edit mode, zoom để cạnh dài > ~30 px."
+      ],
+      "test_data": [],
+      "steps": [
+        {
+          "action": "Rê chuột lên giữa 1 cạnh (cách đỉnh > 8 px), click nhanh.",
+          "expected": "Rê lên cạnh: dấu '+' (vòng trắng viền màu nhãn) ở điểm gần nhất, con trỏ chữ thập; click → đỉnh mới (ô vuông trắng) đúng chỗ, hình không đổi, vẫn edit mode, ảnh và bảng cập nhật ngay."
+        },
+        {
+          "action": "Click giữa cạnh nối đỉnh cuối với đỉnh đầu.",
+          "expected": "Như bước 1, trên cạnh cuối."
+        },
+        {
+          "action": "Click sát 1 đỉnh (≤ 8 px).",
+          "expected": "Không thêm đỉnh."
+        },
+        {
+          "action": "Ctrl+Z hai lần, rồi Ctrl+Y hai lần.",
+          "expected": "Ctrl+Z bỏ 2 đỉnh (mới nhất trước), Ctrl+Y thêm lại đúng chỗ."
+        },
+        {
+          "action": "Thêm 1 đỉnh vào region Auto (dish TL3 DISH5 well 01 sau 'Sync AI Data').",
+          "expected": "Source Auto → Manual."
+        }
+      ],
+      "expected_result": "1. Rê lên cạnh: dấu '+' (vòng trắng viền màu nhãn) ở điểm gần nhất, con trỏ chữ thập; click → đỉnh mới (ô vuông trắng) đúng chỗ, hình không đổi, vẫn edit mode, ảnh và bảng cập nhật ngay.\n2. Như bước 1, trên cạnh cuối.\n3. Không thêm đỉnh.\n4. Ctrl+Z bỏ 2 đỉnh (mới nhất trước), Ctrl+Y thêm lại đúng chỗ.\n5. Source Auto → Manual.",
+      "source_refs": [
+        "5.4",
+        "D-151",
+        "D-153",
+        "CM-45",
+        "V.1–V.3",
+        "D-154"
+      ]
+    },
+    {
+      "id": "AI01-20",
+      "title": "Sửa region Auto thành Manual",
+      "req_ids": [],
+      "covers": [],
+      "type": "",
+      "priority": "medium",
+      "technique": "",
+      "preconditions": [
+        "Tiền điều kiện chung. AI-01, có region Auto (dish TL3 DISH5 well 01 sau 'Sync AI Data')."
+      ],
+      "test_data": [],
+      "steps": [
+        {
+          "action": "Double-click hàng region Auto, kéo 1 đỉnh.",
+          "expected": "Source Auto → Manual, summary Auto giảm 1, Manual tăng 1."
+        },
+        {
+          "action": "Đợi ~1 giây, chọn well khác rồi quay lại, mở feedback/NN-ai01-fb.json.",
+          "expected": "Region vẫn Manual với hình đã sửa, trong file annotation đó có \"source\": \"manual\"."
+        }
+      ],
+      "expected_result": "1. Source Auto → Manual, summary Auto giảm 1, Manual tăng 1.\n2. Region vẫn Manual với hình đã sửa, trong file annotation đó có \"source\": \"manual\".",
+      "source_refs": [
+        "4.1"
+      ]
+    },
+    {
+      "id": "AI01-21",
+      "title": "Copy / paste cùng frame và slice",
+      "req_ids": [],
+      "covers": [],
+      "type": "",
+      "priority": "high",
+      "technique": "",
+      "preconditions": [
+        "Tiền điều kiện chung. AI-01, frame + slice có region A đang chọn."
+      ],
+      "test_data": [],
+      "steps": [
+        {
+          "action": "Ctrl+C, rồi Ctrl+V.",
+          "expected": "Region mới lệch 10 px sang phải và xuống dưới, Source = Manual, bảng thêm 1 hàng, region mới được chọn và ở edit mode (có tay nắm); A không đổi."
+        },
+        {
+          "action": "Ctrl+Z.",
+          "expected": "Region mới mất."
+        }
+      ],
+      "expected_result": "1. Region mới lệch 10 px sang phải và xuống dưới, Source = Manual, bảng thêm 1 hàng, region mới được chọn và ở edit mode (có tay nắm); A không đổi.\n2. Region mới mất.",
+      "source_refs": [
+        "5.4 D-35..42"
+      ]
+    },
+    {
+      "id": "AI01-22",
+      "title": "Paste sang frame / slice khác",
+      "req_ids": [],
+      "covers": [],
+      "type": "",
+      "priority": "medium",
+      "technique": "",
+      "preconditions": [
+        "Tiền điều kiện chung. AI-01, slice view bật. Region A ở 10:00 slice 30, đã chọn A và Ctrl+C."
+      ],
+      "test_data": [],
+      "steps": [
+        {
+          "action": "Sang 12:00 slice 40, Ctrl+V.",
+          "expected": "Region mới ở 12:00 slice 40, cùng vị trí như A (không lệch)."
+        },
+        {
+          "action": "Sang 13:00, Ctrl+V.",
+          "expected": "Dán được tiếp."
+        },
+        {
+          "action": "Tắt slice view, sang 14:00, Ctrl+V.",
+          "expected": "Region mới ở 14:00, cột Slice = 30."
+        }
+      ],
+      "expected_result": "1. Region mới ở 12:00 slice 40, cùng vị trí như A (không lệch).\n2. Dán được tiếp.\n3. Region mới ở 14:00, cột Slice = 30.",
+      "source_refs": [
+        "D-37..39"
+      ]
+    },
+    {
+      "id": "AI01-23",
+      "title": "Paste bị từ chối hoặc không làm gì",
+      "req_ids": [],
+      "covers": [],
+      "type": "",
+      "priority": "medium",
+      "technique": "",
+      "preconditions": [
+        "Tiền điều kiện chung. AI-01, vừa chọn well (chưa copy). Frame + slice có 1 region sát mép phải ảnh."
+      ],
+      "test_data": [],
+      "steps": [
+        {
+          "action": "Ctrl+V.",
+          "expected": "Không gì, không thông báo."
+        },
+        {
+          "action": "Click vùng trống, Ctrl+C, Ctrl+V.",
+          "expected": "Không gì."
+        },
+        {
+          "action": "Click hàng region sát mép, Ctrl+C, Ctrl+V.",
+          "expected": "Không dán (không thu nhỏ, không cắt), hint 'The region must lie inside the image'."
+        },
+        {
+          "action": "Click ô nhập chữ (ví dụ Memo), gõ, bôi đen, Ctrl+C, Ctrl+V.",
+          "expected": "Copy / paste chữ bình thường, không tạo region."
+        },
+        {
+          "action": "Copy 1 region AI-01, đổi sang AI-02, Ctrl+V; quay lại AI-01, Ctrl+V.",
+          "expected": "Ở AI-02 không dán, quay lại AI-01 dán được."
+        }
+      ],
+      "expected_result": "1. Không gì, không thông báo.\n2. Không gì.\n3. Không dán (không thu nhỏ, không cắt), hint 'The region must lie inside the image'.\n4. Copy / paste chữ bình thường, không tạo region.\n5. Ở AI-02 không dán, quay lại AI-01 dán được.",
+      "source_refs": [
+        "D-35",
+        "D-41",
+        "D-42"
+      ]
+    },
+    {
+      "id": "AI01-24",
+      "title": "Xóa bằng phím Delete",
+      "req_ids": [],
+      "covers": [],
+      "type": "",
+      "priority": "high",
+      "technique": "",
+      "preconditions": [
+        "Tiền điều kiện chung. AI-01, chỉ frame hiện tại có region: A, B, C."
+      ],
+      "test_data": [],
+      "steps": [
+        {
+          "action": "Click hàng A, Delete.",
+          "expected": "A mất khỏi ảnh và bảng, toast 'Region removed' kèm Undo."
+        },
+        {
+          "action": "Ctrl+Z.",
+          "expected": "A quay lại đúng số cũ."
+        },
+        {
+          "action": "Click hàng B, kéo slider sang frame khác, Delete.",
+          "expected": "B bị xóa dù không ở frame đang xem."
+        },
+        {
+          "action": "Ctrl+Z. Ẩn C, click hàng C, Delete.",
+          "expected": "C bị xóa dù đang ẩn."
+        },
+        {
+          "action": "Ctrl+Z. Double-click hàng A, Delete.",
+          "expected": "A bị xóa, thoát edit mode, không còn gì được chọn."
+        },
+        {
+          "action": "Ctrl+Z. Double-click hàng A, giữ kéo 1 đỉnh (chưa thả), Delete.",
+          "expected": "Không xóa A."
+        },
+        {
+          "action": "Thả chuột. Click hàng A, kéo marker timeline, trong lúc kéo nhấn Delete.",
+          "expected": "Không xóa A."
+        },
+        {
+          "action": "Click hàng A, click ô Memo, gõ chữ, Delete.",
+          "expected": "Chỉ xóa chữ trong ô, A còn."
+        },
+        {
+          "action": "Click vùng trống (bỏ chọn), Delete.",
+          "expected": "Không gì xảy ra."
+        }
+      ],
+      "expected_result": "1. A mất khỏi ảnh và bảng, toast 'Region removed' kèm Undo.\n2. A quay lại đúng số cũ.\n3. B bị xóa dù không ở frame đang xem.\n4. C bị xóa dù đang ẩn.\n5. A bị xóa, thoát edit mode, không còn gì được chọn.\n6. Không xóa A.\n7. Không xóa A.\n8. Chỉ xóa chữ trong ô, A còn.\n9. Không gì xảy ra.",
+      "source_refs": [
+        "5.4 D-85"
+      ]
+    },
+    {
+      "id": "AI01-25",
+      "title": "Xóa bằng thùng rác và Undo trên toast",
+      "req_ids": [],
+      "covers": [],
+      "type": "",
+      "priority": "high",
+      "technique": "",
+      "preconditions": [
+        "Tiền điều kiện chung. AI-01, frame có 3 region (# 1, 2, 3)."
+      ],
+      "test_data": [],
+      "steps": [
+        {
+          "action": "Bấm thùng rác hàng #2.",
+          "expected": "#2 mất khỏi ảnh và bảng, không hàng khác được chọn, không nhảy frame, toast 'Region removed' kèm Undo."
+        },
+        {
+          "action": "Bấm 'Undo' trên toast.",
+          "expected": "Region về đúng vị trí, đúng #2."
+        },
+        {
+          "action": "Bấm thùng rác hàng #2, đợi toast tắt, nhấn Ctrl+Z.",
+          "expected": "Toast tự tắt sau vài giây, Ctrl+Z vẫn khôi phục."
+        }
+      ],
+      "expected_result": "1. #2 mất khỏi ảnh và bảng, không hàng khác được chọn, không nhảy frame, toast 'Region removed' kèm Undo.\n2. Region về đúng vị trí, đúng #2.\n3. Toast tự tắt sau vài giây, Ctrl+Z vẫn khôi phục.",
+      "source_refs": [
+        "3.6",
+        "4.3"
+      ]
+    },
+    {
+      "id": "AI01-26",
+      "title": "Ẩn / hiện bằng icon mắt",
+      "req_ids": [],
+      "covers": [],
+      "type": "",
+      "priority": "high",
+      "technique": "",
+      "preconditions": [
+        "Tiền điều kiện chung. AI-01, chỉ frame 10:00 có region (A, B), đang ở 10:00."
+      ],
+      "test_data": [],
+      "steps": [
+        {
+          "action": "Bấm mắt của A.",
+          "expected": "A mất khỏi ảnh, mắt A mờ, hàng A còn, mark 10:00 còn."
+        },
+        {
+          "action": "Bấm mắt của B.",
+          "expected": "B mất, mark 10:00 mất."
+        },
+        {
+          "action": "Click hàng A.",
+          "expected": "Hàng được chọn nhưng A không hiện, không viền trắng."
+        },
+        {
+          "action": "Bấm lại mắt của A và B.",
+          "expected": "A, B và mark 10:00 hiện lại."
+        }
+      ],
+      "expected_result": "1. A mất khỏi ảnh, mắt A mờ, hàng A còn, mark 10:00 còn.\n2. B mất, mark 10:00 mất.\n3. Hàng được chọn nhưng A không hiện, không viền trắng.\n4. A, B và mark 10:00 hiện lại.",
+      "source_refs": [
+        "3.6",
+        "D-23",
+        "D-55"
+      ]
+    },
+    {
+      "id": "AI01-27",
+      "title": "Chấm mark trên timeline",
+      "req_ids": [],
+      "covers": [],
+      "type": "",
+      "priority": "medium",
+      "technique": "",
+      "preconditions": [
+        "Tiền điều kiện chung. AI-01. 1 region ở 10:00; 2 region ở 12:00 (slice 30 và 60). Đang ở 10:00."
+      ],
+      "test_data": [],
+      "steps": [
+        {
+          "action": "Nhìn dải mark.",
+          "expected": "Chấm màu PN ở 10:00 và 12:00 (1 chấm mỗi frame, tính mọi slice), chấm 10:00 to hơn, có viền ngoài cùng màu chấm, legend '● Labeled frame'."
+        },
+        {
+          "action": "Hover chấm 12:00.",
+          "expected": "Tooltip có 'PN ×2'."
+        },
+        {
+          "action": "Sang frame 12:00.",
+          "expected": "Chấm 12:00 thành chấm to có viền màu chấm, 10:00 về cỡ thường."
+        }
+      ],
+      "expected_result": "1. Chấm màu PN ở 10:00 và 12:00 (1 chấm mỗi frame, tính mọi slice), chấm 10:00 to hơn, có viền ngoài cùng màu chấm, legend '● Labeled frame'.\n2. Tooltip có 'PN ×2'.\n3. Chấm 12:00 thành chấm to có viền màu chấm, 10:00 về cỡ thường.",
+      "source_refs": [
+        "3.1",
+        "D-201"
+      ]
+    },
+    {
+      "id": "AI01-28",
+      "title": "Region tự lấy slice đang xem",
+      "req_ids": [],
+      "covers": [],
+      "type": "",
+      "priority": "medium",
+      "technique": "",
+      "preconditions": [
+        "Tiền điều kiện chung. AI-01, slice view bật, slice 30, Polygon + PN."
+      ],
+      "test_data": [],
+      "steps": [
+        {
+          "action": "Vẽ 1 region, nhấn ↑ sang slice 31, vẽ 1 region.",
+          "expected": "Mỗi region lấy slice đang xem, không phải nhập; ở slice 31 chỉ thấy region của slice 31."
+        },
+        {
+          "action": "Nhìn vùng Annotate và cột Slice.",
+          "expected": "Annotate không có ô / nhãn slice, cột Slice ghi 30/… và 31/…."
+        }
+      ],
+      "expected_result": "1. Mỗi region lấy slice đang xem, không phải nhập; ở slice 31 chỉ thấy region của slice 31.\n2. Annotate không có ô / nhãn slice, cột Slice ghi 30/… và 31/….",
+      "source_refs": [
+        "4.2"
+      ]
+    },
+    {
+      "id": "AI01-29",
+      "title": "Khung Evaluation",
+      "req_ids": [],
+      "covers": [],
+      "type": "",
+      "priority": "high",
+      "technique": "",
+      "preconditions": [
+        "Tiền điều kiện chung. AI-01. Well X chưa có dữ liệu AI; well 01 dish TL3 DISH5 đã 'Sync AI Data' (PN = 2)."
+      ],
+      "test_data": [],
+      "steps": [
+        {
+          "action": "Ở well X nhìn khung dưới bảng.",
+          "expected": "Khung bo góc nền #f0f0f0, tiêu đề 'Evaluation' ở giữa, dưới bảng, trên 2 nút Upload; card trái 'None' (xám, không có giá trị mẫu), tên 'PN', chú thích 'AI Predicted'; card giữa 'None', chú thích 'Annotator'; bên phải 'Set PN', dropdown 'Select value...' (chữ xám), hint 'Only if AI is wrong'."
+        },
+        {
+          "action": "Sang well 01.",
+          "expected": "Card AI '2' màu xanh lá #2E9E4F, gạch chân."
+        }
+      ],
+      "expected_result": "1. Khung bo góc nền #f0f0f0, tiêu đề 'Evaluation' ở giữa, dưới bảng, trên 2 nút Upload; card trái 'None' (xám, không có giá trị mẫu), tên 'PN', chú thích 'AI Predicted'; card giữa 'None', chú thích 'Annotator'; bên phải 'Set PN', dropdown 'Select value...' (chữ xám), hint 'Only if AI is wrong'.\n2. Card AI '2' màu xanh lá #2E9E4F, gạch chân.",
+      "source_refs": [
+        "3.8",
+        "D-136"
+      ]
+    },
+    {
+      "id": "AI01-30",
+      "title": "Dropdown Set PN",
+      "req_ids": [],
+      "covers": [],
+      "type": "",
+      "priority": "high",
+      "technique": "",
+      "preconditions": [
+        "Tiền điều kiện chung. AI-01, well 01 dish TL3 DISH5 đã 'Sync AI Data' (AI = 2), Annotator 'None'."
+      ],
+      "test_data": [],
+      "steps": [
+        {
+          "action": "Mở dropdown 'Set PN'.",
+          "expected": "Mục: None, 0, 1, 2, 3, 4+."
+        },
+        {
+          "action": "Chọn lần lượt 0, 1, 2, 3, 4+.",
+          "expected": "Card Annotator và dropdown hiện đúng giá trị vừa chọn ('4+' là '4+')."
+        },
+        {
+          "action": "Chọn None.",
+          "expected": "Card về 'None', dropdown về 'Select value...'."
+        }
+      ],
+      "expected_result": "1. Mục: None, 0, 1, 2, 3, 4+.\n2. Card Annotator và dropdown hiện đúng giá trị vừa chọn ('4+' là '4+').\n3. Card về 'None', dropdown về 'Select value...'.",
+      "source_refs": [
+        "3.8"
+      ]
+    },
+    {
+      "id": "AI01-31",
+      "title": "Viền cam khi khác AI",
+      "req_ids": [],
+      "covers": [],
+      "type": "",
+      "priority": "high",
+      "technique": "",
+      "preconditions": [
+        "Tiền điều kiện chung. AI-01. Well X: well 01 dish TL3 DISH5 đã 'Sync AI Data' (AI = 2). Well Y chưa có dữ liệu AI. Nếu có: well Z có AI ≥ 4."
+      ],
+      "test_data": [],
+      "steps": [
+        {
+          "action": "Ở well X chọn 3.",
+          "expected": "Card Annotator viền cam 2 px #F28C28."
+        },
+        {
+          "action": "Chọn 2.",
+          "expected": "Không viền cam."
+        },
+        {
+          "action": "Chọn 4+.",
+          "expected": "Viền cam."
+        },
+        {
+          "action": "Sang well Y, chọn 2.",
+          "expected": "Viền cam."
+        },
+        {
+          "action": "(Nếu có well Z) chọn 4+.",
+          "expected": "Không viền cam."
+        }
+      ],
+      "expected_result": "1. Card Annotator viền cam 2 px #F28C28.\n2. Không viền cam.\n3. Viền cam.\n4. Viền cam.\n5. Không viền cam.",
+      "source_refs": [
+        "3.8",
+        "D-136",
+        "P-34"
+      ]
+    },
+    {
+      "id": "AI01-32",
+      "title": "Evaluation: Undo / Redo, lưu theo well",
+      "req_ids": [],
+      "covers": [],
+      "type": "",
+      "priority": "high",
+      "technique": "",
+      "preconditions": [
+        "Tiền điều kiện chung. AI-01. Well X: well 01 dish TL3 DISH5 đã 'Sync AI Data' (AI = 2), Annotator 'None'."
+      ],
+      "test_data": [],
+      "steps": [
+        {
+          "action": "Chọn 3.",
+          "expected": "Card Annotator '3', không toast."
+        },
+        {
+          "action": "Ctrl+Z.",
+          "expected": "Card 'None', dropdown 'Select value...', toast 'Undone: Set PN' kèm Redo."
+        },
+        {
+          "action": "Ctrl+Y.",
+          "expected": "'3' ở card và dropdown, toast 'Redone: Set PN' kèm Undo."
+        },
+        {
+          "action": "Chọn lại 3, rồi Ctrl+Z.",
+          "expected": "Chọn lại giá trị đang có không tạo bước mới: Ctrl+Z về 'None' ngay."
+        },
+        {
+          "action": "Sang well khác, rồi quay lại well X.",
+          "expected": "Well khác có giá trị riêng; well X đúng giá trị trước khi rời, card AI vẫn '2'."
+        }
+      ],
+      "expected_result": "1. Card Annotator '3', không toast.\n2. Card 'None', dropdown 'Select value...', toast 'Undone: Set PN' kèm Redo.\n3. '3' ở card và dropdown, toast 'Redone: Set PN' kèm Undo.\n4. Chọn lại giá trị đang có không tạo bước mới: Ctrl+Z về 'None' ngay.\n5. Well khác có giá trị riêng; well X đúng giá trị trước khi rời, card AI vẫn '2'.",
+      "source_refs": [
+        "3.8 D-48",
+        "D-171"
+      ]
+    },
+    {
+      "id": "AI01-33",
+      "title": "Click card không làm gì",
+      "req_ids": [],
+      "covers": [],
+      "type": "",
+      "priority": "low",
+      "technique": "",
+      "preconditions": [
+        "Tiền điều kiện chung. AI-01."
+      ],
+      "test_data": [],
+      "steps": [
+        {
+          "action": "Click card AI Predicted, rồi card Annotator.",
+          "expected": ""
+        }
+      ],
+      "expected_result": "Không gì xảy ra (không mở menu, giá trị không đổi).",
+      "source_refs": [
+        "3.8"
+      ]
+    },
+    {
+      "id": "AI01-34",
+      "title": "Summary số ít / số nhiều",
+      "req_ids": [],
+      "covers": [],
+      "type": "",
+      "priority": "medium",
+      "technique": "",
+      "preconditions": [
+        "Tiền điều kiện chung. AI-01, bảng trống. Đã chọn Polygon + PN."
+      ],
+      "test_data": [],
+      "steps": [
+        {
+          "action": "Nhìn summary cạnh 'Feedback table:'.",
+          "expected": "'0 regions · Auto ×0 · Manual ×0'."
+        },
+        {
+          "action": "Vẽ 1 region.",
+          "expected": "'1 region · Auto ×0 · Manual ×1' (không phải '1 regions')."
+        },
+        {
+          "action": "Chuột phải lên hàng đó (Esc để đóng).",
+          "expected": "Menu có 'Copy 1 region' và 'Delete 1 region'."
+        },
+        {
+          "action": "Vẽ thêm 1 region.",
+          "expected": "'2 regions · Auto ×0 · Manual ×2'."
+        },
+        {
+          "action": "Bấm thùng rác 1 hàng.",
+          "expected": "Về '1 region · Auto ×0 · Manual ×1'."
+        }
+      ],
+      "expected_result": "1. '0 regions · Auto ×0 · Manual ×0'.\n2. '1 region · Auto ×0 · Manual ×1' (không phải '1 regions').\n3. Menu có 'Copy 1 region' và 'Delete 1 region'.\n4. '2 regions · Auto ×0 · Manual ×2'.\n5. Về '1 region · Auto ×0 · Manual ×1'.",
+      "source_refs": [
+        "5.5",
+        "3.6",
+        "D-101",
+        "D-146"
+      ]
+    }
+  ]
+}

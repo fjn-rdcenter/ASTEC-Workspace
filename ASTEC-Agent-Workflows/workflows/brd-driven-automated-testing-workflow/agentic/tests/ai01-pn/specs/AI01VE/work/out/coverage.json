@@ -1,0 +1,259 @@
+{
+  "gaps": [
+    {
+      "id": "",
+      "kind": "missing_scenario",
+      "severity": "major",
+      "req_ids": [
+        "REQ-AI01VE-AI01-003",
+        "REQ-AI01VE-AI01-004",
+        "REQ-AI01VE-AI01-005",
+        "REQ-AI01VE-AI01-006",
+        "REQ-AI01VE-AI01-009",
+        "REQ-AI01VE-AI01-011",
+        "REQ-AI01VE-AI01-015",
+        "REQ-AI01VE-AI01-016",
+        "REQ-AI01VE-AI01-018",
+        "REQ-AI01VE-AI01-021",
+        "REQ-AI01VE-AI01-022"
+      ],
+      "detail": "Mỗi requirement đều có case riêng nhưng chưa có case nào đi trọn vòng đời region PN từ vẽ đến xóa. Cũng chưa có case vẽ ở nhiều frame/slice khác nhau để kiểm tra Time/Slice từng dòng và số mốc timeline (TC-006-02 chỉ vẽ trên cùng một frame + slice; TC-009-06/07 chỉ kiểm mốc trên một frame).",
+      "suggestion": "Thêm 1 case đầu-cuối. Chọn Polygon + PN, vẽ region R1 ở frame 10:00 slice 30, R2 ở frame 10:00 slice 31, R3 bằng Key Point ở frame 12:00 slice 30. Kỳ vọng: bảng có 3 dòng Source = Manual, Time/Slice đúng từng ảnh; timeline có đúng 2 mốc (10:00 và 12:00); component và PN vẫn được chọn sau mỗi lần vẽ. Tiếp theo chọn R1 qua dòng bảng (ảnh nhảy về 10:00/30), vào edit mode, kéo một đỉnh, thêm một đỉnh bằng click trên cạnh, xóa đỉnh qua menu chuột phải. Sau đó Ctrl+C và Ctrl+V sang frame 12:00 (bản dán giữ tọa độ, không lệch +10). Rồi bấm mắt ẩn R2, Delete xóa R1, bấm Undo trên toast. Kỳ vọng ở mỗi bước: số dòng bảng, trạng thái chọn/edit, toast và ảnh khớp spec; R1 được khôi phục đúng hình sau khi đã sửa.",
+      "source_refs": [
+        "§AI01VE.5.2-p1",
+        "§AI01VE.5.4-p1",
+        "§AI01VE.5.4-p2",
+        "§AI01VE.5.4-p3"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "missing_scenario",
+      "severity": "major",
+      "req_ids": [
+        "REQ-AI01VE-AI01-020",
+        "REQ-AI01VE-AI01-022",
+        "REQ-AI01VE-AI01-021",
+        "REQ-AI01VE-AI01-023"
+      ],
+      "detail": "Chưa có case kiểm tương tác giữa sửa region Auto (Source = Manual, ai_original giữ hình AI) với xóa rồi Undo. ai_original dùng cho thống kê nên mất dữ liệu này khi Undo là lỗi nghiệp vụ nghiêm trọng. TC-022-02/03 chỉ kiểm khôi phục hình và nhãn, không kiểm Source và ai_original.",
+      "suggestion": "Region Auto A có hình gốc 4 đỉnh. Kéo một đỉnh hợp lệ để A thành Manual, ai_original = hình gốc. Chọn A rồi nhấn Delete. Kỳ vọng: A và dòng bảng bị xóa, toast 'Region removed' có Undo. Bấm Undo (làm lại bằng Ctrl+Z và bằng thùng rác). Kỳ vọng: A trở lại đúng hình đã sửa, Source = Manual, ai_original vẫn là hình AI gốc (không bị null hay ghi đè), cùng số thứ tự dòng. Lặp lại với region Auto chưa sửa: sau Undo vẫn Source = Auto, ai_original = null.",
+      "source_refs": [
+        "§AI01VE.5.4-p1",
+        "§AI01VE.5.4-p3"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "missing_scenario",
+      "severity": "major",
+      "req_ids": [
+        "REQ-AI01VE-AI01-011",
+        "REQ-AI01VE-AI01-012",
+        "REQ-AI01VE-AI01-013",
+        "REQ-AI01VE-AI01-015",
+        "REQ-AI01VE-AI01-016",
+        "REQ-AI01VE-AI01-018",
+        "REQ-AI01VE-AI01-020"
+      ],
+      "detail": "Mỗi thao tác sửa đã có case undo riêng (mỗi case chỉ undo một thao tác). Chưa có case chuỗi nhiều thao tác khác loại (kéo đỉnh, thêm đỉnh, xóa đỉnh, kéo cả polygon, dán) rồi Ctrl+Z/Ctrl+Y nhiều lần để kiểm thứ tự LIFO, tên từng bước, và Source/ai_original xuyên suốt chuỗi.",
+      "suggestion": "Region Auto 4 đỉnh, ở edit mode. Lần lượt: (1) kéo đỉnh P2, (2) click thêm đỉnh trên cạnh (Add vertex), (3) xóa đỉnh vừa thêm qua menu chuột phải (Delete vertex), (4) kéo cả polygon. Ctrl+Z 4 lần. Kỳ vọng: mỗi lần hoàn tác đúng một bước theo thứ tự ngược, hình/số đỉnh đúng ở từng mức; tên bước 'Add vertex' và 'Delete vertex' đúng. Ctrl+Y 4 lần thì hình trở lại đúng như sau bước (4). Xuyên suốt, ai_original luôn là hình AI gốc trước lần sửa đầu tiên. Thêm một bước kiểm: sau bước (1), một thao tác bị từ chối (kéo ra ngoài ảnh) không tạo bước undo mới nên Ctrl+Z kế tiếp vẫn hoàn tác bước đúng. Trạng thái Source sau khi undo hết chuỗi ghi [CẦN XÁC NHẬN] (spec chưa nêu).",
+      "source_refs": [
+        "§AI01VE.5.4-p1"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "missing_scenario",
+      "severity": "minor",
+      "req_ids": [
+        "REQ-AI01VE-AI01-015",
+        "REQ-AI01VE-AI01-016",
+        "REQ-AI01VE-AI01-020",
+        "REQ-AI01VE-AI01-014"
+      ],
+      "detail": "Quy tắc 'Auto sang Manual chỉ khi thao tác hợp lệ' mới được kiểm cho kéo đỉnh bị từ chối (TC-014-13, TC-020-08). Add vertex bị từ chối (ra ngoài ảnh/tự cắt) và Delete vertex bị từ chối (tự cắt) trên region Auto chưa có case kiểm Source và ai_original (TC-015-08/09 và TC-016-17 chỉ kiểm hình và undo).",
+      "suggestion": "Region Auto (ai_original = null). Ca 1: nhấn trên cạnh và kéo đỉnh mới ra ngoài ảnh rồi thả. Ca 2: kéo đỉnh mới làm hình tự cắt rồi thả. Ca 3: Delete vertex làm hình tự cắt (đa giác lõm). Kỳ vọng ở cả 3 ca: hình về như cũ, gợi ý hiện, không thêm bước undo, Source vẫn Auto, ai_original vẫn null. Ca 4: Esc khi đang kéo đỉnh mới thì Source vẫn Auto.",
+      "source_refs": [
+        "§AI01VE.5.4-p1"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "missing_scenario",
+      "severity": "minor",
+      "req_ids": [
+        "REQ-AI01VE-AI01-020",
+        "REQ-AI01VE-AI01-018",
+        "REQ-AI01VE-AI01-023",
+        "REQ-AI01VE-AI01-015"
+      ],
+      "detail": "Mọi case ai_original hiện chỉ xét region có nguồn Auto. Chưa có case sửa region Manual vẽ tay hoặc region dán từ nguồn Auto để xem ai_original có bị đặt giá trị hay không. Spec chỉ nói Auto sang Manual mới giữ ai_original, và region dán/vẽ tay có ai_original = null.",
+      "suggestion": "Ca 1: vẽ region Manual M, sửa (kéo đỉnh, thêm đỉnh). Kỳ vọng: Source vẫn Manual, ai_original vẫn null. Ca 2: copy region Auto A, Ctrl+V được bản P (Manual, ai_original = null). Sửa P bằng kéo đỉnh. Kỳ vọng: P vẫn Manual, ai_original vẫn null (P không giữ hình của A). Đồng thời A không đổi Source và ai_original. Ghi [CẦN XÁC NHẬN] nếu hành vi thực tế khác vì spec chỉ nêu tường minh trường hợp Auto.",
+      "source_refs": [
+        "§AI01VE.5.4-p1",
+        "§AI01VE.5.2-p1"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "missing_scenario",
+      "severity": "minor",
+      "req_ids": [
+        "REQ-AI01VE-AI01-017",
+        "REQ-AI01VE-AI01-019",
+        "REQ-AI01VE-AI01-018"
+      ],
+      "detail": "Có mâu thuẫn tiềm ẩn giữa 'mỗi module một polygon' (Ctrl+C một region) và 'sao chép nhiều region'. Chưa có case kiểm ghi đè clipboard giữa copy một region và copy nhiều region (TC-017-03 chỉ kiểm copy đơn ghi đè copy đơn).",
+      "suggestion": "Ca 1: chọn 3 region, Ctrl+C. Sau đó chọn 1 region khác, Ctrl+C rồi Ctrl+V. Kỳ vọng: chỉ dán 1 region (hình của region mới copy), không dán lại 3 region cũ, region dán được chọn và ở edit mode. Ca 2: copy 1 region rồi copy 3 region, Ctrl+V. Kỳ vọng: dán đủ 3 region (một bước 'Paste 3 regions'), các region dán được chọn và không ở edit mode.",
+      "source_refs": [
+        "§AI01VE.5.4-p1"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "missing_scenario",
+      "severity": "minor",
+      "req_ids": [
+        "REQ-AI01VE-AI01-019",
+        "REQ-AI01VE-AI01-018"
+      ],
+      "detail": "Quy tắc lệch +10 px phụ thuộc từng region nguồn (cùng frame + slice với ảnh hiện tại hay không). TC-019-06 chỉ có các nguồn cùng ảnh hiện tại, TC-019-09 chỉ có các nguồn khác ảnh. Chưa có tổ hợp hỗn hợp trong cùng một lần dán nhiều region.",
+      "suggestion": "Chọn 2 region: A ở frame 10:00 slice 30, B ở frame 12:00 slice 30 (chọn qua bảng, Ctrl+click). Ctrl+C rồi chuyển về frame 10:00 slice 30 và Ctrl+V. Kỳ vọng: một bước 'Paste 2 regions'. Region dán từ A có tọa độ A + (10, 10). Region dán từ B ở cùng tọa độ ảnh với B (không lệch). Ở chế độ composite thì bản dán của B vẫn mang slice của B. Cả hai region dán đều Manual, không có ai_original, được chọn và không ở edit mode.",
+      "source_refs": [
+        "§AI01VE.5.4-p1"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "missing_scenario",
+      "severity": "minor",
+      "req_ids": [
+        "REQ-AI01VE-AI01-017",
+        "REQ-AI01VE-AI01-018",
+        "REQ-AI01VE-AI01-021",
+        "REQ-AI01VE-AI01-020"
+      ],
+      "detail": "Chưa có case kiểm copy/paste khi region nguồn đang ẩn hoặc đã bị sửa sau khi copy. Spec quy định region dán luôn visible, và Ctrl+C sao chép hình, nhãn, thuộc tính tại thời điểm copy mà không đổi nguồn.",
+      "suggestion": "Ca 1: ẩn region A bằng biểu tượng mắt, chọn dòng của A trong bảng, Ctrl+C rồi Ctrl+V. Kỳ vọng: bản dán visible (hiển thị trên ảnh, mắt ở trạng thái hiện), nguồn A vẫn ẩn. Ca 2: copy region Auto B, sau đó kéo đỉnh của B (B thành Manual), rồi Ctrl+V. Kỳ vọng: bản dán dùng hình lúc copy [CẦN XÁC NHẬN: snapshot hay tham chiếu], là Manual, không có ai_original, và B giữ nguyên hình đã sửa cùng ai_original của nó.",
+      "source_refs": [
+        "§AI01VE.5.4-p1",
+        "§AI01VE.5.4-p2"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "missing_scenario",
+      "severity": "minor",
+      "req_ids": [
+        "REQ-AI01VE-AI01-004",
+        "REQ-AI01VE-AI01-005",
+        "REQ-AI01VE-AI01-007",
+        "REQ-AI01VE-AI01-008"
+      ],
+      "detail": "Bảng quyết định khi đóng hình (A-3 x A-5 x số đỉnh) mới được kiểm từng điều kiện riêng và chủ yếu với Polygon. Chưa có case vi phạm đồng thời nhiều điều kiện. Chưa có case Key Point có đỉnh ngoài ảnh hoặc cố đóng hình Key Point khi vi phạm.",
+      "suggestion": "Ca 1: Polygon 4 đỉnh vừa tự cắt (hình nơ) vừa có một đỉnh ngoài ảnh, đóng bằng Enter, double-click và click đỉnh đầu. Kỳ vọng: không đóng được, không tạo region, không thêm dòng, không thêm mốc timeline. Ca 2: Polygon 2 đỉnh có 1 đỉnh ngoài ảnh, Enter. Kỳ vọng: không đóng được. Ca 3: Key Point đặt các điểm có một điểm ngoài ảnh rồi kết thúc hình. Kỳ vọng: không tạo region (A-5), hiện lỗi [CẦN XÁC NHẬN nội dung và cách kết thúc Key Point]. Ca 4: sau các lần đóng thất bại, sửa lại thành hình hợp lệ và đóng. Kỳ vọng: chỉ tạo đúng 1 region.",
+      "source_refs": [
+        "§AI01VE.5.2-p1",
+        "§AI01VE.5.1-p2"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "missing_scenario",
+      "severity": "minor",
+      "req_ids": [
+        "REQ-AI01VE-AI01-010",
+        "REQ-AI01VE-AI01-022",
+        "REQ-AI01VE-AI01-011"
+      ],
+      "detail": "Hai quy tắc có thể xung đột: Delete xóa được region ở frame/slice khác ảnh đang xem, nhưng Delete bị bỏ qua khi đang vẽ hình dở. Hình Key Point dở được giữ khi chuyển sang ảnh khác. TC-021-14 và TC-022-09 chỉ kiểm hình dở ngay trên ảnh đang vẽ. Chưa có case khi hình dở đang được giữ và người dùng đang xem ảnh khác.",
+      "suggestion": "Chọn Key Point + PN, vẽ dở 3 đỉnh ở frame 10:00 slice 30. Chuyển sang frame 12:00 (chip 'Unfinished shape on frame F, slice S – Esc to discard' hiện), click dòng bảng của region B ở frame 12:00 và nhấn Delete. Kỳ vọng theo spec: [CẦN XÁC NHẬN] Delete có bị bỏ qua (vì hình dở đang tồn tại) hay xóa B. Ghi rõ kết quả thực tế. Nếu B bị xóa thì hình dở ở 10:00 slice 30 vẫn còn. Nếu Delete bị bỏ qua thì B và hình dở đều còn. Sau đó Esc xóa hình dở, nhấn Delete lại thì B bị xóa.",
+      "source_refs": [
+        "§AI01VE.5.2-p1",
+        "§AI01VE.5.4-p3"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "missing_scenario",
+      "severity": "minor",
+      "req_ids": [
+        "REQ-AI01VE-AI01-009",
+        "REQ-AI01VE-AI01-021",
+        "REQ-AI01VE-AI01-022"
+      ],
+      "detail": "Spec nói timeline có/giữ mốc tại frame hiện tại khi tạo region. Chưa có case nào kiểm mốc timeline khi region cuối cùng của frame bị xóa, ẩn, hoặc khi xóa rồi Undo. Spec không nêu hành vi này.",
+      "suggestion": "Frame 10:00 có đúng 1 region R. Kiểm mốc timeline tại 10:00 sau từng bước: xóa R bằng Delete, Undo, ẩn R bằng mắt, hiện lại. Với frame có 2 region: xóa 1 region thì mốc vẫn còn. Kỳ vọng: [CẦN XÁC NHẬN] mốc có biến mất khi frame hết region; ghi rõ hành vi thực tế. Mốc phải nhất quán với số dòng bảng sau Undo.",
+      "source_refs": [
+        "§AI01VE.5.2-p1",
+        "§AI01VE.5.4-p3"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "missing_scenario",
+      "severity": "minor",
+      "req_ids": [
+        "REQ-AI01VE-AI01-003",
+        "REQ-AI01VE-AI01-004",
+        "REQ-AI01VE-AI01-005"
+      ],
+      "detail": "Space + kéo để pan mới được kiểm khi chưa có hình nào đang vẽ (TC-003-03). Chưa có case pan giữa chừng khi đang vẽ dở, nên chưa rõ Space-drag có thêm đỉnh hoặc đóng hình ngoài ý muốn hay không, và tọa độ đỉnh sau khi pan có đúng không.",
+      "suggestion": "Chọn Polygon + PN, click 2 đỉnh đầu. Giữ Space và kéo để pan ảnh, thả Space, click đỉnh thứ 3 và 4 rồi Enter. Kỳ vọng: khi pan không thêm đỉnh, không đóng hình, không tạo dòng bảng. Region cuối có đúng 4 đỉnh tại đúng tọa độ ảnh đã click (không lệch theo độ pan). Lặp lại với Key Point rồi Backspace sau khi pan: đỉnh bị xóa là đỉnh đặt cuối cùng.",
+      "source_refs": [
+        "§AI01VE.5.1-p2",
+        "§AI01VE.5.2-p1"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "missing_scenario",
+      "severity": "minor",
+      "req_ids": [
+        "REQ-AI01VE-AI01-013",
+        "REQ-AI01VE-AI01-011",
+        "REQ-AI01VE-AI01-012",
+        "REQ-AI01VE-AI01-015",
+        "REQ-AI01VE-AI01-018",
+        "REQ-AI01VE-AI01-002"
+      ],
+      "detail": "Spec ghi 'Edit mode wins over a selected drawing tool', nhưng case chỉ kiểm cho kéo badge (TC-013-07). Chưa kiểm khi công cụ vẽ đang chọn với kéo đỉnh, kéo trong region, thêm đỉnh trên cạnh. Chưa có case region vừa được dán (tự vào edit mode) trong lúc công cụ vẽ vẫn đang chọn.",
+      "suggestion": "Chọn Polygon + PN, region A ở edit mode. Ca 1: kéo đỉnh của A. Ca 2: kéo bên trong A. Ca 3: click trên cạnh A. Kỳ vọng: A bị sửa tương ứng (di chuyển đỉnh / tịnh tiến / thêm đỉnh), không bắt đầu hình mới, không có gợi ý chọn công cụ, Polygon và PN vẫn được chọn. Ca 4: Ctrl+V sao chép A khi tool vẫn đang chọn. Kỳ vọng: bản dán ở edit mode, kéo badge/đỉnh của bản dán thì sửa bản dán chứ không vẽ hình mới.",
+      "source_refs": [
+        "§AI01VE.5.4-p1",
+        "§AI01VE.5.1-p2"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "missing_scenario",
+      "severity": "minor",
+      "req_ids": [
+        "REQ-AI01VE-AI01-014",
+        "REQ-AI01VE-AI01-015",
+        "REQ-AI01VE-AI01-016"
+      ],
+      "detail": "Các biên 8 px (đỉnh) và 6 px (cạnh) chỉ được kiểm ở một mức zoom. Chỉ vùng badge 13 px có case theo zoom (TC-013-15). Spec ghi các ngưỡng bằng px và nói cạnh ngắn phải 'zoom in', nên cần kiểm các ngưỡng này không đổi theo mức zoom. Đơn vị 0.001 px ảnh khác đơn vị màn hình.",
+      "suggestion": "Với polygon 4 đỉnh, tại zoom 400% và 50%: nhấn cách đỉnh 8 px màn hình (ưu tiên đỉnh), 9 px (không phải đỉnh); nhấn cách cạnh 6 px (thêm đỉnh) và 7 px (không thêm); chuột phải cách đỉnh 8 px (có menu) và 9 px (không có menu); hover cue hiện ở 6 px và không hiện ở 7 px. Kỳ vọng: ngưỡng tính theo px màn hình nên kết quả giống nhau ở mọi zoom (đơn vị chính xác [CẦN XÁC NHẬN]). Ở zoom 50% kiểm thêm: hai đỉnh cách nhau dưới 0.001 px ảnh (nhấn gần đỉnh hiện có) vẫn không thêm đỉnh.",
+      "source_refs": [
+        "§AI01VE.5.4-p1"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "missing_scenario",
+      "severity": "minor",
+      "req_ids": [
+        "REQ-AI01VE-AI01-016",
+        "REQ-AI01VE-AI01-015",
+        "REQ-AI01VE-AI01-007"
+      ],
+      "detail": "Trạng thái bật/tắt của mục 'Delete vertex' theo số đỉnh mới được kiểm ở các mốc tĩnh (3 đỉnh tắt, 4 đỉnh bật). Chưa có chuyển trạng thái động: xóa dần xuống 3 đỉnh rồi thêm đỉnh hoặc Undo để bật lại. Cũng chưa có case xóa đỉnh đầu/cuối của đường bao.",
+      "suggestion": "Polygon 5 đỉnh ở edit mode. Xóa lần lượt 2 đỉnh (5 xuống 4 xuống 3): mục 'Delete vertex' bật ở 5 và 4 đỉnh, tắt ở 3 đỉnh. Click thêm 1 đỉnh trên cạnh (4 đỉnh): mục bật lại. Xóa về 3 rồi Ctrl+Z: 4 đỉnh, mục bật. Ca bổ sung: xóa đỉnh đầu tiên và đỉnh cuối cùng của đường bao (hình hợp lệ). Kỳ vọng: thứ tự các đỉnh còn lại giữ nguyên, hình không tự cắt, mỗi lần là một bước undo 'Delete vertex'.",
+      "source_refs": [
+        "§AI01VE.5.4-p1"
+      ]
+    }
+  ]
+}

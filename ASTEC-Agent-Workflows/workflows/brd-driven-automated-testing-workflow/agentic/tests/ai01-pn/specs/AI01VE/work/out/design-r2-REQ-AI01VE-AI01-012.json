@@ -1,0 +1,411 @@
+{
+  "req_id": "REQ-AI01VE-AI01-012",
+  "test_cases": [
+    {
+      "id": "TC-AI01VE-AI01-012-01",
+      "title": "Kéo bên trong region đang edit tới vị trí hợp lệ: toàn bộ polygon tịnh tiến theo",
+      "req_ids": [
+        "REQ-AI01VE-AI01-012"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-012-1",
+        "AC-AI01VE-AI01-012-1"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Luồng chính; kiểm tra tịnh tiến đồng delta",
+      "preconditions": [
+        "Region PN (Source = Manual) có 4 đỉnh tại tọa độ ảnh P1(400,300), P2(520,300), P3(520,420), P4(400,420), nằm trọn trong ảnh.",
+        "Region đang ở chế độ edit. Cách đưa region vào edit mode chưa có trong spec (Q-AI01VE-003): [CẦN XÁC NHẬN]."
+      ],
+      "test_data": [
+        "Zoom 100% (1 px màn hình = 1 px ảnh). Tâm region (460,360) nằm trong region, cách mọi cạnh > 6 px, cách đỉnh > 8 px và không nằm trên badge.",
+        "Kéo từ (460,360) tới (520,390): delta (+60, +30)."
+      ],
+      "steps": [
+        {
+          "action": "Nhấn giữ chuột tại (460,360), kéo tới (520,390) rồi thả.",
+          "expected": "Polygon đi theo chuột trong lúc kéo; sau khi thả, hình dịch chuyển đúng delta (+60, +30)."
+        },
+        {
+          "action": "Đọc tọa độ 4 đỉnh sau khi thả.",
+          "expected": "P1(460,330), P2(580,330), P3(580,450), P4(460,450): mọi đỉnh dịch cùng delta (+60, +30), thứ tự đỉnh giữ nguyên."
+        }
+      ],
+      "expected_result": "Sau khi kéo hợp lệ, toàn bộ polygon tịnh tiến đúng (+60, +30): P1(460,330), P2(580,330), P3(580,450), P4(460,450); thứ tự đỉnh và hình không đổi.",
+      "source_refs": [
+        "§AI01VE.5.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-012-02",
+      "title": "Một lần kéo là một bước undo: Ctrl+Z đưa polygon về hình trước khi kéo",
+      "req_ids": [
+        "REQ-AI01VE-AI01-012"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-012-2",
+        "AC-AI01VE-AI01-012-2"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Luồng chính; kiểm tra đơn vị undo",
+      "preconditions": [
+        "Region PN (Source = Manual) có 4 đỉnh P1(400,300), P2(520,300), P3(520,420), P4(400,420), đang ở chế độ edit.",
+        "Chưa có thao tác kéo nào trước đó trên region này."
+      ],
+      "test_data": [
+        "Kéo từ (460,360) tới (520,390): delta (+60, +30).",
+        "Ctrl+Z một lần."
+      ],
+      "steps": [
+        {
+          "action": "Nhấn giữ chuột tại (460,360), kéo tới (520,390) rồi thả.",
+          "expected": "Polygon dịch chuyển: P1(460,330), P2(580,330), P3(580,450), P4(460,450)."
+        },
+        {
+          "action": "Nhấn Ctrl+Z một lần.",
+          "expected": "Toàn bộ polygon trở về P1(400,300), P2(520,300), P3(520,420), P4(400,420) chỉ với một lần Ctrl+Z."
+        }
+      ],
+      "expected_result": "Một lần Ctrl+Z hoàn tác toàn bộ lần kéo: đỉnh trở về P1(400,300), P2(520,300), P3(520,420), P4(400,420).",
+      "source_refs": [
+        "§AI01VE.5.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-012-03",
+      "title": "Mỗi lần kéo là một bước undo riêng: hai lần kéo liên tiếp, một Ctrl+Z chỉ hoàn tác lần thứ hai",
+      "req_ids": [
+        "REQ-AI01VE-AI01-012"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-012-2",
+        "AC-AI01VE-AI01-012-2"
+      ],
+      "type": "happy",
+      "priority": "medium",
+      "technique": "Luồng chính; kiểm tra ranh giới giữa các bước undo",
+      "preconditions": [
+        "Region PN (Source = Manual) có 4 đỉnh P1(400,300), P2(520,300), P3(520,420), P4(400,420), đang ở chế độ edit."
+      ],
+      "test_data": [
+        "Kéo 1: từ (460,360) tới (520,390), delta (+60, +30).",
+        "Kéo 2: từ (460,360) tới (480,360), delta (+20, 0).",
+        "Ctrl+Z một lần sau kéo 2."
+      ],
+      "steps": [
+        {
+          "action": "Thực hiện kéo 1, thả chuột.",
+          "expected": "P1(460,330), P2(580,330), P3(580,450), P4(460,450)."
+        },
+        {
+          "action": "Thực hiện kéo 2, thả chuột.",
+          "expected": "P1(480,330), P2(600,330), P3(600,450), P4(480,450)."
+        },
+        {
+          "action": "Nhấn Ctrl+Z một lần.",
+          "expected": "Chỉ lần kéo 2 bị hoàn tác: P1(460,330), P2(580,330), P3(580,450), P4(460,450); kết quả của kéo 1 còn nguyên."
+        }
+      ],
+      "expected_result": "Ctrl+Z một lần chỉ hoàn tác lần kéo 2, đỉnh trở về P1(460,330), P2(580,330), P3(580,450), P4(460,450); lần kéo 1 vẫn còn.",
+      "source_refs": [
+        "§AI01VE.5.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-012-04",
+      "title": "Ngoài edit mode, kéo bên trong region không di chuyển region",
+      "req_ids": [
+        "REQ-AI01VE-AI01-012"
+      ],
+      "covers": [
+        "AC-AI01VE-AI01-012-3",
+        "BR-AI01VE-AI01-012-1"
+      ],
+      "type": "negative",
+      "priority": "high",
+      "technique": "Phân vùng tương đương: trạng thái không edit mode",
+      "preconditions": [
+        "Region PN (Source = Manual) có 4 đỉnh P1(400,300), P2(520,300), P3(520,420), P4(400,420).",
+        "Region KHÔNG ở chế độ edit (không double-click vào region hoặc hàng bảng; cách vào edit mode chưa có trong spec, Q-AI01VE-003)."
+      ],
+      "test_data": [
+        "Kéo từ (460,360) tới (520,390): delta (+60, +30)."
+      ],
+      "steps": [
+        {
+          "action": "Nhấn giữ chuột tại (460,360), kéo tới (520,390) rồi thả.",
+          "expected": "Region không tịnh tiến: P1(400,300), P2(520,300), P3(520,420), P4(400,420); không có tay nắm sửa hình được kích hoạt bởi thao tác này."
+        }
+      ],
+      "expected_result": "Ngoài edit mode, kéo bên trong region không làm region dịch chuyển; tọa độ 4 đỉnh giữ nguyên.",
+      "source_refs": [
+        "§AI01VE.5.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-012-05",
+      "title": "Kéo bên trong region khác (không phải region đang edit) không di chuyển region đó",
+      "req_ids": [
+        "REQ-AI01VE-AI01-012"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-012-1"
+      ],
+      "type": "negative",
+      "priority": "medium",
+      "technique": "Phân vùng tương đương: region đích không phải region đang edit",
+      "preconditions": [
+        "Frame có 2 region không chồng lấp: A (đang ở edit mode) có đỉnh P1(400,300), P2(520,300), P3(520,420), P4(400,420); B có đỉnh Q1(700,300), Q2(820,300), Q3(820,420), Q4(700,420), không ở edit mode."
+      ],
+      "test_data": [
+        "Nhấn giữ tại (760,360) (trong B, ngoài A), kéo +60 px theo x, +30 px theo y, rồi thả."
+      ],
+      "steps": [
+        {
+          "action": "Nhấn giữ chuột tại (760,360) trong region B, kéo (+60, +30) rồi thả.",
+          "expected": "B giữ nguyên Q1(700,300), Q2(820,300), Q3(820,420), Q4(700,420); B không tịnh tiến và không tạo bước undo mới cho B. Trạng thái edit mode của A sau thao tác: [CẦN XÁC NHẬN]."
+        }
+      ],
+      "expected_result": "Kéo bên trong region B không làm B dịch chuyển; B giữ nguyên tọa độ 4 đỉnh. Trạng thái edit mode của A: [CẦN XÁC NHẬN].",
+      "source_refs": [
+        "§AI01VE.5.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-012-06",
+      "title": "Kéo bên trong region làm hình ra ngoài ảnh: hiện viền đứt đỏ và gợi ý khi đang kéo, không clamp",
+      "req_ids": [
+        "REQ-AI01VE-AI01-012",
+        "REQ-AI01VE-AI01-014"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-014-4"
+      ],
+      "type": "negative",
+      "priority": "medium",
+      "technique": "Phân vùng tương đương: hình không hợp lệ (ra ngoài ảnh) trong lúc kéo",
+      "preconditions": [
+        "Region PN (Source = Manual) đang ở edit mode, có 4 đỉnh P1(W-160,300), P2(W-40,300), P3(W-40,420), P4(W-160,420); W = chiều rộng ảnh gốc (px).",
+        "Zoom 100%."
+      ],
+      "test_data": [
+        "Nhấn giữ tại tâm (W-100,360), kéo +100 px theo x (không thả)."
+      ],
+      "steps": [
+        {
+          "action": "Nhấn giữ chuột tại tâm region, kéo +100 px theo x, giữ chuột, chưa thả.",
+          "expected": "Viền region chuyển thành nét đứt đỏ và hiện gợi ý [CẦN XÁC NHẬN: nội dung gợi ý]; P2, P3 đi theo chuột vượt mép phải ảnh (x > W), không bị kẹp (clamp) tại mép ảnh."
+        }
+      ],
+      "expected_result": "Khi đang kéo ra ngoài ảnh: viền đứt đỏ và gợi ý hiển thị ([CẦN XÁC NHẬN] nội dung), polygon đi theo chuột và không bị cắt tại mép ảnh.",
+      "source_refs": [
+        "§AI01VE.5.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-012-07",
+      "title": "Thả chuột khi hình ra ngoài ảnh: region bị từ chối và quay về hình trước khi kéo",
+      "req_ids": [
+        "REQ-AI01VE-AI01-012",
+        "REQ-AI01VE-AI01-014"
+      ],
+      "covers": [
+        "AC-AI01VE-AI01-012-1",
+        "BR-AI01VE-AI01-014-5"
+      ],
+      "type": "negative",
+      "priority": "high",
+      "technique": "Phân vùng tương đương: thả ở vị trí vi phạm",
+      "preconditions": [
+        "Region PN (Source = Manual) đang ở edit mode, có P1(W-160,300), P2(W-40,300), P3(W-40,420), P4(W-160,420); W = chiều rộng ảnh gốc (px)."
+      ],
+      "test_data": [
+        "Nhấn giữ tại tâm (W-100,360), kéo +100 px theo x rồi thả."
+      ],
+      "steps": [
+        {
+          "action": "Nhấn giữ chuột tại tâm region, kéo +100 px theo x, thả chuột.",
+          "expected": "Region quay về đúng hình trước khi kéo: P1(W-160,300), P2(W-40,300), P3(W-40,420), P4(W-160,420); không còn nét đứt đỏ; hiện gợi ý [CẦN XÁC NHẬN: nội dung gợi ý]."
+        }
+      ],
+      "expected_result": "Thả chuột khi hình ra ngoài ảnh: region quay về hình trước khi kéo (P2, P3 có x = W-40), không lưu vị trí vi phạm; hiện gợi ý [CẦN XÁC NHẬN: nội dung].",
+      "source_refs": [
+        "§AI01VE.5.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-012-08",
+      "title": "Biên mép ảnh: đỉnh vượt 1 px ra ngoài mép phải (x = W+1) bị từ chối; hành vi tại đúng biên x = W cần xác nhận",
+      "req_ids": [
+        "REQ-AI01VE-AI01-012",
+        "REQ-AI01VE-AI01-014"
+      ],
+      "covers": [
+        "AC-AI01VE-AI01-012-1",
+        "BR-AI01VE-AI01-014-5"
+      ],
+      "type": "boundary",
+      "priority": "medium",
+      "technique": "BVA trên biên ảnh: x = W (biên, cần xác nhận) và x = W+1 (ngoài ảnh, bị từ chối)",
+      "preconditions": [
+        "Region PN (Source = Manual) đang ở edit mode, có P1(W-160,300), P2(W-40,300), P3(W-40,420), P4(W-160,420); W = chiều rộng ảnh gốc (px), lấy từ metadata ảnh.",
+        "Zoom 100%."
+      ],
+      "test_data": [
+        "Bước 1: kéo +40 px theo x (đỉnh P2, P3 đạt x = W).",
+        "Bước 2: từ trạng thái bước 1 (nếu được chấp nhận), kéo thêm +1 px theo x (đỉnh P2, P3 đạt x = W+1)."
+      ],
+      "steps": [
+        {
+          "action": "Nhấn giữ chuột tại tâm region, kéo +40 px theo x, thả chuột.",
+          "expected": "Region dịch chuyển; P2, P3 có x = W. [CẦN XÁC NHẬN Q-AI01VE-005: spec không nêu đỉnh đúng biên ảnh (x = W) có được chấp nhận không; nếu không được chấp nhận, region quay về hình trước khi kéo và hiện gợi ý [CẦN XÁC NHẬN: nội dung gợi ý]]."
+        },
+        {
+          "action": "Từ trạng thái bước 1, nhấn giữ chuột tại tâm region, kéo thêm +1 px theo x, thả chuột.",
+          "expected": "Đỉnh P2, P3 ở x = W+1 (ngoài ảnh) bị từ chối: region quay về hình trước lần kéo này (P2, P3 có x = W nếu bước 1 được chấp nhận); hiện gợi ý [CẦN XÁC NHẬN: nội dung gợi ý]."
+        }
+      ],
+      "expected_result": "Đỉnh tại x = W+1 (ngoài ảnh) bị từ chối: region quay về hình trước lần kéo đó và hiện gợi ý [CẦN XÁC NHẬN: nội dung]. Hành vi tại đúng biên x = W (chấp nhận hay từ chối): [CẦN XÁC NHẬN Q-AI01VE-005].",
+      "source_refs": [
+        "§AI01VE.5.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-012-09",
+      "title": "Ngưỡng bắt đầu kéo: rê dưới ngưỡng không di chuyển region, vượt ngưỡng thì mọi đỉnh tịnh tiến cùng delta",
+      "req_ids": [
+        "REQ-AI01VE-AI01-012",
+        "REQ-AI01VE-AI01-014"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-014-2",
+        "BR-AI01VE-AI01-014-3"
+      ],
+      "type": "boundary",
+      "priority": "medium",
+      "technique": "BVA quanh ngưỡng: T-1 (dưới ngưỡng) và T+1 (vượt ngưỡng), T = QApplication::startDragDistance()",
+      "preconditions": [
+        "Region PN (Source = Manual) đang ở edit mode, có 4 đỉnh P1(400,300), P2(520,300), P3(520,420), P4(400,420)."
+      ],
+      "test_data": [
+        "T = giá trị QApplication::startDragDistance() của môi trường test: [CẦN XÁC NHẬN] (spec không nêu số px).",
+        "Bước 1: rê theo phương x từ (460,360) với khoảng T-1 px.",
+        "Bước 2: rê theo phương x từ (460,360) với khoảng T+1 px."
+      ],
+      "steps": [
+        {
+          "action": "Nhấn giữ chuột tại (460,360), rê T-1 px theo x, thả chuột.",
+          "expected": "Region không tịnh tiến: P1(400,300), P2(520,300), P3(520,420), P4(400,420); không tạo bước undo mới."
+        },
+        {
+          "action": "Nhấn giữ chuột tại (460,360), rê T+1 px theo x, thả chuột.",
+          "expected": "Region tịnh tiến: mọi đỉnh dịch cùng một delta khác 0 so với 4 đỉnh ban đầu; cạnh giữ nguyên độ dài và thứ tự đỉnh giữ nguyên."
+        }
+      ],
+      "expected_result": "Rê dưới ngưỡng QApplication::startDragDistance() không làm region dịch chuyển; rê vượt ngưỡng thì mọi đỉnh tịnh tiến cùng một delta và hình dạng giữ nguyên. Giá trị T: [CẦN XÁC NHẬN].",
+      "source_refs": [
+        "§AI01VE.5.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-012-10",
+      "title": "Người dùng kéo region Auto do AI sinh ở edit mode: được phép, region chuyển sang Manual",
+      "req_ids": [
+        "REQ-AI01VE-AI01-012",
+        "REQ-AI01VE-AI01-014"
+      ],
+      "covers": [
+        "AC-AI01VE-AI01-012-1",
+        "BR-AI01VE-AI01-014-7"
+      ],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Phân quyền: vai trò Người dùng (annotator) thao tác trên region có Source = Auto",
+      "preconditions": [
+        "Region PN có Source = Auto (do AI sinh), có 4 đỉnh P1(400,300), P2(520,300), P3(520,420), P4(400,420), đang ở edit mode.",
+        "Đăng nhập với vai trò Người dùng (annotator)."
+      ],
+      "test_data": [
+        "Kéo từ (460,360) tới (520,390): delta (+60, +30)."
+      ],
+      "steps": [
+        {
+          "action": "Nhấn giữ chuột tại (460,360), kéo tới (520,390) rồi thả.",
+          "expected": "Polygon tịnh tiến đúng (+60, +30): P1(460,330), P2(580,330), P3(580,450), P4(460,450); Source chuyển Auto → Manual."
+        }
+      ],
+      "expected_result": "Người dùng được phép kéo polygon ở edit mode: đỉnh tịnh tiến đúng delta và Source chuyển Auto → Manual.",
+      "source_refs": [
+        "§AI01VE.5.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-012-11",
+      "title": "Vai trò AI (nguồn Auto): quyền kéo polygon chưa được xác định trong ma trận vai trò",
+      "req_ids": [
+        "REQ-AI01VE-AI01-012"
+      ],
+      "covers": [],
+      "type": "authorization",
+      "priority": "medium",
+      "technique": "Phân quyền: kiểm tra vai trò bị cấm (denied_actions)",
+      "preconditions": [
+        "Ma trận vai trò: AI (nguồn Auto) được phép 'Sinh region có Source = Auto'; denied_actions rỗng.",
+        "Có region PN Auto do AI sinh, đang ở edit mode, 4 đỉnh như TC-AI01VE-AI01-012-01."
+      ],
+      "test_data": [
+        "Thao tác kiểm: di chuyển polygon (Move whole polygon) bằng kéo bên trong region, thực hiện dưới vai trò AI."
+      ],
+      "steps": [
+        {
+          "action": "Đối chiếu ma trận vai trò xem AI có quyền thực hiện thao tác kéo polygon (Move whole polygon) hay không.",
+          "expected": "[CẦN XÁC NHẬN] Ma trận không liệt kê AI là được phép hay bị cấm thao tác kéo polygon; denied_actions của AI rỗng."
+        }
+      ],
+      "expected_result": "[CẦN XÁC NHẬN] Spec không nêu vai trò AI có bị chặn thao tác kéo polygon hay không; cần xác nhận quyền trước khi chốt case.",
+      "source_refs": [
+        "§AI01VE.5.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-012-12",
+      "title": "Nhấn Delete khi đang giữ chuột kéo region: region không bị xóa",
+      "req_ids": [
+        "REQ-AI01VE-AI01-012"
+      ],
+      "covers": [],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "Trạng thái không hợp lệ: thao tác xóa trong lúc đang kéo dở",
+      "preconditions": [
+        "Region PN (Source = Manual) có 4 đỉnh P1(400,300), P2(520,300), P3(520,420), P4(400,420), đang ở edit mode.",
+        "Không có shape nào đang vẽ dở."
+      ],
+      "test_data": [
+        "Nhấn giữ chuột tại (460,360), rê tới (520,390) và giữ chuột (chưa thả); sau đó nhấn Delete."
+      ],
+      "steps": [
+        {
+          "action": "Nhấn giữ chuột tại (460,360), rê tới (520,390), giữ chuột chưa thả.",
+          "expected": "Polygon đang đi theo chuột (kéo đang diễn ra)."
+        },
+        {
+          "action": "Trong lúc vẫn giữ chuột, nhấn phím Delete.",
+          "expected": "Region không bị xóa; không hiện toast 'Region removed'; hàng của region còn trong bảng."
+        },
+        {
+          "action": "Thả chuột.",
+          "expected": "Region còn tồn tại và tịnh tiến đúng (+60, +30): P1(460,330), P2(580,330), P3(580,450), P4(460,450)."
+        }
+      ],
+      "expected_result": "Khi đang giữ chuột kéo, Delete bị bỏ qua: region không bị xóa, không có toast 'Region removed'; sau khi thả, region tịnh tiến bình thường.",
+      "source_refs": [
+        "§AI01VE.5.4-p1",
+        "§AI01VE.5.4-p3"
+      ]
+    }
+  ],
+  "not_applicable": []
+}

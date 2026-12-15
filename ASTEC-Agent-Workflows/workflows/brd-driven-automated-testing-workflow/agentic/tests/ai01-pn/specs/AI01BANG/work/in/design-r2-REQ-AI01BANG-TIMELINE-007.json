@@ -1,0 +1,994 @@
+{
+ "task_id": "design-r2-REQ-AI01BANG-TIMELINE-007",
+ "agent": "testgen:test-designer",
+ "run_dir": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01BANG",
+ "output": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01BANG\\work\\out\\design-r2-REQ-AI01BANG-TIMELINE-007.json",
+ "schema": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\schemas\\design_result.json",
+ "read": [
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01BANG\\context\\shared.md",
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01BANG\\spec_tagged.md",
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\templates\\testcases\\tc-ai-01-pn.json"
+ ],
+ "spec_id": "AI01BANG",
+ "context_hash": "c7bb568cc0dd6d901b545b578315698a60a0f2c04612650ad4f0e6a05837c506",
+ "extra_hash": "baa0e07a3481476f8c2221cf8bf24a8fc1ad078adc9768dd8b73ae9075edfc36",
+ "data": {
+  "requirement": {
+   "id": "REQ-AI01BANG-TIMELINE-007",
+   "title": "Mark của label lane cập nhật trực tiếp và bỏ qua record bị ẩn",
+   "type": "functional",
+   "module": "TIMELINE",
+   "description": "Mark được cập nhật ngay khi dữ liệu thay đổi; record ẩn không được đánh dấu.",
+   "source_refs": [
+    "§AI01BANG.3.1-p4"
+   ],
+   "actors": [
+    "Người dùng (annotator)"
+   ],
+   "preconditions": [
+    "Module AI-01 được chọn"
+   ],
+   "business_rules": [
+    {
+     "id": "BR-AI01BANG-TIMELINE-007-1",
+     "text": "Record bị ẩn (Hide) không được đánh dấu; frame mà mọi record đều ẩn thì không có mark."
+    },
+    {
+     "id": "BR-AI01BANG-TIMELINE-007-2",
+     "text": "Mark cập nhật ngay khi tạo, xoá, dán, chuyển sang frame/slice khác, ẩn/hiện, và undo/redo."
+    }
+   ],
+   "acceptance_criteria": [
+    {
+     "id": "AC-AI01BANG-TIMELINE-007-1",
+     "text": "Tạo region mới trên frame chưa có record: chấm xuất hiện ngay."
+    },
+    {
+     "id": "AC-AI01BANG-TIMELINE-007-2",
+     "text": "Xoá region cuối cùng của frame: chấm biến mất ngay; undo: chấm xuất hiện lại."
+    },
+    {
+     "id": "AC-AI01BANG-TIMELINE-007-3",
+     "text": "Ẩn region duy nhất của frame: chấm biến mất; hiện lại: chấm quay lại."
+    },
+    {
+     "id": "AC-AI01BANG-TIMELINE-007-4",
+     "text": "Frame có 2 region, ẩn 1: vẫn còn chấm."
+    },
+    {
+     "id": "AC-AI01BANG-TIMELINE-007-5",
+     "text": "Dán region và chuyển region sang frame/slice khác: mark ở frame cũ và mới cập nhật đúng."
+    }
+   ],
+   "related_req_ids": [
+    "REQ-AI01BANG-TIMELINE-006",
+    "REQ-AI01BANG-TIMELINE-025",
+    "REQ-AI01BANG-FBTABLE-007"
+   ],
+   "ambiguities": [
+    "Hành vi Hide được mô tả chi tiết ở §3.6 (đoạn không có ID); spec này chỉ nêu qua §3.1."
+   ]
+  },
+  "related_requirements": [
+   {
+    "id": "REQ-AI01BANG-TIMELINE-006",
+    "title": "Label lane: mỗi frame có ≥ 1 region hiển thị có một dấu chấm (AI-01)",
+    "type": "functional",
+    "module": "TIMELINE",
+    "description": "Label lane của AI-01 vẽ đúng một chấm màu nhãn tại mỗi frame có ít nhất một region hiển thị trên bất kỳ slice nào.",
+    "source_refs": [
+     "§AI01BANG.3.1-p4",
+     "§AI01BANG.3.1-p5",
+     "§AI01BANG.3.1-p6"
+    ],
+    "actors": [
+     "Người dùng (annotator)"
+    ],
+    "preconditions": [
+     "Module AI-01 được chọn"
+    ],
+    "business_rules": [
+     {
+      "id": "BR-AI01BANG-TIMELINE-006-1",
+      "text": "AI-01: chấm tròn đặc, màu nhãn theo bảng màu chung, tại mọi frame có ≥ 1 region (visible)."
+     },
+     {
+      "id": "BR-AI01BANG-TIMELINE-006-2",
+      "text": "Tính region trên bất kỳ slice nào của frame đó."
+     },
+     {
+      "id": "BR-AI01BANG-TIMELINE-006-3",
+      "text": "Nhiều record trên một frame vẫn chỉ một mark; tooltip hiển thị số lượng."
+     },
+     {
+      "id": "BR-AI01BANG-TIMELINE-006-4",
+      "text": "Frame không có record thì không hiển thị gì."
+     },
+     {
+      "id": "BR-AI01BANG-TIMELINE-006-5",
+      "text": "Không dùng một màu chung cho mọi module; màu theo nhãn/nhóm của bảng màu chung."
+     }
+    ],
+    "acceptance_criteria": [
+     {
+      "id": "AC-AI01BANG-TIMELINE-006-1",
+      "text": "Frame có 1 region trên 1 slice: có đúng 1 chấm."
+     },
+     {
+      "id": "AC-AI01BANG-TIMELINE-006-2",
+      "text": "Frame có nhiều region trên nhiều slice: vẫn đúng 1 chấm, tooltip hiển thị số lượng."
+     },
+     {
+      "id": "AC-AI01BANG-TIMELINE-006-3",
+      "text": "Frame không có region: không có chấm."
+     }
+    ],
+    "related_req_ids": [
+     "REQ-AI01BANG-TIMELINE-007",
+     "REQ-AI01BANG-TIMELINE-008",
+     "REQ-AI01BANG-TIMELINE-011"
+    ],
+    "ambiguities": [
+     "Màu của nhãn PN nằm ở bảng màu chung §3.5, không có trong spec này."
+    ]
+   },
+   {
+    "id": "REQ-AI01BANG-TIMELINE-025",
+    "title": "Timeline vẽ lại mỗi khi model thay đổi",
+    "type": "functional",
+    "module": "TIMELINE",
+    "description": "Timeline repaint mỗi khi model thay đổi.",
+    "source_refs": [
+     "§AI01BANG.3.1-p7"
+    ],
+    "actors": [],
+    "preconditions": [],
+    "business_rules": [
+     {
+      "id": "BR-AI01BANG-TIMELINE-025-1",
+      "text": "Repaint trên mọi thay đổi của model."
+     }
+    ],
+    "acceptance_criteria": [
+     {
+      "id": "AC-AI01BANG-TIMELINE-025-1",
+      "text": "Thay đổi dữ liệu (thêm/xoá/ẩn region, đổi frame) được phản ánh ngay trên timeline mà không cần thao tác làm mới."
+     }
+    ],
+    "related_req_ids": [
+     "REQ-AI01BANG-TIMELINE-007"
+    ],
+    "ambiguities": []
+   },
+   {
+    "id": "REQ-AI01BANG-FBTABLE-007",
+    "title": "Cột Hide (mắt) và Remove (thùng rác)",
+    "type": "functional",
+    "module": "FBTABLE",
+    "description": "Mỗi hàng có biểu tượng mắt (Hide) và thùng rác (Remove); Hide chỉ đổi hiển thị trên ảnh/timeline, Remove xoá record có Undo.",
+    "source_refs": [
+     "§AI01BANG.5.5-p1",
+     "§AI01BANG.3.1-p4"
+    ],
+    "actors": [
+     "Người dùng (annotator)"
+    ],
+    "preconditions": [
+     "Có region trong bảng"
+    ],
+    "business_rules": [
+     {
+      "id": "BR-AI01BANG-FBTABLE-007-1",
+      "text": "Cột Hide/Remove hiển thị biểu tượng mắt / thùng rác."
+     },
+     {
+      "id": "BR-AI01BANG-FBTABLE-007-2",
+      "text": "Hide chỉ bật/tắt hiển thị trên ảnh và timeline; dữ liệu giữ nguyên và vẫn được upload; biểu tượng mờ khi đang ẩn (§3.6)."
+     },
+     {
+      "id": "BR-AI01BANG-FBTABLE-007-3",
+      "text": "Remove xoá record, có Undo (§3.6)."
+     },
+     {
+      "id": "BR-AI01BANG-FBTABLE-007-4",
+      "text": "Bấm biểu tượng Hide/Remove không làm đổi lựa chọn hàng (§3.6)."
+     },
+     {
+      "id": "BR-AI01BANG-FBTABLE-007-5",
+      "text": "Record bị ẩn không có mark trên timeline (§3.1)."
+     }
+    ],
+    "acceptance_criteria": [
+     {
+      "id": "AC-AI01BANG-FBTABLE-007-1",
+      "text": "Bấm Hide: region biến mất khỏi ảnh và timeline, hàng vẫn còn, biểu tượng mờ."
+     },
+     {
+      "id": "AC-AI01BANG-FBTABLE-007-2",
+      "text": "Bấm Hide lần nữa: region hiện lại."
+     },
+     {
+      "id": "AC-AI01BANG-FBTABLE-007-3",
+      "text": "Bấm Remove: hàng và region bị xoá; Undo khôi phục."
+     },
+     {
+      "id": "AC-AI01BANG-FBTABLE-007-4",
+      "text": "Bấm Hide/Remove không đổi hàng đang chọn."
+     }
+    ],
+    "related_req_ids": [
+     "REQ-AI01BANG-TIMELINE-007"
+    ],
+    "ambiguities": [
+     "Chi tiết hành vi Hide/Remove nằm ở §3.6 (đoạn không có ID); trong phần được gắn ID chỉ có \"Eye / bin\".",
+     "Spec không nêu có xác nhận trước khi Remove một region (§3.6 chỉ nêu Undo)."
+    ]
+   }
+  ],
+  "role_matrix": [
+   {
+    "role": "Người dùng (annotator)",
+    "allowed_actions": [
+     "Hover timeline để xem tooltip",
+     "Click/nhấn trong phạm vi hợp lệ để nhảy tới frame gần nhất",
+     "Kéo marker frame hiện tại để scrub; Esc để huỷ kéo",
+     "Click hàng bảng để chọn và nhảy tới frame/slice; double-click để vào edit mode",
+     "Sửa region (kéo đỉnh, thêm đỉnh trên cạnh, Delete vertex bằng chuột phải) khi đang ở edit mode",
+     "Hide / Remove region bằng biểu tượng mắt / thùng rác"
+    ],
+    "denied_actions": [
+     "Click vào vùng mờ trước frame đầu / sau frame cuối (bị bỏ qua)",
+     "Kéo đường \"現在\" (không kéo được)",
+     "Sửa record không ở edit mode (chỉ record đang ở edit mode sửa được, §3.6)",
+     "Thao tác kéo vi phạm A-3 / A-5 (bị từ chối khi thả)"
+    ]
+   }
+  ],
+  "open_questions": [],
+  "rework": {
+   "current_design": {
+    "req_id": "REQ-AI01BANG-TIMELINE-007",
+    "test_cases": [
+     {
+      "id": "TC-AI01BANG-TIMELINE-007-01",
+      "title": "Tạo region mới trên frame chưa có record: chấm xuất hiện ngay",
+      "req_ids": [
+       "REQ-AI01BANG-TIMELINE-007"
+      ],
+      "covers": [
+       "BR-AI01BANG-TIMELINE-007-2",
+       "AC-AI01BANG-TIMELINE-007-1"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Error guessing trên luồng chính (tạo record)",
+      "preconditions": [
+       "Module AI-01 được chọn",
+       "Well 01 đang mở, frame 10:00 chưa có record nào (mọi slice)"
+      ],
+      "test_data": [
+       "Module AI-01 PN, frame 10:00, slice 30",
+       "Công cụ Polygon + nhãn PN"
+      ],
+      "steps": [
+       {
+        "action": "Quan sát label lane tại frame 10:00 trước khi vẽ.",
+        "expected": "Không có chấm tại 10:00 trên label lane."
+       },
+       {
+        "action": "Vẽ 1 region PN tại frame 10:00, slice 30 (kéo vòng tròn trên ảnh rồi thả).",
+        "expected": "Region được tạo và hiển thị trên ảnh; chấm xuất hiện ngay tại 10:00 trên label lane, không cần đổi frame hay làm mới."
+       }
+      ],
+      "expected_result": "Sau khi region PN được tạo tại frame 10:00, chấm xuất hiện ngay tại 10:00 trên label lane mà không cần thao tác làm mới.",
+      "source_refs": [
+       "§AI01BANG.3.1-p4"
+      ]
+     },
+     {
+      "id": "TC-AI01BANG-TIMELINE-007-02",
+      "title": "Xoá region cuối cùng của frame: chấm mất ngay; Undo: chấm trở lại",
+      "req_ids": [
+       "REQ-AI01BANG-TIMELINE-007"
+      ],
+      "covers": [
+       "BR-AI01BANG-TIMELINE-007-2",
+       "AC-AI01BANG-TIMELINE-007-2"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "State transition (có record → không record → có record)",
+      "preconditions": [
+       "Module AI-01 được chọn",
+       "Frame 12:00 có đúng 1 region PN hiển thị (slice 30) và có chấm tại 12:00"
+      ],
+      "test_data": [
+       "Frame 12:00, slice 30, 1 region PN (Auto hoặc Manual)"
+      ],
+      "steps": [
+       {
+        "action": "Bấm thùng rác của region duy nhất tại frame 12:00.",
+        "expected": "Region biến mất khỏi ảnh và bảng; chấm tại 12:00 trên label lane biến mất ngay; toast 'Remove region' kèm Undo xuất hiện."
+       },
+       {
+        "action": "Bấm Undo trên toast (hoặc nhấn Ctrl+Z).",
+        "expected": "Region trở lại đúng vị trí; chấm tại 12:00 xuất hiện lại trên label lane."
+       }
+      ],
+      "expected_result": "Sau khi xoá region cuối cùng, chấm tại 12:00 biến mất ngay; sau Undo, chấm tại 12:00 xuất hiện lại.",
+      "source_refs": [
+       "§AI01BANG.3.1-p4",
+       "§AI01BANG.5.5-p1"
+      ]
+     },
+     {
+      "id": "TC-AI01BANG-TIMELINE-007-03",
+      "title": "Ẩn region duy nhất của frame: chấm mất; hiện lại: chấm quay lại",
+      "req_ids": [
+       "REQ-AI01BANG-TIMELINE-007",
+       "REQ-AI01BANG-FBTABLE-007"
+      ],
+      "covers": [
+       "BR-AI01BANG-TIMELINE-007-1",
+       "AC-AI01BANG-TIMELINE-007-3",
+       "BR-AI01BANG-FBTABLE-007-5"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "State transition (hiển thị → ẩn → hiển thị)",
+      "preconditions": [
+       "Module AI-01 được chọn",
+       "Frame 10:00 có đúng 1 region PN (slice 30), đang hiển thị và có chấm tại 10:00"
+      ],
+      "test_data": [
+       "Frame 10:00, slice 30, 1 region PN"
+      ],
+      "steps": [
+       {
+        "action": "Bấm biểu tượng mắt của region tại frame 10:00.",
+        "expected": "Region biến mất khỏi ảnh; biểu tượng mắt mờ; hàng vẫn còn trong bảng; chấm tại 10:00 biến mất ngay."
+       },
+       {
+        "action": "Bấm lại biểu tượng mắt của region.",
+        "expected": "Region hiện lại trên ảnh; biểu tượng mắt trở lại bình thường; chấm tại 10:00 quay lại trên label lane."
+       }
+      ],
+      "expected_result": "Khi region duy nhất của frame 10:00 bị ẩn, chấm tại 10:00 biến mất; khi hiện lại, chấm quay lại.",
+      "source_refs": [
+       "§AI01BANG.3.1-p4",
+       "§AI01BANG.5.5-p1"
+      ]
+     },
+     {
+      "id": "TC-AI01BANG-TIMELINE-007-04",
+      "title": "Frame có 2 region, ẩn 1: vẫn còn chấm",
+      "req_ids": [
+       "REQ-AI01BANG-TIMELINE-007",
+       "REQ-AI01BANG-FBTABLE-007"
+      ],
+      "covers": [
+       "AC-AI01BANG-TIMELINE-007-4",
+       "BR-AI01BANG-TIMELINE-007-1"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Decision table (số record hiển thị còn lại ≥ 1)",
+      "preconditions": [
+       "Module AI-01 được chọn",
+       "Frame 10:00 có 2 region PN không chồng nhau (A và B), cả hai đang hiển thị, có chấm tại 10:00"
+      ],
+      "test_data": [
+       "Frame 10:00, slice 30, region A và region B"
+      ],
+      "steps": [
+       {
+        "action": "Bấm biểu tượng mắt của region A.",
+        "expected": "Region A biến mất khỏi ảnh; region B vẫn hiển thị; chấm tại 10:00 vẫn còn trên label lane."
+       }
+      ],
+      "expected_result": "Frame 10:00 còn region B hiển thị nên chấm tại 10:00 vẫn còn trên label lane.",
+      "source_refs": [
+       "§AI01BANG.3.1-p4",
+       "§AI01BANG.5.5-p1"
+      ]
+     },
+     {
+      "id": "TC-AI01BANG-TIMELINE-007-05",
+      "title": "Dán region sang frame/slice khác: mark ở frame đích xuất hiện, frame nguồn không đổi",
+      "req_ids": [
+       "REQ-AI01BANG-TIMELINE-007"
+      ],
+      "covers": [
+       "AC-AI01BANG-TIMELINE-007-5",
+       "BR-AI01BANG-TIMELINE-007-2"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "State transition (dán tạo record ở frame mới)",
+      "preconditions": [
+       "Module AI-01 được chọn, slice view bật",
+       "Region A PN ở frame 10:00 slice 30 có chấm tại 10:00; đã chọn A và Ctrl+C",
+       "Frame 12:00 slice 40 chưa có record nào"
+      ],
+      "test_data": [
+       "Nguồn: 10:00 slice 30, region A",
+       "Đích: 12:00 slice 40"
+      ],
+      "steps": [
+       {
+        "action": "Chuyển sang frame 12:00, slice 40, rồi nhấn Ctrl+V.",
+        "expected": "Region mới được dán ở 12:00 slice 40; chấm xuất hiện ngay tại 12:00 trên label lane."
+       },
+       {
+        "action": "Quan sát chấm tại 10:00.",
+        "expected": "Chấm tại 10:00 vẫn còn (region A vẫn tồn tại ở frame nguồn)."
+       }
+      ],
+      "expected_result": "Sau khi dán, chấm xuất hiện ngay tại 12:00; chấm tại 10:00 không đổi.",
+      "source_refs": [
+       "§AI01BANG.3.1-p4"
+      ]
+     },
+     {
+      "id": "TC-AI01BANG-TIMELINE-007-06",
+      "title": "Chuyển region sang frame/slice khác: mark frame cũ mất, frame mới có chấm",
+      "req_ids": [
+       "REQ-AI01BANG-TIMELINE-007"
+      ],
+      "covers": [
+       "AC-AI01BANG-TIMELINE-007-5",
+       "BR-AI01BANG-TIMELINE-007-2"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "State transition (region chuyển frame: frame cũ rỗng → frame mới có record)",
+      "preconditions": [
+       "Module AI-01 được chọn",
+       "Frame 10:00 slice 30 chỉ có region A PN (đang hiển thị, có chấm tại 10:00); frame 12:00 chưa có record"
+      ],
+      "test_data": [
+       "Region A: 10:00 slice 30 → 12:00 slice 40",
+       "[CẦN XÁC NHẬN] thao tác chuyển region giữa frame/slice chưa được mô tả trong spec; spec chỉ nêu mục 'chuyển sang frame/slice khác' trong BR-2"
+      ],
+      "steps": [
+       {
+        "action": "Thực hiện chuyển region A từ 10:00 slice 30 sang 12:00 slice 40 bằng thao tác [CẦN XÁC NHẬN].",
+        "expected": "Region A xuất hiện ở 12:00 slice 40; chấm tại 12:00 xuất hiện ngay."
+       },
+       {
+        "action": "Quan sát label lane tại 10:00.",
+        "expected": "Chấm tại 10:00 biến mất vì frame 10:00 không còn region hiển thị nào."
+       }
+      ],
+      "expected_result": "Sau khi chuyển region, chấm tại 12:00 xuất hiện và chấm tại 10:00 biến mất.",
+      "source_refs": [
+       "§AI01BANG.3.1-p4"
+      ]
+     },
+     {
+      "id": "TC-AI01BANG-TIMELINE-007-07",
+      "title": "Redo sau Undo xoá region: chấm mất lại",
+      "req_ids": [
+       "REQ-AI01BANG-TIMELINE-007"
+      ],
+      "covers": [
+       "BR-AI01BANG-TIMELINE-007-2"
+      ],
+      "type": "happy",
+      "priority": "medium",
+      "technique": "State transition (undo / redo)",
+      "preconditions": [
+       "Module AI-01 được chọn",
+       "Frame 12:00 có đúng 1 region PN; vừa xoá region đó và vừa Undo (chấm đã quay lại)"
+      ],
+      "test_data": [
+       "Frame 12:00, slice 30, 1 region PN"
+      ],
+      "steps": [
+       {
+        "action": "Nhấn Ctrl+Y (Redo).",
+        "expected": "Region bị xoá lại; chấm tại 12:00 biến mất ngay; toast 'Redone: Remove region' kèm Undo."
+       }
+      ],
+      "expected_result": "Sau Redo, region bị xoá lại và chấm tại 12:00 biến mất ngay.",
+      "source_refs": [
+       "§AI01BANG.3.1-p4"
+      ]
+     },
+     {
+      "id": "TC-AI01BANG-TIMELINE-007-08",
+      "title": "Frame có 2 region đều ẩn: không có chấm; hiện 1 region: chấm trở lại",
+      "req_ids": [
+       "REQ-AI01BANG-TIMELINE-007",
+       "REQ-AI01BANG-FBTABLE-007"
+      ],
+      "covers": [
+       "BR-AI01BANG-TIMELINE-007-1",
+       "BR-AI01BANG-FBTABLE-007-5"
+      ],
+      "type": "boundary",
+      "priority": "high",
+      "technique": "BVA trên số record hiển thị của frame (0 / 1 trong tổng 2)",
+      "preconditions": [
+       "Module AI-01 được chọn",
+       "Frame 10:00 có 2 region PN (A, B) đều đang hiển thị, có chấm tại 10:00"
+      ],
+      "test_data": [
+       "Frame 10:00, slice 30, region A và B"
+      ],
+      "steps": [
+       {
+        "action": "Bấm mắt của region A, rồi bấm mắt của region B.",
+        "expected": "Sau lần bấm thứ hai, cả A và B không hiển thị; chấm tại 10:00 biến mất (số record hiển thị = 0 trên tổng 2)."
+       },
+       {
+        "action": "Bấm mắt của region A để hiện lại.",
+        "expected": "Region A hiện lại trên ảnh; chấm tại 10:00 quay lại trên label lane (số record hiển thị = 1)."
+       }
+      ],
+      "expected_result": "Khi cả 2 region của frame 10:00 đều ẩn thì không có chấm; khi hiện lại 1 region thì chấm quay lại.",
+      "source_refs": [
+       "§AI01BANG.3.1-p4",
+       "§AI01BANG.5.5-p1"
+      ]
+     },
+     {
+      "id": "TC-AI01BANG-TIMELINE-007-09",
+      "title": "Frame chỉ có region ẩn tại frame đích sau khi ẩn toàn bộ: chấm không xuất hiện trở lại khi chưa hiện region nào",
+      "req_ids": [
+       "REQ-AI01BANG-TIMELINE-007"
+      ],
+      "covers": [
+       "BR-AI01BANG-TIMELINE-007-1"
+      ],
+      "type": "boundary",
+      "priority": "medium",
+      "technique": "BVA trên số record hiển thị (0 là biên dưới)",
+      "preconditions": [
+       "Module AI-01 được chọn",
+       "Frame 10:00 có 2 region PN (A, B), cả hai đã bị ẩn; frame 10:00 không có chấm"
+      ],
+      "test_data": [
+       "Frame 10:00, slice 30, region A và B đều ẩn"
+      ],
+      "steps": [
+       {
+        "action": "Quan sát label lane tại 10:00 khi chưa hiện region nào.",
+        "expected": "Không có chấm tại 10:00."
+       },
+       {
+        "action": "Chuyển sang frame 12:00 rồi quay lại frame 10:00.",
+        "expected": "Vẫn không có chấm tại 10:00; region A và B vẫn ẩn."
+       }
+      ],
+      "expected_result": "Frame 10:00 không có chấm khi mọi record đều ẩn, kể cả sau khi đổi frame rồi quay lại.",
+      "source_refs": [
+       "§AI01BANG.3.1-p4",
+       "§AI01BANG.5.5-p1"
+      ]
+     },
+     {
+      "id": "TC-AI01BANG-TIMELINE-007-10",
+      "title": "Shape chưa hợp lệ bị từ chối khi tạo: không có record mới, không có chấm",
+      "req_ids": [
+       "REQ-AI01BANG-TIMELINE-007"
+      ],
+      "covers": [
+       "BR-AI01BANG-TIMELINE-007-2"
+      ],
+      "type": "negative",
+      "priority": "medium",
+      "technique": "Error guessing (đầu vào chưa đủ 3 đỉnh)",
+      "preconditions": [
+       "Module AI-01 được chọn",
+       "Frame 10:00 chưa có record; công cụ Key Point + PN đã chọn"
+      ],
+      "test_data": [
+       "Frame 10:00, slice 30, 2 đỉnh rồi nhấn Enter"
+      ],
+      "steps": [
+       {
+        "action": "Click 2 đỉnh trên ảnh rồi nhấn Enter.",
+        "expected": "Shape không được đóng; không có record mới được tạo."
+       },
+       {
+        "action": "Quan sát label lane tại 10:00.",
+        "expected": "Không có chấm tại 10:00."
+       }
+      ],
+      "expected_result": "Shape 2 đỉnh bị từ chối, không tạo record và không xuất hiện chấm tại 10:00. [CẦN XÁC NHẬN] nội dung thông báo từ chối.",
+      "source_refs": [
+       "§AI01BANG.3.1-p4"
+      ]
+     },
+     {
+      "id": "TC-AI01BANG-TIMELINE-007-11",
+      "title": "Kéo region vi phạm ràng buộc hình học khi thả: bị từ chối, chấm không đổi",
+      "req_ids": [
+       "REQ-AI01BANG-TIMELINE-007"
+      ],
+      "covers": [
+       "BR-AI01BANG-TIMELINE-007-2"
+      ],
+      "type": "negative",
+      "priority": "medium",
+      "technique": "Error guessing (thao tác kéo làm cạnh cắt nhau)",
+      "preconditions": [
+       "Module AI-01 được chọn",
+       "Region A (≥ 4 đỉnh) ở frame 10:00 đang ở edit mode; frame 10:00 có chấm"
+      ],
+      "test_data": [
+       "Kéo 1 đỉnh của A sang phía đối diện để 2 cạnh cắt nhau"
+      ],
+      "steps": [
+       {
+        "action": "Kéo 1 đỉnh của A làm 2 cạnh cắt nhau rồi thả chuột.",
+        "expected": "Thao tác bị từ chối khi thả; region A trở về hình cũ; hint hiển thị (nội dung theo spec §5)."
+       },
+       {
+        "action": "Quan sát label lane tại 10:00.",
+        "expected": "Chấm tại 10:00 vẫn còn, không đổi."
+       }
+      ],
+      "expected_result": "Kéo bị từ chối khi thả, region trở về hình cũ và chấm tại 10:00 không đổi.",
+      "source_refs": [
+       "§AI01BANG.3.1-p4",
+       "§AI01BANG.5.5-p1"
+      ]
+     },
+     {
+      "id": "TC-AI01BANG-TIMELINE-007-12",
+      "title": "Annotator sửa region đang ở edit mode (được phép): region vẫn hiển thị, chấm giữ nguyên",
+      "req_ids": [
+       "REQ-AI01BANG-TIMELINE-007"
+      ],
+      "covers": [
+       "BR-AI01BANG-TIMELINE-007-1"
+      ],
+      "type": "authorization",
+      "priority": "medium",
+      "technique": "Phân quyền (vai trò được phép: Người dùng (annotator))",
+      "preconditions": [
+       "Module AI-01 được chọn; vai trò Người dùng (annotator)",
+       "Region A (hiển thị) ở frame 10:00 đang ở edit mode; frame 10:00 có chấm"
+      ],
+      "test_data": [
+       "Frame 10:00, slice 30, region A (edit mode), kéo 1 đỉnh khoảng 20 px"
+      ],
+      "steps": [
+       {
+        "action": "Kéo 1 đỉnh của A ở edit mode rồi thả chuột.",
+        "expected": "Hình A đổi theo đỉnh mới; region vẫn hiển thị."
+       },
+       {
+        "action": "Quan sát label lane tại 10:00.",
+        "expected": "Chấm tại 10:00 vẫn còn."
+       }
+      ],
+      "expected_result": "Annotator sửa được region ở edit mode; region vẫn hiển thị nên chấm tại 10:00 vẫn còn.",
+      "source_refs": [
+       "§AI01BANG.3.1-p4",
+       "§AI01BANG.5.5-p1"
+      ]
+     },
+     {
+      "id": "TC-AI01BANG-TIMELINE-007-13",
+      "title": "Annotator kéo region không ở edit mode (bị cấm): bị chặn, chấm không đổi",
+      "req_ids": [
+       "REQ-AI01BANG-TIMELINE-007"
+      ],
+      "covers": [
+       "BR-AI01BANG-TIMELINE-007-2"
+      ],
+      "type": "authorization",
+      "priority": "medium",
+      "technique": "Phân quyền (vai trò bị cấm: sửa record không ở edit mode)",
+      "preconditions": [
+       "Module AI-01 được chọn; vai trò Người dùng (annotator)",
+       "Region B ở frame 10:00 không ở edit mode; frame 10:00 có chấm"
+      ],
+      "test_data": [
+       "Frame 10:00, slice 30, region B (không edit mode), nhấn giữ 1 đỉnh của B và kéo"
+      ],
+      "steps": [
+       {
+        "action": "Nhấn giữ 1 đỉnh của B (không ở edit mode) và kéo.",
+        "expected": "Region B không đổi hình hoặc vị trí; kéo chỉ pan ảnh."
+       },
+       {
+        "action": "Quan sát label lane tại 10:00.",
+        "expected": "Chấm tại 10:00 không đổi."
+       }
+      ],
+      "expected_result": "Sửa record không ở edit mode bị chặn; region B không đổi và chấm tại 10:00 không đổi.",
+      "source_refs": [
+       "§AI01BANG.3.1-p4",
+       "§AI01BANG.5.5-p1"
+      ]
+     },
+     {
+      "id": "TC-AI01BANG-TIMELINE-007-14",
+      "title": "Xoá record ẩn khi frame còn region hiển thị khác: chấm giữ nguyên",
+      "req_ids": [
+       "REQ-AI01BANG-TIMELINE-007",
+       "REQ-AI01BANG-FBTABLE-007"
+      ],
+      "covers": [
+       "BR-AI01BANG-TIMELINE-007-1",
+       "BR-AI01BANG-TIMELINE-007-2"
+      ],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "State transition (trạng thái không hợp lệ: record ẩn bị xoá)",
+      "preconditions": [
+       "Module AI-01 được chọn",
+       "Frame 10:00 có region A (hiển thị) và region B (đã ẩn); có chấm tại 10:00"
+      ],
+      "test_data": [
+       "Frame 10:00, slice 30, A hiển thị, B ẩn"
+      ],
+      "steps": [
+       {
+        "action": "Bấm thùng rác của region B (đang ẩn).",
+        "expected": "Region B bị xoá khỏi bảng; region A vẫn hiển thị; toast 'Remove region' kèm Undo."
+       },
+       {
+        "action": "Quan sát label lane tại 10:00.",
+        "expected": "Chấm tại 10:00 vẫn còn vì region A hiển thị."
+       }
+      ],
+      "expected_result": "Xoá region ẩn khi frame còn region hiển thị thì chấm tại 10:00 vẫn còn.",
+      "source_refs": [
+       "§AI01BANG.3.1-p4",
+       "§AI01BANG.5.5-p1"
+      ]
+     },
+     {
+      "id": "TC-AI01BANG-TIMELINE-007-15",
+      "title": "Xoá record ẩn duy nhất của frame: frame vẫn không có chấm",
+      "req_ids": [
+       "REQ-AI01BANG-TIMELINE-007",
+       "REQ-AI01BANG-FBTABLE-007"
+      ],
+      "covers": [
+       "BR-AI01BANG-TIMELINE-007-1"
+      ],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "State transition (trạng thái không hợp lệ: không còn record hiển thị)",
+      "preconditions": [
+       "Module AI-01 được chọn",
+       "Frame 12:00 có đúng 1 region C đang ẩn; frame 12:00 không có chấm"
+      ],
+      "test_data": [
+       "Frame 12:00, slice 30, region C ẩn"
+      ],
+      "steps": [
+       {
+        "action": "Bấm thùng rác của region C.",
+        "expected": "Region C bị xoá khỏi bảng; toast 'Remove region' kèm Undo."
+       },
+       {
+        "action": "Quan sát label lane tại 12:00.",
+        "expected": "Không có chấm tại 12:00."
+       }
+      ],
+      "expected_result": "Xoá record ẩn duy nhất của frame 12:00 không làm xuất hiện chấm; frame không có chấm.",
+      "source_refs": [
+       "§AI01BANG.3.1-p4",
+       "§AI01BANG.5.5-p1"
+      ]
+     },
+     {
+      "id": "TC-AI01BANG-TIMELINE-007-16",
+      "title": "Undo khi không có thao tác để hoàn tác: không toast, chấm không đổi",
+      "req_ids": [
+       "REQ-AI01BANG-TIMELINE-007"
+      ],
+      "covers": [
+       "BR-AI01BANG-TIMELINE-007-2"
+      ],
+      "type": "exception",
+      "priority": "low",
+      "technique": "Error guessing (undo khi undo stack rỗng)",
+      "preconditions": [
+       "Module AI-01 được chọn; chưa có thao tác nào có thể hoàn tác trong phiên",
+       "Frame 10:00 có chấm"
+      ],
+      "test_data": [
+       "Frame 10:00, slice 30"
+      ],
+      "steps": [
+       {
+        "action": "Nhấn Ctrl+Z.",
+        "expected": "Không có toast; không có thay đổi dữ liệu."
+       },
+       {
+        "action": "Quan sát label lane tại 10:00.",
+        "expected": "Chấm tại 10:00 không đổi."
+       }
+      ],
+      "expected_result": "Undo khi không có gì để hoàn tác không hiển thị toast và không làm thay đổi chấm.",
+      "source_refs": [
+       "§AI01BANG.3.1-p4"
+      ]
+     },
+     {
+      "id": "TC-AI01BANG-TIMELINE-007-17",
+      "title": "Bấm mắt hai lần liên tiếp: trạng thái cuối khớp với chấm",
+      "req_ids": [
+       "REQ-AI01BANG-TIMELINE-007",
+       "REQ-AI01BANG-FBTABLE-007"
+      ],
+      "covers": [
+       "AC-AI01BANG-TIMELINE-007-3",
+       "BR-AI01BANG-TIMELINE-007-2"
+      ],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "Error guessing (thao tác lặp nhanh)",
+      "preconditions": [
+       "Module AI-01 được chọn",
+       "Frame 10:00 có đúng 1 region PN hiển thị; có chấm tại 10:00"
+      ],
+      "test_data": [
+       "Frame 10:00, slice 30, 1 region PN; bấm liên tiếp 2 lần trong < 1 giây"
+      ],
+      "steps": [
+       {
+        "action": "Bấm mắt của region 2 lần liên tiếp nhanh.",
+        "expected": "Sau lần bấm thứ hai, region hiển thị lại trên ảnh; biểu tượng mắt ở trạng thái hiện."
+       },
+       {
+        "action": "Quan sát label lane tại 10:00.",
+        "expected": "Chấm tại 10:00 có mặt, khớp với trạng thái region (hiển thị)."
+       }
+      ],
+      "expected_result": "Sau hai lần bấm liên tiếp, region hiển thị và chấm tại 10:00 có mặt, khớp với trạng thái cuối.",
+      "source_refs": [
+       "§AI01BANG.3.1-p4",
+       "§AI01BANG.5.5-p1"
+      ]
+     },
+     {
+      "id": "TC-AI01BANG-TIMELINE-007-18",
+      "title": "Chuyển frame rồi quay lại khi region đang ẩn: vẫn ẩn, không có chấm",
+      "req_ids": [
+       "REQ-AI01BANG-TIMELINE-007",
+       "REQ-AI01BANG-FBTABLE-007"
+      ],
+      "covers": [
+       "BR-AI01BANG-TIMELINE-007-1",
+       "BR-AI01BANG-FBTABLE-007-5"
+      ],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "State transition (trạng thái ẩn được giữ qua thay đổi frame)",
+      "preconditions": [
+       "Module AI-01 được chọn",
+       "Frame 10:00 có đúng 1 region PN, đã ẩn; frame 10:00 không có chấm"
+      ],
+      "test_data": [
+       "Frame 10:00 → 12:00 → 10:00"
+      ],
+      "steps": [
+       {
+        "action": "Chuyển sang frame 12:00, rồi quay lại frame 10:00.",
+        "expected": "Region vẫn ẩn; biểu tượng mắt vẫn mờ; không có chấm tại 10:00."
+       }
+      ],
+      "expected_result": "Region đang ẩn vẫn ẩn sau khi đổi frame và quay lại; frame 10:00 vẫn không có chấm.",
+      "source_refs": [
+       "§AI01BANG.3.1-p4",
+       "§AI01BANG.5.5-p1"
+      ]
+     }
+    ],
+    "not_applicable": []
+   },
+   "findings": [
+    {
+     "id": "F-AI01BANG-027",
+     "kind": "wrong_expected",
+     "severity": "major",
+     "req_id": "REQ-AI01BANG-TIMELINE-007",
+     "tc_ids": [
+      "TC-AI01BANG-TIMELINE-007-10"
+     ],
+     "detail": "Case khẳng định shape 2 đỉnh (Key Point) bị từ chối khi nhấn Enter, dựa trên quy tắc '3 đỉnh tối thiểu'. §3.1-p4 không nêu ngưỡng số đỉnh hay hành vi Enter, nên kỳ vọng không có căn cứ trong source_refs. Trong khi đó TC-AI01BANG-TIMELINE-025-08 cho cùng hành vi Enter lại ghi [CẦN XÁC NHẬN], hai case mâu thuẫn nhau.",
+     "suggestion": "Thay kỳ vọng bằng [CẦN XÁC NHẬN] hành vi khi nhấn Enter với 2 đỉnh (như TC-025-08) và bỏ ngưỡng '3 đỉnh'. Nếu muốn kiểm quy tắc vẽ, trích source_refs của đúng đoạn mô tả vẽ thay vì §3.1-p4.",
+     "source_refs": [
+      "§AI01BANG.3.1-p4"
+     ]
+    },
+    {
+     "id": "F-AI01BANG-030",
+     "kind": "duplicate",
+     "severity": "minor",
+     "req_id": "REQ-AI01BANG-TIMELINE-007",
+     "tc_ids": [
+      "TC-AI01BANG-TIMELINE-006-08",
+      "TC-AI01BANG-TIMELINE-008-05",
+      "TC-AI01BANG-TIMELINE-007-09",
+      "TC-AI01BANG-TIMELINE-009-03",
+      "TC-AI01BANG-TIMELINE-006-09",
+      "TC-AI01BANG-TIMELINE-025-05",
+      "TC-AI01BANG-TIMELINE-025-10",
+      "TC-AI01BANG-TIMELINE-009-02",
+      "TC-AI01BANG-TIMELINE-025-01",
+      "TC-AI01BANG-TIMELINE-008-08",
+      "TC-AI01BANG-TIMELINE-009-07",
+      "TC-AI01BANG-TIMELINE-009-10",
+      "TC-AI01BANG-TIMELINE-025-11",
+      "TC-AI01BANG-TIMELINE-025-02"
+     ],
+     "detail": "Các case sau trùng ý với case giữ lại trong REQ-007: ẩn hết region thì không có chấm, hiện một thì có chấm (giữ TC-007-08, trùng TC-006-08, TC-008-05, TC-007-09, TC-009-03); ẩn một trong hai region (giữ TC-007-04, trùng TC-006-09, TC-025-05); ẩn region duy nhất rồi mất chấm (giữ TC-007-03, trùng TC-009-03, TC-025-10); tạo region rồi có chấm (giữ TC-007-01, trùng TC-009-02, TC-025-01); xoá region cuối rồi undo (giữ TC-007-02, trùng TC-008-08, TC-009-07, TC-009-10, TC-025-11); dán sang frame khác (giữ TC-007-05, trùng TC-025-02).",
+     "suggestion": "Giữ TC-007-01, 007-02, 007-03, 007-04, 007-05, 007-08 làm case chuẩn và bỏ các bản sao ở REQ-006, 008, 009, 025. Nếu cần giữ biến thể, đổi nó sang điều chưa kiểm (ví dụ ẩn/hiện nhiều frame cùng lúc).",
+     "source_refs": [
+      "§AI01BANG.3.1-p4",
+      "§AI01BANG.5.5-p1"
+     ]
+    },
+    {
+     "id": "F-AI01BANG-031",
+     "kind": "duplicate",
+     "severity": "minor",
+     "req_id": "REQ-AI01BANG-TIMELINE-007",
+     "tc_ids": [
+      "TC-AI01BANG-TIMELINE-009-04"
+     ],
+     "detail": "Kéo đỉnh làm vi phạm ràng buộc hình học bị từ chối khi thả được kiểm ở TC-AI01BANG-TIMELINE-007-11 và TC-AI01BANG-TIMELINE-009-04. Hai case cùng lớp tương đương.",
+     "suggestion": "Giữ TC-007-11 và bỏ TC-009-04 (hoặc ngược lại). Sửa source_refs của TC-007-11 theo finding riêng về nguồn trích.",
+     "source_refs": [
+      "§AI01BANG.5.5-p2"
+     ]
+    },
+    {
+     "id": "F-AI01BANG-057",
+     "kind": "not_traceable",
+     "severity": "minor",
+     "req_id": "REQ-AI01BANG-TIMELINE-007",
+     "tc_ids": [
+      "TC-AI01BANG-TIMELINE-007-05",
+      "TC-AI01BANG-TIMELINE-025-02"
+     ],
+     "detail": "Hai case dùng Ctrl+C / Ctrl+V để sao chép và dán region, nhưng spec chỉ nêu mục 'Copy n regions' trong menu chuột phải và thao tác dán (§3.6). Phím tắt Ctrl+C / Ctrl+V không có trong đoạn spec được trích.",
+     "suggestion": "Thay thao tác bằng mục menu chuột phải trong §3.6, hoặc đánh dấu phím tắt là [CẦN XÁC NHẬN].",
+     "source_refs": [
+      "§AI01BANG.3.1-p4",
+      "§AI01BANG.3.6"
+     ]
+    },
+    {
+     "id": "F-AI01BANG-058",
+     "kind": "not_traceable",
+     "severity": "minor",
+     "req_id": "REQ-AI01BANG-TIMELINE-007",
+     "tc_ids": [
+      "TC-AI01BANG-TIMELINE-007-11"
+     ],
+     "detail": "Case trích §AI01BANG.5.5-p1, nhưng quy tắc từ chối kéo đỉnh vi phạm ràng buộc hình học nằm ở §AI01BANG.5.5-p2. TC-009-04 trích đúng §5.5-p2.",
+     "suggestion": "Sửa source_refs của TC-007-11 thành §AI01BANG.5.5-p2.",
+     "source_refs": [
+      "§AI01BANG.5.5-p2"
+     ]
+    },
+    {
+     "id": "F-AI01BANG-059",
+     "kind": "not_traceable",
+     "severity": "minor",
+     "req_id": "REQ-AI01BANG-TIMELINE-007",
+     "tc_ids": [
+      "TC-AI01BANG-TIMELINE-007-16",
+      "TC-AI01BANG-TIMELINE-025-09"
+     ],
+     "detail": "Quy tắc 'không có gì để undo thì không hiện toast' không nằm trong §3.1-p4 mà ở mục §4.3 (Undo/redo) của shared context. Hai case cùng kiểm Ctrl+Z khi stack rỗng.",
+     "suggestion": "Trích đúng nguồn (gắn ID cho §4.3 nếu đây là quy tắc chính thức) và bỏ một trong hai case trùng.",
+     "source_refs": [
+      "§AI01BANG.3.1-p4"
+     ]
+    }
+   ]
+  }
+ }
+}

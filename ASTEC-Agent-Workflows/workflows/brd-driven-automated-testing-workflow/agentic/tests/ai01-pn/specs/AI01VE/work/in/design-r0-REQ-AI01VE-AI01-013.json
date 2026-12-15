@@ -1,0 +1,328 @@
+{
+ "task_id": "design-r0-REQ-AI01VE-AI01-013",
+ "agent": "testgen:test-designer",
+ "run_dir": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01VE",
+ "output": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01VE\\work\\out\\design-r0-REQ-AI01VE-AI01-013.json",
+ "schema": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\schemas\\design_result.json",
+ "read": [
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01VE\\context\\shared.md",
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01VE\\spec_tagged.md",
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\templates\\testcases\\tc-ai-01-pn.json"
+ ],
+ "spec_id": "AI01VE",
+ "context_hash": "2fbb6a1b44a682f46a69fe57f73b8176a413686bfa35fb06d3be1b4c0d39e410",
+ "extra_hash": "baa0e07a3481476f8c2221cf8bf24a8fc1ad078adc9768dd8b73ae9075edfc36",
+ "data": {
+  "requirement": {
+   "id": "REQ-AI01VE-AI01-013",
+   "title": "Di chuyển cả polygon bằng badge số (edit mode)",
+   "type": "functional",
+   "module": "AI01",
+   "description": "Ở chế độ edit, badge của region đang edit là tay kéo: vòng dày hơn màu nhãn + biểu tượng move nhỏ, con trỏ bàn tay mở khi hover, bàn tay nắm khi kéo. Kéo badge tịnh tiến mọi đỉnh cùng một delta (hình dạng, kích thước, thứ tự đỉnh không đổi) và badge đi theo polygon. Vùng bắt 13 px quanh badge, tính là một phần của region đang edit.",
+   "source_refs": [
+    "§AI01VE.5.4-p1"
+   ],
+   "actors": [
+    "Người dùng"
+   ],
+   "preconditions": [
+    "Region PN đang ở chế độ edit"
+   ],
+   "business_rules": [
+    {
+     "id": "BR-AI01VE-AI01-013-1",
+     "text": "Chỉ badge của region đang edit là tay kéo; badge của các region khác không tương tác."
+    },
+    {
+     "id": "BR-AI01VE-AI01-013-2",
+     "text": "Badge đang edit có vòng dày hơn màu nhãn và biểu tượng move nhỏ."
+    },
+    {
+     "id": "BR-AI01VE-AI01-013-3",
+     "text": "Con trỏ là bàn tay mở khi hover badge, bàn tay nắm khi đang kéo."
+    },
+    {
+     "id": "BR-AI01VE-AI01-013-4",
+     "text": "Kéo badge tịnh tiến mọi đỉnh cùng một delta; hình dạng, kích thước, thứ tự đỉnh không đổi; badge đi theo polygon."
+    },
+    {
+     "id": "BR-AI01VE-AI01-013-5",
+     "text": "Vùng bắt (hit area) là 13 px (màn hình) quanh badge."
+    },
+    {
+     "id": "BR-AI01VE-AI01-013-6",
+     "text": "Vùng badge tính là một phần của region đang edit: nhấn vào đó không kết thúc edit mode."
+    },
+    {
+     "id": "BR-AI01VE-AI01-013-7",
+     "text": "Chế độ edit thắng công cụ vẽ đang chọn."
+    },
+    {
+     "id": "BR-AI01VE-AI01-013-8",
+     "text": "Selection và edit mode được giữ sau khi kéo."
+    }
+   ],
+   "acceptance_criteria": [
+    {
+     "id": "AC-AI01VE-AI01-013-1",
+     "text": "Ở edit mode, badge hiện vòng dày màu nhãn và biểu tượng move; hover đổi con trỏ thành bàn tay mở; kéo đổi thành bàn tay nắm."
+    },
+    {
+     "id": "AC-AI01VE-AI01-013-2",
+     "text": "Kéo badge: mọi đỉnh dịch cùng một delta, hình không biến dạng, badge theo polygon."
+    },
+    {
+     "id": "AC-AI01VE-AI01-013-3",
+     "text": "Nhấn trong 13 px quanh badge không kết thúc edit mode."
+    },
+    {
+     "id": "AC-AI01VE-AI01-013-4",
+     "text": "Khi đang chọn công cụ vẽ nhưng region ở edit mode, kéo badge vẫn di chuyển region (không bắt đầu hình mới)."
+    },
+    {
+     "id": "AC-AI01VE-AI01-013-5",
+     "text": "Badge của region không ở edit mode không kéo được."
+    },
+    {
+     "id": "AC-AI01VE-AI01-013-6",
+     "text": "Sau khi kéo, region vẫn được chọn và vẫn ở edit mode."
+    }
+   ],
+   "related_req_ids": [
+    "REQ-AI01VE-AI01-011",
+    "REQ-AI01VE-AI01-012",
+    "REQ-AI01VE-AI01-014"
+   ],
+   "ambiguities": [
+    "Spec không nêu kích thước/hình dáng chính xác của vòng dày và biểu tượng move.",
+    "Spec không nêu một lần kéo badge là một bước undo hay không (chỉ nêu cho kéo đỉnh và kéo trong region; quy tắc chung ở mục Edit drags nêu 'valid drag là một bước undo')."
+   ]
+  },
+  "related_requirements": [
+   {
+    "id": "REQ-AI01VE-AI01-011",
+    "title": "Chọn region và sửa đỉnh (Move vertex) ở chế độ edit",
+    "type": "functional",
+    "module": "AI01",
+    "description": "Chọn region bằng click vào region hoặc dòng bảng. Kéo đỉnh của region đang edit để di chuyển đỉnh, mỗi lần kéo là một bước undo. Các thao tác sửa hình chỉ khả dụng ở chế độ edit.",
+    "source_refs": [
+     "§AI01VE.5.4-p1"
+    ],
+    "actors": [
+     "Người dùng"
+    ],
+    "preconditions": [
+     "Region PN đang được chọn và ở chế độ edit (đối với kéo đỉnh)"
+    ],
+    "business_rules": [
+     {
+      "id": "BR-AI01VE-AI01-011-1",
+      "text": "Select: click vào region hoặc click dòng bảng của region."
+     },
+     {
+      "id": "BR-AI01VE-AI01-011-2",
+      "text": "Move vertex chỉ hoạt động ở chế độ edit: kéo một đỉnh của region đang edit."
+     },
+     {
+      "id": "BR-AI01VE-AI01-011-3",
+      "text": "Mỗi lần kéo đỉnh là một bước undo."
+     }
+    ],
+    "acceptance_criteria": [
+     {
+      "id": "AC-AI01VE-AI01-011-1",
+      "text": "Click region trên ảnh hoặc dòng bảng tương ứng: region được chọn."
+     },
+     {
+      "id": "AC-AI01VE-AI01-011-2",
+      "text": "Ở edit mode, kéo một đỉnh sang vị trí hợp lệ: đỉnh di chuyển, hình cập nhật."
+     },
+     {
+      "id": "AC-AI01VE-AI01-011-3",
+      "text": "Một lần kéo đỉnh tạo đúng một bước undo; Ctrl+Z hoàn tác cả lần kéo."
+     },
+     {
+      "id": "AC-AI01VE-AI01-011-4",
+      "text": "Ngoài edit mode, kéo đỉnh không di chuyển đỉnh."
+     }
+    ],
+    "related_req_ids": [
+     "REQ-AI01VE-AI01-012",
+     "REQ-AI01VE-AI01-013",
+     "REQ-AI01VE-AI01-014",
+     "REQ-AI01VE-AI01-020"
+    ],
+    "ambiguities": [
+     "Spec này không mô tả cách vào/ra chế độ edit (chỉ tham chiếu D-32); cần xác nhận.",
+     "Spec nêu 'Select: Click region' nhưng không nêu điều kiện (ví dụ đang chọn công cụ vẽ) trong các đoạn này."
+    ]
+   },
+   {
+    "id": "REQ-AI01VE-AI01-012",
+    "title": "Di chuyển cả polygon bằng kéo bên trong region (edit mode)",
+    "type": "functional",
+    "module": "AI01",
+    "description": "Ở chế độ edit, kéo bên trong region đang edit sẽ di chuyển cả polygon; mỗi lần kéo là một bước undo.",
+    "source_refs": [
+     "§AI01VE.5.4-p1"
+    ],
+    "actors": [
+     "Người dùng"
+    ],
+    "preconditions": [
+     "Region PN đang ở chế độ edit"
+    ],
+    "business_rules": [
+     {
+      "id": "BR-AI01VE-AI01-012-1",
+      "text": "Move whole polygon chỉ hoạt động ở chế độ edit: kéo bên trong region đang edit."
+     },
+     {
+      "id": "BR-AI01VE-AI01-012-2",
+      "text": "Mỗi lần kéo là một bước undo."
+     }
+    ],
+    "acceptance_criteria": [
+     {
+      "id": "AC-AI01VE-AI01-012-1",
+      "text": "Ở edit mode, kéo bên trong region tới vị trí hợp lệ: toàn bộ polygon tịnh tiến theo."
+     },
+     {
+      "id": "AC-AI01VE-AI01-012-2",
+      "text": "Một lần kéo là một bước undo."
+     },
+     {
+      "id": "AC-AI01VE-AI01-012-3",
+      "text": "Ngoài edit mode, kéo bên trong region không di chuyển region."
+     }
+    ],
+    "related_req_ids": [
+     "REQ-AI01VE-AI01-011",
+     "REQ-AI01VE-AI01-013",
+     "REQ-AI01VE-AI01-014"
+    ],
+    "ambiguities": []
+   },
+   {
+    "id": "REQ-AI01VE-AI01-014",
+    "title": "Quy tắc chung của các thao tác kéo khi edit: ưu tiên bắt, ngưỡng kéo, cảnh báo trực tiếp, từ chối khi thả",
+    "type": "functional",
+    "module": "AI01",
+    "description": "Thứ tự ưu tiên bắt: badge → đỉnh (8 px) → cạnh (6 px, hai phía đường, thêm đỉnh) → bên trong region. Kéo chỉ bắt đầu sau khi con trỏ di chuyển quá ngưỡng QApplication::startDragDistance(); click dưới ngưỡng không làm gì (trên cạnh thì thêm đỉnh). Khi kéo mà hình ra ngoài ảnh hoặc tự cắt thì hiển thị viền đứt đỏ kèm gợi ý (không clamp trực tiếp). Khi thả, hình vi phạm bị từ chối và quay về hình cũ kèm gợi ý. Kéo hợp lệ là một bước undo và chuyển Auto → Manual.",
+    "source_refs": [
+     "§AI01VE.5.4-p1"
+    ],
+    "actors": [
+     "Người dùng"
+    ],
+    "preconditions": [
+     "Region PN đang ở chế độ edit"
+    ],
+    "business_rules": [
+     {
+      "id": "BR-AI01VE-AI01-014-1",
+      "text": "Thứ tự ưu tiên bắt: badge, rồi đỉnh (8 px), rồi cạnh (6 px, hai phía đường), rồi bên trong region."
+     },
+     {
+      "id": "BR-AI01VE-AI01-014-2",
+      "text": "Kéo chỉ bắt đầu sau khi con trỏ di chuyển quá ngưỡng hệ thống QApplication::startDragDistance()."
+     },
+     {
+      "id": "BR-AI01VE-AI01-014-3",
+      "text": "Click dưới ngưỡng kéo không làm gì; trên cạnh thì thêm đỉnh."
+     },
+     {
+      "id": "BR-AI01VE-AI01-014-4",
+      "text": "Khi đang kéo, hình ra ngoài ảnh hoặc tự cắt được hiển thị bằng viền đứt đỏ kèm gợi ý (cảnh báo trực tiếp, không clamp trực tiếp)."
+     },
+     {
+      "id": "BR-AI01VE-AI01-014-5",
+      "text": "Khi thả, hình ra ngoài ảnh hoặc tự cắt bị từ chối: region quay về hình trước đó và hiển thị gợi ý."
+     },
+     {
+      "id": "BR-AI01VE-AI01-014-6",
+      "text": "Một lần kéo hợp lệ là một bước undo."
+     },
+     {
+      "id": "BR-AI01VE-AI01-014-7",
+      "text": "Một lần kéo hợp lệ chuyển Source từ Auto sang Manual."
+     }
+    ],
+    "acceptance_criteria": [
+     {
+      "id": "AC-AI01VE-AI01-014-1",
+      "text": "Nhấn tại vị trí vừa trong vùng badge vừa gần đỉnh: ưu tiên badge; gần đỉnh (≤ 8 px) và gần cạnh: ưu tiên đỉnh."
+     },
+     {
+      "id": "AC-AI01VE-AI01-014-2",
+      "text": "Di chuyển con trỏ dưới ngưỡng kéo hệ thống rồi thả: không có thay đổi hình (trừ thêm đỉnh khi ở trên cạnh)."
+     },
+     {
+      "id": "AC-AI01VE-AI01-014-3",
+      "text": "Kéo đỉnh ra ngoài ảnh: hiện viền đứt đỏ và gợi ý; thả ra thì region trở về hình cũ và hiện gợi ý."
+     },
+     {
+      "id": "AC-AI01VE-AI01-014-4",
+      "text": "Kéo đỉnh khiến hình tự cắt: hiện viền đứt đỏ và gợi ý; thả ra thì region trở về hình cũ."
+     },
+     {
+      "id": "AC-AI01VE-AI01-014-5",
+      "text": "Kéo hợp lệ một region Auto: Source chuyển thành Manual và thêm đúng một bước undo."
+     }
+    ],
+    "related_req_ids": [
+     "REQ-AI01VE-AI01-007",
+     "REQ-AI01VE-AI01-008",
+     "REQ-AI01VE-AI01-011",
+     "REQ-AI01VE-AI01-012",
+     "REQ-AI01VE-AI01-013",
+     "REQ-AI01VE-AI01-015",
+     "REQ-AI01VE-AI01-020"
+    ],
+    "ambiguities": [
+     "Spec không nêu nội dung gợi ý (hint) khi hình ra ngoài ảnh hoặc tự cắt lúc kéo/từ chối.",
+     "Giá trị ngưỡng startDragDistance phụ thuộc hệ thống, spec không nêu số px cụ thể.",
+     "Spec không nêu vùng bắt 'cạnh 6 px' khi hai cạnh/đỉnh chồng lấn nhau ngoài quy tắc ưu tiên đỉnh trước cạnh."
+    ]
+   }
+  ],
+  "role_matrix": [
+   {
+    "role": "Người dùng (annotator, 'the user' trong spec)",
+    "allowed_actions": [
+     "Chọn component (Polygon, Key Point) và nhãn PN",
+     "Vẽ region PN bằng Polygon hoặc Key Point",
+     "Chọn region bằng click vào region hoặc dòng bảng",
+     "Sửa region ở chế độ edit: kéo đỉnh, kéo cả polygon, kéo bằng badge, thêm đỉnh, xóa đỉnh",
+     "Sao chép / dán một hoặc nhiều region (Ctrl+C / Ctrl+V)",
+     "Ẩn / hiện region bằng biểu tượng mắt",
+     "Xóa region bằng phím Delete hoặc biểu tượng thùng rác, hoàn tác bằng toast Undo"
+    ],
+    "denied_actions": []
+   },
+   {
+    "role": "AI (nguồn Auto)",
+    "allowed_actions": [
+     "Sinh region có Source = Auto"
+    ],
+    "denied_actions": []
+   }
+  ],
+  "open_questions": [
+   {
+    "id": "Q-AI01VE-003",
+    "question": "Chế độ edit được vào và thoát bằng thao tác nào trong AI-01 (spec này chỉ tham chiếu D-32 mà không mô tả)? Click chọn region trên ảnh có điều kiện gì khi đang chọn công cụ vẽ?",
+    "source_refs": [
+     "§AI01VE.5.4-p1"
+    ],
+    "impacted_req_ids": [
+     "REQ-AI01VE-AI01-011",
+     "REQ-AI01VE-AI01-012",
+     "REQ-AI01VE-AI01-013",
+     "REQ-AI01VE-AI01-015",
+     "REQ-AI01VE-AI01-016"
+    ]
+   }
+  ]
+ }
+}

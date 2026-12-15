@@ -1,0 +1,202 @@
+{
+ "task_id": "design-r0-REQ-AI01EVAL-WELLLOCK-012",
+ "agent": "testgen:test-designer",
+ "run_dir": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01EVAL",
+ "output": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01EVAL\\work\\out\\design-r0-REQ-AI01EVAL-WELLLOCK-012.json",
+ "schema": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\schemas\\design_result.json",
+ "read": [
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01EVAL\\context\\shared.md",
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01EVAL\\spec_tagged.md",
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\templates\\testcases\\tc-ai-01-pn.json"
+ ],
+ "spec_id": "AI01EVAL",
+ "context_hash": "7b478112625162f77cb53cecc22039430711d0858131afa94727456533150ed1",
+ "extra_hash": "baa0e07a3481476f8c2221cf8bf24a8fc1ad078adc9768dd8b73ae9075edfc36",
+ "data": {
+  "requirement": {
+   "id": "REQ-AI01EVAL-WELLLOCK-012",
+   "title": "Cách hiển thị tên người giữ khóa và định dạng giờ",
+   "type": "functional",
+   "module": "WELLLOCK",
+   "description": "Người giữ khóa hiển thị là tên PC kèm ` (user <app user>)` khi có app user đăng nhập, hoặc `an unknown PC` khi file khóa không đọc được. Thời gian hiển thị `HH:mm` nếu là hôm nay, ngược lại `yyyy-MM-dd HH:mm`.",
+   "source_refs": [
+    "§AI01EVAL.14.11-p4"
+   ],
+   "actors": [
+    "Annotator"
+   ],
+   "preconditions": [],
+   "business_rules": [
+    {
+     "id": "BR-AI01EVAL-WELLLOCK-012-1",
+     "text": "Holder = tên PC + ` (user <app user>)` khi có app user đăng nhập."
+    },
+    {
+     "id": "BR-AI01EVAL-WELLLOCK-012-2",
+     "text": "Không có app user: chỉ hiển thị tên PC (suy từ điều kiện 'when an app user is logged in')."
+    },
+    {
+     "id": "BR-AI01EVAL-WELLLOCK-012-3",
+     "text": "File khóa không đọc được: holder là `an unknown PC`."
+    },
+    {
+     "id": "BR-AI01EVAL-WELLLOCK-012-4",
+     "text": "Giờ trong ngày hôm nay: `HH:mm`."
+    },
+    {
+     "id": "BR-AI01EVAL-WELLLOCK-012-5",
+     "text": "Giờ ở ngày khác: `yyyy-MM-dd HH:mm`."
+    }
+   ],
+   "acceptance_criteria": [
+    {
+     "id": "AC-AI01EVAL-WELLLOCK-012-1",
+     "text": "PC-LAB2 với app user astec: hiển thị `PC-LAB2 (user astec)`."
+    },
+    {
+     "id": "AC-AI01EVAL-WELLLOCK-012-2",
+     "text": "PC-LAB2 không có app user: hiển thị `PC-LAB2`."
+    },
+    {
+     "id": "AC-AI01EVAL-WELLLOCK-012-3",
+     "text": "File khóa hỏng: hiển thị `an unknown PC`."
+    },
+    {
+     "id": "AC-AI01EVAL-WELLLOCK-012-4",
+     "text": "Khóa mở lúc 10:15 hôm nay: `10:15`; mở ngày hôm trước: `yyyy-MM-dd 10:15`."
+    }
+   ],
+   "related_req_ids": [
+    "REQ-AI01EVAL-WELLLOCK-011"
+   ],
+   "ambiguities": [
+    "Spec không nêu múi giờ dùng để xác định 'today' (giờ local của PC xem hay PC giữ khóa) và cách xử lý khi hai PC lệch giờ."
+   ]
+  },
+  "related_requirements": [
+   {
+    "id": "REQ-AI01EVAL-WELLLOCK-011",
+    "title": "Bảng thông báo khóa well (tiếng Anh, tr())",
+    "type": "functional",
+    "module": "WELLLOCK",
+    "description": "Các văn bản banner, từ chối, hỏi xác nhận, mất khóa, có thể sửa lại và reload phải dùng đúng chuỗi tiếng Anh của bảng thông báo.",
+    "source_refs": [
+     "§AI01EVAL.14.11-p3"
+    ],
+    "actors": [
+     "Annotator – PC giữ khóa",
+     "Annotator – PC chỉ xem"
+    ],
+    "preconditions": [],
+    "business_rules": [
+     {
+      "id": "BR-AI01EVAL-WELLLOCK-011-1",
+      "text": "Banner, held: `View only – well 03 is being edited on PC-LAB2 (user astec) since 10:15`."
+     },
+     {
+      "id": "BR-AI01EVAL-WELLLOCK-011-2",
+      "text": "Banner, expired: `View only – the lock of PC-LAB2 (user astec) expired, last seen 10:15`."
+     },
+     {
+      "id": "BR-AI01EVAL-WELLLOCK-011-3",
+      "text": "Banner, not checkable: `View only – the well lock cannot be checked: <error>`."
+     },
+     {
+      "id": "BR-AI01EVAL-WELLLOCK-011-4",
+      "text": "Banner, idle: `View only – the lock was released after 10 min without input`."
+     },
+     {
+      "id": "BR-AI01EVAL-WELLLOCK-011-5",
+      "text": "Banner buttons: `Retry` · `Take over` (Take over chỉ cho held / expired)."
+     },
+     {
+      "id": "BR-AI01EVAL-WELLLOCK-011-6",
+      "text": "Refused action: `Well 03 is being edited on PC-LAB2 (user astec) since 10:15 – view only`; not checkable: `Well 03: the well lock cannot be checked – view only`."
+     },
+     {
+      "id": "BR-AI01EVAL-WELLLOCK-011-7",
+      "text": "Take over, held: `Take over well 03 from PC-LAB2 (user astec) (active 1 min ago)?` + `Their unsaved changes may be lost.` (Yes / No, mặc định No)."
+     },
+     {
+      "id": "BR-AI01EVAL-WELLLOCK-011-8",
+      "text": "Take over, expired: `Take over well 03 from PC-LAB2 (user astec) (last seen 10:15)?`."
+     },
+     {
+      "id": "BR-AI01EVAL-WELLLOCK-011-9",
+      "text": "Lock lost: `Well 03 was taken over by PC-LAB3 (user astec) – your last changes were not saved`."
+     },
+     {
+      "id": "BR-AI01EVAL-WELLLOCK-011-10",
+      "text": "Lock lost, other well: `Not saved – n file(s): the well is now edited on PC-LAB3`."
+     },
+     {
+      "id": "BR-AI01EVAL-WELLLOCK-011-11",
+      "text": "Editable again: `Well 03 is now editable` (+ ` – reloaded, changed on another PC`)."
+     },
+     {
+      "id": "BR-AI01EVAL-WELLLOCK-011-12",
+      "text": "Reloaded on select: `Well 03 reloaded – changed on another PC`."
+     }
+    ],
+    "acceptance_criteria": [
+     {
+      "id": "AC-AI01EVAL-WELLLOCK-011-1",
+      "text": "Mỗi tình huống kích hoạt đúng một chuỗi thông báo tương ứng, đúng nguyên văn, đúng dấu gạch ngang `–`."
+     },
+     {
+      "id": "AC-AI01EVAL-WELLLOCK-011-2",
+      "text": "Các giá trị thay đổi theo ngữ cảnh (số well `03`, tên PC, user, giờ, n) được điền đúng."
+     },
+     {
+      "id": "AC-AI01EVAL-WELLLOCK-011-3",
+      "text": "Hộp Take over held có hai nút Yes/No và No là mặc định."
+     }
+    ],
+    "related_req_ids": [
+     "REQ-AI01EVAL-WELLLOCK-004",
+     "REQ-AI01EVAL-WELLLOCK-005",
+     "REQ-AI01EVAL-WELLLOCK-006",
+     "REQ-AI01EVAL-WELLLOCK-008"
+    ],
+    "ambiguities": [
+     "Chưa có văn bản cho toast từ chối khi khóa ở trạng thái 'expired' hoặc 'idle' (xem Q-009).",
+     "Chuỗi dùng ví dụ giá trị (03, PC-LAB2, astec, 10:15); không nêu rõ cách xử lý khi tên PC/user có ký tự đặc biệt hoặc rất dài."
+    ]
+   }
+  ],
+  "role_matrix": [
+   {
+    "role": "Annotator – PC giữ khóa well (editor)",
+    "allowed_actions": [
+     "Khóa/mở khóa frame bằng nút Frame review (AI-01/02/05/09)",
+     "Đặt/xóa giá trị annotator trong panel Evaluation (AI-01/02)",
+     "Vẽ, sửa, thêm/xóa đỉnh, đổi label, Delete, paste, Hide/Show, grade, sửa interval/stage, AI-08/AI-10 Save",
+     "Sync AI Data, Undo/Redo",
+     "Upload Annotation Data (gửi thư mục feedback/)",
+     "Điều hướng well/frame/slice/module, timeline, chọn dòng bảng, zoom/pan, copy"
+    ],
+    "denied_actions": [
+     "Ghi file khi khóa đã bị PC khác chiếm (thay đổi chưa ghi bị bỏ)"
+    ]
+   },
+   {
+    "role": "Annotator – PC chỉ xem (view only)",
+    "allowed_actions": [
+     "Điều hướng well/frame/slice/module, timeline",
+     "Chọn dòng trong bảng, zoom/pan, copy",
+     "Retry lấy khóa nếu khóa trống",
+     "Take over khi khóa held hoặc expired (có xác nhận, mặc định No)"
+    ],
+    "denied_actions": [
+     "Vẽ, sửa, thêm/xóa đỉnh, đổi label, Delete, paste, Hide/Show, grade",
+     "Đặt giá trị Evaluation",
+     "Sửa interval/stage, AI-08/AI-10 Save",
+     "Sync AI Data",
+     "Đổi Frame review (khóa/mở khóa frame)",
+     "Undo/Redo"
+    ]
+   }
+  ],
+  "open_questions": []
+ }
+}

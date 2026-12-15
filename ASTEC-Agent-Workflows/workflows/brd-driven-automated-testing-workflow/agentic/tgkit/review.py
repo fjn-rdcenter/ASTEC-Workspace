@@ -96,6 +96,13 @@ def load_state(run_dir: Path) -> tuple[RunBundle, ReviewState | None, RunBundle 
     return bundle, state, reviewed, state.base_bundle_sha256 != sha256_file(p["bundle"])
 
 
+def build_coverage(bundle: RunBundle, approved_tcs: list[TestCase]) -> CoverageReport:
+    """Coverage trên tập case ĐÃ DUYỆT: gap tính lại bằng code + gap LLM/consolidation giữ nguyên từ lúc chạy."""
+    cov = checks.compute_coverage(bundle.analysis, approved_tcs, bundle.paragraph_ids)
+    cov.gaps += [x for x in bundle.coverage.gaps if x.kind not in RECOMPUTED_GAP_KINDS]
+    return cov
+
+
 def working_for_export(run_dir: Path) -> tuple[RunBundle, ReviewState | None]:
     """Bundle + trạng thái duyệt dùng để xuất Excel.
 
@@ -191,7 +198,7 @@ def _rows(wb, sheet: str, required: list[str], errors: list[str]):
 def import_review(run_dir: Path, xlsx: Path | None = None) -> dict:
     p = _paths(run_dir)
     xlsx = xlsx or run_dir / "testcases.xlsx"
-    bundle, _state, reviewed, stale = load_state(run_dir)
+    bundle, prev_state, reviewed, stale = load_state(run_dir)
     working = reviewed if (reviewed is not None and not stale) else bundle
     a = bundle.analysis
     req_ids = {r.id for r in a.requirements}
@@ -262,7 +269,9 @@ def import_review(run_dir: Path, xlsx: Path | None = None) -> dict:
         if v[COL_Q_ID] in q_ids and v[COL_ANSWER]:
             answers[v[COL_Q_ID]] = v[COL_ANSWER]
 
-    gap_ids = {g.id for g in bundle.coverage.gaps}
+    # Gap hợp lệ = gap tính trên case ĐÃ DUYỆT sau lần import này (giống cổng duyệt)
+    approved_now = [tc for tc in tcs if reviews[tc.id].status == ReviewStatus.approved]
+    gap_ids = {g.id for g in build_coverage(bundle, approved_now).gaps}
     gaps: dict[str, GapReview] = {}
     for n, v in _rows(wb, GAP_SHEET, [COL_GAP_ID, COL_DECISION, COL_GAP_NOTE], errors):
         d = _GAP_ALIASES.get(v[COL_DECISION].lower())
@@ -290,6 +299,13 @@ def import_review(run_dir: Path, xlsx: Path | None = None) -> dict:
     p["reviewed"].write_text(new_reviewed.model_dump_json(indent=2), encoding="utf-8")
     p["state"].write_text(state.model_dump_json(indent=2), encoding="utf-8")
 
+    # Chuyển trạng thái duyệt so với lần import trước (case mới coi như xuất phát từ "chưa duyệt")
+    prev_status = prev_state.test_cases if prev_state else {}
+    transitions: dict[str, list[str]] = {}
+    for tid, r in reviews.items():
+        before = prev_status.get(tid, TCReview()).status
+        if before != r.status:
+            transitions.setdefault(f"{before.value} -> {r.status.value}", []).append(tid)
     summary = {
         "imported_at": state.imported_at,
         "file": str(xlsx),
@@ -297,6 +313,7 @@ def import_review(run_dir: Path, xlsx: Path | None = None) -> dict:
         "changed": [t.id for t in tcs if t.id in old and old[t.id] != t],
         "removed_from_excel": removed,
         "status": dict(Counter(r.status.value for r in reviews.values())),
+        "status_transitions": {k: {"count": len(v), "ids": v} for k, v in transitions.items()},
         "answers": len(answers),
         "gap_decisions": len(gaps),
     }
@@ -355,9 +372,7 @@ def check_gate(run_dir: Path) -> Gate:
     if not g.approved_tcs:
         g.blockers.append("Không có test case nào được duyệt")
 
-    # Coverage tính lại trên tập case ĐÃ DUYỆT; gap LLM/consolidation giữ nguyên từ lúc chạy
-    cov = checks.compute_coverage(b.analysis, g.approved_tcs, b.paragraph_ids)
-    cov.gaps += [x for x in b.coverage.gaps if x.kind not in RECOMPUTED_GAP_KINDS]
+    cov = build_coverage(b, g.approved_tcs)
     g.coverage = cov
     open_gaps = []
     for x in cov.gaps:
@@ -441,6 +456,11 @@ def export(run_dir: Path) -> dict:
     """Xuất testcases.xlsx + checklist.md. Nếu đã import kết quả duyệt, Excel được điền sẵn
     trạng thái duyệt/câu trả lời/quyết định gap để QA làm tiếp vòng sau."""
     bundle, state = working_for_export(run_dir)
+    if state is not None:
+        # Sheet Coverage phải liệt kê đúng các gap tính trên case đã duyệt (kể cả gap tính lại bằng code)
+        approved = [tc for tc in bundle.all_test_cases()
+                    if state.test_cases.get(tc.id, TCReview()).status == ReviewStatus.approved]
+        bundle = bundle.model_copy(update={"coverage": build_coverage(bundle, approved)})
     xlsx = run_dir / "testcases.xlsx"
     m = Manifest(run_dir)
     out: dict = {}

@@ -1,0 +1,276 @@
+{
+ "task_id": "design-r0-REQ-AI01VE-AI01-021",
+ "agent": "testgen:test-designer",
+ "run_dir": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01VE",
+ "output": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01VE\\work\\out\\design-r0-REQ-AI01VE-AI01-021.json",
+ "schema": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\schemas\\design_result.json",
+ "read": [
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01VE\\context\\shared.md",
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01VE\\spec_tagged.md",
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\templates\\testcases\\tc-ai-01-pn.json"
+ ],
+ "spec_id": "AI01VE",
+ "context_hash": "2fbb6a1b44a682f46a69fe57f73b8176a413686bfa35fb06d3be1b4c0d39e410",
+ "extra_hash": "baa0e07a3481476f8c2221cf8bf24a8fc1ad078adc9768dd8b73ae9075edfc36",
+ "data": {
+  "requirement": {
+   "id": "REQ-AI01VE-AI01-021",
+   "title": "Ẩn/hiện và xóa region qua biểu tượng trên dòng bảng",
+   "type": "functional",
+   "module": "AI01",
+   "description": "Biểu tượng mắt trên dòng bảng ẩn/hiện region. Xóa region bằng chọn + phím Delete hoặc biểu tượng thùng rác, kèm toast Undo.",
+   "source_refs": [
+    "§AI01VE.5.4-p2"
+   ],
+   "actors": [
+    "Người dùng"
+   ],
+   "preconditions": [
+    "Có ít nhất một region PN trong bảng"
+   ],
+   "business_rules": [
+    {
+     "id": "BR-AI01VE-AI01-021-1",
+     "text": "Hide / show: dùng biểu tượng mắt trên dòng bảng."
+    },
+    {
+     "id": "BR-AI01VE-AI01-021-2",
+     "text": "Remove: chọn region + phím Delete, hoặc biểu tượng thùng rác, kèm toast Undo."
+    }
+   ],
+   "acceptance_criteria": [
+    {
+     "id": "AC-AI01VE-AI01-021-1",
+     "text": "Bấm biểu tượng mắt trên dòng: region đổi giữa trạng thái ẩn và hiện (trường hidden đổi)."
+    },
+    {
+     "id": "AC-AI01VE-AI01-021-2",
+     "text": "Bấm biểu tượng thùng rác: region bị xóa và hiện toast có nút Undo."
+    },
+    {
+     "id": "AC-AI01VE-AI01-021-3",
+     "text": "Chọn region rồi nhấn Delete: region bị xóa và hiện toast có nút Undo."
+    }
+   ],
+   "related_req_ids": [
+    "REQ-AI01VE-AI01-022",
+    "REQ-AI01VE-AI01-023"
+   ],
+   "ambiguities": [
+    "Spec không nêu hiệu ứng cụ thể của ẩn region trên ảnh (có vẽ hay không) và trên bảng trong các đoạn này.",
+    "Spec không nêu thời gian hiển thị toast Undo ở các đoạn này."
+   ]
+  },
+  "related_requirements": [
+   {
+    "id": "REQ-AI01VE-AI01-022",
+    "title": "Phím Delete xóa region đang chọn",
+    "type": "functional",
+    "module": "AI01",
+    "description": "Phím Delete xóa region đang chọn (SelectedRegion) của module hiện tại, giống biểu tượng thùng rác: một bước undo (AiRemoveRegionCommand), toast `Region removed` có Undo. Hoạt động cả khi region không ở frame + slice đang hiển thị hoặc đang ẩn. Region đang edit cũng bị xóa; edit mode và selection kết thúc. Bị bỏ qua trong một số trạng thái; chỉ hoạt động trên tab Feedback, module cho phép vẽ, và không kích hoạt khi đang gõ vào ô văn bản.",
+    "source_refs": [
+     "§AI01VE.5.4-p3"
+    ],
+    "actors": [
+     "Người dùng"
+    ],
+    "preconditions": [
+     "Đang ở tab Feedback, module AI-01 (vẽ được bật)"
+    ],
+    "business_rules": [
+     {
+      "id": "BR-AI01VE-AI01-022-1",
+      "text": "Delete xóa region đang chọn của module hiện tại, giống thùng rác trên dòng."
+     },
+     {
+      "id": "BR-AI01VE-AI01-022-2",
+      "text": "Thao tác xóa là một bước undo (AiRemoveRegionCommand)."
+     },
+     {
+      "id": "BR-AI01VE-AI01-022-3",
+      "text": "Sau khi xóa hiện toast `Region removed` có Undo."
+     },
+     {
+      "id": "BR-AI01VE-AI01-022-4",
+      "text": "Hoạt động dù region có nằm trên frame + slice đang hiển thị hay không, và cả khi region đang ẩn."
+     },
+     {
+      "id": "BR-AI01VE-AI01-022-5",
+      "text": "Không chọn gì thì Delete không làm gì (im lặng)."
+     },
+     {
+      "id": "BR-AI01VE-AI01-022-6",
+      "text": "Region đang ở edit mode cũng bị xóa; edit mode và selection kết thúc."
+     },
+     {
+      "id": "BR-AI01VE-AI01-022-7",
+      "text": "Delete bị bỏ qua khi đang vẽ hình dở (Key Point / Polygon)."
+     },
+     {
+      "id": "BR-AI01VE-AI01-022-8",
+      "text": "Delete bị bỏ qua khi một edit drag đang được nhấn hoặc đang diễn ra."
+     },
+     {
+      "id": "BR-AI01VE-AI01-022-9",
+      "text": "Delete bị bỏ qua khi một timeline drag đang diễn ra."
+     },
+     {
+      "id": "BR-AI01VE-AI01-022-10",
+      "text": "Delete chỉ hoạt động trên tab Feedback và trong module mà việc vẽ được bật."
+     },
+     {
+      "id": "BR-AI01VE-AI01-022-11",
+      "text": "Delete không kích hoạt khi đang gõ trong ô văn bản."
+     }
+    ],
+    "acceptance_criteria": [
+     {
+      "id": "AC-AI01VE-AI01-022-1",
+      "text": "Chọn region, nhấn Delete: region và dòng bảng bị xóa, toast `Region removed` có nút Undo."
+     },
+     {
+      "id": "AC-AI01VE-AI01-022-2",
+      "text": "Bấm Undo (hoặc Ctrl+Z): region được khôi phục; một bước undo duy nhất."
+     },
+     {
+      "id": "AC-AI01VE-AI01-022-3",
+      "text": "Chọn dòng của region ở frame/slice khác rồi nhấn Delete: region vẫn bị xóa."
+     },
+     {
+      "id": "AC-AI01VE-AI01-022-4",
+      "text": "Chọn region đang ẩn rồi nhấn Delete: region vẫn bị xóa."
+     },
+     {
+      "id": "AC-AI01VE-AI01-022-5",
+      "text": "Region đang ở edit mode, nhấn Delete: region bị xóa, edit mode và selection kết thúc."
+     },
+     {
+      "id": "AC-AI01VE-AI01-022-6",
+      "text": "Không chọn region nào, nhấn Delete: không có gì xảy ra."
+     },
+     {
+      "id": "AC-AI01VE-AI01-022-7",
+      "text": "Đang vẽ dở, đang giữ chuột kéo edit, hoặc đang kéo timeline: Delete không xóa gì."
+     },
+     {
+      "id": "AC-AI01VE-AI01-022-8",
+      "text": "Đang gõ trong ô văn bản (ví dụ Memo): Delete chỉ xóa ký tự, không xóa region."
+     },
+     {
+      "id": "AC-AI01VE-AI01-022-9",
+      "text": "Ở tab khác Feedback: Delete không xóa region."
+     }
+    ],
+    "related_req_ids": [
+     "REQ-AI01VE-AI01-016",
+     "REQ-AI01VE-AI01-021"
+    ],
+    "ambiguities": [
+     "Spec không nêu thời gian hiển thị toast ('a few seconds' ở nơi khác, không có trong các đoạn này).",
+     "Spec không nêu hành vi toast Undo tiếp theo (Undone / Redo) trong các đoạn này."
+    ]
+   },
+   {
+    "id": "REQ-AI01VE-AI01-023",
+    "title": "Mô hình dữ liệu Region của AI-01",
+    "type": "constraint",
+    "module": "AI01",
+    "description": "Region gồm: id, module (AI01 | AI02 | AI05 | AI06), label, frame_time, frame_index, slice, slice_offset (µm), outer: Polygon, inner: Polygon|null (chỉ Ring), source (Auto|Manual), hidden, ai_original: Region|null. Region AI-01 là polygon đơn nên inner = null.",
+    "source_refs": [
+     "§AI01VE.5.4-p3",
+     "§AI01VE.0-p1",
+     "§AI01VE.5.2-p1"
+    ],
+    "actors": [],
+    "preconditions": [],
+    "business_rules": [
+     {
+      "id": "BR-AI01VE-AI01-023-1",
+      "text": "Region có các trường: id, module, label, frame_time, frame_index, slice, slice_offset (µm), outer, inner, source, hidden, ai_original."
+     },
+     {
+      "id": "BR-AI01VE-AI01-023-2",
+      "text": "module nhận một trong các giá trị AI01, AI02, AI05, AI06 (AI-01 PN dùng AI01)."
+     },
+     {
+      "id": "BR-AI01VE-AI01-023-3",
+      "text": "outer là Polygon; inner là Polygon hoặc null và chỉ dùng cho Ring (AI-01 không có Ring nên inner = null)."
+     },
+     {
+      "id": "BR-AI01VE-AI01-023-4",
+      "text": "source nhận Auto hoặc Manual."
+     },
+     {
+      "id": "BR-AI01VE-AI01-023-5",
+      "text": "ai_original là Region hoặc null."
+     },
+     {
+      "id": "BR-AI01VE-AI01-023-6",
+      "text": "Không có trường lưu công cụ vẽ (Polygon / Key Point) trong dữ liệu region."
+     }
+    ],
+    "acceptance_criteria": [
+     {
+      "id": "AC-AI01VE-AI01-023-1",
+      "text": "Region PN do người dùng vẽ có module = AI01, label = PN, source = Manual, inner = null, ai_original = null."
+     },
+     {
+      "id": "AC-AI01VE-AI01-023-2",
+      "text": "Region PN do AI sinh ra có source = Auto và ai_original = null cho đến khi người dùng sửa."
+     },
+     {
+      "id": "AC-AI01VE-AI01-023-3",
+      "text": "Mỗi region lưu frame_time, frame_index, slice, slice_offset của ảnh lúc tạo."
+     }
+    ],
+    "related_req_ids": [
+     "REQ-AI01VE-AI01-005",
+     "REQ-AI01VE-AI01-006",
+     "REQ-AI01VE-AI01-009",
+     "REQ-AI01VE-AI01-020"
+    ],
+    "ambiguities": [
+     "Spec không nêu định dạng/kiểu dữ liệu chi tiết của frame_time, frame_index, slice, slice_offset (đơn vị chỉ nêu µm cho slice_offset).",
+     "Spec không nêu giá trị mặc định của hidden khi tạo region (đoạn Paste chỉ nêu 'visible')."
+    ]
+   }
+  ],
+  "role_matrix": [
+   {
+    "role": "Người dùng (annotator, 'the user' trong spec)",
+    "allowed_actions": [
+     "Chọn component (Polygon, Key Point) và nhãn PN",
+     "Vẽ region PN bằng Polygon hoặc Key Point",
+     "Chọn region bằng click vào region hoặc dòng bảng",
+     "Sửa region ở chế độ edit: kéo đỉnh, kéo cả polygon, kéo bằng badge, thêm đỉnh, xóa đỉnh",
+     "Sao chép / dán một hoặc nhiều region (Ctrl+C / Ctrl+V)",
+     "Ẩn / hiện region bằng biểu tượng mắt",
+     "Xóa region bằng phím Delete hoặc biểu tượng thùng rác, hoàn tác bằng toast Undo"
+    ],
+    "denied_actions": []
+   },
+   {
+    "role": "AI (nguồn Auto)",
+    "allowed_actions": [
+     "Sinh region có Source = Auto"
+    ],
+    "denied_actions": []
+   }
+  ],
+  "open_questions": [
+   {
+    "id": "Q-AI01VE-007",
+    "question": "Ẩn region (eye icon) có tác dụng cụ thể gì trên ảnh và bảng, và giá trị mặc định của trường hidden khi tạo region là gì? Toast Undo hiển thị bao lâu?",
+    "source_refs": [
+     "§AI01VE.5.4-p2",
+     "§AI01VE.5.4-p3"
+    ],
+    "impacted_req_ids": [
+     "REQ-AI01VE-AI01-021",
+     "REQ-AI01VE-AI01-022",
+     "REQ-AI01VE-AI01-023"
+    ]
+   }
+  ]
+ }
+}

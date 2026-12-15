@@ -1,0 +1,437 @@
+{
+  "req_id": "REQ-AI01BANG-TIMELINE-010",
+  "test_cases": [
+    {
+      "id": "TC-AI01BANG-TIMELINE-010-01",
+      "title": "Press-and-drag trong vùng hợp lệ scrub tới frame cuối hợp lệ",
+      "req_ids": ["REQ-AI01BANG-TIMELINE-010", "REQ-AI01BANG-TIMELINE-012"],
+      "covers": ["BR-AI01BANG-TIMELINE-010-1"],
+      "type": "happy",
+      "priority": "high",
+      "technique": "EP (vùng hợp lệ), luồng scrub",
+      "preconditions": [
+        "Giếng hiện tại có 3 frame: F1 10:00, F2 12:00, F3 18:30 (frame cuối).",
+        "Đang ở F1 (10:00), không ở edit mode."
+      ],
+      "test_data": [
+        "Press tại 13:00 (vùng hợp lệ, ngoài hit area của marker tại 10:00).",
+        "Kéo ngang tới 17:00 rồi thả."
+      ],
+      "steps": [
+        {
+          "action": "Press chuột tại 13:00 trên dải label lane, giữ và kéo ngang tới 17:00.",
+          "expected": "Marker và viewer theo con trỏ, snap về frame hợp lệ gần nhất."
+        },
+        {
+          "action": "Thả chuột tại 17:00.",
+          "expected": "Viewer hiển thị F3 (18:30, frame 3/3); marker đặt tại 18:30."
+        }
+      ],
+      "expected_result": "Sau khi thả, viewer hiển thị F3 (18:30, frame 3/3) và marker đặt tại 18:30; marker không đặt giữa hai frame.",
+      "source_refs": ["§AI01BANG.3.1-p4"]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-010-02",
+      "title": "Vùng trước frame đầu và sau frame cuối được vẽ mờ, vùng hợp lệ không mờ",
+      "req_ids": ["REQ-AI01BANG-TIMELINE-010"],
+      "covers": ["BR-AI01BANG-TIMELINE-010-2"],
+      "type": "happy",
+      "priority": "medium",
+      "technique": "Kiểm tra hiển thị theo phạm vi hợp lệ",
+      "preconditions": [
+        "Giếng hiện tại có 3 frame: F1 10:00, F2 12:00, F3 18:30 (frame cuối).",
+        "Đang ở F2 (12:00)."
+      ],
+      "test_data": [
+        "Vùng trước F1: 00:00 đến 10:00 (ví dụ điểm 08:00).",
+        "Vùng sau F3: 18:30 đến 240 h (ví dụ điểm 20:00).",
+        "Vùng hợp lệ: 10:00 đến 18:30 (ví dụ điểm 13:00)."
+      ],
+      "steps": [
+        {
+          "action": "Nhìn dải timeline 0–240 h.",
+          "expected": "Vùng từ 00:00 đến trước 10:00 và vùng sau 18:30 đến 240 h được vẽ mờ (muted)."
+        },
+        {
+          "action": "Nhìn vùng 10:00 đến 18:30.",
+          "expected": "Vùng này không bị mờ, hiển thị như bình thường."
+        }
+      ],
+      "expected_result": "Vùng trước 10:00 và vùng sau 18:30 được vẽ mờ; vùng 10:00 đến 18:30 không mờ.",
+      "source_refs": ["§AI01BANG.3.1-p4"]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-010-03",
+      "title": "Hover vùng mờ hiển thị con trỏ not-allowed",
+      "req_ids": ["REQ-AI01BANG-TIMELINE-010"],
+      "covers": ["BR-AI01BANG-TIMELINE-010-2", "AC-AI01BANG-TIMELINE-010-1"],
+      "type": "negative",
+      "priority": "medium",
+      "technique": "Thao tác không hợp lệ (hover vùng mờ)",
+      "preconditions": [
+        "Giếng hiện tại có 3 frame: F1 10:00, F2 12:00, F3 18:30 (frame cuối).",
+        "Đang ở F2 (12:00)."
+      ],
+      "test_data": [
+        "Hover tại 08:00 (trước F1).",
+        "Hover tại 20:00 (sau F3)."
+      ],
+      "steps": [
+        {
+          "action": "Di chuột tới 08:00 trên dải timeline, không nhấn.",
+          "expected": "Con trỏ hiển thị not-allowed, không phải pointing hand."
+        },
+        {
+          "action": "Di chuột tới 20:00 trên dải timeline, không nhấn.",
+          "expected": "Con trỏ hiển thị not-allowed."
+        }
+      ],
+      "expected_result": "Hover vùng mờ trước F1 (08:00) và sau F3 (20:00) cho con trỏ not-allowed; frame hiện tại vẫn là F2 (12:00).",
+      "source_refs": ["§AI01BANG.3.1-p4"]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-010-04",
+      "title": "Press và kéo bắt đầu trong vùng mờ không scrub",
+      "req_ids": ["REQ-AI01BANG-TIMELINE-010"],
+      "covers": ["BR-AI01BANG-TIMELINE-010-3"],
+      "type": "negative",
+      "priority": "medium",
+      "technique": "Error guessing (press bắt đầu từ vùng mờ)",
+      "preconditions": [
+        "Giếng hiện tại có 3 frame: F1 10:00, F2 12:00, F3 18:30 (frame cuối).",
+        "Đang ở F2 (12:00)."
+      ],
+      "test_data": [
+        "Press tại 08:00 (vùng mờ, ngoài hit area của marker tại 12:00).",
+        "Kéo ngang tới 13:00 rồi thả."
+      ],
+      "steps": [
+        {
+          "action": "Press tại 08:00, giữ và kéo ngang tới 13:00.",
+          "expected": "Marker không bắt và không theo con trỏ; viewer không đổi frame."
+        },
+        {
+          "action": "Thả chuột tại 13:00.",
+          "expected": "Viewer vẫn ở F2 (12:00); marker vẫn ở 12:00."
+        }
+      ],
+      "expected_result": "Press và kéo bắt đầu từ vùng mờ bị bỏ qua: sau khi thả, viewer và marker vẫn ở F2 (12:00).",
+      "source_refs": ["§AI01BANG.3.1-p4"]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-010-05",
+      "title": "Tooltip khi hover vùng mờ chưa được spec xác định",
+      "req_ids": ["REQ-AI01BANG-TIMELINE-010"],
+      "covers": [],
+      "type": "negative",
+      "priority": "low",
+      "technique": "Câu hỏi mở (Q-AI01BANG-007)",
+      "preconditions": [
+        "Giếng hiện tại có 3 frame: F1 10:00, F2 12:00, F3 18:30 (frame cuối).",
+        "Đang ở F2 (12:00)."
+      ],
+      "test_data": [
+        "Hover tại 08:00 (vùng mờ trước F1), chờ tooltip, không nhấn."
+      ],
+      "steps": [
+        {
+          "action": "Di chuột tới 08:00 và chờ xem có tooltip không.",
+          "expected": "[CẦN XÁC NHẬN] Spec không nêu có hay không tooltip khi hover vùng mờ (Q-AI01BANG-007)."
+        }
+      ],
+      "expected_result": "[CẦN XÁC NHẬN] Spec không nêu tooltip khi hover vùng mờ (Q-AI01BANG-007); cần xác nhận nội dung và hành vi trước khi kiểm.",
+      "source_refs": ["§AI01BANG.3.1-p3", "§AI01BANG.3.1-p4"]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-010-06",
+      "title": "Press đúng vạch frame đầu (biên hợp lệ dưới) nhảy tới frame đầu",
+      "req_ids": ["REQ-AI01BANG-TIMELINE-010"],
+      "covers": ["BR-AI01BANG-TIMELINE-010-1"],
+      "type": "boundary",
+      "priority": "high",
+      "technique": "BVA (biên dưới của vùng hợp lệ)",
+      "preconditions": [
+        "Giếng hiện tại có 3 frame: F1 10:00, F2 12:00, F3 18:30 (frame cuối).",
+        "Đang ở F2 (12:00)."
+      ],
+      "test_data": [
+        "Press đúng vạch F1 (10:00), cách marker 12:00 là 2 giờ (ngoài hit area)."
+      ],
+      "steps": [
+        {
+          "action": "Press đúng vạch 10:00 rồi thả, không kéo.",
+          "expected": "Viewer hiển thị F1 (10:00, frame 1/3); marker đặt tại 10:00."
+        }
+      ],
+      "expected_result": "Viewer hiển thị F1 (10:00, frame 1/3) và marker đặt tại 10:00; frame đầu là đích hợp lệ.",
+      "source_refs": ["§AI01BANG.3.1-p4"]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-010-07",
+      "title": "Press đúng vạch frame cuối (biên hợp lệ trên) nhảy tới frame cuối",
+      "req_ids": ["REQ-AI01BANG-TIMELINE-010"],
+      "covers": ["BR-AI01BANG-TIMELINE-010-1"],
+      "type": "boundary",
+      "priority": "high",
+      "technique": "BVA (biên trên của vùng hợp lệ)",
+      "preconditions": [
+        "Giếng hiện tại có 3 frame: F1 10:00, F2 12:00, F3 18:30 (frame cuối).",
+        "Đang ở F2 (12:00)."
+      ],
+      "test_data": [
+        "Press đúng vạch F3 (18:30), cách marker 12:00 là 6,5 giờ (ngoài hit area)."
+      ],
+      "steps": [
+        {
+          "action": "Press đúng vạch 18:30 rồi thả, không kéo.",
+          "expected": "Viewer hiển thị F3 (18:30, frame 3/3); marker đặt tại 18:30."
+        }
+      ],
+      "expected_result": "Viewer hiển thị F3 (18:30, frame 3/3) và marker đặt tại 18:30; frame cuối là đích hợp lệ.",
+      "source_refs": ["§AI01BANG.3.1-p4"]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-010-08",
+      "title": "Press cách vạch frame đầu 7 px (ngoài hit area, trong vùng mờ) bị bỏ qua",
+      "req_ids": ["REQ-AI01BANG-TIMELINE-010", "REQ-AI01BANG-TIMELINE-014"],
+      "covers": ["BR-AI01BANG-TIMELINE-010-3"],
+      "type": "boundary",
+      "priority": "medium",
+      "technique": "BVA (ngay ngoài hit area ±6 px phía trước frame đầu)",
+      "preconditions": [
+        "Giếng hiện tại có 3 frame: F1 10:00, F2 12:00, F3 18:30 (frame cuối).",
+        "Đang ở F1 (10:00), marker đặt tại F1."
+      ],
+      "test_data": [
+        "Press tại vạch 10:00 trừ 7 px (phía vùng mờ), y nằm trong dải label lane, không kéo."
+      ],
+      "steps": [
+        {
+          "action": "Press tại vạch 10:00 trừ 7 px rồi thả, không kéo.",
+          "expected": "Press bị bỏ qua: không bắt marker, không đổi frame."
+        }
+      ],
+      "expected_result": "Press cách marker 7 px về phía trước frame đầu bị bỏ qua: viewer vẫn ở F1 (10:00) và marker không đổi.",
+      "source_refs": ["§AI01BANG.3.1-p4"]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-010-09",
+      "title": "Tại frame cuối, press 3 px trong hit area nằm ở vùng mờ vẫn bắt marker",
+      "req_ids": ["REQ-AI01BANG-TIMELINE-010", "REQ-AI01BANG-TIMELINE-014"],
+      "covers": ["AC-AI01BANG-TIMELINE-010-3", "BR-AI01BANG-TIMELINE-010-4"],
+      "type": "boundary",
+      "priority": "high",
+      "technique": "BVA (trong hit area ±6 px tại biên frame cuối)",
+      "preconditions": [
+        "Giếng hiện tại có 3 frame: F1 10:00, F2 12:00, F3 18:30 (frame cuối).",
+        "Đang ở F3 (18:30, frame cuối)."
+      ],
+      "test_data": [
+        "Press tại vạch 18:30 cộng 3 px (trong hit area, thuộc vùng mờ sau frame cuối).",
+        "Kéo ngang sang 12:00."
+      ],
+      "steps": [
+        {
+          "action": "Press tại 18:30 cộng 3 px, giữ và kéo ngang sang 12:00.",
+          "expected": "Marker bị bắt, theo con trỏ và snap về F2 (12:00); viewer chuyển sang F2."
+        },
+        {
+          "action": "Thả chuột tại 12:00.",
+          "expected": "Viewer hiển thị F2 (12:00, frame 2/3); marker đặt tại 12:00."
+        }
+      ],
+      "expected_result": "Press trong hit area của marker tại frame cuối, phần nằm trong vùng mờ, vẫn bắt được marker: marker và viewer theo con trỏ tới F2 (12:00).",
+      "source_refs": ["§AI01BANG.3.1-p4"]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-010-10",
+      "title": "Tại frame đầu, press 3 px trong hit area nằm ở vùng mờ vẫn bắt marker",
+      "req_ids": ["REQ-AI01BANG-TIMELINE-010", "REQ-AI01BANG-TIMELINE-014"],
+      "covers": ["BR-AI01BANG-TIMELINE-010-4"],
+      "type": "boundary",
+      "priority": "medium",
+      "technique": "BVA (trong hit area ±6 px tại biên frame đầu)",
+      "preconditions": [
+        "Giếng hiện tại có 3 frame: F1 10:00, F2 12:00, F3 18:30 (frame cuối).",
+        "Đang ở F1 (10:00, frame đầu)."
+      ],
+      "test_data": [
+        "Press tại vạch 10:00 trừ 3 px (trong hit area, thuộc vùng mờ trước frame đầu).",
+        "Kéo ngang sang 12:00."
+      ],
+      "steps": [
+        {
+          "action": "Press tại 10:00 trừ 3 px, giữ và kéo ngang sang 12:00.",
+          "expected": "Marker bị bắt, theo con trỏ và snap về F2 (12:00); viewer chuyển sang F2."
+        },
+        {
+          "action": "Thả chuột tại 12:00.",
+          "expected": "Viewer hiển thị F2 (12:00, frame 2/3); marker đặt tại 12:00."
+        }
+      ],
+      "expected_result": "Press trong hit area của marker tại frame đầu, phần nằm trong vùng mờ trước frame đầu, vẫn bắt được marker: marker và viewer theo con trỏ tới F2 (12:00).",
+      "source_refs": ["§AI01BANG.3.1-p4"]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-010-11",
+      "title": "Kéo marker vượt frame cuối bị giới hạn tại frame cuối",
+      "req_ids": ["REQ-AI01BANG-TIMELINE-010", "REQ-AI01BANG-TIMELINE-012"],
+      "covers": ["BR-AI01BANG-TIMELINE-010-1"],
+      "type": "boundary",
+      "priority": "medium",
+      "technique": "BVA (vượt biên trên)",
+      "preconditions": [
+        "Giếng hiện tại có 3 frame: F1 10:00, F2 12:00, F3 18:30 (frame cuối).",
+        "Đang ở F2 (12:00), marker đặt tại 12:00."
+      ],
+      "test_data": [
+        "Press trên marker tại 12:00, kéo ngang tới 21:00 (sau frame cuối)."
+      ],
+      "steps": [
+        {
+          "action": "Press trên marker tại 12:00, giữ và kéo ngang tới 21:00.",
+          "expected": "Marker dừng tại 18:30 (F3), không vượt sang vùng mờ sau frame cuối."
+        },
+        {
+          "action": "Thả chuột tại 21:00.",
+          "expected": "Viewer hiển thị F3 (18:30, frame 3/3); marker đặt tại 18:30."
+        }
+      ],
+      "expected_result": "Marker và viewer dừng tại F3 (18:30, frame 3/3), không đi quá frame cuối dù con trỏ ở 21:00.",
+      "source_refs": ["§AI01BANG.3.1-p4"]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-010-12",
+      "title": "Annotator click trong vùng hợp lệ được phép nhảy tới frame gần nhất",
+      "req_ids": ["REQ-AI01BANG-TIMELINE-010"],
+      "covers": ["BR-AI01BANG-TIMELINE-010-1"],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Phân quyền: hành động được phép của Người dùng (annotator)",
+      "preconditions": [
+        "Đăng nhập với vai trò Người dùng (annotator).",
+        "Giếng hiện tại có 3 frame: F1 10:00, F2 12:00, F3 18:30 (frame cuối).",
+        "Đang ở F1 (10:00)."
+      ],
+      "test_data": [
+        "Click tại 13:00 (vùng hợp lệ, ngoài hit area), thả không kéo."
+      ],
+      "steps": [
+        {
+          "action": "Click tại 13:00 rồi thả, không kéo.",
+          "expected": "Viewer chuyển sang F2 (12:00, frame 2/3); marker đặt tại 12:00."
+        }
+      ],
+      "expected_result": "Annotator click trong vùng hợp lệ được nhảy tới frame gần nhất (F2, 12:00).",
+      "source_refs": ["§AI01BANG.3.1-p3", "§AI01BANG.3.1-p4"]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-010-13",
+      "title": "Annotator click vùng mờ trước frame đầu bị chặn",
+      "req_ids": ["REQ-AI01BANG-TIMELINE-010"],
+      "covers": ["AC-AI01BANG-TIMELINE-010-1", "BR-AI01BANG-TIMELINE-010-3"],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Phân quyền: hành động bị cấm của Người dùng (annotator)",
+      "preconditions": [
+        "Đăng nhập với vai trò Người dùng (annotator).",
+        "Giếng hiện tại có 3 frame: F1 10:00, F2 12:00, F3 18:30 (frame cuối).",
+        "Đang ở F2 (12:00)."
+      ],
+      "test_data": [
+        "Click tại 08:00 (trước F1), thả không kéo."
+      ],
+      "steps": [
+        {
+          "action": "Click tại 08:00 rồi thả, không kéo.",
+          "expected": "Click bị bỏ qua; viewer và marker vẫn ở F2 (12:00)."
+        }
+      ],
+      "expected_result": "Annotator click vào vùng mờ trước frame đầu bị bỏ qua: viewer và marker vẫn ở F2 (12:00).",
+      "source_refs": ["§AI01BANG.3.1-p3", "§AI01BANG.3.1-p4"]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-010-14",
+      "title": "Annotator click vùng mờ sau frame cuối bị chặn",
+      "req_ids": ["REQ-AI01BANG-TIMELINE-010"],
+      "covers": ["AC-AI01BANG-TIMELINE-010-2", "BR-AI01BANG-TIMELINE-010-3"],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Phân quyền: hành động bị cấm của Người dùng (annotator)",
+      "preconditions": [
+        "Đăng nhập với vai trò Người dùng (annotator).",
+        "Giếng hiện tại có 3 frame: F1 10:00, F2 12:00, F3 18:30 (frame cuối).",
+        "Đang ở F2 (12:00)."
+      ],
+      "test_data": [
+        "Click tại 20:00 (sau F3), thả không kéo."
+      ],
+      "steps": [
+        {
+          "action": "Click tại 20:00 rồi thả, không kéo.",
+          "expected": "Click bị bỏ qua; viewer vẫn ở F2 (12:00)."
+        }
+      ],
+      "expected_result": "Annotator click vào vùng mờ sau frame cuối bị bỏ qua: viewer vẫn ở F2 (12:00), không chuyển sang F3.",
+      "source_refs": ["§AI01BANG.3.1-p3", "§AI01BANG.3.1-p4"]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-010-15",
+      "title": "Đổi giếng khi đang kéo marker kết thúc kéo, không yêu cầu frame",
+      "req_ids": ["REQ-AI01BANG-TIMELINE-010", "REQ-AI01BANG-TIMELINE-012"],
+      "covers": ["BR-AI01BANG-TIMELINE-010-1"],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "Chuyển trạng thái (đổi giếng trong lúc kéo)",
+      "preconditions": [
+        "Giếng A có 3 frame: F1 10:00, F2 12:00, F3 18:30 (frame cuối); có giếng B khác để chọn.",
+        "Đang ở F2 (12:00), đang giữ chuột kéo marker."
+      ],
+      "test_data": [
+        "Giữ chuột kéo marker từ 12:00 tới 17:00 (snap F3), chưa thả.",
+        "Đổi sang giếng B khi vẫn giữ chuột."
+      ],
+      "steps": [
+        {
+          "action": "Trong lúc giữ chuột kéo marker (đang snap F3), chọn giếng B.",
+          "expected": "Kéo kết thúc ngay; không có yêu cầu frame mới cho giếng A."
+        },
+        {
+          "action": "Thả chuột.",
+          "expected": "Không có frame nào của giếng A được yêu cầu; viewer không chuyển sang frame cũ của giếng A."
+        }
+      ],
+      "expected_result": "Đổi giếng khi đang kéo marker: kéo kết thúc và không có frame nào được yêu cầu từ danh sách frame cũ.",
+      "source_refs": ["§AI01BANG.3.1-p4"]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-010-16",
+      "title": "Mất focus cửa sổ khi đang kéo marker kết thúc kéo tại frame snap cuối",
+      "req_ids": ["REQ-AI01BANG-TIMELINE-010", "REQ-AI01BANG-TIMELINE-012"],
+      "covers": ["BR-AI01BANG-TIMELINE-010-1"],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "Error guessing (mất focus giữa lúc kéo)",
+      "preconditions": [
+        "Giếng hiện tại có 3 frame: F1 10:00, F2 12:00, F3 18:30 (frame cuối).",
+        "Đang ở F1 (10:00), đang giữ chuột kéo marker và con trỏ đã snap F2 (12:00)."
+      ],
+      "test_data": [
+        "Nhấn Alt+Tab khi vẫn giữ chuột, con trỏ đứng yên tại 12:00."
+      ],
+      "steps": [
+        {
+          "action": "Khi vẫn giữ chuột và con trỏ tại 12:00, nhấn Alt+Tab để mất focus cửa sổ.",
+          "expected": "Kéo kết thúc như thả chuột tại F2 (12:00)."
+        },
+        {
+          "action": "Quan sát viewer và marker sau khi mất focus.",
+          "expected": "Viewer hiển thị F2 (12:00, frame 2/3); marker đặt tại 12:00, không nhảy vào vùng mờ."
+        }
+      ],
+      "expected_result": "Mất focus khi đang kéo: kéo kết thúc như thả tại F2 (12:00); viewer và marker ở F2, không vào vùng mờ.",
+      "source_refs": ["§AI01BANG.3.1-p4"]
+    }
+  ],
+  "not_applicable": []
+}

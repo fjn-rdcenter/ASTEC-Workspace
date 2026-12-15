@@ -1,0 +1,711 @@
+{
+  "req_id": "REQ-AI01EVAL-FBFILE-006",
+  "test_cases": [
+    {
+      "id": "TC-AI01EVAL-FBFILE-006-01",
+      "title": "Khôi phục quyền ghi: thay đổi kế tiếp ghi thành công",
+      "req_ids": [
+        "REQ-AI01EVAL-FBFILE-006"
+      ],
+      "covers": [
+        "BR-AI01EVAL-FBFILE-006-1",
+        "AC-AI01EVAL-FBFILE-006-3"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Chuyển trạng thái (lỗi ghi -> khôi phục quyền -> ghi thành công)",
+      "preconditions": [
+        "Well 01, dish DISH5 (TL3), module AI-01 đang mở ở sub-tab AI Annotation.",
+        "Lần thay đổi trước đó đã gây lỗi ghi do thư mục feedback chỉ đọc; toast 'Not saved – AI-01' đã hiện."
+      ],
+      "test_data": [
+        "File: D:\\data astec\\result\\20200414155606\\DISH5\\feedback\\01-ai01-fb.json",
+        "Thay đổi kế tiếp: đặt 1 region PN mới ở frame 10:00, slice 30"
+      ],
+      "steps": [
+        {
+          "action": "Bỏ thuộc tính chỉ đọc của thư mục feedback.",
+          "expected": ""
+        },
+        {
+          "action": "Thực hiện thay đổi kế tiếp: đặt 1 region PN mới ở frame 10:00, slice 30.",
+          "expected": "Lần ghi kế tiếp thành công; không còn lỗi ghi mới cho file này."
+        },
+        {
+          "action": "Đọc lại file 01-ai01-fb.json trên đĩa.",
+          "expected": "File chứa cả dữ liệu đã đổi trong lúc lỗi lẫn region PN mới."
+        }
+      ],
+      "expected_result": "Sau khi quyền ghi được khôi phục, thay đổi kế tiếp ghi thành công: file 01-ai01-fb.json trên đĩa chứa cả dữ liệu đã đổi trong lúc lỗi và region PN mới.",
+      "source_refs": [
+        "§AI01EVAL.14.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-006-02",
+      "title": "Đổi dish sau khi khôi phục quyền: file chưa lưu được ghi ở flush đổi dish",
+      "req_ids": [
+        "REQ-AI01EVAL-FBFILE-006"
+      ],
+      "covers": [
+        "BR-AI01EVAL-FBFILE-006-3",
+        "AC-AI01EVAL-FBFILE-006-3"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Chuyển trạng thái (file chưa lưu -> đổi dish -> ghi thành công)",
+      "preconditions": [
+        "Well 01, dish DISH5, module AI-01 có 1 file chưa lưu do lỗi thư mục chỉ đọc.",
+        "Quyền ghi đã được khôi phục; chưa có thay đổi mới nào sau khi khôi phục."
+      ],
+      "test_data": [
+        "Dish nguồn: DISH5 (D:\\data astec\\result\\20200414155606\\DISH5)",
+        "Dish đích: DISH6 (D:\\data astec\\result\\20200414155606\\DISH6)"
+      ],
+      "steps": [
+        {
+          "action": "Chọn dish DISH6 khi DISH5 còn file 01-ai01-fb.json chưa lưu.",
+          "expected": "Không hiện thông báo 'Not saved yet – n file(s) of the previous dish, will retry' vì file đã được ghi ở flush đổi dish."
+        },
+        {
+          "action": "Quay lại dish DISH5, well 01, module AI-01.",
+          "expected": "Region đã đổi trong lúc lỗi hiển thị đúng trên ảnh và trong bảng."
+        },
+        {
+          "action": "Đọc file DISH5/feedback/01-ai01-fb.json trên đĩa.",
+          "expected": "File chứa dữ liệu đã đổi trong lúc lỗi."
+        }
+      ],
+      "expected_result": "Đổi dish ghi lại thành công file chưa lưu của DISH5 (không hiện 'Not saved yet'); file 01-ai01-fb.json của DISH5 trên đĩa chứa dữ liệu đã đổi.",
+      "source_refs": [
+        "§AI01EVAL.14.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-006-03",
+      "title": "Thử lại khi dữ liệu vi phạm luật kiểm tra: không ghi, báo lý do",
+      "req_ids": [
+        "REQ-AI01EVAL-FBFILE-006",
+        "REQ-AI01EVAL-FBFILE-005"
+      ],
+      "covers": [
+        "BR-AI01EVAL-FBFILE-006-1",
+        "BR-AI01EVAL-FBFILE-005-1"
+      ],
+      "type": "negative",
+      "priority": "medium",
+      "technique": "Error guessing; kiểm tra hợp lệ trước mỗi lần ghi (kể cả lần thử lại)",
+      "preconditions": [
+        "Lỗi ghi trước đó đã được khắc phục: quyền ghi đã khôi phục.",
+        "Well 01, AI-01 có frame 5 mà thời điểm chụp cách insemination từ 10 ngày trở lên (không đủ 7 chữ số của time)."
+      ],
+      "test_data": [
+        "Frame 5 của well 01, time folder 'thời điểm chụp - insemination >= 10 ngày' (ví dụ 10 ngày 0 giờ)",
+        "File: 01-ai01-fb.json trong thư mục feedback của DISH5"
+      ],
+      "steps": [
+        {
+          "action": "Thực hiện thay đổi kế tiếp trên well 01 (đặt 1 region tại frame 5).",
+          "expected": "File 01-ai01-fb.json không được ghi; toast 'Not saved – AI-01: Frame 5 (<time folder>) is 10 days or more after insemination'."
+        },
+        {
+          "action": "Đọc file 01-ai01-fb.json trên đĩa.",
+          "expected": "Nội dung file giữ nguyên như trước thay đổi."
+        }
+      ],
+      "expected_result": "Không ghi file; toast 'Not saved – AI-01: Frame 5 (<time folder>) is 10 days or more after insemination'; file trên đĩa không đổi; dữ liệu trong app vẫn ở trạng thái đã đổi.",
+      "source_refs": [
+        "§AI01EVAL.14.4-p1",
+        "§AI01EVAL.14.3"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-006-04",
+      "title": "Thử lại đúng mốc 30 giây sau khi quyền ghi được khôi phục",
+      "req_ids": [
+        "REQ-AI01EVAL-FBFILE-006"
+      ],
+      "covers": [
+        "BR-AI01EVAL-FBFILE-006-3",
+        "AC-AI01EVAL-FBFILE-006-3"
+      ],
+      "type": "boundary",
+      "priority": "high",
+      "technique": "BVA (khoảng thử lại 30 giây: trước mốc 29 s, tại mốc 30 s)",
+      "preconditions": [
+        "Well 01, AI-01 có 1 file chưa lưu do lỗi thư mục chỉ đọc tại thời điểm T0.",
+        "Không có thao tác nào của người dùng sau T0."
+      ],
+      "test_data": [
+        "T0 = thời điểm lỗi ghi đầu tiên (đo bằng đồng hồ bấm giây)",
+        "Khôi phục quyền ghi tại T0 + 29 s",
+        "Thời điểm kiểm tra: T0 + 30 s"
+      ],
+      "steps": [
+        {
+          "action": "Tại T0, gây lỗi ghi (thư mục chỉ đọc) bằng 1 thay đổi trên well 01.",
+          "expected": "Toast 'Not saved – AI-01: <system error>' hiện; dữ liệu trong app ở trạng thái đã đổi."
+        },
+        {
+          "action": "Tại T0 + 29 s, bỏ thuộc tính chỉ đọc. Không thao tác gì khác.",
+          "expected": "File 01-ai01-fb.json trên đĩa vẫn là bản cũ tại thời điểm này."
+        },
+        {
+          "action": "Quan sát đến T0 + 30 s.",
+          "expected": "File 01-ai01-fb.json được ghi tự động, không cần thao tác người dùng, chậm nhất tại T0 + 30 s."
+        }
+      ],
+      "expected_result": "Lần thử lại tự động ghi file thành công trong vòng 30 giây kể từ khi quyền ghi được khôi phục (chậm nhất T0 + 30 s). [CẦN XÁC NHẬN] mốc bắt đầu tính 30 giây: từ lần lỗi đầu tiên hay từ lần thử trước.",
+      "source_refs": [
+        "§AI01EVAL.14.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-006-05",
+      "title": "Đổi dish khi không còn file chưa lưu (n = 0): không có thông báo",
+      "req_ids": [
+        "REQ-AI01EVAL-FBFILE-006"
+      ],
+      "covers": [
+        "BR-AI01EVAL-FBFILE-006-4"
+      ],
+      "type": "boundary",
+      "priority": "medium",
+      "technique": "BVA (n = 0, min-1 của n >= 1)",
+      "preconditions": [
+        "Dish DISH5: mọi file AI-01 và AI-02 đã ghi thành công, không có file chưa lưu."
+      ],
+      "test_data": [
+        "Dish nguồn: DISH5; dish đích: DISH6"
+      ],
+      "steps": [
+        {
+          "action": "Chọn dish DISH6.",
+          "expected": "Không hiện thông báo 'Not saved yet – ...'; app chuyển sang DISH6 bình thường."
+        }
+      ],
+      "expected_result": "Không hiện 'Not saved yet'; đổi dish hoàn tất bình thường.",
+      "source_refs": [
+        "§AI01EVAL.14.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-006-06",
+      "title": "Đổi dish khi có đúng 1 file chưa lưu: thông báo số ít",
+      "req_ids": [
+        "REQ-AI01EVAL-FBFILE-006"
+      ],
+      "covers": [
+        "BR-AI01EVAL-FBFILE-006-4",
+        "AC-AI01EVAL-FBFILE-006-4"
+      ],
+      "type": "boundary",
+      "priority": "high",
+      "technique": "BVA (n = 1, min)",
+      "preconditions": [
+        "Dish DISH5: chỉ well 01 AI-01 có file chưa lưu do thư mục chỉ đọc; các file khác đã ghi thành công.",
+        "Lỗi ghi vẫn còn khi đổi dish."
+      ],
+      "test_data": [
+        "Dish nguồn: DISH5; dish đích: DISH6"
+      ],
+      "steps": [
+        {
+          "action": "Chọn dish DISH6 khi file 01-ai01-fb.json của DISH5 vẫn chưa lưu được.",
+          "expected": "Hiện đúng thông báo 'Not saved yet – 1 file(s) of the previous dish, will retry'."
+        }
+      ],
+      "expected_result": "Hiện đúng 'Not saved yet – 1 file(s) of the previous dish, will retry' (n = 1).",
+      "source_refs": [
+        "§AI01EVAL.14.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-006-07",
+      "title": "Đổi dish khi có 2 file chưa lưu ở 2 well: thông báo đếm đúng n",
+      "req_ids": [
+        "REQ-AI01EVAL-FBFILE-006"
+      ],
+      "covers": [
+        "BR-AI01EVAL-FBFILE-006-4",
+        "AC-AI01EVAL-FBFILE-006-4"
+      ],
+      "type": "exception",
+      "priority": "high",
+      "technique": "EP (nhiều file chưa lưu thuộc nhiều well/module)",
+      "preconditions": [
+        "Dish DISH5 có 2 file chưa lưu do thư mục chỉ đọc: well 01 AI-01 (01-ai01-fb.json) và well 02 AI-02 (02-ai02-fb.json)."
+      ],
+      "test_data": [
+        "Dish nguồn: DISH5; dish đích: DISH6"
+      ],
+      "steps": [
+        {
+          "action": "Chọn dish DISH6 khi cả 2 file của DISH5 vẫn chưa lưu được.",
+          "expected": "Hiện đúng thông báo 'Not saved yet – 2 file(s) of the previous dish, will retry'."
+        }
+      ],
+      "expected_result": "Hiện đúng 'Not saved yet – 2 file(s) of the previous dish, will retry' (n = 2).",
+      "source_refs": [
+        "§AI01EVAL.14.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-006-08",
+      "title": "Thư mục chỉ đọc: toast lỗi hệ thống, dữ liệu giữ trạng thái đã đổi",
+      "req_ids": [
+        "REQ-AI01EVAL-FBFILE-006"
+      ],
+      "covers": [
+        "BR-AI01EVAL-FBFILE-006-1",
+        "AC-AI01EVAL-FBFILE-006-1"
+      ],
+      "type": "exception",
+      "priority": "high",
+      "technique": "Error guessing (lỗi hệ thống: thư mục chỉ đọc)",
+      "preconditions": [
+        "Well 01, dish DISH5, module AI-01 đang mở; file 01-ai01-fb.json đã ghi thành công trước đó.",
+        "Thư mục D:\\data astec\\result\\20200414155606\\DISH5\\feedback được đặt thuộc tính chỉ đọc."
+      ],
+      "test_data": [
+        "Thay đổi: đặt 1 region PN mới ở frame 10:00, slice 30"
+      ],
+      "steps": [
+        {
+          "action": "Đặt 1 region PN mới ở frame 10:00, slice 30.",
+          "expected": "Toast 'Not saved – AI-01: <system error>' hiện. [CẦN XÁC NHẬN] nội dung <system error> hiển thị (thông báo của hệ điều hành)."
+        },
+        {
+          "action": "Đọc file 01-ai01-fb.json trên đĩa.",
+          "expected": "File không đổi so với trước thao tác."
+        },
+        {
+          "action": "Kiểm tra region PN mới trên ảnh và trong bảng Feedback table.",
+          "expected": "Region PN mới vẫn hiển thị và có trong bảng (dữ liệu giữ trạng thái đã đổi)."
+        }
+      ],
+      "expected_result": "Toast 'Not saved – AI-01: <system error>' hiện; file 01-ai01-fb.json trên đĩa không đổi; region PN mới vẫn hiển thị và có trong bảng. [CẦN XÁC NHẬN] nội dung <system error> cụ thể.",
+      "source_refs": [
+        "§AI01EVAL.14.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-006-09",
+      "title": "Đầy đĩa khi ghi: toast lỗi hệ thống, dữ liệu giữ trạng thái đã đổi",
+      "req_ids": [
+        "REQ-AI01EVAL-FBFILE-006"
+      ],
+      "covers": [
+        "BR-AI01EVAL-FBFILE-006-1"
+      ],
+      "type": "exception",
+      "priority": "high",
+      "technique": "Error guessing (lỗi hệ thống: đầy đĩa)",
+      "preconditions": [
+        "Well 01, dish DISH5, module AI-01 đang mở; file 01-ai01-fb.json đã ghi thành công trước đó.",
+        "Ổ đĩa chứa D:\\data astec\\result đã đầy (0 byte trống)."
+      ],
+      "test_data": [
+        "Thay đổi: đặt 1 region PN mới ở frame 10:00, slice 30"
+      ],
+      "steps": [
+        {
+          "action": "Đặt 1 region PN mới ở frame 10:00, slice 30.",
+          "expected": "Toast 'Not saved – AI-01: <system error>' hiện với lỗi đĩa đầy. [CẦN XÁC NHẬN] nội dung <system error> cụ thể."
+        },
+        {
+          "action": "Đọc file 01-ai01-fb.json trên đĩa.",
+          "expected": "File cũ còn nguyên, không có file dở."
+        }
+      ],
+      "expected_result": "Toast 'Not saved – AI-01: <system error>' hiện với lỗi đầy đĩa; dữ liệu giữ trạng thái đã đổi; file cũ trên đĩa giữ nguyên.",
+      "source_refs": [
+        "§AI01EVAL.14.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-006-10",
+      "title": "Mất share mạng khi ghi: toast lỗi, dữ liệu được ghi lại ở thay đổi kế tiếp",
+      "req_ids": [
+        "REQ-AI01EVAL-FBFILE-006"
+      ],
+      "covers": [
+        "BR-AI01EVAL-FBFILE-006-1"
+      ],
+      "type": "exception",
+      "priority": "high",
+      "technique": "Error guessing (lỗi tích hợp: mất kết nối share mạng)",
+      "preconditions": [
+        "Dish DISH5 được mở từ ổ mạng Z:\\astec\\result\\20200414155606\\DISH5; well 01, module AI-01 đang mở.",
+        "File 01-ai01-fb.json đã ghi thành công trước đó."
+      ],
+      "test_data": [
+        "Ngắt kết nối ổ mạng Z: trước thao tác",
+        "Thay đổi: đặt 1 region PN mới ở frame 10:00, slice 30"
+      ],
+      "steps": [
+        {
+          "action": "Ngắt kết nối ổ mạng Z:, rồi đặt 1 region PN mới ở frame 10:00, slice 30.",
+          "expected": "Toast 'Not saved – AI-01: <system error>' hiện. [CẦN XÁC NHẬN] nội dung <system error> cụ thể."
+        },
+        {
+          "action": "Kết nối lại ổ mạng Z:, rồi thực hiện thay đổi kế tiếp trên well 01.",
+          "expected": "File 01-ai01-fb.json được ghi thành công và chứa region PN mới đã đổi trong lúc mất share."
+        }
+      ],
+      "expected_result": "Khi mất share: toast 'Not saved – AI-01: <system error>' hiện, dữ liệu giữ trạng thái đã đổi. Sau khi share nối lại, thay đổi kế tiếp ghi file thành công và chứa dữ liệu đã đổi.",
+      "source_refs": [
+        "§AI01EVAL.14.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-006-11",
+      "title": "Nhiều thay đổi liên tiếp khi vẫn lỗi: chỉ hiện toast một lần",
+      "req_ids": [
+        "REQ-AI01EVAL-FBFILE-006"
+      ],
+      "covers": [
+        "BR-AI01EVAL-FBFILE-006-2",
+        "AC-AI01EVAL-FBFILE-006-2"
+      ],
+      "type": "exception",
+      "priority": "high",
+      "technique": "Error guessing (lỗi lặp liên tiếp)",
+      "preconditions": [
+        "Well 01, AI-01 đang mở; thư mục feedback chỉ đọc; chưa có lần ghi thành công nào sau khi lỗi bắt đầu."
+      ],
+      "test_data": [
+        "Thay đổi 1: đặt 1 region PN mới ở frame 10:00, slice 30",
+        "Thay đổi 2: đặt thêm 1 region PN ở frame 10:00, slice 30",
+        "Thay đổi 3: chọn Set PN = 3 trong panel Evaluation"
+      ],
+      "steps": [
+        {
+          "action": "Thực hiện thay đổi 1.",
+          "expected": "Toast 'Not saved – AI-01: <system error>' hiện một lần."
+        },
+        {
+          "action": "Thực hiện thay đổi 2.",
+          "expected": "Không hiện thêm toast 'Not saved – AI-01' cho cùng lỗi."
+        },
+        {
+          "action": "Thực hiện thay đổi 3.",
+          "expected": "Không hiện toast lặp; giá trị Annotator = 3 vẫn hiển thị trong app."
+        }
+      ],
+      "expected_result": "Chỉ một toast 'Not saved – AI-01: <system error>' cho cùng một lỗi; các thay đổi tiếp theo không làm hiện lại toast; dữ liệu vẫn ở trạng thái đã đổi.",
+      "source_refs": [
+        "§AI01EVAL.14.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-006-12",
+      "title": "Sau một lần ghi thành công, lỗi cùng loại xuất hiện lại: toast hiện thêm một lần",
+      "req_ids": [
+        "REQ-AI01EVAL-FBFILE-006"
+      ],
+      "covers": [
+        "BR-AI01EVAL-FBFILE-006-2"
+      ],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "Chuyển trạng thái (lỗi -> ghi thành công -> lỗi)",
+      "preconditions": [
+        "Well 01, AI-01 đang mở; thư mục feedback đang chỉ đọc và đã có 1 toast lỗi."
+      ],
+      "test_data": [
+        "Thay đổi 1: đặt 1 region PN mới ở frame 10:00, slice 30",
+        "Thay đổi 2: đặt 1 region PN mới ở frame 10:30, slice 30",
+        "Thay đổi 3: đặt 1 region PN mới ở frame 11:00, slice 30"
+      ],
+      "steps": [
+        {
+          "action": "Khôi phục quyền ghi, thực hiện thay đổi 1 (ghi thành công).",
+          "expected": "File 01-ai01-fb.json được ghi thành công."
+        },
+        {
+          "action": "Đặt lại thư mục feedback chỉ đọc, thực hiện thay đổi 2.",
+          "expected": "Toast 'Not saved – AI-01: <system error>' hiện lại đúng một lần."
+        },
+        {
+          "action": "Thực hiện thay đổi 3 khi lỗi vẫn còn.",
+          "expected": "Không hiện thêm toast cho cùng lỗi."
+        }
+      ],
+      "expected_result": "Sau lần ghi thành công, lỗi mới hiện lại đúng một toast 'Not saved – AI-01: <system error>'; thay đổi tiếp theo không làm hiện lặp.",
+      "source_refs": [
+        "§AI01EVAL.14.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-006-13",
+      "title": "Đóng app khi còn 2 file chưa lưu: hộp thoại hỏi Retry / Quit anyway",
+      "req_ids": [
+        "REQ-AI01EVAL-FBFILE-006"
+      ],
+      "covers": [
+        "BR-AI01EVAL-FBFILE-006-5",
+        "AC-AI01EVAL-FBFILE-006-5"
+      ],
+      "type": "exception",
+      "priority": "high",
+      "technique": "Decision table (số file chưa lưu x hành động đóng app)",
+      "preconditions": [
+        "Dish DISH5 có 2 file chưa lưu do thư mục chỉ đọc: well 01 AI-01 (01-ai01-fb.json) và well 02 AI-02 (02-ai02-fb.json).",
+        "Quyền ghi vẫn chưa được khôi phục."
+      ],
+      "test_data": [
+        "Hành động: nhấn đóng cửa sổ app"
+      ],
+      "steps": [
+        {
+          "action": "Nhấn đóng cửa sổ app.",
+          "expected": "Hiện hộp thoại '2 feedback file(s) could not be saved' với hai nút 'Retry' và 'Quit anyway'; app chưa đóng."
+        }
+      ],
+      "expected_result": "Hộp thoại '2 feedback file(s) could not be saved' hiện với hai nút 'Retry' và 'Quit anyway'; app chưa đóng.",
+      "source_refs": [
+        "§AI01EVAL.14.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-006-14",
+      "title": "Thoát app từ dish khác: file chưa lưu của dish cũ vẫn được tính vào hộp thoại",
+      "req_ids": [
+        "REQ-AI01EVAL-FBFILE-006"
+      ],
+      "covers": [
+        "BR-AI01EVAL-FBFILE-006-3",
+        "BR-AI01EVAL-FBFILE-006-5",
+        "AC-AI01EVAL-FBFILE-006-5"
+      ],
+      "type": "exception",
+      "priority": "high",
+      "technique": "Chuyển trạng thái (file chưa lưu qua đổi dish -> thoát app)",
+      "preconditions": [
+        "Dish DISH5, well 01, AI-01 có 1 file chưa lưu do thư mục chỉ đọc; quyền ghi vẫn chưa khôi phục."
+      ],
+      "test_data": [
+        "Dish nguồn: DISH5; dish đang mở khi thoát: DISH6 (well khác, không có dữ liệu đã đổi)"
+      ],
+      "steps": [
+        {
+          "action": "Chọn dish DISH6.",
+          "expected": "Hiện 'Not saved yet – 1 file(s) of the previous dish, will retry'."
+        },
+        {
+          "action": "Nhấn đóng cửa sổ app khi đang ở dish DISH6.",
+          "expected": "App thử ghi lại file của DISH5 trước; file vẫn lỗi nên hiện hộp thoại '1 feedback file(s) could not be saved' với 'Retry' và 'Quit anyway'."
+        }
+      ],
+      "expected_result": "Khi thoát app từ DISH6, app thử ghi lại file chưa lưu của DISH5; file vẫn lỗi nên hộp thoại '1 feedback file(s) could not be saved' hiện với 'Retry' và 'Quit anyway'.",
+      "source_refs": [
+        "§AI01EVAL.14.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-006-15",
+      "title": "Đóng app khi không còn file chưa lưu (n = 0): không có hộp thoại",
+      "req_ids": [
+        "REQ-AI01EVAL-FBFILE-006"
+      ],
+      "covers": [
+        "BR-AI01EVAL-FBFILE-006-5"
+      ],
+      "type": "boundary",
+      "priority": "medium",
+      "technique": "BVA (n = 0, min-1 của n >= 1)",
+      "preconditions": [
+        "Mọi file đã ghi thành công; không có file chưa lưu nào trong session."
+      ],
+      "test_data": [
+        "Hành động: nhấn đóng cửa sổ app"
+      ],
+      "steps": [
+        {
+          "action": "Nhấn đóng cửa sổ app.",
+          "expected": "App đóng ngay; không hiện hộp thoại 'could not be saved'."
+        }
+      ],
+      "expected_result": "App đóng không hỏi; không hiện hộp thoại '... could not be saved'.",
+      "source_refs": [
+        "§AI01EVAL.14.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-006-16",
+      "title": "Chọn Quit anyway: app đóng, file chưa lưu không được ghi",
+      "req_ids": [
+        "REQ-AI01EVAL-FBFILE-006"
+      ],
+      "covers": [
+        "BR-AI01EVAL-FBFILE-006-5"
+      ],
+      "type": "exception",
+      "priority": "high",
+      "technique": "Decision table (hành động Quit anyway khi còn file chưa lưu)",
+      "preconditions": [
+        "Hộp thoại '2 feedback file(s) could not be saved' đang hiện (như TC-AI01EVAL-FBFILE-006-13); quyền ghi vẫn chưa khôi phục."
+      ],
+      "test_data": [
+        "File trên đĩa trước thao tác: 01-ai01-fb.json và 02-ai02-fb.json (nội dung cũ)"
+      ],
+      "steps": [
+        {
+          "action": "Nhấn 'Quit anyway'.",
+          "expected": "App đóng. [CẦN XÁC NHẬN] có thêm cảnh báo xác nhận lần nữa hay không."
+        },
+        {
+          "action": "Đọc file 01-ai01-fb.json và 02-ai02-fb.json trên đĩa.",
+          "expected": "Hai file giữ nội dung cũ, không ghi dở, không chứa dữ liệu chưa lưu."
+        }
+      ],
+      "expected_result": "App đóng; hai file 01-ai01-fb.json và 02-ai02-fb.json giữ nội dung cũ, không ghi dở. [CẦN XÁC NHẬN] cảnh báo xác nhận thêm (nếu có).",
+      "source_refs": [
+        "§AI01EVAL.14.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-006-17",
+      "title": "Retry trong hộp thoại khi quyền đã khôi phục: file được ghi",
+      "req_ids": [
+        "REQ-AI01EVAL-FBFILE-006"
+      ],
+      "covers": [
+        "BR-AI01EVAL-FBFILE-006-5",
+        "BR-AI01EVAL-FBFILE-006-3"
+      ],
+      "type": "exception",
+      "priority": "high",
+      "technique": "Chuyển trạng thái (hộp thoại đóng app -> Retry -> ghi thành công)",
+      "preconditions": [
+        "Hộp thoại '2 feedback file(s) could not be saved' đang hiện (như TC-AI01EVAL-FBFILE-006-13)."
+      ],
+      "test_data": [
+        "Quyền ghi được khôi phục trước khi nhấn Retry"
+      ],
+      "steps": [
+        {
+          "action": "Khôi phục quyền ghi của thư mục feedback, rồi nhấn 'Retry' trong hộp thoại.",
+          "expected": "Hai file 01-ai01-fb.json và 02-ai02-fb.json được ghi lên đĩa với nội dung đã đổi."
+        },
+        {
+          "action": "Đọc hai file trên đĩa.",
+          "expected": "Nội dung khớp với dữ liệu đã đổi trong app."
+        }
+      ],
+      "expected_result": "Retry ghi thành công hai file 01-ai01-fb.json và 02-ai02-fb.json với nội dung đã đổi. [CẦN XÁC NHẬN] sau khi ghi xong app tự đóng hay vẫn mở.",
+      "source_refs": [
+        "§AI01EVAL.14.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-006-18",
+      "title": "Retry trong hộp thoại khi quyền vẫn lỗi: hành vi chưa xác định",
+      "req_ids": [
+        "REQ-AI01EVAL-FBFILE-006"
+      ],
+      "covers": [
+        "BR-AI01EVAL-FBFILE-006-5"
+      ],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "Error guessing (Retry thất bại; điểm mơ hồ của spec)",
+      "preconditions": [
+        "Hộp thoại '2 feedback file(s) could not be saved' đang hiện; thư mục feedback vẫn chỉ đọc."
+      ],
+      "test_data": [
+        "Hành động: nhấn 'Retry' khi quyền vẫn chưa khôi phục"
+      ],
+      "steps": [
+        {
+          "action": "Nhấn 'Retry' trong hộp thoại.",
+          "expected": "[CẦN XÁC NHẬN] hộp thoại có hiện lại với số file còn lại hay không, và toast lỗi nào hiện (spec không nêu hành vi khi Retry vẫn thất bại)."
+        },
+        {
+          "action": "Đọc file 01-ai01-fb.json và 02-ai02-fb.json trên đĩa.",
+          "expected": "Hai file không được ghi; nội dung cũ giữ nguyên."
+        }
+      ],
+      "expected_result": "Hai file không được ghi và giữ nội dung cũ. [CẦN XÁC NHẬN] hành vi hộp thoại và toast sau khi Retry vẫn thất bại.",
+      "source_refs": [
+        "§AI01EVAL.14.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-006-19",
+      "title": "Khóa well bị PC khác chiếm khi còn file chưa ghi: thay đổi chưa ghi bị bỏ",
+      "req_ids": [
+        "REQ-AI01EVAL-FBFILE-006",
+        "REQ-AI01EVAL-WELLLOCK-002"
+      ],
+      "covers": [
+        "BR-AI01EVAL-WELLLOCK-002-5"
+      ],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Phân quyền (vai trò Annotator PC giữ khóa: ghi file bị chặn khi khóa đã bị PC khác chiếm)",
+      "preconditions": [
+        "PC-LAB2 (user astec) đang giữ khóa well 01 và well 01 có file AI-01 chưa ghi do thư mục chỉ đọc.",
+        "PC-LAB3 (user astec) mở well 01 ở chế độ view only."
+      ],
+      "test_data": [
+        "PC-LAB3 chọn Take over well 01 và xác nhận Yes ở hộp thoại có cảnh báo 'Their unsaved changes may be lost.'"
+      ],
+      "steps": [
+        {
+          "action": "Trên PC-LAB3, chọn Take over well 01 và xác nhận Yes.",
+          "expected": "PC-LAB3 nhận khóa well 01."
+        },
+        {
+          "action": "Trên PC-LAB2, thực hiện thay đổi tiếp trên well 01 và quan sát.",
+          "expected": "PC-LAB2 hiện 'Well 01 was taken over by PC-LAB3 (user astec) – your last changes were not saved'; thay đổi chưa ghi trên PC-LAB2 bị bỏ, PC-LAB2 không ghi đè file của PC-LAB3."
+        }
+      ],
+      "expected_result": "PC-LAB2 không ghi file khi khóa đã bị PC-LAB3 chiếm; thay đổi chưa ghi bị bỏ và hiện 'Well 01 was taken over by PC-LAB3 (user astec) – your last changes were not saved'. [CẦN XÁC NHẬN] thao tác Take over có được phép vượt quy tắc giữ khóa khi còn file chưa ghi (WELLLOCK-002-5) hay không.",
+      "source_refs": [
+        "§AI01EVAL.14.11-p2",
+        "§AI01EVAL.14.11-p3",
+        "§AI01EVAL.14.11-p4"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-006-20",
+      "title": "PC chỉ xem: không tạo file chưa lưu, đổi dish không hiện 'Not saved yet'",
+      "req_ids": [
+        "REQ-AI01EVAL-FBFILE-006",
+        "REQ-AI01EVAL-WELLLOCK-002"
+      ],
+      "covers": [
+        "BR-AI01EVAL-FBFILE-006-4"
+      ],
+      "type": "authorization",
+      "priority": "medium",
+      "technique": "Phân quyền (vai trò Annotator PC chỉ xem: thao tác thay đổi bị chặn)",
+      "preconditions": [
+        "PC-LAB2 đang ở chế độ view only cho well 01 (khóa do PC-LAB3 giữ, còn hiệu lực)."
+      ],
+      "test_data": [
+        "Thao tác thử: vẽ 1 region PN trên well 01",
+        "Dish đích: DISH6"
+      ],
+      "steps": [
+        {
+          "action": "Trên PC-LAB2, thử vẽ 1 region PN trên well 01.",
+          "expected": "Thao tác bị từ chối bằng toast 'Well 01 is being edited on PC-LAB3 (user astec) since 10:15 – view only'; không tạo region."
+        },
+        {
+          "action": "Trên PC-LAB2, chọn dish DISH6.",
+          "expected": "Không hiện 'Not saved yet – ...'; không có file chưa lưu nào của PC-LAB2; đổi dish bình thường."
+        }
+      ],
+      "expected_result": "Thao tác vẽ bị từ chối với toast 'view only' nêu PC đang giữ khóa; PC-LAB2 không sinh file chưa lưu; đổi dish không hiện 'Not saved yet'.",
+      "source_refs": [
+        "§AI01EVAL.14.11-p2",
+        "§AI01EVAL.14.11-p3",
+        "§AI01EVAL.14.4-p1"
+      ]
+    }
+  ],
+  "not_applicable": []
+}

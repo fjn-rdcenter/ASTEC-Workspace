@@ -1,0 +1,770 @@
+{
+  "req_id": "REQ-AI01EVAL-FBFILE-007",
+  "test_cases": [
+    {
+      "id": "TC-AI01EVAL-FBFILE-007-01",
+      "title": "Mở well lần đầu: region lấy Source từ file, hiển thị đủ",
+      "req_ids": [
+        "REQ-AI01EVAL-FBFILE-007"
+      ],
+      "covers": [
+        "BR-AI01EVAL-FBFILE-007-3",
+        "AC-AI01EVAL-FBFILE-007-2"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "EP, decision table",
+      "preconditions": [
+        "Dish DISH5 (TL4, insemination 2019-12-03 14:33:00), well 01 chưa có dữ liệu AI-01 trong session.",
+        "File feedback/01-ai01-fb.json tồn tại với 2 entry ở frame 01:27 (shot 2019-12-03 16:00:00), slice 50 (hiển thị 51/101): entry A có \"source\": \"auto\", entry B có \"source\": \"manual\"; không có trường ai_original."
+      ],
+      "test_data": [
+        "Entry A: time 0012700, shot_time 20191203160000, slice 50, source auto, points hợp lệ.",
+        "Entry B: time 0012700, shot_time 20191203160000, slice 50, source manual, points hợp lệ."
+      ],
+      "steps": [
+        {
+          "action": "Mở dish DISH5, chọn well 01, mở tab Feedback > AI Annotation, module AI-01.",
+          "expected": "Ảnh well hiển thị, bảng Feedback table có 2 hàng ở frame 01:27."
+        },
+        {
+          "action": "Nhìn cột Source của 2 hàng và summary trên bảng.",
+          "expected": "Hàng A: Source = Auto; hàng B: Source = Manual; summary '2 regions · Auto ×1 · Manual ×1'."
+        },
+        {
+          "action": "Nhìn icon mắt của 2 hàng và ảnh tại frame 01:27 slice 51/101.",
+          "expected": "Cả 2 region hiển thị (mắt không mờ), cả 2 nằm trên ảnh."
+        },
+        {
+          "action": "Kiểm tra thông tin gốc AI của từng region (nếu có thao tác xem).",
+          "expected": "Không có ai_original cho cả 2 region."
+        }
+      ],
+      "expected_result": "Mở well lần đầu: 2 region hiển thị đủ ở frame 01:27 slice 51/101, cả 2 visible; Source của A = Auto, của B = Manual theo trường source; summary '2 regions · Auto ×1 · Manual ×1'; không có ai_original.",
+      "source_refs": [
+        "§AI01EVAL.14.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-007-02",
+      "title": "AI-07: mỗi entry thành một stage mark Manual ở frame của start_time",
+      "req_ids": [
+        "REQ-AI01EVAL-FBFILE-007"
+      ],
+      "covers": [
+        "BR-AI01EVAL-FBFILE-007-7",
+        "AC-AI01EVAL-FBFILE-007-7"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "EP",
+      "preconditions": [
+        "Dish DISH5 (TL4, insemination 2019-12-03 14:33:00), well 01 chưa có dữ liệu AI-07 trong session.",
+        "File feedback/01-ai07-fb.json có 1 entry: stage 'Morula', start_time '0120000' (12 giờ sau insemination, shot 20191204023300)."
+      ],
+      "test_data": [
+        "results[0] = { stage: 'Morula', start_time: '0120000', end_time: '0120000' }",
+        "Frame có shot_time 20191204023300 (hiển thị 12:00)."
+      ],
+      "steps": [
+        {
+          "action": "Mở dish DISH5, chọn well 01, chọn module AI-07.",
+          "expected": "Timeline hiển thị đúng 1 stage mark."
+        },
+        {
+          "action": "Nhìn stage mark trên timeline và dòng bảng AI-07.",
+          "expected": "Có đúng 1 mark stage 'Morula' tại frame 12:00; Source = Manual."
+        }
+      ],
+      "expected_result": "Đúng 1 stage mark 'Morula', Source = Manual, nằm ở frame khớp start_time '0120000' (12:00); không tạo mark ở frame khác.",
+      "source_refs": [
+        "§AI01EVAL.14.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-007-03",
+      "title": "AI-03: range với pattern 'dc1' thành một event DC1 có khoảng Start-End",
+      "req_ids": [
+        "REQ-AI01EVAL-FBFILE-007"
+      ],
+      "covers": [
+        "BR-AI01EVAL-FBFILE-007-8"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "EP",
+      "preconditions": [
+        "Dish DISH5 (TL4), well 02 chưa có dữ liệu AI-03 trong session.",
+        "File feedback/02-ai03-fb.json có 1 range: pattern 'dc1', start_time '0012700' (frame 01:27), end_time '0013000' (frame 01:30)."
+      ],
+      "test_data": [
+        "Pattern 'dc1', ranges: [ { start_time: '0012700', end_time: '0013000' } ]."
+      ],
+      "steps": [
+        {
+          "action": "Mở well 02, chọn module AI-03.",
+          "expected": "Bảng AI-03 có đúng 1 event."
+        },
+        {
+          "action": "Nhìn nhãn và khoảng của event.",
+          "expected": "Event nhãn 'DC1', Start = 01:27, End = 01:30, Source = Manual."
+        }
+      ],
+      "expected_result": "Đúng 1 event nhãn 'DC1' với khoảng Start 01:27 đến End 01:30, Source = Manual.",
+      "source_refs": [
+        "§AI01EVAL.14.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-007-04",
+      "title": "AI-03: pattern 'none' + ranges rỗng thành một event Normal không khoảng",
+      "req_ids": [
+        "REQ-AI01EVAL-FBFILE-007"
+      ],
+      "covers": [
+        "BR-AI01EVAL-FBFILE-007-8",
+        "AC-AI01EVAL-FBFILE-007-8"
+      ],
+      "type": "happy",
+      "priority": "medium",
+      "technique": "EP",
+      "preconditions": [
+        "Dish DISH5 (TL4), well 03 chưa có dữ liệu AI-03 trong session.",
+        "File feedback/03-ai03-fb.json có pattern 'none' và ranges []."
+      ],
+      "test_data": [
+        "Pattern: 'none', ranges: []."
+      ],
+      "steps": [
+        {
+          "action": "Mở well 03, chọn module AI-03.",
+          "expected": "Bảng AI-03 có đúng 1 event."
+        },
+        {
+          "action": "Nhìn nhãn và cột khoảng của event.",
+          "expected": "Event nhãn 'Normal', không có khoảng (không có End), Source = Manual."
+        }
+      ],
+      "expected_result": "Đúng 1 event nhãn 'Normal' không có khoảng thời gian, Source = Manual.",
+      "source_refs": [
+        "§AI01EVAL.14.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-007-05",
+      "title": "AI-04: pattern 'dc1' + ranges rỗng thành một event DC1 không khoảng",
+      "req_ids": [
+        "REQ-AI01EVAL-FBFILE-007"
+      ],
+      "covers": [
+        "BR-AI01EVAL-FBFILE-007-8",
+        "AC-AI01EVAL-FBFILE-007-8"
+      ],
+      "type": "happy",
+      "priority": "medium",
+      "technique": "EP",
+      "preconditions": [
+        "Dish DISH5 (TL4), well 04 chưa có dữ liệu AI-04 trong session.",
+        "File feedback/04-ai04-fb.json có pattern 'dc1' và ranges []."
+      ],
+      "test_data": [
+        "Pattern: 'dc1', ranges: []."
+      ],
+      "steps": [
+        {
+          "action": "Mở well 04, chọn module AI-04.",
+          "expected": "Bảng AI-04 có đúng 1 event."
+        },
+        {
+          "action": "Nhìn nhãn và cột khoảng của event.",
+          "expected": "Event nhãn 'DC1', không có khoảng (không có End), Source = Manual."
+        }
+      ],
+      "expected_result": "Đúng 1 event nhãn 'DC1' không có khoảng thời gian, Source = Manual.",
+      "source_refs": [
+        "§AI01EVAL.14.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-007-06",
+      "title": "AI-01: *_annotator là giá trị annotator, *_ai_predicted là giá trị AI của Evaluation",
+      "req_ids": [
+        "REQ-AI01EVAL-FBFILE-007"
+      ],
+      "covers": [
+        "BR-AI01EVAL-FBFILE-007-9"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "EP",
+      "preconditions": [
+        "Dish DISH5 (TL4), well 01 chưa có dữ liệu AI-01 trong session.",
+        "File feedback/01-ai01-fb.json có number_of_pns = 3, number_of_pns_ai_predicted = 2, number_of_pns_annotator = 3."
+      ],
+      "test_data": [
+        "number_of_pns: 3; number_of_pns_ai_predicted: 2; number_of_pns_annotator: 3."
+      ],
+      "steps": [
+        {
+          "action": "Mở dish DISH5, chọn well 01, module AI-01, nhìn khung Evaluation.",
+          "expected": "Card AI Predicted hiển thị '2' (màu xanh lá, gạch chân); card Annotator hiển thị '3'."
+        },
+        {
+          "action": "Nhìn dropdown 'Set PN'.",
+          "expected": "Dropdown hiển thị '3' (không còn 'Select value...')."
+        }
+      ],
+      "expected_result": "Card AI = 2 (từ number_of_pns_ai_predicted), card Annotator = 3 (từ number_of_pns_annotator), dropdown Set PN = 3.",
+      "source_refs": [
+        "§AI01EVAL.14.4-p1",
+        "§AI01EVAL.3.8-p7"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-007-07",
+      "title": "AI-01 không có *_annotator: final value của file thành giá trị annotator",
+      "req_ids": [
+        "REQ-AI01EVAL-FBFILE-007"
+      ],
+      "covers": [
+        "BR-AI01EVAL-FBFILE-007-10",
+        "AC-AI01EVAL-FBFILE-007-6"
+      ],
+      "type": "negative",
+      "priority": "high",
+      "technique": "error guessing",
+      "preconditions": [
+        "Dish DISH5 (TL4), well 05 chưa có dữ liệu AI-01 trong session.",
+        "File feedback/05-ai01-fb.json do tool khác ghi: chỉ có number_of_pns = 3, không có number_of_pns_ai_predicted và number_of_pns_annotator."
+      ],
+      "test_data": [
+        "number_of_pns: 3 (không có *_annotator, không có *_ai_predicted)."
+      ],
+      "steps": [
+        {
+          "action": "Mở well 05, module AI-01, nhìn khung Evaluation.",
+          "expected": "Card Annotator hiển thị '3'."
+        },
+        {
+          "action": "Nhìn card AI Predicted.",
+          "expected": "Card AI Predicted hiển thị 'None' (thiếu *_ai_predicted coi là None)."
+        }
+      ],
+      "expected_result": "Card Annotator = 3 (giá trị cuối của file, number_of_pns); card AI Predicted = None; dropdown Set PN = 3.",
+      "source_refs": [
+        "§AI01EVAL.14.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-007-08",
+      "title": "AI-01: number_of_pns_ai_predicted = null được đọc thành None",
+      "req_ids": [
+        "REQ-AI01EVAL-FBFILE-007"
+      ],
+      "covers": [
+        "BR-AI01EVAL-FBFILE-007-9"
+      ],
+      "type": "negative",
+      "priority": "medium",
+      "technique": "error guessing",
+      "preconditions": [
+        "Dish DISH5 (TL4), well 06 chưa có dữ liệu AI-01 trong session, well chưa có dữ liệu AI từ Sync AI Data.",
+        "File feedback/06-ai01-fb.json có number_of_pns_ai_predicted = null, number_of_pns_annotator = 2, number_of_pns = 2."
+      ],
+      "test_data": [
+        "number_of_pns_ai_predicted: null; number_of_pns_annotator: 2; number_of_pns: 2."
+      ],
+      "steps": [
+        {
+          "action": "Mở well 06, module AI-01, nhìn khung Evaluation.",
+          "expected": "Card AI Predicted hiển thị 'None' (xám); card Annotator hiển thị '2'."
+        }
+      ],
+      "expected_result": "Card AI Predicted = None (không phải 0 hay chuỗi rỗng), card Annotator = 2.",
+      "source_refs": [
+        "§AI01EVAL.14.4-p1",
+        "§AI01EVAL.3.8-p7"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-007-09",
+      "title": "Dữ liệu session thắng: file không ghi đè dữ liệu đã có trong session",
+      "req_ids": [
+        "REQ-AI01EVAL-FBFILE-007"
+      ],
+      "covers": [
+        "BR-AI01EVAL-FBFILE-007-1",
+        "AC-AI01EVAL-FBFILE-007-1"
+      ],
+      "type": "exception",
+      "priority": "high",
+      "technique": "state transition",
+      "preconditions": [
+        "Dish DISH5 (TL4), well 01, module AI-01 đã có region A (Manual, slice 30) trong session, chưa ghi.",
+        "File feedback/01-ai01-fb.json có region B ở frame 01:27 slice 50 và number_of_pns_annotator = 3."
+      ],
+      "test_data": [
+        "Session: region A, slice 30, Manual.",
+        "File: region B, slice 50, source manual; number_of_pns_annotator: 3."
+      ],
+      "steps": [
+        {
+          "action": "Chuyển sang well 02 rồi quay lại well 01 (dữ liệu AI-01 của well 01 đã có trong session).",
+          "expected": "Well 01 vẫn có đúng region A; region B từ file không xuất hiện."
+        },
+        {
+          "action": "Nhìn card Annotator và dropdown Set PN.",
+          "expected": "Card Annotator không bị đổi thành 3 từ file; giữ giá trị đang có trong session."
+        }
+      ],
+      "expected_result": "Dữ liệu session được giữ nguyên: chỉ region A, không có region B; giá trị annotator không bị ghi đè bởi file.",
+      "source_refs": [
+        "§AI01EVAL.14.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-007-10",
+      "title": "Reload không tạo bước undo và không kích hoạt ghi file",
+      "req_ids": [
+        "REQ-AI01EVAL-FBFILE-007"
+      ],
+      "covers": [
+        "BR-AI01EVAL-FBFILE-007-2",
+        "AC-AI01EVAL-FBFILE-007-3"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "state transition",
+      "preconditions": [
+        "Dish DISH5 (TL4), well 01 chưa có dữ liệu AI-01 trong session; ngăn undo trống.",
+        "File feedback/01-ai01-fb.json có 2 entry hợp lệ; ghi nhận thời điểm sửa đổi (mtime) và sự có/không của 01-ai01-fb.json.bak."
+      ],
+      "test_data": [
+        "File 01-ai01-fb.json với 2 region hợp lệ, mtime ban đầu 2026-12-01 10:00:00."
+      ],
+      "steps": [
+        {
+          "action": "Mở dish DISH5, chọn well 01 (reload từ file).",
+          "expected": "2 region từ file hiển thị."
+        },
+        {
+          "action": "Nhấn Ctrl+Z ngay sau khi reload.",
+          "expected": "Không có thao tác nào để undo: không có toast 'Undone: ...', region không đổi."
+        },
+        {
+          "action": "Kiểm tra mtime của 01-ai01-fb.json và sự tồn tại của 01-ai01-fb.json.bak.",
+          "expected": "mtime vẫn 2026-12-01 10:00:00; không tạo file .bak; không có thông báo 'Not saved'."
+        }
+      ],
+      "expected_result": "Sau reload: ngăn undo trống (Ctrl+Z không làm gì, không toast); không có lần ghi nào được kích hoạt (mtime không đổi, không tạo .bak, không thông báo Not saved).",
+      "source_refs": [
+        "§AI01EVAL.14.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-007-11",
+      "title": "Entry không có slice được đặt vào slice mặc định của frame",
+      "req_ids": [
+        "REQ-AI01EVAL-FBFILE-007"
+      ],
+      "covers": [
+        "BR-AI01EVAL-FBFILE-007-4",
+        "AC-AI01EVAL-FBFILE-007-4"
+      ],
+      "type": "negative",
+      "priority": "high",
+      "technique": "error guessing",
+      "preconditions": [
+        "Dish DISH5 (TL4, insemination 2019-12-03 14:33:00), well 01, module AI-01 chưa có dữ liệu trong session.",
+        "Frame 01:00 (shot 2019-12-03 15:33:00) có 101 slice; slice viewer hiển thị 51/101 khi mở frame (slice mặc định = index 50).",
+        "File 01-ai01-fb.json có entry ở frame 01:00 KHÔNG có trường slice."
+      ],
+      "test_data": [
+        "Entry: time 0010000, shot_time 20191203153300 (14 chữ số), không có slice, source manual."
+      ],
+      "steps": [
+        {
+          "action": "Mở well 01, mở frame 01:00 (slice viewer hiện 51/101).",
+          "expected": "Region từ file hiển thị ở frame 01:00."
+        },
+        {
+          "action": "Nhìn cột Slice của hàng region trong bảng.",
+          "expected": "Cột Slice = 51/101 (slice mặc định của frame)."
+        }
+      ],
+      "expected_result": "Region không có slice trong file được đặt ở slice mặc định của frame 01:00 (hiển thị 51/101); region hiển thị, không báo lỗi.",
+      "source_refs": [
+        "§AI01EVAL.14.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-007-12",
+      "title": "Biên dưới: slice = 0 (min) hợp lệ, region nằm ở slice 1/101",
+      "req_ids": [
+        "REQ-AI01EVAL-FBFILE-007"
+      ],
+      "covers": [
+        "BR-AI01EVAL-FBFILE-007-4",
+        "BR-AI01EVAL-FBFILE-007-5"
+      ],
+      "type": "boundary",
+      "priority": "high",
+      "technique": "BVA",
+      "preconditions": [
+        "Frame 01:27 có 101 slice (index 0 đến 100).",
+        "File 01-ai01-fb.json có 1 entry ở frame 01:27 với slice = 0."
+      ],
+      "test_data": [
+        "slice: 0 (min hợp lệ); frame slice count: 101."
+      ],
+      "steps": [
+        {
+          "action": "Mở well 01 (file được đọc).",
+          "expected": "Region được load, không có thông báo lỗi."
+        },
+        {
+          "action": "Chuyển slider slice về slice 1/101 tại frame 01:27.",
+          "expected": "Region hiển thị ở slice 1/101; cột Slice = 1/101."
+        }
+      ],
+      "expected_result": "slice = 0 được load: region ở slice 1/101 (index 0), không có thông báo lỗi.",
+      "source_refs": [
+        "§AI01EVAL.14.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-007-13",
+      "title": "Biên trên: slice = 100 (max) hợp lệ, region nằm ở slice 101/101",
+      "req_ids": [
+        "REQ-AI01EVAL-FBFILE-007"
+      ],
+      "covers": [
+        "BR-AI01EVAL-FBFILE-007-5"
+      ],
+      "type": "boundary",
+      "priority": "high",
+      "technique": "BVA",
+      "preconditions": [
+        "Frame 01:27 có 101 slice (index 0 đến 100).",
+        "File 01-ai01-fb.json có 1 entry ở frame 01:27 với slice = 100."
+      ],
+      "test_data": [
+        "slice: 100 (max hợp lệ); frame slice count: 101."
+      ],
+      "steps": [
+        {
+          "action": "Mở well 01 (file được đọc).",
+          "expected": "Region được load, không có thông báo lỗi."
+        },
+        {
+          "action": "Chuyển slider slice đến slice 101/101 tại frame 01:27.",
+          "expected": "Region hiển thị ở slice 101/101; cột Slice = 101/101."
+        }
+      ],
+      "expected_result": "slice = 100 được load: region ở slice 101/101, không có thông báo lỗi.",
+      "source_refs": [
+        "§AI01EVAL.14.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-007-14",
+      "title": "Biên trên vượt: slice = 101 (max+1) không load file và hiện thông báo",
+      "req_ids": [
+        "REQ-AI01EVAL-FBFILE-007",
+        "REQ-AI01EVAL-FBFILE-008"
+      ],
+      "covers": [
+        "BR-AI01EVAL-FBFILE-007-5",
+        "AC-AI01EVAL-FBFILE-007-5"
+      ],
+      "type": "boundary",
+      "priority": "high",
+      "technique": "BVA",
+      "preconditions": [
+        "Frame 01:27 có 101 slice (index 0 đến 100).",
+        "File 01-ai01-fb.json có 1 entry ở frame 01:27 với slice = 101."
+      ],
+      "test_data": [
+        "slice: 101 (max+1, ngoài phạm vi); frame slice count: 101."
+      ],
+      "steps": [
+        {
+          "action": "Mở well 01.",
+          "expected": "File không được load: không có region nào từ file xuất hiện ở frame 01:27."
+        },
+        {
+          "action": "Đọc thông báo hiện ra.",
+          "expected": "Hiện thông báo 'Feedback file not loaded – AI-01: <reason>' với <reason> [CẦN XÁC NHẬN: spec không nêu lý do cụ thể cho slice ngoài phạm vi]."
+        },
+        {
+          "action": "Sửa dữ liệu trong session rồi kiểm tra file trên đĩa.",
+          "expected": "Autosave đã tắt cho dish DISH5 + well 01 + AI-01; file 01-ai01-fb.json không bị ghi đè."
+        }
+      ],
+      "expected_result": "slice = 101 không được load: không có region từ file, hiện thông báo 'Feedback file not loaded – AI-01: <reason>' [CẦN XÁC NHẬN nội dung reason]; autosave tắt cho dish + well + module đó.",
+      "source_refs": [
+        "§AI01EVAL.14.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-007-15",
+      "title": "Biên dưới vượt: slice = -1 (min-1) không load file và hiện thông báo",
+      "req_ids": [
+        "REQ-AI01EVAL-FBFILE-007",
+        "REQ-AI01EVAL-FBFILE-008"
+      ],
+      "covers": [
+        "BR-AI01EVAL-FBFILE-007-5",
+        "AC-AI01EVAL-FBFILE-007-5"
+      ],
+      "type": "boundary",
+      "priority": "high",
+      "technique": "BVA",
+      "preconditions": [
+        "Frame 01:27 có 101 slice (index 0 đến 100).",
+        "File 01-ai01-fb.json có 1 entry ở frame 01:27 với slice = -1."
+      ],
+      "test_data": [
+        "slice: -1 (min-1, ngoài phạm vi); frame slice count: 101."
+      ],
+      "steps": [
+        {
+          "action": "Mở well 01.",
+          "expected": "File không được load: không có region từ file xuất hiện."
+        },
+        {
+          "action": "Đọc thông báo hiện ra.",
+          "expected": "Hiện thông báo 'Feedback file not loaded – AI-01: <reason>' [CẦN XÁC NHẬN nội dung reason]."
+        }
+      ],
+      "expected_result": "slice = -1 không được load: không có region từ file, hiện thông báo 'Feedback file not loaded – AI-01: <reason>' [CẦN XÁC NHẬN nội dung reason].",
+      "source_refs": [
+        "§AI01EVAL.14.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-007-16",
+      "title": "Không biết số slice của frame: file không được load",
+      "req_ids": [
+        "REQ-AI01EVAL-FBFILE-007",
+        "REQ-AI01EVAL-FBFILE-008"
+      ],
+      "covers": [
+        "BR-AI01EVAL-FBFILE-007-5"
+      ],
+      "type": "exception",
+      "priority": "high",
+      "technique": "error guessing",
+      "preconditions": [
+        "Well 01 đã hiển thị ảnh nhưng số slice của frame 01:00 chưa xác định (slice count unknown).",
+        "File 01-ai01-fb.json có 1 entry ở frame 01:00 với slice = 5."
+      ],
+      "test_data": [
+        "slice: 5; frame slice count: không xác định."
+      ],
+      "steps": [
+        {
+          "action": "Mở well 01 khi số slice của frame 01:00 chưa biết.",
+          "expected": "File không được load: không có region từ file ở frame 01:00."
+        },
+        {
+          "action": "Đọc thông báo hiện ra.",
+          "expected": "Hiện thông báo 'Feedback file not loaded – AI-01: <reason>' [CẦN XÁC NHẬN nội dung reason]."
+        }
+      ],
+      "expected_result": "File không được load khi không biết số slice của frame; hiện thông báo 'Feedback file not loaded – AI-01: <reason>' [CẦN XÁC NHẬN nội dung reason].",
+      "source_refs": [
+        "§AI01EVAL.14.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-007-17",
+      "title": "time / shot_time được khớp với frame của well bằng tính lại theo §14.3",
+      "req_ids": [
+        "REQ-AI01EVAL-FBFILE-007"
+      ],
+      "covers": [
+        "BR-AI01EVAL-FBFILE-007-6"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "EP",
+      "preconditions": [
+        "Dish DISH5 (TL4, insemination 2019-12-03 14:33:00); well 01 có frame shot 2019-12-03 16:00:00 (shot_time 20191203160000, hiển thị 01:27).",
+        "File 01-ai01-fb.json có 1 entry: time '0012700', shot_time '20191203160000'."
+      ],
+      "test_data": [
+        "time = 0012700 (1 giờ 27 phút sau insemination = frame 01:27); shot_time = 20191203160000."
+      ],
+      "steps": [
+        {
+          "action": "Mở well 01.",
+          "expected": "Region được load và gắn với frame 01:27."
+        },
+        {
+          "action": "Chuyển sang frame 01:27 và frame liền kề.",
+          "expected": "Region chỉ xuất hiện ở frame 01:27, không ở frame khác."
+        }
+      ],
+      "expected_result": "Entry được khớp đúng frame 01:27 (time 0012700 tính lại theo §14.3 khớp shot_time 20191203160000); region chỉ xuất hiện ở frame đó.",
+      "source_refs": [
+        "§AI01EVAL.14.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-007-18",
+      "title": "time / shot_time không khớp frame nào: file không được load",
+      "req_ids": [
+        "REQ-AI01EVAL-FBFILE-007",
+        "REQ-AI01EVAL-FBFILE-008"
+      ],
+      "covers": [
+        "BR-AI01EVAL-FBFILE-007-6"
+      ],
+      "type": "exception",
+      "priority": "high",
+      "technique": "error guessing",
+      "preconditions": [
+        "Dish DISH5 (TL4, insemination 2019-12-03 14:33:00); well 01 không có frame nào tại 2019-12-05 14:33:00.",
+        "File 01-ai01-fb.json có 1 entry: time '0020000' (48 giờ sau insemination), shot_time '20191205143300'."
+      ],
+      "test_data": [
+        "time = 0020000; shot_time = 20191205143300 (không khớp frame nào của well 01)."
+      ],
+      "steps": [
+        {
+          "action": "Mở well 01.",
+          "expected": "File không được load: không có region từ file."
+        },
+        {
+          "action": "Đọc thông báo hiện ra.",
+          "expected": "Hiện thông báo 'Feedback file not loaded – AI-01: <reason>' [CẦN XÁC NHẬN nội dung reason]."
+        },
+        {
+          "action": "Sửa dữ liệu trong session rồi kiểm tra file trên đĩa.",
+          "expected": "Autosave tắt cho dish DISH5 + well 01 + AI-01; file không bị ghi đè."
+        }
+      ],
+      "expected_result": "File không khớp frame nào không được load; hiện 'Feedback file not loaded – AI-01: <reason>' [CẦN XÁC NHẬN nội dung reason]; autosave tắt, file không bị ghi đè.",
+      "source_refs": [
+        "§AI01EVAL.14.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-007-19",
+      "title": "File region chỉ đọc khi ảnh của well đã hiển thị",
+      "req_ids": [
+        "REQ-AI01EVAL-FBFILE-007"
+      ],
+      "covers": [
+        "BR-AI01EVAL-FBFILE-007-11",
+        "AC-AI01EVAL-FBFILE-007-9"
+      ],
+      "type": "exception",
+      "priority": "high",
+      "technique": "state transition",
+      "preconditions": [
+        "Dish DISH5 (TL4), well 01 có file 01-ai01-fb.json với 2 region hợp lệ.",
+        "Ảnh của well 01 đang tải (chưa hiển thị, chưa biết kích thước hiển thị và gốc)."
+      ],
+      "test_data": [
+        "File 01-ai01-fb.json: 2 region hợp lệ, image_size gốc 2048x2048 (TL4)."
+      ],
+      "steps": [
+        {
+          "action": "Mở well 01 khi ảnh chưa hiển thị xong.",
+          "expected": "Chưa có region từ file trên ảnh; file chưa được đọc."
+        },
+        {
+          "action": "Đợi ảnh well 01 hiển thị xong.",
+          "expected": "Ngay sau khi ảnh hiển thị, 2 region từ file xuất hiện trên ảnh và bảng."
+        }
+      ],
+      "expected_result": "File region không được đọc khi ảnh chưa hiển thị; sau khi ảnh hiển thị, file được đọc và 2 region xuất hiện.",
+      "source_refs": [
+        "§AI01EVAL.14.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-007-20",
+      "title": "Vai trò PC giữ khóa (editor): mở well đọc file, không undo, không ghi",
+      "req_ids": [
+        "REQ-AI01EVAL-FBFILE-007"
+      ],
+      "covers": [
+        "BR-AI01EVAL-FBFILE-007-2",
+        "AC-AI01EVAL-FBFILE-007-3"
+      ],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "role-based",
+      "preconditions": [
+        "PC-LAB1 giữ khóa well 01 (vai trò Annotator – PC giữ khóa well, editor).",
+        "Well 01 chưa có dữ liệu AI-01 trong session; file 01-ai01-fb.json có 1 region Manual hợp lệ."
+      ],
+      "test_data": [
+        "File 01-ai01-fb.json: 1 region, source manual, slice 50."
+      ],
+      "steps": [
+        {
+          "action": "Mở well 01 trên PC-LAB1 (giữ khóa).",
+          "expected": "Region từ file hiển thị."
+        },
+        {
+          "action": "Nhấn Ctrl+Z.",
+          "expected": "Không có bước undo nào được tạo bởi reload."
+        },
+        {
+          "action": "Kiểm tra mtime của 01-ai01-fb.json.",
+          "expected": "mtime không đổi; không có lần ghi nào được kích hoạt."
+        }
+      ],
+      "expected_result": "PC giữ khóa mở well: region từ file hiển thị; không có undo step từ reload; không có lần ghi file nào được kích hoạt.",
+      "source_refs": [
+        "§AI01EVAL.14.4-p1",
+        "§AI01EVAL.14.11-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-007-21",
+      "title": "Vai trò PC chỉ xem (view only): mở well đọc file, không undo, không ghi",
+      "req_ids": [
+        "REQ-AI01EVAL-FBFILE-007"
+      ],
+      "covers": [
+        "BR-AI01EVAL-FBFILE-007-2",
+        "AC-AI01EVAL-FBFILE-007-3"
+      ],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "role-based",
+      "preconditions": [
+        "PC-LAB2 ở chế độ view only cho well 01 (khóa do PC-LAB1 giữ, còn hiệu lực).",
+        "Well 01 chưa có dữ liệu AI-01 trong session; file 01-ai01-fb.json có 1 region Manual hợp lệ."
+      ],
+      "test_data": [
+        "File 01-ai01-fb.json: 1 region, source manual, slice 50."
+      ],
+      "steps": [
+        {
+          "action": "Trên PC-LAB2, mở well 01 (view only).",
+          "expected": "Banner 'View only – well 01 is being edited on PC-LAB1...' hiện; region từ file hiển thị."
+        },
+        {
+          "action": "Nhấn Ctrl+Z.",
+          "expected": "Không có bước undo nào được tạo bởi reload; Undo không thực hiện thay đổi."
+        },
+        {
+          "action": "Kiểm tra mtime của 01-ai01-fb.json trên PC-LAB2.",
+          "expected": "mtime không đổi; PC-LAB2 không thực hiện lần ghi nào."
+        }
+      ],
+      "expected_result": "PC chỉ xem mở well: region từ file vẫn hiển thị (điều hướng được phép); không có undo step từ reload; không có lần ghi nào được kích hoạt.",
+      "source_refs": [
+        "§AI01EVAL.14.4-p1",
+        "§AI01EVAL.14.11-p2"
+      ]
+    }
+  ],
+  "not_applicable": []
+}

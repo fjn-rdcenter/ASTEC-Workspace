@@ -1,0 +1,14 @@
+# Project testgen cho AI-01 PN, tách từ 2026-10-26-ai-annotation-feedback.md.
+# Đường dẫn tương đối tính từ thư mục chứa file này.
+# Mã spec: chữ HOA/số, bắt đầu bằng chữ, 2-16 ký tự (không có dấu gạch ngang).
+name: ai01-pn
+spec_concurrency: 2
+context_files:
+  - 00-common.md                 # ngữ cảnh dùng chung: thuật ngữ, bố cục, quy tắc chung, file lưu (không sinh test từ file này)
+specs:
+  - id: AI01VE
+    files: [01-ve-chinh-sua.md]  # vẽ, sửa, xóa region; màu nhãn; mô hình dữ liệu
+  - id: AI01BANG
+    files: [02-bang-timeline.md] # timeline, hàng AI module, bảng feedback, đồng bộ chọn
+  - id: AI01EVAL
+    files: [03-evaluation-luu-khoa.md] # frame review, Evaluation, file lưu/reload, khóa frame và well

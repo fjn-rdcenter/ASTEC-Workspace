@@ -1,0 +1,845 @@
+{
+ "task_id": "design-r2-REQ-AI01EVAL-WELLLOCK-003",
+ "agent": "testgen:test-designer",
+ "run_dir": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01EVAL",
+ "output": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01EVAL\\work\\out\\design-r2-REQ-AI01EVAL-WELLLOCK-003.json",
+ "schema": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\schemas\\design_result.json",
+ "read": [
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01EVAL\\context\\shared.md",
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01EVAL\\spec_tagged.md",
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\templates\\testcases\\tc-ai-01-pn.json"
+ ],
+ "spec_id": "AI01EVAL",
+ "context_hash": "7b478112625162f77cb53cecc22039430711d0858131afa94727456533150ed1",
+ "extra_hash": "baa0e07a3481476f8c2221cf8bf24a8fc1ad078adc9768dd8b73ae9075edfc36",
+ "data": {
+  "requirement": {
+   "id": "REQ-AI01EVAL-WELLLOCK-003",
+   "title": "Refresh khóa 30 giây và quy tắc hết hạn 5 phút",
+   "type": "functional",
+   "module": "WELLLOCK",
+   "description": "Khóa được refresh mỗi 30 giây; khóa không được refresh quá 5 phút được coi là hết hạn (PC treo/mất mạng).",
+   "source_refs": [
+    "§AI01EVAL.14.11-p2"
+   ],
+   "actors": [
+    "Annotator – PC giữ khóa",
+    "Annotator – PC chỉ xem"
+   ],
+   "preconditions": [
+    "Một PC đang giữ khóa well"
+   ],
+   "business_rules": [
+    {
+     "id": "BR-AI01EVAL-WELLLOCK-003-1",
+     "text": "Refresh khóa mỗi 30 giây."
+    },
+    {
+     "id": "BR-AI01EVAL-WELLLOCK-003-2",
+     "text": "Khóa không được refresh trong HƠN 5 phút được coi là hết hạn (expired)."
+    }
+   ],
+   "acceptance_criteria": [
+    {
+     "id": "AC-AI01EVAL-WELLLOCK-003-1",
+     "text": "Khóa đang giữ: trường last-refresh được cập nhật khoảng mỗi 30 giây."
+    },
+    {
+     "id": "AC-AI01EVAL-WELLLOCK-003-2",
+     "text": "Last-refresh cách hiện tại <= 5 phút: khóa vẫn 'held'."
+    },
+    {
+     "id": "AC-AI01EVAL-WELLLOCK-003-3",
+     "text": "Last-refresh cách hiện tại > 5 phút (vd 5 phút 1 giây): khóa 'expired'."
+    },
+    {
+     "id": "AC-AI01EVAL-WELLLOCK-003-4",
+     "text": "PC giữ khóa bị crash/mất mạng: sau > 5 phút PC khác thấy khóa hết hạn và có thể Take over."
+    }
+   ],
+   "related_req_ids": [
+    "REQ-AI01EVAL-WELLLOCK-004",
+    "REQ-AI01EVAL-WELLLOCK-006",
+    "REQ-AI01EVAL-WELLLOCK-007"
+   ],
+   "ambiguities": [
+    "Ngưỡng đúng 5 phút (bằng 5:00) chưa nêu trực tiếp; 'more than 5 min' hàm ý chưa hết hạn.",
+    "Spec không nói PC giữ khóa xử lý ra sao khi refresh thất bại do mất mạng ngắn (xem Q-008)."
+   ]
+  },
+  "related_requirements": [
+   {
+    "id": "REQ-AI01EVAL-WELLLOCK-004",
+    "title": "Chế độ view only: banner, làm mờ điều khiển, bỏ công cụ vẽ",
+    "type": "functional",
+    "module": "WELLLOCK",
+    "description": "Khi khóa do PC khác giữ, hết hạn, hoặc không kiểm tra được, trang AI Annotation chuyển sang view only: hiện banner, làm mờ các điều khiển sửa, xóa công cụ vẽ đang chọn. Banner có các nút Retry / Take over theo ngữ cảnh.",
+    "source_refs": [
+     "§AI01EVAL.14.11-p2",
+     "§AI01EVAL.14.11-p3"
+    ],
+    "actors": [
+     "Annotator – PC chỉ xem"
+    ],
+    "preconditions": [
+     "Khóa well do PC khác giữ, hết hạn, không kiểm tra được, hoặc đã nhả do idle"
+    ],
+    "business_rules": [
+     {
+      "id": "BR-AI01EVAL-WELLLOCK-004-1",
+      "text": "View only khi: khóa do PC khác giữ, khóa hết hạn, hoặc không kiểm tra được."
+     },
+     {
+      "id": "BR-AI01EVAL-WELLLOCK-004-2",
+      "text": "Banner ở đầu trang AI Annotation."
+     },
+     {
+      "id": "BR-AI01EVAL-WELLLOCK-004-3",
+      "text": "Làm mờ các điều khiển sửa: khối Annotate, Frame review, Sync AI Data, Evaluation."
+     },
+     {
+      "id": "BR-AI01EVAL-WELLLOCK-004-4",
+      "text": "Công cụ vẽ đang chọn bị xóa (cleared)."
+     },
+     {
+      "id": "BR-AI01EVAL-WELLLOCK-004-5",
+      "text": "Banner held: `View only – well 03 is being edited on PC-LAB2 (user astec) since 10:15`."
+     },
+     {
+      "id": "BR-AI01EVAL-WELLLOCK-004-6",
+      "text": "Banner expired: `View only – the lock of PC-LAB2 (user astec) expired, last seen 10:15`."
+     },
+     {
+      "id": "BR-AI01EVAL-WELLLOCK-004-7",
+      "text": "Banner not checkable: `View only – the well lock cannot be checked: <error>`."
+     },
+     {
+      "id": "BR-AI01EVAL-WELLLOCK-004-8",
+      "text": "Banner idle: `View only – the lock was released after 10 min without input`."
+     },
+     {
+      "id": "BR-AI01EVAL-WELLLOCK-004-9",
+      "text": "Nút trên banner: `Retry` và `Take over`; `Take over` chỉ có khi held hoặc expired."
+     }
+    ],
+    "acceptance_criteria": [
+     {
+      "id": "AC-AI01EVAL-WELLLOCK-004-1",
+      "text": "Khóa do PC-LAB2 giữ: banner `View only – well 03 is being edited on PC-LAB2 (user astec) since 10:15`, có `Retry` + `Take over`."
+     },
+     {
+      "id": "AC-AI01EVAL-WELLLOCK-004-2",
+      "text": "Khóa hết hạn: banner `View only – the lock of PC-LAB2 (user astec) expired, last seen 10:15`, có `Retry` + `Take over`."
+     },
+     {
+      "id": "AC-AI01EVAL-WELLLOCK-004-3",
+      "text": "Không kiểm tra được khóa: banner `View only – the well lock cannot be checked: <error>`, chỉ có `Retry`."
+     },
+     {
+      "id": "AC-AI01EVAL-WELLLOCK-004-4",
+      "text": "Nhả do idle: banner `View only – the lock was released after 10 min without input`, chỉ có `Retry`."
+     },
+     {
+      "id": "AC-AI01EVAL-WELLLOCK-004-5",
+      "text": "Ở view only: khối Annotate, Frame review, Sync AI Data, Evaluation bị làm mờ; công cụ vẽ bị bỏ chọn."
+     }
+    ],
+    "related_req_ids": [
+     "REQ-AI01EVAL-WELLLOCK-005",
+     "REQ-AI01EVAL-WELLLOCK-006",
+     "REQ-AI01EVAL-WELLLOCK-011",
+     "REQ-AI01EVAL-REVIEW-001",
+     "REQ-AI01EVAL-EVAL-004"
+    ],
+    "ambiguities": [
+     "Spec nêu `Take over` 'chỉ cho held / expired' nên banner idle và 'not checkable' chỉ có Retry; chưa nêu tường minh trong bảng.",
+     "Mức độ 'dimmed' (disabled hoàn toàn hay chỉ mờ) không nêu rõ."
+    ]
+   },
+   {
+    "id": "REQ-AI01EVAL-WELLLOCK-006",
+    "title": "Retry và Take over",
+    "type": "functional",
+    "module": "WELLLOCK",
+    "description": "`Retry` lấy khóa nếu khóa đang trống. `Take over` (khi held hoặc expired) hỏi xác nhận trước, mặc định No; PC bị chiếm chuyển sang view only ở lần refresh kế hoặc trước lần ghi kế, các thay đổi chưa ghi bị bỏ.",
+    "source_refs": [
+     "§AI01EVAL.14.11-p2",
+     "§AI01EVAL.14.11-p3"
+    ],
+    "actors": [
+     "Annotator – PC chỉ xem",
+     "Annotator – PC giữ khóa"
+    ],
+    "preconditions": [
+     "PC đang ở view only"
+    ],
+    "business_rules": [
+     {
+      "id": "BR-AI01EVAL-WELLLOCK-006-1",
+      "text": "`Retry`: lấy khóa nếu khóa đang trống."
+     },
+     {
+      "id": "BR-AI01EVAL-WELLLOCK-006-2",
+      "text": "`Take over` (khi held hoặc expired) hỏi xác nhận trước; Yes/No, mặc định No."
+     },
+     {
+      "id": "BR-AI01EVAL-WELLLOCK-006-3",
+      "text": "Hỏi khi held: `Take over well 03 from PC-LAB2 (user astec) (active 1 min ago)?` + `Their unsaved changes may be lost.`"
+     },
+     {
+      "id": "BR-AI01EVAL-WELLLOCK-006-4",
+      "text": "Hỏi khi expired: `Take over well 03 from PC-LAB2 (user astec) (last seen 10:15)?`"
+     },
+     {
+      "id": "BR-AI01EVAL-WELLLOCK-006-5",
+      "text": "PC bị chiếm chuyển sang view only ở lần refresh kế tiếp hoặc trước lần ghi kế tiếp; thay đổi chưa ghi bị bỏ."
+     },
+     {
+      "id": "BR-AI01EVAL-WELLLOCK-006-6",
+      "text": "Thông báo trên PC bị chiếm: `Well 03 was taken over by PC-LAB3 (user astec) – your last changes were not saved`; well khác: `Not saved – n file(s): the well is now edited on PC-LAB3`."
+     },
+     {
+      "id": "BR-AI01EVAL-WELLLOCK-006-7",
+      "text": "Khi PC lấy được khóa: `Well 03 is now editable` (+ ` – reloaded, changed on another PC` nếu reload)."
+     }
+    ],
+    "acceptance_criteria": [
+     {
+      "id": "AC-AI01EVAL-WELLLOCK-006-1",
+      "text": "Retry khi khóa còn do PC khác giữ: vẫn view only; khi khóa trống: lấy được khóa, `Well 03 is now editable`."
+     },
+     {
+      "id": "AC-AI01EVAL-WELLLOCK-006-2",
+      "text": "Take over (held): hộp xác nhận đúng văn bản, nút mặc định là No; chọn No thì không có thay đổi."
+     },
+     {
+      "id": "AC-AI01EVAL-WELLLOCK-006-3",
+      "text": "Take over (expired): hộp xác nhận `Take over well 03 from PC-LAB2 (user astec) (last seen 10:15)?`."
+     },
+     {
+      "id": "AC-AI01EVAL-WELLLOCK-006-4",
+      "text": "Chọn Yes: PC mới lấy được khóa; PC cũ thành view only ở refresh kế/ trước lần ghi kế."
+     },
+     {
+      "id": "AC-AI01EVAL-WELLLOCK-006-5",
+      "text": "PC cũ: thay đổi chưa ghi bị bỏ và hiện thông báo `Well 03 was taken over by PC-LAB3 ... your last changes were not saved`."
+     },
+     {
+      "id": "AC-AI01EVAL-WELLLOCK-006-6",
+      "text": "Take over không khả dụng khi lock không kiểm tra được hoặc đã idle (chỉ Retry)."
+     }
+    ],
+    "related_req_ids": [
+     "REQ-AI01EVAL-WELLLOCK-004",
+     "REQ-AI01EVAL-WELLLOCK-007",
+     "REQ-AI01EVAL-WELLLOCK-008",
+     "REQ-AI01EVAL-WELLLOCK-011"
+    ],
+    "ambiguities": [
+     "Điều kiện 'active 1 min ago' trong ví dụ: cách tính/làm tròn thời gian không nêu.",
+     "Spec không nêu rõ chỗ hiển thị các thông báo 'Lock lost' (toast hay dialog)."
+    ]
+   },
+   {
+    "id": "REQ-AI01EVAL-WELLLOCK-007",
+    "title": "PC chỉ xem tự kiểm tra lại mỗi 30 giây",
+    "type": "functional",
+    "module": "WELLLOCK",
+    "description": "Khi đang xem, PC kiểm tra lại mỗi 30 giây: khi người giữ nhả khóa thì tự lấy khóa và hiện toast; khi khóa còn giữ thì đọc lại các file mà người giữ đã đổi.",
+    "source_refs": [
+     "§AI01EVAL.14.11-p2",
+     "§AI01EVAL.14.11-p3"
+    ],
+    "actors": [
+     "Annotator – PC chỉ xem"
+    ],
+    "preconditions": [
+     "PC ở view only"
+    ],
+    "business_rules": [
+     {
+      "id": "BR-AI01EVAL-WELLLOCK-007-1",
+      "text": "Re-check mỗi 30 giây khi đang xem."
+     },
+     {
+      "id": "BR-AI01EVAL-WELLLOCK-007-2",
+      "text": "Người giữ nhả khóa: PC tự lấy khóa và hiện toast `Well 03 is now editable`."
+     },
+     {
+      "id": "BR-AI01EVAL-WELLLOCK-007-3",
+      "text": "Khóa vẫn còn giữ: đọc lại các file mà người giữ đã đổi."
+     }
+    ],
+    "acceptance_criteria": [
+     {
+      "id": "AC-AI01EVAL-WELLLOCK-007-1",
+      "text": "PC A nhả khóa: trong <= khoảng 30 giây PC B (view only) tự lấy khóa và hiện toast."
+     },
+     {
+      "id": "AC-AI01EVAL-WELLLOCK-007-2",
+      "text": "PC A đang sửa và lưu file: PC B (view only) sau re-check thấy dữ liệu mới."
+     }
+    ],
+    "related_req_ids": [
+     "REQ-AI01EVAL-WELLLOCK-003",
+     "REQ-AI01EVAL-WELLLOCK-008"
+    ],
+    "ambiguities": [
+     "Spec không nêu rõ có hiển thị thông báo khi đọc lại file của người giữ khóa."
+    ]
+   }
+  ],
+  "role_matrix": [
+   {
+    "role": "Annotator – PC giữ khóa well (editor)",
+    "allowed_actions": [
+     "Khóa/mở khóa frame bằng nút Frame review (AI-01/02/05/09)",
+     "Đặt/xóa giá trị annotator trong panel Evaluation (AI-01/02)",
+     "Vẽ, sửa, thêm/xóa đỉnh, đổi label, Delete, paste, Hide/Show, grade, sửa interval/stage, AI-08/AI-10 Save",
+     "Sync AI Data, Undo/Redo",
+     "Upload Annotation Data (gửi thư mục feedback/)",
+     "Điều hướng well/frame/slice/module, timeline, chọn dòng bảng, zoom/pan, copy"
+    ],
+    "denied_actions": [
+     "Ghi file khi khóa đã bị PC khác chiếm (thay đổi chưa ghi bị bỏ)"
+    ]
+   },
+   {
+    "role": "Annotator – PC chỉ xem (view only)",
+    "allowed_actions": [
+     "Điều hướng well/frame/slice/module, timeline",
+     "Chọn dòng trong bảng, zoom/pan, copy",
+     "Retry lấy khóa nếu khóa trống",
+     "Take over khi khóa held hoặc expired (có xác nhận, mặc định No)"
+    ],
+    "denied_actions": [
+     "Vẽ, sửa, thêm/xóa đỉnh, đổi label, Delete, paste, Hide/Show, grade",
+     "Đặt giá trị Evaluation",
+     "Sửa interval/stage, AI-08/AI-10 Save",
+     "Sync AI Data",
+     "Đổi Frame review (khóa/mở khóa frame)",
+     "Undo/Redo"
+    ]
+   }
+  ],
+  "open_questions": [
+   {
+    "id": "Q-AI01EVAL-008",
+    "question": "PC đang giữ khóa nhưng việc refresh 30 giây thất bại (mất mạng ngắn, share không truy cập được) thì chuyển sang view only ngay hay đợi hết hạn 5 phút? Banner 'not checkable' áp dụng cho PC giữ khóa trong trường hợp này không?",
+    "source_refs": [
+     "§AI01EVAL.14.11-p2",
+     "§AI01EVAL.14.11-p3"
+    ],
+    "impacted_req_ids": [
+     "REQ-AI01EVAL-WELLLOCK-003",
+     "REQ-AI01EVAL-WELLLOCK-004"
+    ]
+   }
+  ],
+  "rework": {
+   "current_design": {
+    "req_id": "REQ-AI01EVAL-WELLLOCK-003",
+    "test_cases": [
+     {
+      "id": "TC-AI01EVAL-WELLLOCK-003-01",
+      "title": "PC giữ khóa refresh khóa khoảng mỗi 30 giây khi đang thao tác",
+      "req_ids": [
+       "REQ-AI01EVAL-WELLLOCK-003"
+      ],
+      "covers": [
+       "BR-AI01EVAL-WELLLOCK-003-1",
+       "AC-AI01EVAL-WELLLOCK-003-1"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Quan sát theo thời gian (time-based), kiểm trạng thái lặp",
+      "preconditions": [
+       "Thư mục dish dùng chung trên share có thư mục feedback-edit/. Well 03 chưa có khóa.",
+       "PC-LAB2 (user astec) đang ở tab Feedback > AI Annotation của well 03."
+      ],
+      "test_data": [
+       "Well 03, PC-LAB2 (user astec)",
+       "Giờ mở khóa 10:00:00; quan sát tại 10:00:30, 10:01:00, 10:01:30, 10:02:00"
+      ],
+      "steps": [
+       {
+        "action": "PC-LAB2 chọn well 03 và giữ khóa; mở feedback-edit/03-edit.json và ghi lại trường last-refresh.",
+        "expected": "PC-LAB2 giữ khóa well 03; last-refresh = 10:00:00."
+       },
+       {
+        "action": "PC-LAB2 tiếp tục thao tác (không idle) và đọc lại last-refresh tại 10:00:30, 10:01:00, 10:01:30, 10:02:00.",
+        "expected": "last-refresh được cập nhật khoảng mỗi 30 giây: 10:00:30, 10:01:00, 10:01:30, 10:02:00. Dung sai cho phép [CẦN XÁC NHẬN]."
+       }
+      ],
+      "expected_result": "Khi PC giữ khóa đang thao tác, trường last-refresh trong feedback-edit/03-edit.json được cập nhật khoảng mỗi 30 giây (10:00:30, 10:01:00, 10:01:30, 10:02:00); dung sai cho phép [CẦN XÁC NHẬN].",
+      "source_refs": [
+       "§AI01EVAL.14.11-p2"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-WELLLOCK-003-02",
+      "title": "Khóa còn giữ trong 5 phút: PC khác thấy banner held",
+      "req_ids": [
+       "REQ-AI01EVAL-WELLLOCK-003",
+       "REQ-AI01EVAL-WELLLOCK-004"
+      ],
+      "covers": [
+       "AC-AI01EVAL-WELLLOCK-003-2",
+       "BR-AI01EVAL-WELLLOCK-003-2",
+       "AC-AI01EVAL-WELLLOCK-004-1"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Phân vùng tương đương (EP): lớp 'last-refresh cách hiện tại <= 5 phút'",
+      "preconditions": [
+       "PC-LAB2 (user astec) giữ khóa well 03, mở từ 10:15.",
+       "PC-LAB3 (user astec) đang ở tab Feedback > AI Annotation, chưa mở well 03."
+      ],
+      "test_data": [
+       "Well 03; PC-LAB2 (user astec) mở khóa lúc 10:15:00",
+       "PC-LAB3 mở well 03 lúc 10:18:00 (last-refresh cách hiện tại 3 phút)"
+      ],
+      "steps": [
+       {
+        "action": "PC-LAB2 giữ khóa well 03 từ 10:15:00 và được refresh bình thường.",
+        "expected": "last-refresh của khóa là 10:15 (mới cập nhật)."
+       },
+       {
+        "action": "PC-LAB3 mở well 03 lúc 10:18:00.",
+        "expected": "Banner 'View only – well 03 is being edited on PC-LAB2 (user astec) since 10:15' với nút Retry và Take over. Khóa được coi là held, không expired."
+       }
+      ],
+      "expected_result": "PC-LAB3 thấy khóa 'held': banner 'View only – well 03 is being edited on PC-LAB2 (user astec) since 10:15' với nút Retry và Take over.",
+      "source_refs": [
+       "§AI01EVAL.14.11-p2",
+       "§AI01EVAL.14.11-p3"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-WELLLOCK-003-03",
+      "title": "Biên dưới ngay trước 5 phút (4 phút 59 giây): khóa vẫn held",
+      "req_ids": [
+       "REQ-AI01EVAL-WELLLOCK-003"
+      ],
+      "covers": [
+       "AC-AI01EVAL-WELLLOCK-003-2",
+       "BR-AI01EVAL-WELLLOCK-003-2"
+      ],
+      "type": "boundary",
+      "priority": "high",
+      "technique": "BVA: max-1 của ngưỡng 5 phút",
+      "preconditions": [
+       "Lock file feedback-edit/03-edit.json của PC-LAB2 có last-refresh = 10:15:00 (giả lập, không còn refresh mới).",
+       "PC-LAB3 đang ở well 03."
+      ],
+      "test_data": [
+       "last-refresh = 10:15:00",
+       "Thời điểm kiểm tra 10:19:59 (4 phút 59 giây sau last-refresh)"
+      ],
+      "steps": [
+       {
+        "action": "PC-LAB3 mở well 03 lúc 10:19:59.",
+        "expected": "Banner 'View only – well 03 is being edited on PC-LAB2 (user astec) since 10:15' (không phải banner expired), có nút Retry và Take over."
+       }
+      ],
+      "expected_result": "Ở 4 phút 59 giây sau last-refresh, khóa vẫn 'held': banner 'View only – well 03 is being edited on PC-LAB2 (user astec) since 10:15' với nút Retry và Take over.",
+      "source_refs": [
+       "§AI01EVAL.14.11-p2",
+       "§AI01EVAL.14.11-p3"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-WELLLOCK-003-04",
+      "title": "Biên đúng 5 phút (5:00): trạng thái chưa được spec xác nhận",
+      "req_ids": [
+       "REQ-AI01EVAL-WELLLOCK-003"
+      ],
+      "covers": [
+       "BR-AI01EVAL-WELLLOCK-003-2"
+      ],
+      "type": "boundary",
+      "priority": "high",
+      "technique": "BVA: giá trị ngưỡng (max) 5 phút",
+      "preconditions": [
+       "Lock file feedback-edit/03-edit.json của PC-LAB2 có last-refresh = 10:15:00 (giả lập).",
+       "PC-LAB3 đang ở well 03."
+      ],
+      "test_data": [
+       "last-refresh = 10:15:00",
+       "Thời điểm kiểm tra 10:20:00 (đúng 5 phút 0 giây sau last-refresh)"
+      ],
+      "steps": [
+       {
+        "action": "PC-LAB3 mở well 03 lúc 10:20:00.",
+        "expected": "[CẦN XÁC NHẬN] Spec ghi 'khóa không được refresh HƠN 5 phút là hết hạn' nhưng không nêu tường minh mốc đúng 5:00 là held hay expired (ngưỡng đúng 5:00 là điểm mơ hồ của requirement)."
+       }
+      ],
+      "expected_result": "[CẦN XÁC NHẬN] Tại đúng 5 phút 0 giây sau last-refresh, khóa held hay expired: spec chưa nêu tường minh; cần đội nghiệp vụ xác nhận trước khi chốt expected.",
+      "source_refs": [
+       "§AI01EVAL.14.11-p2"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-WELLLOCK-003-05",
+      "title": "Biên trên 5 phút (5 phút 1 giây): khóa expired",
+      "req_ids": [
+       "REQ-AI01EVAL-WELLLOCK-003",
+       "REQ-AI01EVAL-WELLLOCK-004"
+      ],
+      "covers": [
+       "AC-AI01EVAL-WELLLOCK-003-3",
+       "BR-AI01EVAL-WELLLOCK-003-2",
+       "AC-AI01EVAL-WELLLOCK-004-2"
+      ],
+      "type": "boundary",
+      "priority": "high",
+      "technique": "BVA: max+1 của ngưỡng 5 phút",
+      "preconditions": [
+       "Lock file feedback-edit/03-edit.json của PC-LAB2 có last-refresh = 10:15:00 (giả lập).",
+       "PC-LAB3 đang ở well 03."
+      ],
+      "test_data": [
+       "last-refresh = 10:15:00",
+       "Thời điểm kiểm tra 10:20:01 (5 phút 1 giây sau last-refresh)"
+      ],
+      "steps": [
+       {
+        "action": "PC-LAB3 mở well 03 lúc 10:20:01.",
+        "expected": "Banner 'View only – the lock of PC-LAB2 (user astec) expired, last seen 10:15' với nút Retry và Take over."
+       }
+      ],
+      "expected_result": "Ở 5 phút 1 giây sau last-refresh, khóa 'expired': banner 'View only – the lock of PC-LAB2 (user astec) expired, last seen 10:15' với nút Retry và Take over.",
+      "source_refs": [
+       "§AI01EVAL.14.11-p2",
+       "§AI01EVAL.14.11-p3"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-WELLLOCK-003-06",
+      "title": "Lock file có last-refresh sai định dạng: banner not checkable, chỉ có Retry",
+      "req_ids": [
+       "REQ-AI01EVAL-WELLLOCK-003",
+       "REQ-AI01EVAL-WELLLOCK-004"
+      ],
+      "covers": [
+       "AC-AI01EVAL-WELLLOCK-004-3"
+      ],
+      "type": "negative",
+      "priority": "medium",
+      "technique": "Error guessing: dữ liệu last-refresh sai định dạng",
+      "preconditions": [
+       "PC-LAB3 đang ở well 03.",
+       "Lock file feedback-edit/03-edit.json của PC-LAB2 có trường last-refresh = \"abc\" (không phải thời gian hợp lệ)."
+      ],
+      "test_data": [
+       "last-refresh = \"abc\"",
+       "PC-LAB3 (user astec) mở well 03"
+      ],
+      "steps": [
+       {
+        "action": "PC-LAB3 mở well 03.",
+        "expected": "Banner 'View only – the well lock cannot be checked: <error>' với <error> [CẦN XÁC NHẬN]; chỉ có nút Retry, không có Take over."
+       }
+      ],
+      "expected_result": "PC-LAB3 không xác định được trạng thái khóa: banner 'View only – the well lock cannot be checked: <error>' (<error> [CẦN XÁC NHẬN]), chỉ có nút Retry, không có Take over.",
+      "source_refs": [
+       "§AI01EVAL.14.11-p2",
+       "§AI01EVAL.14.11-p3"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-WELLLOCK-003-07",
+      "title": "PC giữ khóa crash: sau hơn 5 phút PC khác thấy khóa expired và có thể Take over",
+      "req_ids": [
+       "REQ-AI01EVAL-WELLLOCK-003",
+       "REQ-AI01EVAL-WELLLOCK-004"
+      ],
+      "covers": [
+       "AC-AI01EVAL-WELLLOCK-003-4",
+       "BR-AI01EVAL-WELLLOCK-003-2",
+       "AC-AI01EVAL-WELLLOCK-004-2"
+      ],
+      "type": "exception",
+      "priority": "high",
+      "technique": "Error guessing: mất phiên đột ngột (crash) của PC giữ khóa, không nhả khóa",
+      "preconditions": [
+       "PC-LAB2 (user astec) giữ khóa well 03, last-refresh gần nhất = 10:15:00.",
+       "PC-LAB3 (user astec) đang ở tab Feedback > AI Annotation, đang xem well 03."
+      ],
+      "test_data": [
+       "PC-LAB2 bị kill tiến trình lúc 10:15:30, không còn refresh",
+       "PC-LAB3 kiểm tra lúc 10:21:00 (5 phút 60 giây sau last-refresh)"
+      ],
+      "steps": [
+       {
+        "action": "Kill tiến trình ứng dụng trên PC-LAB2 lúc 10:15:30 (không thoát bình thường, không nhả khóa, không refresh thêm).",
+        "expected": "Khóa well 03 vẫn còn trong feedback-edit/03-edit.json với holder PC-LAB2; không được nhả khóa và last-refresh không đổi."
+       },
+       {
+        "action": "PC-LAB3 kiểm tra trạng thái well 03 lúc 10:21:00.",
+        "expected": "Banner 'View only – the lock of PC-LAB2 (user astec) expired, last seen 10:15' có nút Take over, bấm được."
+       }
+      ],
+      "expected_result": "Sau hơn 5 phút không refresh, PC-LAB3 thấy khóa 'expired' với banner 'View only – the lock of PC-LAB2 (user astec) expired, last seen 10:15', nút Take over bấm được.",
+      "source_refs": [
+       "§AI01EVAL.14.11-p2",
+       "§AI01EVAL.14.11-p3"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-WELLLOCK-003-08",
+      "title": "PC giữ khóa mất mạng quá 5 phút rồi có lại mạng khi chưa bị chiếm",
+      "req_ids": [
+       "REQ-AI01EVAL-WELLLOCK-003"
+      ],
+      "covers": [
+       "BR-AI01EVAL-WELLLOCK-003-2"
+      ],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "State transition: held → expired → (có lại mạng)",
+      "preconditions": [
+       "PC-LAB2 (user astec) giữ khóa well 03, last-refresh = 10:15:00.",
+       "PC-LAB3 (user astec) đang xem well 03, chưa Take over."
+      ],
+      "test_data": [
+       "Mất mạng PC-LAB2 từ 10:15:30 đến 10:21:00 (không refresh)",
+       "Có lại mạng lúc 10:21:00"
+      ],
+      "steps": [
+       {
+        "action": "Ngắt mạng PC-LAB2 từ 10:15:30; PC-LAB3 kiểm tra lúc 10:20:30.",
+        "expected": "PC-LAB3 thấy khóa 'expired' (banner 'View only – the lock of PC-LAB2 (user astec) expired, last seen 10:15', có nút Take over)."
+       },
+       {
+        "action": "Khôi phục mạng PC-LAB2 lúc 10:21:00; PC-LAB2 vẫn đang mở well 03 và chưa bị PC-LAB3 chiếm.",
+        "expected": "[CẦN XÁC NHẬN] PC-LAB2 sau khi có lại mạng: tự refresh và giữ khóa, hay chuyển sang view only ngay; spec không nêu."
+       }
+      ],
+      "expected_result": "PC-LAB3 thấy khóa expired khi PC-LAB2 mất mạng quá 5 phút; [CẦN XÁC NHẬN] trạng thái của PC-LAB2 khi có lại mạng mà chưa bị chiếm (giữ khóa lại hay chuyển view only).",
+      "source_refs": [
+       "§AI01EVAL.14.11-p2"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-WELLLOCK-003-09",
+      "title": "Refresh 30 giây của PC giữ khóa thất bại do mất mạng ngắn",
+      "req_ids": [
+       "REQ-AI01EVAL-WELLLOCK-003"
+      ],
+      "covers": [
+       "BR-AI01EVAL-WELLLOCK-003-1"
+      ],
+      "type": "exception",
+      "priority": "high",
+      "technique": "Error guessing: lỗi tích hợp share khi refresh định kỳ (điểm mơ hồ của REQ-003)",
+      "preconditions": [
+       "PC-LAB2 (user astec) giữ khóa well 03, đang thao tác.",
+       "PC-LAB3 (user astec) đang xem well 03."
+      ],
+      "test_data": [
+       "Share không truy cập được từ 10:00:30 đến 10:01:10 (khoảng 40 giây)",
+       "Lần refresh định kỳ 10:00:30 và 10:01:00 đều thất bại"
+      ],
+      "steps": [
+       {
+        "action": "Ngắt truy cập share trên PC-LAB2 từ 10:00:30 đến 10:01:10, trong khi PC-LAB2 đang giữ khóa well 03.",
+        "expected": "[CẦN XÁC NHẬN] Spec không nói PC giữ khóa xử lý ra sao khi refresh 30 giây thất bại do mất mạng ngắn: chuyển sang view only ngay, hay giữ khóa đến khi quá 5 phút; và banner 'not checkable' có áp dụng cho PC giữ khóa hay không."
+       },
+       {
+        "action": "Khôi phục truy cập share lúc 10:01:10 và quan sát PC-LAB2 cùng khóa well 03 trong feedback-edit/03-edit.json.",
+        "expected": "[CẦN XÁC NHẬN] Việc last-refresh được ghi lại sau 10:01:10 và trạng thái PC-LAB2 sau khi share khôi phục; spec không nêu."
+       }
+      ],
+      "expected_result": "[CẦN XÁC NHẬN] Khi refresh 30 giây thất bại do mất mạng ngắn, trạng thái của PC giữ khóa (view only ngay hay giữ khóa đến quá 5 phút) và việc có banner 'not checkable' cho PC giữ khóa hay không; spec chưa nêu.",
+      "source_refs": [
+       "§AI01EVAL.14.11-p2",
+       "§AI01EVAL.14.11-p3"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-WELLLOCK-003-10",
+      "title": "PC giữ khóa vẫn vẽ được region khi khóa đang được refresh",
+      "req_ids": [
+       "REQ-AI01EVAL-WELLLOCK-003"
+      ],
+      "covers": [
+       "AC-AI01EVAL-WELLLOCK-003-1"
+      ],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Phân quyền: vai trò 'Annotator – PC giữ khóa' được phép thao tác",
+      "preconditions": [
+       "PC-LAB2 (user astec) giữ khóa well 03, đang ở tab Feedback > AI Annotation.",
+       "Frame và slice hiện tại chưa có region."
+      ],
+      "test_data": [
+       "Well 03, PC-LAB2 (user astec)",
+       "Vẽ 1 region Polygon + PN lúc 10:02:00"
+      ],
+      "steps": [
+       {
+        "action": "PC-LAB2 vẽ 1 region Polygon + PN trên well 03 lúc 10:02:00.",
+        "expected": "Vẽ được region; không hiện banner 'View only'."
+       },
+       {
+        "action": "Quan sát last-refresh trong feedback-edit/03-edit.json trong 1 phút sau đó.",
+        "expected": "last-refresh tiếp tục được cập nhật khoảng mỗi 30 giây."
+       }
+      ],
+      "expected_result": "PC giữ khóa vẫn vẽ được region trên well 03 và không có banner View only; last-refresh của khóa tiếp tục được cập nhật khoảng mỗi 30 giây.",
+      "source_refs": [
+       "§AI01EVAL.14.11-p2"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-WELLLOCK-003-11",
+      "title": "PC chỉ xem không làm mới khóa của PC khác giữ",
+      "req_ids": [
+       "REQ-AI01EVAL-WELLLOCK-003"
+      ],
+      "covers": [
+       "BR-AI01EVAL-WELLLOCK-003-1"
+      ],
+      "type": "authorization",
+      "priority": "medium",
+      "technique": "Phân quyền: vai trò 'Annotator – PC chỉ xem' bị chặn làm mới khóa của PC khác",
+      "preconditions": [
+       "PC-LAB2 (user astec) giữ khóa well 03, refresh bình thường.",
+       "PC-LAB3 (user astec) đang ở view only trên well 03."
+      ],
+      "test_data": [
+       "Well 03; PC-LAB3 để ở view only 2 phút, re-check chạy 4 lần (mỗi 30 giây)"
+      ],
+      "steps": [
+       {
+        "action": "PC-LAB3 để ở view only trong 2 phút, cho re-check chạy 4 lần.",
+        "expected": "Trường holder trong lock file vẫn là PC-LAB2 (user astec); last-refresh chỉ được cập nhật bởi PC-LAB2. [CẦN XÁC NHẬN] Spec không nêu tường minh PC chỉ xem có được ghi lock file hay không."
+       }
+      ],
+      "expected_result": "Khi PC-LAB3 đang view only, last-refresh và holder của khóa chỉ do PC-LAB2 cập nhật; PC-LAB3 không làm mới khóa. [CẦN XÁC NHẬN] Spec chưa nêu tường minh quyền ghi lock của PC chỉ xem.",
+      "source_refs": [
+       "§AI01EVAL.14.11-p2"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-WELLLOCK-003-12",
+      "title": "Chu kỳ refresh quanh mốc 30 giây (29 giây, 31 giây): dung sai chưa được spec nêu",
+      "req_ids": [
+       "REQ-AI01EVAL-WELLLOCK-003"
+      ],
+      "covers": [
+       "BR-AI01EVAL-WELLLOCK-003-1",
+       "AC-AI01EVAL-WELLLOCK-003-1"
+      ],
+      "type": "boundary",
+      "priority": "medium",
+      "technique": "BVA: quanh giới hạn thời gian 30 giây của chu kỳ refresh (min-1 = 29 giây, max+1 = 31 giây)",
+      "preconditions": [
+       "PC-LAB2 (user astec) giữ khóa well 03 và đang thao tác liên tục."
+      ],
+      "test_data": [
+       "Khoảng giữa hai last-refresh liên tiếp trong feedback-edit/03-edit.json: 29 giây, 30 giây, 31 giây"
+      ],
+      "steps": [
+       {
+        "action": "Đo khoảng cách giữa các lần last-refresh liên tiếp của khóa well 03 trong feedback-edit/03-edit.json khi PC-LAB2 đang thao tác.",
+        "expected": "Khoảng 30 giây được ghi nhận như mốc (ví dụ 10:00:30 đến 10:01:00). Spec không nêu dung sai: [CẦN XÁC NHẬN] khoảng 29 giây và 31 giây có được chấp nhận hay không."
+       }
+      ],
+      "expected_result": "Chu kỳ refresh đúng mốc 30 giây; [CẦN XÁC NHẬN] dung sai cho khoảng 29 giây (min-1) và 31 giây (max+1) vì spec không nêu.",
+      "source_refs": [
+       "§AI01EVAL.14.11-p2"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-WELLLOCK-003-13",
+      "title": "Lock file thiếu trường last-refresh: banner not checkable, chỉ có Retry",
+      "req_ids": [
+       "REQ-AI01EVAL-WELLLOCK-003",
+       "REQ-AI01EVAL-WELLLOCK-004"
+      ],
+      "covers": [
+       "AC-AI01EVAL-WELLLOCK-004-3"
+      ],
+      "type": "negative",
+      "priority": "medium",
+      "technique": "EP: lớp không hợp lệ 'thiếu trường bắt buộc last-refresh'",
+      "preconditions": [
+       "PC-LAB3 đang ở well 03.",
+       "Lock file feedback-edit/03-edit.json của PC-LAB2 không có trường last-refresh."
+      ],
+      "test_data": [
+       "Lock file không có key last-refresh",
+       "PC-LAB3 (user astec) mở well 03"
+      ],
+      "steps": [
+       {
+        "action": "PC-LAB3 mở well 03.",
+        "expected": "Banner 'View only – the well lock cannot be checked: <error>' với <error> [CẦN XÁC NHẬN]; chỉ có nút Retry, không có Take over."
+       }
+      ],
+      "expected_result": "PC-LAB3 không xác định được trạng thái khóa khi thiếu last-refresh: banner 'View only – the well lock cannot be checked: <error>' (<error> [CẦN XÁC NHẬN]), chỉ có nút Retry.",
+      "source_refs": [
+       "§AI01EVAL.14.11-p2",
+       "§AI01EVAL.14.11-p3"
+      ]
+     }
+    ],
+    "not_applicable": []
+   },
+   "findings": [
+    {
+     "id": "F-AI01EVAL-108",
+     "kind": "ambiguous",
+     "severity": "major",
+     "req_id": "REQ-AI01EVAL-WELLLOCK-003",
+     "tc_ids": [
+      "TC-AI01EVAL-WELLLOCK-003-04",
+      "TC-AI01EVAL-WELLLOCK-004-06",
+      "TC-AI01EVAL-WELLLOCK-006-15"
+     ],
+     "detail": "Biên 5:00 sau refresh cuối: TC-003-04 coi đây là [CẦN XÁC NHẬN], nhưng TC-004-06 (bước 2: 'Vẫn là banner held' lúc 10:20:00) và TC-006-15 (bước 1: hộp held tại 10:20:00) khẳng định held như kết quả đã biết. Spec viết 'không được refresh HƠN 5 phút' nên theo nghĩa đen 5:00 chưa vượt ngưỡng, nhưng spec không nêu tường minh. Ba case cùng kiểm một biên mà không thống nhất.",
+     "suggestion": "Chốt quy ước biên 5:00 và áp dụng cho cả ba case. Nếu theo nghĩa đen (held tại 5:00): đổi expected của TC-003-04 thành banner held và giữ TC-004-06, TC-006-15. Nếu chưa chốt: chuyển khẳng định held trong TC-004-06 bước 2 và TC-006-15 bước 1 thành [CẦN XÁC NHẬN].",
+     "source_refs": [
+      "§AI01EVAL.14.11-p2"
+     ]
+    },
+    {
+     "id": "F-AI01EVAL-121",
+     "kind": "duplicate",
+     "severity": "minor",
+     "req_id": "REQ-AI01EVAL-WELLLOCK-003",
+     "tc_ids": [
+      "TC-AI01EVAL-WELLLOCK-001-15",
+      "TC-AI01EVAL-WELLLOCK-003-07",
+      "TC-AI01EVAL-WELLLOCK-004-02",
+      "TC-AI01EVAL-WELLLOCK-011-02",
+      "TC-AI01EVAL-WELLLOCK-012-12"
+     ],
+     "detail": "Cùng kiểm: PC giữ khóa không refresh quá 5 phút thì PC khác thấy banner expired 'View only – the lock of PC-LAB2 (user astec) expired, last seen 10:15' kèm Retry và Take over. TC-004-02 và TC-011-02 chỉ kiểm banner; TC-012-12 thêm kiểm định dạng holder; TC-001-15 và TC-003-07 thêm nguyên nhân (PC crash).",
+     "suggestion": "Giữ TC-003-07 (PC crash, luồng thực) và TC-004-02 (banner). Bỏ TC-001-15 (trùng TC-003-07) và TC-011-02 (trùng TC-004-02). Gộp kiểm định dạng holder của TC-012-12 vào TC-004-02.",
+     "source_refs": [
+      "§AI01EVAL.14.11-p2",
+      "§AI01EVAL.14.11-p3"
+     ]
+    },
+    {
+     "id": "F-AI01EVAL-132",
+     "kind": "wrong_expected",
+     "severity": "minor",
+     "req_id": "REQ-AI01EVAL-WELLLOCK-003",
+     "tc_ids": [
+      "TC-AI01EVAL-WELLLOCK-003-02"
+     ],
+     "detail": "Precondition và bước 1 ghi PC-LAB2 'được refresh bình thường' nhưng expected ghi last-refresh = 10:15 '(mới cập nhật)' và 'cách hiện tại 3 phút' khi PC-LAB3 mở lúc 10:18. Theo §14.11-p2, khóa được refresh mỗi 30 giây nên khi được refresh bình thường last-refresh phải gần 10:18, không còn 10:15. Expected mâu thuẫn với điều kiện đã nêu.",
+     "suggestion": "Sửa dữ liệu: last-refresh gần 10:18 (ví dụ 10:17:30) cho trạng thái held, giữ 'since 10:15' cho banner vì đó là thời điểm mở khóa. Nếu muốn last-refresh = 10:15 thì bỏ cụm 'được refresh bình thường'.",
+     "source_refs": [
+      "§AI01EVAL.14.11-p2",
+      "§AI01EVAL.14.11-p3"
+     ]
+    }
+   ]
+  }
+ }
+}

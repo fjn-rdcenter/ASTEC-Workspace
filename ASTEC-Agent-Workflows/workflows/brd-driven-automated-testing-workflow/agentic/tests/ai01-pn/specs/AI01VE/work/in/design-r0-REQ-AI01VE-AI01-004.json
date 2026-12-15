@@ -1,0 +1,237 @@
+{
+ "task_id": "design-r0-REQ-AI01VE-AI01-004",
+ "agent": "testgen:test-designer",
+ "run_dir": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01VE",
+ "output": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01VE\\work\\out\\design-r0-REQ-AI01VE-AI01-004.json",
+ "schema": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\schemas\\design_result.json",
+ "read": [
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01VE\\context\\shared.md",
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01VE\\spec_tagged.md",
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\templates\\testcases\\tc-ai-01-pn.json"
+ ],
+ "spec_id": "AI01VE",
+ "context_hash": "2fbb6a1b44a682f46a69fe57f73b8176a413686bfa35fb06d3be1b4c0d39e410",
+ "extra_hash": "baa0e07a3481476f8c2221cf8bf24a8fc1ad078adc9768dd8b73ae9075edfc36",
+ "data": {
+  "requirement": {
+   "id": "REQ-AI01VE-AI01-004",
+   "title": "Công cụ Polygon: click đỉnh và cách kết thúc hình",
+   "type": "functional",
+   "module": "AI01",
+   "description": "Với công cụ Polygon, người dùng click các đỉnh; hình kết thúc bằng double-click, Enter hoặc click vào đỉnh đầu tiên. Kết quả lưu là một Polygon.",
+   "source_refs": [
+    "§AI01VE.5.1-p2"
+   ],
+   "actors": [
+    "Người dùng"
+   ],
+   "preconditions": [
+    "Đã chọn Polygon và nhãn PN",
+    "Ảnh đang hiển thị frame + slice hiện tại"
+   ],
+   "business_rules": [
+    {
+     "id": "BR-AI01VE-AI01-004-1",
+     "text": "Polygon: click lần lượt các đỉnh để vẽ."
+    },
+    {
+     "id": "BR-AI01VE-AI01-004-2",
+     "text": "Polygon kết thúc bằng một trong ba cách: double-click, phím Enter, hoặc click vào đỉnh đầu tiên."
+    },
+    {
+     "id": "BR-AI01VE-AI01-004-3",
+     "text": "Kết quả lưu của công cụ Polygon là Polygon."
+    }
+   ],
+   "acceptance_criteria": [
+    {
+     "id": "AC-AI01VE-AI01-004-1",
+     "text": "Vẽ ≥ 3 đỉnh rồi double-click: hình đóng và region được tạo."
+    },
+    {
+     "id": "AC-AI01VE-AI01-004-2",
+     "text": "Vẽ ≥ 3 đỉnh rồi nhấn Enter: hình đóng và region được tạo."
+    },
+    {
+     "id": "AC-AI01VE-AI01-004-3",
+     "text": "Vẽ ≥ 3 đỉnh rồi click vào đỉnh đầu tiên: hình đóng và region được tạo."
+    }
+   ],
+   "related_req_ids": [
+    "REQ-AI01VE-AI01-006",
+    "REQ-AI01VE-AI01-007",
+    "REQ-AI01VE-AI01-008"
+   ],
+   "ambiguities": [
+    "Spec không nêu bán kính (px) vùng nhận click vào đỉnh đầu tiên.",
+    "Spec không nói double-click có thêm một đỉnh ở vị trí double-click hay không."
+   ]
+  },
+  "related_requirements": [
+   {
+    "id": "REQ-AI01VE-AI01-006",
+    "title": "Ràng buộc A-1 và A-2: số nhãn/frame/slice của region và số region mỗi frame+slice",
+    "type": "constraint",
+    "module": "AI01",
+    "description": "Mỗi region có đúng 1 nhãn, 1 frame, 1 slice (bắt buộc). Một frame + slice có thể chứa nhiều region, kể cả nhiều region cùng nhãn.",
+    "source_refs": [
+     "§AI01VE.5.2-p1",
+     "§AI01VE.5.4-p3"
+    ],
+    "actors": [
+     "Người dùng"
+    ],
+    "preconditions": [],
+    "business_rules": [
+     {
+      "id": "BR-AI01VE-AI01-006-1",
+      "text": "A-1 (bắt buộc): một region có đúng 1 nhãn, 1 frame, 1 slice."
+     },
+     {
+      "id": "BR-AI01VE-AI01-006-2",
+      "text": "A-2: một frame + slice có thể chứa nhiều region, kể cả nhiều region cùng nhãn."
+     }
+    ],
+    "acceptance_criteria": [
+     {
+      "id": "AC-AI01VE-AI01-006-1",
+      "text": "Mỗi region tạo ra chỉ có đúng một giá trị label (PN), một frame và một slice."
+     },
+     {
+      "id": "AC-AI01VE-AI01-006-2",
+      "text": "Vẽ nhiều region PN liên tiếp trên cùng frame + slice: tất cả đều được tạo và lưu, không bị từ chối."
+     }
+    ],
+    "related_req_ids": [
+     "REQ-AI01VE-AI01-008",
+     "REQ-AI01VE-AI01-023"
+    ],
+    "ambiguities": [
+     "Spec không nêu giới hạn tối đa số region trên một frame + slice."
+    ]
+   },
+   {
+    "id": "REQ-AI01VE-AI01-007",
+    "title": "Ràng buộc A-3: polygon tối thiểu 3 đỉnh và không tự cắt",
+    "type": "functional",
+    "module": "AI01",
+    "description": "Polygon phải có ≥ 3 đỉnh và không tự cắt. Vi phạm là lỗi và không thể đóng hình.",
+    "source_refs": [
+     "§AI01VE.5.2-p1"
+    ],
+    "actors": [
+     "Người dùng"
+    ],
+    "preconditions": [
+     "Đang vẽ hình PN bằng Polygon hoặc Key Point"
+    ],
+    "business_rules": [
+     {
+      "id": "BR-AI01VE-AI01-007-1",
+      "text": "A-3: polygon có ≥ 3 đỉnh."
+     },
+     {
+      "id": "BR-AI01VE-AI01-007-2",
+      "text": "A-3: polygon không tự cắt (self-intersection)."
+     },
+     {
+      "id": "BR-AI01VE-AI01-007-3",
+      "text": "Vi phạm A-3 là lỗi: không thể đóng hình."
+     }
+    ],
+    "acceptance_criteria": [
+     {
+      "id": "AC-AI01VE-AI01-007-1",
+      "text": "Cố đóng hình khi mới có 2 đỉnh: không đóng được, không tạo region."
+     },
+     {
+      "id": "AC-AI01VE-AI01-007-2",
+      "text": "Đóng hình với đúng 3 đỉnh không tự cắt: region được tạo."
+     },
+     {
+      "id": "AC-AI01VE-AI01-007-3",
+      "text": "Đóng hình mà các cạnh tự cắt nhau (ví dụ hình nơ): không đóng được, không tạo region."
+     }
+    ],
+    "related_req_ids": [
+     "REQ-AI01VE-AI01-004",
+     "REQ-AI01VE-AI01-005",
+     "REQ-AI01VE-AI01-014"
+    ],
+    "ambiguities": [
+     "Spec không nêu nội dung thông báo lỗi / gợi ý khi vi phạm A-3.",
+     "Spec không nêu hình bị giữ lại (để sửa tiếp) hay bị hủy sau khi đóng hình thất bại; chỉ nói `Error (cannot close shape)`.",
+     "Spec không nêu cách xử lý đỉnh trùng nhau hoặc các đỉnh thẳng hàng (diện tích bằng 0)."
+    ]
+   },
+   {
+    "id": "REQ-AI01VE-AI01-008",
+    "title": "Ràng buộc A-5: region phải nằm trong vùng ảnh",
+    "type": "functional",
+    "module": "AI01",
+    "description": "Region phải nằm trong vùng ảnh; vi phạm là lỗi.",
+    "source_refs": [
+     "§AI01VE.5.2-p1"
+    ],
+    "actors": [
+     "Người dùng"
+    ],
+    "preconditions": [
+     "Đang vẽ hình PN"
+    ],
+    "business_rules": [
+     {
+      "id": "BR-AI01VE-AI01-008-1",
+      "text": "A-5: region phải nằm trong vùng ảnh."
+     },
+     {
+      "id": "BR-AI01VE-AI01-008-2",
+      "text": "Vi phạm A-5 (region ra ngoài ảnh) là lỗi."
+     }
+    ],
+    "acceptance_criteria": [
+     {
+      "id": "AC-AI01VE-AI01-008-1",
+      "text": "Vẽ polygon có mọi đỉnh trong vùng ảnh: region được tạo."
+     },
+     {
+      "id": "AC-AI01VE-AI01-008-2",
+      "text": "Vẽ polygon có ít nhất một đỉnh nằm ngoài vùng ảnh: bị báo lỗi, không tạo region."
+     }
+    ],
+    "related_req_ids": [
+     "REQ-AI01VE-AI01-007",
+     "REQ-AI01VE-AI01-014",
+     "REQ-AI01VE-AI01-018"
+    ],
+    "ambiguities": [
+     "Spec không nêu nội dung thông báo lỗi khi vi phạm A-5 lúc tạo mới.",
+     "Spec không nói đỉnh nằm đúng trên biên ảnh có được coi là 'trong ảnh' hay không."
+    ]
+   }
+  ],
+  "role_matrix": [
+   {
+    "role": "Người dùng (annotator, 'the user' trong spec)",
+    "allowed_actions": [
+     "Chọn component (Polygon, Key Point) và nhãn PN",
+     "Vẽ region PN bằng Polygon hoặc Key Point",
+     "Chọn region bằng click vào region hoặc dòng bảng",
+     "Sửa region ở chế độ edit: kéo đỉnh, kéo cả polygon, kéo bằng badge, thêm đỉnh, xóa đỉnh",
+     "Sao chép / dán một hoặc nhiều region (Ctrl+C / Ctrl+V)",
+     "Ẩn / hiện region bằng biểu tượng mắt",
+     "Xóa region bằng phím Delete hoặc biểu tượng thùng rác, hoàn tác bằng toast Undo"
+    ],
+    "denied_actions": []
+   },
+   {
+    "role": "AI (nguồn Auto)",
+    "allowed_actions": [
+     "Sinh region có Source = Auto"
+    ],
+    "denied_actions": []
+   }
+  ],
+  "open_questions": []
+ }
+}

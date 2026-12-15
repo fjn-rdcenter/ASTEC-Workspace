@@ -1,0 +1,631 @@
+{
+  "req_id": "REQ-AI01EVAL-WELLLOCK-001",
+  "test_cases": [
+    {
+      "id": "TC-AI01EVAL-WELLLOCK-001-01",
+      "title": "PC chọn well 03 tạo file khóa đúng vị trí và đủ nội dung",
+      "req_ids": [
+        "REQ-AI01EVAL-WELLLOCK-001"
+      ],
+      "covers": [
+        "BR-AI01EVAL-WELLLOCK-001-2",
+        "BR-AI01EVAL-WELLLOCK-001-3",
+        "AC-AI01EVAL-WELLLOCK-001-1"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Luồng chính (happy path)",
+      "preconditions": [
+        "Nhiều PC làm việc trên cùng dish trên share.",
+        "PC-LAB2 đang mở dish và ở sub-tab AI Annotation; well 03 chưa có ai giữ khóa (chưa có file 03-edit.json)."
+      ],
+      "test_data": [
+        "Dish folder: D:\\data astec\\result\\20200414155606\\DISH5",
+        "Well: 03",
+        "PC name: PC-LAB2; app user: astec; Windows user: lab2user",
+        "Thời điểm mở/refresh: 10:15"
+      ],
+      "steps": [
+        {
+          "action": "Trên PC-LAB2, chọn well 03 trên lưới well khi sub-tab AI Annotation đang hiển thị.",
+          "expected": "Khóa well 03 được tạo; xuất hiện file <dish folder>\\feedback-edit\\03-edit.json."
+        },
+        {
+          "action": "Mở file 03-edit.json bằng trình soạn thảo văn bản (chỉ đọc) và đối chiếu nội dung.",
+          "expected": "File có đủ 6 mục: tên PC, app user, Windows user, token của lần chạy app, thời điểm mở, thời điểm refresh cuối. [CẦN XÁC NHẬN] tên khóa JSON và định dạng giá trị thời gian (spec không nêu)."
+        }
+      ],
+      "expected_result": "File feedback-edit\\03-edit.json được tạo ngay khi chọn well 03 và chứa: PC name = PC-LAB2, app user = astec, Windows user = lab2user, token không rỗng, opened = 10:15, last-refresh = 10:15. [CẦN XÁC NHẬN] tên khóa JSON và định dạng thời gian trong file.",
+      "source_refs": [
+        "§AI01EVAL.14.11-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-WELLLOCK-001-02",
+      "title": "PC B mở well 03 khi PC A giữ khóa thì ở chế độ view only",
+      "req_ids": [
+        "REQ-AI01EVAL-WELLLOCK-001",
+        "REQ-AI01EVAL-WELLLOCK-004"
+      ],
+      "covers": [
+        "BR-AI01EVAL-WELLLOCK-001-1",
+        "AC-AI01EVAL-WELLLOCK-001-3",
+        "BR-AI01EVAL-WELLLOCK-004-1",
+        "BR-AI01EVAL-WELLLOCK-004-2",
+        "AC-AI01EVAL-WELLLOCK-004-1"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Luồng chính (happy path), state transition (không giữ khóa → view only)",
+      "preconditions": [
+        "PC-LAB2 (user astec) đang giữ khóa well 03 từ 10:15 (file 03-edit.json có PC name = PC-LAB2).",
+        "PC-LAB3 cùng mở dish DISH5 và chưa giữ khóa well nào."
+      ],
+      "test_data": [
+        "PC giữ khóa: PC-LAB2; app user: astec; mở lúc 10:15",
+        "PC chỉ xem: PC-LAB3; app user: astec",
+        "Well: 03"
+      ],
+      "steps": [
+        {
+          "action": "Trên PC-LAB3, chọn well 03 khi sub-tab AI Annotation đang hiển thị.",
+          "expected": "Trang AI Annotation của PC-LAB3 hiện banner đầu trang: View only – well 03 is being edited on PC-LAB2 (user astec) since 10:15."
+        },
+        {
+          "action": "Kiểm banner và các nút trên banner.",
+          "expected": "Banner có nút Retry và Take over."
+        }
+      ],
+      "expected_result": "PC-LAB3 ở chế độ view only: banner đầu trang đúng nguyên văn 'View only – well 03 is being edited on PC-LAB2 (user astec) since 10:15', có nút Retry và Take over; PC-LAB3 không giữ khóa well 03.",
+      "source_refs": [
+        "§AI01EVAL.14.11-p2",
+        "§AI01EVAL.14.11-p3"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-WELLLOCK-001-03",
+      "title": "Upload Annotation Data không đưa thư mục feedback-edit lên",
+      "req_ids": [
+        "REQ-AI01EVAL-WELLLOCK-001"
+      ],
+      "covers": [
+        "BR-AI01EVAL-WELLLOCK-001-2",
+        "AC-AI01EVAL-WELLLOCK-001-2"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Luồng chính (happy path)",
+      "preconditions": [
+        "PC-LAB2 đang giữ khóa well 03 (file 03-edit.json tồn tại trong feedback-edit/).",
+        "Thư mục feedback/ của dish có file 03-ai01-fb.json."
+      ],
+      "test_data": [
+        "Dish folder: D:\\data astec\\result\\20200414155606\\DISH5",
+        "File khóa: feedback-edit\\03-edit.json",
+        "File feedback: feedback\\03-ai01-fb.json"
+      ],
+      "steps": [
+        {
+          "action": "Trên PC-LAB2, nhấn Upload Annotation Data.",
+          "expected": "Thư mục feedback/ của dish được gửi lên."
+        },
+        {
+          "action": "Kiểm danh sách nội dung đã gửi lên.",
+          "expected": "Không có thư mục feedback-edit/ và không có file 03-edit.json trong nội dung gửi lên."
+        }
+      ],
+      "expected_result": "Upload Annotation Data gửi thư mục feedback/ nhưng không đưa thư mục feedback-edit/ hoặc file 03-edit.json lên.",
+      "source_refs": [
+        "§AI01EVAL.14.11-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-WELLLOCK-001-04",
+      "title": "File khóa là file app-only, không đi qua kiểm tra FEEDBACK_SCHEMA",
+      "req_ids": [
+        "REQ-AI01EVAL-WELLLOCK-001"
+      ],
+      "covers": [
+        "BR-AI01EVAL-WELLLOCK-001-4"
+      ],
+      "type": "happy",
+      "priority": "medium",
+      "technique": "Luồng chính (happy path)",
+      "preconditions": [
+        "PC-LAB2 đang giữ khóa well 03 (file 03-edit.json tồn tại)."
+      ],
+      "test_data": [
+        "File khóa: feedback-edit\\03-edit.json",
+        "Schema AI: 2026-10-26-ai-annotation-feedback/schemas/FEEDBACK_SCHEMA.md"
+      ],
+      "steps": [
+        {
+          "action": "Đối chiếu cấu trúc file 03-edit.json với FEEDBACK_SCHEMA của đội AI.",
+          "expected": "File không tuân theo FEEDBACK_SCHEMA (không có các khóa của file kết quả AI-01 như annotations)."
+        },
+        {
+          "action": "Thực hiện các thao tác giữ và ghi khóa, quan sát thông báo lỗi liên quan schema.",
+          "expected": "Không có thông báo lỗi schema (ví dụ 'Not saved – AI-01') phát sinh từ file khóa."
+        }
+      ],
+      "expected_result": "File khóa không được kiểm theo FEEDBACK_SCHEMA và không phát sinh lỗi schema khi ghi. [CẦN XÁC NHẬN] cách quan sát ràng buộc 'app-only, không có schema' (spec không nêu quy tắc kiểm cụ thể).",
+      "source_refs": [
+        "§AI01EVAL.14.11-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-WELLLOCK-001-05",
+      "title": "Dish chưa có thư mục annotation thì không tạo file khóa",
+      "req_ids": [
+        "REQ-AI01EVAL-WELLLOCK-001"
+      ],
+      "covers": [
+        "BR-AI01EVAL-WELLLOCK-001-2"
+      ],
+      "type": "negative",
+      "priority": "medium",
+      "technique": "Error guessing (thiếu dữ liệu bắt buộc)",
+      "preconditions": [
+        "PC-LAB2 mở dish chưa có thư mục annotation (dish folder thiếu hoặc chưa cấu hình mAnnotationFolder).",
+        "PC-LAB2 ở sub-tab AI Annotation."
+      ],
+      "test_data": [
+        "Dish folder thiếu thư mục annotation",
+        "Well: 03"
+      ],
+      "steps": [
+        {
+          "action": "Chọn well 03 khi sub-tab AI Annotation đang hiển thị.",
+          "expected": "Không tạo thư mục feedback-edit/ và không tạo file 03-edit.json; [CẦN XÁC NHẬN] có hay không thông báo cho người dùng."
+        }
+      ],
+      "expected_result": "Không có thư mục annotation thì khóa không được dùng: không tạo feedback-edit\\03-edit.json và không có khóa nào được ghi. [CẦN XÁC NHẬN] thông báo hiển thị cho người dùng (nếu có).",
+      "source_refs": [
+        "§AI01EVAL.14.11-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-WELLLOCK-001-06",
+      "title": "File khóa hỏng (không đọc được) thì PC khác ở view only với holder là 'an unknown PC'",
+      "req_ids": [
+        "REQ-AI01EVAL-WELLLOCK-001",
+        "REQ-AI01EVAL-WELLLOCK-004"
+      ],
+      "covers": [
+        "BR-AI01EVAL-WELLLOCK-001-3",
+        "BR-AI01EVAL-WELLLOCK-004-1"
+      ],
+      "type": "negative",
+      "priority": "medium",
+      "technique": "Error guessing (dữ liệu sai định dạng)",
+      "preconditions": [
+        "PC-LAB2 đã tạo file 03-edit.json; PC-LAB3 mở cùng dish.",
+        "Sau đó file 03-edit.json bị sửa thành nội dung JSON sai cú pháp (thiếu dấu ngoặc đóng)."
+      ],
+      "test_data": [
+        "Nội dung hỏng: {\"pc_name\": \"PC-LAB2\"",
+        "Well: 03",
+        "PC chỉ xem: PC-LAB3"
+      ],
+      "steps": [
+        {
+          "action": "Trên PC-LAB3, chọn well 03 khi sub-tab AI Annotation đang hiển thị.",
+          "expected": "PC-LAB3 ở chế độ view only; banner hiển thị holder là 'an unknown PC'. [CẦN XÁC NHẬN] nguyên văn banner trong trường hợp này."
+        },
+        {
+          "action": "Thử sửa một region trên well 03 từ PC-LAB3.",
+          "expected": "Thao tác bị từ chối, không ghi file."
+        }
+      ],
+      "expected_result": "PC-LAB3 ở chế độ view only; holder hiển thị là 'an unknown PC' (không hiển thị tên PC đọc được từ file hỏng); mọi thao tác sửa bị từ chối. [CẦN XÁC NHẬN] nguyên văn banner.",
+      "source_refs": [
+        "§AI01EVAL.14.11-p3",
+        "§AI01EVAL.14.11-p4"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-WELLLOCK-001-07",
+      "title": "Banner nhả do idle chỉ có Retry, không có Take over",
+      "req_ids": [
+        "REQ-AI01EVAL-WELLLOCK-001",
+        "REQ-AI01EVAL-WELLLOCK-004"
+      ],
+      "covers": [
+        "BR-AI01EVAL-WELLLOCK-004-9",
+        "AC-AI01EVAL-WELLLOCK-004-4"
+      ],
+      "type": "negative",
+      "priority": "medium",
+      "technique": "State transition (khóa đã nhả do idle → không được Take over)",
+      "preconditions": [
+        "PC-LAB2 đang giữ khóa well 03 và không có input chuột/phím/wheel trong app."
+      ],
+      "test_data": [
+        "PC-LAB2 (user astec), well 03",
+        "Thời gian không có input: 10 phút"
+      ],
+      "steps": [
+        {
+          "action": "Để PC-LAB2 không có input 10 phút, sau đó quan sát banner.",
+          "expected": "Khóa được nhả; banner: View only – the lock was released after 10 min without input."
+        },
+        {
+          "action": "Kiểm các nút trên banner.",
+          "expected": "Chỉ có nút Retry; không có nút Take over."
+        }
+      ],
+      "expected_result": "Banner đúng nguyên văn 'View only – the lock was released after 10 min without input' và chỉ có nút Retry; không có nút Take over.",
+      "source_refs": [
+        "§AI01EVAL.14.11-p2",
+        "§AI01EVAL.14.11-p3"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-WELLLOCK-001-08",
+      "title": "Tên file khóa theo NN hai chữ số tại biên well 01 và well 25",
+      "req_ids": [
+        "REQ-AI01EVAL-WELLLOCK-001"
+      ],
+      "covers": [
+        "BR-AI01EVAL-WELLLOCK-001-2"
+      ],
+      "type": "boundary",
+      "priority": "medium",
+      "technique": "BVA (min/max của NN 01…25; min-1 và max+1 không tạo được vì lưới chỉ có 25 well)",
+      "preconditions": [
+        "PC-LAB2 mở dish DISH5 ở sub-tab AI Annotation; well 01 và well 25 chưa có khóa."
+      ],
+      "test_data": [
+        "Well min: 01",
+        "Well max: 25"
+      ],
+      "steps": [
+        {
+          "action": "Chọn well 01 (min).",
+          "expected": "Tạo file feedback-edit\\01-edit.json."
+        },
+        {
+          "action": "Chọn well 25 (max).",
+          "expected": "Tạo file feedback-edit\\25-edit.json."
+        }
+      ],
+      "expected_result": "File feedback-edit\\01-edit.json và feedback-edit\\25-edit.json được tạo trong cùng thư mục feedback-edit/, tên có hai chữ số NN.",
+      "source_refs": [
+        "§AI01EVAL.14.11-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-WELLLOCK-001-09",
+      "title": "PC giữ khóa được vẽ và sửa well 03",
+      "req_ids": [
+        "REQ-AI01EVAL-WELLLOCK-001"
+      ],
+      "covers": [
+        "BR-AI01EVAL-WELLLOCK-001-1"
+      ],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Phân quyền (vai trò editor, role matrix)",
+      "preconditions": [
+        "PC-LAB2 giữ khóa well 03 (file 03-edit.json có PC name = PC-LAB2).",
+        "Frame hiện tại chưa có region."
+      ],
+      "test_data": [
+        "PC giữ khóa: PC-LAB2",
+        "Công cụ: Polygon + PN",
+        "Well: 03"
+      ],
+      "steps": [
+        {
+          "action": "Trên PC-LAB2, chọn Polygon và PN, kéo vẽ 1 region trên ảnh.",
+          "expected": "Region được tạo, bảng thêm 1 hàng; không có banner view only."
+        }
+      ],
+      "expected_result": "PC giữ khóa vẽ được region trên well 03 bình thường, không bị chặn và không hiện banner view only.",
+      "source_refs": [
+        "§AI01EVAL.14.11-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-WELLLOCK-001-10",
+      "title": "PC chỉ xem không vẽ được trên well 03 đang bị PC khác giữ",
+      "req_ids": [
+        "REQ-AI01EVAL-WELLLOCK-001",
+        "REQ-AI01EVAL-WELLLOCK-004"
+      ],
+      "covers": [
+        "BR-AI01EVAL-WELLLOCK-001-1",
+        "AC-AI01EVAL-WELLLOCK-001-3"
+      ],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Phân quyền (vai trò view only, role matrix)",
+      "preconditions": [
+        "PC-LAB2 (user astec) giữ khóa well 03 từ 10:15.",
+        "PC-LAB3 ở view only trên well 03."
+      ],
+      "test_data": [
+        "PC chỉ xem: PC-LAB3",
+        "Công cụ: Polygon + PN",
+        "Well: 03"
+      ],
+      "steps": [
+        {
+          "action": "Trên PC-LAB3, nhấn Polygon, chọn PN, kéo vẽ trên ảnh.",
+          "expected": "Không tạo region; hiện toast 'Well 03 is being edited on PC-LAB2 (user astec) since 10:15 – view only'."
+        }
+      ],
+      "expected_result": "Thao tác vẽ trên PC-LAB3 bị chặn: không có region mới, không ghi file; toast đúng nguyên văn 'Well 03 is being edited on PC-LAB2 (user astec) since 10:15 – view only'.",
+      "source_refs": [
+        "§AI01EVAL.14.11-p2",
+        "§AI01EVAL.14.11-p3"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-WELLLOCK-001-11",
+      "title": "PC chỉ xem nhấn Retry lấy được khóa khi khóa đã trống",
+      "req_ids": [
+        "REQ-AI01EVAL-WELLLOCK-001",
+        "REQ-AI01EVAL-WELLLOCK-004"
+      ],
+      "covers": [
+        "BR-AI01EVAL-WELLLOCK-004-9"
+      ],
+      "type": "authorization",
+      "priority": "medium",
+      "technique": "Phân quyền (vai trò view only, role matrix)",
+      "preconditions": [
+        "PC-LAB3 đang ở view only trên well 03 do không kiểm tra được khóa (file 03-edit.json tạm thời không đọc được).",
+        "Sau đó không còn PC nào giữ khóa well 03 (file 03-edit.json đã trống/được đọc lại bình thường)."
+      ],
+      "test_data": [
+        "PC chỉ xem: PC-LAB3 (user astec, lab3user)",
+        "Well: 03"
+      ],
+      "steps": [
+        {
+          "action": "Trên PC-LAB3, nhấn Retry trên banner.",
+          "expected": "PC-LAB3 lấy khóa well 03; file 03-edit.json có PC name = PC-LAB3."
+        },
+        {
+          "action": "Kiểm trạng thái well 03 trên PC-LAB3.",
+          "expected": "Well 03 editable, banner view only biến mất."
+        }
+      ],
+      "expected_result": "Retry lấy được khóa khi khóa trống: file 03-edit.json ghi PC-LAB3 và well 03 có thể sửa trên PC-LAB3.",
+      "source_refs": [
+        "§AI01EVAL.14.11-p3"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-WELLLOCK-001-12",
+      "title": "Take over khi khóa đang held: hộp xác nhận mặc định No, chọn No thì giữ nguyên",
+      "req_ids": [
+        "REQ-AI01EVAL-WELLLOCK-001",
+        "REQ-AI01EVAL-WELLLOCK-004"
+      ],
+      "covers": [
+        "BR-AI01EVAL-WELLLOCK-004-9",
+        "BR-AI01EVAL-WELLLOCK-001-1"
+      ],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Phân quyền (Take over, xác nhận mặc định No)",
+      "preconditions": [
+        "PC-LAB2 (user astec) giữ khóa well 03 từ 10:15 và đang active khoảng 1 phút trước.",
+        "PC-LAB3 ở view only, banner có Take over."
+      ],
+      "test_data": [
+        "Holder: PC-LAB2 (user astec)",
+        "PC chỉ xem: PC-LAB3",
+        "Well: 03"
+      ],
+      "steps": [
+        {
+          "action": "Trên PC-LAB3, nhấn Take over.",
+          "expected": "Hộp xác nhận: 'Take over well 03 from PC-LAB2 (user astec) (active 1 min ago)?' và dòng 'Their unsaved changes may be lost.'; nút Yes / No, mặc định No."
+        },
+        {
+          "action": "Nhấn No (hoặc Enter để chọn mặc định).",
+          "expected": "Hộp đóng; khóa vẫn của PC-LAB2; file 03-edit.json không đổi."
+        }
+      ],
+      "expected_result": "Take over hỏi xác nhận với nội dung đúng spec và mặc định No; chọn No (hoặc Enter) thì khóa vẫn thuộc PC-LAB2, file 03-edit.json không đổi, PC-LAB3 vẫn ở view only.",
+      "source_refs": [
+        "§AI01EVAL.14.11-p3",
+        "§AI01EVAL.14.11-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-WELLLOCK-001-13",
+      "title": "Take over khi xác nhận Yes: PC cũ mất khóa và thay đổi chưa ghi bị bỏ",
+      "req_ids": [
+        "REQ-AI01EVAL-WELLLOCK-001",
+        "REQ-AI01EVAL-WELLLOCK-004"
+      ],
+      "covers": [
+        "BR-AI01EVAL-WELLLOCK-004-9",
+        "BR-AI01EVAL-WELLLOCK-001-1"
+      ],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "State transition (held → taken over → view only cho PC cũ)",
+      "preconditions": [
+        "PC-LAB2 (user astec) giữ khóa well 03 và có thay đổi chưa ghi.",
+        "PC-LAB3 ở view only, banner có Take over."
+      ],
+      "test_data": [
+        "Holder: PC-LAB2 (user astec)",
+        "PC mới: PC-LAB3 (user astec)",
+        "Well: 03"
+      ],
+      "steps": [
+        {
+          "action": "Trên PC-LAB3, nhấn Take over và chọn Yes.",
+          "expected": "PC-LAB3 giữ khóa well 03, well 03 editable (toast 'Well 03 is now editable'); file 03-edit.json có PC name = PC-LAB3."
+        },
+        {
+          "action": "Trên PC-LAB2, đến lần refresh kế tiếp hoặc trước lần ghi kế tiếp.",
+          "expected": "PC-LAB2 chuyển sang view only; thông báo 'Well 03 was taken over by PC-LAB3 (user astec) – your last changes were not saved'; thay đổi chưa ghi của PC-LAB2 bị bỏ."
+        }
+      ],
+      "expected_result": "Sau Take over (Yes), PC-LAB3 giữ khóa well 03 và file ghi PC-LAB3; PC-LAB2 chuyển sang view only với thông báo 'Well 03 was taken over by PC-LAB3 (user astec) – your last changes were not saved', thay đổi chưa ghi của PC-LAB2 bị bỏ.",
+      "source_refs": [
+        "§AI01EVAL.14.11-p3",
+        "§AI01EVAL.14.11-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-WELLLOCK-001-14",
+      "title": "Hai PC cùng chọn well 03 đồng thời: chỉ một PC giữ khóa",
+      "req_ids": [
+        "REQ-AI01EVAL-WELLLOCK-001"
+      ],
+      "covers": [
+        "BR-AI01EVAL-WELLLOCK-001-1"
+      ],
+      "type": "exception",
+      "priority": "high",
+      "technique": "Dữ liệu đồng thời (hai người sửa cùng lúc)",
+      "preconditions": [
+        "Không có khóa well 03 (chưa có file 03-edit.json).",
+        "PC-LAB2 và PC-LAB3 cùng mở dish DISH5 ở sub-tab AI Annotation."
+      ],
+      "test_data": [
+        "PC-LAB2 (user astec), PC-LAB3 (user astec)",
+        "Well: 03",
+        "Chênh lệch thời điểm chọn: cùng 1 giây"
+      ],
+      "steps": [
+        {
+          "action": "PC-LAB2 và PC-LAB3 cùng chọn well 03 trong cùng 1 giây.",
+          "expected": "[CẦN XÁC NHẬN] PC nào nhận khóa khi chọn đồng thời (spec không nêu thứ tự xử lý)."
+        },
+        {
+          "action": "Kiểm trạng thái của cả hai PC và số file khóa.",
+          "expected": "Chỉ một PC ở chế độ sửa; PC còn lại view only; chỉ có một file 03-edit.json."
+        }
+      ],
+      "expected_result": "Tại một thời điểm chỉ một PC giữ khóa well 03: chỉ có một file 03-edit.json (một PC name), PC còn lại ở view only. [CẦN XÁC NHẬN] PC nào thắng khi chọn đồng thời.",
+      "source_refs": [
+        "§AI01EVAL.14.11-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-WELLLOCK-001-15",
+      "title": "PC giữ khóa treo (crash / mất mạng) quá 5 phút thì PC khác thấy khóa hết hạn",
+      "req_ids": [
+        "REQ-AI01EVAL-WELLLOCK-001",
+        "REQ-AI01EVAL-WELLLOCK-003",
+        "REQ-AI01EVAL-WELLLOCK-004"
+      ],
+      "covers": [
+        "BR-AI01EVAL-WELLLOCK-003-2",
+        "AC-AI01EVAL-WELLLOCK-003-4",
+        "AC-AI01EVAL-WELLLOCK-004-2"
+      ],
+      "type": "exception",
+      "priority": "high",
+      "technique": "Lỗi hệ thống/tích hợp (PC crash, mất mạng), state transition (held → expired)",
+      "preconditions": [
+        "PC-LAB2 (user astec) giữ khóa well 03, last-refresh = 10:15.",
+        "PC-LAB3 cùng mở dish DISH5."
+      ],
+      "test_data": [
+        "Holder: PC-LAB2 (user astec), last-refresh 10:15",
+        "Thời điểm kiểm tra: 10:20:01 (cách last-refresh 5 phút 1 giây)",
+        "PC chỉ xem: PC-LAB3"
+      ],
+      "steps": [
+        {
+          "action": "Mô phỏng PC-LAB2 treo: tắt app hoặc rút mạng để ngừng refresh khóa.",
+          "expected": "File 03-edit.json không còn được cập nhật last-refresh."
+        },
+        {
+          "action": "Lúc 10:20:01, trên PC-LAB3, chọn well 03 hoặc mở lại well 03.",
+          "expected": "Banner: View only – the lock of PC-LAB2 (user astec) expired, last seen 10:15; có nút Retry và Take over."
+        }
+      ],
+      "expected_result": "Sau hơn 5 phút không refresh, PC-LAB3 thấy khóa 'expired' với banner đúng nguyên văn 'View only – the lock of PC-LAB2 (user astec) expired, last seen 10:15', có Retry và Take over.",
+      "source_refs": [
+        "§AI01EVAL.14.11-p2",
+        "§AI01EVAL.14.11-p3"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-WELLLOCK-001-16",
+      "title": "Không kiểm tra được khóa (mất share) thì PC khác ở view only, chỉ có Retry",
+      "req_ids": [
+        "REQ-AI01EVAL-WELLLOCK-001",
+        "REQ-AI01EVAL-WELLLOCK-004"
+      ],
+      "covers": [
+        "BR-AI01EVAL-WELLLOCK-004-1",
+        "BR-AI01EVAL-WELLLOCK-004-7",
+        "AC-AI01EVAL-WELLLOCK-004-3"
+      ],
+      "type": "exception",
+      "priority": "high",
+      "technique": "Lỗi tích hợp (mất kết nối share)",
+      "preconditions": [
+        "PC-LAB3 mở dish DISH5 trên share và ở sub-tab AI Annotation.",
+        "Share chứa thư mục feedback-edit/ không truy cập được."
+      ],
+      "test_data": [
+        "Well: 03",
+        "PC chỉ xem: PC-LAB3",
+        "Lỗi: share mất kết nối (nguyên văn lỗi hệ thống: [CẦN XÁC NHẬN])"
+      ],
+      "steps": [
+        {
+          "action": "Ngắt kết nối share, sau đó trên PC-LAB3 chọn well 03.",
+          "expected": "Banner: View only – the well lock cannot be checked: <error>; chỉ có nút Retry."
+        },
+        {
+          "action": "Kiểm thao tác sửa trên well 03.",
+          "expected": "Thao tác sửa bị từ chối với thông báo 'Well 03: the well lock cannot be checked – view only'."
+        }
+      ],
+      "expected_result": "PC-LAB3 ở view only; banner 'View only – the well lock cannot be checked: <error>' chỉ có nút Retry; thao tác sửa bị từ chối. [CẦN XÁC NHẬN] nội dung <error> cụ thể.",
+      "source_refs": [
+        "§AI01EVAL.14.11-p2",
+        "§AI01EVAL.14.11-p3"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-WELLLOCK-001-17",
+      "title": "Không ghi được file khóa khi chọn well thì PC không giữ khóa",
+      "req_ids": [
+        "REQ-AI01EVAL-WELLLOCK-001"
+      ],
+      "covers": [
+        "BR-AI01EVAL-WELLLOCK-001-2"
+      ],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "Lỗi hệ thống (share chỉ đọc / mất kết nối khi tạo file)",
+      "preconditions": [
+        "PC-LAB2 ở sub-tab AI Annotation; thư mục feedback-edit/ trên share chỉ đọc (read-only)."
+      ],
+      "test_data": [
+        "Well: 03",
+        "PC name: PC-LAB2; app user: astec"
+      ],
+      "steps": [
+        {
+          "action": "Trên PC-LAB2, chọn well 03.",
+          "expected": "[CẦN XÁC NHẬN] thông báo lỗi hiển thị khi không tạo được file khóa."
+        },
+        {
+          "action": "Kiểm trạng thái well 03 và thư mục feedback-edit/.",
+          "expected": "[CẦN XÁC NHẬN] PC-LAB2 có giữ khóa hay không; không có file 03-edit.json mới hợp lệ."
+        }
+      ],
+      "expected_result": "Khi không ghi được file khóa, file 03-edit.json không được tạo và PC-LAB2 không được coi là đang giữ khóa well 03. [CẦN XÁC NHẬN] nội dung thông báo lỗi và trạng thái giữ khóa hiển thị cho PC-LAB2.",
+      "source_refs": [
+        "§AI01EVAL.14.11-p2"
+      ]
+    }
+  ],
+  "not_applicable": []
+}

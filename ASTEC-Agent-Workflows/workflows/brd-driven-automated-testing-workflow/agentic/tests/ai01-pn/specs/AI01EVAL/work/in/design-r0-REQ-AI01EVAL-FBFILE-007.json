@@ -1,0 +1,492 @@
+{
+ "task_id": "design-r0-REQ-AI01EVAL-FBFILE-007",
+ "agent": "testgen:test-designer",
+ "run_dir": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01EVAL",
+ "output": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01EVAL\\work\\out\\design-r0-REQ-AI01EVAL-FBFILE-007.json",
+ "schema": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\schemas\\design_result.json",
+ "read": [
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01EVAL\\context\\shared.md",
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01EVAL\\spec_tagged.md",
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\templates\\testcases\\tc-ai-01-pn.json"
+ ],
+ "spec_id": "AI01EVAL",
+ "context_hash": "7b478112625162f77cb53cecc22039430711d0858131afa94727456533150ed1",
+ "extra_hash": "baa0e07a3481476f8c2221cf8bf24a8fc1ad078adc9768dd8b73ae9075edfc36",
+ "data": {
+  "requirement": {
+   "id": "REQ-AI01EVAL-FBFILE-007",
+   "title": "Reload: đọc file feedback khi mở dish + well",
+   "type": "functional",
+   "module": "FBFILE",
+   "description": "Khi mở dish + well, file feedback của từng module được đọc nếu dish + well + module chưa có dữ liệu trong session (dữ liệu session thắng). Đọc không tạo bước undo và không kích hoạt ghi. Region/event/mark được khôi phục theo quy tắc nguồn, hiển thị, slice.",
+   "source_refs": [
+    "§AI01EVAL.14.4-p1"
+   ],
+   "actors": [
+    "Annotator"
+   ],
+   "preconditions": [
+    "Có file feedback của dish + well + module"
+   ],
+   "business_rules": [
+    {
+     "id": "BR-AI01EVAL-FBFILE-007-1",
+     "text": "Chỉ đọc file nếu dish + well + module chưa có dữ liệu trong session (session thắng)."
+    },
+    {
+     "id": "BR-AI01EVAL-FBFILE-007-2",
+     "text": "Đọc không tạo bước undo và không kích hoạt ghi."
+    },
+    {
+     "id": "BR-AI01EVAL-FBFILE-007-3",
+     "text": "Region quay lại với Source của file (`source`; thiếu thì `Manual`); event là `Manual`; tất cả hiển thị (visible); không có `ai_original`."
+    },
+    {
+     "id": "BR-AI01EVAL-FBFILE-007-4",
+     "text": "Slice lấy từ `slice`; entry không có `slice` được đặt vào slice mặc định của frame (slice viewer hiển thị khi mở frame)."
+    },
+    {
+     "id": "BR-AI01EVAL-FBFILE-007-5",
+     "text": "`slice` ngoài các slice của frame, hoặc không biết số slice của frame: file KHÔNG được load."
+    },
+    {
+     "id": "BR-AI01EVAL-FBFILE-007-6",
+     "text": "`time` / `shot_time` được khớp với frame của well bằng cách tính lại theo §14.3."
+    },
+    {
+     "id": "BR-AI01EVAL-FBFILE-007-7",
+     "text": "AI-07: mỗi entry → một stage mark `Manual` trên frame của `start_time`."
+    },
+    {
+     "id": "BR-AI01EVAL-FBFILE-007-8",
+     "text": "AI-03/04: mỗi range → một event với label của pattern (`dc1` → `DC1` ...); `\"none\"` + `[]` → một event `Normal` không có khoảng; `\"dc1\"` + `[]` → một event `DC1` không có khoảng."
+    },
+    {
+     "id": "BR-AI01EVAL-FBFILE-007-9",
+     "text": "AI-01/AI-02: `*_annotator` → giá trị annotator; `*_ai_predicted` → giá trị AI của Evaluation (null/thiếu → None)."
+    },
+    {
+     "id": "BR-AI01EVAL-FBFILE-007-10",
+     "text": "File không có `*_annotator` (ví dụ ghi bởi tool khác): giá trị cuối của file được lấy làm giá trị annotator."
+    },
+    {
+     "id": "BR-AI01EVAL-FBFILE-007-11",
+     "text": "File region (AI-01/02/05/09, AI-06) chỉ đọc khi ảnh của well đã hiển thị (đã biết kích thước hiển thị và gốc)."
+    }
+   ],
+   "acceptance_criteria": [
+    {
+     "id": "AC-AI01EVAL-FBFILE-007-1",
+     "text": "Mở well có session data: dữ liệu session không bị file ghi đè."
+    },
+    {
+     "id": "AC-AI01EVAL-FBFILE-007-2",
+     "text": "Mở well lần đầu: region từ file hiển thị đủ, mọi region visible, Source theo `source` (thiếu → Manual)."
+    },
+    {
+     "id": "AC-AI01EVAL-FBFILE-007-3",
+     "text": "Sau khi reload, ngăn undo trống và không có lần ghi nào được kích hoạt."
+    },
+    {
+     "id": "AC-AI01EVAL-FBFILE-007-4",
+     "text": "Entry không có `slice`: region nằm ở slice mặc định của frame."
+    },
+    {
+     "id": "AC-AI01EVAL-FBFILE-007-5",
+     "text": "`slice` vượt phạm vi slice của frame: file không được load, hiện thông báo lỗi."
+    },
+    {
+     "id": "AC-AI01EVAL-FBFILE-007-6",
+     "text": "File AI-01 chỉ có `number_of_pns` (không có `*_annotator`): card annotator = giá trị đó."
+    },
+    {
+     "id": "AC-AI01EVAL-FBFILE-007-7",
+     "text": "File AI-07: mỗi entry thành một stage mark Manual ở frame khớp `start_time`."
+    },
+    {
+     "id": "AC-AI01EVAL-FBFILE-007-8",
+     "text": "File AI-03/04 `\"none\"` + `[]`: một event `Normal` không khoảng; `\"dc1\"` + `[]`: một event `DC1` không khoảng."
+    },
+    {
+     "id": "AC-AI01EVAL-FBFILE-007-9",
+     "text": "Chưa hiển thị ảnh của well: file region chưa được đọc, đọc sau khi ảnh hiển thị."
+    }
+   ],
+   "related_req_ids": [
+    "REQ-AI01EVAL-FBFILE-003",
+    "REQ-AI01EVAL-FBFILE-008",
+    "REQ-AI01EVAL-EVAL-009",
+    "REQ-AI01EVAL-REVIEW-006"
+   ],
+   "ambiguities": [
+    "Spec không nêu thông báo lỗi riêng khi `slice` nằm ngoài các slice của frame (chỉ nói 'file not loaded', xem REQ-FBFILE-008).",
+    "Các quy tắc AI-03/04/07 nằm trong mục 14.8 nhưng chi tiết định dạng (§14.6d...) không có trong spec này."
+   ]
+  },
+  "related_requirements": [
+   {
+    "id": "REQ-AI01EVAL-FBFILE-003",
+    "title": "Các trường của từng region: slice, source, points",
+    "type": "functional",
+    "module": "FBFILE",
+    "description": "Mỗi entry có `slice` (0-based), `source` (auto/manual) và `points` là contour ngoài quy đổi sang pixel ảnh gốc, làm tròn 2 chữ số thập phân.",
+    "source_refs": [
+     "§AI01EVAL.14.4-p1"
+    ],
+    "actors": [
+     "Annotator"
+    ],
+    "preconditions": [],
+    "business_rules": [
+     {
+      "id": "BR-AI01EVAL-FBFILE-003-1",
+      "text": "`slice` = slice của region, số nguyên 0-based (UI hiển thị +1), ghi ngay sau `shot_time`."
+     },
+     {
+      "id": "BR-AI01EVAL-FBFILE-003-2",
+      "text": "Region không có slice: lỗi."
+     },
+     {
+      "id": "BR-AI01EVAL-FBFILE-003-3",
+      "text": "Khi đọc, key cũ `slice_index` được chấp nhận như alias (không bao giờ ghi)."
+     },
+     {
+      "id": "BR-AI01EVAL-FBFILE-003-4",
+      "text": "`source` = `auto` (từ AI) hoặc `manual` (vẽ/sửa bởi người dùng), ghi ngay sau `slice`; thiếu khi đọc thì coi là `Manual`."
+     },
+     {
+      "id": "BR-AI01EVAL-FBFILE-003-5",
+      "text": "`points` = contour ngoài (không đóng, giữ thứ tự đỉnh), đổi từ pixel hiển thị sang pixel ảnh GỐC (nhân gốc/hiển thị), làm tròn 2 chữ số thập phân."
+     },
+     {
+      "id": "BR-AI01EVAL-FBFILE-003-6",
+      "text": "Tọa độ luôn có dấu thập phân (ví dụ `498.0`)."
+     }
+    ],
+    "acceptance_criteria": [
+     {
+      "id": "AC-AI01EVAL-FBFILE-003-1",
+      "text": "Region ở slice hiển thị `51/101` được ghi `slice` = 50."
+     },
+     {
+      "id": "AC-AI01EVAL-FBFILE-003-2",
+      "text": "Region không có slice: ghi lỗi, không ghi file."
+     },
+     {
+      "id": "AC-AI01EVAL-FBFILE-003-3",
+      "text": "Đọc file chỉ có `slice_index`: slice được nhận đúng; file ghi lại dùng key `slice`."
+     },
+     {
+      "id": "AC-AI01EVAL-FBFILE-003-4",
+      "text": "Region Auto ghi `source`=`auto`; Region vẽ tay hoặc đã sửa ghi `manual`."
+     },
+     {
+      "id": "AC-AI01EVAL-FBFILE-003-5",
+      "text": "Đọc entry thiếu `source`: region là `Manual`."
+     },
+     {
+      "id": "AC-AI01EVAL-FBFILE-003-6",
+      "text": "`points` được quy đổi theo tỷ lệ gốc/hiển thị, 2 chữ số thập phân, không lặp đỉnh đầu ở cuối."
+     },
+     {
+      "id": "AC-AI01EVAL-FBFILE-003-7",
+      "text": "Tọa độ nguyên được ghi dạng `498.0`."
+     }
+    ],
+    "related_req_ids": [
+     "REQ-AI01EVAL-FBFILE-001",
+     "REQ-AI01EVAL-FBFILE-002",
+     "REQ-AI01EVAL-FBFILE-007"
+    ],
+    "ambiguities": [
+     "Spec chỉ nêu 'rounded to 2 decimals', không nói quy tắc làm tròn (half-up, banker's...)."
+    ]
+   },
+   {
+    "id": "REQ-AI01EVAL-FBFILE-008",
+    "title": "Reload: file không đọc được hoàn toàn hoặc sai kích thước ảnh",
+    "type": "functional",
+    "module": "FBFILE",
+    "description": "File lỗi (parse error, nội dung không hợp lệ, `time`/`shot_time` không khớp frame) không được load, autosave tắt cho dish + well + module đó trong session và hiện thông báo. File region có `image_size` được quy đổi tọa độ, kích thước lạ thì không load.",
+    "source_refs": [
+     "§AI01EVAL.14.4-p1"
+    ],
+    "actors": [
+     "Annotator"
+    ],
+    "preconditions": [
+     "Có file feedback lỗi hoặc có `image_size` lệch"
+    ],
+    "business_rules": [
+     {
+      "id": "BR-AI01EVAL-FBFILE-008-1",
+      "text": "File không đọc được hoàn toàn (parse error, nội dung không hợp lệ, `time`/`shot_time` không khớp frame nào) → KHÔNG load."
+     },
+     {
+      "id": "BR-AI01EVAL-FBFILE-008-2",
+      "text": "Autosave bị TẮT cho dish + well + module đó trong session để không ghi đè file."
+     },
+     {
+      "id": "BR-AI01EVAL-FBFILE-008-3",
+      "text": "Hiện thông báo `Feedback file not loaded – AI-01: <reason>`."
+     },
+     {
+      "id": "BR-AI01EVAL-FBFILE-008-4",
+      "text": "`image_size` = kích thước gốc → tọa độ nhân hiển thị / gốc."
+     },
+     {
+      "id": "BR-AI01EVAL-FBFILE-008-5",
+      "text": "`image_size` = kích thước hiển thị (file TL4 trước D-129) → giữ nguyên."
+     },
+     {
+      "id": "BR-AI01EVAL-FBFILE-008-6",
+      "text": "`image_size` khác hai trường hợp trên → không load, thông báo `image_size WxH does not match the image (W0xH0)`."
+     }
+    ],
+    "acceptance_criteria": [
+     {
+      "id": "AC-AI01EVAL-FBFILE-008-1",
+      "text": "File JSON hỏng: thông báo `Feedback file not loaded – AI-01: <reason>`, không dữ liệu nào được nạp."
+     },
+     {
+      "id": "AC-AI01EVAL-FBFILE-008-2",
+      "text": "Sau khi load lỗi, sửa dữ liệu trong session: file lỗi không bị ghi đè (autosave tắt)."
+     },
+     {
+      "id": "AC-AI01EVAL-FBFILE-008-3",
+      "text": "`time`/`shot_time` không khớp frame nào: file không load, có thông báo."
+     },
+     {
+      "id": "AC-AI01EVAL-FBFILE-008-4",
+      "text": "`image_size` = ảnh gốc: tọa độ quy đổi đúng sang pixel hiển thị."
+     },
+     {
+      "id": "AC-AI01EVAL-FBFILE-008-5",
+      "text": "`image_size` = kích thước hiển thị (TL4 cũ): tọa độ giữ nguyên."
+     },
+     {
+      "id": "AC-AI01EVAL-FBFILE-008-6",
+      "text": "`image_size` khác: không load, thông báo `image_size WxH does not match the image (W0xH0)`."
+     }
+    ],
+    "related_req_ids": [
+     "REQ-AI01EVAL-FBFILE-007"
+    ],
+    "ambiguities": [
+     "Autosave tắt 'for the session' — spec không nêu cách bật lại ngoài việc khởi động lại phiên."
+    ]
+   },
+   {
+    "id": "REQ-AI01EVAL-EVAL-009",
+    "title": "Lưu hai giá trị thô (ai_predicted, annotator) và giá trị cuối cho từng embryo",
+    "type": "constraint",
+    "module": "EVAL",
+    "description": "Mỗi embryo (dish + well + module) lưu cả giá trị AI và giá trị annotator. Đặt giá trị annotator không bao giờ ghi đè `ai_predicted`. Giá trị cuối = annotator nếu có, ngược lại `ai_predicted` (có thể null). Cả ba giá trị ghi vào file feedback AI-01/AI-02 và được đọc lại khi reload.",
+    "source_refs": [
+     "§AI01EVAL.3.8-p6",
+     "§AI01EVAL.3.8-p7",
+     "§AI01EVAL.14.4-p1"
+    ],
+    "actors": [
+     "Annotator"
+    ],
+    "preconditions": [
+     "Module AI-01 hoặc AI-02"
+    ],
+    "business_rules": [
+     {
+      "id": "BR-AI01EVAL-EVAL-009-1",
+      "text": "AI-01: `number_of_pns` = { `ai_predicted`: int hoặc null, `annotator`: int hoặc null }."
+     },
+     {
+      "id": "BR-AI01EVAL-EVAL-009-2",
+      "text": "AI-02: `has_micro_pn` = { `ai_predicted`: bool hoặc null, `annotator`: bool hoặc null }; null = chưa đặt."
+     },
+     {
+      "id": "BR-AI01EVAL-EVAL-009-3",
+      "text": "Đặt giá trị annotator không ghi đè `ai_predicted`."
+     },
+     {
+      "id": "BR-AI01EVAL-EVAL-009-4",
+      "text": "Final value = `annotator` nếu có, nếu không là `ai_predicted` (có thể null)."
+     },
+     {
+      "id": "BR-AI01EVAL-EVAL-009-5",
+      "text": "File AI-01 ghi `number_of_pns` (final, null được phép: lệch schema, kèm warning), rồi `number_of_pns_ai_predicted`, `number_of_pns_annotator` ngay sau đó."
+     },
+     {
+      "id": "BR-AI01EVAL-EVAL-009-6",
+      "text": "File AI-02 ghi `has_micro_pn`, `has_micro_pn_ai_predicted`, `has_micro_pn_annotator` với cùng quy tắc (bool hoặc null)."
+     },
+     {
+      "id": "BR-AI01EVAL-EVAL-009-7",
+      "text": "`*_ai_predicted` = giá trị AI của well; null khi không có."
+     },
+     {
+      "id": "BR-AI01EVAL-EVAL-009-8",
+      "text": "`4+` được ghi là `4` (P-38)."
+     }
+    ],
+    "acceptance_criteria": [
+     {
+      "id": "AC-AI01EVAL-EVAL-009-1",
+      "text": "AI=2, annotator=3: file có `number_of_pns`=3, `number_of_pns_ai_predicted`=2, `number_of_pns_annotator`=3."
+     },
+     {
+      "id": "AC-AI01EVAL-EVAL-009-2",
+      "text": "AI=2, annotator chưa đặt: `number_of_pns`=2, `number_of_pns_annotator`=null."
+     },
+     {
+      "id": "AC-AI01EVAL-EVAL-009-3",
+      "text": "Cả AI và annotator đều chưa có: `number_of_pns`=null được ghi, có warning trong log và file vẫn được ghi."
+     },
+     {
+      "id": "AC-AI01EVAL-EVAL-009-4",
+      "text": "AI-02 tương tự với `has_micro_pn*` kiểu bool/null."
+     },
+     {
+      "id": "AC-AI01EVAL-EVAL-009-5",
+      "text": "Reload file: card AI lấy `*_ai_predicted`, card annotator lấy `*_annotator`."
+     },
+     {
+      "id": "AC-AI01EVAL-EVAL-009-6",
+      "text": "Thứ tự key: `number_of_pns`, rồi `*_ai_predicted`, rồi `*_annotator`."
+     }
+    ],
+    "related_req_ids": [
+     "REQ-AI01EVAL-EVAL-006",
+     "REQ-AI01EVAL-EVAL-008",
+     "REQ-AI01EVAL-FBFILE-001",
+     "REQ-AI01EVAL-FBFILE-007"
+    ],
+    "ambiguities": [
+     "Mục Storage gắn nhãn '[planned, not built]' (D-118) trong khi §14.4 viết như đã xây dựng ('built (F1...F8)'); trạng thái thực tế mâu thuẫn (xem Q-002).",
+     "Spec chưa nói rõ có ghi `4+` vào `number_of_pns_annotator` thành 4 hay không (chỉ nói '4+ written as 4')."
+    ]
+   },
+   {
+    "id": "REQ-AI01EVAL-REVIEW-006",
+    "title": "Đọc file khóa frame khi mở well và xử lý file lỗi",
+    "type": "functional",
+    "module": "REVIEW",
+    "description": "Khi mở well, file lock được đọc trước file fb; khóa của session thắng; folder không thuộc well bị bỏ qua; không có file thì không frame nào bị khóa; file không đọc được thì báo toast và không ghi đè.",
+    "source_refs": [
+     "§AI01EVAL.14.4-p1"
+    ],
+    "actors": [
+     "Annotator"
+    ],
+    "preconditions": [
+     "Mở dish + well có/không có file lock"
+    ],
+    "business_rules": [
+     {
+      "id": "BR-AI01EVAL-REVIEW-006-1",
+      "text": "File lock được đọc khi well được mở, TRƯỚC file fb."
+     },
+     {
+      "id": "BR-AI01EVAL-REVIEW-006-2",
+      "text": "Khóa trong session thắng khóa đọc từ file."
+     },
+     {
+      "id": "BR-AI01EVAL-REVIEW-006-3",
+      "text": "Time folder không thuộc well bị bỏ qua (`qWarning`)."
+     },
+     {
+      "id": "BR-AI01EVAL-REVIEW-006-4",
+      "text": "Không có file lock thì không frame nào bị khóa (không còn quy tắc 'frame có region Manual coi như khóa')."
+     },
+     {
+      "id": "BR-AI01EVAL-REVIEW-006-5",
+      "text": "File lock không đọc được: toast `Frame lock file not loaded – AI-01: <reason>` hiện một lần, không frame nào bị khóa, file không bị ghi đè trong session."
+     }
+    ],
+    "acceptance_criteria": [
+     {
+      "id": "AC-AI01EVAL-REVIEW-006-1",
+      "text": "Mở well có file lock hợp lệ: các frame trong `locked_frames` hiển thị `Locked`."
+     },
+     {
+      "id": "AC-AI01EVAL-REVIEW-006-2",
+      "text": "Mở well không có file lock, kể cả có region Manual trong file fb: không frame nào Locked."
+     },
+     {
+      "id": "AC-AI01EVAL-REVIEW-006-3",
+      "text": "File lock hỏng: toast đúng văn bản xuất hiện đúng một lần, mọi frame `Open`."
+     },
+     {
+      "id": "AC-AI01EVAL-REVIEW-006-4",
+      "text": "Sau khi file lock hỏng bị bỏ qua, thay đổi khóa trong session không ghi đè file lỗi."
+     },
+     {
+      "id": "AC-AI01EVAL-REVIEW-006-5",
+      "text": "File lock có time folder không thuộc well: các folder đó bị bỏ qua, các folder hợp lệ vẫn được áp dụng."
+     }
+    ],
+    "related_req_ids": [
+     "REQ-AI01EVAL-REVIEW-005",
+     "REQ-AI01EVAL-FBFILE-007"
+    ],
+    "ambiguities": [
+     "Toast lỗi dùng `AI-01` trong ví dụ; spec chưa nói rõ phần này thay đổi theo module (giả định thay theo module hiện tại).",
+     "Spec không nêu 'reason' cụ thể của các lỗi đọc file lock."
+    ]
+   }
+  ],
+  "role_matrix": [
+   {
+    "role": "Annotator – PC giữ khóa well (editor)",
+    "allowed_actions": [
+     "Khóa/mở khóa frame bằng nút Frame review (AI-01/02/05/09)",
+     "Đặt/xóa giá trị annotator trong panel Evaluation (AI-01/02)",
+     "Vẽ, sửa, thêm/xóa đỉnh, đổi label, Delete, paste, Hide/Show, grade, sửa interval/stage, AI-08/AI-10 Save",
+     "Sync AI Data, Undo/Redo",
+     "Upload Annotation Data (gửi thư mục feedback/)",
+     "Điều hướng well/frame/slice/module, timeline, chọn dòng bảng, zoom/pan, copy"
+    ],
+    "denied_actions": [
+     "Ghi file khi khóa đã bị PC khác chiếm (thay đổi chưa ghi bị bỏ)"
+    ]
+   },
+   {
+    "role": "Annotator – PC chỉ xem (view only)",
+    "allowed_actions": [
+     "Điều hướng well/frame/slice/module, timeline",
+     "Chọn dòng trong bảng, zoom/pan, copy",
+     "Retry lấy khóa nếu khóa trống",
+     "Take over khi khóa held hoặc expired (có xác nhận, mặc định No)"
+    ],
+    "denied_actions": [
+     "Vẽ, sửa, thêm/xóa đỉnh, đổi label, Delete, paste, Hide/Show, grade",
+     "Đặt giá trị Evaluation",
+     "Sửa interval/stage, AI-08/AI-10 Save",
+     "Sync AI Data",
+     "Đổi Frame review (khóa/mở khóa frame)",
+     "Undo/Redo"
+    ]
+   }
+  ],
+  "open_questions": [
+   {
+    "id": "Q-AI01EVAL-001",
+    "question": "Nhiều khối nội dung của spec (mục 3.3 Frame review, phần giới thiệu 3.8, bảng §14.4, các mục 14.7, 14.8, 14.9, 14.10) không có ID đoạn [§...] riêng. Các requirement dựa trên các khối này đang trích ID gần nhất (§AI01EVAL.0-p1, §AI01EVAL.3.8-p1, §AI01EVAL.14.4-p1). Có cần gắn ID cho các khối này để truy vết chính xác không?",
+    "source_refs": [
+     "§AI01EVAL.0-p1",
+     "§AI01EVAL.14.4-p1"
+    ],
+    "impacted_req_ids": [
+     "REQ-AI01EVAL-REVIEW-001",
+     "REQ-AI01EVAL-REVIEW-005",
+     "REQ-AI01EVAL-REVIEW-006",
+     "REQ-AI01EVAL-EVAL-001",
+     "REQ-AI01EVAL-FBFILE-004",
+     "REQ-AI01EVAL-FBFILE-005",
+     "REQ-AI01EVAL-FBFILE-006",
+     "REQ-AI01EVAL-FBFILE-007",
+     "REQ-AI01EVAL-FBFILE-008",
+     "REQ-AI01EVAL-FBFILE-009"
+    ]
+   }
+  ]
+ }
+}

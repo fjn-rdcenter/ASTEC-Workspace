@@ -1,0 +1,364 @@
+{
+  "req_id": "REQ-AI01BANG-TIMELINE-017",
+  "test_cases": [
+    {
+      "id": "TC-AI01BANG-TIMELINE-017-01",
+      "title": "Kéo marker vượt ngưỡng thì scrub và snap tới frame gần nhất",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-017"
+      ],
+      "covers": [
+        "BR-AI01BANG-TIMELINE-017-1",
+        "AC-AI01BANG-TIMELINE-017-2"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Luồng chính (happy path)",
+      "preconditions": [
+        "AI-01 đang mở, well 01 có nhiều frame từ đầu đến cuối timeline.",
+        "Vai trò: Người dùng (annotator).",
+        "Frame hiện tại 46:11, marker đang đứng tại frame này."
+      ],
+      "test_data": [
+        "Frame hiện tại: 46:11.",
+        "Press: đúng trên đường marker (nằm trong hit area).",
+        "Khoảng kéo: 2 × N px sang phải, với N = QApplication::startDragDistance() đo trên máy test (giá trị chưa có trong spec, xem Q-AI01BANG-010)."
+      ],
+      "steps": [
+        {
+          "action": "Nhấn chuột trái giữ trên đường marker tại frame 46:11, chưa di chuyển.",
+          "expected": "Frame vẫn 46:11, marker chưa di chuyển, chưa có scrub."
+        },
+        {
+          "action": "Giữ chuột, kéo ngang sang phải 2 × N px.",
+          "expected": "Sau khi vượt N px, marker đi theo con trỏ và được vẽ tại frame đã snap (frame gần con trỏ nhất, không nằm giữa hai frame); viewer hiển thị frame đó; cạnh marker hiện tooltip 'HH:MM · Frame n/N' của frame đã snap."
+        },
+        {
+          "action": "Tiếp tục kéo ngang về phía sau frame cuối của timeline (ví dụ frame cuối 18:30).",
+          "expected": "Marker dừng tại frame cuối (18:30), không đi vượt frame cuối."
+        },
+        {
+          "action": "Thả chuột.",
+          "expected": "Frame đang hiển thị là frame marker đang đứng; marker giữ vị trí đó."
+        }
+      ],
+      "expected_result": "Khi kéo ngang vượt N px, marker đi theo con trỏ và snap tới frame gần nhất, viewer hiển thị frame đó, tooltip 'HH:MM · Frame n/N' hiện cạnh marker; khi thả, frame hiển thị là frame marker đang đứng.",
+      "source_refs": [
+        "§AI01BANG.3.1-p4"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-017-02",
+      "title": "Press rồi release tại chỗ trên marker thì frame không đổi",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-017"
+      ],
+      "covers": [
+        "BR-AI01BANG-TIMELINE-017-2",
+        "AC-AI01BANG-TIMELINE-017-1"
+      ],
+      "type": "negative",
+      "priority": "medium",
+      "technique": "Thao tác dưới ngưỡng (không di chuyển)",
+      "preconditions": [
+        "AI-01 đang mở, well 01 có nhiều frame.",
+        "Frame hiện tại 46:11, marker đang đứng tại frame này."
+      ],
+      "test_data": [
+        "Frame hiện tại: 46:11.",
+        "Press và release cùng một điểm trên đường marker, khoảng di chuyển 0 px."
+      ],
+      "steps": [
+        {
+          "action": "Nhấn chuột trái trên đường marker tại frame 46:11.",
+          "expected": "Frame vẫn 46:11."
+        },
+        {
+          "action": "Thả chuột tại chỗ, không di chuyển.",
+          "expected": "Frame vẫn 46:11, marker không di chuyển, không yêu cầu frame mới."
+        }
+      ],
+      "expected_result": "Press rồi release tại chỗ trên marker: frame không đổi (vẫn 46:11), không làm gì thêm.",
+      "source_refs": [
+        "§AI01BANG.3.1-p4"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-017-03",
+      "title": "Kéo đúng N-1 px rồi thả thì không scrub",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-017"
+      ],
+      "covers": [
+        "BR-AI01BANG-TIMELINE-017-1",
+        "BR-AI01BANG-TIMELINE-017-2"
+      ],
+      "type": "boundary",
+      "priority": "medium",
+      "technique": "BVA: min-1 quanh ngưỡng N = startDragDistance",
+      "preconditions": [
+        "AI-01 đang mở, well 01 có nhiều frame.",
+        "Frame hiện tại 46:11, marker đang đứng tại frame này."
+      ],
+      "test_data": [
+        "Frame hiện tại: 46:11.",
+        "Khoảng kéo: đúng N-1 px ngang sang phải, với N = QApplication::startDragDistance() đo trên máy test (xem Q-AI01BANG-010)."
+      ],
+      "steps": [
+        {
+          "action": "Nhấn chuột trái trên đường marker tại frame 46:11.",
+          "expected": "Frame vẫn 46:11."
+        },
+        {
+          "action": "Giữ chuột, kéo ngang sang phải đúng N-1 px.",
+          "expected": "Marker không đi theo con trỏ, không hiện tooltip kéo 'HH:MM · Frame n/N', frame vẫn 46:11."
+        },
+        {
+          "action": "Thả chuột.",
+          "expected": "Frame vẫn 46:11, không có scrub, release không làm gì."
+        }
+      ],
+      "expected_result": "Kéo đúng N-1 px (dưới ngưỡng) rồi thả: marker không di chuyển, không scrub, frame vẫn 46:11.",
+      "source_refs": [
+        "§AI01BANG.3.1-p4"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-017-04",
+      "title": "Kéo đúng N px: hành vi tại biên ngưỡng",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-017"
+      ],
+      "covers": [
+        "BR-AI01BANG-TIMELINE-017-1"
+      ],
+      "type": "boundary",
+      "priority": "medium",
+      "technique": "BVA: giá trị đúng ngưỡng N",
+      "preconditions": [
+        "AI-01 đang mở, well 01 có nhiều frame.",
+        "Frame hiện tại 46:11, marker đang đứng tại frame này."
+      ],
+      "test_data": [
+        "Frame hiện tại: 46:11.",
+        "Khoảng kéo: đúng N px ngang sang phải, với N = QApplication::startDragDistance() đo trên máy test (xem Q-AI01BANG-010)."
+      ],
+      "steps": [
+        {
+          "action": "Nhấn chuột trái trên đường marker tại frame 46:11.",
+          "expected": "Frame vẫn 46:11."
+        },
+        {
+          "action": "Giữ chuột, kéo ngang sang phải đúng N px.",
+          "expected": "[CẦN XÁC NHẬN] Spec ghi 'kéo chỉ bắt đầu sau khoảng cách N' và 'dưới ngưỡng thì không làm gì', chưa nói rõ đúng bằng N có bắt đầu scrub hay không. Ghi nhận hành vi thực tế."
+        },
+        {
+          "action": "Thả chuột.",
+          "expected": "[CẦN XÁC NHẬN] Nếu đã scrub thì frame snap được yêu cầu như TC-01; nếu chưa thì frame vẫn 46:11."
+        }
+      ],
+      "expected_result": "[CẦN XÁC NHẬN] Spec không nêu việc đúng bằng N px có bắt đầu scrub hay không; cần làm rõ với BA trước khi chốt kết quả.",
+      "source_refs": [
+        "§AI01BANG.3.1-p4"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-017-05",
+      "title": "Kéo đúng N+1 px thì scrub bắt đầu",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-017"
+      ],
+      "covers": [
+        "BR-AI01BANG-TIMELINE-017-1",
+        "AC-AI01BANG-TIMELINE-017-2"
+      ],
+      "type": "boundary",
+      "priority": "medium",
+      "technique": "BVA: min+1 quanh ngưỡng N = startDragDistance",
+      "preconditions": [
+        "AI-01 đang mở, well 01 có nhiều frame.",
+        "Frame hiện tại 46:11, marker đang đứng tại frame này."
+      ],
+      "test_data": [
+        "Frame hiện tại: 46:11.",
+        "Khoảng kéo: đúng N+1 px ngang sang phải, với N = QApplication::startDragDistance() đo trên máy test (xem Q-AI01BANG-010)."
+      ],
+      "steps": [
+        {
+          "action": "Nhấn chuột trái trên đường marker tại frame 46:11.",
+          "expected": "Frame vẫn 46:11."
+        },
+        {
+          "action": "Giữ chuột, kéo ngang sang phải đúng N+1 px.",
+          "expected": "Scrub bắt đầu: tooltip 'HH:MM · Frame n/N' hiện cạnh marker; marker đi theo con trỏ và snap tới frame gần nhất."
+        },
+        {
+          "action": "Thả chuột.",
+          "expected": "Frame đang hiển thị là frame marker đang đứng."
+        }
+      ],
+      "expected_result": "Kéo đúng N+1 px (vượt ngưỡng): scrub bắt đầu, tooltip 'HH:MM · Frame n/N' hiện và marker snap theo con trỏ.",
+      "source_refs": [
+        "§AI01BANG.3.1-p4"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-017-06",
+      "title": "Kéo dọc vượt N px (không ngang): ngưỡng tính theo trục nào",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-017"
+      ],
+      "covers": [
+        "BR-AI01BANG-TIMELINE-017-1"
+      ],
+      "type": "boundary",
+      "priority": "low",
+      "technique": "EP: phân lớp hướng chuyển động (dọc, không ngang)",
+      "preconditions": [
+        "AI-01 đang mở, well 01 có nhiều frame.",
+        "Frame hiện tại 46:11, marker đang đứng tại frame này."
+      ],
+      "test_data": [
+        "Frame hiện tại: 46:11.",
+        "Khoảng kéo: N+1 px theo chiều dọc, không dịch ngang, với N = QApplication::startDragDistance() đo trên máy test."
+      ],
+      "steps": [
+        {
+          "action": "Nhấn chuột trái trên đường marker tại frame 46:11.",
+          "expected": "Frame vẫn 46:11."
+        },
+        {
+          "action": "Giữ chuột, kéo thẳng đứng xuống dưới N+1 px, không dịch ngang.",
+          "expected": "[CẦN XÁC NHẬN] Spec không nêu khoảng cách đo theo Euclid hay chỉ theo trục ngang. Ghi nhận marker có bắt đầu scrub hay không."
+        },
+        {
+          "action": "Thả chuột.",
+          "expected": "[CẦN XÁC NHẬN] Frame sau khi thả theo kết quả của bước trước."
+        }
+      ],
+      "expected_result": "[CẦN XÁC NHẬN] Spec không nói khoảng cách ngưỡng đo theo trục nào; chưa biết kéo dọc vượt N px có bắt đầu scrub hay không.",
+      "source_refs": [
+        "§AI01BANG.3.1-p4"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-017-07",
+      "title": "Đường 現在 không kéo được dù kéo vượt ngưỡng",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-017"
+      ],
+      "covers": [],
+      "type": "authorization",
+      "priority": "medium",
+      "technique": "Phân quyền: thao tác bị cấm với vai trò Người dùng (annotator)",
+      "preconditions": [
+        "AI-01 đang mở, well 01 có nhiều frame.",
+        "Vai trò: Người dùng (annotator).",
+        "Đường 現在 đang hiển thị trên timeline, không nằm trong hit area của marker frame hiện tại."
+      ],
+      "test_data": [
+        "Press trên đường 現在, không phải marker.",
+        "Khoảng kéo: 2 × N px ngang, với N = QApplication::startDragDistance() đo trên máy test."
+      ],
+      "steps": [
+        {
+          "action": "Nhấn chuột trái trên đường 現在 và giữ.",
+          "expected": "[CẦN XÁC NHẬN] Spec không nói press trên đường 現在 (ngoài hit area marker) có nhảy frame như click thường hay không; ghi nhận hành vi thực tế."
+        },
+        {
+          "action": "Giữ chuột, kéo ngang 2 × N px.",
+          "expected": "Đường 現在 không di chuyển theo con trỏ, không kéo được; không có scrub theo đường 現在."
+        },
+        {
+          "action": "Thả chuột.",
+          "expected": "Đường 現在 giữ nguyên vị trí."
+        }
+      ],
+      "expected_result": "Đường 現在 không kéo được: không di chuyển theo con trỏ, không scrub khi kéo vượt ngưỡng. [CẦN XÁC NHẬN] Hành vi nhảy frame khi press ngoài marker chưa được spec nêu cho trường hợp này.",
+      "source_refs": [
+        "§AI01BANG.3.1-p3",
+        "§AI01BANG.3.1-p4"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-017-08",
+      "title": "Mất focus cửa sổ khi đang press dưới ngưỡng",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-017"
+      ],
+      "covers": [
+        "BR-AI01BANG-TIMELINE-017-2"
+      ],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "Error guessing: mất chuột giữa chừng khi chưa vượt ngưỡng",
+      "preconditions": [
+        "AI-01 đang mở, well 01 có nhiều frame.",
+        "Frame hiện tại 46:11, marker đang đứng tại frame này."
+      ],
+      "test_data": [
+        "Frame hiện tại: 46:11.",
+        "Khoảng kéo: N-1 px ngang (chưa vượt ngưỡng), với N = QApplication::startDragDistance() đo trên máy test.",
+        "Tác động: Alt+Tab khi chuột vẫn đang giữ."
+      ],
+      "steps": [
+        {
+          "action": "Nhấn chuột trái trên đường marker, kéo ngang N-1 px rồi giữ chuột.",
+          "expected": "Frame vẫn 46:11, chưa có scrub."
+        },
+        {
+          "action": "Nhấn Alt+Tab để chuyển sang cửa sổ khác khi chưa thả chuột.",
+          "expected": "[CẦN XÁC NHẬN] Spec (D-63) chỉ quy định khi drag đang diễn ra; chưa nêu hành vi khi cửa sổ mất focus trước khi vượt ngưỡng."
+        },
+        {
+          "action": "Quay lại cửa sổ ứng dụng, thả chuột.",
+          "expected": "Frame vẫn 46:11 theo BR-2 (không đổi frame); [CẦN XÁC NHẬN] nếu hệ thống có hành vi khác."
+        }
+      ],
+      "expected_result": "Mất focus khi press dưới ngưỡng rồi thả: frame vẫn 46:11 theo BR-2. [CẦN XÁC NHẬN] Spec không quy định hành vi khi cửa sổ mất focus trước khi vượt ngưỡng.",
+      "source_refs": [
+        "§AI01BANG.3.1-p4"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-017-09",
+      "title": "Mất focus cửa sổ sau khi đã scrub: drag kết thúc tại frame snap cuối",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-017"
+      ],
+      "covers": [
+        "AC-AI01BANG-TIMELINE-017-2"
+      ],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "Error guessing: mất chuột khi đang scrub",
+      "preconditions": [
+        "AI-01 đang mở, well 01 có nhiều frame.",
+        "Frame hiện tại 46:11, marker đang đứng tại frame này."
+      ],
+      "test_data": [
+        "Khoảng kéo: 2 × N px ngang sang phải (đã vượt ngưỡng), với N = QApplication::startDragDistance() đo trên máy test.",
+        "Tác động: Alt+Tab khi chuột vẫn đang giữ sau khi scrub đã bắt đầu."
+      ],
+      "steps": [
+        {
+          "action": "Nhấn chuột trái trên đường marker, kéo ngang 2 × N px để scrub bắt đầu.",
+          "expected": "Marker đi theo con trỏ, snap tới frame gần nhất, viewer hiển thị frame đó."
+        },
+        {
+          "action": "Khi chuột vẫn giữ, nhấn Alt+Tab để mất focus cửa sổ.",
+          "expected": "Drag kết thúc như một lần thả chuột tại frame snap cuối cùng; marker đứng tại frame đó và viewer hiển thị frame đó."
+        },
+        {
+          "action": "Quay lại cửa sổ ứng dụng, di chuyển chuột ngang.",
+          "expected": "Marker không đi theo chuột nữa; drag đã kết thúc."
+        }
+      ],
+      "expected_result": "Khi mất focus giữa lúc đang scrub, drag kết thúc như release tại frame snap cuối cùng; marker và frame hiển thị đứng tại frame đó, không tiếp tục kéo.",
+      "source_refs": [
+        "§AI01BANG.3.1-p4"
+      ]
+    }
+  ],
+  "not_applicable": []
+}

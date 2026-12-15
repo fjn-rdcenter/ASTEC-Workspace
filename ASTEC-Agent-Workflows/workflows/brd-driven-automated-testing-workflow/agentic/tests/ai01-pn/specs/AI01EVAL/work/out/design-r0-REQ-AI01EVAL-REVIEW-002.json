@@ -1,0 +1,362 @@
+{
+  "req_id": "REQ-AI01EVAL-REVIEW-002",
+  "test_cases": [
+    {
+      "id": "TC-AI01EVAL-REVIEW-002-01",
+      "title": "Khóa frame tạo bước undo `Lock frame`",
+      "req_ids": ["REQ-AI01EVAL-REVIEW-002"],
+      "covers": ["BR-AI01EVAL-REVIEW-002-1"],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Chuyển trạng thái (state transition)",
+      "preconditions": [
+        "Module AI-01, đã chọn well 01 và frame đang hiển thị.",
+        "Frame 10:00 đang ở trạng thái `Open`."
+      ],
+      "test_data": [
+        "Dish DISH5 (TL3), well 01, module AI-01, frame 10:00, slice 30."
+      ],
+      "steps": [
+        {
+          "action": "Bấm nút Frame review đang hiển thị `Open`.",
+          "expected": "Nút chuyển sang `Locked` với icon khóa đóng, ở dạng pressed."
+        },
+        {
+          "action": "Kiểm tra bước undo vừa được tạo.",
+          "expected": "Có đúng một bước undo mới tên `Lock frame`. [CẦN XÁC NHẬN] nơi hiển thị tên bước undo trên giao diện (spec không nêu)."
+        }
+      ],
+      "expected_result": "Nút chuyển sang `Locked`; stack undo có thêm đúng một bước tên `Lock frame`. [CẦN XÁC NHẬN] nơi hiển thị tên bước trên giao diện.",
+      "source_refs": ["§AI01EVAL.0-p1"]
+    },
+    {
+      "id": "TC-AI01EVAL-REVIEW-002-02",
+      "title": "Undo sau khi khóa đưa frame về `Open`",
+      "req_ids": ["REQ-AI01EVAL-REVIEW-002"],
+      "covers": ["AC-AI01EVAL-REVIEW-002-1", "BR-AI01EVAL-REVIEW-002-2"],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Chuyển trạng thái (state transition)",
+      "preconditions": [
+        "Module AI-01, đã chọn well 01 và frame đang hiển thị.",
+        "Frame 10:00 đang ở trạng thái `Open`."
+      ],
+      "test_data": [
+        "Dish DISH5 (TL3), well 01, module AI-01, frame 10:00, slice 30."
+      ],
+      "steps": [
+        {
+          "action": "Bấm nút Frame review để khóa frame 10:00.",
+          "expected": "Nút hiển thị `Locked`."
+        },
+        {
+          "action": "Bấm Undo (Ctrl+Z).",
+          "expected": "Frame 10:00 trở về `Open`: nút hiển thị `Open` kèm icon khóa mở."
+        }
+      ],
+      "expected_result": "Sau Undo bước `Lock frame`, frame 10:00 trở về `Open`.",
+      "source_refs": ["§AI01EVAL.0-p1"]
+    },
+    {
+      "id": "TC-AI01EVAL-REVIEW-002-03",
+      "title": "Redo sau khi undo khóa frame khóa lại frame",
+      "req_ids": ["REQ-AI01EVAL-REVIEW-002"],
+      "covers": ["AC-AI01EVAL-REVIEW-002-1"],
+      "type": "happy",
+      "priority": "medium",
+      "technique": "Chuyển trạng thái (state transition)",
+      "preconditions": [
+        "Module AI-01, đã chọn well 01 và frame đang hiển thị.",
+        "Frame 10:00 đang ở trạng thái `Open`."
+      ],
+      "test_data": [
+        "Dish DISH5 (TL3), well 01, module AI-01, frame 10:00, slice 30."
+      ],
+      "steps": [
+        {
+          "action": "Bấm nút Frame review để khóa frame 10:00, rồi bấm Undo (Ctrl+Z).",
+          "expected": "Frame 10:00 trở về `Open`."
+        },
+        {
+          "action": "Bấm Redo (Ctrl+Y).",
+          "expected": "Frame 10:00 khóa lại: nút hiển thị `Locked`."
+        }
+      ],
+      "expected_result": "Sau Redo, nút hiển thị `Locked` và frame 10:00 được khóa lại.",
+      "source_refs": ["§AI01EVAL.0-p1"]
+    },
+    {
+      "id": "TC-AI01EVAL-REVIEW-002-04",
+      "title": "Mở khóa frame tạo bước undo `Unlock frame`",
+      "req_ids": ["REQ-AI01EVAL-REVIEW-002"],
+      "covers": ["BR-AI01EVAL-REVIEW-002-1"],
+      "type": "happy",
+      "priority": "medium",
+      "technique": "Chuyển trạng thái (state transition)",
+      "preconditions": [
+        "Module AI-01, đã chọn well 01 và frame đang hiển thị.",
+        "Frame 10:00 đang ở trạng thái `Locked`."
+      ],
+      "test_data": [
+        "Dish DISH5 (TL3), well 01, module AI-01, frame 10:00, slice 30."
+      ],
+      "steps": [
+        {
+          "action": "Bấm nút Frame review đang hiển thị `Locked`.",
+          "expected": "Nút chuyển sang `Open` với icon khóa mở."
+        },
+        {
+          "action": "Kiểm tra bước undo vừa được tạo.",
+          "expected": "Có đúng một bước undo mới tên `Unlock frame`. [CẦN XÁC NHẬN] nơi hiển thị tên bước undo trên giao diện (spec không nêu)."
+        }
+      ],
+      "expected_result": "Nút chuyển sang `Open`; stack undo có thêm đúng một bước tên `Unlock frame`.",
+      "source_refs": ["§AI01EVAL.0-p1"]
+    },
+    {
+      "id": "TC-AI01EVAL-REVIEW-002-05",
+      "title": "Undo sau khi mở khóa đưa frame về `Locked`",
+      "req_ids": ["REQ-AI01EVAL-REVIEW-002"],
+      "covers": ["AC-AI01EVAL-REVIEW-002-2", "BR-AI01EVAL-REVIEW-002-2"],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Chuyển trạng thái (state transition)",
+      "preconditions": [
+        "Module AI-01, đã chọn well 01 và frame đang hiển thị.",
+        "Frame 10:00 đang ở trạng thái `Locked`."
+      ],
+      "test_data": [
+        "Dish DISH5 (TL3), well 01, module AI-01, frame 10:00, slice 30."
+      ],
+      "steps": [
+        {
+          "action": "Bấm nút Frame review để mở khóa frame 10:00.",
+          "expected": "Nút hiển thị `Open`."
+        },
+        {
+          "action": "Bấm Undo (Ctrl+Z).",
+          "expected": "Frame 10:00 trở về `Locked`: nút hiển thị `Locked` kèm icon khóa đóng, ở dạng pressed."
+        }
+      ],
+      "expected_result": "Sau Undo bước `Unlock frame`, frame 10:00 trở về `Locked`.",
+      "source_refs": ["§AI01EVAL.0-p1"]
+    },
+    {
+      "id": "TC-AI01EVAL-REVIEW-002-06",
+      "title": "Mỗi lần bấm là một bước undo riêng, undo lần lượt về đúng trạng thái trước",
+      "req_ids": ["REQ-AI01EVAL-REVIEW-002"],
+      "covers": ["BR-AI01EVAL-REVIEW-002-1", "BR-AI01EVAL-REVIEW-002-2"],
+      "type": "happy",
+      "priority": "medium",
+      "technique": "Chuyển trạng thái (state transition)",
+      "preconditions": [
+        "Module AI-01, đã chọn well 01 và frame đang hiển thị.",
+        "Frame 10:00 đang ở trạng thái `Open`, stack undo của well 01 / AI-01 đang trống."
+      ],
+      "test_data": [
+        "Dish DISH5 (TL3), well 01, module AI-01, frame 10:00, slice 30."
+      ],
+      "steps": [
+        {
+          "action": "Bấm nút Frame review (khóa), rồi bấm lại (mở khóa).",
+          "expected": "Stack có hai bước: `Lock frame` rồi `Unlock frame`; nút hiển thị `Open`."
+        },
+        {
+          "action": "Bấm Undo (Ctrl+Z) lần thứ nhất.",
+          "expected": "Bước `Unlock frame` được hoàn tác: frame 10:00 trở về `Locked`."
+        },
+        {
+          "action": "Bấm Undo (Ctrl+Z) lần thứ hai.",
+          "expected": "Bước `Lock frame` được hoàn tác: frame 10:00 trở về `Open`."
+        }
+      ],
+      "expected_result": "Mỗi lần bấm tạo đúng một bước undo; undo lần lượt đưa frame về trạng thái khóa trước đó: `Open` → `Locked` → `Open`.",
+      "source_refs": ["§AI01EVAL.0-p1"]
+    },
+    {
+      "id": "TC-AI01EVAL-REVIEW-002-07",
+      "title": "PC giữ khóa well (editor) được khóa frame và undo bước khóa",
+      "req_ids": ["REQ-AI01EVAL-REVIEW-002"],
+      "covers": ["BR-AI01EVAL-REVIEW-002-1", "BR-AI01EVAL-REVIEW-002-2"],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Phân quyền (role-based)",
+      "preconditions": [
+        "PC-LAB1 đang giữ khóa well 01 (vai trò editor), module AI-01, frame 10:00 đang `Open`."
+      ],
+      "test_data": [
+        "PC-LAB1 (editor), dish DISH5 (TL3), well 01, AI-01, frame 10:00."
+      ],
+      "steps": [
+        {
+          "action": "Bấm nút Frame review để khóa frame 10:00.",
+          "expected": "Nút chuyển sang `Locked`; có bước undo `Lock frame`."
+        },
+        {
+          "action": "Bấm Undo (Ctrl+Z).",
+          "expected": "Thao tác được thực hiện: frame 10:00 trở về `Open`, không có thông báo từ chối."
+        }
+      ],
+      "expected_result": "Vai trò editor được khóa frame bằng Frame review và undo bước khóa; frame trở về `Open`.",
+      "source_refs": ["§AI01EVAL.0-p1", "§AI01EVAL.14.11-p2"]
+    },
+    {
+      "id": "TC-AI01EVAL-REVIEW-002-08",
+      "title": "PC chỉ xem (view only) không được bấm Frame review",
+      "req_ids": ["REQ-AI01EVAL-REVIEW-002"],
+      "covers": ["BR-AI01EVAL-REVIEW-002-1"],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Phân quyền (role-based)",
+      "preconditions": [
+        "PC-LAB2 (user astec) đang giữ khóa well 01 từ 10:15.",
+        "PC-LAB3 đang view only well 01, module AI-01, frame 10:00 đang `Open`."
+      ],
+      "test_data": [
+        "PC-LAB3 (view only), dish DISH5 (TL3), well 01, AI-01, frame 10:00."
+      ],
+      "steps": [
+        {
+          "action": "Quan sát nút Frame review trên PC-LAB3.",
+          "expected": "Nút Frame review bị mờ (dimmed), không bấm được để đổi trạng thái."
+        },
+        {
+          "action": "Bấm nút Frame review trên PC-LAB3.",
+          "expected": "Nút vẫn `Open`; không tạo bước undo; hiển thị toast `Well 01 is being edited on PC-LAB2 (user astec) since 10:15 – view only`."
+        }
+      ],
+      "expected_result": "Frame review bị chặn trên PC view only: nút không đổi trạng thái, không tạo bước undo, có toast nêu PC đang giữ khóa.",
+      "source_refs": ["§AI01EVAL.14.11-p3", "§AI01EVAL.0-p1"]
+    },
+    {
+      "id": "TC-AI01EVAL-REVIEW-002-09",
+      "title": "PC chỉ xem (view only) không được undo bước khóa",
+      "req_ids": ["REQ-AI01EVAL-REVIEW-002"],
+      "covers": ["BR-AI01EVAL-REVIEW-002-2"],
+      "type": "authorization",
+      "priority": "medium",
+      "technique": "Phân quyền (role-based)",
+      "preconditions": [
+        "PC-LAB2 (user astec) đang giữ khóa well 01 từ 10:15.",
+        "PC-LAB3 đang view only well 01, module AI-01."
+      ],
+      "test_data": [
+        "PC-LAB3 (view only), dish DISH5 (TL3), well 01, AI-01, frame 10:00."
+      ],
+      "steps": [
+        {
+          "action": "Trên PC-LAB3, bấm Undo (Ctrl+Z).",
+          "expected": "Không hoàn tác; hiển thị toast `Well 01 is being edited on PC-LAB2 (user astec) since 10:15 – view only`."
+        },
+        {
+          "action": "Quan sát trạng thái frame 10:00 trên PC-LAB3.",
+          "expected": "Trạng thái khóa của frame 10:00 không đổi."
+        }
+      ],
+      "expected_result": "Undo bị chặn trên PC view only; toast nêu PC đang giữ khóa, trạng thái khóa frame không đổi.",
+      "source_refs": ["§AI01EVAL.14.11-p3"]
+    },
+    {
+      "id": "TC-AI01EVAL-REVIEW-002-10",
+      "title": "Thay đổi khóa frame chưa ghi bị bỏ khi PC khác chiếm khóa well",
+      "req_ids": ["REQ-AI01EVAL-REVIEW-002"],
+      "covers": ["BR-AI01EVAL-REVIEW-002-1"],
+      "type": "exception",
+      "priority": "high",
+      "technique": "Error guessing (chiếm khóa đồng thời)",
+      "preconditions": [
+        "PC-LAB2 đang giữ khóa well 01 (editor), module AI-01, frame 10:00 đang `Open`.",
+        "Thay đổi khóa chưa được autosave (chưa flush)."
+      ],
+      "test_data": [
+        "PC-LAB2 (editor), PC-LAB3 (take over), dish DISH5 (TL3), well 01, AI-01, frame 10:00."
+      ],
+      "steps": [
+        {
+          "action": "Trên PC-LAB2, bấm Frame review để khóa frame 10:00 rồi chờ trước khi autosave.",
+          "expected": "Nút hiển thị `Locked` trên PC-LAB2."
+        },
+        {
+          "action": "Trên PC-LAB3, chọn take over well 01 và xác nhận Yes.",
+          "expected": "PC-LAB3 giữ khóa well 01."
+        },
+        {
+          "action": "Chờ PC-LAB2 làm mới khóa hoặc ghi file.",
+          "expected": "PC-LAB2 hiển thị toast `Well 01 was taken over by PC-LAB3 (user astec) – your last changes were not saved`; thay đổi khóa frame 10:00 chưa ghi bị bỏ."
+        }
+      ],
+      "expected_result": "Thay đổi khóa frame chưa ghi bị bỏ khi khóa well đã bị PC khác chiếm; PC-LAB2 hiển thị thông báo mất khóa.",
+      "source_refs": ["§AI01EVAL.14.11-p3", "§AI01EVAL.0-p1"]
+    },
+    {
+      "id": "TC-AI01EVAL-REVIEW-002-11",
+      "title": "Ghi file khóa frame lỗi: thay đổi giữ trong bộ nhớ và báo lỗi",
+      "req_ids": ["REQ-AI01EVAL-REVIEW-002"],
+      "covers": ["BR-AI01EVAL-REVIEW-002-1"],
+      "type": "exception",
+      "priority": "high",
+      "technique": "Error guessing (lỗi ghi file)",
+      "preconditions": [
+        "PC giữ khóa well 01 (editor), module AI-01, frame 10:00 đang `Open`.",
+        "Thư mục feedback của dish DISH5 ở chế độ chỉ đọc (read-only)."
+      ],
+      "test_data": [
+        "Dish DISH5 (TL3), well 01, AI-01, frame 10:00; thư mục feedback read-only."
+      ],
+      "steps": [
+        {
+          "action": "Bấm nút Frame review để khóa frame 10:00, chờ autosave (khoảng 1 giây).",
+          "expected": "Nút hiển thị `Locked` trên màn hình; file khóa không được ghi."
+        },
+        {
+          "action": "Quan sát thông báo trên giao diện.",
+          "expected": "Hiển thị thông báo lỗi ghi file. [CẦN XÁC NHẬN] nội dung thông báo cho file khóa và cơ chế thử ghi lại (spec không nêu riêng)."
+        },
+        {
+          "action": "Bỏ read-only và thực hiện thay đổi khác hoặc chờ flush.",
+          "expected": "[CẦN XÁC NHẬN] trạng thái `Locked` được ghi thành công vào file khóa."
+        }
+      ],
+      "expected_result": "Khi ghi file khóa thất bại, nút vẫn `Locked` trong bộ nhớ, có thông báo lỗi ghi file; [CẦN XÁC NHẬN] nội dung thông báo và cơ chế thử ghi lại.",
+      "source_refs": ["§AI01EVAL.0-p1"]
+    },
+    {
+      "id": "TC-AI01EVAL-REVIEW-002-12",
+      "title": "Bấm đúp nút Frame review tạo hai bước undo riêng",
+      "req_ids": ["REQ-AI01EVAL-REVIEW-002"],
+      "covers": ["BR-AI01EVAL-REVIEW-002-1"],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "Error guessing (thao tác lặp)",
+      "preconditions": [
+        "Module AI-01, đã chọn well 01 và frame đang hiển thị.",
+        "Frame 10:00 đang ở trạng thái `Open`."
+      ],
+      "test_data": [
+        "Dish DISH5 (TL3), well 01, module AI-01, frame 10:00, slice 30."
+      ],
+      "steps": [
+        {
+          "action": "Bấm đúp nhanh nút Frame review.",
+          "expected": "Hai lần bấm tạo hai bước undo: `Lock frame` rồi `Unlock frame`."
+        },
+        {
+          "action": "Quan sát trạng thái nút sau khi bấm đúp.",
+          "expected": "Nút hiển thị `Open`, frame 10:00 không khóa."
+        }
+      ],
+      "expected_result": "Mỗi lần bấm tạo đúng một bước undo, kể cả khi bấm đúp; trạng thái cuối là `Open`.",
+      "source_refs": ["§AI01EVAL.0-p1"]
+    }
+  ],
+  "not_applicable": [
+    {
+      "type": "negative",
+      "reason": "Requirement không có trường nhập liệu của người dùng; thao tác duy nhất là bấm nút, và nút bị disabled khi không có frame (AC-AI01EVAL-REVIEW-001-3, thuộc REQ-AI01EVAL-REVIEW-001). Spec không nêu hành vi Undo khi stack trống, nên không sinh case đoán."
+    },
+    {
+      "type": "boundary",
+      "reason": "business_rules và acceptance_criteria của REQ-AI01EVAL-REVIEW-002 không có giới hạn số, độ dài hay thời gian nào."
+    }
+  ]
+}

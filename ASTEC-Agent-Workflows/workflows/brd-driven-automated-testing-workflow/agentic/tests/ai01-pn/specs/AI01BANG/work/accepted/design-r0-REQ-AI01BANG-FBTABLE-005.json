@@ -1,0 +1,440 @@
+{
+  "req_id": "REQ-AI01BANG-FBTABLE-005",
+  "test_cases": [
+    {
+      "id": "TC-AI01BANG-FBTABLE-005-01",
+      "title": "Region tạo ở frame 46:11 hiển thị Time 46:11",
+      "req_ids": [
+        "REQ-AI01BANG-FBTABLE-005"
+      ],
+      "covers": [
+        "BR-AI01BANG-FBTABLE-005-1",
+        "AC-AI01BANG-FBTABLE-005-1"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Kịch bản theo acceptance criteria (AC-1)",
+      "preconditions": [
+        "Có region trong bảng",
+        "Đã chọn AI-01 PN, well 01 đang mở, đang ở tab Feedback"
+      ],
+      "test_data": [
+        "Frame hiện tại 46:11, slice 51/101",
+        "Công cụ Polygon, nhãn PN"
+      ],
+      "steps": [
+        {
+          "action": "Chọn Polygon và nhãn PN, kéo vẽ 1 region trên ảnh ở frame 46:11, slice 51/101.",
+          "expected": ""
+        },
+        {
+          "action": "Nhìn hàng region mới trong bảng Feedback, cột Time.",
+          "expected": "Cột Time hiển thị `46:11`."
+        }
+      ],
+      "expected_result": "Cột Time của hàng region mới hiển thị `46:11`, đúng frame nơi region được tạo.",
+      "source_refs": [
+        "§AI01BANG.5.5-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-FBTABLE-005-02",
+      "title": "Cột Time hiển thị bằng font monospace Consolas",
+      "req_ids": [
+        "REQ-AI01BANG-FBTABLE-005"
+      ],
+      "covers": [
+        "BR-AI01BANG-FBTABLE-005-1"
+      ],
+      "type": "happy",
+      "priority": "low",
+      "technique": "Kiểm tra hiển thị theo quy ước (BR-1)",
+      "preconditions": [
+        "Có region trong bảng",
+        "Bảng Feedback của AI-01 đang hiển thị region ở frame 46:11"
+      ],
+      "test_data": [
+        "Hàng region ở frame 46:11, slice 51/101"
+      ],
+      "steps": [
+        {
+          "action": "Quan sát chữ số trong ô Time của hàng region ở frame 46:11.",
+          "expected": "Chữ số hiển thị bằng font Consolas (monospace), cùng độ rộng giữa các chữ số."
+        }
+      ],
+      "expected_result": "Ô Time hiển thị bằng font Consolas (monospace) theo quy ước của bảng feedback.",
+      "source_refs": [
+        "§AI01BANG.5.5-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-FBTABLE-005-03",
+      "title": "Hai region cùng frame khác slice hiển thị cùng Time",
+      "req_ids": [
+        "REQ-AI01BANG-FBTABLE-005"
+      ],
+      "covers": [
+        "BR-AI01BANG-FBTABLE-005-1"
+      ],
+      "type": "happy",
+      "priority": "medium",
+      "technique": "Phân vùng tương đương (cùng frame, khác slice)",
+      "preconditions": [
+        "Có region trong bảng",
+        "Đã chọn AI-01 PN, well 01 đang mở"
+      ],
+      "test_data": [
+        "Region A tại frame 46:11, slice 51/101",
+        "Region B tại frame 46:11, slice 46/101"
+      ],
+      "steps": [
+        {
+          "action": "Vẽ region A tại frame 46:11, slice 51/101.",
+          "expected": ""
+        },
+        {
+          "action": "Đổi slice sang 46/101 (frame vẫn 46:11), vẽ region B.",
+          "expected": ""
+        },
+        {
+          "action": "Nhìn cột Time và cột Slice của hai hàng A và B.",
+          "expected": "Cả hai hàng có Time `46:11`; cột Slice khác nhau (51/101 và 46/101)."
+        }
+      ],
+      "expected_result": "Hai hàng cùng frame đều hiển thị Time `46:11`, cột Slice phân biệt 51/101 và 46/101.",
+      "source_refs": [
+        "§AI01BANG.5.5-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-FBTABLE-005-04",
+      "title": "Ô Time không nhận nhập liệu",
+      "req_ids": [
+        "REQ-AI01BANG-FBTABLE-005"
+      ],
+      "covers": [],
+      "type": "negative",
+      "priority": "low",
+      "technique": "Thao tác không hợp lệ (sửa giá trị hiển thị)",
+      "preconditions": [
+        "Có region trong bảng",
+        "Bảng Feedback đang hiển thị region ở frame 46:11"
+      ],
+      "test_data": [
+        "Hàng region ở frame 46:11, Time `46:11`"
+      ],
+      "steps": [
+        {
+          "action": "Click một lần vào ô Time của hàng region ở frame 46:11.",
+          "expected": "Hàng được chọn; không xuất hiện ô soạn thảo trong ô Time."
+        },
+        {
+          "action": "Thử gõ chữ số 5 khi ô Time đang được chọn.",
+          "expected": "Giá trị Time vẫn `46:11`."
+        }
+      ],
+      "expected_result": "Ô Time không nhận nhập liệu; giá trị vẫn `46:11`, không có ô nhập xuất hiện. Frame được lấy tự động, người dùng không gõ.",
+      "source_refs": [
+        "§AI01BANG.5.5-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-FBTABLE-005-05",
+      "title": "Frame 00:00 hiển thị Time 00:00 (giá trị nhỏ nhất)",
+      "req_ids": [
+        "REQ-AI01BANG-FBTABLE-005"
+      ],
+      "covers": [
+        "BR-AI01BANG-FBTABLE-005-1"
+      ],
+      "type": "boundary",
+      "priority": "low",
+      "technique": "BVA (giới hạn dưới: 00:00)",
+      "preconditions": [
+        "Có region trong bảng",
+        "Well có frame đầu tiên ở 0 giờ"
+      ],
+      "test_data": [
+        "Frame 00:00 (frame đầu tiên của well)"
+      ],
+      "steps": [
+        {
+          "action": "Chọn công cụ Polygon + PN, kéo vẽ 1 region tại frame 00:00.",
+          "expected": ""
+        },
+        {
+          "action": "Nhìn cột Time của hàng region mới.",
+          "expected": "Cột Time hiển thị `00:00`."
+        }
+      ],
+      "expected_result": "Cột Time hiển thị `00:00` đúng định dạng HH:MM.",
+      "source_refs": [
+        "§AI01BANG.5.5-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-FBTABLE-005-06",
+      "title": "Frame 00:59 hiển thị Time 00:59 (phút lớn nhất)",
+      "req_ids": [
+        "REQ-AI01BANG-FBTABLE-005"
+      ],
+      "covers": [
+        "BR-AI01BANG-FBTABLE-005-1"
+      ],
+      "type": "boundary",
+      "priority": "low",
+      "technique": "BVA (MM max: 59)",
+      "preconditions": [
+        "Có region trong bảng",
+        "Well có frame tại 0 giờ 59 phút"
+      ],
+      "test_data": [
+        "Frame 00:59"
+      ],
+      "steps": [
+        {
+          "action": "Chọn công cụ Polygon + PN, kéo vẽ 1 region tại frame 00:59.",
+          "expected": ""
+        },
+        {
+          "action": "Nhìn cột Time của hàng region mới.",
+          "expected": "Cột Time hiển thị `00:59`, phần phút vẫn là 2 chữ số."
+        }
+      ],
+      "expected_result": "Cột Time hiển thị `00:59`, phút đủ 2 chữ số.",
+      "source_refs": [
+        "§AI01BANG.5.5-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-FBTABLE-005-07",
+      "title": "Frame 99:59 hiển thị Time 99:59 (giờ 2 chữ số lớn nhất)",
+      "req_ids": [
+        "REQ-AI01BANG-FBTABLE-005"
+      ],
+      "covers": [
+        "BR-AI01BANG-FBTABLE-005-1"
+      ],
+      "type": "boundary",
+      "priority": "low",
+      "technique": "BVA (HH max 2 chữ số: 99, MM max: 59)",
+      "preconditions": [
+        "Có region trong bảng",
+        "Well có frame tại 99 giờ 59 phút"
+      ],
+      "test_data": [
+        "Frame 99:59"
+      ],
+      "steps": [
+        {
+          "action": "Chọn công cụ Polygon + PN, kéo vẽ 1 region tại frame 99:59.",
+          "expected": ""
+        },
+        {
+          "action": "Nhìn cột Time của hàng region mới.",
+          "expected": "Cột Time hiển thị `99:59`, không bị cắt chữ số."
+        }
+      ],
+      "expected_result": "Cột Time hiển thị `99:59` đầy đủ hai cặp chữ số.",
+      "source_refs": [
+        "§AI01BANG.5.5-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-FBTABLE-005-08",
+      "title": "Frame từ 100 giờ: cách hiển thị Time chưa được spec nêu",
+      "req_ids": [
+        "REQ-AI01BANG-FBTABLE-005"
+      ],
+      "covers": [
+        "BR-AI01BANG-FBTABLE-005-1"
+      ],
+      "type": "boundary",
+      "priority": "medium",
+      "technique": "BVA (vượt giới hạn 2 chữ số giờ: 99 → 100) và điểm mơ hồ",
+      "preconditions": [
+        "Có region trong bảng",
+        "Well có frame tại 100 giờ 00 phút"
+      ],
+      "test_data": [
+        "Frame 100:00"
+      ],
+      "steps": [
+        {
+          "action": "Chọn công cụ Polygon + PN, kéo vẽ 1 region tại frame 100:00.",
+          "expected": ""
+        },
+        {
+          "action": "Nhìn cột Time của hàng region mới.",
+          "expected": "[CẦN XÁC NHẬN] Spec không nêu cách hiển thị khi số giờ có 3 chữ số (ví dụ `100:00`): hiển thị `100:00`, cắt bớt hay cách khác."
+        }
+      ],
+      "expected_result": "[CẦN XÁC NHẬN] Spec không nêu cách hiển thị Time khi số giờ ≥ 100 (ví dụ `100:00`). Cần BA xác nhận quy tắc hiển thị.",
+      "source_refs": [
+        "§AI01BANG.5.5-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-FBTABLE-005-09",
+      "title": "Frame có chữ số 3 trong Time: cách hiển thị chưa được spec nêu",
+      "req_ids": [
+        "REQ-AI01BANG-FBTABLE-005"
+      ],
+      "covers": [
+        "BR-AI01BANG-FBTABLE-005-1"
+      ],
+      "type": "boundary",
+      "priority": "low",
+      "technique": "Điểm mơ hồ đã ghi nhận (ambiguities) và đoán lỗi",
+      "preconditions": [
+        "Có region trong bảng",
+        "Well có frame tại 33:30 (chứa chữ số 3)"
+      ],
+      "test_data": [
+        "Frame 33:30"
+      ],
+      "steps": [
+        {
+          "action": "Chọn công cụ Polygon + PN, kéo vẽ 1 region tại frame 33:30.",
+          "expected": ""
+        },
+        {
+          "action": "Nhìn cột Time của hàng region mới.",
+          "expected": "[CẦN XÁC NHẬN] Spec không nêu cách hiển thị khi Time có chữ số 3 (ví dụ `33:30`)."
+        }
+      ],
+      "expected_result": "[CẦN XÁC NHẬN] Spec không nêu cách hiển thị khi Time có chữ số 3. Cần BA xác nhận.",
+      "source_refs": [
+        "§AI01BANG.5.5-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-FBTABLE-005-10",
+      "title": "Annotator xem được cột Time trong bảng Feedback",
+      "req_ids": [
+        "REQ-AI01BANG-FBTABLE-005"
+      ],
+      "covers": [
+        "BR-AI01BANG-FBTABLE-005-1"
+      ],
+      "type": "authorization",
+      "priority": "medium",
+      "technique": "Phân quyền (vai trò được phép: Người dùng (annotator) xem)",
+      "preconditions": [
+        "Có region trong bảng",
+        "Đăng nhập với vai trò Người dùng (annotator)"
+      ],
+      "test_data": [
+        "Hàng region ở frame 46:11, Time `46:11`"
+      ],
+      "steps": [
+        {
+          "action": "Mở tab Feedback, chọn AI-01 PN, well 01 có region ở frame 46:11.",
+          "expected": "Bảng Feedback hiển thị cột Time."
+        },
+        {
+          "action": "Click hàng region ở frame 46:11 để chọn và nhìn cột Time.",
+          "expected": "Cột Time hiển thị `46:11`."
+        }
+      ],
+      "expected_result": "Annotator thấy cột Time hiển thị `46:11` đúng định dạng HH:MM.",
+      "source_refs": [
+        "§AI01BANG.5.5-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-FBTABLE-005-11",
+      "title": "Annotator không ở edit mode không sửa được region; Time không đổi",
+      "req_ids": [
+        "REQ-AI01BANG-FBTABLE-005"
+      ],
+      "covers": [],
+      "type": "authorization",
+      "priority": "medium",
+      "technique": "Phân quyền (hành động bị cấm: sửa record không ở edit mode)",
+      "preconditions": [
+        "Có region trong bảng",
+        "Đăng nhập với vai trò Người dùng (annotator), region ở frame 46:11 không ở edit mode"
+      ],
+      "test_data": [
+        "Region ở frame 46:11, slice 51/101, Time `46:11`"
+      ],
+      "steps": [
+        {
+          "action": "Click hàng region ở frame 46:11 (không double-click), kéo một đỉnh của region trên ảnh rồi thả.",
+          "expected": "Region không đổi hình; không vào edit mode."
+        },
+        {
+          "action": "Nhìn cột Time của hàng region.",
+          "expected": "Cột Time vẫn `46:11`."
+        }
+      ],
+      "expected_result": "Region không bị sửa khi không ở edit mode, cột Time vẫn `46:11`.",
+      "source_refs": [
+        "§AI01BANG.5.5-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-FBTABLE-005-12",
+      "title": "Dish chưa đặt thời điểm thụ tinh: Time và thông báo khi lưu",
+      "req_ids": [
+        "REQ-AI01BANG-FBTABLE-005"
+      ],
+      "covers": [],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "Trạng thái không hợp lệ (dữ liệu dish thiếu InsemiTime)",
+      "preconditions": [
+        "Có region trong bảng",
+        "Dish đang mở có thời điểm thụ tinh (InsemiTime) để trống"
+      ],
+      "test_data": [
+        "Region ở frame 46:11, InsemiTime trống"
+      ],
+      "steps": [
+        {
+          "action": "Mở well có region ở frame 46:11 và quan sát cột Time.",
+          "expected": "[CẦN XÁC NHẬN] Spec không nêu cột Time hiển thị gì khi InsemiTime trống."
+        },
+        {
+          "action": "Thực hiện thao tác lưu feedback của well (ví dụ sửa hình region).",
+          "expected": "Hiển thị thông báo 'Insemination time is not set for this dish'; không ghi file feedback của well."
+        }
+      ],
+      "expected_result": "[CẦN XÁC NHẬN] Cột Time khi InsemiTime trống. Khi lưu, hiển thị thông báo 'Insemination time is not set for this dish' và không ghi file feedback.",
+      "source_refs": [
+        "§AI01BANG.5.5-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-FBTABLE-005-13",
+      "title": "Frame trước thời điểm thụ tinh: báo lỗi khi lưu",
+      "req_ids": [
+        "REQ-AI01BANG-FBTABLE-005"
+      ],
+      "covers": [],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "Trạng thái không hợp lệ (frame chụp trước thụ tinh)",
+      "preconditions": [
+        "Có region trong bảng",
+        "Dish có InsemiTime hợp lệ; frame 2 có thời điểm chụp trước InsemiTime"
+      ],
+      "test_data": [
+        "Frame 2 (time folder trước InsemiTime)",
+        "Region trên frame 2"
+      ],
+      "steps": [
+        {
+          "action": "Vẽ hoặc sửa 1 region trên frame 2 rồi thực hiện lưu feedback.",
+          "expected": "Hiển thị thông báo 'Frame 2 (<time folder>) is before insemination'; không ghi file feedback của well."
+        }
+      ],
+      "expected_result": "Thông báo 'Frame 2 (<time folder>) is before insemination' hiển thị khi lưu; file feedback của well không được ghi.",
+      "source_refs": [
+        "§AI01BANG.5.5-p1"
+      ]
+    }
+  ],
+  "not_applicable": []
+}

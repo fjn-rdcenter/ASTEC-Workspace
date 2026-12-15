@@ -1,0 +1,277 @@
+{
+  "gaps": [
+    {
+      "id": "GAP-AI01BANG-S001",
+      "kind": "missing_scenario",
+      "severity": "major",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-006",
+        "REQ-AI01BANG-TIMELINE-007",
+        "REQ-AI01BANG-TIMELINE-012",
+        "REQ-AI01BANG-TIMELINE-013",
+        "REQ-AI01BANG-TIMELINE-025",
+        "REQ-AI01BANG-FBTABLE-002",
+        "REQ-AI01BANG-FBTABLE-003",
+        "REQ-AI01BANG-FBTABLE-007",
+        "REQ-AI01BANG-FBTABLE-008",
+        "REQ-AI01BANG-FBTABLE-010"
+      ],
+      "detail": "Chưa có case nào đi trọn luồng chính của annotator qua nhiều requirement: vẽ region -> chấm timeline -> điều hướng bằng timeline -> chọn hàng/edit -> ẩn -> xoá -> Undo. Hiện từng requirement chỉ được kiểm riêng lẻ; chưa ai kiểm timeline, cột #, Source, chuỗi tóm tắt và bảng nhất quán sau cả chuỗi thao tác.",
+      "suggestion": "Thêm 1 case E2E trên well có >= 3 frame: (1) vẽ region A (frame 10:00, slice 30/101) và B (cùng frame + slice) rồi vẽ C ở frame 12:00; kiểm chấm ở 10:00 và 12:00, # = 1, 2 và 1, Source = Manual, tóm tắt '3 regions · Auto ×0 · Manual ×3'; (2) click timeline giữa hai frame để về 10:00, marker và slider khớp, đường 現在 không đổi; (3) double-click hàng A, kéo 1 đỉnh hợp lệ rồi Esc; (4) ẩn B: chấm 10:00 vẫn còn, # của A không đổi; (5) xoá C: chấm 12:00 mất, tóm tắt '2 regions ...'; (6) Ctrl+Z: C và chấm 12:00 về lại; (7) ở mỗi bước đối chiếu 3 nơi khớp nhau: bảng, timeline, ảnh (badge).",
+      "source_refs": [
+        "§AI01BANG.3.1-p4",
+        "§AI01BANG.5.5-p1",
+        "§AI01BANG.5.5-p2"
+      ]
+    },
+    {
+      "id": "GAP-AI01BANG-S002",
+      "kind": "missing_scenario",
+      "severity": "major",
+      "req_ids": [
+        "REQ-AI01BANG-FBTABLE-003",
+        "REQ-AI01BANG-FBTABLE-008",
+        "REQ-AI01BANG-FBTABLE-011",
+        "REQ-AI01BANG-FBTABLE-012",
+        "REQ-AI01BANG-FBTABLE-013"
+      ],
+      "detail": "Chuyển Source (Auto -> Manual) và chuỗi tóm tắt Auto ×a · Manual ×m mới được kiểm cho 'sửa hình' chung chung (TC-FBTABLE-003-07) và xoá đỉnh (TC-FBTABLE-012-02). Chưa có bảng quyết định theo từng loại chỉnh sửa x Source ban đầu x kết quả (được chấp nhận / bị từ chối), và chưa kiểm Undo/Redo đối với Source.",
+      "suggestion": "Thêm bảng quyết định trên well có 1 region Auto và 1 region Manual, mỗi dòng bắt đầu lại từ trạng thái sạch: loại chỉnh sửa (kéo đỉnh, thêm đỉnh trên cạnh, xoá đỉnh, kéo cả region, kéo badge) x region (Auto, Manual) x kết quả (hợp lệ, vi phạm A-3/A-5 bị từ chối). Kỳ vọng: sửa hợp lệ region Auto -> Source = Manual và tóm tắt '2 regions · Auto ×0 · Manual ×2'; region Manual giữ Manual; sửa bị từ chối -> Source giữ nguyên, tóm tắt không đổi, không có bước Undo mới. Sau đó Ctrl+Z / Ctrl+Y và kiểm Source + tóm tắt: [CẦN XÁC NHẬN] Undo có trả Source về Auto không (spec chỉ nêu giá trị AI gốc được giữ cho thống kê).",
+      "source_refs": [
+        "§AI01BANG.5.5-p1",
+        "§AI01BANG.5.5-p2"
+      ]
+    },
+    {
+      "id": "GAP-AI01BANG-S003",
+      "kind": "missing_scenario",
+      "severity": "major",
+      "req_ids": [
+        "REQ-AI01BANG-FBTABLE-013",
+        "REQ-AI01BANG-FBTABLE-011"
+      ],
+      "detail": "Các case của REQ-013 chỉ kéo ĐỈNH. Spec nêu cơ chế sửa còn gồm nhấn lên region (kéo cả hình), badge và cạnh (nhấn/kéo để thêm đỉnh), và 'a drag that breaks A-3 or A-5' áp dụng cho mọi thao tác kéo. Kéo cả region hoặc badge ra khỏi ảnh, hoặc kéo từ cạnh để thêm đỉnh làm tự cắt, chưa được kiểm; sai ở đây có thể lưu region sai hình/ngoài ảnh.",
+      "suggestion": "Ở edit mode, với công cụ vẽ đang chọn: (a) kéo cả region để một phần vượt mép ảnh; (b) kéo badge theo cách đó; (c) nhấn-kéo từ một cạnh để thêm đỉnh rồi kéo đỉnh mới cắt qua cạnh khác. Kỳ vọng ở cả ba: có cảnh báo trực tiếp lúc kéo; khi thả region về đúng hình/toạ độ trước đó (đỉnh vừa thêm ở (c) cũng không còn), không clamp, có gợi ý ngắn, không có bước Undo mới, file feedback không bị ghi lại. Đối chứng: kéo cả region trong ảnh (hợp lệ) thì được chấp nhận. [CẦN XÁC NHẬN] nội dung gợi ý và định nghĩa A-3/A-5 (Q-AI01BANG-006).",
+      "source_refs": [
+        "§AI01BANG.5.5-p2"
+      ]
+    },
+    {
+      "id": "GAP-AI01BANG-S004",
+      "kind": "missing_scenario",
+      "severity": "minor",
+      "req_ids": [
+        "REQ-AI01BANG-FBTABLE-007",
+        "REQ-AI01BANG-FBTABLE-010",
+        "REQ-AI01BANG-FBTABLE-011",
+        "REQ-AI01BANG-TIMELINE-007"
+      ],
+      "detail": "Tổ hợp trạng thái region (hiển thị/ẩn) x (được chọn / edit mode) chưa được kiểm. Chỉ có hover hàng của region ẩn (TC-FBTABLE-010-28) và xoá khi đang edit mode (TC-FBTABLE-007-15, đang chờ xác nhận). Spec nêu bấm biểu tượng không đổi lựa chọn, còn region ẩn không vẽ gì kể cả halo, nên hai quy tắc này chạm nhau.",
+      "suggestion": "Case 1: chọn hàng A rồi bấm mắt của chính A: hàng A vẫn được chọn, region không còn trên ảnh, không có halo/tay cầm đỉnh, chấm timeline cập nhật theo số region hiển thị còn lại. Case 2: A đang ở edit mode rồi bấm mắt A: [CẦN XÁC NHẬN] edit mode có kết thúc không; trong mọi trường hợp không sửa được region đang ẩn trên ảnh. Case 3: click một hàng của region ẩn ở frame/slice khác: slider frame, timeline, slider slice nhảy theo, hàng được chọn nhưng ảnh không vẽ gì. Case 4: double-click hàng của region ẩn: [CẦN XÁC NHẬN] có vào edit mode không; bấm mắt lần nữa thì region hiện lại đúng hình cũ.",
+      "source_refs": [
+        "§AI01BANG.5.5-p1",
+        "§AI01BANG.5.5-p2",
+        "§AI01BANG.3.1-p4"
+      ]
+    },
+    {
+      "id": "GAP-AI01BANG-S005",
+      "kind": "missing_scenario",
+      "severity": "minor",
+      "req_ids": [
+        "REQ-AI01BANG-FBTABLE-010",
+        "REQ-AI01BANG-FBTABLE-008",
+        "REQ-AI01BANG-FBTABLE-002",
+        "REQ-AI01BANG-TIMELINE-007"
+      ],
+      "detail": "Xoá nhiều hàng một lần (TC-FBTABLE-010-23/24) chỉ kiểm toast và việc khôi phục. Chưa kiểm ảnh hưởng chéo lên chấm timeline (nhiều frame cùng lúc), chuỗi tóm tắt Auto/Manual và cột # khi các hàng đã chọn nằm trên nhiều frame/slice hoặc trộn Auto và Manual.",
+      "suggestion": "Dữ liệu: 5 region (2 Auto, 3 Manual) trải trên 3 frame; frame 12:00 chỉ có region cần xoá. Ctrl+A rồi chuột phải 'Delete 5 regions' (hoặc chọn 3 hàng trộn Auto/Manual ở 2 frame). Kỳ vọng: chấm của mọi frame chỉ còn region đã xoá biến mất cùng lúc, frame còn region khác giữ chấm; tóm tắt cập nhật đúng Auto/Manual còn lại; một lần Ctrl+Z khôi phục đủ region, chấm, tóm tắt và # (kể cả hàng ở frame khác frame hiện tại).",
+      "source_refs": [
+        "§AI01BANG.3.1-p4",
+        "§AI01BANG.5.5-p1",
+        "§AI01BANG.5.5-p2"
+      ]
+    },
+    {
+      "id": "GAP-AI01BANG-S006",
+      "kind": "missing_scenario",
+      "severity": "minor",
+      "req_ids": [
+        "REQ-AI01BANG-FBTABLE-002",
+        "REQ-AI01BANG-FBTABLE-003",
+        "REQ-AI01BANG-TIMELINE-007"
+      ],
+      "detail": "Dán và chuyển region sang frame/slice khác chỉ được kiểm về chấm timeline (TC-TIMELINE-007-05/06). Chưa kiểm cột # (đánh số theo thứ tự tạo trên frame + slice đích, và frame + slice nguồn có bị đánh số lại không), badge, cột Time/Slice và Source của bản sao.",
+      "suggestion": "Frame 10:00 slice 30 có A (#1, Auto) và B (#2). Copy A, dán vào frame 12:00 slice 30 đã có sẵn 1 region: kiểm hàng mới có Time 12:00, Slice đúng, # là số kế tiếp của frame + slice đích, badge khớp #, chấm 12:00 giữ 1 chấm, tóm tắt tăng 1. Kiểm Source của bản sao: [CẦN XÁC NHẬN] Auto hay Manual (region do người dùng tạo là Manual). Sau đó chuyển một region sang slice khác của cùng frame: # trên slice nguồn của region còn lại không bị đánh số lại, # trên slice đích khớp badge. Ctrl+Z hoàn nguyên số và chấm.",
+      "source_refs": [
+        "§AI01BANG.5.5-p1",
+        "§AI01BANG.3.1-p4"
+      ]
+    },
+    {
+      "id": "GAP-AI01BANG-S007",
+      "kind": "missing_scenario",
+      "severity": "minor",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-010",
+        "REQ-AI01BANG-TIMELINE-012",
+        "REQ-AI01BANG-TIMELINE-014",
+        "REQ-AI01BANG-TIMELINE-015",
+        "REQ-AI01BANG-TIMELINE-006"
+      ],
+      "detail": "Chưa kiểm biên 'số frame của giếng': 0 frame đã có (001-10, 005-08), nhiều frame đã có, nhưng giếng chỉ có đúng 1 frame (frame đầu = frame cuối, Frame 1/1) thì chưa. Khi đó vùng hợp lệ chỉ là một điểm, vùng mờ ở cả hai phía.",
+      "suggestion": "Giếng chỉ có 1 frame 10:00 và có 1 region. Kiểm: chỉ một chấm lớn bán kính 5 px; marker tại frame đó; hover hiển thị '10:00 · Frame 1/1'; click ở hai phía ngoài hit area bị bỏ qua với con trỏ not-allowed; nhấn trong hit area marker và kéo sang trái/phải: marker không rời frame duy nhất, tooltip kéo vẫn 'Frame 1/1'; ←/→ không đổi frame. [CẦN XÁC NHẬN] xử lý click ngay trên vạch frame duy nhất.",
+      "source_refs": [
+        "§AI01BANG.3.1-p4"
+      ]
+    },
+    {
+      "id": "GAP-AI01BANG-S008",
+      "kind": "missing_scenario",
+      "severity": "minor",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-010",
+        "REQ-AI01BANG-TIMELINE-003",
+        "REQ-AI01BANG-TIMELINE-006",
+        "REQ-AI01BANG-TIMELINE-013"
+      ],
+      "detail": "Phạm vi hợp lệ, vùng mờ, chấm và marker đều phụ thuộc 'frame của giếng hiện tại', nhưng các case về vùng mờ dùng một giếng cố định. Chưa kiểm vùng mờ/hợp lệ được tính lại khi chuyển giữa hai giếng có khoảng frame khác nhau (tương tác giữa TIMELINE-010 và đổi giếng).",
+      "suggestion": "Giếng 01 có frame 10:00–18:30, giếng 02 có frame 00:00–120:00. Chuyển 01 -> 02: vùng mờ trước 10:00 biến mất, vùng mờ mới là phần sau 120:00; click ở 05:00 (trước đây là vùng mờ) nay nhảy tới frame gần nhất; click ở 150:00 bị bỏ qua; chấm và marker theo giếng 02. Chuyển ngược 02 -> 01: vùng mờ về như cũ, click ở 05:00 bị bỏ qua. Marker không nằm ngoài [frame đầu, frame cuối] của giếng đang xem.",
+      "source_refs": [
+        "§AI01BANG.3.1-p4"
+      ]
+    },
+    {
+      "id": "GAP-AI01BANG-S009",
+      "kind": "missing_scenario",
+      "severity": "minor",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-011",
+        "REQ-AI01BANG-TIMELINE-006",
+        "REQ-AI01BANG-TIMELINE-012"
+      ],
+      "detail": "Các case tooltip chỉ dùng một mark dưới con trỏ. Spec ghi tooltip gồm 'các mark dưới con trỏ (nhãn và số lượng)'. Với 240 h trải trên width ~ 1000 px, frame cách nhau vài px thì nhiều chấm chồng nhau; chưa kiểm tooltip và click khi nhiều frame/chấm gần nhau.",
+      "suggestion": "Giếng có frame cách nhau 20 phút (khoảng 1,4 px ở width 1000) và region ở 3 frame liền kề. Hover vào cụm: tooltip hiển thị thời gian và Frame n/N của một frame xác định, nêu đủ nhãn và số lượng của mark dưới con trỏ, không lẫn số lượng giữa các frame; click vào cụm nhảy tới frame gần nhất với con trỏ. Lặp lại ở width 500 và 2000 px. [CẦN XÁC NHẬN] cách gộp mark khi chồng nhau và định dạng nhãn × số lượng.",
+      "source_refs": [
+        "§AI01BANG.3.1-p3",
+        "§AI01BANG.3.1-p4"
+      ]
+    },
+    {
+      "id": "GAP-AI01BANG-S010",
+      "kind": "missing_scenario",
+      "severity": "minor",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-006",
+        "REQ-AI01BANG-TIMELINE-007",
+        "REQ-AI01BANG-TIMELINE-011",
+        "REQ-AI01BANG-FBTABLE-007"
+      ],
+      "detail": "Spec nêu mark chỉ tính record hiển thị và tooltip hiện số lượng, nhưng chưa case nào kiểm số lượng trong tooltip khi frame có region ẩn xen kẽ. Các case ẩn (007-04, 007-08, 025-05) chỉ kiểm sự có mặt của chấm.",
+      "suggestion": "Frame 46:11 có 3 region trên 2 slice. Hover chấm: tooltip PN số lượng 3. Ẩn 1 region: chấm còn, hover lại: [CẦN XÁC NHẬN] số lượng là 2 (chỉ record hiển thị) hay 3. Ẩn tiếp 2 region còn lại: chấm mất, không còn tooltip mark. Hiện lại 1 region: tooltip đúng số lượng. Số lượng trong tooltip phải khớp số hàng hiển thị của frame đó trong bảng.",
+      "source_refs": [
+        "§AI01BANG.3.1-p4"
+      ]
+    },
+    {
+      "id": "GAP-AI01BANG-S011",
+      "kind": "missing_scenario",
+      "severity": "minor",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-024",
+        "REQ-AI01BANG-TIMELINE-013",
+        "REQ-AI01BANG-FBTABLE-010"
+      ],
+      "detail": "Spec: timeline không có focus bàn phím riêng, dùng ←/→ toàn ứng dụng. Chỉ có case sau khi click timeline và case con trỏ ở ô Memo. Chưa kiểm khi focus đang ở chính Feedback table (ngay sau khi click hàng), nơi ←/→ thường bị hàng/ô bảng chiếm để di chuyển lựa chọn.",
+      "suggestion": "Click một hàng (focus ở bảng, region được chọn), nhấn → và ←: [CẦN XÁC NHẬN] frame bước theo cơ chế toàn ứng dụng và marker timeline theo, hay lựa chọn hàng di chuyển. Đối chiếu: lựa chọn hàng không bị đổi ngoài ý muốn, slice giữ nguyên. Lặp lại sau double-click hàng (edit mode) và sau click timeline.",
+      "source_refs": [
+        "§AI01BANG.3.1-p4"
+      ]
+    },
+    {
+      "id": "GAP-AI01BANG-S012",
+      "kind": "missing_scenario",
+      "severity": "minor",
+      "req_ids": [
+        "REQ-AI01BANG-FBTABLE-001",
+        "REQ-AI01BANG-FBTABLE-002",
+        "REQ-AI01BANG-FBTABLE-008",
+        "REQ-AI01BANG-FBTABLE-010",
+        "REQ-AI01BANG-TIMELINE-006",
+        "REQ-AI01BANG-TIMELINE-011"
+      ],
+      "detail": "Quy tắc 'nhiều bản ghi' mới được kiểm ở mức 0, 1, 2-3 hàng. Chưa kiểm số lượng lớn: bảng cuộn dọc cùng lưới cố định (cột # 34 px chỉ có chỗ cho 2 chữ số), chuỗi tóm tắt và tooltip với số lớn, Ctrl+A, thứ tự hàng với nhiều frame/slice.",
+      "suggestion": "Tạo (hoặc nạp) khoảng 120 region trên nhiều frame/slice, trong đó một frame + slice có >= 100 region. Kiểm: bảng cuộn được, header giữ nguyên, 6 cột cố định giữ đúng px khi xuất hiện thanh cuộn; cột # hiển thị đúng số 3 chữ số và khớp badge (không bị cắt); chuỗi tóm tắt '120 regions · Auto ×a · Manual ×m' đúng; tooltip chấm của frame có 100+ region hiển thị đúng số lượng, vẫn một chấm; thứ tự hàng frame tăng dần, slice giảm dần, rồi thứ tự tạo; Ctrl+A chọn đủ; xoá nhiều hàng một lần và Undo vẫn khôi phục đủ.",
+      "source_refs": [
+        "§AI01BANG.5.5-p1",
+        "§AI01BANG.5.5-p2",
+        "§AI01BANG.3.1-p4"
+      ]
+    },
+    {
+      "id": "GAP-AI01BANG-S013",
+      "kind": "missing_scenario",
+      "severity": "minor",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-001",
+        "REQ-AI01BANG-TIMELINE-004",
+        "REQ-AI01BANG-TIMELINE-005"
+      ],
+      "detail": "Cờ '現在 : <hours>h' nằm trong cùng dải Y 0–14 với legend và chứa ký tự CJK. Mới kiểm định dạng (001-02) và vị trí đường ở 186 h (004-06). Chưa kiểm cờ tại hai đầu thang (gần 0 h, gần 240 h, có thể tràn mép widget hoặc đè legend), số giờ 1/2/3 chữ số, hiển thị ký tự CJK trên máy không có locale Nhật.",
+      "suggestion": "Các case ở width 500, 1000, 2000 px: 現在 gần 0 h (ví dụ 2h), 20 h, 186 h, 240 h. Kiểm: cờ nằm trong Y 0–14, không bị cắt ở mép widget và không đè lên legend; ký tự 現在 hiển thị đúng glyph (không ô vuông) trên Windows ngôn ngữ Anh/Việt; chuỗi đúng định dạng '現在 : 2h' / '現在 : 186h'. [CẦN XÁC NHẬN] hành vi khi cờ và legend giao nhau.",
+      "source_refs": [
+        "§AI01BANG.3.1-p1",
+        "§AI01BANG.3.1-p2",
+        "§AI01BANG.3.1-p3"
+      ]
+    },
+    {
+      "id": "GAP-AI01BANG-S014",
+      "kind": "missing_scenario",
+      "severity": "minor",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-003",
+        "REQ-AI01BANG-TIMELINE-010",
+        "REQ-AI01BANG-TIMELINE-012",
+        "REQ-AI01BANG-TIMELINE-005"
+      ],
+      "detail": "Dải Image availability (đậm/nhạt) và phạm vi hợp lệ/vùng mờ cùng mô tả 'nơi có ảnh' nhưng được kiểm tách rời. Chưa kiểm tương tác: click vào vùng nhạt nằm trong khoảng frame đầu–cuối so với vùng nhạt nằm trong vùng mờ.",
+      "suggestion": "Giếng có ảnh 10:00–120:00 và có một khoảng trống ảnh ở giữa (khoảng 60–70 h không có frame), 現在 = 186 h. Kiểm: click vào khoảng nhạt giữa 60–70 h (trong phạm vi hợp lệ) nhảy tới frame gần nhất; click vào vùng nhạt/mờ sau 120:00 (kể cả ngay trên đường 現在 ở 186 h) bị bỏ qua, frame không đổi; ranh giới dải đậm/nhạt khớp ranh giới vùng mờ. [CẦN XÁC NHẬN] cách vẽ khoảng trống giữa hai frame (Q-AI01BANG-004).",
+      "source_refs": [
+        "§AI01BANG.3.1-p2",
+        "§AI01BANG.3.1-p4"
+      ]
+    },
+    {
+      "id": "GAP-AI01BANG-S015",
+      "kind": "missing_scenario",
+      "severity": "minor",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-012",
+        "REQ-AI01BANG-TIMELINE-015",
+        "REQ-AI01BANG-TIMELINE-016"
+      ],
+      "detail": "Spec nêu press-and-drag bắt đầu ở bất kỳ điểm hợp lệ nào vẫn snap vào frame gần nhất 'kể cả khi kéo ra ngoài phạm vi', nhưng case 015-08 coi hành vi này chưa xác định và 012-05 chỉ xét press từ vùng mờ. Chưa có case press ngoài marker rồi kéo vượt frame đầu/cuối hoặc rời timeline.",
+      "suggestion": "Press tại vùng hợp lệ ngoài hit area marker (frame nhảy ngay tới frame gần nhất) rồi kéo: (a) quá frame cuối về bên phải; (b) quá frame đầu về bên trái; (c) ra ngoài widget theo chiều dọc. Kỳ vọng: marker snap về frame cuối / frame đầu, không nằm giữa hai frame, tooltip kéo đúng 'Frame N/N' hoặc 'Frame 1/N'; thả chuột thì frame snap cuối luôn được yêu cầu và viewer hiển thị đúng; throttle 100 ms vẫn giữ.",
+      "source_refs": [
+        "§AI01BANG.3.1-p4"
+      ]
+    },
+    {
+      "id": "GAP-AI01BANG-S016",
+      "kind": "missing_scenario",
+      "severity": "minor",
+      "req_ids": [
+        "REQ-AI01BANG-FBTABLE-008",
+        "REQ-AI01BANG-FBTABLE-014",
+        "REQ-AI01BANG-FBTABLE-002"
+      ],
+      "detail": "Chuỗi tóm tắt chỉ được kiểm khi toàn bộ region ở cùng một frame và chỉ khi tạo/xoá/Undo. Chưa kiểm nó có phải số liệu toàn giếng và không đổi khi đổi frame/slice đang xem, hay đổi theo giếng/module.",
+      "suggestion": "Giếng có region ở 3 frame và 2 slice (ví dụ 2 Auto + 1 Manual ở 10:00, 1 Manual ở 12:00). Đổi frame bằng slider, timeline, ←/→ và đổi slice: chuỗi tóm tắt giữ '4 regions · Auto ×2 · Manual ×2'. Đổi sang giếng khác có 1 region Auto: chuỗi hiển thị số của giếng mới; quay lại giếng cũ về '4 regions ...'. Số hàng trong bảng và n trong chuỗi luôn bằng nhau. [CẦN XÁC NHẬN] phạm vi đếm của n (toàn giếng hay frame đang xem) do spec chưa nêu rõ.",
+      "source_refs": [
+        "§AI01BANG.5.5-p2",
+        "§AI01BANG.5.5-p1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,513 @@
+{
+  "req_id": "REQ-AI01EVAL-WELLLOCK-012",
+  "test_cases": [
+    {
+      "id": "TC-AI01EVAL-WELLLOCK-012-01",
+      "title": "Holder hiển thị tên PC kèm app user khi lock đang held",
+      "req_ids": [
+        "REQ-AI01EVAL-WELLLOCK-012",
+        "REQ-AI01EVAL-WELLLOCK-011"
+      ],
+      "covers": [
+        "BR-AI01EVAL-WELLLOCK-012-1",
+        "AC-AI01EVAL-WELLLOCK-012-1"
+      ],
+      "type": "happy",
+      "priority": "low",
+      "technique": "EP (lớp: có app user đăng nhập)",
+      "preconditions": [
+        "PC-LAB2 đang giữ khóa well 03: file 03-edit.json (trong thư mục dish, feedback-edit/) có PC name PC-LAB2, app user astec, mở lúc 2026-12-14 10:15, refresh gần nhất 2026-12-14 10:17.",
+        "PC-LAB3 mở cùng dish ở chế độ view only, máy hiện tại 2026-12-14 10:18."
+      ],
+      "test_data": [
+        "PC giữ khóa: PC-LAB2, app user astec",
+        "PC xem: PC-LAB3, well 03, máy hiện tại 2026-12-14 10:18"
+      ],
+      "steps": [
+        {
+          "action": "Trên PC-LAB3, mở well 03 ở tab Feedback > AI Annotation.",
+          "expected": "Banner đầu trang hiển thị 'View only – well 03 is being edited on PC-LAB2 (user astec) since 10:15'."
+        },
+        {
+          "action": "Đọc phần holder trong banner.",
+          "expected": "Holder là 'PC-LAB2 (user astec)': tên PC, dấu cách, rồi ' (user astec)'; không có 'an unknown PC'."
+        }
+      ],
+      "expected_result": "Banner held hiển thị nguyên văn 'View only – well 03 is being edited on PC-LAB2 (user astec) since 10:15'; holder = 'PC-LAB2 (user astec)'.",
+      "source_refs": [
+        "§AI01EVAL.14.11-p4",
+        "§AI01EVAL.14.11-p3",
+        "§AI01EVAL.14.11-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-WELLLOCK-012-02",
+      "title": "Holder chỉ hiển thị tên PC khi không có app user đăng nhập",
+      "req_ids": [
+        "REQ-AI01EVAL-WELLLOCK-012",
+        "REQ-AI01EVAL-WELLLOCK-011"
+      ],
+      "covers": [
+        "BR-AI01EVAL-WELLLOCK-012-2",
+        "AC-AI01EVAL-WELLLOCK-012-2"
+      ],
+      "type": "happy",
+      "priority": "low",
+      "technique": "EP (lớp: không có app user)",
+      "preconditions": [
+        "PC-LAB2 đang giữ khóa well 03: file 03-edit.json có PC name PC-LAB2, app user để trống (không đăng nhập), mở lúc 2026-12-14 10:15, refresh gần nhất 2026-12-14 10:17.",
+        "PC-LAB3 mở cùng dish ở chế độ view only, máy hiện tại 2026-12-14 10:18."
+      ],
+      "test_data": [
+        "PC giữ khóa: PC-LAB2, app user rỗng",
+        "PC xem: PC-LAB3, well 03"
+      ],
+      "steps": [
+        {
+          "action": "Trên PC-LAB3, mở well 03 ở tab Feedback > AI Annotation.",
+          "expected": "Banner hiển thị holder chỉ là 'PC-LAB2', không có ' (user ...)'."
+        }
+      ],
+      "expected_result": "Banner held hiển thị 'View only – well 03 is being edited on PC-LAB2 since 10:15'; holder = 'PC-LAB2' (không có phần ' (user ...)').",
+      "source_refs": [
+        "§AI01EVAL.14.11-p4",
+        "§AI01EVAL.14.11-p3"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-WELLLOCK-012-03",
+      "title": "Giờ mở khóa trong ngày hôm nay hiển thị HH:mm",
+      "req_ids": [
+        "REQ-AI01EVAL-WELLLOCK-012"
+      ],
+      "covers": [
+        "BR-AI01EVAL-WELLLOCK-012-4",
+        "AC-AI01EVAL-WELLLOCK-012-4"
+      ],
+      "type": "happy",
+      "priority": "low",
+      "technique": "EP (lớp: ngày hôm nay)",
+      "preconditions": [
+        "PC-LAB2 giữ khóa well 03: file 03-edit.json mở lúc 2026-12-14 10:15, refresh gần nhất 2026-12-14 11:59.",
+        "PC-LAB3 view only, máy hiện tại 2026-12-14 12:00."
+      ],
+      "test_data": [
+        "Thời điểm mở khóa: 2026-12-14 10:15",
+        "Thời điểm xem: 2026-12-14 12:00"
+      ],
+      "steps": [
+        {
+          "action": "Trên PC-LAB3, mở well 03.",
+          "expected": "Banner held hiển thị 'since 10:15'."
+        },
+        {
+          "action": "Kiểm tra phần thời gian sau 'since'.",
+          "expected": "Chỉ có HH:mm '10:15', không có ngày."
+        }
+      ],
+      "expected_result": "Thời gian trong banner là '10:15' (HH:mm, không có ngày).",
+      "source_refs": [
+        "§AI01EVAL.14.11-p4",
+        "§AI01EVAL.14.11-p3"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-WELLLOCK-012-04",
+      "title": "Giờ mở khóa ngày khác hiển thị yyyy-MM-dd HH:mm",
+      "req_ids": [
+        "REQ-AI01EVAL-WELLLOCK-012"
+      ],
+      "covers": [
+        "BR-AI01EVAL-WELLLOCK-012-5",
+        "AC-AI01EVAL-WELLLOCK-012-4"
+      ],
+      "type": "happy",
+      "priority": "low",
+      "technique": "EP (lớp: ngày khác hôm nay)",
+      "preconditions": [
+        "PC-LAB2 giữ khóa well 03 liên tục: file 03-edit.json mở lúc 2026-12-13 10:15, refresh gần nhất 2026-12-14 11:59.",
+        "PC-LAB3 view only, máy hiện tại 2026-12-14 12:00."
+      ],
+      "test_data": [
+        "Thời điểm mở khóa: 2026-12-13 10:15",
+        "Thời điểm xem: 2026-12-14 12:00"
+      ],
+      "steps": [
+        {
+          "action": "Trên PC-LAB3, mở well 03.",
+          "expected": "Banner held hiển thị 'since 2026-12-13 10:15'."
+        }
+      ],
+      "expected_result": "Thời gian trong banner là '2026-12-13 10:15' (yyyy-MM-dd HH:mm).",
+      "source_refs": [
+        "§AI01EVAL.14.11-p4",
+        "§AI01EVAL.14.11-p3"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-WELLLOCK-012-05",
+      "title": "File khóa không đọc được: holder là an unknown PC",
+      "req_ids": [
+        "REQ-AI01EVAL-WELLLOCK-012"
+      ],
+      "covers": [
+        "BR-AI01EVAL-WELLLOCK-012-3",
+        "AC-AI01EVAL-WELLLOCK-012-3"
+      ],
+      "type": "negative",
+      "priority": "medium",
+      "technique": "Error guessing (nội dung file hỏng)",
+      "preconditions": [
+        "File feedback-edit/03-edit.json tồn tại nhưng nội dung bị cắt cụt, không phải JSON hợp lệ: {\"pc\": \"PC-LAB2\", \"app_u",
+        "PC-LAB3 mở cùng dish ở chế độ view only."
+      ],
+      "test_data": [
+        "File khóa well 03: nội dung hỏng (JSON cắt cụt)",
+        "PC xem: PC-LAB3"
+      ],
+      "steps": [
+        {
+          "action": "Trên PC-LAB3, mở well 03 hoặc thử thao tác bị chặn (vd vẽ region).",
+          "expected": "Holder hiển thị là 'an unknown PC' (không có ' (user ...)')."
+        }
+      ],
+      "expected_result": "Holder = 'an unknown PC'. [CẦN XÁC NHẬN] Spec chưa nêu thông điệp/vị trí cụ thể hiển thị holder khi file khóa không đọc được (banner 'not checkable' của REQ-011 không chứa holder).",
+      "source_refs": [
+        "§AI01EVAL.14.11-p4",
+        "§AI01EVAL.14.11-p3"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-WELLLOCK-012-06",
+      "title": "Tên PC trống trong file khóa đọc được",
+      "req_ids": [
+        "REQ-AI01EVAL-WELLLOCK-012"
+      ],
+      "covers": [],
+      "type": "negative",
+      "priority": "low",
+      "technique": "Error guessing (thiếu dữ liệu bắt buộc)",
+      "preconditions": [
+        "File 03-edit.json đọc được nhưng trường PC name để trống, app user astec, mở lúc 2026-12-14 10:15, refresh 2026-12-14 10:17.",
+        "PC-LAB3 mở cùng dish ở chế độ view only, máy hiện tại 2026-12-14 10:18."
+      ],
+      "test_data": [
+        "PC name: rỗng",
+        "App user: astec"
+      ],
+      "steps": [
+        {
+          "action": "Trên PC-LAB3, mở well 03.",
+          "expected": "[CẦN XÁC NHẬN] Spec không nêu holder hiển thị gì khi tên PC rỗng (không suy đoán)."
+        }
+      ],
+      "expected_result": "[CẦN XÁC NHẬN] Holder khi tên PC rỗng nhưng file đọc được: spec chưa quy định (không nêu là 'an unknown PC' hay chuỗi khác).",
+      "source_refs": [
+        "§AI01EVAL.14.11-p4"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-WELLLOCK-012-07",
+      "title": "Giờ mở khóa tại biên 00:00 của ngày hôm nay",
+      "req_ids": [
+        "REQ-AI01EVAL-WELLLOCK-012"
+      ],
+      "covers": [
+        "BR-AI01EVAL-WELLLOCK-012-4",
+        "AC-AI01EVAL-WELLLOCK-012-4"
+      ],
+      "type": "boundary",
+      "priority": "low",
+      "technique": "BVA (min của ngày hôm nay: 00:00)",
+      "preconditions": [
+        "PC-LAB2 giữ khóa well 03: file 03-edit.json mở lúc 2026-12-14 00:00, refresh gần nhất 2026-12-14 00:02.",
+        "PC-LAB3 view only, máy hiện tại 2026-12-14 00:03."
+      ],
+      "test_data": [
+        "Thời điểm mở khóa: 2026-12-14 00:00",
+        "Thời điểm xem: 2026-12-14 00:03"
+      ],
+      "steps": [
+        {
+          "action": "Trên PC-LAB3, mở well 03.",
+          "expected": "Banner held hiển thị 'since 00:00' (hai chữ số giờ, không có ngày)."
+        }
+      ],
+      "expected_result": "Thời gian trong banner là '00:00' (HH:mm, không có ngày).",
+      "source_refs": [
+        "§AI01EVAL.14.11-p4",
+        "§AI01EVAL.14.11-p3"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-WELLLOCK-012-08",
+      "title": "Giờ mở khóa 23:59 hôm trước khi qua nửa đêm",
+      "req_ids": [
+        "REQ-AI01EVAL-WELLLOCK-012"
+      ],
+      "covers": [
+        "BR-AI01EVAL-WELLLOCK-012-5",
+        "AC-AI01EVAL-WELLLOCK-012-4"
+      ],
+      "type": "boundary",
+      "priority": "medium",
+      "technique": "BVA (max của ngày trước, qua mốc nửa đêm)",
+      "preconditions": [
+        "PC-LAB2 giữ khóa well 03: file 03-edit.json mở lúc 2026-12-13 23:59, refresh gần nhất 2026-12-14 00:01.",
+        "PC-LAB3 view only, máy hiện tại 2026-12-14 00:01."
+      ],
+      "test_data": [
+        "Thời điểm mở khóa: 2026-12-13 23:59",
+        "Thời điểm xem: 2026-12-14 00:01"
+      ],
+      "steps": [
+        {
+          "action": "Trên PC-LAB3, mở well 03 ngay sau nửa đêm.",
+          "expected": "Banner held hiển thị 'since 2026-12-13 23:59' (có ngày, vì ngày mở khóa không phải hôm nay)."
+        }
+      ],
+      "expected_result": "Thời gian trong banner là '2026-12-13 23:59' (yyyy-MM-dd HH:mm).",
+      "source_refs": [
+        "§AI01EVAL.14.11-p4",
+        "§AI01EVAL.14.11-p3"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-WELLLOCK-012-09",
+      "title": "Giờ mở khóa tại biên 23:59 của ngày hôm nay",
+      "req_ids": [
+        "REQ-AI01EVAL-WELLLOCK-012"
+      ],
+      "covers": [
+        "BR-AI01EVAL-WELLLOCK-012-4",
+        "AC-AI01EVAL-WELLLOCK-012-4"
+      ],
+      "type": "boundary",
+      "priority": "low",
+      "technique": "BVA (max của ngày hôm nay: 23:59)",
+      "preconditions": [
+        "PC-LAB2 giữ khóa well 03: file 03-edit.json mở lúc 2026-12-14 23:59, refresh gần nhất 2026-12-14 23:59.",
+        "PC-LAB3 view only, máy hiện tại 2026-12-14 23:59:45."
+      ],
+      "test_data": [
+        "Thời điểm mở khóa: 2026-12-14 23:59",
+        "Thời điểm xem: 2026-12-14 23:59:45"
+      ],
+      "steps": [
+        {
+          "action": "Trên PC-LAB3, mở well 03.",
+          "expected": "Banner held hiển thị 'since 23:59' (không có ngày)."
+        }
+      ],
+      "expected_result": "Thời gian trong banner là '23:59' (HH:mm, không có ngày).",
+      "source_refs": [
+        "§AI01EVAL.14.11-p4",
+        "§AI01EVAL.14.11-p3"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-WELLLOCK-012-10",
+      "title": "PC chỉ xem bị chặn vẽ, toast nêu holder",
+      "req_ids": [
+        "REQ-AI01EVAL-WELLLOCK-012",
+        "REQ-AI01EVAL-WELLLOCK-011"
+      ],
+      "covers": [
+        "BR-AI01EVAL-WELLLOCK-012-1",
+        "AC-AI01EVAL-WELLLOCK-012-1"
+      ],
+      "type": "authorization",
+      "priority": "medium",
+      "technique": "Phân quyền (vai trò view only x thao tác vẽ)",
+      "preconditions": [
+        "PC-LAB2 (user astec) giữ khóa well 03, refresh đều đặn; PC-LAB3 đang view only.",
+        "Frame và slice hiện tại chưa có region."
+      ],
+      "test_data": [
+        "Vai trò: Annotator – PC chỉ xem (PC-LAB3)",
+        "Holder: PC-LAB2 (user astec), mở lúc 10:15"
+      ],
+      "steps": [
+        {
+          "action": "Trên PC-LAB3, chọn Polygon + PN, kéo vẽ một vòng trên ảnh well 03.",
+          "expected": "Không tạo region; toast 'Well 03 is being edited on PC-LAB2 (user astec) since 10:15 – view only'."
+        }
+      ],
+      "expected_result": "Toast từ chối: 'Well 03 is being edited on PC-LAB2 (user astec) since 10:15 – view only'; không có region mới trong bảng.",
+      "source_refs": [
+        "§AI01EVAL.14.11-p4",
+        "§AI01EVAL.14.11-p3",
+        "§AI01EVAL.14.11-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-WELLLOCK-012-11",
+      "title": "PC chỉ xem Take over được, hộp xác nhận nêu holder",
+      "req_ids": [
+        "REQ-AI01EVAL-WELLLOCK-012",
+        "REQ-AI01EVAL-WELLLOCK-011"
+      ],
+      "covers": [
+        "BR-AI01EVAL-WELLLOCK-012-1",
+        "AC-AI01EVAL-WELLLOCK-012-1"
+      ],
+      "type": "authorization",
+      "priority": "medium",
+      "technique": "Phân quyền (vai trò view only x Take over khi held)",
+      "preconditions": [
+        "PC-LAB2 (user astec) giữ khóa well 03, refresh lần cuối 2026-12-14 10:16; PC-LAB3 đang view only, máy 2026-12-14 10:17."
+      ],
+      "test_data": [
+        "Vai trò: Annotator – PC chỉ xem (PC-LAB3)",
+        "Holder: PC-LAB2 (user astec)"
+      ],
+      "steps": [
+        {
+          "action": "Trên PC-LAB3, nhấn Take over trên banner.",
+          "expected": "Hộp xác nhận hiển thị 'Take over well 03 from PC-LAB2 (user astec) (active 1 min ago)?' và 'Their unsaved changes may be lost.'; nút mặc định là No."
+        },
+        {
+          "action": "Nhấn No.",
+          "expected": "Lock vẫn thuộc PC-LAB2; banner vẫn held."
+        }
+      ],
+      "expected_result": "Hộp xác nhận có holder 'PC-LAB2 (user astec)' và mặc định No; chọn No không đổi holder.",
+      "source_refs": [
+        "§AI01EVAL.14.11-p4",
+        "§AI01EVAL.14.11-p3",
+        "§AI01EVAL.14.11-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-WELLLOCK-012-12",
+      "title": "Lock đã expired: holder có app user và giờ last seen",
+      "req_ids": [
+        "REQ-AI01EVAL-WELLLOCK-012",
+        "REQ-AI01EVAL-WELLLOCK-011"
+      ],
+      "covers": [
+        "BR-AI01EVAL-WELLLOCK-012-1",
+        "AC-AI01EVAL-WELLLOCK-012-1"
+      ],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "State transition (held sang expired)",
+      "preconditions": [
+        "PC-LAB2 (user astec) đã mở well 03 lúc 2026-12-14 10:00, lần refresh cuối 2026-12-14 10:15 rồi dừng (máy treo).",
+        "PC-LAB3 view only, máy hiện tại 2026-12-14 10:25 (quá 5 phút kể từ refresh cuối)."
+      ],
+      "test_data": [
+        "Lần refresh cuối của lock: 2026-12-14 10:15",
+        "Máy xem: 2026-12-14 10:25"
+      ],
+      "steps": [
+        {
+          "action": "Trên PC-LAB3, mở well 03.",
+          "expected": "Banner expired hiển thị 'View only – the lock of PC-LAB2 (user astec) expired, last seen 10:15'."
+        }
+      ],
+      "expected_result": "Banner expired: 'View only – the lock of PC-LAB2 (user astec) expired, last seen 10:15'; holder = 'PC-LAB2 (user astec)'.",
+      "source_refs": [
+        "§AI01EVAL.14.11-p4",
+        "§AI01EVAL.14.11-p3",
+        "§AI01EVAL.14.11-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-WELLLOCK-012-13",
+      "title": "Đọc file khóa lỗi mạng khi xem: holder là an unknown PC",
+      "req_ids": [
+        "REQ-AI01EVAL-WELLLOCK-012"
+      ],
+      "covers": [
+        "BR-AI01EVAL-WELLLOCK-012-3",
+        "AC-AI01EVAL-WELLLOCK-012-3"
+      ],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "Error guessing (mất kết nối share khi đọc lock)",
+      "preconditions": [
+        "File 03-edit.json hợp lệ trên share, nhưng share mất kết nối đúng lúc PC-LAB3 đọc file.",
+        "PC-LAB3 đang mở well 03 ở chế độ view only."
+      ],
+      "test_data": [
+        "Trạng thái share: mất kết nối khi đọc file khóa",
+        "PC xem: PC-LAB3"
+      ],
+      "steps": [
+        {
+          "action": "Trên PC-LAB3, mở well 03 hoặc thử thao tác bị chặn khi share mất kết nối.",
+          "expected": "Holder hiển thị 'an unknown PC'."
+        }
+      ],
+      "expected_result": "Holder = 'an unknown PC'. [CẦN XÁC NHẬN] Thông điệp/vị trí hiển thị khi không đọc được file do mất kết nối chưa nêu rõ trong spec.",
+      "source_refs": [
+        "§AI01EVAL.14.11-p4",
+        "§AI01EVAL.14.11-p3"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-WELLLOCK-012-14",
+      "title": "Lệch giờ giữa hai PC khi xác định hôm nay",
+      "req_ids": [
+        "REQ-AI01EVAL-WELLLOCK-012"
+      ],
+      "covers": [],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "Error guessing (hai PC lệch giờ)",
+      "preconditions": [
+        "PC-LAB2 giữ khóa well 03, ghi thời điểm mở khóa 2026-12-13 23:58 theo đồng hồ máy PC-LAB2.",
+        "Đồng hồ máy PC-LAB3 chỉ 2026-12-14 00:01, lệch so với PC-LAB2 khoảng 3 phút (vượt qua mốc nửa đêm theo đồng hồ PC-LAB3)."
+      ],
+      "test_data": [
+        "Thời điểm mở khóa ghi trong file: 2026-12-13 23:58",
+        "Đồng hồ máy xem (PC-LAB3): 2026-12-14 00:01"
+      ],
+      "steps": [
+        {
+          "action": "Trên PC-LAB3, mở well 03.",
+          "expected": "[CẦN XÁC NHẬN] Spec không nêu giờ máy nào (PC giữ khóa hay PC xem) dùng để xác định 'hôm nay', cũng không nêu cách xử lý khi hai PC lệch giờ."
+        }
+      ],
+      "expected_result": "[CẦN XÁC NHẬN] Không xác định được banner hiển thị '23:58' hay '2026-12-13 23:58' khi hai PC lệch giờ; cần chốt múi giờ / nguồn giờ 'hôm nay' với nhóm spec.",
+      "source_refs": [
+        "§AI01EVAL.14.11-p4"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-WELLLOCK-012-15",
+      "title": "Tên PC và app user có ký tự Unicode tiếng Việt",
+      "req_ids": [
+        "REQ-AI01EVAL-WELLLOCK-012"
+      ],
+      "covers": [
+        "BR-AI01EVAL-WELLLOCK-012-1",
+        "AC-AI01EVAL-WELLLOCK-012-1"
+      ],
+      "type": "negative",
+      "priority": "low",
+      "technique": "Error guessing (ký tự Unicode có dấu)",
+      "preconditions": [
+        "PC-LAB2 giữ khóa well 03: file 03-edit.json có app user 'Nguyễn Văn An', mở lúc 2026-12-14 10:15, refresh gần nhất 2026-12-14 10:17.",
+        "PC-LAB3 view only, máy hiện tại 2026-12-14 10:18."
+      ],
+      "test_data": [
+        "PC name: PC-LAB2",
+        "App user: Nguyễn Văn An"
+      ],
+      "steps": [
+        {
+          "action": "Trên PC-LAB3, mở well 03.",
+          "expected": "Holder hiển thị 'PC-LAB2 (user Nguyễn Văn An)', dấu tiếng Việt giữ nguyên."
+        }
+      ],
+      "expected_result": "Holder = 'PC-LAB2 (user Nguyễn Văn An)'; banner: 'View only – well 03 is being edited on PC-LAB2 (user Nguyễn Văn An) since 10:15'.",
+      "source_refs": [
+        "§AI01EVAL.14.11-p4",
+        "§AI01EVAL.14.11-p3"
+      ]
+    }
+  ],
+  "not_applicable": []
+}

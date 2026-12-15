@@ -1,0 +1,249 @@
+{
+ "task_id": "design-r0-REQ-AI01BANG-TIMELINE-007",
+ "agent": "testgen:test-designer",
+ "run_dir": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01BANG",
+ "output": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01BANG\\work\\out\\design-r0-REQ-AI01BANG-TIMELINE-007.json",
+ "schema": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\schemas\\design_result.json",
+ "read": [
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01BANG\\context\\shared.md",
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01BANG\\spec_tagged.md",
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\templates\\testcases\\tc-ai-01-pn.json"
+ ],
+ "spec_id": "AI01BANG",
+ "context_hash": "c7bb568cc0dd6d901b545b578315698a60a0f2c04612650ad4f0e6a05837c506",
+ "extra_hash": "baa0e07a3481476f8c2221cf8bf24a8fc1ad078adc9768dd8b73ae9075edfc36",
+ "data": {
+  "requirement": {
+   "id": "REQ-AI01BANG-TIMELINE-007",
+   "title": "Mark của label lane cập nhật trực tiếp và bỏ qua record bị ẩn",
+   "type": "functional",
+   "module": "TIMELINE",
+   "description": "Mark được cập nhật ngay khi dữ liệu thay đổi; record ẩn không được đánh dấu.",
+   "source_refs": [
+    "§AI01BANG.3.1-p4"
+   ],
+   "actors": [
+    "Người dùng (annotator)"
+   ],
+   "preconditions": [
+    "Module AI-01 được chọn"
+   ],
+   "business_rules": [
+    {
+     "id": "BR-AI01BANG-TIMELINE-007-1",
+     "text": "Record bị ẩn (Hide) không được đánh dấu; frame mà mọi record đều ẩn thì không có mark."
+    },
+    {
+     "id": "BR-AI01BANG-TIMELINE-007-2",
+     "text": "Mark cập nhật ngay khi tạo, xoá, dán, chuyển sang frame/slice khác, ẩn/hiện, và undo/redo."
+    }
+   ],
+   "acceptance_criteria": [
+    {
+     "id": "AC-AI01BANG-TIMELINE-007-1",
+     "text": "Tạo region mới trên frame chưa có record: chấm xuất hiện ngay."
+    },
+    {
+     "id": "AC-AI01BANG-TIMELINE-007-2",
+     "text": "Xoá region cuối cùng của frame: chấm biến mất ngay; undo: chấm xuất hiện lại."
+    },
+    {
+     "id": "AC-AI01BANG-TIMELINE-007-3",
+     "text": "Ẩn region duy nhất của frame: chấm biến mất; hiện lại: chấm quay lại."
+    },
+    {
+     "id": "AC-AI01BANG-TIMELINE-007-4",
+     "text": "Frame có 2 region, ẩn 1: vẫn còn chấm."
+    },
+    {
+     "id": "AC-AI01BANG-TIMELINE-007-5",
+     "text": "Dán region và chuyển region sang frame/slice khác: mark ở frame cũ và mới cập nhật đúng."
+    }
+   ],
+   "related_req_ids": [
+    "REQ-AI01BANG-TIMELINE-006",
+    "REQ-AI01BANG-TIMELINE-025",
+    "REQ-AI01BANG-FBTABLE-007"
+   ],
+   "ambiguities": [
+    "Hành vi Hide được mô tả chi tiết ở §3.6 (đoạn không có ID); spec này chỉ nêu qua §3.1."
+   ]
+  },
+  "related_requirements": [
+   {
+    "id": "REQ-AI01BANG-TIMELINE-006",
+    "title": "Label lane: mỗi frame có ≥ 1 region hiển thị có một dấu chấm (AI-01)",
+    "type": "functional",
+    "module": "TIMELINE",
+    "description": "Label lane của AI-01 vẽ đúng một chấm màu nhãn tại mỗi frame có ít nhất một region hiển thị trên bất kỳ slice nào.",
+    "source_refs": [
+     "§AI01BANG.3.1-p4",
+     "§AI01BANG.3.1-p5",
+     "§AI01BANG.3.1-p6"
+    ],
+    "actors": [
+     "Người dùng (annotator)"
+    ],
+    "preconditions": [
+     "Module AI-01 được chọn"
+    ],
+    "business_rules": [
+     {
+      "id": "BR-AI01BANG-TIMELINE-006-1",
+      "text": "AI-01: chấm tròn đặc, màu nhãn theo bảng màu chung, tại mọi frame có ≥ 1 region (visible)."
+     },
+     {
+      "id": "BR-AI01BANG-TIMELINE-006-2",
+      "text": "Tính region trên bất kỳ slice nào của frame đó."
+     },
+     {
+      "id": "BR-AI01BANG-TIMELINE-006-3",
+      "text": "Nhiều record trên một frame vẫn chỉ một mark; tooltip hiển thị số lượng."
+     },
+     {
+      "id": "BR-AI01BANG-TIMELINE-006-4",
+      "text": "Frame không có record thì không hiển thị gì."
+     },
+     {
+      "id": "BR-AI01BANG-TIMELINE-006-5",
+      "text": "Không dùng một màu chung cho mọi module; màu theo nhãn/nhóm của bảng màu chung."
+     }
+    ],
+    "acceptance_criteria": [
+     {
+      "id": "AC-AI01BANG-TIMELINE-006-1",
+      "text": "Frame có 1 region trên 1 slice: có đúng 1 chấm."
+     },
+     {
+      "id": "AC-AI01BANG-TIMELINE-006-2",
+      "text": "Frame có nhiều region trên nhiều slice: vẫn đúng 1 chấm, tooltip hiển thị số lượng."
+     },
+     {
+      "id": "AC-AI01BANG-TIMELINE-006-3",
+      "text": "Frame không có region: không có chấm."
+     }
+    ],
+    "related_req_ids": [
+     "REQ-AI01BANG-TIMELINE-007",
+     "REQ-AI01BANG-TIMELINE-008",
+     "REQ-AI01BANG-TIMELINE-011"
+    ],
+    "ambiguities": [
+     "Màu của nhãn PN nằm ở bảng màu chung §3.5, không có trong spec này."
+    ]
+   },
+   {
+    "id": "REQ-AI01BANG-TIMELINE-025",
+    "title": "Timeline vẽ lại mỗi khi model thay đổi",
+    "type": "functional",
+    "module": "TIMELINE",
+    "description": "Timeline repaint mỗi khi model thay đổi.",
+    "source_refs": [
+     "§AI01BANG.3.1-p7"
+    ],
+    "actors": [],
+    "preconditions": [],
+    "business_rules": [
+     {
+      "id": "BR-AI01BANG-TIMELINE-025-1",
+      "text": "Repaint trên mọi thay đổi của model."
+     }
+    ],
+    "acceptance_criteria": [
+     {
+      "id": "AC-AI01BANG-TIMELINE-025-1",
+      "text": "Thay đổi dữ liệu (thêm/xoá/ẩn region, đổi frame) được phản ánh ngay trên timeline mà không cần thao tác làm mới."
+     }
+    ],
+    "related_req_ids": [
+     "REQ-AI01BANG-TIMELINE-007"
+    ],
+    "ambiguities": []
+   },
+   {
+    "id": "REQ-AI01BANG-FBTABLE-007",
+    "title": "Cột Hide (mắt) và Remove (thùng rác)",
+    "type": "functional",
+    "module": "FBTABLE",
+    "description": "Mỗi hàng có biểu tượng mắt (Hide) và thùng rác (Remove); Hide chỉ đổi hiển thị trên ảnh/timeline, Remove xoá record có Undo.",
+    "source_refs": [
+     "§AI01BANG.5.5-p1",
+     "§AI01BANG.3.1-p4"
+    ],
+    "actors": [
+     "Người dùng (annotator)"
+    ],
+    "preconditions": [
+     "Có region trong bảng"
+    ],
+    "business_rules": [
+     {
+      "id": "BR-AI01BANG-FBTABLE-007-1",
+      "text": "Cột Hide/Remove hiển thị biểu tượng mắt / thùng rác."
+     },
+     {
+      "id": "BR-AI01BANG-FBTABLE-007-2",
+      "text": "Hide chỉ bật/tắt hiển thị trên ảnh và timeline; dữ liệu giữ nguyên và vẫn được upload; biểu tượng mờ khi đang ẩn (§3.6)."
+     },
+     {
+      "id": "BR-AI01BANG-FBTABLE-007-3",
+      "text": "Remove xoá record, có Undo (§3.6)."
+     },
+     {
+      "id": "BR-AI01BANG-FBTABLE-007-4",
+      "text": "Bấm biểu tượng Hide/Remove không làm đổi lựa chọn hàng (§3.6)."
+     },
+     {
+      "id": "BR-AI01BANG-FBTABLE-007-5",
+      "text": "Record bị ẩn không có mark trên timeline (§3.1)."
+     }
+    ],
+    "acceptance_criteria": [
+     {
+      "id": "AC-AI01BANG-FBTABLE-007-1",
+      "text": "Bấm Hide: region biến mất khỏi ảnh và timeline, hàng vẫn còn, biểu tượng mờ."
+     },
+     {
+      "id": "AC-AI01BANG-FBTABLE-007-2",
+      "text": "Bấm Hide lần nữa: region hiện lại."
+     },
+     {
+      "id": "AC-AI01BANG-FBTABLE-007-3",
+      "text": "Bấm Remove: hàng và region bị xoá; Undo khôi phục."
+     },
+     {
+      "id": "AC-AI01BANG-FBTABLE-007-4",
+      "text": "Bấm Hide/Remove không đổi hàng đang chọn."
+     }
+    ],
+    "related_req_ids": [
+     "REQ-AI01BANG-TIMELINE-007"
+    ],
+    "ambiguities": [
+     "Chi tiết hành vi Hide/Remove nằm ở §3.6 (đoạn không có ID); trong phần được gắn ID chỉ có \"Eye / bin\".",
+     "Spec không nêu có xác nhận trước khi Remove một region (§3.6 chỉ nêu Undo)."
+    ]
+   }
+  ],
+  "role_matrix": [
+   {
+    "role": "Người dùng (annotator)",
+    "allowed_actions": [
+     "Hover timeline để xem tooltip",
+     "Click/nhấn trong phạm vi hợp lệ để nhảy tới frame gần nhất",
+     "Kéo marker frame hiện tại để scrub; Esc để huỷ kéo",
+     "Click hàng bảng để chọn và nhảy tới frame/slice; double-click để vào edit mode",
+     "Sửa region (kéo đỉnh, thêm đỉnh trên cạnh, Delete vertex bằng chuột phải) khi đang ở edit mode",
+     "Hide / Remove region bằng biểu tượng mắt / thùng rác"
+    ],
+    "denied_actions": [
+     "Click vào vùng mờ trước frame đầu / sau frame cuối (bị bỏ qua)",
+     "Kéo đường \"現在\" (không kéo được)",
+     "Sửa record không ở edit mode (chỉ record đang ở edit mode sửa được, §3.6)",
+     "Thao tác kéo vi phạm A-3 / A-5 (bị từ chối khi thả)"
+    ]
+   }
+  ],
+  "open_questions": []
+ }
+}

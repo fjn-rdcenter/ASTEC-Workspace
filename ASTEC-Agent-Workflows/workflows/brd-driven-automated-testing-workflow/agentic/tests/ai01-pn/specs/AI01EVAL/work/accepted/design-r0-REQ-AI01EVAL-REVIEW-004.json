@@ -1,0 +1,255 @@
+{
+  "req_id": "REQ-AI01EVAL-REVIEW-004",
+  "test_cases": [
+    {
+      "id": "TC-AI01EVAL-REVIEW-004-01",
+      "title": "Hàng Frame review và dòng phân cách hiển thị trên AI-01, AI-02, AI-05, AI-09",
+      "req_ids": [
+        "REQ-AI01EVAL-REVIEW-004"
+      ],
+      "covers": [
+        "BR-AI01EVAL-REVIEW-004-1",
+        "AC-AI01EVAL-REVIEW-004-1"
+      ],
+      "type": "happy",
+      "priority": "medium",
+      "technique": "EP (nhóm module hiển thị)",
+      "preconditions": [
+        "Đã mở well 01 của dish TL3 DISH5 trên tab Feedback > AI Annotation.",
+        "Well có frame đang hiển thị (frame 10:00, slice 30)."
+      ],
+      "test_data": [
+        "Dish TL3 DISH5, well 01, frame 10:00 slice 30",
+        "Lần lượt chọn AI-01, AI-02, AI-05, AI-09 trong trường AI Module"
+      ],
+      "steps": [
+        {
+          "action": "Chọn AI-01 trong trường AI Module.",
+          "expected": "Hàng 'Frame review' (tiêu đề + nút 'Open' hoặc 'Locked') và dòng phân cách hiển thị."
+        },
+        {
+          "action": "Chọn AI-02 trong trường AI Module.",
+          "expected": "Hàng 'Frame review' và dòng phân cách hiển thị."
+        },
+        {
+          "action": "Chọn AI-05 trong trường AI Module.",
+          "expected": "Hàng 'Frame review' và dòng phân cách hiển thị."
+        },
+        {
+          "action": "Chọn AI-09 trong trường AI Module.",
+          "expected": "Hàng 'Frame review' và dòng phân cách hiển thị."
+        }
+      ],
+      "expected_result": "Ở cả bốn module AI-01, AI-02, AI-05, AI-09, hàng 'Frame review' (tiêu đề và một nút toggle) và dòng phân cách đều hiển thị.",
+      "source_refs": [
+        "§AI01EVAL.0-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-REVIEW-004-02",
+      "title": "Hàng Frame review và dòng phân cách ẩn trên AI-03, AI-04, AI-06, AI-07",
+      "req_ids": [
+        "REQ-AI01EVAL-REVIEW-004"
+      ],
+      "covers": [
+        "BR-AI01EVAL-REVIEW-004-2",
+        "AC-AI01EVAL-REVIEW-004-2"
+      ],
+      "type": "happy",
+      "priority": "medium",
+      "technique": "EP (nhóm module ẩn)",
+      "preconditions": [
+        "Đã mở well 01 của dish TL3 DISH5 trên tab Feedback > AI Annotation.",
+        "Well có frame đang hiển thị (frame 10:00)."
+      ],
+      "test_data": [
+        "Dish TL3 DISH5, well 01, frame 10:00",
+        "Lần lượt chọn AI-03, AI-04, AI-06, AI-07 trong trường AI Module"
+      ],
+      "steps": [
+        {
+          "action": "Chọn AI-03 trong trường AI Module.",
+          "expected": "Hàng 'Frame review' và dòng phân cách không hiển thị."
+        },
+        {
+          "action": "Chọn AI-04 trong trường AI Module.",
+          "expected": "Hàng 'Frame review' và dòng phân cách không hiển thị."
+        },
+        {
+          "action": "Chọn AI-06 trong trường AI Module.",
+          "expected": "Hàng 'Frame review' và dòng phân cách không hiển thị."
+        },
+        {
+          "action": "Chọn AI-07 trong trường AI Module.",
+          "expected": "Hàng 'Frame review' và dòng phân cách không hiển thị."
+        }
+      ],
+      "expected_result": "Ở cả bốn module AI-03, AI-04, AI-06, AI-07, hàng 'Frame review' và dòng phân cách đều không hiển thị.",
+      "source_refs": [
+        "§AI01EVAL.0-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-REVIEW-004-03",
+      "title": "Chọn AI-08 hoặc AI-10: hiển thị hàng Frame review chưa được spec xác định",
+      "req_ids": [
+        "REQ-AI01EVAL-REVIEW-004"
+      ],
+      "covers": [],
+      "type": "negative",
+      "priority": "medium",
+      "technique": "EP (module ngoài hai nhóm nêu trong spec) / error guessing",
+      "preconditions": [
+        "Đã mở well 01 của dish TL3 DISH5 trên tab Feedback > AI Annotation.",
+        "Well có frame đang hiển thị (frame 10:00)."
+      ],
+      "test_data": [
+        "Dish TL3 DISH5, well 01, frame 10:00",
+        "Module AI-08 (Morphometry) và AI-10 (Gardner)"
+      ],
+      "steps": [
+        {
+          "action": "Chọn AI-08 trong trường AI Module.",
+          "expected": "[CẦN XÁC NHẬN] Spec không nêu hàng Frame review hiển thị hay ẩn trên AI-08 (Q-AI01EVAL-010)."
+        },
+        {
+          "action": "Chọn AI-10 trong trường AI Module.",
+          "expected": "[CẦN XÁC NHẬN] Spec không nêu hàng Frame review hiển thị hay ẩn trên AI-10 (Q-AI01EVAL-010)."
+        }
+      ],
+      "expected_result": "[CẦN XÁC NHẬN] Hành vi hiển thị hàng Frame review và dòng phân cách trên AI-08 và AI-10 (Q-AI01EVAL-010). Theo chữ 'only' của spec thì ẩn, nhưng chưa được xác nhận.",
+      "source_refs": [
+        "§AI01EVAL.0-p1",
+        "§AI01EVAL.3.8-p4",
+        "§AI01EVAL.14.11-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-REVIEW-004-04",
+      "title": "PC giữ khóa well (editor): hàng Frame review hiển thị và nút bấm được trên AI-01, AI-05, AI-09",
+      "req_ids": [
+        "REQ-AI01EVAL-REVIEW-004"
+      ],
+      "covers": [
+        "BR-AI01EVAL-REVIEW-004-1",
+        "AC-AI01EVAL-REVIEW-004-1"
+      ],
+      "type": "authorization",
+      "priority": "medium",
+      "technique": "Phân quyền (vai trò được phép)",
+      "preconditions": [
+        "PC-LAB1 giữ khóa well 01 (vai trò Annotator – PC giữ khóa well, editor) của dish TL3 DISH5.",
+        "Đang ở tab Feedback > AI Annotation, frame 10:00 đang hiển thị."
+      ],
+      "test_data": [
+        "PC-LAB1 (editor), dish TL3 DISH5, well 01, frame 10:00 slice 30",
+        "Module AI-01, AI-05, AI-09"
+      ],
+      "steps": [
+        {
+          "action": "Chọn AI-01 trong trường AI Module.",
+          "expected": "Hàng 'Frame review' và dòng phân cách hiển thị; nút toggle không mờ, bấm được."
+        },
+        {
+          "action": "Chọn AI-05, rồi chọn AI-09.",
+          "expected": "Ở mỗi module, hàng 'Frame review' hiển thị và nút toggle không mờ, bấm được."
+        }
+      ],
+      "expected_result": "PC giữ khóa (editor) thấy hàng 'Frame review' hiển thị và nút toggle bấm được trên AI-01, AI-05, AI-09, không có thông báo 'view only'.",
+      "source_refs": [
+        "§AI01EVAL.0-p1",
+        "§AI01EVAL.14.11-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-REVIEW-004-05",
+      "title": "PC chỉ xem (view only): hàng Frame review vẫn hiển thị nhưng mờ, bấm nút bị chặn",
+      "req_ids": [
+        "REQ-AI01EVAL-REVIEW-004"
+      ],
+      "covers": [
+        "BR-AI01EVAL-REVIEW-004-1",
+        "AC-AI01EVAL-REVIEW-004-1"
+      ],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Phân quyền (vai trò bị cấm)",
+      "preconditions": [
+        "Well 01 của dish TL3 DISH5 đang được PC-LAB2 (user astec) giữ khóa từ 10:15 (held).",
+        "PC hiện tại là view only, đang ở AI-01, frame 10:00 đang hiển thị, trạng thái khóa frame 10:00 là 'Open'."
+      ],
+      "test_data": [
+        "PC hiện tại: PC-LAB3 (view only), well 01, frame 10:00",
+        "Holder: PC-LAB2 (user astec), since 10:15"
+      ],
+      "steps": [
+        {
+          "action": "Quan sát hàng 'Frame review' và dòng phân cách khi đang ở AI-01.",
+          "expected": "Hàng 'Frame review' và dòng phân cách vẫn hiển thị; nút toggle mờ (dimmed)."
+        },
+        {
+          "action": "Bấm nút toggle 'Open'.",
+          "expected": "Nút vẫn 'Open', frame 10:00 không bị khóa; hiện toast từ chối theo mẫu 'Well 01 is being edited on PC-LAB2 (user astec) since 10:15 – view only'."
+        }
+      ],
+      "expected_result": "PC chỉ xem: hàng 'Frame review' và dòng phân cách vẫn hiển thị nhưng mờ; bấm nút không đổi khóa frame và hiện toast từ chối nêu PC đang giữ khóa.",
+      "source_refs": [
+        "§AI01EVAL.0-p1",
+        "§AI01EVAL.14.11-p2",
+        "§AI01EVAL.14.11-p3"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-REVIEW-004-06",
+      "title": "Đổi qua lại giữa module hiển thị và module ẩn: hàng Frame review không sót lại",
+      "req_ids": [
+        "REQ-AI01EVAL-REVIEW-004"
+      ],
+      "covers": [
+        "BR-AI01EVAL-REVIEW-004-1",
+        "BR-AI01EVAL-REVIEW-004-2",
+        "AC-AI01EVAL-REVIEW-004-1",
+        "AC-AI01EVAL-REVIEW-004-2"
+      ],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "Chuyển trạng thái (module hiển thị <-> module ẩn)",
+      "preconditions": [
+        "Đã mở well 01 của dish TL3 DISH5 trên tab Feedback > AI Annotation.",
+        "Well có frame đang hiển thị (frame 10:00)."
+      ],
+      "test_data": [
+        "Dish TL3 DISH5, well 01, frame 10:00",
+        "Chuỗi chuyển module: AI-01 -> AI-03 -> AI-06 -> AI-05"
+      ],
+      "steps": [
+        {
+          "action": "Chọn AI-01.",
+          "expected": "Hàng 'Frame review' và dòng phân cách hiển thị."
+        },
+        {
+          "action": "Chọn AI-03.",
+          "expected": "Hàng 'Frame review' và dòng phân cách không hiển thị."
+        },
+        {
+          "action": "Chọn AI-06.",
+          "expected": "Hàng 'Frame review' và dòng phân cách vẫn không hiển thị, không còn sót lại từ module trước."
+        },
+        {
+          "action": "Chọn AI-05.",
+          "expected": "Hàng 'Frame review' và dòng phân cách hiển thị lại."
+        }
+      ],
+      "expected_result": "Hàng 'Frame review' và dòng phân cách luôn theo module đang chọn: ẩn trên AI-03 và AI-06, hiện lại trên AI-05, không sót lại khi đổi module.",
+      "source_refs": [
+        "§AI01EVAL.0-p1"
+      ]
+    }
+  ],
+  "not_applicable": [
+    {
+      "type": "boundary",
+      "reason": "BR-AI01EVAL-REVIEW-004-1 và -2 là quy tắc hiển thị theo danh sách module, không có giới hạn số, độ dài hay thời gian nào để phân tích giá trị biên."
+    }
+  ]
+}

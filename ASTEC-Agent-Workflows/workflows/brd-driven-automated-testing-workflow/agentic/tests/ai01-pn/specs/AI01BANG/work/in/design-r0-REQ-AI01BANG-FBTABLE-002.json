@@ -1,0 +1,142 @@
+{
+ "task_id": "design-r0-REQ-AI01BANG-FBTABLE-002",
+ "agent": "testgen:test-designer",
+ "run_dir": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01BANG",
+ "output": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01BANG\\work\\out\\design-r0-REQ-AI01BANG-FBTABLE-002.json",
+ "schema": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\schemas\\design_result.json",
+ "read": [
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01BANG\\context\\shared.md",
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01BANG\\spec_tagged.md",
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\templates\\testcases\\tc-ai-01-pn.json"
+ ],
+ "spec_id": "AI01BANG",
+ "context_hash": "c7bb568cc0dd6d901b545b578315698a60a0f2c04612650ad4f0e6a05837c506",
+ "extra_hash": "baa0e07a3481476f8c2221cf8bf24a8fc1ad078adc9768dd8b73ae9075edfc36",
+ "data": {
+  "requirement": {
+   "id": "REQ-AI01BANG-FBTABLE-002",
+   "title": "Cột # là số thứ tự trên frame + slice (khớp badge)",
+   "type": "functional",
+   "module": "FBTABLE",
+   "description": "Cột # hiển thị số của region trên frame + slice của nó, khớp với badge trên ảnh.",
+   "source_refs": [
+    "§AI01BANG.5.5-p1"
+   ],
+   "actors": [
+    "Người dùng (annotator)"
+   ],
+   "preconditions": [
+    "Có region trong bảng"
+   ],
+   "business_rules": [
+    {
+     "id": "BR-AI01BANG-FBTABLE-002-1",
+     "text": "Giá trị # = số của region trên frame + slice của nó, khớp với badge trên ảnh (D-200)."
+    },
+    {
+     "id": "BR-AI01BANG-FBTABLE-002-2",
+     "text": "Đánh số theo thứ tự tạo, bắt đầu lại từ 1 ở mỗi frame + slice; region bị ẩn vẫn giữ số (§3.6)."
+    },
+    {
+     "id": "BR-AI01BANG-FBTABLE-002-3",
+     "text": "Nhiều hàng có thể trùng số; cột Time và Slice phân biệt (D-200)."
+    }
+   ],
+   "acceptance_criteria": [
+    {
+     "id": "AC-AI01BANG-FBTABLE-002-1",
+     "text": "Hai region cùng frame + slice có # lần lượt 1, 2 và khớp badge."
+    },
+    {
+     "id": "AC-AI01BANG-FBTABLE-002-2",
+     "text": "Region đầu tiên trên frame + slice khác bắt đầu lại từ 1."
+    },
+    {
+     "id": "AC-AI01BANG-FBTABLE-002-3",
+     "text": "Ẩn region số 1: region còn lại không bị đánh số lại."
+    }
+   ],
+   "related_req_ids": [
+    "REQ-AI01BANG-FBTABLE-014"
+   ],
+   "ambiguities": [
+    "Mẫu AI-01 trong spec có hàng 3 trên slice 46/101 khác slice 51/101 của hàng 1, 2, mâu thuẫn với quy tắc \"khởi động lại từ 1 trên mỗi frame + slice\" (xem Q-005).",
+    "Quy tắc khởi động lại và giữ số của region ẩn nằm ở §3.6 (đoạn không có ID)."
+   ]
+  },
+  "related_requirements": [
+   {
+    "id": "REQ-AI01BANG-FBTABLE-014",
+    "title": "Dữ liệu mẫu AI-01 của bảng",
+    "type": "functional",
+    "module": "FBTABLE",
+    "description": "Dữ liệu mẫu cho AI-01: 3 hàng cùng frame 46:11 và chuỗi tóm tắt tương ứng.",
+    "source_refs": [
+     "§AI01BANG.5.5-p2"
+    ],
+    "actors": [
+     "Người dùng (annotator)"
+    ],
+    "preconditions": [
+     "Giếng có 2 region Auto PN ở 46:11 slice 51/101 và 1 region Manual PN ở 46:11 slice 46/101"
+    ],
+    "business_rules": [
+     {
+      "id": "BR-AI01BANG-FBTABLE-014-1",
+      "text": "Mẫu: `1 Auto PN 46:11 51/101`, `2 Auto PN 46:11 51/101`, `3 Manual PN 46:11 46/101`."
+     },
+     {
+      "id": "BR-AI01BANG-FBTABLE-014-2",
+      "text": "Chuỗi tóm tắt mẫu: `3 regions · Auto ×2 · Manual ×1`."
+     }
+    ],
+    "acceptance_criteria": [
+     {
+      "id": "AC-AI01BANG-FBTABLE-014-1",
+      "text": "Với dữ liệu mẫu, bảng hiển thị đúng 3 hàng với giá trị cột như trên và chuỗi tóm tắt tương ứng."
+     }
+    ],
+    "related_req_ids": [
+     "REQ-AI01BANG-FBTABLE-002",
+     "REQ-AI01BANG-FBTABLE-008"
+    ],
+    "ambiguities": [
+     "Giá trị # = 3 cho region ở slice khác (46/101) mâu thuẫn với quy tắc # khởi động lại mỗi frame + slice (Q-005)."
+    ]
+   }
+  ],
+  "role_matrix": [
+   {
+    "role": "Người dùng (annotator)",
+    "allowed_actions": [
+     "Hover timeline để xem tooltip",
+     "Click/nhấn trong phạm vi hợp lệ để nhảy tới frame gần nhất",
+     "Kéo marker frame hiện tại để scrub; Esc để huỷ kéo",
+     "Click hàng bảng để chọn và nhảy tới frame/slice; double-click để vào edit mode",
+     "Sửa region (kéo đỉnh, thêm đỉnh trên cạnh, Delete vertex bằng chuột phải) khi đang ở edit mode",
+     "Hide / Remove region bằng biểu tượng mắt / thùng rác"
+    ],
+    "denied_actions": [
+     "Click vào vùng mờ trước frame đầu / sau frame cuối (bị bỏ qua)",
+     "Kéo đường \"現在\" (không kéo được)",
+     "Sửa record không ở edit mode (chỉ record đang ở edit mode sửa được, §3.6)",
+     "Thao tác kéo vi phạm A-3 / A-5 (bị từ chối khi thả)"
+    ]
+   }
+  ],
+  "open_questions": [
+   {
+    "id": "Q-AI01BANG-005",
+    "question": "Cột # có khởi động lại từ 1 trên mỗi frame + slice không? Mẫu AI-01 có hàng 3 ở slice 46/101 (khác slice 51/101 của hàng 1, 2) có vẻ mâu thuẫn quy tắc \"khởi động lại từ 1 ở mỗi frame + slice\".",
+    "source_refs": [
+     "§AI01BANG.5.5-p1",
+     "§AI01BANG.5.5-p2"
+    ],
+    "impacted_req_ids": [
+     "REQ-AI01BANG-FBTABLE-002",
+     "REQ-AI01BANG-FBTABLE-014"
+    ]
+   }
+  ]
+ }
+}

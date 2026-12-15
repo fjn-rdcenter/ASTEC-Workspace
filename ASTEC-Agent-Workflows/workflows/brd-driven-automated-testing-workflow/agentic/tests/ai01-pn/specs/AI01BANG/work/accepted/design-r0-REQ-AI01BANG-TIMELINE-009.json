@@ -1,0 +1,415 @@
+{
+  "req_id": "REQ-AI01BANG-TIMELINE-009",
+  "test_cases": [
+    {
+      "id": "TC-AI01BANG-TIMELINE-009-01",
+      "title": "Chấm timeline khớp bảng Feedback khi record nằm ở hai frame",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-009"
+      ],
+      "covers": [
+        "BR-AI01BANG-TIMELINE-009-1",
+        "AC-AI01BANG-TIMELINE-009-1"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Đối chiếu chéo (cross-check) bảng Feedback với timeline",
+      "preconditions": [
+        "AI-01 đã chọn; well 01 dish TL3 DISH5 đang mở; bảng Feedback trống trước khi vẽ.",
+        "Frame 10:00 slice 30 có region A (Manual, PN); frame 12:00 slice 60 có region C (Manual, PN); không có record nào khác."
+      ],
+      "test_data": [
+        "Frame 10:00 slice 30 – region A (PN, Manual)",
+        "Frame 12:00 slice 60 – region C (PN, Manual)"
+      ],
+      "steps": [
+        {
+          "action": "Nhìn label lane (dải mark) trên timeline.",
+          "expected": "Có đúng 2 chấm màu nhãn PN, tại vị trí 10:00 và 12:00."
+        },
+        {
+          "action": "Đối chiếu bảng Feedback.",
+          "expected": "Bảng có đúng 2 hàng: Time 10:00 Slice 30/… và Time 12:00 Slice 60/…; mỗi hàng tương ứng một chấm."
+        }
+      ],
+      "expected_result": "Timeline có đúng 2 chấm PN tại 10:00 và 12:00, khớp 2 hàng của bảng Feedback; không có chấm ở frame nào khác.",
+      "source_refs": [
+        "§AI01BANG.3.1-p4",
+        "§AI01BANG.3.1-p6",
+        "§AI01BANG.5.5-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-009-02",
+      "title": "Chấm timeline xuất hiện ngay khi tạo region mới",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-009"
+      ],
+      "covers": [
+        "BR-AI01BANG-TIMELINE-009-1",
+        "AC-AI01BANG-TIMELINE-009-1"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "State transition (cập nhật live sau khi tạo record)",
+      "preconditions": [
+        "AI-01 đã chọn; well 01 dish TL3 DISH5 đang mở; đang ở frame 10:00.",
+        "Frame 14:00 chưa có record nào; chưa có chấm tại 14:00."
+      ],
+      "test_data": [
+        "Frame 14:00 slice 30; công cụ Polygon + nhãn PN"
+      ],
+      "steps": [
+        {
+          "action": "Nhìn label lane tại vị trí 14:00 trước khi vẽ.",
+          "expected": "Không có chấm tại 14:00."
+        },
+        {
+          "action": "Chuyển sang frame 14:00 bằng slider ngang, vẽ 1 region Polygon + PN trên slice 30, thả chuột.",
+          "expected": "Chấm PN xuất hiện tại 14:00 ngay sau khi thả, không cần làm mới hay chuyển frame thêm lần nữa."
+        },
+        {
+          "action": "Đối chiếu bảng Feedback.",
+          "expected": "Có hàng mới Source = Manual, Time 14:00, Slice 30/…, khớp với chấm 14:00."
+        }
+      ],
+      "expected_result": "Chấm PN xuất hiện tại 14:00 ngay sau khi tạo region, khớp hàng mới trong bảng (Manual, 14:00, slice 30/…).",
+      "source_refs": [
+        "§AI01BANG.3.1-p4",
+        "§AI01BANG.5.5-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-009-03",
+      "title": "Record bị ẩn không được vẽ chấm trên timeline",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-009"
+      ],
+      "covers": [
+        "BR-AI01BANG-TIMELINE-009-1",
+        "AC-AI01BANG-TIMELINE-009-1"
+      ],
+      "type": "negative",
+      "priority": "medium",
+      "technique": "Error guessing (record không hiển thị vẫn bị đánh dấu)",
+      "preconditions": [
+        "AI-01 đã chọn; well 01 dish TL3 DISH5 đang mở.",
+        "Frame 10:00 slice 30 có đúng 1 region A (PN, Manual); chấm PN tại 10:00 đang hiển thị."
+      ],
+      "test_data": [
+        "Frame 10:00 slice 30 – region A (PN, Manual) là record duy nhất của frame 10:00"
+      ],
+      "steps": [
+        {
+          "action": "Bấm icon mắt của hàng A.",
+          "expected": "A mất khỏi ảnh; icon mắt của hàng A mờ; hàng A vẫn còn trong bảng."
+        },
+        {
+          "action": "Nhìn label lane tại vị trí 10:00.",
+          "expected": "Chấm PN tại 10:00 biến mất; không có chấm nào khác xuất hiện."
+        }
+      ],
+      "expected_result": "Khi record duy nhất của frame 10:00 bị ẩn, chấm tại 10:00 biến mất; hàng A vẫn còn trong bảng với icon mắt mờ.",
+      "source_refs": [
+        "§AI01BANG.3.1-p4",
+        "§AI01BANG.5.5-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-009-04",
+      "title": "Kéo region vi phạm A-3 / A-5 bị từ chối thì chấm timeline không đổi",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-009"
+      ],
+      "covers": [
+        "BR-AI01BANG-TIMELINE-009-1",
+        "AC-AI01BANG-TIMELINE-009-1"
+      ],
+      "type": "negative",
+      "priority": "high",
+      "technique": "Error guessing (thao tác không hợp lệ bị từ chối)",
+      "preconditions": [
+        "AI-01 đã chọn; well 01 dish TL3 DISH5 đang mở; Polygon + PN.",
+        "Frame 10:00 slice 30 có region A (Manual, PN) gần mép ảnh, đã double-click hàng A để vào edit mode; chấm PN tại 10:00 đang hiển thị."
+      ],
+      "test_data": [
+        "Region A ở 10:00 slice 30; kéo 1 đỉnh của A ra ngoài mép ảnh"
+      ],
+      "steps": [
+        {
+          "action": "Kéo 1 đỉnh của A ra ngoài mép ảnh rồi thả chuột.",
+          "expected": "Region A về hình cũ; hiện hint ngắn về việc region phải nằm trong ảnh [CẦN XÁC NHẬN] nội dung hint."
+        },
+        {
+          "action": "Nhìn label lane tại 10:00 và bảng Feedback.",
+          "expected": "Chấm PN tại 10:00 vẫn ở vị trí cũ; hàng A vẫn Time 10:00, Slice 30/…; không có chấm hay hàng mới."
+        }
+      ],
+      "expected_result": "Thao tác kéo bị từ chối: region A về hình cũ, chấm và hàng A tại 10:00 không đổi.",
+      "source_refs": [
+        "§AI01BANG.5.5-p2",
+        "§AI01BANG.3.1-p4"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-009-05",
+      "title": "Chấm timeline ở frame đầu và frame cuối của dải hợp lệ",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-009"
+      ],
+      "covers": [
+        "BR-AI01BANG-TIMELINE-009-1",
+        "AC-AI01BANG-TIMELINE-009-1"
+      ],
+      "type": "boundary",
+      "priority": "medium",
+      "technique": "BVA (frame đầu và frame cuối của dải hợp lệ; ngoài dải không có frame để kiểm)",
+      "preconditions": [
+        "AI-01 đã chọn; well 01 dish TL3 DISH5 đang mở; dải hợp lệ từ frame đầu đến frame cuối (frame cuối 18:30).",
+        "Frame đầu có region X (PN, Manual) slice 1/101; frame cuối 18:30 có region Y (PN, Manual) slice 1/101; không có record khác."
+      ],
+      "test_data": [
+        "Frame đầu của well 01 – giờ frame đầu [CẦN XÁC NHẬN]",
+        "Frame cuối 18:30 – region Y slice 1/101"
+      ],
+      "steps": [
+        {
+          "action": "Nhìn label lane tại vị trí frame đầu và tại vị trí 18:30.",
+          "expected": "Có chấm PN tại frame đầu và tại 18:30, đặt đúng vị trí theo công thức x = 8 + hours × (width − 16) / 240."
+        },
+        {
+          "action": "Kéo marker frame hiện tại tới frame cuối (18:30) rồi thử kéo thêm về phía phải.",
+          "expected": "Marker dừng ở 18:30; không có chấm nào xuất hiện ngoài khoảng frame đầu đến frame cuối."
+        }
+      ],
+      "expected_result": "Có chấm PN tại frame đầu và tại frame cuối 18:30, đúng vị trí theo công thức; không có chấm ngoài khoảng frame đầu – frame cuối.",
+      "source_refs": [
+        "§AI01BANG.3.1-p4",
+        "§AI01BANG.3.1-p3"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-009-06",
+      "title": "Record ở slice đầu và slice cuối đều tạo chấm cho frame",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-009"
+      ],
+      "covers": [
+        "BR-AI01BANG-TIMELINE-009-1",
+        "AC-AI01BANG-TIMELINE-009-1"
+      ],
+      "type": "boundary",
+      "priority": "medium",
+      "technique": "BVA (slice đầu 1/101 và slice cuối 101/101)",
+      "preconditions": [
+        "AI-01 đã chọn; slice view bật; well 01 dish TL3 DISH5 đang mở.",
+        "Frame 10:00 có region A (PN, Manual) chỉ ở slice 1/101; frame 12:00 có region C (PN, Manual) chỉ ở slice 101/101; không có record khác."
+      ],
+      "test_data": [
+        "Frame 10:00 slice 1/101 – region A",
+        "Frame 12:00 slice 101/101 – region C (tổng 101 slice theo ví dụ §5.5)"
+      ],
+      "steps": [
+        {
+          "action": "Nhìn label lane tại 10:00 và 12:00.",
+          "expected": "Có chấm PN tại 10:00 và tại 12:00; mỗi frame chỉ có một chấm."
+        },
+        {
+          "action": "Đối chiếu bảng Feedback.",
+          "expected": "Hàng A có Slice 1/101 và hàng C có Slice 101/101, cả hai khớp với chấm tương ứng."
+        }
+      ],
+      "expected_result": "Chấm PN xuất hiện tại 10:00 (record ở slice 1/101) và tại 12:00 (record ở slice 101/101); chấm không phụ thuộc slice.",
+      "source_refs": [
+        "§AI01BANG.3.1-p4",
+        "§AI01BANG.3.1-p6",
+        "§AI01BANG.5.5-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-009-07",
+      "title": "Annotator xóa region bằng thùng rác thì chấm timeline biến mất",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-009"
+      ],
+      "covers": [
+        "BR-AI01BANG-TIMELINE-009-1",
+        "AC-AI01BANG-TIMELINE-009-1"
+      ],
+      "type": "authorization",
+      "priority": "medium",
+      "technique": "Phân quyền: vai trò Người dùng (annotator) được phép xóa record",
+      "preconditions": [
+        "AI-01 đã chọn; well 01 dish TL3 DISH5 đang mở.",
+        "Frame 12:00 slice 60 có đúng 1 region C (PN, Manual); chấm PN tại 12:00 đang hiển thị."
+      ],
+      "test_data": [
+        "Frame 12:00 slice 60 – region C (PN, Manual) là record duy nhất của frame 12:00"
+      ],
+      "steps": [
+        {
+          "action": "Bấm icon thùng rác của hàng C.",
+          "expected": "C mất khỏi ảnh và khỏi bảng; hiện toast có nút Undo."
+        },
+        {
+          "action": "Nhìn label lane tại vị trí 12:00.",
+          "expected": "Không còn chấm tại 12:00."
+        }
+      ],
+      "expected_result": "Sau khi annotator xóa region C bằng thùng rác, chấm tại 12:00 biến mất và hàng C không còn trong bảng.",
+      "source_refs": [
+        "§AI01BANG.3.1-p4",
+        "§AI01BANG.5.5-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-009-08",
+      "title": "Record Source = Auto do AI tạo ra xuất hiện chấm trên timeline",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-009"
+      ],
+      "covers": [
+        "BR-AI01BANG-TIMELINE-009-1",
+        "AC-AI01BANG-TIMELINE-009-1"
+      ],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Phân quyền: vai trò AI được phép tạo record Source = Auto",
+      "preconditions": [
+        "AI-01 đã chọn; well 01 dish TL3 DISH5 đang mở; bảng Feedback và timeline chưa có record nào ở frame 10:00 và 12:00.",
+        "File kết quả AI-01 của well 01 có region ở frame 10:00 và frame 12:00."
+      ],
+      "test_data": [
+        "Well 01 – AI-01: 1 region ở 10:00, 1 region ở 12:00"
+      ],
+      "steps": [
+        {
+          "action": "Bấm Sync AI Data và xác nhận hộp thoại (Continue).",
+          "expected": "Bảng có hàng Source = Auto ở 10:00 và 12:00; thông báo kết quả đồng bộ [CẦN XÁC NHẬN] nội dung toast."
+        },
+        {
+          "action": "Nhìn label lane tại 10:00 và 12:00.",
+          "expected": "Có chấm PN tại 10:00 và 12:00, khớp 2 hàng Auto trong bảng."
+        }
+      ],
+      "expected_result": "Các record Source = Auto do AI tạo ra hiển thị trong bảng và tạo chấm tương ứng trên timeline tại 10:00 và 12:00.",
+      "source_refs": [
+        "§AI01BANG.3.1-p4",
+        "§AI01BANG.5.5-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-009-09",
+      "title": "Annotator không sửa được record khi không ở edit mode, chấm không đổi",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-009"
+      ],
+      "covers": [
+        "BR-AI01BANG-TIMELINE-009-1",
+        "AC-AI01BANG-TIMELINE-009-1"
+      ],
+      "type": "authorization",
+      "priority": "medium",
+      "technique": "Phân quyền: vai trò Người dùng (annotator) bị chặn sửa record ngoài edit mode",
+      "preconditions": [
+        "AI-01 đã chọn; well 01 dish TL3 DISH5 đang mở; Polygon + PN.",
+        "Frame 10:00 slice 30 có region A (Manual, PN) không ở edit mode; chấm PN tại 10:00 đang hiển thị."
+      ],
+      "test_data": [
+        "Region A ở 10:00 slice 30; kéo 1 đỉnh của A khi A không ở edit mode"
+      ],
+      "steps": [
+        {
+          "action": "Nhấn giữ 1 đỉnh của A rồi kéo.",
+          "expected": "A không đổi hình, không vị trí, không hiện tay nắm đỉnh."
+        },
+        {
+          "action": "Nhìn label lane tại 10:00 và bảng Feedback.",
+          "expected": "Chấm PN tại 10:00 và hàng A không đổi."
+        }
+      ],
+      "expected_result": "Record không ở edit mode không bị sửa; chấm và hàng A tại 10:00 không đổi.",
+      "source_refs": [
+        "§AI01BANG.5.5-p2",
+        "§AI01BANG.3.1-p4"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-009-10",
+      "title": "Undo và Redo cập nhật chấm timeline theo bảng",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-009"
+      ],
+      "covers": [
+        "BR-AI01BANG-TIMELINE-009-1",
+        "AC-AI01BANG-TIMELINE-009-1"
+      ],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "State transition (xóa → undo → redo)",
+      "preconditions": [
+        "AI-01 đã chọn; well 01 dish TL3 DISH5 đang mở.",
+        "Frame 10:00 slice 30 có region A (Manual, PN) là record duy nhất của frame 10:00; chấm PN tại 10:00 đang hiển thị."
+      ],
+      "test_data": [
+        "Region A ở 10:00 slice 30"
+      ],
+      "steps": [
+        {
+          "action": "Bấm thùng rác của hàng A.",
+          "expected": "Chấm PN tại 10:00 biến mất; hàng A không còn trong bảng; toast có nút Undo."
+        },
+        {
+          "action": "Bấm Undo trên toast (hoặc nhấn Ctrl+Z).",
+          "expected": "Chấm PN tại 10:00 xuất hiện lại đúng vị trí; hàng A trở lại bảng."
+        },
+        {
+          "action": "Nhấn Ctrl+Y (Redo).",
+          "expected": "Hàng A bị xóa lại; chấm PN tại 10:00 biến mất lần nữa."
+        }
+      ],
+      "expected_result": "Undo khôi phục chấm và hàng A; Redo xóa lại chấm; sau mỗi bước chấm trên timeline khớp với bảng Feedback.",
+      "source_refs": [
+        "§AI01BANG.3.1-p4",
+        "§AI01BANG.5.5-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-009-11",
+      "title": "Đổi module AI rồi quay lại: timeline chỉ vẽ mark của module đang chọn",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-009"
+      ],
+      "covers": [
+        "BR-AI01BANG-TIMELINE-009-1",
+        "AC-AI01BANG-TIMELINE-009-1"
+      ],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "State transition (đổi module, trạng thái không hợp lệ: mark của module khác lẫn vào)",
+      "preconditions": [
+        "Well 01 dish TL3 DISH5 đang mở; AI-01 được chọn.",
+        "AI-01 có chấm PN tại 10:00 và 12:00 (khớp 2 hàng bảng AI-01); AI-02 đã bật và có dữ liệu ở frame 14:00."
+      ],
+      "test_data": [
+        "AI-01: 2 record tại 10:00 và 12:00; AI-02: 1 record tại 14:00"
+      ],
+      "steps": [
+        {
+          "action": "Chọn AI-02 trong combobox AI Module.",
+          "expected": "Timeline chỉ hiển thị mark của AI-02, khớp bảng AI-02; không còn chấm PN của AI-01 tại 10:00 và 12:00."
+        },
+        {
+          "action": "Chọn lại AI-01 trong combobox AI Module.",
+          "expected": "Chấm PN tại 10:00 và 12:00 quay lại, khớp 2 hàng bảng AI-01; không còn mark của AI-02 trên timeline."
+        }
+      ],
+      "expected_result": "Timeline chỉ vẽ mark của module đang chọn: khi ở AI-02 không còn mark AI-01; khi quay lại AI-01 mark khớp bảng AI-01.",
+      "source_refs": [
+        "§AI01BANG.3.1-p4",
+        "§AI01BANG.3.1-p6"
+      ]
+    }
+  ],
+  "not_applicable": []
+}

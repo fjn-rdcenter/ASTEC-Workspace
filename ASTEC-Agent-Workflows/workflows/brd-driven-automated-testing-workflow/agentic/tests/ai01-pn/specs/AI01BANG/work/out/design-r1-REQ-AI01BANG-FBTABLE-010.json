@@ -1,0 +1,937 @@
+{
+  "req_id": "REQ-AI01BANG-FBTABLE-010",
+  "test_cases": [
+    {
+      "id": "TC-AI01BANG-FBTABLE-010-01",
+      "title": "Click hàng ở frame/slice khác: slider frame, timeline và slice slider nhảy tới record",
+      "req_ids": [
+        "REQ-AI01BANG-FBTABLE-010"
+      ],
+      "covers": [
+        "BR-AI01BANG-FBTABLE-010-2",
+        "AC-AI01BANG-FBTABLE-010-1"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Phân vùng tương đương (hàng thuộc frame/slice khác frame/slice đang xem)",
+      "preconditions": [
+        "AI-01 đã chọn, slice view bật, bảng feedback có region (tiền điều kiện của requirement).",
+        "Đang xem frame 12:00, slice 51/101."
+      ],
+      "test_data": [
+        "Region A: nhãn PN, Source Manual, frame 10:00, slice 30/101.",
+        "Region B: nhãn PN, frame 12:00, slice 51/101 (cùng frame/slice đang xem)."
+      ],
+      "steps": [
+        {
+          "action": "Quan sát slider frame, con trỏ timeline và slice slider (tay cầm và nhãn index/total) khi đang xem 12:00, slice 51/101.",
+          "expected": "Slider frame và marker timeline ở 12:00; slice slider hiển thị 51/101."
+        },
+        {
+          "action": "Click hàng A trong bảng feedback.",
+          "expected": "Hàng A được chọn; ảnh chuyển sang frame 10:00 và slice 30/101."
+        },
+        {
+          "action": "Quan sát slider frame, con trỏ timeline và slice slider (tay cầm và nhãn).",
+          "expected": "Slider frame ở 10:00; marker timeline ở 10:00; tay cầm slice slider và nhãn chuyển thành 30/101."
+        }
+      ],
+      "expected_result": "Click hàng A: slider frame, con trỏ timeline và slice slider (tay cầm và nhãn 30/101) cùng nhảy tới frame 10:00 / slice 30; region A được làm nổi bật.",
+      "source_refs": [
+        "§AI01BANG.5.5-p2",
+        "§AI01BANG.3.1-p4"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-FBTABLE-010-02",
+      "title": "Click hàng: region được làm nổi bật bằng viền 3 px và halo, region khác không đổi",
+      "req_ids": [
+        "REQ-AI01BANG-FBTABLE-010"
+      ],
+      "covers": [
+        "BR-AI01BANG-FBTABLE-010-2",
+        "AC-AI01BANG-FBTABLE-010-1"
+      ],
+      "type": "happy",
+      "priority": "medium",
+      "technique": "Phân vùng tương đương (region được chọn / region không được chọn)",
+      "preconditions": [
+        "AI-01 đã chọn, slice view bật, không có công cụ vẽ đang chọn.",
+        "Frame 12:00, slice 51/101 có 2 region không chồng nhau."
+      ],
+      "test_data": [
+        "Region A: nhãn PN, màu viền theo nhãn PN, frame 12:00, slice 51/101.",
+        "Region B: nhãn PN, frame 12:00, slice 51/101, không chồng A."
+      ],
+      "steps": [
+        {
+          "action": "Click hàng A trong bảng feedback.",
+          "expected": "Hàng A được chọn; region A có viền 3 px màu nhãn PN, ngoài viền có dải trắng #FFFFFF 2 px và mép ngoài 1 px #1A1A1A; dải nằm ngoài region, không che phần tô và viền."
+        },
+        {
+          "action": "Quan sát region B trên ảnh.",
+          "expected": "Region B giữ kiểu hiển thị thường (không viền 3 px, không dải trắng)."
+        },
+        {
+          "action": "Zoom vào rồi zoom ra bằng bánh xe, quan sát độ dày viền và dải trắng của region A.",
+          "expected": "Độ dày viền và dải trắng trên màn hình không đổi theo mức zoom."
+        }
+      ],
+      "expected_result": "Region A được làm nổi bật: viền 3 px màu nhãn PN, dải trắng #FFFFFF 2 px với mép 1 px #1A1A1A nằm ngoài region; region B không đổi; độ dày không đổi khi zoom.",
+      "source_refs": [
+        "§AI01BANG.5.5-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-FBTABLE-010-03",
+      "title": "Chế độ composite (slice view tắt): click hàng chỉ đổi frame, slice giữ nguyên",
+      "req_ids": [
+        "REQ-AI01BANG-FBTABLE-010"
+      ],
+      "covers": [
+        "BR-AI01BANG-FBTABLE-010-2",
+        "AC-AI01BANG-FBTABLE-010-2"
+      ],
+      "type": "happy",
+      "priority": "medium",
+      "technique": "Phân vùng tương đương (chế độ composite)",
+      "preconditions": [
+        "AI-01 đã chọn, slice view TẮT (chế độ composite).",
+        "Đang xem frame 12:00, slice hiện tại 51/101."
+      ],
+      "test_data": [
+        "Region A: nhãn PN, frame 10:00, slice 30/101."
+      ],
+      "steps": [
+        {
+          "action": "Ghi lại trạng thái: slice view tắt, slice hiện tại 51/101, frame 12:00.",
+          "expected": "Slice view tắt; slice hiện tại 51/101; frame 12:00."
+        },
+        {
+          "action": "Click hàng A trong bảng feedback.",
+          "expected": "Frame chuyển sang 10:00; slice vẫn 51/101 (không chuyển sang 30); chế độ composite vẫn tắt slice view."
+        }
+      ],
+      "expected_result": "Ở chế độ composite, click hàng A chỉ đổi frame sang 10:00; slice giữ 51/101; chế độ composite không đổi.",
+      "source_refs": [
+        "§AI01BANG.5.5-p2",
+        "§AI01BANG.3.1-p4"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-FBTABLE-010-04",
+      "title": "Double-click hàng: nhảy tới record, vào edit mode và hiện tay cầm đỉnh",
+      "req_ids": [
+        "REQ-AI01BANG-FBTABLE-010"
+      ],
+      "covers": [
+        "BR-AI01BANG-FBTABLE-010-1",
+        "BR-AI01BANG-FBTABLE-010-3",
+        "AC-AI01BANG-FBTABLE-010-3"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Phân vùng tương đương (double-click hàng ở frame/slice khác)",
+      "preconditions": [
+        "AI-01 đã chọn, slice view bật, chưa chọn công cụ vẽ.",
+        "Đang xem frame 12:00, slice 51/101. Region A không ở edit mode."
+      ],
+      "test_data": [
+        "Region A: nhãn PN, Source Manual, polygon 4 đỉnh, frame 10:00, slice 30/101."
+      ],
+      "steps": [
+        {
+          "action": "Double-click hàng A trong bảng feedback.",
+          "expected": "Ảnh chuyển sang frame 10:00, slice 30/101 (như single click); region A được chọn và làm nổi bật."
+        },
+        {
+          "action": "Quan sát region A trên ảnh.",
+          "expected": "Region A ở edit mode: hiển thị tay cầm đỉnh tại các đỉnh của A."
+        }
+      ],
+      "expected_result": "Double-click hàng A: nhảy tới frame 10:00 / slice 30 như click; region A vào edit mode với tay cầm đỉnh hiển thị.",
+      "source_refs": [
+        "§AI01BANG.5.5-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-FBTABLE-010-05",
+      "title": "Esc thoát edit mode, không bắt đầu shape mới",
+      "req_ids": [
+        "REQ-AI01BANG-FBTABLE-010"
+      ],
+      "covers": [
+        "BR-AI01BANG-FBTABLE-010-3",
+        "AC-AI01BANG-FBTABLE-010-3"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Chuyển trạng thái (edit mode -> thoát bằng Esc)",
+      "preconditions": [
+        "AI-01 đã chọn, chưa chọn component / label (không có công cụ vẽ).",
+        "Region A đang ở edit mode (đã double-click hàng A), tay cầm đỉnh đang hiển thị."
+      ],
+      "test_data": [
+        "Region A: nhãn PN, polygon 4 đỉnh, frame 12:00, slice 51/101."
+      ],
+      "steps": [
+        {
+          "action": "Nhấn Esc.",
+          "expected": "Region A thoát edit mode: tay cầm đỉnh biến mất; hàng A vẫn được chọn."
+        },
+        {
+          "action": "Quan sát ảnh và bảng sau khi nhấn Esc (không click thêm).",
+          "expected": "Không có shape mới được bắt đầu; không có đỉnh tạm nào xuất hiện."
+        }
+      ],
+      "expected_result": "Esc: region A thoát edit mode (mất tay cầm đỉnh) và vẫn được chọn; không bắt đầu shape mới.",
+      "source_refs": [
+        "§AI01BANG.5.5-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-FBTABLE-010-06",
+      "title": "Click ra ngoài region khi edit mode: thoát edit mode, bỏ chọn, không bắt đầu shape",
+      "req_ids": [
+        "REQ-AI01BANG-FBTABLE-010"
+      ],
+      "covers": [
+        "BR-AI01BANG-FBTABLE-010-3",
+        "AC-AI01BANG-FBTABLE-010-4"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Chuyển trạng thái (edit mode -> thoát bằng click ngoài region)",
+      "preconditions": [
+        "AI-01 đã chọn, chưa chọn component / label (không có công cụ vẽ).",
+        "Region A đang ở edit mode (đã double-click hàng A)."
+      ],
+      "test_data": [
+        "Region A: nhãn PN, polygon 4 đỉnh, frame 12:00, slice 51/101.",
+        "Điểm click: vùng trống trên ảnh, cách cạnh gần nhất của A 40 px."
+      ],
+      "steps": [
+        {
+          "action": "Click vùng trống trên ảnh cách cạnh A 40 px.",
+          "expected": "Region A thoát edit mode (mất tay cầm đỉnh); A không còn được chọn (không viền 3 px, không dải trắng); hàng A không còn tô nổi bật."
+        },
+        {
+          "action": "Quan sát ảnh và bảng sau click (không click thêm).",
+          "expected": "Không bắt đầu shape mới; không có đỉnh tạm; không có hàng mới trong bảng."
+        }
+      ],
+      "expected_result": "Click ngoài A cách 40 px: A thoát edit mode và bỏ chọn trong cùng một click; không bắt đầu shape mới, không thêm hàng.",
+      "source_refs": [
+        "§AI01BANG.5.5-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-FBTABLE-010-07",
+      "title": "Single click hàng không đưa record vào edit mode",
+      "req_ids": [
+        "REQ-AI01BANG-FBTABLE-010"
+      ],
+      "covers": [
+        "BR-AI01BANG-FBTABLE-010-3"
+      ],
+      "type": "negative",
+      "priority": "high",
+      "technique": "Error guessing (dùng click đơn thay cho double-click)",
+      "preconditions": [
+        "AI-01 đã chọn, chưa chọn component / label.",
+        "Đang xem frame 12:00, slice 51/101. Region A không ở edit mode."
+      ],
+      "test_data": [
+        "Region A: nhãn PN, polygon 4 đỉnh, frame 10:00, slice 30/101."
+      ],
+      "steps": [
+        {
+          "action": "Click (một lần) hàng A trong bảng feedback.",
+          "expected": "Ảnh chuyển sang frame 10:00, slice 30/101; hàng A được chọn."
+        },
+        {
+          "action": "Quan sát region A trên ảnh.",
+          "expected": "Không có tay cầm đỉnh; region A không ở edit mode; hình của A không đổi."
+        }
+      ],
+      "expected_result": "Single click chỉ chọn và nhảy tới A; A không vào edit mode (không có tay cầm đỉnh) và hình không đổi.",
+      "source_refs": [
+        "§AI01BANG.5.5-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-FBTABLE-010-08",
+      "title": "Click cách cạnh 7 px khi edit mode (ngoài ngưỡng 6 px): thoát edit mode",
+      "req_ids": [
+        "REQ-AI01BANG-FBTABLE-010"
+      ],
+      "covers": [
+        "BR-AI01BANG-FBTABLE-010-3",
+        "AC-AI01BANG-FBTABLE-010-4"
+      ],
+      "type": "boundary",
+      "priority": "high",
+      "technique": "BVA (ngưỡng 6 px quanh cạnh: giá trị ngay trên ngưỡng = 7 px)",
+      "preconditions": [
+        "AI-01 đã chọn, chưa chọn component / label.",
+        "Region A (polygon, nhãn PN) đang ở edit mode, zoom 100%."
+      ],
+      "test_data": [
+        "Điểm click: nằm ngoài cạnh gần nhất của A đúng 7 px (đo bằng pixel màn hình), không gần đỉnh nào."
+      ],
+      "steps": [
+        {
+          "action": "Click tại điểm cách cạnh gần nhất của A 7 px.",
+          "expected": "Region A thoát edit mode (mất tay cầm đỉnh) và bỏ chọn trong cùng một click."
+        },
+        {
+          "action": "Quan sát ảnh sau click.",
+          "expected": "Không thêm đỉnh vào A; không bắt đầu shape mới; hình của A không đổi."
+        }
+      ],
+      "expected_result": "Click cách cạnh 7 px (ngoài ngưỡng 6 px): A thoát edit mode, bỏ chọn; không thêm đỉnh, không bắt đầu shape mới.",
+      "source_refs": [
+        "§AI01BANG.5.5-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-FBTABLE-010-09",
+      "title": "Click cách cạnh đúng 6 px khi edit mode (trong ngưỡng): thêm đỉnh, vẫn edit mode",
+      "req_ids": [
+        "REQ-AI01BANG-FBTABLE-010",
+        "REQ-AI01BANG-FBTABLE-011"
+      ],
+      "covers": [
+        "BR-AI01BANG-FBTABLE-010-3",
+        "AC-AI01BANG-FBTABLE-010-4",
+        "BR-AI01BANG-FBTABLE-011-2",
+        "AC-AI01BANG-FBTABLE-011-2"
+      ],
+      "type": "boundary",
+      "priority": "high",
+      "technique": "BVA (ngưỡng 6 px quanh cạnh: giá trị biên trong ngưỡng = 6 px)",
+      "preconditions": [
+        "AI-01 đã chọn, chưa chọn component / label.",
+        "Region A (polygon Manual, nhãn PN, >= 3 đỉnh) đang ở edit mode, zoom 100%."
+      ],
+      "test_data": [
+        "Điểm click: nằm trên phía ngoài cạnh gần nhất của A, cách cạnh đúng 6 px (đo bằng pixel màn hình), cách mọi đỉnh > 8 px."
+      ],
+      "steps": [
+        {
+          "action": "Click tại điểm cách cạnh gần nhất của A 6 px.",
+          "expected": "Một đỉnh mới được thêm trên cạnh gần điểm click (theo quy tắc trong 6 px thêm đỉnh); A vẫn ở edit mode; không bắt đầu shape mới."
+        },
+        {
+          "action": "Quan sát ảnh và bảng sau click.",
+          "expected": "Ảnh và bảng cập nhật ngay; số đỉnh của A tăng 1; A vẫn có tay cầm đỉnh."
+        }
+      ],
+      "expected_result": "Click cách cạnh 6 px (trong ngưỡng): thêm đỉnh trên cạnh, A vẫn edit mode; không thoát edit mode, không bắt đầu shape mới.",
+      "source_refs": [
+        "§AI01BANG.5.5-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-FBTABLE-010-10",
+      "title": "Click hàng đúng frame và slice đang xem: chọn và làm nổi bật, không đổi frame/slice",
+      "req_ids": [
+        "REQ-AI01BANG-FBTABLE-010"
+      ],
+      "covers": [
+        "BR-AI01BANG-FBTABLE-010-2"
+      ],
+      "type": "boundary",
+      "priority": "low",
+      "technique": "BVA (khoảng cách nhảy = 0: hàng ở đúng frame và slice hiện tại)",
+      "preconditions": [
+        "AI-01 đã chọn, slice view bật, chưa chọn component / label.",
+        "Đang xem frame 12:00, slice 51/101."
+      ],
+      "test_data": [
+        "Region A: nhãn PN, frame 12:00, slice 51/101."
+      ],
+      "steps": [
+        {
+          "action": "Click hàng A trong bảng feedback.",
+          "expected": "Hàng A được chọn; region A được làm nổi bật (viền 3 px và halo)."
+        },
+        {
+          "action": "Quan sát slider frame, marker timeline và slice slider.",
+          "expected": "Frame vẫn 12:00; slice vẫn 51/101; marker không đổi vị trí."
+        }
+      ],
+      "expected_result": "Click hàng ở đúng frame 12:00 và slice 51/101 đang xem: A được chọn và làm nổi bật; frame và slice không đổi.",
+      "source_refs": [
+        "§AI01BANG.5.5-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-FBTABLE-010-11",
+      "title": "Người dùng (annotator) được phép click hàng và double-click vào edit mode",
+      "req_ids": [
+        "REQ-AI01BANG-FBTABLE-010"
+      ],
+      "covers": [
+        "BR-AI01BANG-FBTABLE-010-1",
+        "BR-AI01BANG-FBTABLE-010-3"
+      ],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Phân quyền (vai trò được phép: Người dùng (annotator))",
+      "preconditions": [
+        "Đăng nhập với vai trò Người dùng (annotator); AI-01 đã chọn; bảng feedback có region A."
+      ],
+      "test_data": [
+        "Vai trò: Người dùng (annotator).",
+        "Region A: nhãn PN, frame 10:00, slice 30/101, đang xem 12:00 slice 51/101."
+      ],
+      "steps": [
+        {
+          "action": "Click hàng A trong bảng feedback.",
+          "expected": "Hàng A được chọn; ảnh nhảy tới frame 10:00, slice 30/101."
+        },
+        {
+          "action": "Double-click hàng A trong bảng feedback.",
+          "expected": "Region A vào edit mode (tay cầm đỉnh hiển thị)."
+        }
+      ],
+      "expected_result": "Annotator thực hiện được click hàng (chọn, nhảy tới record) và double-click (vào edit mode) trên hàng.",
+      "source_refs": [
+        "§AI01BANG.5.5-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-FBTABLE-010-12",
+      "title": "Sửa record không ở edit mode bị chặn",
+      "req_ids": [
+        "REQ-AI01BANG-FBTABLE-010"
+      ],
+      "covers": [
+        "BR-AI01BANG-FBTABLE-010-4"
+      ],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Phân quyền (vai trò bị cấm: sửa record không ở edit mode)",
+      "preconditions": [
+        "AI-01 đã chọn, chưa chọn component / label.",
+        "Region A đang ở edit mode (đã double-click hàng A). Region B cùng frame 12:00, slice 51/101, không chồng A, không ở edit mode."
+      ],
+      "test_data": [
+        "Region A: nhãn PN, polygon 4 đỉnh, edit mode.",
+        "Region B: nhãn PN, polygon 4 đỉnh, không ở edit mode.",
+        "Thao tác: nhấn giữ 1 đỉnh của B và kéo 20 px rồi thả."
+      ],
+      "steps": [
+        {
+          "action": "Nhấn giữ 1 đỉnh của B, kéo 20 px rồi thả chuột.",
+          "expected": "Region B không có tay cầm đỉnh; hình và vị trí của B không đổi."
+        },
+        {
+          "action": "Quan sát region A sau thao tác.",
+          "expected": "Region A thoát edit mode (mất tay cầm đỉnh); [CẦN XÁC NHẬN] trạng thái chọn của B sau thao tác này (spec không nêu)."
+        }
+      ],
+      "expected_result": "Record B không ở edit mode không sửa được: hình và vị trí B không đổi; A thoát edit mode; [CẦN XÁC NHẬN] trạng thái chọn của B sau khi nhấn.",
+      "source_refs": [
+        "§AI01BANG.5.5-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-FBTABLE-010-13",
+      "title": "Click hàng khi đang vẽ shape dở ở frame khác: shape dở được giữ và quay lại frame của nó",
+      "req_ids": [
+        "REQ-AI01BANG-FBTABLE-010"
+      ],
+      "covers": [
+        "BR-AI01BANG-FBTABLE-010-2"
+      ],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "Chuyển trạng thái (shape dở -> điều hướng bằng hàng bảng -> quay lại)",
+      "preconditions": [
+        "AI-01 đã chọn, đã chọn Key Point + PN.",
+        "Đang xem frame 12:00, slice 51/101; đã click 2 đỉnh (chưa đóng shape). Region A (PN) ở frame 10:00, slice 30/101."
+      ],
+      "test_data": [
+        "Shape dở: 2 đỉnh tại frame 12:00, slice 51/101.",
+        "Region A: nhãn PN, frame 10:00, slice 30/101."
+      ],
+      "steps": [
+        {
+          "action": "Click hàng A trong bảng feedback.",
+          "expected": "Ảnh chuyển sang frame 10:00, slice 30/101 (nhảy tới record)."
+        },
+        {
+          "action": "Click vị trí 12:00 trên timeline để quay lại frame của shape dở.",
+          "expected": "Shape dở còn nguyên 2 đỉnh tại frame 12:00, slice 51/101; không có hàng mới trong bảng."
+        }
+      ],
+      "expected_result": "Shape dở (2 đỉnh) được giữ và quay lại ở frame 12:00 slice 51/101 khi nhảy bằng hàng bảng, theo quy tắc điều hướng giữ shape dở. [CẦN XÁC NHẬN] spec ghi rõ quy tắc này cho slider/timeline; xác nhận áp dụng đúng cho nhảy từ hàng bảng.",
+      "source_refs": [
+        "§AI01BANG.3.1-p4",
+        "§AI01BANG.5.5-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-FBTABLE-010-14",
+      "title": "Click hàng trong lúc đang kéo marker timeline: marker không nhảy theo hàng, drag thắng đến khi thả",
+      "req_ids": [
+        "REQ-AI01BANG-FBTABLE-010"
+      ],
+      "covers": [
+        "BR-AI01BANG-FBTABLE-010-2"
+      ],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "Chuyển trạng thái (kéo marker dở -> thay đổi frame từ bảng)",
+      "preconditions": [
+        "AI-01 đã chọn; đang xem frame 12:00.",
+        "Region A (nhãn PN) ở frame 10:00, slice 30/101."
+      ],
+      "test_data": [
+        "Thao tác: giữ chuột trên marker timeline và kéo (chưa thả), sau đó click hàng A."
+      ],
+      "steps": [
+        {
+          "action": "Trong khi giữ chuột kéo marker timeline (đang ở 12:00), click hàng A trong bảng feedback.",
+          "expected": "Marker timeline không nhảy tới 10:00 trong lúc kéo; marker tiếp tục theo con trỏ (drag thắng đến khi thả)."
+        },
+        {
+          "action": "Thả chuột.",
+          "expected": "Marker dừng ở frame đã snap theo vị trí con trỏ lúc thả. [CẦN XÁC NHẬN] hàng A có được chọn và ảnh nhảy tới 10:00 sau khi thả hay không (spec không nêu)."
+        }
+      ],
+      "expected_result": "Trong lúc kéo marker, click hàng không làm marker nhảy theo; sau khi thả, marker ở frame đã snap. [CẦN XÁC NHẬN] trạng thái chọn hàng A và frame hiển thị khi click hàng trong lúc kéo.",
+      "source_refs": [
+        "§AI01BANG.3.1-p4",
+        "§AI01BANG.5.5-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-FBTABLE-010-15",
+      "title": "Đang edit mode của A, click đơn hàng B: B không vào edit mode",
+      "req_ids": [
+        "REQ-AI01BANG-FBTABLE-010"
+      ],
+      "covers": [
+        "BR-AI01BANG-FBTABLE-010-4"
+      ],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "Chuyển trạng thái (edit mode của A -> chọn B bằng click đơn)",
+      "preconditions": [
+        "AI-01 đã chọn, chưa chọn component / label.",
+        "Region A đang ở edit mode. Region B cùng frame 12:00, slice 51/101, không chồng A."
+      ],
+      "test_data": [
+        "Region A: nhãn PN, polygon 4 đỉnh, edit mode.",
+        "Region B: nhãn PN, polygon 4 đỉnh, không edit mode."
+      ],
+      "steps": [
+        {
+          "action": "Click (một lần) hàng B trong bảng feedback.",
+          "expected": "Hàng B được chọn; region B không có tay cầm đỉnh (không vào edit mode); hình của B không đổi."
+        },
+        {
+          "action": "Quan sát region A sau click.",
+          "expected": "[CẦN XÁC NHẬN] A còn ở edit mode hay thoát edit mode (spec chưa nêu trường hợp click hàng khác khi đang edit mode)."
+        }
+      ],
+      "expected_result": "Region B không vào edit mode và không sửa được; [CẦN XÁC NHẬN] trạng thái edit mode của A sau khi click hàng B.",
+      "source_refs": [
+        "§AI01BANG.5.5-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-FBTABLE-010-16",
+      "title": "Thứ tự hàng: frame tăng dần, hàng của frame sớm hơn đứng trên dù được vẽ sau",
+      "req_ids": [
+        "REQ-AI01BANG-FBTABLE-010"
+      ],
+      "covers": [],
+      "type": "happy",
+      "priority": "medium",
+      "technique": "Phân vùng tương đương (thứ tự hàng theo frame)",
+      "preconditions": [
+        "AI-01 đã chọn, slice view bật, bảng feedback đang hiển thị.",
+        "Chưa có region nào ở frame 10:00 và 12:00."
+      ],
+      "test_data": [
+        "Region X: nhãn PN, Manual, frame 12:00, slice 51/101, vẽ trước.",
+        "Region Y: nhãn PN, Manual, frame 10:00, slice 51/101, vẽ sau."
+      ],
+      "steps": [
+        {
+          "action": "Vẽ Region X ở frame 12:00, slice 51/101; chuyển sang frame 10:00, vẽ Region Y ở slice 51/101.",
+          "expected": "Bảng có 2 hàng."
+        },
+        {
+          "action": "Quan sát thứ tự các hàng trong bảng.",
+          "expected": "Hàng Y (10:00) đứng trên hàng X (12:00)."
+        }
+      ],
+      "expected_result": "Hàng của frame 10:00 đứng trên hàng của frame 12:00 dù region ở 12:00 được vẽ trước (frame tăng dần).",
+      "source_refs": [
+        "§AI01BANG.5.5-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-FBTABLE-010-17",
+      "title": "Thứ tự hàng cùng frame: slice giảm dần, slice cao hơn đứng trên dù được vẽ sau",
+      "req_ids": [
+        "REQ-AI01BANG-FBTABLE-010"
+      ],
+      "covers": [],
+      "type": "happy",
+      "priority": "medium",
+      "technique": "Phân vùng tương đương (thứ tự hàng theo slice trong cùng frame)",
+      "preconditions": [
+        "AI-01 đã chọn, slice view bật, bảng feedback đang hiển thị.",
+        "Chưa có region nào ở frame 46:11."
+      ],
+      "test_data": [
+        "Region S46: nhãn PN, Manual, frame 46:11, slice 46/101, vẽ trước.",
+        "Region S51: nhãn PN, Manual, frame 46:11, slice 51/101, vẽ sau."
+      ],
+      "steps": [
+        {
+          "action": "Ở frame 46:11, slice 46/101, vẽ Region S46; đổi slice lên 51/101 và vẽ Region S51.",
+          "expected": "Bảng có 2 hàng ở frame 46:11."
+        },
+        {
+          "action": "Quan sát thứ tự các hàng trong bảng.",
+          "expected": "Hàng 51/101 đứng trên hàng 46/101."
+        }
+      ],
+      "expected_result": "Trong cùng frame 46:11, hàng slice 51/101 đứng trên hàng slice 46/101 (slice giảm dần) dù region 46/101 được vẽ trước.",
+      "source_refs": [
+        "§AI01BANG.5.5-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-FBTABLE-010-18",
+      "title": "Thứ tự hàng cùng frame và slice: theo thứ tự tạo, region tạo trước đứng trên",
+      "req_ids": [
+        "REQ-AI01BANG-FBTABLE-010"
+      ],
+      "covers": [],
+      "type": "happy",
+      "priority": "medium",
+      "technique": "Phân vùng tương đương (thứ tự hàng cùng frame và slice)",
+      "preconditions": [
+        "AI-01 đã chọn, slice view bật, frame 12:00 slice 51/101 chưa có region."
+      ],
+      "test_data": [
+        "Region C1: nhãn PN, Manual, frame 12:00, slice 51/101, vẽ trước (# 1).",
+        "Region C2: nhãn PN, Manual, frame 12:00, slice 51/101, vẽ sau (# 2)."
+      ],
+      "steps": [
+        {
+          "action": "Vẽ Region C1, rồi vẽ Region C2 cùng frame 12:00, slice 51/101.",
+          "expected": "Bảng có 2 hàng: # 1 và # 2."
+        },
+        {
+          "action": "Quan sát thứ tự các hàng trong bảng.",
+          "expected": "Hàng # 1 (C1) đứng trên hàng # 2 (C2)."
+        }
+      ],
+      "expected_result": "Cùng frame và slice, hàng của region được tạo trước (# 1) đứng trên hàng của region tạo sau (# 2).",
+      "source_refs": [
+        "§AI01BANG.5.5-p1",
+        "§AI01BANG.5.5-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-FBTABLE-010-19",
+      "title": "Chọn khoảng bằng Shift+click: chọn liên tiếp 3 hàng, không nhảy frame",
+      "req_ids": [
+        "REQ-AI01BANG-FBTABLE-010"
+      ],
+      "covers": [],
+      "type": "happy",
+      "priority": "medium",
+      "technique": "Phân vùng tương đương (chọn nhiều hàng bằng Shift+click)",
+      "preconditions": [
+        "AI-01 đã chọn, slice view bật, chưa chọn component / label.",
+        "Đang xem frame 12:00, slice 51/101; bảng có 3 hàng R1, R2, R3 không hàng nào được chọn."
+      ],
+      "test_data": [
+        "Region R1, R2, R3: nhãn PN, Manual, frame 12:00, slice 51/101, không chồng nhau."
+      ],
+      "steps": [
+        {
+          "action": "Click hàng R1 trong bảng feedback.",
+          "expected": "Hàng R1 được chọn; region R1 được làm nổi bật."
+        },
+        {
+          "action": "Shift+click hàng R3.",
+          "expected": "Hàng R1, R2, R3 đều được chọn; cả 3 region có halo trên ảnh."
+        },
+        {
+          "action": "Quan sát slider frame và slice slider.",
+          "expected": "Frame vẫn 12:00; slice vẫn 51/101 (Shift+click không nhảy frame)."
+        }
+      ],
+      "expected_result": "Shift+click chọn khoảng 3 hàng liên tiếp R1 đến R3; cả 3 region được làm nổi bật; frame và slice không đổi.",
+      "source_refs": [
+        "§AI01BANG.5.5-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-FBTABLE-010-20",
+      "title": "Ctrl+click bỏ một hàng khỏi lựa chọn: hàng còn lại vẫn được chọn",
+      "req_ids": [
+        "REQ-AI01BANG-FBTABLE-010"
+      ],
+      "covers": [],
+      "type": "happy",
+      "priority": "medium",
+      "technique": "Chuyển trạng thái (đang chọn 3 hàng -> Ctrl+click bỏ 1 hàng)",
+      "preconditions": [
+        "Đang chọn 3 hàng R1, R2, R3 (cùng frame 12:00, slice 51/101) bằng Shift+click."
+      ],
+      "test_data": [
+        "Region R1, R2, R3: nhãn PN, Manual, frame 12:00, slice 51/101, không chồng nhau."
+      ],
+      "steps": [
+        {
+          "action": "Ctrl+click hàng R2.",
+          "expected": "Hàng R2 bỏ khỏi lựa chọn; hàng R1 và R3 vẫn được chọn."
+        },
+        {
+          "action": "Quan sát region R1, R2, R3 trên ảnh.",
+          "expected": "Region R2 mất halo; region R1 và R3 vẫn có halo; frame và slice không đổi."
+        }
+      ],
+      "expected_result": "Ctrl+click R2 bỏ R2 khỏi lựa chọn; R1 và R3 vẫn được chọn và làm nổi bật; frame và slice không đổi.",
+      "source_refs": [
+        "§AI01BANG.5.5-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-FBTABLE-010-21",
+      "title": "Ctrl+A trong bảng: chọn toàn bộ hàng",
+      "req_ids": [
+        "REQ-AI01BANG-FBTABLE-010"
+      ],
+      "covers": [],
+      "type": "happy",
+      "priority": "low",
+      "technique": "Phân vùng tương đương (chọn tất cả bằng Ctrl+A)",
+      "preconditions": [
+        "AI-01 đã chọn; bảng có 3 hàng R1, R2, R3 ở frame 12:00, slice 51/101; chưa chọn hàng nào."
+      ],
+      "test_data": [
+        "Region R1, R2, R3: nhãn PN, Manual, frame 12:00, slice 51/101, không chồng nhau."
+      ],
+      "steps": [
+        {
+          "action": "Click một ô trong bảng feedback (không phải icon), nhấn Ctrl+A.",
+          "expected": "Cả 3 hàng R1, R2, R3 được chọn; cả 3 region có halo trên ảnh."
+        }
+      ],
+      "expected_result": "Ctrl+A trong bảng chọn toàn bộ hàng (R1, R2, R3); cả 3 region được làm nổi bật.",
+      "source_refs": [
+        "§AI01BANG.5.5-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-FBTABLE-010-22",
+      "title": "Chuột phải trên hàng đang chọn: menu có Copy n regions và Delete n regions",
+      "req_ids": [
+        "REQ-AI01BANG-FBTABLE-010"
+      ],
+      "covers": [],
+      "type": "happy",
+      "priority": "medium",
+      "technique": "Phân vùng tương đương (menu chuột phải với 3 record được chọn)",
+      "preconditions": [
+        "Đang chọn 3 hàng R1, R2, R3 (cùng frame 12:00, slice 51/101)."
+      ],
+      "test_data": [
+        "Region R1, R2, R3: nhãn PN, Manual, frame 12:00, slice 51/101."
+      ],
+      "steps": [
+        {
+          "action": "Chuột phải lên một hàng trong 3 hàng đang chọn.",
+          "expected": "Menu mở, có mục 'Copy 3 regions' và 'Delete 3 regions'; 3 hàng vẫn được chọn."
+        }
+      ],
+      "expected_result": "Menu chuột phải hiện 'Copy 3 regions' và 'Delete 3 regions'; lựa chọn 3 hàng không đổi.",
+      "source_refs": [
+        "§AI01BANG.5.5-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-FBTABLE-010-23",
+      "title": "Xoá nhiều hàng đang chọn: không hỏi xác nhận, toast '3 regions removed' kèm Undo",
+      "req_ids": [
+        "REQ-AI01BANG-FBTABLE-010"
+      ],
+      "covers": [],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Phân vùng tương đương (xoá hàng loạt từ menu chuột phải)",
+      "preconditions": [
+        "Đang chọn 3 hàng R1, R2, R3 (cùng frame 12:00, slice 51/101); menu chuột phải đang mở."
+      ],
+      "test_data": [
+        "Region R1, R2, R3: nhãn PN, Manual, frame 12:00, slice 51/101, không chồng nhau."
+      ],
+      "steps": [
+        {
+          "action": "Chọn 'Delete 3 regions' trong menu.",
+          "expected": "Không có hộp hỏi xác nhận; cả 3 region R1, R2, R3 biến mất khỏi ảnh và 3 hàng biến mất khỏi bảng."
+        },
+        {
+          "action": "Quan sát toast.",
+          "expected": "Toast '3 regions removed' kèm nút Undo."
+        }
+      ],
+      "expected_result": "Delete 3 regions xoá cả 3 record ngay, không hỏi xác nhận; toast '3 regions removed' kèm Undo.",
+      "source_refs": [
+        "§AI01BANG.5.5-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-FBTABLE-010-24",
+      "title": "Ctrl+Z sau xoá nhiều hàng: một bước Undo khôi phục đủ 3 region",
+      "req_ids": [
+        "REQ-AI01BANG-FBTABLE-010"
+      ],
+      "covers": [],
+      "type": "happy",
+      "priority": "medium",
+      "technique": "Chuyển trạng thái (xoá hàng loạt -> Undo một bước)",
+      "preconditions": [
+        "Vừa xoá 3 region R1, R2, R3 bằng 'Delete 3 regions' (TC-AI01BANG-FBTABLE-010-23); toast đang hiện."
+      ],
+      "test_data": [
+        "Region R1, R2, R3: nhãn PN, frame 12:00, slice 51/101, số # 1, 2, 3."
+      ],
+      "steps": [
+        {
+          "action": "Nhấn Ctrl+Z một lần.",
+          "expected": "Cả 3 region R1, R2, R3 quay lại đúng vị trí và đúng số #1, #2, #3; toast đổi thành 'Undone: Remove 3 regions' kèm Redo."
+        }
+      ],
+      "expected_result": "Một lần Ctrl+Z khôi phục cả 3 region về đúng vị trí và số cũ; toast 'Undone: Remove 3 regions' kèm Redo.",
+      "source_refs": [
+        "§AI01BANG.5.5-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-FBTABLE-010-25",
+      "title": "Hàng của frame và slice đang xem: nền #D6E6FB và thanh 3 px #1976D2 bên trái",
+      "req_ids": [
+        "REQ-AI01BANG-FBTABLE-010"
+      ],
+      "covers": [],
+      "type": "happy",
+      "priority": "low",
+      "technique": "Phân vùng tương đương (hàng cùng frame và slice đang xem)",
+      "preconditions": [
+        "AI-01 đã chọn, slice view bật; đang xem frame 12:00, slice 51/101.",
+        "Region A có frame 12:00, slice 51/101; không hàng nào được chọn."
+      ],
+      "test_data": [
+        "Region A: nhãn PN, Manual, frame 12:00, slice 51/101."
+      ],
+      "steps": [
+        {
+          "action": "Quan sát hàng A trong bảng khi không click và không rê chuột.",
+          "expected": "Hàng A có nền #D6E6FB và thanh 3 px #1976D2 ở mép trái."
+        }
+      ],
+      "expected_result": "Hàng thuộc frame 12:00 và slice 51/101 đang xem có nền #D6E6FB và thanh 3 px #1976D2 bên trái.",
+      "source_refs": [
+        "§AI01BANG.5.5-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-FBTABLE-010-26",
+      "title": "Hàng cùng frame khác slice: nền #EEF4FC, không có thanh bên trái",
+      "req_ids": [
+        "REQ-AI01BANG-FBTABLE-010"
+      ],
+      "covers": [],
+      "type": "happy",
+      "priority": "low",
+      "technique": "Phân vùng tương đương (hàng cùng frame nhưng khác slice đang xem)",
+      "preconditions": [
+        "AI-01 đã chọn, slice view bật; đang xem frame 12:00, slice 51/101."
+      ],
+      "test_data": [
+        "Region B: nhãn PN, Manual, frame 12:00, slice 46/101."
+      ],
+      "steps": [
+        {
+          "action": "Quan sát hàng B trong bảng.",
+          "expected": "Hàng B có nền #EEF4FC và không có thanh 3 px bên trái."
+        }
+      ],
+      "expected_result": "Hàng cùng frame 12:00 nhưng khác slice (46/101) có nền #EEF4FC và không có thanh bên trái.",
+      "source_refs": [
+        "§AI01BANG.5.5-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-FBTABLE-010-27",
+      "title": "Rê chuột lên hàng: region hiện viền 3 px không halo, lựa chọn không đổi, không tạo bước Undo",
+      "req_ids": [
+        "REQ-AI01BANG-FBTABLE-010"
+      ],
+      "covers": [],
+      "type": "happy",
+      "priority": "medium",
+      "technique": "Chuyển trạng thái (hover hàng khi có region khác đang được chọn)",
+      "preconditions": [
+        "AI-01 đã chọn, slice view bật; đang xem frame 12:00, slice 51/101.",
+        "Region B đang được chọn (click hàng B)."
+      ],
+      "test_data": [
+        "Region A: nhãn PN, polygon 4 đỉnh, frame 12:00, slice 51/101, không được chọn.",
+        "Region B: nhãn PN, frame 12:00, slice 51/101, không chồng A, đang được chọn."
+      ],
+      "steps": [
+        {
+          "action": "Rê chuột lên hàng A trong bảng (không click).",
+          "expected": "Region A hiện viền 3 px màu nhãn PN, không có dải trắng (halo); hàng B vẫn được chọn và region B vẫn có halo; frame và slice không đổi; không có bước Undo mới."
+        }
+      ],
+      "expected_result": "Hover hàng A: region A hiện viền 3 px màu nhãn, không halo; lựa chọn (B) không đổi; không tạo bước Undo.",
+      "source_refs": [
+        "§AI01BANG.5.5-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-FBTABLE-010-28",
+      "title": "Rê chuột lên hàng của region đang ẩn: không hiện gì trên ảnh",
+      "req_ids": [
+        "REQ-AI01BANG-FBTABLE-010"
+      ],
+      "covers": [],
+      "type": "happy",
+      "priority": "low",
+      "technique": "Phân vùng tương đương (hover hàng của region đang ẩn)",
+      "preconditions": [
+        "AI-01 đã chọn, slice view bật; đang xem frame 12:00, slice 51/101."
+      ],
+      "test_data": [
+        "Region C: nhãn PN, frame 12:00, slice 51/101, đang ẩn (icon mắt mờ)."
+      ],
+      "steps": [
+        {
+          "action": "Rê chuột lên hàng C trong bảng (không click).",
+          "expected": "Trên ảnh không hiện gì cho region C (không viền, không halo); frame và slice không đổi."
+        }
+      ],
+      "expected_result": "Hover hàng của region đang ẩn không hiển thị region C trên ảnh; không nhảy frame/slice.",
+      "source_refs": [
+        "§AI01BANG.5.5-p2"
+      ]
+    }
+  ],
+  "not_applicable": []
+}

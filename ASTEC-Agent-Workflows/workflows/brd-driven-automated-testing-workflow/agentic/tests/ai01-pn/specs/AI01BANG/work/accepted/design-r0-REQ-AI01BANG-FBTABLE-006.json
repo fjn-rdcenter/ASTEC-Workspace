@@ -1,0 +1,262 @@
+{
+  "req_id": "REQ-AI01BANG-FBTABLE-006",
+  "test_cases": [
+    {
+      "id": "TC-AI01BANG-FBTABLE-006-01",
+      "title": "Cột Slice hiển thị index/total cho region vẽ ở slice 51 trên 101 slice",
+      "req_ids": [
+        "REQ-AI01BANG-FBTABLE-006"
+      ],
+      "covers": [
+        "BR-AI01BANG-FBTABLE-006-1",
+        "AC-AI01BANG-FBTABLE-006-1"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "EP",
+      "preconditions": [
+        "Vừa chọn AI-01 PN, slice view bật.",
+        "Đang mở well 01 của dish TL3 DISH5, frame 10:00 có tổng 101 slice."
+      ],
+      "test_data": [
+        "Frame 10:00, slice 51 trên tổng 101 (hiển thị 51/101)",
+        "Công cụ Polygon, nhãn PN"
+      ],
+      "steps": [
+        {
+          "action": "Đưa slider slice tới slice 51 (hiển thị 51/101), chọn Polygon và PN.",
+          "expected": "Slider slice hiển thị 51/101."
+        },
+        {
+          "action": "Kéo vòng tròn trên ảnh (~50 px) để vẽ 1 region PN.",
+          "expected": "Region PN được tạo và có 1 hàng mới trong bảng feedback."
+        },
+        {
+          "action": "Nhìn ô Slice của hàng region vừa vẽ.",
+          "expected": "Ô Slice hiển thị đúng 51/101."
+        }
+      ],
+      "expected_result": "Ô Slice của hàng region vẽ ở slice 51 hiển thị đúng `51/101` (dạng index/total).",
+      "source_refs": [
+        "§AI01BANG.5.5-p1",
+        "§AI01BANG.5.5-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-FBTABLE-006-02",
+      "title": "Nhiều region cùng frame ở các slice khác nhau hiển thị index/total riêng",
+      "req_ids": [
+        "REQ-AI01BANG-FBTABLE-006"
+      ],
+      "covers": [
+        "BR-AI01BANG-FBTABLE-006-1"
+      ],
+      "type": "happy",
+      "priority": "medium",
+      "technique": "EP",
+      "preconditions": [
+        "Vừa chọn AI-01 PN, slice view bật.",
+        "Đang mở well 01 của dish TL3 DISH5, frame 10:00, tổng 101 slice; frame chưa có region."
+      ],
+      "test_data": [
+        "Region A: frame 10:00, slice 46 (46/101), Manual",
+        "Region B: frame 10:00, slice 51 (51/101), Manual"
+      ],
+      "steps": [
+        {
+          "action": "Đưa slider slice tới slice 46, vẽ region A bằng Polygon + PN.",
+          "expected": "Hàng A có ô Slice hiển thị 46/101."
+        },
+        {
+          "action": "Đưa slider slice tới slice 51, vẽ region B bằng Polygon + PN.",
+          "expected": "Hàng B có ô Slice hiển thị 51/101; hàng A vẫn hiển thị 46/101."
+        }
+      ],
+      "expected_result": "Mỗi hàng hiển thị index/total của slice riêng: hàng A `46/101`, hàng B `51/101`; hai ô không bị ghi đè hay dùng chung giá trị.",
+      "source_refs": [
+        "§AI01BANG.5.5-p1",
+        "§AI01BANG.5.5-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-FBTABLE-006-03",
+      "title": "Biên giá trị slice: slice đầu và slice cuối của tổng 101 slice",
+      "req_ids": [
+        "REQ-AI01BANG-FBTABLE-006"
+      ],
+      "covers": [
+        "BR-AI01BANG-FBTABLE-006-1"
+      ],
+      "type": "boundary",
+      "priority": "medium",
+      "technique": "BVA",
+      "preconditions": [
+        "Vừa chọn AI-01 PN, slice view bật.",
+        "Đang mở well 01 của dish TL3 DISH5, frame 10:00, tổng 101 slice; frame chưa có region."
+      ],
+      "test_data": [
+        "Slice đầu: slider ở slice nhỏ nhất (dự kiến 1/101)",
+        "Slice cuối: slider ở slice 101 (101/101)"
+      ],
+      "steps": [
+        {
+          "action": "Đưa slider slice về slice nhỏ nhất, vẽ region PN bằng Polygon + PN.",
+          "expected": "Ô Slice của hàng region hiển thị 1/101."
+        },
+        {
+          "action": "Đưa slider slice về slice 101, vẽ region PN thứ hai.",
+          "expected": "Ô Slice của hàng region hiển thị 101/101."
+        }
+      ],
+      "expected_result": "Slice đầu hiển thị `1/101` và slice cuối hiển thị `101/101`, cùng định dạng index/total. [CẦN XÁC NHẬN] Spec chưa nêu slice nhỏ nhất là 0 hay 1 và cách đánh số index; cần xác nhận giá trị hiển thị ở slice đầu.",
+      "source_refs": [
+        "§AI01BANG.5.5-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-FBTABLE-006-04",
+      "title": "Well chỉ có 1 slice: hiển thị index/total với total = 1",
+      "req_ids": [
+        "REQ-AI01BANG-FBTABLE-006"
+      ],
+      "covers": [
+        "BR-AI01BANG-FBTABLE-006-1"
+      ],
+      "type": "exception",
+      "priority": "low",
+      "technique": "error guessing",
+      "preconditions": [
+        "Vừa chọn AI-01 PN, slice view bật.",
+        "Đang mở well có frame chỉ có 1 slice (tổng = 1)."
+      ],
+      "test_data": [
+        "Frame có 1 slice duy nhất (slice 1 trên tổng 1)"
+      ],
+      "steps": [
+        {
+          "action": "Vẽ 1 region PN bằng Polygon + PN trên frame đó.",
+          "expected": "Hàng region được thêm vào bảng."
+        },
+        {
+          "action": "Nhìn ô Slice của hàng region.",
+          "expected": "[CẦN XÁC NHẬN] Ô Slice hiển thị theo định dạng index/total với total = 1."
+        }
+      ],
+      "expected_result": "[CẦN XÁC NHẬN] Spec chưa nêu cách hiển thị cột Slice khi tổng số slice là 1; kỳ vọng vẫn theo định dạng index/total (ví dụ `1/1`), cần QA lead xác nhận.",
+      "source_refs": [
+        "§AI01BANG.5.5-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-FBTABLE-006-05",
+      "title": "Sau khi rời well rồi quay lại, cột Slice của region vẫn giữ 51/101",
+      "req_ids": [
+        "REQ-AI01BANG-FBTABLE-006"
+      ],
+      "covers": [
+        "BR-AI01BANG-FBTABLE-006-1"
+      ],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "error guessing",
+      "preconditions": [
+        "Vừa chọn AI-01 PN, slice view bật.",
+        "Well 01 của dish TL3 DISH5 có region PN ở slice 51 trên 101 (hàng hiển thị 51/101)."
+      ],
+      "test_data": [
+        "Well 01 (region ở frame 10:00, slice 51/101)",
+        "Well 02 của cùng dish TL3 DISH5 (làm well khác)"
+      ],
+      "steps": [
+        {
+          "action": "Chọn well 02, rồi quay lại well 01.",
+          "expected": "Bảng của well 01 được tải lại."
+        },
+        {
+          "action": "Nhìn ô Slice của hàng region PN.",
+          "expected": "[CẦN XÁC NHẬN] Ô Slice vẫn hiển thị 51/101."
+        }
+      ],
+      "expected_result": "[CẦN XÁC NHẬN] Spec chưa nêu cột Slice sau khi đổi well rồi quay lại; kỳ vọng ô Slice vẫn `51/101` như trước khi rời well, cần QA lead xác nhận.",
+      "source_refs": [
+        "§AI01BANG.5.5-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-FBTABLE-006-06",
+      "title": "Annotator click hàng bảng: slider slice nhảy tới slice 51 và hiển thị 51/101",
+      "req_ids": [
+        "REQ-AI01BANG-FBTABLE-006"
+      ],
+      "covers": [
+        "BR-AI01BANG-FBTABLE-006-1"
+      ],
+      "type": "authorization",
+      "priority": "medium",
+      "technique": "authorization matrix",
+      "preconditions": [
+        "Vừa chọn AI-01 PN, slice view bật, vai trò Người dùng (annotator).",
+        "Frame 10:00 có region PN ở slice 51/101; slider đang ở slice 30."
+      ],
+      "test_data": [
+        "Hàng region có Slice = 51/101",
+        "Slider đang ở slice 30 (30/101)"
+      ],
+      "steps": [
+        {
+          "action": "Click hàng region có Slice 51/101 trong bảng.",
+          "expected": "Hàng được chọn và region được tô nổi bật trên ảnh."
+        },
+        {
+          "action": "Nhìn thanh slider slice và nhãn index/total bên cạnh.",
+          "expected": "Slider nhảy tới slice 51, nhãn hiển thị 51/101."
+        }
+      ],
+      "expected_result": "Annotator được phép click hàng để nhảy tới slice: slider slice và nhãn index/total chuyển sang `51/101`.",
+      "source_refs": [
+        "§AI01BANG.5.5-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-FBTABLE-006-07",
+      "title": "Annotator không ở edit mode không sửa được region: cột Slice vẫn 51/101",
+      "req_ids": [
+        "REQ-AI01BANG-FBTABLE-006"
+      ],
+      "covers": [
+        "BR-AI01BANG-FBTABLE-006-1"
+      ],
+      "type": "authorization",
+      "priority": "medium",
+      "technique": "authorization matrix",
+      "preconditions": [
+        "Vừa chọn AI-01 PN, chưa chọn component / label.",
+        "Frame 10:00 có region A (slice 51/101) và region B không chồng lên A; A không ở edit mode."
+      ],
+      "test_data": [
+        "Region A: slice 51/101, không ở edit mode",
+        "Region B: slice 51/101, không ở edit mode"
+      ],
+      "steps": [
+        {
+          "action": "Nhấn giữ 1 đỉnh của region A (không ở edit mode) và kéo.",
+          "expected": "Hình của region A không thay đổi."
+        },
+        {
+          "action": "Nhìn ô Slice của hàng region A.",
+          "expected": "Ô Slice vẫn hiển thị 51/101."
+        }
+      ],
+      "expected_result": "Thao tác sửa region không ở edit mode bị chặn: hình region A không đổi và ô Slice vẫn `51/101`.",
+      "source_refs": [
+        "§AI01BANG.5.5-p2"
+      ]
+    }
+  ],
+  "not_applicable": [
+    {
+      "type": "negative",
+      "reason": "Cột Slice chỉ hiển thị, không có ô nhập và người dùng không nhập giá trị slice (§AI01BANG.5.5-p1). Requirement không có đầu vào người dùng nào cho định dạng index/total nên không có đầu vào không hợp lệ để kiểm."
+    }
+  ]
+}

@@ -1,0 +1,447 @@
+{
+  "req_id": "REQ-AI01BANG-TIMELINE-003",
+  "test_cases": [
+    {
+      "id": "TC-AI01BANG-TIMELINE-003-01",
+      "title": "Vùng có ảnh được tô đậm, vùng chưa có ảnh tô nhạt trên dải Image availability",
+      "req_ids": ["REQ-AI01BANG-TIMELINE-003"],
+      "covers": ["BR-AI01BANG-TIMELINE-003-1", "AC-AI01BANG-TIMELINE-003-1"],
+      "type": "happy",
+      "priority": "high",
+      "technique": "EP (lớp có ảnh / lớp chưa có ảnh)",
+      "preconditions": [
+        "Timeline được hiển thị.",
+        "AI-01 đã chọn; dish DISH5 (TL3), well 01 có ảnh ở các frame từ 00:00 đến 120:00 và chưa có ảnh ở các frame từ 121:00 đến 240:00."
+      ],
+      "test_data": [
+        "Dish DISH5 (TL3), well 01, AI-01",
+        "Frame có ảnh: 00:00 đến 120:00 (0–120 h)",
+        "Frame chưa có ảnh: 121:00 đến 240:00 (121–240 h)"
+      ],
+      "steps": [
+        {
+          "action": "Mở Timeline (0–240 h) ở well 01 và nhìn dải Image availability ở Y 53–59.",
+          "expected": "Dải Image availability hiển thị ở Y 53–59, nằm giữa Phase band (31–53) và Hour axis (62–80)."
+        },
+        {
+          "action": "Quan sát đoạn 0–120 h trên dải.",
+          "expected": "Đoạn 0–120 h được tô đậm (màu đã có ảnh)."
+        },
+        {
+          "action": "Quan sát đoạn 120–240 h trên dải.",
+          "expected": "Đoạn 120–240 h được tô nhạt (màu chưa có ảnh)."
+        }
+      ],
+      "expected_result": "Dải Y 53–59 của well 01: đoạn 0–120 h tô đậm (có ảnh), đoạn 120–240 h tô nhạt (chưa có ảnh). Quy tắc xác định vùng \"có ảnh\" theo frame đầu–cuối hay từng frame: [CẦN XÁC NHẬN] theo Q-AI01BANG-004.",
+      "source_refs": [
+        "§AI01BANG.3.1-p2",
+        "§AI01BANG.3.1-p3"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-003-02",
+      "title": "Dải Image availability đổi theo giếng đang chọn",
+      "req_ids": ["REQ-AI01BANG-TIMELINE-003"],
+      "covers": ["BR-AI01BANG-TIMELINE-003-1", "AC-AI01BANG-TIMELINE-003-1"],
+      "type": "happy",
+      "priority": "high",
+      "technique": "EP (so sánh hai giếng có tập ảnh khác nhau)",
+      "preconditions": [
+        "Timeline được hiển thị.",
+        "AI-01 đã chọn; dish DISH5 (TL3) có well 01 và well 02 với tập ảnh khác nhau."
+      ],
+      "test_data": [
+        "Well 01: có ảnh 00:00–120:00, chưa có ảnh 121:00–240:00",
+        "Well 02: có ảnh đủ từ 00:00 đến 240:00"
+      ],
+      "steps": [
+        {
+          "action": "Chọn well 01 và nhìn dải Image availability.",
+          "expected": "Đoạn 0–120 h tô đậm, đoạn 121–240 h tô nhạt."
+        },
+        {
+          "action": "Chọn well 02 và nhìn dải Image availability.",
+          "expected": "Toàn bộ dải 0–240 h tô đậm; không còn đoạn nhạt."
+        },
+        {
+          "action": "Chọn lại well 01 và nhìn dải Image availability.",
+          "expected": "Dải trở về đúng như bước 1: 0–120 h đậm, 121–240 h nhạt."
+        }
+      ],
+      "expected_result": "Mỗi giếng hiển thị đúng vùng đậm/nhạt của chính giếng đó: well 01 đậm 0–120 h và nhạt 121–240 h; well 02 đậm toàn dải 0–240 h; quay lại well 01 thì hiển thị đúng như trước.",
+      "source_refs": [
+        "§AI01BANG.3.1-p2",
+        "§AI01BANG.3.1-p3"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-003-03",
+      "title": "Giếng chưa có ảnh nào: toàn bộ dải Image availability tô nhạt",
+      "req_ids": ["REQ-AI01BANG-TIMELINE-003"],
+      "covers": ["BR-AI01BANG-TIMELINE-003-1", "AC-AI01BANG-TIMELINE-003-1"],
+      "type": "negative",
+      "priority": "medium",
+      "technique": "EP (lớp không có ảnh nào)",
+      "preconditions": [
+        "Timeline được hiển thị.",
+        "AI-01 đã chọn; dish DISH5 (TL3), well 04 chưa có ảnh ở frame nào trong 0–240 h."
+      ],
+      "test_data": [
+        "Dish DISH5 (TL3), well 04, AI-01",
+        "Số frame có ảnh: 0"
+      ],
+      "steps": [
+        {
+          "action": "Chọn well 04 và nhìn dải Image availability ở Y 53–59.",
+          "expected": "Toàn bộ dải từ 0 đến 240 h được tô nhạt (chưa có ảnh); không có đoạn đậm."
+        }
+      ],
+      "expected_result": "Dải Image availability của well 04 tô nhạt trên toàn bộ 0–240 h, không có đoạn đậm.",
+      "source_refs": [
+        "§AI01BANG.3.1-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-003-04",
+      "title": "Frame có giờ ngoài khoảng 0–240 h: cách hiển thị dải chưa được spec quy định",
+      "req_ids": ["REQ-AI01BANG-TIMELINE-003"],
+      "covers": [],
+      "type": "negative",
+      "priority": "high",
+      "technique": "EP (lớp giờ ngoài khoảng hợp lệ) / error guessing",
+      "preconditions": [
+        "Timeline được hiển thị.",
+        "AI-01 đã chọn; well 05 có một frame ở 240:30 (ngoài 240 h)."
+      ],
+      "test_data": [
+        "Dish DISH5 (TL3), well 05, AI-01",
+        "Frame có giờ 240:30 (> 240 h)"
+      ],
+      "steps": [
+        {
+          "action": "Chọn well 05 và nhìn dải Image availability ở Y 53–59.",
+          "expected": "[CẦN XÁC NHẬN] Spec chưa nêu dải hiển thị thế nào khi frame có giờ > 240 h (Q-AI01BANG-004)."
+        }
+      ],
+      "expected_result": "[CẦN XÁC NHẬN] Spec chưa nêu cách tô đậm/nhạt của dải khi có frame ở giờ > 240 h hoặc < 0 (Q-AI01BANG-004).",
+      "source_refs": [
+        "§AI01BANG.3.1-p2",
+        "§AI01BANG.3.1-p3"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-003-05",
+      "title": "Biên dọc của dải Image availability: Y 53 và Y 59",
+      "req_ids": ["REQ-AI01BANG-TIMELINE-003"],
+      "covers": [],
+      "type": "boundary",
+      "priority": "medium",
+      "technique": "BVA (biên trên và biên dưới của dải Y)",
+      "preconditions": [
+        "Timeline được hiển thị.",
+        "AI-01 đã chọn; well 01 như TC-AI01BANG-TIMELINE-003-01 (có ảnh 0–120 h)."
+      ],
+      "test_data": [
+        "Hàng pixel Y = 52, 53, 59, 60 (đo trên ảnh chụp màn hình ở cùng độ phóng)"
+      ],
+      "steps": [
+        {
+          "action": "Đo màu ở hàng pixel Y = 52 tại đoạn 0–120 h.",
+          "expected": "Hàng 52 không thuộc dải Image availability (thuộc Phase band 31–53)."
+        },
+        {
+          "action": "Đo màu ở hàng pixel Y = 53 và Y = 59 tại đoạn 0–120 h.",
+          "expected": "Hàng 53 và 59 có màu đậm của dải Image availability. [CẦN XÁC NHẬN] Pixel 53 vừa nằm trong Phase band (31–53) vừa nằm trong dải này; spec không nói pixel nào thuộc dải nào."
+        },
+        {
+          "action": "Đo màu ở hàng pixel Y = 60 tại đoạn 0–120 h.",
+          "expected": "[CẦN XÁC NHẬN] Hàng 60 không thuộc dải Image availability; spec không nêu nội dung khoảng Y 60–61 giữa dải và Hour axis (62–80)."
+        }
+      ],
+      "expected_result": "Dải Image availability chiếm hàng pixel 53 đến 59; hàng 52 và 60 không nằm trong dải. [CẦN XÁC NHẬN] Pixel 53 thuộc Phase band (31–53) hay dải này, và nội dung khoảng Y 60–61.",
+      "source_refs": [
+        "§AI01BANG.3.1-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-003-06",
+      "title": "Biên ngang của dải: frame 0 h và frame 240 h",
+      "req_ids": ["REQ-AI01BANG-TIMELINE-003"],
+      "covers": ["AC-AI01BANG-TIMELINE-003-1"],
+      "type": "boundary",
+      "priority": "medium",
+      "technique": "BVA (mốc min 0 h và max 240 h)",
+      "preconditions": [
+        "Timeline được hiển thị.",
+        "AI-01 đã chọn; well 02 có ảnh đủ 0–240 h (như TC-AI01BANG-TIMELINE-003-02)."
+      ],
+      "test_data": [
+        "Well 02, AI-01",
+        "Frame đầu 00:00 (0 h), frame cuối 240:00 (240 h)",
+        "Chiều rộng widget Timeline = W px (đo trên màn hình)"
+      ],
+      "steps": [
+        {
+          "action": "Đo điểm bắt đầu tô đậm của dải tại 0 h (x theo công thức 8 + hours × (W − 16) / 240).",
+          "expected": "Dải đậm bắt đầu tại x = 8 px."
+        },
+        {
+          "action": "Đo điểm kết thúc tô đậm của dải tại 240 h.",
+          "expected": "Dải đậm kết thúc tại x = W − 8 px; không có đoạn nhạt ở hai đầu."
+        }
+      ],
+      "expected_result": "Dải Image availability của well 02 chạy từ x = 8 px (0 h) đến x = W − 8 px (240 h), tô đậm trên toàn đoạn.",
+      "source_refs": [
+        "§AI01BANG.3.1-p2",
+        "§AI01BANG.3.1-p3"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-003-07",
+      "title": "Ranh giới đậm/nhạt tại frame có ảnh cuối và frame chưa có ảnh đầu",
+      "req_ids": ["REQ-AI01BANG-TIMELINE-003"],
+      "covers": ["BR-AI01BANG-TIMELINE-003-1", "AC-AI01BANG-TIMELINE-003-1"],
+      "type": "boundary",
+      "priority": "high",
+      "technique": "BVA (biên chuyển đổi có ảnh / chưa có ảnh)",
+      "preconditions": [
+        "Timeline được hiển thị.",
+        "AI-01 đã chọn; well 01 có ảnh đến frame 120:00 và frame liền sau 121:00 chưa có ảnh."
+      ],
+      "test_data": [
+        "Well 01, AI-01",
+        "Frame cuối có ảnh: 120:00",
+        "Frame đầu chưa có ảnh: 121:00"
+      ],
+      "steps": [
+        {
+          "action": "Đặt frame hiện tại ở 120:00 và nhìn vị trí kết thúc đoạn đậm trên dải.",
+          "expected": "[CẦN XÁC NHẬN] Đoạn đậm kết thúc ngay sau 120:00 hay muộn hơn, phụ thuộc quy tắc xác định vùng có ảnh (Q-AI01BANG-004)."
+        },
+        {
+          "action": "Đặt frame hiện tại ở 121:00 và nhìn vị trí bắt đầu đoạn nhạt trên dải.",
+          "expected": "[CẦN XÁC NHẬN] Đoạn nhạt bắt đầu ngay sau 120:00 hay muộn hơn; spec chưa nêu."
+        }
+      ],
+      "expected_result": "[CẦN XÁC NHẬN] Vị trí ranh giới đậm/nhạt giữa 120:00 và 121:00 chưa được spec quy định (Q-AI01BANG-004). Phần còn lại của dải hiển thị đúng: 0–120 h đậm, sau đó nhạt.",
+      "source_refs": [
+        "§AI01BANG.3.1-p2",
+        "§AI01BANG.3.1-p3"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-003-08",
+      "title": "Dải có hiển thị chữ 画像あり / 画像なし hay không",
+      "req_ids": ["REQ-AI01BANG-TIMELINE-003"],
+      "covers": [],
+      "type": "happy",
+      "priority": "low",
+      "technique": "Kiểm tra theo điểm mơ hồ của spec",
+      "preconditions": [
+        "Timeline được hiển thị.",
+        "AI-01 đã chọn; well 01 như TC-AI01BANG-TIMELINE-003-01."
+      ],
+      "test_data": [
+        "Dish DISH5 (TL3), well 01, AI-01"
+      ],
+      "steps": [
+        {
+          "action": "Nhìn dải Image availability ở well 01, kể cả khi rê chuột lên đoạn đậm và đoạn nhạt.",
+          "expected": "[CẦN XÁC NHẬN] Spec chưa nêu dải có hiển thị chữ 画像あり / 画像なし trên dải hay không."
+        }
+      ],
+      "expected_result": "[CẦN XÁC NHẬN] Spec chưa nêu có hiển thị chữ 画像あり / 画像なし trên dải Image availability hay không.",
+      "source_refs": [
+        "§AI01BANG.3.1-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-003-09",
+      "title": "Người dùng (annotator) nhìn thấy phân biệt đậm/nhạt và xem tooltip khi hover",
+      "req_ids": ["REQ-AI01BANG-TIMELINE-003"],
+      "covers": ["BR-AI01BANG-TIMELINE-003-1", "AC-AI01BANG-TIMELINE-003-1"],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Phân quyền (vai trò được phép: Người dùng (annotator))",
+      "preconditions": [
+        "Timeline được hiển thị.",
+        "Vai trò Người dùng (annotator); AI-01 đã chọn; well 01 như TC-AI01BANG-TIMELINE-003-01."
+      ],
+      "test_data": [
+        "Vai trò: Người dùng (annotator)",
+        "Dish DISH5 (TL3), well 01, AI-01",
+        "Điểm hover: đoạn đậm tại 60:00"
+      ],
+      "steps": [
+        {
+          "action": "Người dùng (annotator) mở well 01 và nhìn dải Image availability.",
+          "expected": "Đoạn 0–120 h đậm, đoạn 121–240 h nhạt."
+        },
+        {
+          "action": "Rê chuột lên đoạn đậm tại 60:00 trên dải.",
+          "expected": "Tooltip hiển thị `HH:MM · Frame n/N` của frame gần con trỏ, kèm mark dưới con trỏ (nếu có)."
+        }
+      ],
+      "expected_result": "Annotator thấy dải phân biệt đậm (có ảnh) và nhạt (chưa có ảnh) đúng như TC-AI01BANG-TIMELINE-003-01, và hover được tooltip theo §3.1.",
+      "source_refs": [
+        "§AI01BANG.3.1-p2",
+        "§AI01BANG.3.1-p4"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-003-10",
+      "title": "Annotator click vào vùng mờ trước frame đầu trên dải bị bỏ qua",
+      "req_ids": ["REQ-AI01BANG-TIMELINE-003"],
+      "covers": [],
+      "type": "authorization",
+      "priority": "medium",
+      "technique": "Phân quyền (hành động bị cấm: click vùng mờ)",
+      "preconditions": [
+        "Timeline được hiển thị.",
+        "Vai trò Người dùng (annotator); AI-01 đã chọn; well 03 có frame đầu 12:00 và frame cuối 230:00, frame hiện tại 100:00."
+      ],
+      "test_data": [
+        "Vai trò: Người dùng (annotator)",
+        "Dish DISH5 (TL3), well 03, AI-01",
+        "Điểm click: vùng mờ trước frame đầu, ví dụ 05:00"
+      ],
+      "steps": [
+        {
+          "action": "Người dùng (annotator) click lên vùng mờ trước frame đầu (05:00) trên dải Image availability.",
+          "expected": "Click bị bỏ qua: frame hiện tại vẫn là 100:00, marker không nhảy, dải không đổi."
+        }
+      ],
+      "expected_result": "Click vào vùng mờ trước frame đầu bị bỏ qua; frame hiện tại không đổi.",
+      "source_refs": [
+        "§AI01BANG.3.1-p4"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-003-11",
+      "title": "Annotator không kéo được đường 現在 xuyên qua dải Image availability",
+      "req_ids": ["REQ-AI01BANG-TIMELINE-003"],
+      "covers": [],
+      "type": "authorization",
+      "priority": "medium",
+      "technique": "Phân quyền (hành động bị cấm: kéo đường 現在)",
+      "preconditions": [
+        "Timeline được hiển thị.",
+        "Vai trò Người dùng (annotator); AI-01 đã chọn; well 01 như TC-AI01BANG-TIMELINE-003-01; frame hiện tại 60:00."
+      ],
+      "test_data": [
+        "Vai trò: Người dùng (annotator)",
+        "Dish DISH5 (TL3), well 01, AI-01",
+        "Đường 現在 đang ở vị trí 186h (ví dụ 現在 : 186h)"
+      ],
+      "steps": [
+        {
+          "action": "Người dùng (annotator) press và kéo đường 現在 (qua dải Image availability) sang phải.",
+          "expected": "Đường 現在 không di chuyển; giá trị `現在 : 186h` không đổi; frame hiện tại vẫn là 60:00."
+        }
+      ],
+      "expected_result": "Đường 現在 không kéo được; giá trị 現在 và frame hiện tại không đổi.",
+      "source_refs": [
+        "§AI01BANG.3.1-p3",
+        "§AI01BANG.3.1-p4"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-003-12",
+      "title": "Không tải được dữ liệu ảnh của giếng: dải hiển thị ra sao chưa được spec quy định",
+      "req_ids": ["REQ-AI01BANG-TIMELINE-003"],
+      "covers": [],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "Error guessing (lỗi tích hợp / timeout khi tải dữ liệu ảnh)",
+      "preconditions": [
+        "Timeline được hiển thị.",
+        "AI-01 đã chọn; dữ liệu ảnh của well 06 không tải được (mất kết nối hoặc timeout)."
+      ],
+      "test_data": [
+        "Dish DISH5 (TL3), well 06, AI-01",
+        "Điều kiện: mất kết nối khi tải dữ liệu ảnh của well 06"
+      ],
+      "steps": [
+        {
+          "action": "Chọn well 06 khi dữ liệu ảnh không tải được và nhìn dải Image availability.",
+          "expected": "[CẦN XÁC NHẬN] Spec chưa nêu dải hiển thị thế nào khi không có dữ liệu ảnh (tô nhạt toàn bộ, ẩn dải, hay thông báo)."
+        }
+      ],
+      "expected_result": "[CẦN XÁC NHẬN] Spec chưa nêu hành vi của dải Image availability khi không tải được dữ liệu ảnh.",
+      "source_refs": [
+        "§AI01BANG.3.1-p2",
+        "§AI01BANG.3.1-p7"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-003-13",
+      "title": "Dải repaint theo dữ liệu ảnh mới khi model thay đổi",
+      "req_ids": ["REQ-AI01BANG-TIMELINE-003"],
+      "covers": ["BR-AI01BANG-TIMELINE-003-1", "AC-AI01BANG-TIMELINE-003-1"],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "State transition (dữ liệu ảnh của giếng thay đổi)",
+      "preconditions": [
+        "Timeline được hiển thị.",
+        "AI-01 đã chọn; well 01 ban đầu có ảnh 0–120 h; sau đó tập ảnh của well 01 đổi thành 0–60 h."
+      ],
+      "test_data": [
+        "Dish DISH5 (TL3), well 01, AI-01",
+        "Tập ảnh ban đầu: 00:00–120:00",
+        "Tập ảnh mới: 00:00–60:00"
+      ],
+      "steps": [
+        {
+          "action": "Nhìn dải Image availability của well 01 trước khi tập ảnh thay đổi.",
+          "expected": "Đoạn 0–120 h tô đậm, đoạn 121–240 h tô nhạt."
+        },
+        {
+          "action": "Tập ảnh của well 01 đổi thành 0–60 h, rồi nhìn lại dải.",
+          "expected": "Dải được vẽ lại ngay: đoạn 0–60 h đậm, đoạn sau 60 h nhạt; không còn đoạn đậm ở 61–120 h."
+        }
+      ],
+      "expected_result": "Sau khi dữ liệu ảnh thay đổi, dải Image availability được vẽ lại theo tập ảnh mới (0–60 h đậm, sau đó nhạt), không giữ màu cũ.",
+      "source_refs": [
+        "§AI01BANG.3.1-p2",
+        "§AI01BANG.3.1-p7"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-003-14",
+      "title": "Đổi giếng khi đang kéo marker: dải hiển thị theo giếng mới",
+      "req_ids": ["REQ-AI01BANG-TIMELINE-003"],
+      "covers": ["AC-AI01BANG-TIMELINE-003-1"],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "State transition (đổi well trong lúc drag)",
+      "preconditions": [
+        "Timeline được hiển thị.",
+        "AI-01 đã chọn; well 01 có ảnh 0–120 h; well 02 có ảnh đủ 0–240 h; marker đang ở 60:00."
+      ],
+      "test_data": [
+        "Well 01 và well 02, AI-01",
+        "Marker kéo từ 60:00 tới 100:00 (chưa thả)"
+      ],
+      "steps": [
+        {
+          "action": "Nhấn giữ marker ở 60:00 và kéo sang 100:00, chưa thả chuột.",
+          "expected": "Marker bám theo con trỏ; dải hiển thị đúng của well 01."
+        },
+        {
+          "action": "Trong lúc đang kéo, chọn well 02.",
+          "expected": "Thao tác kéo kết thúc; không yêu cầu frame nào của danh sách frame cũ (well 01)."
+        },
+        {
+          "action": "Thả chuột.",
+          "expected": "Không có frame mới được yêu cầu theo vị trí kéo cũ; dải hiển thị theo well 02: toàn bộ 0–240 h tô đậm."
+        }
+      ],
+      "expected_result": "Khi đổi giếng trong lúc kéo marker, kéo kết thúc không yêu cầu frame của giếng cũ; dải Image availability hiển thị đúng dữ liệu của well 02 (đậm toàn dải).",
+      "source_refs": [
+        "§AI01BANG.3.1-p4",
+        "§AI01BANG.3.1-p2"
+      ]
+    }
+  ],
+  "not_applicable": []
+}

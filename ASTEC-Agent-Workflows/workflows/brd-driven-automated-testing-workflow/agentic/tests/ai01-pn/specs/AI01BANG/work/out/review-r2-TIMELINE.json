@@ -1,0 +1,364 @@
+{
+  "findings": [
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-AI01BANG-TIMELINE-002",
+      "tc_ids": ["TC-AI01BANG-TIMELINE-001-07", "TC-AI01BANG-TIMELINE-002-06"],
+      "detail": "Cả hai case cùng kiểm vạch Hour axis ở Y 61, 62, 80, 81 theo biên Y 62–80 của §3.1-p2, cùng kết quả mong đợi. 001-07 gắn BR-001-1 và 002-06 gắn BR-002-2 nhưng không có điều kiện hay dữ liệu nào khác nhau.",
+      "suggestion": "Giữ TC-AI01BANG-TIMELINE-002-06 và bỏ TC-AI01BANG-TIMELINE-001-07 (hoặc gộp phần thứ tự dải vào 001-03).",
+      "source_refs": ["§AI01BANG.3.1-p2"]
+    },
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-AI01BANG-TIMELINE-001",
+      "tc_ids": ["TC-AI01BANG-TIMELINE-001-05", "TC-AI01BANG-TIMELINE-002-05", "TC-AI01BANG-TIMELINE-003-05"],
+      "detail": "Ba case cùng kiểm biên Y = 53 giữa Phase band (31–53) và Image availability (53–59). Cả ba đều dừng ở cùng câu [CẦN XÁC NHẬN] về quyền sở hữu pixel 53, nên không tăng độ phủ.",
+      "suggestion": "Giữ TC-AI01BANG-TIMELINE-001-05 (gắn AC-001-2) và bỏ 002-05, 003-05. Ghi câu hỏi về pixel 53 một lần vào câu hỏi mở của spec.",
+      "source_refs": ["§AI01BANG.3.1-p2"]
+    },
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-AI01BANG-TIMELINE-004",
+      "tc_ids": ["TC-AI01BANG-TIMELINE-002-02", "TC-AI01BANG-TIMELINE-004-02"],
+      "detail": "Cả hai kiểm ba ranh giới 20 h, 68 h, 168 h ở width 1000 px với cùng giá trị 90 / 286,8 / 696,8 px và cùng công thức §3.1-p3. 004-02 chỉ khác ở req_id.",
+      "suggestion": "Giữ TC-AI01BANG-TIMELINE-002-02 (gắn AC-002-1) và bỏ TC-AI01BANG-TIMELINE-004-02, hoặc đổi 004-02 thành kiểm công thức cho marker và vạch khác (không lặp ranh giới giai đoạn).",
+      "source_refs": ["§AI01BANG.3.1-p2", "§AI01BANG.3.1-p3"]
+    },
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-AI01BANG-TIMELINE-004",
+      "tc_ids": ["TC-AI01BANG-TIMELINE-002-04", "TC-AI01BANG-TIMELINE-004-07", "TC-AI01BANG-TIMELINE-004-08"],
+      "detail": "004-07 (hours = 0 cho x = 8) trùng bước đo vạch 0 h của 002-04. 004-08 (hours = 240 cho x = W − 8) trùng bước đo vạch 240 h của 002-04, chỉ khác width 800 px.",
+      "suggestion": "Giữ 004-07 và 004-08 làm case công thức biên và bỏ hai bước đo vạch 0 h / 240 h trùng trong 002-04; 002-04 chỉ giữ kiểm không có vạch ngoài mép.",
+      "source_refs": ["§AI01BANG.3.1-p3"]
+    },
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-AI01BANG-TIMELINE-005",
+      "tc_ids": ["TC-AI01BANG-TIMELINE-005-06", "TC-AI01BANG-TIMELINE-003-11", "TC-AI01BANG-TIMELINE-004-16", "TC-AI01BANG-TIMELINE-015-10", "TC-AI01BANG-TIMELINE-016-09", "TC-AI01BANG-TIMELINE-017-07", "TC-AI01BANG-TIMELINE-018-12", "TC-AI01BANG-TIMELINE-019-12", "TC-AI01BANG-TIMELINE-020-07", "TC-AI01BANG-TIMELINE-021-14"],
+      "detail": "Mười case cùng kiểm một lớp tương đương: press và kéo trên đường 現在 không làm đổi vị trí đường và frame hiện tại (BR-005-2, §3.1-p4). Các case này nằm ở nhiều requirement khác nhau; 016-09, 017-07, 019-12, 020-07 có covers rỗng hoặc gắn BR không phải của chúng; 004-16 khai báo AC-004-2 nhưng không kiểm công thức.",
+      "suggestion": "Giữ TC-AI01BANG-TIMELINE-005-06 làm case chuẩn cho REQ-005. Bỏ các case còn lại, hoặc giữ một case ở REQ-015 nếu cần kiểm thứ tự ưu tiên giữa marker và đường 現在 khi cùng vùng.",
+      "source_refs": ["§AI01BANG.3.1-p4"]
+    },
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-AI01BANG-TIMELINE-021",
+      "tc_ids": ["TC-AI01BANG-TIMELINE-021-01", "TC-AI01BANG-TIMELINE-008-07", "TC-AI01BANG-TIMELINE-012-13", "TC-AI01BANG-TIMELINE-019-06", "TC-AI01BANG-TIMELINE-021-12", "TC-AI01BANG-TIMELINE-021-09"],
+      "detail": "Cùng quy tắc D-60: Esc trong lúc kéo đưa marker về frame trước khi press và frame đó được yêu cầu. 021-12 chỉ thêm nhãn vai trò annotator mà spec không có ma trận quyền cho thao tác này. 021-09 chỉ đổi frame đầu thành frame cuối 18:30.",
+      "suggestion": "Giữ TC-AI01BANG-TIMELINE-021-01 làm case chuẩn. Bỏ 008-07, 012-13, 019-06, 021-12; giữ 021-09 chỉ nếu muốn kiểm biên frame cuối, và gộp vào 021-01 như một bước.",
+      "source_refs": ["§AI01BANG.3.1-p4"]
+    },
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-AI01BANG-TIMELINE-022",
+      "tc_ids": ["TC-AI01BANG-TIMELINE-010-16", "TC-AI01BANG-TIMELINE-011-08", "TC-AI01BANG-TIMELINE-012-11", "TC-AI01BANG-TIMELINE-015-12", "TC-AI01BANG-TIMELINE-016-10", "TC-AI01BANG-TIMELINE-017-09", "TC-AI01BANG-TIMELINE-018-13", "TC-AI01BANG-TIMELINE-019-13", "TC-AI01BANG-TIMELINE-021-15"],
+      "detail": "Quy tắc D-63 (mất kích hoạt cửa sổ giữa lúc kéo thì kết thúc kéo như release tại frame snap cuối) được kiểm ở 9 case thuộc 8 requirement khác nhau, kết quả gần như giống nhau. Nhiều case khai báo covers của requirement khác (ví dụ 010-16 khai BR-010-1).",
+      "suggestion": "Giữ TC-AI01BANG-TIMELINE-022-01 và 022-02 (owner của BR-022-1 và điều kiện con trỏ ngoài timeline). Bỏ 9 case còn lại; nếu cần kiểm riêng ngưỡng scrub khi mất focus thì giữ 017-09 và ghi rõ vào covers.",
+      "source_refs": ["§AI01BANG.3.1-p4"]
+    },
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-AI01BANG-TIMELINE-022",
+      "tc_ids": ["TC-AI01BANG-TIMELINE-003-14", "TC-AI01BANG-TIMELINE-010-15", "TC-AI01BANG-TIMELINE-012-12", "TC-AI01BANG-TIMELINE-015-11", "TC-AI01BANG-TIMELINE-016-11", "TC-AI01BANG-TIMELINE-019-14", "TC-AI01BANG-TIMELINE-021-16", "TC-AI01BANG-TIMELINE-025-14"],
+      "detail": "Ngoại lệ D-63 'đổi giếng hoặc dish khi đang kéo thì kết thúc kéo, không yêu cầu frame nào' được kiểm lặp ở 8 case ngoài hai case của owner (022-04, 022-05). 016-11 và 015-11 có covers rỗng.",
+      "suggestion": "Giữ TC-AI01BANG-TIMELINE-022-04 (đổi giếng) và 022-05 (đổi dish). Bỏ 8 case còn lại; 025-14 chỉ giữ phần repaint label lane sau đổi well nếu có câu hỏi mở riêng.",
+      "source_refs": ["§AI01BANG.3.1-p4"]
+    },
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-AI01BANG-TIMELINE-010",
+      "tc_ids": ["TC-AI01BANG-TIMELINE-010-13", "TC-AI01BANG-TIMELINE-010-14", "TC-AI01BANG-TIMELINE-003-10", "TC-AI01BANG-TIMELINE-006-11", "TC-AI01BANG-TIMELINE-012-10", "TC-AI01BANG-TIMELINE-014-12", "TC-AI01BANG-TIMELINE-018-11"],
+      "detail": "Quy tắc BR-010-3 (click vào vùng mờ bị bỏ qua) được kiểm ở 7 case với cùng kết quả 'frame không đổi'. Các case nằm ở REQ-003, REQ-006, REQ-012, REQ-014, REQ-018 nhưng không kiểm thêm điều kiện nào.",
+      "suggestion": "Giữ TC-AI01BANG-TIMELINE-010-13 (vùng mờ trước frame đầu) và 010-14 (vùng mờ sau frame cuối). Bỏ 003-10, 006-11, 012-10, 014-12, 018-11 hoặc gộp vào case của requirement sở hữu.",
+      "source_refs": ["§AI01BANG.3.1-p4"]
+    },
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-AI01BANG-TIMELINE-012",
+      "tc_ids": ["TC-AI01BANG-TIMELINE-012-01", "TC-AI01BANG-TIMELINE-012-02", "TC-AI01BANG-TIMELINE-012-09", "TC-AI01BANG-TIMELINE-010-12"],
+      "detail": "Cùng quy tắc click-to-navigate (press trong vùng hợp lệ ngoài hit area nhảy tới frame gần nhất, nhả không kéo là click). 012-02 trùng bước nhả chuột của 012-01. 012-09 và 010-12 chỉ đổi điểm nhấn và gắn nhãn phân quyền không có ma trận quyền.",
+      "suggestion": "Giữ TC-AI01BANG-TIMELINE-012-01 và gộp 012-02 vào đó như bước nhả. Bỏ 012-09 và 010-12.",
+      "source_refs": ["§AI01BANG.3.1-p4"]
+    },
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-AI01BANG-TIMELINE-019",
+      "tc_ids": ["TC-AI01BANG-TIMELINE-019-03", "TC-AI01BANG-TIMELINE-019-04", "TC-AI01BANG-TIMELINE-019-11"],
+      "detail": "Ba case kiểm lại hành vi đã có ở REQ-011: hover tooltip bị chặn khi đang kéo (owner 011-06), hover khôi phục sau khi thả (owner 011-07), và hover chỉ hiện tooltip hover (owner 011-02). Đây là cùng một quy tắc §3.1-p4.",
+      "suggestion": "Giữ 019-01, 019-02, 019-05 cho tooltip kéo của REQ-019 và bỏ 019-03, 019-04, 019-11 vì đã có owner ở REQ-011.",
+      "source_refs": ["§AI01BANG.3.1-p3", "§AI01BANG.3.1-p4"]
+    },
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-AI01BANG-TIMELINE-020",
+      "tc_ids": ["TC-AI01BANG-TIMELINE-013-11", "TC-AI01BANG-TIMELINE-019-15", "TC-AI01BANG-TIMELINE-020-08", "TC-AI01BANG-TIMELINE-020-09", "TC-AI01BANG-TIMELINE-024-06"],
+      "detail": "Quy tắc BR-020-1 (đang kéo thì đổi frame từ bên ngoài không làm marker nhảy) được kiểm lặp ở 5 case ngoài 020-01 và 020-02. Hai case 020-01 và 020-02 cũng kiểm cùng kết quả với tác nhân khác nhau (phím ←/→ và slider).",
+      "suggestion": "Giữ TC-AI01BANG-TIMELINE-020-01 (phím ←/→) và 020-02 (slider). Bỏ 013-11, 019-15, 020-08 và 024-06; giữ 020-09 chỉ nếu muốn kiểm nguồn hàng bảng, vì case này còn [CẦN XÁC NHẬN].",
+      "source_refs": ["§AI01BANG.3.1-p4"]
+    },
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-AI01BANG-TIMELINE-013",
+      "tc_ids": ["TC-AI01BANG-TIMELINE-013-02", "TC-AI01BANG-TIMELINE-013-03", "TC-AI01BANG-TIMELINE-013-09", "TC-AI01BANG-TIMELINE-020-03", "TC-AI01BANG-TIMELINE-020-04", "TC-AI01BANG-TIMELINE-020-05"],
+      "detail": "Quy tắc BR-013-2 (khi không kéo, marker theo mọi cách đổi frame) được kiểm hai lần: 013-02 / 013-03 / 013-09 và 020-03 / 020-04 / 020-05 cho cùng slider, phím ←/→, click hàng bảng.",
+      "suggestion": "Giữ 013-02 (slider), 013-03 (←/→), 013-09 (hàng bảng) làm owner. Bỏ 020-03, 020-04, 020-05 hoặc đổi chúng thành kiểm riêng điều kiện không kéo sau khi thả chuột.",
+      "source_refs": ["§AI01BANG.3.1-p4"]
+    },
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-AI01BANG-TIMELINE-018",
+      "tc_ids": ["TC-AI01BANG-TIMELINE-010-03", "TC-AI01BANG-TIMELINE-018-03", "TC-AI01BANG-TIMELINE-012-04", "TC-AI01BANG-TIMELINE-018-02", "TC-AI01BANG-TIMELINE-014-01", "TC-AI01BANG-TIMELINE-018-04"],
+      "detail": "Kiểu con trỏ theo vùng (D-62) được kiểm lặp: 010-03 và 018-03 cùng kiểm hover vùng mờ thành not-allowed; 012-04 và 018-02 cùng kiểm hover vùng hợp lệ thành pointing hand; 014-01 và 018-04 cùng kiểm closed hand khi kéo.",
+      "suggestion": "Giữ REQ-018 làm owner của con trỏ (018-01 đến 018-04). Trong 010-03, 012-04, 014-01 bỏ phần kiểm con trỏ và chỉ giữ hành vi chính của requirement đó.",
+      "source_refs": ["§AI01BANG.3.1-p4"]
+    },
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-AI01BANG-TIMELINE-014",
+      "tc_ids": ["TC-AI01BANG-TIMELINE-012-06", "TC-AI01BANG-TIMELINE-014-03", "TC-AI01BANG-TIMELINE-014-05"],
+      "detail": "Biên ±6 px / 7 px của hit area marker được kiểm ở 012-06 (phần 6 px bắt marker và phần 7 px nhảy frame) và lặp lại ở 014-03 (6 px bắt marker) và 014-05 (7 px không bắt marker). Phần 7 px ở 012-06 và 014-05 cùng kết quả nhảy tới frame gần nhất.",
+      "suggestion": "Giữ 014-03 và 014-05 làm owner của AC-014-1. Trong 012-06 bỏ bước 6 px và 7 px trùng, chỉ giữ kiểm nhảy frame với điểm nằm ngoài hit area.",
+      "source_refs": ["§AI01BANG.3.1-p4"]
+    },
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-AI01BANG-TIMELINE-006",
+      "tc_ids": ["TC-AI01BANG-TIMELINE-006-02", "TC-AI01BANG-TIMELINE-025-04"],
+      "detail": "Cùng kiểm 'nhiều record trên một frame chỉ có một chấm, tooltip đếm số lượng' (BR-006-3). 025-04 thêm bước tạo record để đi từ 0 sang 2 nhưng kết quả chỉ là hai bước của cùng quy tắc đã có ở 006-02.",
+      "suggestion": "Giữ TC-AI01BANG-TIMELINE-006-02 và bỏ TC-AI01BANG-TIMELINE-025-04, hoặc giữ 025-04 và bỏ 006-02 nếu muốn kiểm qua thao tác tạo record.",
+      "source_refs": ["§AI01BANG.3.1-p4", "§AI01BANG.3.1-p6"]
+    },
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-AI01BANG-TIMELINE-007",
+      "tc_ids": ["TC-AI01BANG-TIMELINE-007-08", "TC-AI01BANG-TIMELINE-006-08", "TC-AI01BANG-TIMELINE-008-05"],
+      "detail": "Cùng kiểm 'frame có record nhưng tất cả record đang ẩn thì không có chấm' (BR-007-1). 006-08, 007-08 và 008-05 đều bấm ẩn hai region hoặc ẩn region duy nhất, kết quả giống nhau.",
+      "suggestion": "Giữ TC-AI01BANG-TIMELINE-007-08 và bỏ 006-08 và 008-05 (008-05 có thể giữ nếu muốn kiểm kích thước chấm lớn khi toàn bộ ẩn).",
+      "source_refs": ["§AI01BANG.3.1-p4", "§AI01BANG.5.5-p1"]
+    },
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-AI01BANG-TIMELINE-007",
+      "tc_ids": ["TC-AI01BANG-TIMELINE-007-02", "TC-AI01BANG-TIMELINE-008-08", "TC-AI01BANG-TIMELINE-009-07", "TC-AI01BANG-TIMELINE-009-10", "TC-AI01BANG-TIMELINE-025-11"],
+      "detail": "Cùng kiểm 'xoá region cuối của frame thì chấm biến mất ngay, Undo thì chấm quay lại' (BR-007-2). Năm case dùng cùng bước và cùng kết quả, chỉ khác requirement.",
+      "suggestion": "Giữ TC-AI01BANG-TIMELINE-007-02 và bỏ 008-08, 009-07, 025-11. Giữ 009-10 chỉ nếu cần kiểm chuỗi Undo rồi Redo trên bảng; khi đó ghi rõ khác với 007-07.",
+      "source_refs": ["§AI01BANG.3.1-p4", "§AI01BANG.5.5-p1"]
+    },
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-AI01BANG-TIMELINE-007",
+      "tc_ids": ["TC-AI01BANG-TIMELINE-007-01", "TC-AI01BANG-TIMELINE-009-02", "TC-AI01BANG-TIMELINE-025-01"],
+      "detail": "Cùng kiểm 'tạo region mới trên frame chưa có record thì chấm xuất hiện ngay' (AC-007-1). Ba case khác nhau ở công cụ vẽ hoặc requirement nhưng không khác điều kiện.",
+      "suggestion": "Giữ TC-AI01BANG-TIMELINE-007-01 và bỏ 009-02, 025-01. Nếu muốn kiểm trên tập bảng, giữ 009-01 đã đối chiếu hai hàng.",
+      "source_refs": ["§AI01BANG.3.1-p4"]
+    },
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-AI01BANG-TIMELINE-007",
+      "tc_ids": ["TC-AI01BANG-TIMELINE-007-03", "TC-AI01BANG-TIMELINE-009-03", "TC-AI01BANG-TIMELINE-025-10"],
+      "detail": "Cùng kiểm 'ẩn region duy nhất của frame thì chấm biến mất, hiện lại thì chấm quay lại' (AC-007-3). 025-10 gắn nhãn authorization nhưng không có ma trận quyền cho Hide.",
+      "suggestion": "Giữ TC-AI01BANG-TIMELINE-007-03 và bỏ 009-03 và 025-10.",
+      "source_refs": ["§AI01BANG.3.1-p4", "§AI01BANG.5.5-p1"]
+    },
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-AI01BANG-TIMELINE-025",
+      "tc_ids": ["TC-AI01BANG-TIMELINE-007-05", "TC-AI01BANG-TIMELINE-025-02"],
+      "detail": "Cùng kiểm 'dán region sang frame chưa có record thì chấm xuất hiện ở frame đích, frame nguồn không đổi' (AC-007-5). Cả hai đều dùng copy rồi paste sang 12:00.",
+      "suggestion": "Giữ TC-AI01BANG-TIMELINE-007-05 (owner của AC-007-5) và bỏ TC-AI01BANG-TIMELINE-025-02, hoặc sửa 025-02 theo phần ghi chú về thao tác dán (xem finding về Ctrl+V).",
+      "source_refs": ["§AI01BANG.3.1-p4", "§AI01BANG.3.6"]
+    },
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-AI01BANG-TIMELINE-025",
+      "tc_ids": ["TC-AI01BANG-TIMELINE-009-08", "TC-AI01BANG-TIMELINE-025-13"],
+      "detail": "Cùng kiểm 'Sync AI Data tạo record Auto thì chấm xuất hiện ngay trên timeline'. 025-13 chỉ khác tiêu đề và gắn nhãn authorization cho vai trò AI.",
+      "suggestion": "Giữ TC-AI01BANG-TIMELINE-009-08 và bỏ TC-AI01BANG-TIMELINE-025-13.",
+      "source_refs": ["§AI01BANG.3.1-p4", "§AI01BANG.3.1-p7"]
+    },
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-AI01BANG-TIMELINE-025",
+      "tc_ids": ["TC-AI01BANG-TIMELINE-007-10", "TC-AI01BANG-TIMELINE-025-08"],
+      "detail": "Cùng kiểm 'nhấn Enter với shape dở 2 đỉnh, chưa có record thì không có chấm mới'. Cả hai đều [CẦN XÁC NHẬN] về hành vi Enter, mà spec chỉ nêu double-click đóng shape.",
+      "suggestion": "Giữ TC-AI01BANG-TIMELINE-007-10 và bỏ TC-AI01BANG-TIMELINE-025-08. Ghi câu hỏi về Enter một lần vào câu hỏi mở.",
+      "source_refs": ["§AI01BANG.3.1-p4"]
+    },
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-AI01BANG-TIMELINE-019",
+      "tc_ids": ["TC-AI01BANG-TIMELINE-019-08", "TC-AI01BANG-TIMELINE-019-10", "TC-AI01BANG-TIMELINE-010-11"],
+      "detail": "Ba case kiểm kéo vượt frame đầu hoặc frame cuối rồi marker dừng ở biên. Quy tắc này đã có owner ở REQ-015 (015-03 cho frame cuối, 015-04 cho frame đầu). Tooltip tại biên là phần duy nhất khác, nhưng chỉ là hệ quả của snap.",
+      "suggestion": "Giữ 015-03 và 015-04 làm owner. Giữ 019-09 (tooltip tại frame cuối) làm case tooltip và bỏ 019-08, 019-10, 010-11.",
+      "source_refs": ["§AI01BANG.3.1-p4"]
+    },
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-AI01BANG-TIMELINE-011",
+      "tc_ids": ["TC-AI01BANG-TIMELINE-006-03", "TC-AI01BANG-TIMELINE-011-01"],
+      "detail": "Cùng kiểm tooltip của chấm có nhiều region (thời gian, Frame n/N, số lượng 3) với cùng điều kiện 3 region trên 2 slice. Cả hai đều [CẦN XÁC NHẬN] định dạng nhãn × số lượng.",
+      "suggestion": "Giữ TC-AI01BANG-TIMELINE-011-01 (owner của BR-011-1) và bỏ TC-AI01BANG-TIMELINE-006-03.",
+      "source_refs": ["§AI01BANG.3.1-p3", "§AI01BANG.3.1-p4"]
+    },
+    {
+      "id": "",
+      "kind": "not_traceable",
+      "severity": "minor",
+      "req_id": "REQ-AI01BANG-TIMELINE-004",
+      "tc_ids": ["TC-AI01BANG-TIMELINE-004-15", "TC-AI01BANG-TIMELINE-004-16"],
+      "detail": "Cả hai case khai báo covers AC-AI01BANG-TIMELINE-004-2 (đặt theo công thức ở nhiều width) nhưng không kiểm vị trí theo công thức. 004-15 kiểm kéo marker (thuộc REQ-014/015); 004-16 kiểm đường 現在 không kéo được (thuộc REQ-005).",
+      "suggestion": "Bỏ AC-AI01BANG-TIMELINE-004-2 khỏi covers của 004-15 và 004-16. Nếu muốn kiểm công thức trong các case này, thêm bước đo x của marker hoặc đường 現在 trước và sau thao tác.",
+      "source_refs": ["§AI01BANG.3.1-p3", "§AI01BANG.3.1-p4"]
+    },
+    {
+      "id": "",
+      "kind": "not_traceable",
+      "severity": "minor",
+      "req_id": "REQ-AI01BANG-TIMELINE-007",
+      "tc_ids": ["TC-AI01BANG-TIMELINE-007-12"],
+      "detail": "Covers khai báo BR-AI01BANG-TIMELINE-007-1 (record ẩn không được đánh dấu) nhưng case chỉ kiểm việc sửa một region đang hiển thị ở edit mode. Không có bước nào ẩn region.",
+      "suggestion": "Bỏ BR-AI01BANG-TIMELINE-007-1 khỏi covers, hoặc thêm bước ẩn region và kiểm chấm biến mất.",
+      "source_refs": ["§AI01BANG.3.1-p4", "§AI01BANG.5.5-p1"]
+    },
+    {
+      "id": "",
+      "kind": "not_traceable",
+      "severity": "minor",
+      "req_id": "REQ-AI01BANG-TIMELINE-010",
+      "tc_ids": ["TC-AI01BANG-TIMELINE-010-16"],
+      "detail": "Covers khai báo BR-AI01BANG-TIMELINE-010-1 (vùng hợp lệ và frame đích) nhưng case kiểm mất focus cửa sổ giữa lúc kéo, là quy tắc của REQ-022 (BR-022-1, D-63).",
+      "suggestion": "Thay covers bằng BR-AI01BANG-TIMELINE-022-1 hoặc bỏ case (đã trùng với 022-01, xem finding trùng lặp về Alt+Tab).",
+      "source_refs": ["§AI01BANG.3.1-p4"]
+    },
+    {
+      "id": "",
+      "kind": "not_traceable",
+      "severity": "minor",
+      "req_id": "REQ-AI01BANG-TIMELINE-013",
+      "tc_ids": ["TC-AI01BANG-TIMELINE-013-11"],
+      "detail": "Covers khai báo BR-AI01BANG-TIMELINE-013-2 (marker theo mọi lần đổi frame) nhưng case kiểm trường hợp ngoại lệ đang kéo, được quy định ở BR-020-1 và §3.1-p4 (External frame changes while dragging). Covers đang mâu thuẫn với nội dung case.",
+      "suggestion": "Thay covers bằng BR-AI01BANG-TIMELINE-020-1, hoặc bỏ case theo finding trùng lặp về ngoại lệ đang kéo.",
+      "source_refs": ["§AI01BANG.3.1-p4"]
+    },
+    {
+      "id": "",
+      "kind": "not_traceable",
+      "severity": "minor",
+      "req_id": "REQ-AI01BANG-TIMELINE-023",
+      "tc_ids": ["TC-AI01BANG-TIMELINE-023-06"],
+      "detail": "Covers khai báo BR-AI01BANG-TIMELINE-023-2 và AC-AI01BANG-TIMELINE-023-2 (shape dở quay lại đúng frame sau khi chuyển frame). Case chỉ click vào vùng mờ, và click bị bỏ qua nên frame không đổi; shape chưa bao giờ đi qua frame khác.",
+      "suggestion": "Thêm bước chuyển sang frame khác rồi quay lại để kiểm shape, hoặc bỏ BR-023-2 và AC-023-2 khỏi covers và giữ case như kiểm vùng mờ (REQ-010).",
+      "source_refs": ["§AI01BANG.3.1-p4"]
+    },
+    {
+      "id": "",
+      "kind": "not_traceable",
+      "severity": "minor",
+      "req_id": "REQ-AI01BANG-TIMELINE-024",
+      "tc_ids": ["TC-AI01BANG-TIMELINE-024-04"],
+      "detail": "Case kiểm phím ←/→ khi con trỏ đang ở ô Memo. §3.1-p4 chỉ nêu 'không có focus bàn phím riêng cho timeline' và không nói về ô Memo hay hành vi phím khi đang nhập chữ; mọi expected đều [CẦN XÁC NHẬN] nên case không có căn cứ kiểm.",
+      "suggestion": "Bỏ case, hoặc chuyển thành câu hỏi mở cho BA về phím ←/→ khi đang nhập trong ô Memo.",
+      "source_refs": ["§AI01BANG.3.1-p4"]
+    },
+    {
+      "id": "",
+      "kind": "ambiguous",
+      "severity": "minor",
+      "req_id": "REQ-AI01BANG-TIMELINE-025",
+      "tc_ids": ["TC-AI01BANG-TIMELINE-025-02"],
+      "detail": "Bước thực hiện dùng Ctrl+C và Ctrl+V như phím tắt chuẩn, không đánh dấu [CẦN XÁC NHẬN]. Spec chỉ nêu menu chuột phải 'Copy n regions' (§3.6) và không nêu phím tắt copy/paste. TC-AI01BANG-TIMELINE-007-05 cùng thao tác lại đánh dấu [CẦN XÁC NHẬN] về cách dán, nên hai case không nhất quán.",
+      "suggestion": "Thay Ctrl+C / Ctrl+V bằng menu 'Copy n regions' và thao tác dán [CẦN XÁC NHẬN], hoặc ghi rõ phím tắt là giả định cần BA xác nhận.",
+      "source_refs": ["§AI01BANG.3.6", "§AI01BANG.3.1-p4"]
+    },
+    {
+      "id": "",
+      "kind": "ambiguous",
+      "severity": "minor",
+      "req_id": "REQ-AI01BANG-TIMELINE-012",
+      "tc_ids": ["TC-AI01BANG-TIMELINE-012-05"],
+      "detail": "Case đánh dấu [CẦN XÁC NHẬN] khi press ở vùng mờ rồi kéo vào vùng hợp lệ, nhưng §3.1-p4 nói rõ press trong vùng mờ bị bỏ qua. TC-AI01BANG-TIMELINE-010-04 và 014-12 đã khẳng định không scrub trong tình huống tương tự. Ba case không nhất quán về cùng một quy tắc.",
+      "suggestion": "Đặt expected là không bám theo con trỏ và không đổi frame (theo §3.1-p4) và bỏ [CẦN XÁC NHẬN], hoặc ghi rõ trong 012-05 vì sao spec chưa đủ.",
+      "source_refs": ["§AI01BANG.3.1-p4"]
+    },
+    {
+      "id": "",
+      "kind": "ambiguous",
+      "severity": "minor",
+      "req_id": "REQ-AI01BANG-TIMELINE-004",
+      "tc_ids": ["TC-AI01BANG-TIMELINE-004-06", "TC-AI01BANG-TIMELINE-005-01"],
+      "detail": "004-06 kỳ vọng đường 現在 ở x ≈ 770,6 px như một kết quả chắc chắn, còn 005-01 và REQ-005 đánh dấu rằng spec chưa định nghĩa 現在 ứng với thời điểm nào (Q-002). Cùng một ẩn số nhưng được xử lý khác nhau ở hai case; 004-15, 004-16, 004-18 cũng dùng x ≈ 770,6 hoặc 615,6 như kết quả chắc chắn.",
+      "suggestion": "Thống nhất: nếu đã chốt 現在 dùng giá trị hours trong cờ (186h) để đặt đường thì ghi rõ trong precondition và bỏ [CẦN XÁC NHẬN] ở 005-01; nếu chưa, gắn [CẦN XÁC NHẬN] vào 004-06, 004-18 và các case liên quan.",
+      "source_refs": ["§AI01BANG.3.1-p2", "§AI01BANG.3.1-p3", "§AI01BANG.3.1-p4"]
+    },
+    {
+      "id": "",
+      "kind": "other",
+      "severity": "minor",
+      "req_id": "REQ-AI01BANG-TIMELINE-001",
+      "tc_ids": ["TC-AI01BANG-TIMELINE-002-08", "TC-AI01BANG-TIMELINE-003-09", "TC-AI01BANG-TIMELINE-003-10", "TC-AI01BANG-TIMELINE-005-06", "TC-AI01BANG-TIMELINE-006-03", "TC-AI01BANG-TIMELINE-008-06", "TC-AI01BANG-TIMELINE-010-12", "TC-AI01BANG-TIMELINE-011-02", "TC-AI01BANG-TIMELINE-012-09", "TC-AI01BANG-TIMELINE-013-09", "TC-AI01BANG-TIMELINE-014-02", "TC-AI01BANG-TIMELINE-015-09", "TC-AI01BANG-TIMELINE-016-08", "TC-AI01BANG-TIMELINE-019-11", "TC-AI01BANG-TIMELINE-020-07", "TC-AI01BANG-TIMELINE-021-12", "TC-AI01BANG-TIMELINE-023-07"],
+      "detail": "Spec chỉ có một actor (Người dùng annotator) và không có ma trận quyền cho thao tác timeline (REQ-001 và REQ-022 đều ghi nhận như vậy trong not_applicable). Các case gắn type 'authorization' lại chỉ kiểm hành vi thường như hover, click, kéo, hiển thị. Nhãn này làm người đọc tưởng đã kiểm phân quyền. Một số case cũng trùng với case đã có (002-08, 003-09).",
+      "suggestion": "Đổi type sang happy, negative, boundary hoặc exception theo nội dung thực tế. Chỉ giữ 'authorization' khi spec có vai trò và quyền cụ thể; nếu cần kiểm quyền, đưa câu hỏi về ma trận vai trò cho BA.",
+      "source_refs": ["§AI01BANG.3.1-p4", "§AI01BANG.3.1-p3"]
+    },
+    {
+      "id": "",
+      "kind": "missing_coverage",
+      "severity": "minor",
+      "req_id": "REQ-AI01BANG-TIMELINE-005",
+      "tc_ids": ["TC-AI01BANG-TIMELINE-005-01"],
+      "detail": "AC-AI01BANG-TIMELINE-005-1 yêu cầu đường 現在 chạy suốt chiều cao timeline (Y 0–80 theo cách case 005-01 hiểu), nhưng không có case biên ở mép trên Y 0 và mép dưới Y 80. not_applicable của REQ-005 ghi 'không có giới hạn số' và gắn hit area ±6 px cho REQ-013, trong khi quy tắc ±6 px thuộc REQ-014 (BR-014-1). Lý do không áp dụng vì vậy chưa thuyết phục.",
+      "suggestion": "Thêm case biên cho đường 現在 ở Y 0 và Y 80, hoặc ghi lý do cụ thể hơn trong not_applicable. Sửa tham chiếu ±6 px từ REQ-013 sang REQ-014.",
+      "source_refs": ["§AI01BANG.3.1-p2", "§AI01BANG.3.1-p3"]
+    }
+  ]
+}

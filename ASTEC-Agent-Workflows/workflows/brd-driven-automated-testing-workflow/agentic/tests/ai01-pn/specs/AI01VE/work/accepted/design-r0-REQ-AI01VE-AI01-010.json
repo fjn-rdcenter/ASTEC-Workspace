@@ -1,0 +1,843 @@
+{
+  "req_id": "REQ-AI01VE-AI01-010",
+  "test_cases": [
+    {
+      "id": "TC-AI01VE-AI01-010-01",
+      "title": "Đổi frame bằng ← / → rồi quay lại: hình Key Point dở còn và vẽ tiếp được",
+      "req_ids": [
+        "REQ-AI01VE-AI01-010"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-010-1",
+        "BR-AI01VE-AI01-010-2",
+        "AC-AI01VE-AI01-010-1"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "State transition",
+      "preconditions": [
+        "AI-01 đã mở, dish DISH5 (TL3), giếng 01, slice view bật.",
+        "Component Key Point và nhãn PN đã chọn.",
+        "Đang ở frame 10:00, slice 30/101, đã đặt 3 đỉnh Key Point (chưa đóng hình)."
+      ],
+      "test_data": [
+        "Frame A = 10:00, slice 30/101 (ảnh gốc của hình dở)",
+        "Frame B = 12:00, slice 30/101"
+      ],
+      "steps": [
+        {
+          "action": "Nhấn → để sang frame 12:00.",
+          "expected": "Frame chuyển sang 12:00; hình dở không bị hủy, chip trên đầu ảnh báo hình dở ở frame 10:00, slice 30."
+        },
+        {
+          "action": "Nhấn ← để quay lại frame 10:00 slice 30.",
+          "expected": "Ảnh 10:00 slice 30 hiển thị lại, 3 đỉnh đã đặt vẫn còn, có thể tiếp tục vẽ."
+        },
+        {
+          "action": "Click thêm 1 đỉnh trên ảnh, rồi nhấn Enter để đóng hình.",
+          "expected": "Hình đóng thành region PN; hình dở không bị mất dữ liệu đỉnh cũ (4 đỉnh)."
+        }
+      ],
+      "expected_result": "Sau khi đổi frame sang 12:00 rồi quay lại 10:00 slice 30, hình Key Point dở còn đủ 3 đỉnh và vẽ tiếp được đến khi đóng hình.",
+      "source_refs": [
+        "§AI01VE.5.2-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-010-02",
+      "title": "Đổi slice bằng ↑ / ↓ rồi quay lại: hình Key Point dở vẫn còn",
+      "req_ids": [
+        "REQ-AI01VE-AI01-010"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-010-1",
+        "BR-AI01VE-AI01-010-2",
+        "AC-AI01VE-AI01-010-2"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "State transition",
+      "preconditions": [
+        "AI-01 đã mở, dish DISH5 (TL3), giếng 01, slice view bật.",
+        "Component Key Point và nhãn PN đã chọn.",
+        "Đang ở frame 10:00, slice 30/101, đã đặt 2 đỉnh Key Point (chưa đóng hình)."
+      ],
+      "test_data": [
+        "Hình dở ở 10:00, slice 30/101",
+        "Slice khác = 31/101 (nhấn ↑ một lần)"
+      ],
+      "steps": [
+        {
+          "action": "Nhấn ↑ để sang slice 31/101.",
+          "expected": "Slice chuyển sang 31/101; hình dở không bị hủy, chip báo hình dở ở slice 30."
+        },
+        {
+          "action": "Nhấn ↓ để quay lại slice 30/101.",
+          "expected": "Ảnh slice 30/101 hiển thị lại, 2 đỉnh đã đặt vẫn còn."
+        }
+      ],
+      "expected_result": "Sau khi đổi slice sang 31/101 rồi quay lại 30/101, hình Key Point dở còn đủ 2 đỉnh.",
+      "source_refs": [
+        "§AI01VE.5.2-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-010-03",
+      "title": "Đổi frame / slice bằng wheel, thanh trượt, timeline, dòng bảng: hình dở không bị hủy",
+      "req_ids": [
+        "REQ-AI01VE-AI01-010"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-010-1"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "EP",
+      "preconditions": [
+        "AI-01 đã mở, dish DISH5 (TL3), giếng 01, slice view bật.",
+        "Component Key Point và nhãn PN đã chọn.",
+        "Đang ở 10:00 slice 30/101, đã đặt 2 đỉnh Key Point (chưa đóng hình). Frame 12:00 có sẵn 1 region PN để chọn dòng bảng."
+      ],
+      "test_data": [
+        "Wheel cuộn 3 nấc trên ảnh",
+        "Thanh trượt slice kéo tới 40/101",
+        "Timeline bấm mốc 12:00",
+        "Dòng bảng của region PN ở 12:00"
+      ],
+      "steps": [
+        {
+          "action": "Cuộn bánh xe trên ảnh 3 nấc để đổi slice.",
+          "expected": "Slice đổi; hình dở vẫn được giữ (chip báo hình dở ở 10:00 slice 30)."
+        },
+        {
+          "action": "Kéo thanh trượt slice tới 40/101, rồi kéo thanh trượt frame.",
+          "expected": "Frame / slice đổi; hình dở vẫn được giữ, không bị hủy."
+        },
+        {
+          "action": "Bấm mốc 12:00 trên timeline, rồi quay lại 10:00 slice 30/101.",
+          "expected": "Hình dở vẫn còn sau khi đổi qua timeline; 2 đỉnh còn nguyên."
+        },
+        {
+          "action": "Click dòng bảng của region PN ở 12:00.",
+          "expected": "Frame chuyển sang 12:00; hình dở vẫn được giữ, không bị hủy."
+        }
+      ],
+      "expected_result": "Mỗi thao tác đổi frame / slice (wheel, thanh trượt, timeline, dòng bảng) đều không hủy hình Key Point dở; hình còn khi quay lại 10:00 slice 30/101.",
+      "source_refs": [
+        "§AI01VE.5.2-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-010-04",
+      "title": "Hoàn tất hình dở sau khi quay lại: region lưu theo frame và slice của ảnh gốc",
+      "req_ids": [
+        "REQ-AI01VE-AI01-010",
+        "REQ-AI01VE-AI01-009"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-010-2",
+        "AC-AI01VE-AI01-010-1",
+        "BR-AI01VE-AI01-009-4",
+        "BR-AI01VE-AI01-009-5"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "State transition",
+      "preconditions": [
+        "AI-01 đã mở, dish DISH5 (TL3), giếng 01, slice view bật.",
+        "Component Key Point và nhãn PN đã chọn.",
+        "Hình Key Point dở ở 10:00 slice 30/101 (3 đỉnh), frame hiện tại đã chuyển sang 12:00 slice 30/101."
+      ],
+      "test_data": [
+        "Ảnh gốc của hình dở: 10:00, slice 30/101",
+        "Ảnh hiện tại sau khi đổi: 12:00, slice 30/101"
+      ],
+      "steps": [
+        {
+          "action": "Nhấn ← để quay lại 10:00 slice 30/101, click thêm đỉnh và nhấn Enter để đóng hình.",
+          "expected": "Region PN được tạo, hiển thị màu PN kèm badge trên ảnh 10:00 slice 30."
+        },
+        {
+          "action": "Nhìn dòng mới trong bảng Feedback và mốc timeline.",
+          "expected": "Bảng thêm đúng 1 dòng: Source = Manual, Time = 10:00, Slice = 30/101; timeline có mốc tại 10:00."
+        }
+      ],
+      "expected_result": "Region hoàn tất có Time = 10:00 và Slice = 30/101 (frame, slice của ảnh gốc), Source = Manual; bảng thêm đúng 1 dòng và timeline có mốc tại 10:00.",
+      "source_refs": [
+        "§AI01VE.5.2-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-010-05",
+      "title": "Chip hiển thị đúng F và S của hình dở khi đang giữ hình ở ảnh khác",
+      "req_ids": [
+        "REQ-AI01VE-AI01-010"
+      ],
+      "covers": [
+        "AC-AI01VE-AI01-010-3",
+        "BR-AI01VE-AI01-010-4"
+      ],
+      "type": "happy",
+      "priority": "medium",
+      "technique": "EP",
+      "preconditions": [
+        "AI-01 đã mở, dish DISH5 (TL3), giếng 01, slice view bật.",
+        "Component Key Point và nhãn PN đã chọn.",
+        "Hình Key Point dở ở 10:00 slice 30/101 (2 đỉnh), đang xem 12:00 slice 45/101."
+      ],
+      "test_data": [
+        "F = 10:00 (frame của hình dở)",
+        "S = 30/101 (slice của hình dở)",
+        "Ảnh đang xem: 12:00 slice 45/101"
+      ],
+      "steps": [
+        {
+          "action": "Nhìn phía trên đầu ảnh 12:00 slice 45/101.",
+          "expected": "Có chip 'Unfinished shape on frame 10:00, slice 30/101 – Esc to discard' trên đầu ảnh."
+        }
+      ],
+      "expected_result": "Chip hiển thị đúng 'Unfinished shape on frame 10:00, slice 30/101 – Esc to discard' với F và S của hình dở (10:00, 30/101), không phải frame/slice đang xem.",
+      "source_refs": [
+        "§AI01VE.5.2-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-010-06",
+      "title": "Không có hình dở đang được giữ thì không có chip trên đầu ảnh",
+      "req_ids": [
+        "REQ-AI01VE-AI01-010"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-010-4"
+      ],
+      "type": "negative",
+      "priority": "medium",
+      "technique": "EP",
+      "preconditions": [
+        "AI-01 đã mở, dish DISH5 (TL3), giếng 01, slice view bật.",
+        "Component Key Point và nhãn PN đã chọn.",
+        "Chưa có hình dở nào (chưa đặt đỉnh nào, hoặc hình dở đã bị hủy)."
+      ],
+      "test_data": [
+        "Ảnh đang xem: 10:00 slice 30/101",
+        "Ảnh khác: 12:00 slice 30/101"
+      ],
+      "steps": [
+        {
+          "action": "Nhìn đầu ảnh 10:00 slice 30/101, rồi đổi sang 12:00 slice 30/101 bằng → và nhìn lại đầu ảnh.",
+          "expected": "Không có chip 'Unfinished shape ...' trên đầu ảnh ở cả hai frame."
+        }
+      ],
+      "expected_result": "Khi không có hình dở đang được giữ, không hiển thị chip 'Unfinished shape on frame F, slice S – Esc to discard' trên đầu ảnh.",
+      "source_refs": [
+        "§AI01VE.5.2-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-010-07",
+      "title": "Đổi frame khi đang giữ hình dở không tạo region, không thêm dòng bảng, không thêm mốc timeline",
+      "req_ids": [
+        "REQ-AI01VE-AI01-010"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-010-1"
+      ],
+      "type": "negative",
+      "priority": "medium",
+      "technique": "Error guessing",
+      "preconditions": [
+        "AI-01 đã mở, dish DISH5 (TL3), giếng 01, slice view bật.",
+        "Component Key Point và nhãn PN đã chọn.",
+        "Ảnh 10:00 slice 30/101 chưa có region nào; đã đặt 2 đỉnh Key Point dở (chưa đóng hình)."
+      ],
+      "test_data": [
+        "Ảnh gốc 10:00 slice 30/101 (chưa có region, chưa có mốc timeline)",
+        "Ảnh đổi tới: 13:00 slice 30/101"
+      ],
+      "steps": [
+        {
+          "action": "Nhấn → để sang 13:00 slice 30/101, rồi nhấn ← để quay lại 10:00 slice 30/101.",
+          "expected": "Không có dòng mới trong bảng, không có region mới trên ảnh, không có mốc timeline mới tại 10:00 hoặc 13:00."
+        }
+      ],
+      "expected_result": "Đổi frame / slice khi hình Key Point còn dở không tạo region, không thêm dòng bảng và không thêm mốc timeline.",
+      "source_refs": [
+        "§AI01VE.5.2-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-010-08",
+      "title": "Chỉ đổi sang ảnh khác mà chưa bắt đầu hình mới: hình dở ở ảnh cũ vẫn được giữ",
+      "req_ids": [
+        "REQ-AI01VE-AI01-010"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-010-3",
+        "BR-AI01VE-AI01-010-1"
+      ],
+      "type": "boundary",
+      "priority": "medium",
+      "technique": "Boundary value analysis",
+      "preconditions": [
+        "AI-01 đã mở, dish DISH5 (TL3), giếng 01, slice view bật.",
+        "Component Key Point và nhãn PN đã chọn.",
+        "Hình Key Point dở ở 10:00 slice 30/101 (2 đỉnh)."
+      ],
+      "test_data": [
+        "Ảnh cũ (có hình dở): 10:00 slice 30/101",
+        "Ảnh mới (chưa click đỉnh nào): 12:00 slice 30/101"
+      ],
+      "steps": [
+        {
+          "action": "Nhấn → để sang 12:00 slice 30/101, không click đỉnh nào, rồi nhìn đầu ảnh.",
+          "expected": "Hình dở ở 10:00 vẫn được giữ: chip báo 'Unfinished shape on frame 10:00, slice 30/101 – Esc to discard'; không có hint 'Previous unfinished shape discarded'."
+        }
+      ],
+      "expected_result": "Chỉ đổi sang ảnh khác mà chưa bắt đầu hình mới thì hình dở ở ảnh cũ vẫn được giữ, chip vẫn báo đúng F, S của hình dở.",
+      "source_refs": [
+        "§AI01VE.5.2-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-010-09",
+      "title": "Cùng frame nhưng khác slice là ảnh khác: bắt đầu hình mới ở slice khác thì hình dở ở slice cũ bị bỏ",
+      "req_ids": [
+        "REQ-AI01VE-AI01-010"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-010-2",
+        "BR-AI01VE-AI01-010-3",
+        "AC-AI01VE-AI01-010-4"
+      ],
+      "type": "boundary",
+      "priority": "medium",
+      "technique": "Boundary value analysis",
+      "preconditions": [
+        "AI-01 đã mở, dish DISH5 (TL3), giếng 01, slice view bật.",
+        "Component Key Point và nhãn PN đã chọn.",
+        "Hình Key Point dở ở 10:00 slice 30/101 (2 đỉnh)."
+      ],
+      "test_data": [
+        "Ảnh có hình dở: 10:00 slice 30/101",
+        "Ảnh khác cùng frame: 10:00 slice 31/101 (nhấn ↑)"
+      ],
+      "steps": [
+        {
+          "action": "Nhấn ↑ để sang 10:00 slice 31/101, click 2 đỉnh bắt đầu hình Key Point mới.",
+          "expected": "Hình dở ở slice 30 bị bỏ; hiện hint 'Previous unfinished shape discarded'; chip báo hình dở mới ở slice 31/101."
+        },
+        {
+          "action": "Nhấn ↓ để quay lại 10:00 slice 30/101.",
+          "expected": "Không còn hình dở ở slice 30/101 (2 đỉnh cũ không xuất hiện lại)."
+        }
+      ],
+      "expected_result": "Cùng frame, khác slice được coi là ảnh khác: bắt đầu hình mới ở slice 31 làm hình dở ở slice 30 bị bỏ, hiện hint 'Previous unfinished shape discarded'.",
+      "source_refs": [
+        "§AI01VE.5.2-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-010-10",
+      "title": "Bắt đầu hình mới ở ảnh khác: hình cũ bị bỏ và hiện hint 'Previous unfinished shape discarded'",
+      "req_ids": [
+        "REQ-AI01VE-AI01-010"
+      ],
+      "covers": [
+        "AC-AI01VE-AI01-010-4",
+        "BR-AI01VE-AI01-010-3"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "State transition",
+      "preconditions": [
+        "AI-01 đã mở, dish DISH5 (TL3), giếng 01, slice view bật.",
+        "Component Key Point và nhãn PN đã chọn.",
+        "Hình Key Point dở ở 10:00 slice 30/101 (3 đỉnh)."
+      ],
+      "test_data": [
+        "Ảnh A (có hình dở): 10:00 slice 30/101",
+        "Ảnh B: 12:00 slice 30/101"
+      ],
+      "steps": [
+        {
+          "action": "Nhấn → để sang 12:00 slice 30/101, click 1 đỉnh bắt đầu hình Key Point mới.",
+          "expected": "Hiện hint 'Previous unfinished shape discarded'; hình dở ở 10:00 bị bỏ; hình mới bắt đầu ở 12:00."
+        },
+        {
+          "action": "Nhấn ← để quay lại 10:00 slice 30/101.",
+          "expected": "Không còn 3 đỉnh cũ ở 10:00; không có chip 'Unfinished shape ...' báo hình dở ở 10:00."
+        }
+      ],
+      "expected_result": "Khi bắt đầu hình mới trên ảnh 12:00 slice 30, hình dở ở 10:00 slice 30 bị bỏ và hiện hint 'Previous unfinished shape discarded' [CẦN XÁC NHẬN: thời gian hiển thị hint không được spec nêu]; quay lại 10:00 không còn hình dở.",
+      "source_refs": [
+        "§AI01VE.5.2-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-010-11",
+      "title": "Chỉ giữ một hình dở: chuỗi A dở -> B bắt đầu -> C bắt đầu chỉ còn hình ở C",
+      "req_ids": [
+        "REQ-AI01VE-AI01-010"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-010-3"
+      ],
+      "type": "boundary",
+      "priority": "medium",
+      "technique": "Boundary value analysis",
+      "preconditions": [
+        "AI-01 đã mở, dish DISH5 (TL3), giếng 01, slice view bật.",
+        "Component Key Point và nhãn PN đã chọn.",
+        "Ảnh A = 10:00 slice 30/101 có hình dở 2 đỉnh."
+      ],
+      "test_data": [
+        "Ảnh A: 10:00 slice 30/101 (hình dở 2 đỉnh)",
+        "Ảnh B: 11:00 slice 30/101 (bắt đầu hình 1 đỉnh)",
+        "Ảnh C: 12:00 slice 30/101 (bắt đầu hình 1 đỉnh)"
+      ],
+      "steps": [
+        {
+          "action": "Nhấn → để sang 11:00, click 1 đỉnh bắt đầu hình mới; nhấn → để sang 12:00, click 1 đỉnh bắt đầu hình mới.",
+          "expected": "Sau mỗi lần bắt đầu hình mới, hình dở của ảnh trước bị bỏ, hiện hint 'Previous unfinished shape discarded'."
+        },
+        {
+          "action": "Nhấn ← hai lần để quay lại 10:00 và 11:00 slice 30/101.",
+          "expected": "Ảnh 10:00 và 11:00 không còn hình dở; chỉ còn hình dở ở 12:00 slice 30/101 (chip báo đúng 12:00, slice 30/101)."
+        }
+      ],
+      "expected_result": "Tại mọi thời điểm chỉ có tối đa một hình dở được giữ: sau chuỗi A -> B -> C chỉ còn hình ở C, A và B không còn hình dở.",
+      "source_refs": [
+        "§AI01VE.5.2-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-010-12",
+      "title": "Esc hủy hình dở đang được giữ: chip biến mất và quay lại ảnh cũ không còn hình",
+      "req_ids": [
+        "REQ-AI01VE-AI01-010"
+      ],
+      "covers": [
+        "AC-AI01VE-AI01-010-5",
+        "BR-AI01VE-AI01-010-5"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "State transition",
+      "preconditions": [
+        "AI-01 đã mở, dish DISH5 (TL3), giếng 01, slice view bật.",
+        "Component Key Point và nhãn PN đã chọn.",
+        "Hình Key Point dở ở 10:00 slice 30/101 (3 đỉnh), đang xem 12:00 slice 30/101 (chip đang hiển thị)."
+      ],
+      "test_data": [
+        "Ảnh có hình dở: 10:00 slice 30/101",
+        "Ảnh đang xem: 12:00 slice 30/101"
+      ],
+      "steps": [
+        {
+          "action": "Nhấn Esc khi đang ở 12:00 slice 30/101.",
+          "expected": "Chip 'Unfinished shape on frame 10:00, slice 30/101 – Esc to discard' biến mất; hình dở bị hủy."
+        },
+        {
+          "action": "Nhấn ← để quay lại 10:00 slice 30/101.",
+          "expected": "Không còn 3 đỉnh dở ở 10:00; không có chip 'Unfinished shape ...'; click đỉnh mới sẽ bắt đầu hình mới."
+        }
+      ],
+      "expected_result": "Nhấn Esc khi hình dở đang được giữ thì hình bị hủy: chip biến mất và khi quay lại 10:00 slice 30/101 không còn hình dở.",
+      "source_refs": [
+        "§AI01VE.5.2-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-010-13",
+      "title": "Khi đang xem đúng frame + slice của hình dở: chip hiển thị hay không [CẦN XÁC NHẬN]",
+      "req_ids": [
+        "REQ-AI01VE-AI01-010"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-010-4"
+      ],
+      "type": "boundary",
+      "priority": "low",
+      "technique": "Boundary value analysis",
+      "preconditions": [
+        "AI-01 đã mở, dish DISH5 (TL3), giếng 01, slice view bật.",
+        "Component Key Point và nhãn PN đã chọn.",
+        "Hình Key Point dở ở 10:00 slice 30/101 (2 đỉnh), đang xem đúng 10:00 slice 30/101."
+      ],
+      "test_data": [
+        "Ảnh đang xem = ảnh của hình dở: 10:00 slice 30/101"
+      ],
+      "steps": [
+        {
+          "action": "Nhìn đầu ảnh 10:00 slice 30/101 khi hình dở đang vẽ tại chính ảnh này.",
+          "expected": "[CẦN XÁC NHẬN] Spec không nêu chip có hiển thị khi đang xem đúng ảnh của hình dở hay không (xem ambiguities của requirement)."
+        }
+      ],
+      "expected_result": "[CẦN XÁC NHẬN] Chip 'Unfinished shape on frame F, slice S – Esc to discard' có hiển thị khi người dùng đang xem đúng frame + slice của hình dở hay không; spec chưa nêu.",
+      "source_refs": [
+        "§AI01VE.5.2-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-010-14",
+      "title": "Đổi giếng khi đang giữ hình dở: hình dở bị hủy",
+      "req_ids": [
+        "REQ-AI01VE-AI01-010"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-010-6",
+        "AC-AI01VE-AI01-010-6"
+      ],
+      "type": "exception",
+      "priority": "high",
+      "technique": "State transition",
+      "preconditions": [
+        "AI-01 đã mở, dish DISH5 (TL3), slice view bật.",
+        "Component Key Point và nhãn PN đã chọn.",
+        "Hình Key Point dở ở giếng 01, 10:00 slice 30/101 (3 đỉnh)."
+      ],
+      "test_data": [
+        "Giếng ban đầu: 01",
+        "Giếng khác: 02"
+      ],
+      "steps": [
+        {
+          "action": "Chọn giếng 02 trong Well grid, rồi chọn lại giếng 01 và ảnh 10:00 slice 30/101.",
+          "expected": "Hình dở ở giếng 01 đã bị hủy: không còn 3 đỉnh dở, không có chip 'Unfinished shape ...' ở giếng 01."
+        }
+      ],
+      "expected_result": "Đổi giếng khi đang giữ hình Key Point dở thì hình bị hủy; quay lại giếng 01 không còn hình dở.",
+      "source_refs": [
+        "§AI01VE.5.2-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-010-15",
+      "title": "Đổi dish khi đang giữ hình dở: hình dở bị hủy",
+      "req_ids": [
+        "REQ-AI01VE-AI01-010"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-010-6",
+        "AC-AI01VE-AI01-010-6"
+      ],
+      "type": "exception",
+      "priority": "high",
+      "technique": "State transition",
+      "preconditions": [
+        "AI-01 đã mở, dish DISH5 (TL3), giếng 01, slice view bật.",
+        "Component Key Point và nhãn PN đã chọn.",
+        "Hình Key Point dở ở giếng 01, 10:00 slice 30/101 (3 đỉnh)."
+      ],
+      "test_data": [
+        "Dish ban đầu: DISH5",
+        "Dish khác: DISH3"
+      ],
+      "steps": [
+        {
+          "action": "Mở dish DISH3, rồi mở lại dish DISH5, giếng 01, ảnh 10:00 slice 30/101.",
+          "expected": "Hình dở đã bị hủy: không còn 3 đỉnh dở, không có chip 'Unfinished shape ...'."
+        }
+      ],
+      "expected_result": "Đổi dish khi đang giữ hình Key Point dở thì hình bị hủy; quay lại dish DISH5 không còn hình dở.",
+      "source_refs": [
+        "§AI01VE.5.2-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-010-16",
+      "title": "Đổi công cụ khi đang giữ hình dở: hình dở bị hủy",
+      "req_ids": [
+        "REQ-AI01VE-AI01-010"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-010-6",
+        "AC-AI01VE-AI01-010-6"
+      ],
+      "type": "exception",
+      "priority": "high",
+      "technique": "State transition",
+      "preconditions": [
+        "AI-01 đã mở, dish DISH5 (TL3), giếng 01, slice view bật.",
+        "Component Key Point và nhãn PN đã chọn.",
+        "Hình Key Point dở ở 10:00 slice 30/101 (3 đỉnh)."
+      ],
+      "test_data": [
+        "Công cụ ban đầu: Key Point",
+        "Công cụ đổi sang: Polygon"
+      ],
+      "steps": [
+        {
+          "action": "Nhấn Polygon để đổi công cụ, rồi quay lại ảnh 10:00 slice 30/101.",
+          "expected": "Hình Key Point dở đã bị hủy: không còn 3 đỉnh, không có chip 'Unfinished shape ...'."
+        }
+      ],
+      "expected_result": "Đổi công cụ từ Key Point sang Polygon khi đang giữ hình dở thì hình bị hủy.",
+      "source_refs": [
+        "§AI01VE.5.2-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-010-17",
+      "title": "Đổi nhãn khi đang giữ hình dở: hình dở bị hủy",
+      "req_ids": [
+        "REQ-AI01VE-AI01-010"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-010-6",
+        "AC-AI01VE-AI01-010-6"
+      ],
+      "type": "exception",
+      "priority": "high",
+      "technique": "State transition",
+      "preconditions": [
+        "AI-01 đã mở, dish DISH5 (TL3), giếng 01, slice view bật.",
+        "Component Key Point và nhãn PN đã chọn.",
+        "Hình Key Point dở ở 10:00 slice 30/101 (3 đỉnh)."
+      ],
+      "test_data": [
+        "Nhãn ban đầu: PN (đang bật)"
+      ],
+      "steps": [
+        {
+          "action": "Nhấn chip PN để bỏ nhãn, rồi nhấn lại chip PN để chọn nhãn.",
+          "expected": "Sau khi đổi nhãn, hình Key Point dở đã bị hủy: không còn 3 đỉnh, không có chip 'Unfinished shape ...'."
+        }
+      ],
+      "expected_result": "Đổi nhãn (bỏ rồi chọn lại PN) khi đang giữ hình dở thì hình bị hủy.",
+      "source_refs": [
+        "§AI01VE.5.2-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-010-18",
+      "title": "Đổi module khi đang giữ hình dở: hình dở bị hủy",
+      "req_ids": [
+        "REQ-AI01VE-AI01-010"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-010-6",
+        "AC-AI01VE-AI01-010-6"
+      ],
+      "type": "exception",
+      "priority": "high",
+      "technique": "State transition",
+      "preconditions": [
+        "AI-01 đã mở, dish DISH5 (TL3), giếng 01, slice view bật.",
+        "Component Key Point và nhãn PN đã chọn.",
+        "Hình Key Point dở ở 10:00 slice 30/101 (3 đỉnh)."
+      ],
+      "test_data": [
+        "Module ban đầu: AI-01",
+        "Module khác: AI-02"
+      ],
+      "steps": [
+        {
+          "action": "Đổi AI Module sang AI-02, rồi đổi lại AI-01 và quay lại ảnh 10:00 slice 30/101.",
+          "expected": "Hình dở đã bị hủy: không còn 3 đỉnh, không có chip 'Unfinished shape ...'."
+        }
+      ],
+      "expected_result": "Đổi module khi đang giữ hình Key Point dở thì hình bị hủy; quay lại AI-01 không còn hình dở.",
+      "source_refs": [
+        "§AI01VE.5.2-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-010-19",
+      "title": "Đổi tab khi đang giữ hình dở: hình dở bị hủy",
+      "req_ids": [
+        "REQ-AI01VE-AI01-010"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-010-6",
+        "AC-AI01VE-AI01-010-6"
+      ],
+      "type": "exception",
+      "priority": "high",
+      "technique": "State transition",
+      "preconditions": [
+        "AI-01 đã mở, dish DISH5 (TL3), giếng 01, slice view bật.",
+        "Component Key Point và nhãn PN đã chọn.",
+        "Hình Key Point dở ở 10:00 slice 30/101 (3 đỉnh), đang ở tab Feedback."
+      ],
+      "test_data": [
+        "Tab ban đầu: Feedback",
+        "Tab khác: Image"
+      ],
+      "steps": [
+        {
+          "action": "Mở tab Image, rồi quay lại tab Feedback và ảnh 10:00 slice 30/101.",
+          "expected": "Hình dở đã bị hủy: không còn 3 đỉnh, không có chip 'Unfinished shape ...'."
+        }
+      ],
+      "expected_result": "Đổi tab khi đang giữ hình Key Point dở thì hình bị hủy; quay lại tab Feedback không còn hình dở.",
+      "source_refs": [
+        "§AI01VE.5.2-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-010-20",
+      "title": "Vào chế độ edit mode khi đang giữ hình dở: hình dở bị hủy",
+      "req_ids": [
+        "REQ-AI01VE-AI01-010"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-010-6",
+        "AC-AI01VE-AI01-010-6"
+      ],
+      "type": "exception",
+      "priority": "high",
+      "technique": "State transition",
+      "preconditions": [
+        "AI-01 đã mở, dish DISH5 (TL3), giếng 01, slice view bật.",
+        "Component Key Point và nhãn PN đã chọn.",
+        "Hình Key Point dở ở 10:00 slice 30/101 (3 đỉnh). Ảnh 10:00 slice 30/101 đã có region PN sẵn (ví dụ region A ở dòng bảng #1, có thể double-click)."
+      ],
+      "test_data": [
+        "Region để vào edit mode: A (dòng bảng #1 ở 10:00 slice 30/101)"
+      ],
+      "steps": [
+        {
+          "action": "Double-click dòng bảng của region A để vào edit mode.",
+          "expected": "Vào edit mode của region A; hình Key Point dở đã bị hủy: không còn 3 đỉnh, không có chip 'Unfinished shape ...'."
+        }
+      ],
+      "expected_result": "Vào chế độ edit mode khi đang giữ hình Key Point dở thì hình bị hủy.",
+      "source_refs": [
+        "§AI01VE.5.2-p1",
+        "§AI01VE.5.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-010-21",
+      "title": "Paste (Ctrl+V) khi đang giữ hình dở: hình dở bị hủy",
+      "req_ids": [
+        "REQ-AI01VE-AI01-010",
+        "REQ-AI01VE-AI01-018"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-010-6",
+        "AC-AI01VE-AI01-010-6"
+      ],
+      "type": "exception",
+      "priority": "high",
+      "technique": "State transition",
+      "preconditions": [
+        "AI-01 đã mở, dish DISH5 (TL3), giếng 01, slice view bật.",
+        "Clipboard của AI-01 đã có 1 polygon (đã Ctrl+C trên region A ở 09:00 slice 30/101).",
+        "Hình Key Point dở ở 10:00 slice 30/101 (3 đỉnh)."
+      ],
+      "test_data": [
+        "Clipboard: 1 polygon copy từ 09:00 slice 30/101",
+        "Ảnh đang vẽ: 10:00 slice 30/101"
+      ],
+      "steps": [
+        {
+          "action": "Nhấn Ctrl+V khi đang giữ hình Key Point dở ở 10:00 slice 30/101.",
+          "expected": "Hình Key Point dở bị hủy: không còn 3 đỉnh, không có chip 'Unfinished shape ...'."
+        }
+      ],
+      "expected_result": "Thao tác Paste (Ctrl+V) khi đang giữ hình Key Point dở thì hình dở bị hủy.",
+      "source_refs": [
+        "§AI01VE.5.2-p1",
+        "§AI01VE.5.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-010-22",
+      "title": "Người dùng (annotator) được phép giữ hình dở qua đổi frame và vẽ tiếp",
+      "req_ids": [
+        "REQ-AI01VE-AI01-010"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-010-1",
+        "BR-AI01VE-AI01-010-2"
+      ],
+      "type": "authorization",
+      "priority": "medium",
+      "technique": "Decision table",
+      "preconditions": [
+        "Vai trò: Người dùng (annotator), vai trò được phép 'Vẽ region PN bằng Polygon hoặc Key Point' trong role_matrix.",
+        "AI-01 đã mở, dish DISH5 (TL3), giếng 01, component Key Point và nhãn PN đã chọn.",
+        "Hình Key Point dở ở 10:00 slice 30/101 (2 đỉnh).",
+        "Vai trò AI (nguồn Auto) chỉ có hành động 'Sinh region có Source = Auto' trong role_matrix, không thao tác vẽ hình dở; denied_actions rỗng nên không có hành động bị chặn cần kiểm cho hình dở."
+      ],
+      "test_data": [
+        "Ảnh gốc: 10:00 slice 30/101",
+        "Ảnh đổi tới: 12:00 slice 30/101"
+      ],
+      "steps": [
+        {
+          "action": "Đăng nhập vai trò Người dùng, nhấn → sang 12:00, rồi nhấn ← về 10:00 slice 30/101, click thêm 1 đỉnh và đóng hình.",
+          "expected": "Người dùng thực hiện được đầy đủ: hình dở được giữ, vẽ tiếp và đóng thành region PN; không có thông báo từ chối."
+        }
+      ],
+      "expected_result": "Vai trò Người dùng (annotator) được phép giữ hình Key Point dở qua đổi frame và vẽ tiếp đến khi hoàn tất region PN.",
+      "source_refs": [
+        "§AI01VE.5.2-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-010-23",
+      "title": "Hình Polygon dở khi đổi frame / slice: hành vi chưa được spec [CẦN XÁC NHẬN]",
+      "req_ids": [
+        "REQ-AI01VE-AI01-010"
+      ],
+      "covers": [],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "Error guessing",
+      "preconditions": [
+        "AI-01 đã mở, dish DISH5 (TL3), giếng 01, slice view bật.",
+        "Component Polygon và nhãn PN đã chọn.",
+        "Đang vẽ dở một hình Polygon ở 10:00 slice 30/101 (đã click 2 đỉnh, chưa đóng)."
+      ],
+      "test_data": [
+        "Hình Polygon dở ở 10:00 slice 30/101 (2 đỉnh)",
+        "Ảnh đổi tới: 12:00 slice 30/101"
+      ],
+      "steps": [
+        {
+          "action": "Nhấn → để sang 12:00 slice 30/101, rồi nhấn ← về 10:00 slice 30/101.",
+          "expected": "[CẦN XÁC NHẬN] Spec chỉ nêu việc giữ hình Key Point / Ring dở; chưa nêu hình Polygon dở có được giữ khi đổi frame / slice hay không (Q-AI01VE-006)."
+        }
+      ],
+      "expected_result": "[CẦN XÁC NHẬN] Hình Polygon dở có được giữ qua đổi frame / slice hay bị hủy; chip 'Unfinished shape ...' có hiển thị với Polygon hay không. Spec chưa nêu (Q-AI01VE-006).",
+      "source_refs": [
+        "§AI01VE.5.2-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-010-24",
+      "title": "Đổi frame lặp nhiều lần khi đang giữ hình dở: vẫn chỉ một hình dở, không nhân bản",
+      "req_ids": [
+        "REQ-AI01VE-AI01-010"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-010-2"
+      ],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "Error guessing",
+      "preconditions": [
+        "AI-01 đã mở, dish DISH5 (TL3), giếng 01, slice view bật.",
+        "Component Key Point và nhãn PN đã chọn.",
+        "Hình Key Point dở ở 10:00 slice 30/101 (3 đỉnh)."
+      ],
+      "test_data": [
+        "Chuỗi thao tác: 10:00 -> 12:00 -> 10:00 -> 12:00 -> 10:00 (mỗi bước nhấn → hoặc ← một lần)"
+      ],
+      "steps": [
+        {
+          "action": "Lặp nhanh 4 lần đổi frame giữa 10:00 và 12:00 bằng → và ←, rồi dừng ở 10:00 slice 30/101.",
+          "expected": "Ảnh 10:00 slice 30/101 hiển thị đúng 1 hình dở với 3 đỉnh; không có hình dở trùng lặp; chip (khi ở 12:00) báo đúng 10:00, slice 30/101."
+        }
+      ],
+      "expected_result": "Sau nhiều lần đổi frame lặp lại, ảnh 10:00 slice 30/101 vẫn chỉ có một hình Key Point dở với đủ 3 đỉnh; không tạo hình dở trùng lặp.",
+      "source_refs": [
+        "§AI01VE.5.2-p1"
+      ]
+    }
+  ],
+  "not_applicable": []
+}

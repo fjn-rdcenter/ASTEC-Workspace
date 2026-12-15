@@ -169,6 +169,35 @@ def test_recomputed_gap_requires_real_coverage(rdir):
     assert "GAP-S001" not in blockers
 
 
+def test_recomputed_gap_listed_in_coverage_and_waivable(rdir):
+    """Gap tính lại bằng code phải nằm trong sheet Coverage để QA ghi 'Chấp nhận bỏ qua' ngay trong Excel."""
+    xlsx = rdir / "testcases.xlsx"
+    _edit(xlsx, "TestCases", _approve_all)
+
+    def drop_profile_covers(ws, col):
+        for r in range(2, ws.max_row + 1):
+            if ws.cell(r, col["Requirement"]).value == "REQ-PROFILE-001":
+                ws.cell(r, col["Phủ (BR/AC)"]).value = ""
+    _edit(xlsx, "TestCases", drop_profile_covers)
+    _answer_and_decide(xlsx)
+    review.import_review(rdir)
+    review.export(rdir)
+
+    gap_ids = {"GAP-BR-PROFILE-001-1", "GAP-AC-PROFILE-001-1"}
+    ws = load_workbook(xlsx)["Coverage"]
+    assert gap_ids <= {ws.cell(r, 1).value for r in range(2, ws.max_row + 1)}
+
+    def waive(ws, col):
+        for r in range(2, ws.max_row + 1):
+            if ws.cell(r, 1).value in gap_ids:
+                ws.cell(r, col["Quyết định QA"]).value = "Chấp nhận bỏ qua"
+                ws.cell(r, col["Ghi chú QA"]).value = "Không kiểm thử hồ sơ ở đợt này"
+    _edit(xlsx, "Coverage", waive)
+    review.import_review(rdir)
+    blockers = "\n".join(review.check_gate(rdir).blockers)
+    assert not any(g in blockers for g in gap_ids)
+
+
 def test_import_errors_write_nothing(rdir):
     def break_rows(ws, col):
         ws.cell(2, col["Trạng thái duyệt"]).value = "duyệt đại"

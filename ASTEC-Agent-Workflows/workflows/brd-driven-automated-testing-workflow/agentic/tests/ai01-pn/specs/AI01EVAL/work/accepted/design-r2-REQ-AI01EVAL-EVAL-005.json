@@ -1,0 +1,702 @@
+{
+  "req_id": "REQ-AI01EVAL-EVAL-005",
+  "test_cases": [
+    {
+      "id": "TC-AI01EVAL-EVAL-005-01",
+      "title": "Viền cam khi annotator đặt 3 trong khi AI-01 = 2",
+      "req_ids": [
+        "REQ-AI01EVAL-EVAL-005"
+      ],
+      "covers": [
+        "BR-AI01EVAL-EVAL-005-1",
+        "AC-AI01EVAL-EVAL-005-1"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "EP (lớp: annotator khác AI, cùng module AI-01)",
+      "preconditions": [
+        "Module AI-01 được chọn, PC đang giữ khóa well (editor).",
+        "Well 01 dish TL3 DISH5 đã Sync AI Data, AI value PN = 2.",
+        "Annotator chưa có giá trị (card 2 = None)."
+      ],
+      "test_data": [
+        "Module: AI-01",
+        "AI value (card 'PN'): 2",
+        "Annotator value chọn: 3"
+      ],
+      "steps": [
+        {
+          "action": "Mở dropdown 'Set PN' và chọn 3.",
+          "expected": "Card 2 hiển thị '3', dropdown hiển thị '3'."
+        },
+        {
+          "action": "Quan sát viền của card 2.",
+          "expected": "Card 2 có viền cam 2 px màu #F28C28."
+        }
+      ],
+      "expected_result": "Card 2 hiển thị 3 kèm viền cam 2 px #F28C28 vì 3 khác AI value 2.",
+      "source_refs": [
+        "§AI01EVAL.3.8-p6"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-EVAL-005-02",
+      "title": "Không viền cam khi annotator chọn đúng giá trị AI-01 = 2",
+      "req_ids": [
+        "REQ-AI01EVAL-EVAL-005"
+      ],
+      "covers": [
+        "BR-AI01EVAL-EVAL-005-4",
+        "AC-AI01EVAL-EVAL-005-2"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "EP (lớp: annotator bằng AI)",
+      "preconditions": [
+        "Module AI-01 được chọn, PC đang giữ khóa well (editor).",
+        "Well 01 dish TL3 DISH5 đã Sync AI Data, AI value PN = 2.",
+        "Annotator chưa có giá trị (card 2 = None)."
+      ],
+      "test_data": [
+        "AI value (card 'PN'): 2",
+        "Annotator value chọn: 2"
+      ],
+      "steps": [
+        {
+          "action": "Mở dropdown 'Set PN' và chọn 2.",
+          "expected": "Thao tác được chấp nhận, card 2 hiển thị '2', dropdown hiển thị '2'."
+        },
+        {
+          "action": "Quan sát viền của card 2.",
+          "expected": "Card 2 không có viền cam."
+        }
+      ],
+      "expected_result": "Card 2 hiển thị 2 không có viền cam vì 2 bằng AI value 2.",
+      "source_refs": [
+        "§AI01EVAL.3.8-p6"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-EVAL-005-03",
+      "title": "Viền cam biến mất khi chọn None sau khi đã có viền cam",
+      "req_ids": [
+        "REQ-AI01EVAL-EVAL-005"
+      ],
+      "covers": [
+        "BR-AI01EVAL-EVAL-005-5",
+        "AC-AI01EVAL-EVAL-005-7"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "state transition (None -> 3 -> None)",
+      "preconditions": [
+        "Module AI-01 được chọn, PC đang giữ khóa well (editor).",
+        "Well 01 dish TL3 DISH5 đã Sync AI Data, AI value PN = 2.",
+        "Annotator chưa có giá trị (card 2 = None)."
+      ],
+      "test_data": [
+        "AI value (card 'PN'): 2",
+        "Annotator value: 3, rồi None"
+      ],
+      "steps": [
+        {
+          "action": "Mở dropdown 'Set PN' và chọn 3.",
+          "expected": "Card 2 hiển thị '3' kèm viền cam 2 px #F28C28."
+        },
+        {
+          "action": "Mở dropdown 'Set PN' và chọn None.",
+          "expected": "Card 2 về 'None' (xám), dropdown về 'Select value...' (xám), viền cam biến mất."
+        }
+      ],
+      "expected_result": "Sau khi chọn None, card 2 là None, dropdown là 'Select value...' và không còn viền cam.",
+      "source_refs": [
+        "§AI01EVAL.3.8-p6"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-EVAL-005-04",
+      "title": "Viền cam khi AI-02 AI = True và annotator chọn False",
+      "req_ids": [
+        "REQ-AI01EVAL-EVAL-005"
+      ],
+      "covers": [
+        "BR-AI01EVAL-EVAL-005-1",
+        "AC-AI01EVAL-EVAL-005-6"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "EP (lớp: AI-02, annotator khác AI)",
+      "preconditions": [
+        "Module AI-02 được chọn, PC đang giữ khóa well (editor).",
+        "Well 01 dish TL3 DISH5 đã Sync AI Data, AI value Micro PN = True.",
+        "Annotator chưa có giá trị (card 2 = None)."
+      ],
+      "test_data": [
+        "AI value (card 'Micro PN'): True",
+        "Annotator value chọn: False"
+      ],
+      "steps": [
+        {
+          "action": "Mở dropdown 'Set Micro PN' và chọn False.",
+          "expected": "Card 2 hiển thị 'False' (đỏ #C62828), dropdown hiển thị 'False'."
+        },
+        {
+          "action": "Quan sát viền của card 2.",
+          "expected": "Card 2 có viền cam 2 px màu #F28C28."
+        }
+      ],
+      "expected_result": "Card 2 hiển thị False kèm viền cam 2 px #F28C28 vì False khác AI value True.",
+      "source_refs": [
+        "§AI01EVAL.3.8-p6"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-EVAL-005-05",
+      "title": "Không viền cam khi AI-02 AI = True và annotator chọn True",
+      "req_ids": [
+        "REQ-AI01EVAL-EVAL-005"
+      ],
+      "covers": [
+        "BR-AI01EVAL-EVAL-005-4",
+        "AC-AI01EVAL-EVAL-005-6"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "EP (lớp: AI-02, annotator bằng AI)",
+      "preconditions": [
+        "Module AI-02 được chọn, PC đang giữ khóa well (editor).",
+        "Well 01 dish TL3 DISH5 đã Sync AI Data, AI value Micro PN = True.",
+        "Annotator chưa có giá trị (card 2 = None)."
+      ],
+      "test_data": [
+        "AI value (card 'Micro PN'): True",
+        "Annotator value chọn: True"
+      ],
+      "steps": [
+        {
+          "action": "Mở dropdown 'Set Micro PN' và chọn True.",
+          "expected": "Card 2 hiển thị 'True' (xanh #2E9E4F), dropdown hiển thị 'True'."
+        },
+        {
+          "action": "Quan sát viền của card 2.",
+          "expected": "Card 2 không có viền cam."
+        }
+      ],
+      "expected_result": "Card 2 hiển thị True không có viền cam vì True bằng AI value True.",
+      "source_refs": [
+        "§AI01EVAL.3.8-p6"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-EVAL-005-07",
+      "title": "Không có khung Evaluation và viền cam ở module ngoài AI-01/AI-02",
+      "req_ids": [
+        "REQ-AI01EVAL-EVAL-005"
+      ],
+      "covers": [],
+      "type": "negative",
+      "priority": "medium",
+      "technique": "EP (lớp không hợp lệ: module ngoài phạm vi)",
+      "preconditions": [
+        "Module AI-05 (Cell) được chọn.",
+        "Well 01 dish TL3 DISH5 đã có dữ liệu AI-05."
+      ],
+      "test_data": [
+        "Module: AI-05"
+      ],
+      "steps": [
+        {
+          "action": "Nhìn khung nằm dưới bảng Feedback table.",
+          "expected": "Không có khung Evaluation, không có card 2, không có dropdown 'Set ...'."
+        },
+        {
+          "action": "Kiểm tra các phần còn lại của panel phải.",
+          "expected": "Không có viền cam nào xuất hiện ở vị trí đó."
+        }
+      ],
+      "expected_result": "Ở AI-05 không có khung Evaluation, không có card 2 và không có viền cam.",
+      "source_refs": [
+        "§AI01EVAL.3.8-p4"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-EVAL-005-08",
+      "title": "Biên dưới của nhóm 4+: AI = 3, annotator 4+ có viền cam",
+      "req_ids": [
+        "REQ-AI01EVAL-EVAL-005"
+      ],
+      "covers": [
+        "BR-AI01EVAL-EVAL-005-2",
+        "AC-AI01EVAL-EVAL-005-4"
+      ],
+      "type": "boundary",
+      "priority": "high",
+      "technique": "BVA (AI = 3 là min-1 của ngưỡng 4)",
+      "preconditions": [
+        "Module AI-01 được chọn, PC đang giữ khóa well (editor).",
+        "Well 02 dish TL3 DISH5 đã Sync AI Data, AI value PN = 3.",
+        "Annotator chưa có giá trị (card 2 = None)."
+      ],
+      "test_data": [
+        "AI value (card 'PN'): 3",
+        "Annotator value chọn: 4+"
+      ],
+      "steps": [
+        {
+          "action": "Mở dropdown 'Set PN' và chọn 4+.",
+          "expected": "Card 2 hiển thị '4+' (không có kèm số khác)."
+        },
+        {
+          "action": "Quan sát viền của card 2.",
+          "expected": "Card 2 có viền cam 2 px màu #F28C28."
+        }
+      ],
+      "expected_result": "Card 2 hiển thị 4+ kèm viền cam 2 px #F28C28 vì 4+ không bằng AI value 3.",
+      "source_refs": [
+        "§AI01EVAL.3.8-p6"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-EVAL-005-09",
+      "title": "Biên 4+: AI = 4, annotator 4+ không có viền cam",
+      "req_ids": [
+        "REQ-AI01EVAL-EVAL-005"
+      ],
+      "covers": [
+        "BR-AI01EVAL-EVAL-005-2",
+        "AC-AI01EVAL-EVAL-005-3"
+      ],
+      "type": "boundary",
+      "priority": "high",
+      "technique": "BVA (AI = 4 là giá trị biên của nhóm 4+)",
+      "preconditions": [
+        "Module AI-01 được chọn, PC đang giữ khóa well (editor).",
+        "Well 03 dish TL3 DISH5 đã Sync AI Data, AI value PN = 4.",
+        "Annotator chưa có giá trị (card 2 = None)."
+      ],
+      "test_data": [
+        "AI value (card 'PN'): 4",
+        "Annotator value chọn: 4+"
+      ],
+      "steps": [
+        {
+          "action": "Mở dropdown 'Set PN' và chọn 4+.",
+          "expected": "Card 2 hiển thị '4+'."
+        },
+        {
+          "action": "Quan sát viền của card 2.",
+          "expected": "Card 2 không có viền cam."
+        }
+      ],
+      "expected_result": "Card 2 hiển thị 4+ không có viền cam vì 4+ được coi là bằng mọi AI value từ 4 trở lên.",
+      "source_refs": [
+        "§AI01EVAL.3.8-p6"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-EVAL-005-10",
+      "title": "Biên trên của nhóm 4+: AI = 5, annotator 4+ không có viền cam",
+      "req_ids": [
+        "REQ-AI01EVAL-EVAL-005"
+      ],
+      "covers": [
+        "BR-AI01EVAL-EVAL-005-2",
+        "AC-AI01EVAL-EVAL-005-3"
+      ],
+      "type": "boundary",
+      "priority": "medium",
+      "technique": "BVA (AI = 5 là 4+1, vẫn trong nhóm 4+)",
+      "preconditions": [
+        "Module AI-01 được chọn, PC đang giữ khóa well (editor).",
+        "Well 04 dish TL3 DISH5 đã Sync AI Data, AI value PN = 5.",
+        "Annotator chưa có giá trị (card 2 = None)."
+      ],
+      "test_data": [
+        "AI value (card 'PN'): 5",
+        "Annotator value chọn: 4+"
+      ],
+      "steps": [
+        {
+          "action": "Mở dropdown 'Set PN' và chọn 4+.",
+          "expected": "Card 2 hiển thị '4+'."
+        },
+        {
+          "action": "Quan sát viền của card 2.",
+          "expected": "Card 2 không có viền cam."
+        }
+      ],
+      "expected_result": "Card 2 hiển thị 4+ không có viền cam vì AI value 5 thuộc nhóm 4+.",
+      "source_refs": [
+        "§AI01EVAL.3.8-p6"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-EVAL-005-11",
+      "title": "Biên dưới của giá trị: AI = 0, annotator 0 không có viền cam",
+      "req_ids": [
+        "REQ-AI01EVAL-EVAL-005"
+      ],
+      "covers": [
+        "BR-AI01EVAL-EVAL-005-4"
+      ],
+      "type": "boundary",
+      "priority": "medium",
+      "technique": "BVA (AI = 0 là giá trị nhỏ nhất, khác None)",
+      "preconditions": [
+        "Module AI-01 được chọn, PC đang giữ khóa well (editor).",
+        "Well 05 dish TL3 DISH5 đã Sync AI Data, AI value PN = 0.",
+        "Annotator chưa có giá trị (card 2 = None)."
+      ],
+      "test_data": [
+        "AI value (card 'PN'): 0",
+        "Annotator value chọn: 0"
+      ],
+      "steps": [
+        {
+          "action": "Mở dropdown 'Set PN' và chọn 0.",
+          "expected": "Card 2 hiển thị '0', dropdown hiển thị '0'."
+        },
+        {
+          "action": "Quan sát viền của card 2.",
+          "expected": "Card 2 không có viền cam."
+        }
+      ],
+      "expected_result": "Card 2 hiển thị 0 không có viền cam vì 0 bằng AI value 0 (0 là một giá trị, không phải None).",
+      "source_refs": [
+        "§AI01EVAL.3.8-p6"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-EVAL-005-12",
+      "title": "Viền cam khi AI-01 chưa có giá trị (None) và annotator đặt 0",
+      "req_ids": [
+        "REQ-AI01EVAL-EVAL-005"
+      ],
+      "covers": [
+        "BR-AI01EVAL-EVAL-005-3",
+        "AC-AI01EVAL-EVAL-005-5"
+      ],
+      "type": "boundary",
+      "priority": "high",
+      "technique": "BVA (chuyển từ AI chưa có giá trị sang có giá trị)",
+      "preconditions": [
+        "Module AI-01 được chọn, PC đang giữ khóa well (editor).",
+        "Well 06 dish TL3 DISH5 chưa có dữ liệu AI, card AI = None.",
+        "Annotator chưa có giá trị (card 2 = None)."
+      ],
+      "test_data": [
+        "AI value (card 'PN'): None",
+        "Annotator value chọn: 0"
+      ],
+      "steps": [
+        {
+          "action": "Mở dropdown 'Set PN' và chọn 0.",
+          "expected": "Card 2 hiển thị '0' (xanh), dropdown hiển thị '0'."
+        },
+        {
+          "action": "Quan sát viền của card 2.",
+          "expected": "Card 2 có viền cam 2 px màu #F28C28."
+        }
+      ],
+      "expected_result": "Card 2 hiển thị 0 kèm viền cam 2 px #F28C28 vì giá trị đặt khi AI chưa có giá trị được coi là khác.",
+      "source_refs": [
+        "§AI01EVAL.3.8-p6"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-EVAL-005-13",
+      "title": "AI-02 chưa có giá trị (None), annotator đặt True có viền cam",
+      "req_ids": [
+        "REQ-AI01EVAL-EVAL-005"
+      ],
+      "covers": [
+        "BR-AI01EVAL-EVAL-005-3"
+      ],
+      "type": "boundary",
+      "priority": "medium",
+      "technique": "EP (lớp: AI chưa có giá trị, module AI-02)",
+      "preconditions": [
+        "Module AI-02 được chọn, PC đang giữ khóa well (editor).",
+        "Well 06 dish TL3 DISH5 chưa có dữ liệu AI, card AI = None.",
+        "Annotator chưa có giá trị (card 2 = None)."
+      ],
+      "test_data": [
+        "AI value (card 'Micro PN'): None",
+        "Annotator value chọn: True"
+      ],
+      "steps": [
+        {
+          "action": "Mở dropdown 'Set Micro PN' và chọn True.",
+          "expected": "Card 2 hiển thị 'True', dropdown hiển thị 'True'."
+        },
+        {
+          "action": "Quan sát viền của card 2.",
+          "expected": "[CẦN XÁC NHẬN] Spec chưa nêu rõ AI-02 khi AI chưa có giá trị; theo quy tắc chung 'AI chưa có giá trị' là khác nên card 2 có viền cam 2 px #F28C28 (QA lead xác nhận)."
+        }
+      ],
+      "expected_result": "[CẦN XÁC NHẬN] Theo quy tắc chung, card 2 True có viền cam 2 px #F28C28 khi AI-02 chưa có giá trị (spec chưa nêu rõ trường hợp này).",
+      "source_refs": [
+        "§AI01EVAL.3.8-p6"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-EVAL-005-14",
+      "title": "PC giữ khóa well được đặt giá trị annotator khác AI và thấy viền cam",
+      "req_ids": [
+        "REQ-AI01EVAL-EVAL-005"
+      ],
+      "covers": [
+        "BR-AI01EVAL-EVAL-005-1",
+        "AC-AI01EVAL-EVAL-005-1"
+      ],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Phân quyền (vai trò editor: được phép)",
+      "preconditions": [
+        "PC-LAB1 đang giữ khóa well 01 (vai trò Annotator – PC giữ khóa well, editor), app user astec.",
+        "Well 01 dish TL3 DISH5 đã Sync AI Data, AI value PN = 2.",
+        "Annotator chưa có giá trị (card 2 = None)."
+      ],
+      "test_data": [
+        "Vai trò: editor (giữ khóa well 01)",
+        "Annotator value chọn: 3"
+      ],
+      "steps": [
+        {
+          "action": "Chọn 3 trong dropdown 'Set PN'.",
+          "expected": "Thao tác được chấp nhận; card 2 hiển thị '3' và có viền cam 2 px #F28C28."
+        }
+      ],
+      "expected_result": "Vai trò editor đặt được giá trị annotator, card 2 hiển thị 3 kèm viền cam 2 px #F28C28.",
+      "source_refs": [
+        "§AI01EVAL.14.11-p2",
+        "§AI01EVAL.3.8-p6"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-EVAL-005-15",
+      "title": "PC chỉ xem bị chặn khi đặt giá trị annotator, không có viền cam",
+      "req_ids": [
+        "REQ-AI01EVAL-EVAL-005"
+      ],
+      "covers": [],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Phân quyền (vai trò view only: bị cấm)",
+      "preconditions": [
+        "PC-LAB2 ở chế độ chỉ xem (view only) cho well 01, khóa đang do PC-LAB2 (user astec) giữ từ 10:15.",
+        "Well 01 dish TL3 DISH5 đã Sync AI Data, AI value PN = 2.",
+        "Annotator chưa có giá trị (card 2 = None)."
+      ],
+      "test_data": [
+        "Vai trò: view only",
+        "Annotator value chọn: 3"
+      ],
+      "steps": [
+        {
+          "action": "Quan sát khung Evaluation.",
+          "expected": "Dropdown 'Set PN' và các nút chỉnh sửa Evaluation bị làm mờ; có banner View only."
+        },
+        {
+          "action": "Chọn 3 trong dropdown 'Set PN'.",
+          "expected": "Thao tác bị từ chối, toast 'Well 01 is being edited on PC-LAB2 (user astec) since 10:15 – view only'."
+        },
+        {
+          "action": "Quan sát card 2 và viền của card 2.",
+          "expected": "Card 2 vẫn 'None', dropdown vẫn 'Select value...', không có viền cam."
+        }
+      ],
+      "expected_result": "Vai trò view only không đặt được giá trị annotator; toast 'Well 01 is being edited on PC-LAB2 (user astec) since 10:15 – view only' hiện ra; card 2 vẫn None và không có viền cam.",
+      "source_refs": [
+        "§AI01EVAL.14.11-p2",
+        "§AI01EVAL.14.11-p3"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-EVAL-005-16",
+      "title": "Mất khóa well giữa chừng: thay đổi chưa ghi bị bỏ, không còn viền cam",
+      "req_ids": [
+        "REQ-AI01EVAL-EVAL-005"
+      ],
+      "covers": [],
+      "type": "exception",
+      "priority": "high",
+      "technique": "Error guessing (khóa bị PC khác chiếm trong lúc sửa)",
+      "preconditions": [
+        "PC-LAB2 đang giữ khóa well 01 (editor).",
+        "Well 01 dish TL3 DISH5 đã Sync AI Data, AI value PN = 2; annotator đã lưu trên file = None.",
+        "PC-LAB3 (user astec) sẵn sàng take over."
+      ],
+      "test_data": [
+        "Annotator value chọn: 3 (chưa ghi)",
+        "PC-LAB3 take over well 01"
+      ],
+      "steps": [
+        {
+          "action": "Trên PC-LAB2 chọn 3 trong dropdown 'Set PN'.",
+          "expected": "Card 2 hiển thị '3' kèm viền cam 2 px #F28C28."
+        },
+        {
+          "action": "PC-LAB3 take over well 01 (xác nhận Yes), rồi đợi PC-LAB2 refresh (tối đa 30 s).",
+          "expected": "PC-LAB2 chuyển sang view only, toast 'Well 01 was taken over by PC-LAB3 (user astec) – your last changes were not saved'."
+        },
+        {
+          "action": "Quan sát card 2 trên PC-LAB2.",
+          "expected": "[CẦN XÁC NHẬN] Thay đổi chưa ghi bị bỏ: card 2 về giá trị đã ghi trên file (None) và viền cam biến mất (spec chỉ nêu 'thay đổi chưa ghi bị bỏ')."
+        }
+      ],
+      "expected_result": "PC-LAB2 nhận toast 'Well 01 was taken over by PC-LAB3 (user astec) – your last changes were not saved'; giá trị chưa ghi bị bỏ, [CẦN XÁC NHẬN] card 2 không còn viền cam.",
+      "source_refs": [
+        "§AI01EVAL.14.11-p2",
+        "§AI01EVAL.14.11-p3"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-EVAL-005-17",
+      "title": "Ghi file lỗi: giá trị annotator vẫn giữ và viền cam vẫn hiển thị",
+      "req_ids": [
+        "REQ-AI01EVAL-EVAL-005"
+      ],
+      "covers": [
+        "BR-AI01EVAL-EVAL-005-1"
+      ],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "Error guessing (thư mục feedback chỉ đọc)",
+      "preconditions": [
+        "Module AI-01, PC giữ khóa well 01 (editor).",
+        "Well 01 dish TL3 DISH5 đã Sync AI Data, AI value PN = 2.",
+        "Thư mục feedback của dish DISH5 được đặt chỉ đọc (read-only) để giả lập lỗi ghi."
+      ],
+      "test_data": [
+        "Annotator value chọn: 3",
+        "Thư mục: DISH5 feedback (read-only)"
+      ],
+      "steps": [
+        {
+          "action": "Chọn 3 trong dropdown 'Set PN'.",
+          "expected": "Card 2 hiển thị '3' kèm viền cam 2 px #F28C28; hiển thị toast 'Not saved – AI-01: <system error>' (nội dung toast lấy từ mục 14.7, chưa có ID trong spec_tagged)."
+        },
+        {
+          "action": "Quan sát card 2 và dropdown sau khi có thông báo lỗi.",
+          "expected": "Giá trị 3 vẫn được giữ trên màn hình, viền cam vẫn hiển thị; dữ liệu được giữ ở trạng thái chưa ghi."
+        }
+      ],
+      "expected_result": "Khi ghi file thất bại, toast 'Not saved – AI-01: <system error>' hiện ra (nội dung từ mục 14.7, chưa có ID trong spec_tagged); card 2 vẫn 3 kèm viền cam 2 px #F28C28 vì dữ liệu được giữ lại ở trạng thái chưa ghi.",
+      "source_refs": [
+        "§AI01EVAL.3.8-p6"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-EVAL-005-18",
+      "title": "Undo rồi Redo giá trị annotator: viền cam theo trạng thái giá trị",
+      "req_ids": [
+        "REQ-AI01EVAL-EVAL-005"
+      ],
+      "covers": [
+        "BR-AI01EVAL-EVAL-005-1",
+        "BR-AI01EVAL-EVAL-005-5"
+      ],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "State transition (undo / redo)",
+      "preconditions": [
+        "Module AI-01, PC giữ khóa well 01 (editor).",
+        "Well 01 dish TL3 DISH5 đã Sync AI Data, AI value PN = 2.",
+        "Annotator chưa có giá trị (card 2 = None) trước khi thao tác."
+      ],
+      "test_data": [
+        "Annotator value chọn: 3"
+      ],
+      "steps": [
+        {
+          "action": "Chọn 3 trong dropdown 'Set PN', rồi nhấn Ctrl+Z.",
+          "expected": "Card 2 về 'None', dropdown về 'Select value...', viền cam biến mất; toast 'Undone: Set PN' kèm Redo."
+        },
+        {
+          "action": "Nhấn Ctrl+Y.",
+          "expected": "Card 2 hiển thị '3' kèm viền cam 2 px #F28C28; toast 'Redone: Set PN' kèm Undo."
+        }
+      ],
+      "expected_result": "Undo đưa card 2 về None không viền cam; Redo đưa card 2 về 3 kèm viền cam 2 px #F28C28.",
+      "source_refs": [
+        "§AI01EVAL.3.8-p6"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-EVAL-005-19",
+      "title": "Mở lại well: viền cam hiển thị lại theo giá trị annotator đọc từ file",
+      "req_ids": [
+        "REQ-AI01EVAL-EVAL-005"
+      ],
+      "covers": [
+        "BR-AI01EVAL-EVAL-005-1",
+        "AC-AI01EVAL-EVAL-005-1"
+      ],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "State transition (đóng và mở lại well)",
+      "preconditions": [
+        "Module AI-01, well 01 dish TL3 DISH5 đã Sync AI Data, AI value PN = 2.",
+        "File feedback/01-ai01-fb.json đã lưu number_of_pns_annotator = 3."
+      ],
+      "test_data": [
+        "number_of_pns_ai_predicted = 2",
+        "number_of_pns_annotator = 3"
+      ],
+      "steps": [
+        {
+          "action": "Chọn well khác rồi quay lại well 01.",
+          "expected": "Card AI hiển thị '2', card 2 hiển thị '3' (đọc từ file), dropdown hiển thị '3'."
+        },
+        {
+          "action": "Quan sát viền của card 2.",
+          "expected": "Card 2 có viền cam 2 px màu #F28C28."
+        }
+      ],
+      "expected_result": "Sau khi mở lại well, card 2 hiển thị 3 kèm viền cam 2 px #F28C28 vì giá trị 3 khác AI value 2.",
+      "source_refs": [
+        "§AI01EVAL.14-p1",
+        "§AI01EVAL.3.8-p6"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-EVAL-005-20",
+      "title": "Sync AI Data đổi AI value: viền cam tính lại theo AI value mới",
+      "req_ids": [
+        "REQ-AI01EVAL-EVAL-005"
+      ],
+      "covers": [
+        "BR-AI01EVAL-EVAL-005-1",
+        "BR-AI01EVAL-EVAL-005-4"
+      ],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "Error guessing (AI value thay đổi sau khi đã đặt annotator)",
+      "preconditions": [
+        "Module AI-01, PC giữ khóa well 01 (editor).",
+        "Well 01 dish TL3 DISH5 đã Sync AI Data, AI value PN = 2; annotator đã đặt 3 (card 2 có viền cam)."
+      ],
+      "test_data": [
+        "AI value trước Sync: 2",
+        "AI value sau Sync (file kết quả đã cập nhật): 3"
+      ],
+      "steps": [
+        {
+          "action": "Nhấn Sync AI Data trên well 01 và xác nhận.",
+          "expected": "Card AI hiển thị '3'; card 2 vẫn hiển thị '3'."
+        },
+        {
+          "action": "Quan sát viền của card 2.",
+          "expected": "[CẦN XÁC NHẬN] Viền cam biến mất vì 3 bằng AI value mới 3 (spec không nêu rõ viền có được tính lại sau Sync AI Data)."
+        }
+      ],
+      "expected_result": "[CẦN XÁC NHẬN] Sau Sync, card 2 giữ giá trị 3 và viền cam được tính lại theo AI value mới 3 (không còn viền cam); spec chưa nêu rõ hành vi này.",
+      "source_refs": [
+        "§AI01EVAL.3.8-p6",
+        "§AI01EVAL.3.8-p7"
+      ]
+    }
+  ],
+  "not_applicable": []
+}

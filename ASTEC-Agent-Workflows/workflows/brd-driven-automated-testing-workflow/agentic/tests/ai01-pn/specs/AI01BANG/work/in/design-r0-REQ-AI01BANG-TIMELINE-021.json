@@ -1,0 +1,198 @@
+{
+ "task_id": "design-r0-REQ-AI01BANG-TIMELINE-021",
+ "agent": "testgen:test-designer",
+ "run_dir": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01BANG",
+ "output": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01BANG\\work\\out\\design-r0-REQ-AI01BANG-TIMELINE-021.json",
+ "schema": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\schemas\\design_result.json",
+ "read": [
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01BANG\\context\\shared.md",
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01BANG\\spec_tagged.md",
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\templates\\testcases\\tc-ai-01-pn.json"
+ ],
+ "spec_id": "AI01BANG",
+ "context_hash": "c7bb568cc0dd6d901b545b578315698a60a0f2c04612650ad4f0e6a05837c506",
+ "extra_hash": "baa0e07a3481476f8c2221cf8bf24a8fc1ad078adc9768dd8b73ae9075edfc36",
+ "data": {
+  "requirement": {
+   "id": "REQ-AI01BANG-TIMELINE-021",
+   "title": "Esc huỷ thao tác kéo timeline",
+   "type": "functional",
+   "module": "TIMELINE",
+   "description": "Esc khi đang kéo (kéo marker hoặc press-elsewhere drag) huỷ việc kéo, marker về frame trước lúc press và frame đó được yêu cầu; Esc này bị tiêu thụ.",
+   "source_refs": [
+    "§AI01BANG.3.1-p4"
+   ],
+   "actors": [
+    "Người dùng (annotator)"
+   ],
+   "preconditions": [
+    "Đang kéo trên timeline"
+   ],
+   "business_rules": [
+    {
+     "id": "BR-AI01BANG-TIMELINE-021-1",
+     "text": "Esc trong lúc kéo huỷ thao tác: marker trở về frame hiện hành trước khi press và frame đó được yêu cầu."
+    },
+    {
+     "id": "BR-AI01BANG-TIMELINE-021-2",
+     "text": "Esc này bị tiêu thụ: không kết thúc chế độ edit, không huỷ shape đang vẽ, không xoá pending event."
+    },
+    {
+     "id": "BR-AI01BANG-TIMELINE-021-3",
+     "text": "Esc chỉ được bắt khi đang kéo timeline; ngoài lúc kéo giữ nghĩa cũ (§10)."
+    },
+    {
+     "id": "BR-AI01BANG-TIMELINE-021-4",
+     "text": "Edit mode được giữ (D-54)."
+    }
+   ],
+   "acceptance_criteria": [
+    {
+     "id": "AC-AI01BANG-TIMELINE-021-1",
+     "text": "Kéo marker tới frame khác rồi nhấn Esc: marker và viewer về frame trước khi press."
+    },
+    {
+     "id": "AC-AI01BANG-TIMELINE-021-2",
+     "text": "Đang ở edit mode, kéo timeline rồi Esc: vẫn còn edit mode."
+    },
+    {
+     "id": "AC-AI01BANG-TIMELINE-021-3",
+     "text": "Không kéo mà nhấn Esc: hành vi Esc cũ (vd kết thúc edit mode) vẫn hoạt động."
+    }
+   ],
+   "related_req_ids": [
+    "REQ-AI01BANG-TIMELINE-015",
+    "REQ-AI01BANG-TIMELINE-023"
+   ],
+   "ambiguities": [
+    "Ý nghĩa của Esc ngoài lúc kéo tham chiếu §10, không có trong spec này."
+   ]
+  },
+  "related_requirements": [
+   {
+    "id": "REQ-AI01BANG-TIMELINE-015",
+    "title": "Kéo marker: bám theo con trỏ, snap vào frame hợp lệ",
+    "type": "functional",
+    "module": "TIMELINE",
+    "description": "Marker được vẽ tại frame đã snap (frame hợp lệ gần con trỏ nhất), không bao giờ nằm giữa hai frame và không vượt frame đầu/cuối; kéo bắt đầu từ marker vẫn theo dõi khi con trỏ ra khỏi timeline.",
+    "source_refs": [
+     "§AI01BANG.3.1-p4"
+    ],
+    "actors": [
+     "Người dùng (annotator)"
+    ],
+    "preconditions": [
+     "Đang kéo marker"
+    ],
+    "business_rules": [
+     {
+      "id": "BR-AI01BANG-TIMELINE-015-1",
+      "text": "Marker vẽ tại frame đã snap, không nằm giữa hai frame; viewer hiển thị frame đó."
+     },
+     {
+      "id": "BR-AI01BANG-TIMELINE-015-2",
+      "text": "Marker không đi trước frame đầu hoặc sau frame cuối (vd frame cuối 18:30 thì marker dừng ở 18:30)."
+     },
+     {
+      "id": "BR-AI01BANG-TIMELINE-015-3",
+      "text": "Kéo bắt đầu trên marker vẫn theo dõi con trỏ và snap kể cả khi con trỏ rời timeline theo chiều ngang hoặc dọc."
+     },
+     {
+      "id": "BR-AI01BANG-TIMELINE-015-4",
+      "text": "Con trỏ kéo ra ngoài phạm vi vẫn snap vào frame hợp lệ gần nhất."
+     }
+    ],
+    "acceptance_criteria": [
+     {
+      "id": "AC-AI01BANG-TIMELINE-015-1",
+      "text": "Kéo giữa hai frame: marker nhảy tới frame gần nhất."
+     },
+     {
+      "id": "AC-AI01BANG-TIMELINE-015-2",
+      "text": "Kéo quá frame cuối: marker dừng ở frame cuối; quá frame đầu: dừng ở frame đầu."
+     },
+     {
+      "id": "AC-AI01BANG-TIMELINE-015-3",
+      "text": "Kéo con trỏ ra ngoài timeline theo chiều dọc: marker vẫn theo con trỏ ngang."
+     }
+    ],
+    "related_req_ids": [
+     "REQ-AI01BANG-TIMELINE-014",
+     "REQ-AI01BANG-TIMELINE-016"
+    ],
+    "ambiguities": []
+   },
+   {
+    "id": "REQ-AI01BANG-TIMELINE-023",
+    "title": "Quy tắc điều hướng của timeline",
+    "type": "functional",
+    "module": "TIMELINE",
+    "description": "Điều hướng bằng timeline giống slider frame: chỉ đổi frame, giữ slice, giữ chế độ composite, giữ shape chưa hoàn tất và giữ edit mode.",
+    "source_refs": [
+     "§AI01BANG.3.1-p4"
+    ],
+    "actors": [
+     "Người dùng (annotator)"
+    ],
+    "preconditions": [
+     "Giếng có nhiều frame"
+    ],
+    "business_rules": [
+     {
+      "id": "BR-AI01BANG-TIMELINE-023-1",
+      "text": "Chỉ frame thay đổi; slice được giữ; chế độ composite không đổi (D-31)."
+     },
+     {
+      "id": "BR-AI01BANG-TIMELINE-023-2",
+      "text": "Shape chưa hoàn tất được giữ lại và quay lại ở frame của nó (thay đổi 2026-12-08, D-212; trước đây bị huỷ)."
+     },
+     {
+      "id": "BR-AI01BANG-TIMELINE-023-3",
+      "text": "Edit mode được giữ (D-54)."
+     }
+    ],
+    "acceptance_criteria": [
+     {
+      "id": "AC-AI01BANG-TIMELINE-023-1",
+      "text": "Chuyển frame qua timeline: slice slider giữ nguyên."
+     },
+     {
+      "id": "AC-AI01BANG-TIMELINE-023-2",
+      "text": "Vẽ dở shape, chuyển frame khác rồi quay lại: shape chưa hoàn tất còn nguyên."
+     },
+     {
+      "id": "AC-AI01BANG-TIMELINE-023-3",
+      "text": "Đang edit mode, chuyển frame: vẫn edit mode."
+     }
+    ],
+    "related_req_ids": [
+     "REQ-AI01BANG-TIMELINE-021",
+     "REQ-AI01BANG-TIMELINE-012"
+    ],
+    "ambiguities": [
+     "Spec nêu §5.4 cho shape chưa hoàn tất nhưng §5.4 không có trong tài liệu."
+    ]
+   }
+  ],
+  "role_matrix": [
+   {
+    "role": "Người dùng (annotator)",
+    "allowed_actions": [
+     "Hover timeline để xem tooltip",
+     "Click/nhấn trong phạm vi hợp lệ để nhảy tới frame gần nhất",
+     "Kéo marker frame hiện tại để scrub; Esc để huỷ kéo",
+     "Click hàng bảng để chọn và nhảy tới frame/slice; double-click để vào edit mode",
+     "Sửa region (kéo đỉnh, thêm đỉnh trên cạnh, Delete vertex bằng chuột phải) khi đang ở edit mode",
+     "Hide / Remove region bằng biểu tượng mắt / thùng rác"
+    ],
+    "denied_actions": [
+     "Click vào vùng mờ trước frame đầu / sau frame cuối (bị bỏ qua)",
+     "Kéo đường \"現在\" (không kéo được)",
+     "Sửa record không ở edit mode (chỉ record đang ở edit mode sửa được, §3.6)",
+     "Thao tác kéo vi phạm A-3 / A-5 (bị từ chối khi thả)"
+    ]
+   }
+  ],
+  "open_questions": []
+ }
+}

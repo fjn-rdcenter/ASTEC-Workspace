@@ -1,0 +1,427 @@
+{
+  "req_id": "REQ-AI01VE-AI01-021",
+  "test_cases": [
+    {
+      "id": "TC-AI01VE-AI01-021-01",
+      "title": "Bấm biểu tượng mắt để ẩn rồi hiện lại region",
+      "req_ids": ["REQ-AI01VE-AI01-021"],
+      "covers": ["BR-AI01VE-AI01-021-1", "AC-AI01VE-AI01-021-1"],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Chuyển trạng thái (hidden bật/tắt)",
+      "preconditions": [
+        "Đang ở tab Feedback, module AI-01 PN, vẽ được bật.",
+        "Frame 10:00, slice 30 có region A (label PN, Source Manual, hidden = false)."
+      ],
+      "test_data": [
+        "Region A: label PN, frame 10:00, slice 30, hidden = false."
+      ],
+      "steps": [
+        {
+          "action": "Bấm biểu tượng mắt trên dòng của region A.",
+          "expected": "Trường hidden của region A chuyển từ false sang true. [CẦN XÁC NHẬN] Hiệu ứng hiển thị của region ẩn trên ảnh và trên bảng (Q-AI01VE-007)."
+        },
+        {
+          "action": "Bấm lại biểu tượng mắt trên dòng của region A.",
+          "expected": "Trường hidden của region A chuyển từ true về false."
+        }
+      ],
+      "expected_result": "Mỗi lần bấm biểu tượng mắt, trường hidden của region A đổi giữa true và false (ẩn và hiện). [CẦN XÁC NHẬN] Hiệu ứng hiển thị cụ thể của trạng thái ẩn trên ảnh và bảng.",
+      "source_refs": ["§AI01VE.5.4-p2"]
+    },
+    {
+      "id": "TC-AI01VE-AI01-021-02",
+      "title": "Bấm thùng rác để xóa region và hiện toast Undo",
+      "req_ids": ["REQ-AI01VE-AI01-021"],
+      "covers": ["BR-AI01VE-AI01-021-2", "AC-AI01VE-AI01-021-2"],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Luồng chính",
+      "preconditions": [
+        "Đang ở tab Feedback, module AI-01 PN, vẽ được bật.",
+        "Frame 10:00, slice 30 có 3 region PN: #1 (A), #2 (B), #3 (C)."
+      ],
+      "test_data": [
+        "Region B là dòng #2 trong bảng, frame 10:00, slice 30."
+      ],
+      "steps": [
+        {
+          "action": "Bấm biểu tượng thùng rác trên dòng #2 (region B).",
+          "expected": "Region B biến mất khỏi ảnh và khỏi bảng; bảng còn 2 dòng (#1 và #2 là A và C)."
+        },
+        {
+          "action": "Quan sát thông báo hiện ngay sau khi xóa.",
+          "expected": "Hiện toast 'Region removed' có nút Undo."
+        }
+      ],
+      "expected_result": "Region B bị xóa khỏi ảnh và bảng; hiện toast 'Region removed' có nút Undo. [CẦN XÁC NHẬN] Thời gian hiển thị toast (Q-AI01VE-007).",
+      "source_refs": ["§AI01VE.5.4-p2", "§AI01VE.5.4-p3"]
+    },
+    {
+      "id": "TC-AI01VE-AI01-021-03",
+      "title": "Chọn region rồi nhấn Delete để xóa và hiện toast Undo",
+      "req_ids": ["REQ-AI01VE-AI01-021"],
+      "covers": ["BR-AI01VE-AI01-021-2", "AC-AI01VE-AI01-021-3"],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Luồng chính",
+      "preconditions": [
+        "Đang ở tab Feedback, module AI-01 PN, vẽ được bật.",
+        "Frame 10:00, slice 30 có 2 region PN: A và B không chồng nhau."
+      ],
+      "test_data": [
+        "Region A được chọn bằng click vào dòng A trong bảng."
+      ],
+      "steps": [
+        {
+          "action": "Click dòng của region A trong bảng, rồi nhấn phím Delete.",
+          "expected": "Region A biến mất khỏi ảnh và khỏi bảng; region B còn nguyên."
+        },
+        {
+          "action": "Quan sát thông báo hiện ngay sau khi xóa.",
+          "expected": "Hiện toast 'Region removed' có nút Undo."
+        }
+      ],
+      "expected_result": "Region A bị xóa khỏi ảnh và bảng; hiện toast 'Region removed' có nút Undo.",
+      "source_refs": ["§AI01VE.5.4-p2", "§AI01VE.5.4-p3"]
+    },
+    {
+      "id": "TC-AI01VE-AI01-021-04",
+      "title": "Bấm Undo trên toast để khôi phục region vừa xóa bằng thùng rác",
+      "req_ids": ["REQ-AI01VE-AI01-021", "REQ-AI01VE-AI01-022"],
+      "covers": ["BR-AI01VE-AI01-021-2", "AC-AI01VE-AI01-021-2", "AC-AI01VE-AI01-022-2"],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Luồng chính",
+      "preconditions": [
+        "Frame 10:00, slice 30 có 3 region PN: #1 (A), #2 (B), #3 (C)."
+      ],
+      "test_data": [
+        "Region B là dòng #2, vừa bị xóa bằng biểu tượng thùng rác; toast 'Region removed' đang hiện."
+      ],
+      "steps": [
+        {
+          "action": "Bấm nút Undo trên toast.",
+          "expected": "Region B được khôi phục đúng vị trí và đúng số #2 trên ảnh và trong bảng; bảng có 3 dòng."
+        }
+      ],
+      "expected_result": "Region B được khôi phục đúng vị trí và đúng số #2 sau khi bấm Undo trên toast.",
+      "source_refs": ["§AI01VE.5.4-p2", "§AI01VE.5.4-p3"]
+    },
+    {
+      "id": "TC-AI01VE-AI01-021-05",
+      "title": "Xóa bằng Delete một region đang ẩn",
+      "req_ids": ["REQ-AI01VE-AI01-021", "REQ-AI01VE-AI01-022"],
+      "covers": ["BR-AI01VE-AI01-021-2", "BR-AI01VE-AI01-022-4", "AC-AI01VE-AI01-022-4"],
+      "type": "happy",
+      "priority": "medium",
+      "technique": "Chuyển trạng thái (hidden rồi xóa)",
+      "preconditions": [
+        "Đang ở tab Feedback, module AI-01 PN, vẽ được bật.",
+        "Frame 10:00, slice 30 có region C (label PN)."
+      ],
+      "test_data": [
+        "Region C: frame 10:00, slice 30, hidden = true sau khi bấm mắt."
+      ],
+      "steps": [
+        {
+          "action": "Bấm biểu tượng mắt trên dòng của region C để ẩn region.",
+          "expected": "Trường hidden của region C chuyển sang true."
+        },
+        {
+          "action": "Click dòng của region C trong bảng, rồi nhấn phím Delete.",
+          "expected": "Region C bị xóa khỏi bảng; hiện toast 'Region removed' có nút Undo."
+        }
+      ],
+      "expected_result": "Region C đang ẩn vẫn bị xóa khỏi bảng bằng phím Delete; hiện toast 'Region removed' có nút Undo.",
+      "source_refs": ["§AI01VE.5.4-p2", "§AI01VE.5.4-p3"]
+    },
+    {
+      "id": "TC-AI01VE-AI01-021-06",
+      "title": "Xóa bằng Delete một region không nằm ở frame đang hiển thị",
+      "req_ids": ["REQ-AI01VE-AI01-021", "REQ-AI01VE-AI01-022"],
+      "covers": ["BR-AI01VE-AI01-021-2", "BR-AI01VE-AI01-022-4", "AC-AI01VE-AI01-022-3"],
+      "type": "happy",
+      "priority": "medium",
+      "technique": "Luồng chính (ngữ cảnh khác frame)",
+      "preconditions": [
+        "Đang ở tab Feedback, module AI-01 PN, vẽ được bật.",
+        "Frame 10:00, slice 30 có region B (label PN)."
+      ],
+      "test_data": [
+        "Region B: frame 10:00, slice 30. Frame đang xem sau khi chuyển: 12:00."
+      ],
+      "steps": [
+        {
+          "action": "Click dòng của region B trong bảng, rồi kéo thanh frame sang 12:00.",
+          "expected": "Region B không hiển thị trên ảnh đang xem (frame 12:00); dòng B vẫn được chọn trong bảng."
+        },
+        {
+          "action": "Nhấn phím Delete.",
+          "expected": "Region B bị xóa; hiện toast 'Region removed' có nút Undo."
+        }
+      ],
+      "expected_result": "Region B ở frame khác với frame đang xem vẫn bị xóa bằng phím Delete; hiện toast 'Region removed' có nút Undo.",
+      "source_refs": ["§AI01VE.5.4-p3"]
+    },
+    {
+      "id": "TC-AI01VE-AI01-021-07",
+      "title": "Người dùng (annotator) được ẩn/hiện và xóa region",
+      "req_ids": ["REQ-AI01VE-AI01-021"],
+      "covers": ["BR-AI01VE-AI01-021-1", "BR-AI01VE-AI01-021-2"],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Phân quyền (vai trò được phép)",
+      "preconditions": [
+        "Đăng nhập với vai trò Người dùng (annotator), đang ở tab Feedback, module AI-01 PN.",
+        "Frame 10:00, slice 30 có region A và region B (label PN, Source Manual)."
+      ],
+      "test_data": [
+        "Vai trò: Người dùng (annotator). Region A dùng để ẩn/hiện, region B dùng để xóa bằng thùng rác."
+      ],
+      "steps": [
+        {
+          "action": "Bấm biểu tượng mắt trên dòng của region A.",
+          "expected": "Trường hidden của region A đổi sang true; thao tác được thực hiện, không có thông báo từ chối."
+        },
+        {
+          "action": "Bấm biểu tượng thùng rác trên dòng của region B.",
+          "expected": "Region B bị xóa; hiện toast 'Region removed' có nút Undo."
+        }
+      ],
+      "expected_result": "Người dùng (annotator) thực hiện được cả ẩn/hiện bằng biểu tượng mắt và xóa bằng thùng rác.",
+      "source_refs": ["§AI01VE.5.4-p2"]
+    },
+    {
+      "id": "TC-AI01VE-AI01-021-08",
+      "title": "Quyền ẩn/xóa region của vai trò AI (nguồn Auto)",
+      "req_ids": ["REQ-AI01VE-AI01-021"],
+      "covers": [],
+      "type": "authorization",
+      "priority": "medium",
+      "technique": "Phân quyền (vai trò không có trong ma trận)",
+      "preconditions": [
+        "Frame 10:00, slice 30 có region D do AI sinh ra (Source Auto)."
+      ],
+      "test_data": [
+        "Vai trò: AI (nguồn Auto). Region D: Source Auto, ai_original = null."
+      ],
+      "steps": [
+        {
+          "action": "Kiểm tra trong ma trận vai trò xem vai trò AI (nguồn Auto) có hành vi ẩn/hiện hoặc xóa region nào không.",
+          "expected": "[CẦN XÁC NHẬN] Ma trận vai trò chỉ liệt kê 'Sinh region có Source = Auto' cho vai trò AI, không có hành vi ẩn/xóa và không có denied_actions; spec không nêu AI có bị chặn ẩn/xóa region hay không."
+        }
+      ],
+      "expected_result": "[CẦN XÁC NHẬN] Spec không nêu vai trò AI (nguồn Auto) được phép hay bị chặn thao tác ẩn/hiện và xóa region.",
+      "source_refs": ["§AI01VE.5.4-p2"]
+    },
+    {
+      "id": "TC-AI01VE-AI01-021-09",
+      "title": "Nhấn Delete khi chưa chọn region nào",
+      "req_ids": ["REQ-AI01VE-AI01-021", "REQ-AI01VE-AI01-022"],
+      "covers": ["BR-AI01VE-AI01-021-2", "BR-AI01VE-AI01-022-5", "AC-AI01VE-AI01-022-6"],
+      "type": "negative",
+      "priority": "medium",
+      "technique": "Thao tác không hợp lệ (thiếu region được chọn)",
+      "preconditions": [
+        "Đang ở tab Feedback, module AI-01 PN, vẽ được bật.",
+        "Frame 10:00, slice 30 có 2 region A và B; không region nào đang được chọn."
+      ],
+      "test_data": [
+        "Không chọn dòng nào trong bảng (bỏ chọn bằng click vùng trống trên ảnh)."
+      ],
+      "steps": [
+        {
+          "action": "Nhấn phím Delete.",
+          "expected": "Không region nào bị xóa; không hiện toast 'Region removed'; bảng vẫn có 2 dòng."
+        }
+      ],
+      "expected_result": "Nhấn Delete khi không chọn region nào thì không có gì xảy ra (không xóa, không thông báo).",
+      "source_refs": ["§AI01VE.5.4-p3"]
+    },
+    {
+      "id": "TC-AI01VE-AI01-021-10",
+      "title": "Nhấn Delete khi đang ở tab khác Feedback",
+      "req_ids": ["REQ-AI01VE-AI01-021", "REQ-AI01VE-AI01-022"],
+      "covers": ["BR-AI01VE-AI01-021-2", "BR-AI01VE-AI01-022-10", "AC-AI01VE-AI01-022-9"],
+      "type": "negative",
+      "priority": "medium",
+      "technique": "Thao tác ở sai ngữ cảnh (tab)",
+      "preconditions": [
+        "Module AI-01 PN, vẽ được bật. Frame 10:00, slice 30 có region A."
+      ],
+      "test_data": [
+        "Region A được chọn trước khi đổi tab. Tab đích: Image."
+      ],
+      "steps": [
+        {
+          "action": "Click dòng region A khi đang ở tab Feedback, rồi chuyển sang tab Image.",
+          "expected": "Tab Image đang hiển thị; region A vẫn tồn tại."
+        },
+        {
+          "action": "Nhấn phím Delete.",
+          "expected": "Region A không bị xóa."
+        }
+      ],
+      "expected_result": "Ở tab khác Feedback, nhấn Delete không xóa region A.",
+      "source_refs": ["§AI01VE.5.4-p3"]
+    },
+    {
+      "id": "TC-AI01VE-AI01-021-11",
+      "title": "Nhấn Delete khi đang gõ trong ô Memo",
+      "req_ids": ["REQ-AI01VE-AI01-021", "REQ-AI01VE-AI01-022"],
+      "covers": ["BR-AI01VE-AI01-022-11", "AC-AI01VE-AI01-022-8"],
+      "type": "negative",
+      "priority": "medium",
+      "technique": "Error guessing (ô văn bản chiếm phím Delete)",
+      "preconditions": [
+        "Đang ở tab Feedback, module AI-01 PN. Frame 10:00, slice 30 có region A; region A đang được chọn."
+      ],
+      "test_data": [
+        "Ô Memo nhập chuỗi 'abc', con trỏ đặt sau 'b'."
+      ],
+      "steps": [
+        {
+          "action": "Click vào ô Memo, nhấn phím Delete một lần.",
+          "expected": "Chỉ ký tự sau con trỏ bị xóa khỏi ô Memo (chuỗi còn 'ab'); region A không bị xóa."
+        }
+      ],
+      "expected_result": "Nhấn Delete trong ô Memo chỉ xóa ký tự trong ô; region A vẫn còn trên ảnh và trong bảng.",
+      "source_refs": ["§AI01VE.5.4-p3"]
+    },
+    {
+      "id": "TC-AI01VE-AI01-021-12",
+      "title": "Nhấn Delete khi đang giữ chuột kéo chỉnh sửa region",
+      "req_ids": ["REQ-AI01VE-AI01-021", "REQ-AI01VE-AI01-022"],
+      "covers": ["BR-AI01VE-AI01-022-8", "AC-AI01VE-AI01-022-7"],
+      "type": "exception",
+      "priority": "high",
+      "technique": "Trạng thái không hợp lệ (edit drag đang diễn ra)",
+      "preconditions": [
+        "Đang ở tab Feedback, module AI-01 PN. Frame 10:00, slice 30 có region A (đã đóng polygon, ≥ 4 đỉnh)."
+      ],
+      "test_data": [
+        "Region A ở edit mode (double-click dòng A); giữ chuột trên một đỉnh của A."
+      ],
+      "steps": [
+        {
+          "action": "Double-click dòng A để vào edit mode, giữ chuột trên một đỉnh và kéo (chưa thả chuột), nhấn phím Delete.",
+          "expected": "Region A không bị xóa; không có toast 'Region removed'."
+        },
+        {
+          "action": "Thả chuột.",
+          "expected": "Region A còn trên ảnh và trong bảng."
+        }
+      ],
+      "expected_result": "Khi đang kéo chỉnh sửa region (edit drag chưa thả), Delete bị bỏ qua và region A không bị xóa.",
+      "source_refs": ["§AI01VE.5.4-p3"]
+    },
+    {
+      "id": "TC-AI01VE-AI01-021-13",
+      "title": "Nhấn Delete khi đang kéo timeline",
+      "req_ids": ["REQ-AI01VE-AI01-021", "REQ-AI01VE-AI01-022"],
+      "covers": ["BR-AI01VE-AI01-022-9", "AC-AI01VE-AI01-022-7"],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "Trạng thái không hợp lệ (timeline drag đang diễn ra)",
+      "preconditions": [
+        "Đang ở tab Feedback, module AI-01 PN. Có region A ở frame 10:00 và được chọn."
+      ],
+      "test_data": [
+        "Marker timeline đang kéo từ 10:00 sang 12:00."
+      ],
+      "steps": [
+        {
+          "action": "Click dòng A, giữ chuột kéo marker timeline (chưa thả), nhấn phím Delete.",
+          "expected": "Region A không bị xóa."
+        },
+        {
+          "action": "Thả chuột trên timeline.",
+          "expected": "Region A còn trên ảnh và trong bảng."
+        }
+      ],
+      "expected_result": "Khi đang kéo timeline, Delete bị bỏ qua và region A không bị xóa.",
+      "source_refs": ["§AI01VE.5.4-p3"]
+    },
+    {
+      "id": "TC-AI01VE-AI01-021-14",
+      "title": "Nhấn Delete khi đang vẽ dở một Key Point",
+      "req_ids": ["REQ-AI01VE-AI01-021", "REQ-AI01VE-AI01-022"],
+      "covers": ["BR-AI01VE-AI01-022-7", "AC-AI01VE-AI01-022-7"],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "Trạng thái không hợp lệ (shape đang vẽ dở)",
+      "preconditions": [
+        "Đang ở tab Feedback, module AI-01 PN, vẽ được bật. Frame 10:00, slice 30 có region A, chưa chọn region nào.",
+        "Đã chọn Key Point + PN."
+      ],
+      "test_data": [
+        "Đã click 3 đỉnh (chưa đóng shape); region A nằm trên cùng frame và slice."
+      ],
+      "steps": [
+        {
+          "action": "Nhấn phím Delete khi shape Key Point còn dở (3 đỉnh).",
+          "expected": "Region A không bị xóa; không có toast 'Region removed'."
+        },
+        {
+          "action": "Quan sát 3 đỉnh đang vẽ.",
+          "expected": "Shape dở vẫn còn nguyên 3 đỉnh (Delete bị bỏ qua)."
+        }
+      ],
+      "expected_result": "Khi đang vẽ dở Key Point, Delete bị bỏ qua: không region nào bị xóa.",
+      "source_refs": ["§AI01VE.5.4-p3"]
+    },
+    {
+      "id": "TC-AI01VE-AI01-021-15",
+      "title": "Bấm nhanh hai lần biểu tượng mắt trên cùng một dòng",
+      "req_ids": ["REQ-AI01VE-AI01-021"],
+      "covers": ["BR-AI01VE-AI01-021-1", "AC-AI01VE-AI01-021-1"],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "Thao tác lặp (double-click)",
+      "preconditions": [
+        "Đang ở tab Feedback, module AI-01 PN. Frame 10:00, slice 30 có region A (hidden = false)."
+      ],
+      "test_data": [
+        "Region A, hidden = false trước khi thao tác."
+      ],
+      "steps": [
+        {
+          "action": "Double-click biểu tượng mắt trên dòng của region A.",
+          "expected": "Trường hidden của region A sau thao tác là false (hai lần bấm đổi trạng thái hai lần). [CẦN XÁC NHẬN] Nếu hệ thống coi double-click là một thao tác thì hidden sẽ là true."
+        }
+      ],
+      "expected_result": "Sau khi double-click biểu tượng mắt, trạng thái hidden của region A được xác định rõ (false). [CẦN XÁC NHẬN] Spec không nêu cách xử lý double-click trên biểu tượng mắt.",
+      "source_refs": ["§AI01VE.5.4-p2"]
+    },
+    {
+      "id": "TC-AI01VE-AI01-021-16",
+      "title": "Mất kết nối hoặc lỗi ghi khi ẩn region",
+      "req_ids": ["REQ-AI01VE-AI01-021"],
+      "covers": ["BR-AI01VE-AI01-021-1"],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "Error guessing (lỗi hệ thống / mất kết nối)",
+      "preconditions": [
+        "Đang ở tab Feedback, module AI-01 PN. Frame 10:00, slice 30 có region A (hidden = false)."
+      ],
+      "test_data": [
+        "Ngắt kết nối mạng hoặc làm lỗi ghi file trước khi bấm mắt trên dòng A."
+      ],
+      "steps": [
+        {
+          "action": "Ngắt mạng hoặc làm lỗi ghi file, rồi bấm biểu tượng mắt trên dòng của region A.",
+          "expected": "[CẦN XÁC NHẬN] Spec không nêu hành vi khi lỗi ghi hoặc mất kết nối lúc ẩn region (trạng thái hidden, thông báo lỗi, dữ liệu còn trong bộ nhớ)."
+        }
+      ],
+      "expected_result": "[CẦN XÁC NHẬN] Hành vi của trường hidden và thông báo khi lỗi ghi hoặc mất kết nối lúc ẩn region chưa có trong spec.",
+      "source_refs": ["§AI01VE.5.4-p2"]
+    }
+  ],
+  "not_applicable": [
+    {
+      "type": "boundary",
+      "reason": "business_rules của REQ-AI01VE-AI01-021 không có giới hạn số, độ dài hay thời gian nào. Thời gian hiển thị toast Undo không được spec nêu (Q-AI01VE-007, ambiguities), nên không xác định được biên để kiểm."
+    }
+  ]
+}

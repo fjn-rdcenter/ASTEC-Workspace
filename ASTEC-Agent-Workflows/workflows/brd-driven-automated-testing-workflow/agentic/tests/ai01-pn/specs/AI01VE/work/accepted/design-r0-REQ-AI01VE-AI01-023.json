@@ -1,0 +1,622 @@
+{
+  "req_id": "REQ-AI01VE-AI01-023",
+  "test_cases": [
+    {
+      "id": "TC-AI01VE-AI01-023-01",
+      "title": "Region PN do người dùng vẽ có đủ 12 trường theo mô hình Region",
+      "req_ids": [
+        "REQ-AI01VE-AI01-023"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-023-1"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "EP (kiểm tra đầy đủ trường)",
+      "preconditions": [
+        "Đã mở AI-01 PN, well 01 của dish TL3 DISH5, đã chọn Polygon và nhãn PN.",
+        "Đang xem frame 10:00, slice 30/101."
+      ],
+      "test_data": [
+        "Frame hiển thị 10:00 (elapsed HH:MM), slice 30/101 với offset hiển thị trên viewer.",
+        "Polygon: kéo chuột trái ~50 px trên ảnh rồi thả."
+      ],
+      "steps": [
+        {
+          "action": "Vẽ 1 region PN bằng Polygon theo thao tác kéo ~50 px tại frame 10:00, slice 30.",
+          "expected": "Region PN được tạo, bảng thêm 1 hàng."
+        },
+        {
+          "action": "Kiểm tra bản ghi region vừa tạo (dữ liệu region lưu trong feedback của well 01).",
+          "expected": "Bản ghi có đủ 12 trường: id, module, label, frame_time, frame_index, slice, slice_offset, outer, inner, source, hidden, ai_original; không thiếu trường nào. Giá trị hidden khi tạo: [CẦN XÁC NHẬN] (spec không nêu mặc định)."
+        }
+      ],
+      "expected_result": "Bản ghi region PN có đủ 12 trường của mô hình Region (id, module, label, frame_time, frame_index, slice, slice_offset, outer, inner, source, hidden, ai_original). Giá trị mặc định của hidden: [CẦN XÁC NHẬN].",
+      "source_refs": [
+        "§AI01VE.5.4-p3",
+        "§AI01VE.0-p1",
+        "§AI01VE.5.2-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-023-02",
+      "title": "Region PN vẽ ở AI-01 có module = AI01 và label = PN",
+      "req_ids": [
+        "REQ-AI01VE-AI01-023"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-023-2",
+        "AC-AI01VE-AI01-023-1"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "EP (lớp hợp lệ của module)",
+      "preconditions": [
+        "Đã mở AI-01 PN, well 01 của dish TL3 DISH5, chưa có region nào ở frame 10:00.",
+        "Đã chọn Polygon và nhãn PN."
+      ],
+      "test_data": [
+        "Module AI-01 PN (giá trị module kỳ vọng: AI01).",
+        "Polygon: kéo chuột trái ~50 px tại frame 10:00, slice 30."
+      ],
+      "steps": [
+        {
+          "action": "Vẽ 1 region PN bằng Polygon tại frame 10:00, slice 30.",
+          "expected": "Region PN được tạo và hiển thị màu PN kèm badge."
+        },
+        {
+          "action": "Kiểm tra trường module và label của bản ghi region vừa tạo.",
+          "expected": "module = AI01; label = PN."
+        }
+      ],
+      "expected_result": "Bản ghi region có module = AI01 và label = PN.",
+      "source_refs": [
+        "§AI01VE.5.1-p1",
+        "§AI01VE.5.4-p3",
+        "§AI01VE.0-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-023-03",
+      "title": "Region PN do người dùng vẽ có source = Manual, inner = null, ai_original = null",
+      "req_ids": [
+        "REQ-AI01VE-AI01-023"
+      ],
+      "covers": [
+        "AC-AI01VE-AI01-023-1",
+        "BR-AI01VE-AI01-023-4"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "EP (lớp source Manual) và decision",
+      "preconditions": [
+        "Đã mở AI-01 PN, well 01 của dish TL3 DISH5, đã chọn Polygon và nhãn PN.",
+        "Đang xem frame 10:00, slice 30/101."
+      ],
+      "test_data": [
+        "Polygon: kéo chuột trái ~50 px tại frame 10:00, slice 30."
+      ],
+      "steps": [
+        {
+          "action": "Vẽ 1 region PN bằng Polygon tại frame 10:00, slice 30.",
+          "expected": "Region PN được tạo, bảng thêm 1 hàng."
+        },
+        {
+          "action": "Kiểm tra các trường source, inner, ai_original của bản ghi region vừa tạo.",
+          "expected": "source = Manual; inner = null; ai_original = null."
+        }
+      ],
+      "expected_result": "Bản ghi region do người dùng vẽ có source = Manual, inner = null, ai_original = null.",
+      "source_refs": [
+        "§AI01VE.5.4-p1",
+        "§AI01VE.5.4-p3",
+        "§AI01VE.5.2-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-023-04",
+      "title": "Region PN do AI sinh ra có ai_original = null khi người dùng chưa sửa",
+      "req_ids": [
+        "REQ-AI01VE-AI01-023"
+      ],
+      "covers": [
+        "AC-AI01VE-AI01-023-2",
+        "BR-AI01VE-AI01-023-5"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "State (trạng thái trước khi sửa)",
+      "preconditions": [
+        "Well 01 của dish TL3 DISH5 đã thực hiện 'Sync AI Data' (AI-01 PN = 2 region).",
+        "Chưa sửa region Auto nào của well 01."
+      ],
+      "test_data": [
+        "Well 01, dish TL3 DISH5, module AI-01 PN, 2 region Auto."
+      ],
+      "steps": [
+        {
+          "action": "Mở well 01 ở tab Feedback, module AI-01.",
+          "expected": "Bảng hiển thị 2 region PN có Source = Auto."
+        },
+        {
+          "action": "Kiểm tra trường ai_original của một region Auto chưa sửa.",
+          "expected": "ai_original = null."
+        }
+      ],
+      "expected_result": "Region PN Auto chưa được sửa có ai_original = null.",
+      "source_refs": [
+        "§AI01VE.5.4-p1",
+        "§AI01VE.5.4-p3"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-023-05",
+      "title": "Region lưu frame_time, frame_index, slice, slice_offset của ảnh lúc tạo",
+      "req_ids": [
+        "REQ-AI01VE-AI01-023"
+      ],
+      "covers": [
+        "AC-AI01VE-AI01-023-3"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "EP (dữ liệu ảnh lúc tạo)",
+      "preconditions": [
+        "Đã mở AI-01 PN, well 01 của dish TL3 DISH5, đã chọn Polygon và nhãn PN.",
+        "Đang xem frame 10:00, slice 30/101."
+      ],
+      "test_data": [
+        "Frame 10:00 (elapsed HH:MM), slice 30/101, slice offset hiển thị trên viewer tại slice 30."
+      ],
+      "steps": [
+        {
+          "action": "Vẽ 1 region PN bằng Polygon tại frame 10:00, slice 30.",
+          "expected": "Region PN được tạo."
+        },
+        {
+          "action": "Kiểm tra frame_time, frame_index, slice, slice_offset của bản ghi region vừa tạo.",
+          "expected": "frame_time = 10:00; frame_index = chỉ số của frame 10:00; slice = 30 (30/101); slice_offset = giá trị µm đang hiển thị của slice 30 lúc tạo."
+        }
+      ],
+      "expected_result": "Bản ghi region có frame_time = 10:00, frame_index của frame 10:00, slice = 30, slice_offset = offset µm của slice 30 tại thời điểm tạo.",
+      "source_refs": [
+        "§AI01VE.5.4-p3",
+        "§AI01VE.5.2-p1",
+        "§AI01VE.0-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-023-06",
+      "title": "Region giữ frame_time, frame_index, slice, slice_offset lúc tạo khi chuyển frame / slice",
+      "req_ids": [
+        "REQ-AI01VE-AI01-023"
+      ],
+      "covers": [
+        "AC-AI01VE-AI01-023-3"
+      ],
+      "type": "happy",
+      "priority": "medium",
+      "technique": "State transition (chuyển frame sau khi tạo)",
+      "preconditions": [
+        "Đã mở AI-01 PN, well 01 của dish TL3 DISH5, đã chọn Polygon và nhãn PN.",
+        "Đang xem frame 10:00, slice 30/101."
+      ],
+      "test_data": [
+        "Region A vẽ tại frame 10:00, slice 30.",
+        "Sau đó chuyển sang frame 12:00, slice 40."
+      ],
+      "steps": [
+        {
+          "action": "Vẽ region A tại frame 10:00, slice 30.",
+          "expected": "Region A được tạo, bảng có Time = 10:00, Slice = 30/101."
+        },
+        {
+          "action": "Chuyển sang frame 12:00, slice 40, rồi kiểm tra bản ghi region A.",
+          "expected": "Region A vẫn có frame_time = 10:00, frame_index của frame 10:00, slice = 30, slice_offset của slice 30; không bị ghi đè theo frame / slice đang xem."
+        }
+      ],
+      "expected_result": "Sau khi chuyển sang frame 12:00 slice 40, region A vẫn giữ frame_time = 10:00, frame_index, slice = 30, slice_offset lúc tạo.",
+      "source_refs": [
+        "§AI01VE.5.4-p3",
+        "§AI01VE.5.2-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-023-07",
+      "title": "Region vẽ bằng Key Point có outer là Polygon và inner = null",
+      "req_ids": [
+        "REQ-AI01VE-AI01-023"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-023-3"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Decision (công cụ Key Point, không có Ring)",
+      "preconditions": [
+        "Đã mở AI-01 PN, well 01 của dish TL3 DISH5, đã chọn Key Point và nhãn PN.",
+        "Đang xem frame 10:00, slice 30/101."
+      ],
+      "test_data": [
+        "Key Point: 4 đỉnh tại (200,200), (400,200), (400,400), (200,400) trên ảnh, rồi double-click để đóng."
+      ],
+      "steps": [
+        {
+          "action": "Click lần lượt 4 đỉnh trên ảnh, rồi double-click để đóng hình.",
+          "expected": "Tạo 1 region PN, thêm 1 hàng Manual."
+        },
+        {
+          "action": "Kiểm tra trường outer và inner của bản ghi region vừa tạo.",
+          "expected": "outer là Polygon 4 đỉnh; inner = null."
+        }
+      ],
+      "expected_result": "Region vẽ bằng Key Point có outer là Polygon (4 đỉnh) và inner = null.",
+      "source_refs": [
+        "§AI01VE.5.2-p1",
+        "§AI01VE.5.1-p1",
+        "§AI01VE.5.4-p3"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-023-08",
+      "title": "Dữ liệu region không có trường lưu công cụ vẽ (Polygon / Key Point)",
+      "req_ids": [
+        "REQ-AI01VE-AI01-023"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-023-6"
+      ],
+      "type": "happy",
+      "priority": "medium",
+      "technique": "EP (hai công cụ vẽ cho cùng kết quả dữ liệu)",
+      "preconditions": [
+        "Đã mở AI-01 PN, well 01 của dish TL3 DISH5, đã chọn nhãn PN.",
+        "Đang xem frame 10:00, slice 30/101."
+      ],
+      "test_data": [
+        "Region P1 vẽ bằng Polygon (kéo ~50 px).",
+        "Region K1 vẽ bằng Key Point (4 đỉnh, double-click để đóng)."
+      ],
+      "steps": [
+        {
+          "action": "Vẽ region P1 bằng Polygon, rồi vẽ region K1 bằng Key Point tại cùng frame 10:00, slice 30.",
+          "expected": "Hai region được tạo, mỗi region có 1 hàng trong bảng."
+        },
+        {
+          "action": "Kiểm tra trường của bản ghi P1 và K1, và nội dung hiển thị của bảng và ảnh.",
+          "expected": "Bản ghi P1 và K1 không có trường nào thể hiện công cụ Polygon hay Key Point; bảng và ảnh không hiển thị tên công cụ; cả hai có outer là Polygon."
+        }
+      ],
+      "expected_result": "Bản ghi P1 và K1 không có trường lưu công cụ vẽ; bảng và ảnh không hiển thị tên công cụ; cả hai đều có outer là Polygon.",
+      "source_refs": [
+        "§AI01VE.5.2-p1",
+        "§AI01VE.5.4-p3"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-023-09",
+      "title": "Người dùng sửa region Auto: source chuyển Manual, ai_original giữ hình AI trước lần sửa đầu tiên",
+      "req_ids": [
+        "REQ-AI01VE-AI01-023",
+        "REQ-AI01VE-AI01-020"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-023-4",
+        "BR-AI01VE-AI01-023-5",
+        "AC-AI01VE-AI01-023-2"
+      ],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Decision table (vai trò Người dùng, region Auto)",
+      "preconditions": [
+        "Well 01 của dish TL3 DISH5 đã 'Sync AI Data' (AI-01 PN = 2 region Auto).",
+        "Vai trò: Người dùng (annotator), chưa sửa region Auto nào."
+      ],
+      "test_data": [
+        "Region Auto A1 ở frame 10:00, slice 30.",
+        "Sửa: kéo 1 đỉnh của A1 khoảng 20 px."
+      ],
+      "steps": [
+        {
+          "action": "Double-click hàng region Auto A1, kéo 1 đỉnh khoảng 20 px rồi thả.",
+          "expected": "Source của A1 chuyển Auto → Manual; hình A1 thay đổi theo đỉnh vừa kéo."
+        },
+        {
+          "action": "Kiểm tra trường source và ai_original của A1 sau khi sửa.",
+          "expected": "source = Manual; ai_original chứa hình AI của A1 trước lần sửa đầu tiên (không null)."
+        }
+      ],
+      "expected_result": "Sau khi người dùng sửa region Auto A1: source = Manual; ai_original giữ hình AI gốc trước lần sửa đầu tiên.",
+      "source_refs": [
+        "§AI01VE.5.4-p1",
+        "§AI01VE.5.4-p3"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-023-10",
+      "title": "Region PN do AI sinh ra có source = Auto, module = AI01, label = PN",
+      "req_ids": [
+        "REQ-AI01VE-AI01-023"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-023-4"
+      ],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Decision table (vai trò AI, quyền sinh Auto)",
+      "preconditions": [
+        "Well 01 của dish TL3 DISH5 chưa có dữ liệu AI cho AI-01.",
+        "Vai trò: AI (nguồn Auto)."
+      ],
+      "test_data": [
+        "Well 01, dish TL3 DISH5, thao tác 'Sync AI Data'."
+      ],
+      "steps": [
+        {
+          "action": "Thực hiện 'Sync AI Data' cho well 01 của dish TL3 DISH5 rồi mở tab Feedback, module AI-01.",
+          "expected": "Bảng có region PN do AI sinh ra."
+        },
+        {
+          "action": "Kiểm tra trường source, module, label của region do AI sinh ra.",
+          "expected": "source = Auto; module = AI01; label = PN."
+        }
+      ],
+      "expected_result": "Region PN do AI sinh ra có source = Auto, module = AI01, label = PN.",
+      "source_refs": [
+        "§AI01VE.5.4-p1",
+        "§AI01VE.5.1-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-023-11",
+      "title": "Region có source ngoài Auto / Manual bị xử lý theo quy định",
+      "req_ids": [
+        "REQ-AI01VE-AI01-023"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-023-4"
+      ],
+      "type": "negative",
+      "priority": "medium",
+      "technique": "EP (lớp không hợp lệ của source)",
+      "preconditions": [
+        "Có file feedback 01-ai01-fb.json của well 01, dish TL3 DISH5."
+      ],
+      "test_data": [
+        "Region trong file có \"source\": \"Imported\" (giá trị ngoài Auto / Manual)."
+      ],
+      "steps": [
+        {
+          "action": "Mở well 01 để nạp file feedback 01-ai01-fb.json chứa region có source = Imported.",
+          "expected": "[CẦN XÁC NHẬN] Hệ thống từ chối hoặc báo lỗi; nội dung thông báo và cách xử lý region này chưa có trong spec."
+        }
+      ],
+      "expected_result": "[CẦN XÁC NHẬN] Region có source = Imported không được nạp như Auto hoặc Manual; thông báo lỗi và cách xử lý chưa có trong spec.",
+      "source_refs": [
+        "§AI01VE.5.4-p3"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-023-12",
+      "title": "Region có module ngoài AI01 / AI02 / AI05 / AI06 bị xử lý theo quy định",
+      "req_ids": [
+        "REQ-AI01VE-AI01-023"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-023-2"
+      ],
+      "type": "negative",
+      "priority": "medium",
+      "technique": "EP (lớp không hợp lệ của module)",
+      "preconditions": [
+        "Có file feedback 01-ai01-fb.json của well 01, dish TL3 DISH5."
+      ],
+      "test_data": [
+        "Region trong file có \"module\": \"AI03\" (không thuộc AI01, AI02, AI05, AI06)."
+      ],
+      "steps": [
+        {
+          "action": "Mở well 01 để nạp file feedback 01-ai01-fb.json chứa region có module = AI03.",
+          "expected": "[CẦN XÁC NHẬN] Hệ thống từ chối hoặc báo lỗi; nội dung thông báo và cách xử lý chưa có trong spec."
+        }
+      ],
+      "expected_result": "[CẦN XÁC NHẬN] Region có module = AI03 không được nạp vào AI-01; thông báo lỗi và cách xử lý chưa có trong spec.",
+      "source_refs": [
+        "§AI01VE.5.4-p3",
+        "§AI01VE.0-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-023-13",
+      "title": "Region AI-01 có inner khác null bị xử lý theo quy định",
+      "req_ids": [
+        "REQ-AI01VE-AI01-023"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-023-3"
+      ],
+      "type": "negative",
+      "priority": "medium",
+      "technique": "Error guessing (dữ liệu không đúng ràng buộc inner = null của AI-01)",
+      "preconditions": [
+        "Có file feedback 01-ai01-fb.json của well 01, dish TL3 DISH5."
+      ],
+      "test_data": [
+        "Region PN module AI01 trong file có inner là một Polygon 3 đỉnh (khác null)."
+      ],
+      "steps": [
+        {
+          "action": "Mở well 01 để nạp file feedback 01-ai01-fb.json chứa region AI-01 có inner khác null.",
+          "expected": "[CẦN XÁC NHẬN] Hệ thống từ chối hoặc báo lỗi; nội dung thông báo và cách xử lý chưa có trong spec."
+        }
+      ],
+      "expected_result": "[CẦN XÁC NHẬN] Region AI-01 có inner khác null không được nạp; thông báo lỗi và cách xử lý chưa có trong spec.",
+      "source_refs": [
+        "§AI01VE.5.2-p1",
+        "§AI01VE.5.4-p3"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-023-14",
+      "title": "Trường ai_original không phải Region hoặc null bị xử lý theo quy định",
+      "req_ids": [
+        "REQ-AI01VE-AI01-023"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-023-5"
+      ],
+      "type": "negative",
+      "priority": "low",
+      "technique": "EP (lớp không hợp lệ của ai_original)",
+      "preconditions": [
+        "Có file feedback 01-ai01-fb.json của well 01, dish TL3 DISH5."
+      ],
+      "test_data": [
+        "Region PN trong file có \"ai_original\": \"abc\" (chuỗi, không phải Region và không phải null)."
+      ],
+      "steps": [
+        {
+          "action": "Mở well 01 để nạp file feedback 01-ai01-fb.json chứa region có ai_original là chuỗi.",
+          "expected": "[CẦN XÁC NHẬN] Hệ thống từ chối hoặc báo lỗi; nội dung thông báo và cách xử lý chưa có trong spec."
+        }
+      ],
+      "expected_result": "[CẦN XÁC NHẬN] Region có ai_original không phải Region hoặc null không được nạp; thông báo lỗi và cách xử lý chưa có trong spec.",
+      "source_refs": [
+        "§AI01VE.5.4-p1",
+        "§AI01VE.5.4-p3"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-023-15",
+      "title": "Region thiếu trường slice bị xử lý theo quy định",
+      "req_ids": [
+        "REQ-AI01VE-AI01-023"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-023-1"
+      ],
+      "type": "negative",
+      "priority": "medium",
+      "technique": "Error guessing (thiếu trường bắt buộc)",
+      "preconditions": [
+        "Có file feedback 01-ai01-fb.json của well 01, dish TL3 DISH5."
+      ],
+      "test_data": [
+        "Region PN trong file thiếu trường slice (các trường khác đủ)."
+      ],
+      "steps": [
+        {
+          "action": "Mở well 01 để nạp file feedback 01-ai01-fb.json chứa region PN thiếu trường slice.",
+          "expected": "[CẦN XÁC NHẬN] Hệ thống từ chối hoặc báo lỗi; nội dung thông báo và cách xử lý chưa có trong spec."
+        }
+      ],
+      "expected_result": "[CẦN XÁC NHẬN] Region thiếu trường slice không được nạp; thông báo lỗi và cách xử lý chưa có trong spec.",
+      "source_refs": [
+        "§AI01VE.5.4-p3",
+        "§AI01VE.5.2-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-023-16",
+      "title": "Mất kết nối hoặc lỗi ghi khi lưu region PN vừa vẽ",
+      "req_ids": [
+        "REQ-AI01VE-AI01-023"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-023-1"
+      ],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "Error guessing (lỗi ghi dữ liệu)",
+      "preconditions": [
+        "Đã mở AI-01 PN, well 01 của dish TL3 DISH5, đã chọn Polygon và nhãn PN.",
+        "Hệ thống lưu feedback không ghi được (mô phỏng lỗi ghi file hoặc mất kết nối tới nơi lưu)."
+      ],
+      "test_data": [
+        "Polygon: kéo chuột trái ~50 px tại frame 10:00, slice 30."
+      ],
+      "steps": [
+        {
+          "action": "Vẽ 1 region PN bằng Polygon khi việc ghi feedback gặp lỗi.",
+          "expected": "[CẦN XÁC NHẬN] Thông báo lỗi và trạng thái region (giữ trong bộ nhớ hay bị hủy) chưa có trong spec."
+        }
+      ],
+      "expected_result": "[CẦN XÁC NHẬN] Khi ghi lỗi, thông báo và trạng thái region vừa vẽ chưa có trong spec.",
+      "source_refs": [
+        "§AI01VE.5.4-p3",
+        "§AI01VE.5.2-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-023-17",
+      "title": "Frame không có thư mục thời gian: không lưu frame_time của region",
+      "req_ids": [
+        "REQ-AI01VE-AI01-023"
+      ],
+      "covers": [
+        "AC-AI01VE-AI01-023-3"
+      ],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "State (frame không hợp lệ cho frame_time)",
+      "preconditions": [
+        "Đã mở AI-01 PN, well 01 của dish TL3 DISH5, đã chọn Polygon và nhãn PN.",
+        "Frame đang xem là frame thứ 5 không có thư mục thời gian (time folder)."
+      ],
+      "test_data": [
+        "Frame thứ 5 (không có time folder), slice 30."
+      ],
+      "steps": [
+        {
+          "action": "Vẽ 1 region PN bằng Polygon tại frame thứ 5 không có time folder.",
+          "expected": "[CẦN XÁC NHẬN] Region không được lưu với frame_time; nội dung thông báo lỗi chưa được xác nhận trong spec (ngữ cảnh chung ghi thông báo dạng 'Frame <n> has no time folder', cần xác nhận)."
+        },
+        {
+          "action": "Kiểm tra dữ liệu region đã lưu cho well 01.",
+          "expected": "Không có bản ghi region mới với frame_time không xác định."
+        }
+      ],
+      "expected_result": "Region tại frame không có time folder không được lưu với frame_time; thông báo lỗi [CẦN XÁC NHẬN].",
+      "source_refs": [
+        "§AI01VE.5.4-p3",
+        "§AI01VE.5.2-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-023-18",
+      "title": "Chưa đặt Insemination time: không tính được frame_time của region",
+      "req_ids": [
+        "REQ-AI01VE-AI01-023"
+      ],
+      "covers": [
+        "AC-AI01VE-AI01-023-3"
+      ],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "State (dish thiếu dữ liệu thời gian)",
+      "preconditions": [
+        "Đã mở AI-01 PN, dish TL3 DISH5 chưa đặt Insemination time, đã chọn Polygon và nhãn PN."
+      ],
+      "test_data": [
+        "Frame 10:00, slice 30; dish không có Insemination time."
+      ],
+      "steps": [
+        {
+          "action": "Vẽ 1 region PN bằng Polygon tại frame 10:00, slice 30.",
+          "expected": "[CẦN XÁC NHẬN] Region không được lưu với frame_time; nội dung thông báo lỗi chưa được xác nhận trong spec (ngữ cảnh chung ghi 'Insemination time is not set for this dish', cần xác nhận)."
+        }
+      ],
+      "expected_result": "Region không được lưu với frame_time khi dish chưa có Insemination time; thông báo lỗi [CẦN XÁC NHẬN].",
+      "source_refs": [
+        "§AI01VE.5.4-p3",
+        "§AI01VE.5.2-p1"
+      ]
+    }
+  ],
+  "not_applicable": [
+    {
+      "type": "boundary",
+      "reason": "Các business_rules của REQ-AI01VE-AI01-023 không nêu giới hạn số, độ dài hay thời gian nào. module, source, ai_original, inner là tập giá trị liệt kê hoặc null, được kiểm bằng EP ở TC-AI01VE-AI01-023-11 đến -14. slice_offset, frame_time, frame_index, slice không có min/max trong spec (ghi nhận là điểm mơ hồ, không tự đặt biên)."
+    }
+  ]
+}

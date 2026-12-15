@@ -1,0 +1,234 @@
+{
+ "task_id": "design-r0-REQ-AI01BANG-FBTABLE-011",
+ "agent": "testgen:test-designer",
+ "run_dir": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01BANG",
+ "output": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01BANG\\work\\out\\design-r0-REQ-AI01BANG-FBTABLE-011.json",
+ "schema": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\schemas\\design_result.json",
+ "read": [
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01BANG\\context\\shared.md",
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01BANG\\spec_tagged.md",
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\templates\\testcases\\tc-ai-01-pn.json"
+ ],
+ "spec_id": "AI01BANG",
+ "context_hash": "c7bb568cc0dd6d901b545b578315698a60a0f2c04612650ad4f0e6a05837c506",
+ "extra_hash": "baa0e07a3481476f8c2221cf8bf24a8fc1ad078adc9768dd8b73ae9075edfc36",
+ "data": {
+  "requirement": {
+   "id": "REQ-AI01BANG-FBTABLE-011",
+   "title": "Chế độ edit: thao tác trên region/đỉnh/cạnh/badge kể cả khi đang chọn công cụ vẽ",
+   "type": "functional",
+   "module": "FBTABLE",
+   "description": "Ở edit mode, nhấn lên region, đỉnh, cạnh (thêm đỉnh) hoặc badge là sửa region dù công cụ vẽ đang được chọn.",
+   "source_refs": [
+    "§AI01BANG.5.5-p2"
+   ],
+   "actors": [
+    "Người dùng (annotator)"
+   ],
+   "preconditions": [
+    "Một region AI-01 đang ở edit mode",
+    "Có công cụ vẽ đang chọn (kịch bản kiểm thử)"
+   ],
+   "business_rules": [
+    {
+     "id": "BR-AI01BANG-FBTABLE-011-1",
+     "text": "Ở edit mode, press lên region, đỉnh, cạnh hoặc badge của nó sẽ sửa region đó dù công cụ vẽ đang chọn."
+    },
+    {
+     "id": "BR-AI01BANG-FBTABLE-011-2",
+     "text": "Press trên cạnh thêm một đỉnh (D-151)."
+    }
+   ],
+   "acceptance_criteria": [
+    {
+     "id": "AC-AI01BANG-FBTABLE-011-1",
+     "text": "Chọn công cụ vẽ, vào edit mode, kéo đỉnh: đỉnh di chuyển và không bắt đầu shape mới."
+    },
+    {
+     "id": "AC-AI01BANG-FBTABLE-011-2",
+     "text": "Nhấn trên cạnh: thêm đỉnh mới."
+    },
+    {
+     "id": "AC-AI01BANG-FBTABLE-011-3",
+     "text": "Kéo badge/region trong edit mode: region được sửa."
+    }
+   ],
+   "related_req_ids": [
+    "REQ-AI01BANG-FBTABLE-010",
+    "REQ-AI01BANG-FBTABLE-012",
+    "REQ-AI01BANG-FBTABLE-013"
+   ],
+   "ambiguities": [
+    "Khoảng cách tính là \"trên cạnh\" (6 px theo D-153) nằm ở đoạn không có ID."
+   ]
+  },
+  "related_requirements": [
+   {
+    "id": "REQ-AI01BANG-FBTABLE-010",
+    "title": "Click và double-click hàng theo quy ước §3.6",
+    "type": "functional",
+    "module": "FBTABLE",
+    "description": "Click hàng chọn hàng, làm nổi bật region và nhảy tới frame/slice của record; double-click vào edit mode cho record đó.",
+    "source_refs": [
+     "§AI01BANG.5.5-p2"
+    ],
+    "actors": [
+     "Người dùng (annotator)"
+    ],
+    "preconditions": [
+     "Có region trong bảng"
+    ],
+    "business_rules": [
+     {
+      "id": "BR-AI01BANG-FBTABLE-010-1",
+      "text": "Row click / double-click tuân theo §3.6."
+     },
+     {
+      "id": "BR-AI01BANG-FBTABLE-010-2",
+      "text": "Single click: chọn hàng, làm nổi bật region (halo trắng/đen), nhảy tới frame và slice của record; slider frame, con trỏ timeline và slider slice (tay cầm và nhãn index/total) cùng di chuyển; chế độ composite (slice view tắt) chỉ đổi frame (§3.6)."
+     },
+     {
+      "id": "BR-AI01BANG-FBTABLE-010-3",
+      "text": "Double click: như single click rồi vào edit mode cho record đó (hiện tay cầm đỉnh); Esc hoặc click ngoài region kết thúc edit mode, click đó không bắt đầu shape mới (§3.6)."
+     },
+     {
+      "id": "BR-AI01BANG-FBTABLE-010-4",
+      "text": "Chỉ record đang ở edit mode mới sửa được (§3.6)."
+     }
+    ],
+    "acceptance_criteria": [
+     {
+      "id": "AC-AI01BANG-FBTABLE-010-1",
+      "text": "Click hàng ở frame/slice khác: slider frame, timeline và slider slice nhảy tới vị trí của hàng và region được làm nổi bật."
+     },
+     {
+      "id": "AC-AI01BANG-FBTABLE-010-2",
+      "text": "Ở chế độ composite, click hàng chỉ đổi frame."
+     },
+     {
+      "id": "AC-AI01BANG-FBTABLE-010-3",
+      "text": "Double-click hàng: vào edit mode, thấy tay cầm đỉnh; Esc thoát edit mode."
+     },
+     {
+      "id": "AC-AI01BANG-FBTABLE-010-4",
+      "text": "Click ra ngoài region khi đang edit mode: thoát edit mode, không bắt đầu shape mới."
+     }
+    ],
+    "related_req_ids": [
+     "REQ-AI01BANG-FBTABLE-011",
+     "REQ-AI01BANG-TIMELINE-013",
+     "REQ-AI01BANG-TIMELINE-023"
+    ],
+    "ambiguities": [
+     "Chi tiết hành vi nằm ở §3.6 (đoạn không có ID); §5.5-p2 chỉ tham chiếu \"follow §3.6\".",
+     "Chọn nhiều hàng (Ctrl/Shift), menu chuột phải, màu hàng frame hiện tại, thứ tự hàng (§3.6) không có đoạn ID nên không tạo requirement."
+    ]
+   },
+   {
+    "id": "REQ-AI01BANG-FBTABLE-012",
+    "title": "Chuột phải vào đỉnh: Delete vertex",
+    "type": "functional",
+    "module": "FBTABLE",
+    "description": "Trong edit mode, chuột phải vào một đỉnh mở menu `Delete vertex`.",
+    "source_refs": [
+     "§AI01BANG.5.5-p2"
+    ],
+    "actors": [
+     "Người dùng (annotator)"
+    ],
+    "preconditions": [
+     "Region đang ở edit mode"
+    ],
+    "business_rules": [
+     {
+      "id": "BR-AI01BANG-FBTABLE-012-1",
+      "text": "Chuột phải vào một đỉnh cho tuỳ chọn `Delete vertex` (D-158)."
+     }
+    ],
+    "acceptance_criteria": [
+     {
+      "id": "AC-AI01BANG-FBTABLE-012-1",
+      "text": "Chuột phải lên đỉnh hiện menu `Delete vertex`; chọn thì đỉnh bị xoá."
+     }
+    ],
+    "related_req_ids": [
+     "REQ-AI01BANG-FBTABLE-011"
+    ],
+    "ambiguities": [
+     "Spec không nêu số đỉnh tối thiểu (xoá đỉnh khi chỉ còn 3 đỉnh) và có undo không."
+    ]
+   },
+   {
+    "id": "REQ-AI01BANG-FBTABLE-013",
+    "title": "Kéo vi phạm A-3 / A-5: cảnh báo trực tiếp và từ chối khi thả",
+    "type": "functional",
+    "module": "FBTABLE",
+    "description": "Thao tác kéo làm vi phạm A-3 hoặc A-5 hiển thị cảnh báo trực tiếp, bị từ chối khi thả: region trở về hình dạng trước đó và có gợi ý ngắn; không clamp.",
+    "source_refs": [
+     "§AI01BANG.5.5-p2"
+    ],
+    "actors": [
+     "Người dùng (annotator)"
+    ],
+    "preconditions": [
+     "Region đang ở edit mode"
+    ],
+    "business_rules": [
+     {
+      "id": "BR-AI01BANG-FBTABLE-013-1",
+      "text": "Drag vi phạm A-3 hoặc A-5 hiện cảnh báo trực tiếp (live warning)."
+     },
+     {
+      "id": "BR-AI01BANG-FBTABLE-013-2",
+      "text": "Khi thả (release), thao tác bị từ chối: region trở về hình dạng trước đó."
+     },
+     {
+      "id": "BR-AI01BANG-FBTABLE-013-3",
+      "text": "Hiện một gợi ý ngắn (short hint)."
+     },
+     {
+      "id": "BR-AI01BANG-FBTABLE-013-4",
+      "text": "Không clamp (không tự kẹp vào vùng hợp lệ)."
+     }
+    ],
+    "acceptance_criteria": [
+     {
+      "id": "AC-AI01BANG-FBTABLE-013-1",
+      "text": "Kéo đỉnh vi phạm: hiện cảnh báo trực tiếp trong lúc kéo."
+     },
+     {
+      "id": "AC-AI01BANG-FBTABLE-013-2",
+      "text": "Thả khi đang vi phạm: region trở về hình dạng cũ, hiện gợi ý ngắn, không bị clamp."
+     }
+    ],
+    "related_req_ids": [
+     "REQ-AI01BANG-FBTABLE-011"
+    ],
+    "ambiguities": [
+     "A-3 và A-5 không được định nghĩa trong spec này (từ khoá ngữ cảnh: chạm ngoài ảnh/tự cắt, §3 chưa xác nhận).",
+     "Spec không nêu nội dung gợi ý ngắn và thời gian hiển thị."
+    ]
+   }
+  ],
+  "role_matrix": [
+   {
+    "role": "Người dùng (annotator)",
+    "allowed_actions": [
+     "Hover timeline để xem tooltip",
+     "Click/nhấn trong phạm vi hợp lệ để nhảy tới frame gần nhất",
+     "Kéo marker frame hiện tại để scrub; Esc để huỷ kéo",
+     "Click hàng bảng để chọn và nhảy tới frame/slice; double-click để vào edit mode",
+     "Sửa region (kéo đỉnh, thêm đỉnh trên cạnh, Delete vertex bằng chuột phải) khi đang ở edit mode",
+     "Hide / Remove region bằng biểu tượng mắt / thùng rác"
+    ],
+    "denied_actions": [
+     "Click vào vùng mờ trước frame đầu / sau frame cuối (bị bỏ qua)",
+     "Kéo đường \"現在\" (không kéo được)",
+     "Sửa record không ở edit mode (chỉ record đang ở edit mode sửa được, §3.6)",
+     "Thao tác kéo vi phạm A-3 / A-5 (bị từ chối khi thả)"
+    ]
+   }
+  ],
+  "open_questions": []
+ }
+}

@@ -1,0 +1,507 @@
+{
+  "req_id": "REQ-AI01EVAL-EVAL-007",
+  "test_cases": [
+    {
+      "id": "TC-AI01EVAL-EVAL-007-01",
+      "title": "Đặt giá trị 3 rồi Undo đưa card 2 và dropdown về trạng thái trước",
+      "req_ids": [
+        "REQ-AI01EVAL-EVAL-007"
+      ],
+      "covers": [
+        "BR-AI01EVAL-EVAL-007-1",
+        "BR-AI01EVAL-EVAL-007-4",
+        "AC-AI01EVAL-EVAL-007-1"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "State transition (undo stack)",
+      "preconditions": [
+        "Module AI-01 đang mở, well 01 của dish TL3 DISH5 đã Sync AI Data (AI value = 2), annotator value = None.",
+        "PC đang giữ khóa well (editor)."
+      ],
+      "test_data": [
+        "Well 01, DISH5, AI-01, AI value = 2, annotator value = None, giá trị chọn = 3"
+      ],
+      "steps": [
+        {
+          "action": "Mở dropdown 'Set PN' và chọn 3.",
+          "expected": "Card 2 hiển thị 3; dropdown hiển thị 3; card AI vẫn 2; không có toast."
+        },
+        {
+          "action": "Nhấn Ctrl+Z.",
+          "expected": "Card 2 về None (chữ xám); dropdown về 'Select value...' (chữ xám)."
+        }
+      ],
+      "expected_result": "Sau một lần Ctrl+Z, card 2 hiển thị None và dropdown hiển thị 'Select value...'; card AI vẫn 2.",
+      "source_refs": [
+        "§AI01EVAL.3.8-p6"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-EVAL-007-02",
+      "title": "Sau Undo, Redo đưa card 2 và dropdown trở lại giá trị 3",
+      "req_ids": [
+        "REQ-AI01EVAL-EVAL-007"
+      ],
+      "covers": [
+        "BR-AI01EVAL-EVAL-007-4",
+        "AC-AI01EVAL-EVAL-007-2"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "State transition (undo/redo)",
+      "preconditions": [
+        "Well 01 DISH5, AI-01, AI value = 2, annotator value = None.",
+        "Đã chọn 3 rồi nhấn Ctrl+Z; card 2 đang None."
+      ],
+      "test_data": [
+        "Well 01, DISH5, AI-01, AI value = 2, giá trị đã chọn và redo = 3"
+      ],
+      "steps": [
+        {
+          "action": "Nhấn Ctrl+Y.",
+          "expected": "Card 2 hiển thị 3; dropdown hiển thị 3."
+        }
+      ],
+      "expected_result": "Sau Redo, card 2 và dropdown cùng hiển thị 3.",
+      "source_refs": [
+        "§AI01EVAL.3.8-p6"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-EVAL-007-03",
+      "title": "Mỗi lần đổi giá trị là một bước undo riêng",
+      "req_ids": [
+        "REQ-AI01EVAL-EVAL-007"
+      ],
+      "covers": [
+        "BR-AI01EVAL-EVAL-007-1"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "State transition (undo stack, nhiều bước)",
+      "preconditions": [
+        "Well 01 DISH5, AI-01, AI value = 2, annotator value = None, stack Undo của well 01 AI-01 đang trống."
+      ],
+      "test_data": [
+        "Chuỗi đổi giá trị: 0 → 1 → 2"
+      ],
+      "steps": [
+        {
+          "action": "Chọn 0 trong dropdown, rồi chọn 1, rồi chọn 2.",
+          "expected": "Card 2 hiển thị 2 và dropdown hiển thị 2 sau thao tác cuối."
+        },
+        {
+          "action": "Nhấn Ctrl+Z lần 1.",
+          "expected": "Card 2 hiển thị 1; dropdown hiển thị 1."
+        },
+        {
+          "action": "Nhấn Ctrl+Z lần 2.",
+          "expected": "Card 2 hiển thị 0; dropdown hiển thị 0."
+        },
+        {
+          "action": "Nhấn Ctrl+Z lần 3.",
+          "expected": "Card 2 hiển thị None; dropdown hiển thị 'Select value...'."
+        }
+      ],
+      "expected_result": "Ba lần đổi giá trị tạo ba bước undo; mỗi lần Ctrl+Z hoàn tác đúng một thay đổi, sau lần thứ ba card 2 là None.",
+      "source_refs": [
+        "§AI01EVAL.3.8-p6"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-EVAL-007-04",
+      "title": "Chọn lại đúng giá trị hiện tại không thêm bước undo",
+      "req_ids": [
+        "REQ-AI01EVAL-EVAL-007"
+      ],
+      "covers": [
+        "BR-AI01EVAL-EVAL-007-2",
+        "AC-AI01EVAL-EVAL-007-3"
+      ],
+      "type": "negative",
+      "priority": "medium",
+      "technique": "Error guessing (thao tác không làm thay đổi giá trị)",
+      "preconditions": [
+        "Well 01 DISH5, AI-01, AI value = 2, annotator value = None, stack Undo trống."
+      ],
+      "test_data": [
+        "Giá trị chọn lần 1 = 3; chọn lại đúng 3"
+      ],
+      "steps": [
+        {
+          "action": "Chọn 3 trong dropdown 'Set PN'.",
+          "expected": "Card 2 hiển thị 3."
+        },
+        {
+          "action": "Chọn lại 3 trong dropdown 'Set PN'.",
+          "expected": "Card 2 vẫn hiển thị 3; không có toast; không tạo thêm bước undo."
+        },
+        {
+          "action": "Nhấn Ctrl+Z đúng một lần.",
+          "expected": "Card 2 về None; dropdown về 'Select value...'. Bước bị hoàn tác là lần chọn 3 đầu tiên, không phải lần chọn lại."
+        }
+      ],
+      "expected_result": "Một lần Ctrl+Z sau khi chọn lại 3 đưa card 2 về None, nghĩa là lần chọn lại không tạo bước undo riêng.",
+      "source_refs": [
+        "§AI01EVAL.3.8-p6"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-EVAL-007-05",
+      "title": "Đổi giá trị annotator không hiện toast",
+      "req_ids": [
+        "REQ-AI01EVAL-EVAL-007"
+      ],
+      "covers": [
+        "BR-AI01EVAL-EVAL-007-3",
+        "AC-AI01EVAL-EVAL-007-4"
+      ],
+      "type": "happy",
+      "priority": "medium",
+      "technique": "Quan sát kết quả (không có thông báo)",
+      "preconditions": [
+        "Well 01 DISH5, AI-01, AI value = 2, annotator value = None."
+      ],
+      "test_data": [
+        "Chuỗi chọn: 3, rồi 4+"
+      ],
+      "steps": [
+        {
+          "action": "Chọn 3 trong dropdown 'Set PN'.",
+          "expected": "Card 2 hiển thị 3; không có toast nào xuất hiện."
+        },
+        {
+          "action": "Chọn 4+ trong dropdown 'Set PN'.",
+          "expected": "Card 2 hiển thị 4+; không có toast nào xuất hiện."
+        }
+      ],
+      "expected_result": "Mỗi lần đổi giá trị annotator đều không hiện toast.",
+      "source_refs": [
+        "§AI01EVAL.3.8-p6"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-EVAL-007-06",
+      "title": "Tên bước undo của AI-01 là 'Set PN'",
+      "req_ids": [
+        "REQ-AI01EVAL-EVAL-007"
+      ],
+      "covers": [
+        "BR-AI01EVAL-EVAL-007-1",
+        "AC-AI01EVAL-EVAL-007-5"
+      ],
+      "type": "happy",
+      "priority": "medium",
+      "technique": "Quan sát kết quả (tên bước)",
+      "preconditions": [
+        "Well 01 DISH5, AI-01, AI value = 2, annotator value = None."
+      ],
+      "test_data": [
+        "Giá trị chọn = 3"
+      ],
+      "steps": [
+        {
+          "action": "Chọn 3 trong dropdown 'Set PN'.",
+          "expected": "Card 2 hiển thị 3."
+        },
+        {
+          "action": "Xem tên bước undo tương ứng với thao tác vừa làm (cách xem tên bước theo nguyên tắc UI của dự án).",
+          "expected": "Tên bước là 'Set PN'. [CẦN XÁC NHẬN] vị trí và cách hiển thị tên bước undo (spec không nêu)."
+        }
+      ],
+      "expected_result": "Bước undo do thay đổi giá trị AI-01 có tên 'Set PN'. [CẦN XÁC NHẬN] nơi hiển thị tên bước.",
+      "source_refs": [
+        "§AI01EVAL.3.8-p6"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-EVAL-007-07",
+      "title": "Tên bước undo của AI-02 là 'Set Micro PN'",
+      "req_ids": [
+        "REQ-AI01EVAL-EVAL-007"
+      ],
+      "covers": [
+        "BR-AI01EVAL-EVAL-007-1",
+        "AC-AI01EVAL-EVAL-007-5"
+      ],
+      "type": "happy",
+      "priority": "medium",
+      "technique": "Quan sát kết quả (tên bước)",
+      "preconditions": [
+        "Module AI-02, well 01 DISH5 đã Sync AI Data (AI value = True), annotator value = None."
+      ],
+      "test_data": [
+        "AI-02, AI value = True, giá trị chọn = False"
+      ],
+      "steps": [
+        {
+          "action": "Chọn False trong dropdown 'Set Micro PN'.",
+          "expected": "Card 2 hiển thị False (đỏ); dropdown hiển thị False."
+        },
+        {
+          "action": "Xem tên bước undo tương ứng với thao tác vừa làm (cách xem tên bước theo nguyên tắc UI của dự án).",
+          "expected": "Tên bước là 'Set Micro PN'. [CẦN XÁC NHẬN] vị trí và cách hiển thị tên bước undo (spec không nêu)."
+        }
+      ],
+      "expected_result": "Bước undo do thay đổi giá trị AI-02 có tên 'Set Micro PN'. [CẦN XÁC NHẬN] nơi hiển thị tên bước.",
+      "source_refs": [
+        "§AI01EVAL.3.8-p6"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-EVAL-007-08",
+      "title": "AI-02: Undo rồi Redo cập nhật card và dropdown",
+      "req_ids": [
+        "REQ-AI01EVAL-EVAL-007"
+      ],
+      "covers": [
+        "BR-AI01EVAL-EVAL-007-4"
+      ],
+      "type": "happy",
+      "priority": "medium",
+      "technique": "State transition (undo/redo)",
+      "preconditions": [
+        "Module AI-02, well 01 DISH5, AI value = True, annotator value = None."
+      ],
+      "test_data": [
+        "Giá trị chọn = False"
+      ],
+      "steps": [
+        {
+          "action": "Chọn False trong dropdown 'Set Micro PN', rồi nhấn Ctrl+Z.",
+          "expected": "Card 2 về None; dropdown về 'Select value...'."
+        },
+        {
+          "action": "Nhấn Ctrl+Y.",
+          "expected": "Card 2 hiển thị False; dropdown hiển thị False."
+        }
+      ],
+      "expected_result": "Undo đưa card 2 và dropdown AI-02 về None / 'Select value...'; Redo đưa cả hai về False.",
+      "source_refs": [
+        "§AI01EVAL.3.8-p6"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-EVAL-007-09",
+      "title": "Undo ở well này không hoàn tác thay đổi ở well khác",
+      "req_ids": [
+        "REQ-AI01EVAL-EVAL-007"
+      ],
+      "covers": [
+        "BR-AI01EVAL-EVAL-007-1"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "State transition (stack theo well)",
+      "preconditions": [
+        "Dish TL3 DISH5, module AI-01, well 01 và well 02 đều có AI value = 2 và annotator value = None."
+      ],
+      "test_data": [
+        "Well 01: chọn 3; well 02: chọn 2"
+      ],
+      "steps": [
+        {
+          "action": "Ở well 01 chọn 3 trong dropdown 'Set PN'.",
+          "expected": "Card 2 well 01 hiển thị 3."
+        },
+        {
+          "action": "Chuyển sang well 02, chọn 2 trong dropdown 'Set PN', rồi nhấn Ctrl+Z.",
+          "expected": "Card 2 well 02 về None; dropdown well 02 về 'Select value...'."
+        },
+        {
+          "action": "Chuyển về well 01.",
+          "expected": "Card 2 well 01 vẫn hiển thị 3; dropdown well 01 vẫn hiển thị 3."
+        }
+      ],
+      "expected_result": "Undo chỉ hoàn tác thay đổi của well đang thao tác; well 01 giữ giá trị 3.",
+      "source_refs": [
+        "§AI01EVAL.3.8-p6"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-EVAL-007-10",
+      "title": "Annotator đang giữ khóa well được đặt giá trị và có đúng một bước undo",
+      "req_ids": [
+        "REQ-AI01EVAL-EVAL-007"
+      ],
+      "covers": [
+        "BR-AI01EVAL-EVAL-007-1"
+      ],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Phân quyền (vai trò được phép)",
+      "preconditions": [
+        "PC giữ khóa well 01 (vai trò Annotator – PC giữ khóa well, editor).",
+        "Module AI-01, AI value = 2, annotator value = None."
+      ],
+      "test_data": [
+        "Giá trị chọn = 3"
+      ],
+      "steps": [
+        {
+          "action": "Chọn 3 trong dropdown 'Set PN'.",
+          "expected": "Card 2 hiển thị 3; dropdown hiển thị 3; không có thông báo từ chối."
+        },
+        {
+          "action": "Nhấn Ctrl+Z.",
+          "expected": "Card 2 về None; dropdown về 'Select value...'."
+        }
+      ],
+      "expected_result": "Editor đặt được giá trị và tạo đúng một bước undo 'Set PN'.",
+      "source_refs": [
+        "§AI01EVAL.3.8-p6",
+        "§AI01EVAL.14.11-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-EVAL-007-11",
+      "title": "View only: đặt giá trị bị chặn và không tạo bước undo",
+      "req_ids": [
+        "REQ-AI01EVAL-EVAL-007"
+      ],
+      "covers": [
+        "BR-AI01EVAL-EVAL-007-1"
+      ],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Phân quyền (vai trò bị cấm)",
+      "preconditions": [
+        "Well 01 đang được PC-LAB2 (user astec) giữ khóa từ 10:15; PC này ở chế độ view only.",
+        "Module AI-01, AI value = 2, annotator value = None, stack Undo trống."
+      ],
+      "test_data": [
+        "PC-LAB2 (user astec), since 10:15, giá trị chọn = 3"
+      ],
+      "steps": [
+        {
+          "action": "Chọn 3 trong dropdown 'Set PN'.",
+          "expected": "Card 2 vẫn None; dropdown vẫn 'Select value...'; hiện toast 'Well 01 is being edited on PC-LAB2 (user astec) since 10:15 – view only'."
+        },
+        {
+          "action": "Nhấn Ctrl+Z.",
+          "expected": "Không có bước nào được hoàn tác; card 2 vẫn None. [CẦN XÁC NHẬN] nội dung thông báo khi Undo bị chặn ở view only."
+        }
+      ],
+      "expected_result": "Ở view only, đặt giá trị bị từ chối bằng toast nêu tên máy giữ khóa; card 2 không đổi và không có bước undo nào được tạo.",
+      "source_refs": [
+        "§AI01EVAL.14.11-p2",
+        "§AI01EVAL.14.11-p3"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-EVAL-007-12",
+      "title": "View only: Undo / Redo bị chặn, card và dropdown không đổi",
+      "req_ids": [
+        "REQ-AI01EVAL-EVAL-007"
+      ],
+      "covers": [
+        "BR-AI01EVAL-EVAL-007-4"
+      ],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Phân quyền (vai trò bị cấm, Undo/Redo)",
+      "preconditions": [
+        "Well 01 đang được PC-LAB2 (user astec) giữ khóa từ 10:15; PC này ở chế độ view only.",
+        "Module AI-01, AI value = 2, annotator value = None; card 2 đang hiển thị None."
+      ],
+      "test_data": [
+        "Tổ hợp phím Ctrl+Z và Ctrl+Y"
+      ],
+      "steps": [
+        {
+          "action": "Nhấn Ctrl+Z.",
+          "expected": "Thao tác bị từ chối; hiện toast 'Well 01 is being edited on PC-LAB2 (user astec) since 10:15 – view only'; card 2 vẫn None."
+        },
+        {
+          "action": "Nhấn Ctrl+Y.",
+          "expected": "Thao tác bị từ chối; card 2 vẫn None; dropdown vẫn 'Select value...'."
+        }
+      ],
+      "expected_result": "Ở view only, Undo và Redo bị từ chối, card 2 và dropdown không đổi.",
+      "source_refs": [
+        "§AI01EVAL.14.11-p2",
+        "§AI01EVAL.14.11-p3"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-EVAL-007-13",
+      "title": "Well được đọc lại khi take over thì xóa lịch sử undo",
+      "req_ids": [
+        "REQ-AI01EVAL-EVAL-007"
+      ],
+      "covers": [
+        "BR-AI01EVAL-EVAL-007-1"
+      ],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "Error guessing (dữ liệu đồng thời, hai PC)",
+      "preconditions": [
+        "PC A giữ khóa well 01, module AI-01, AI value = 2, annotator value = None.",
+        "PC A đã chọn 3 (có một bước 'Set PN' trong stack).",
+        "PC B take over well 01 và ghi file feedback khác với lần đọc cuối của PC A."
+      ],
+      "test_data": [
+        "PC A, PC B; file feedback của well 01 được PC B thay đổi"
+      ],
+      "steps": [
+        {
+          "action": "PC B take over well 01 và ghi thay đổi; sau đó PC A lấy lại khóa (Retry hoặc Take over có xác nhận).",
+          "expected": "PC A đọc lại well 01 từ file vì file khác lần đọc cuối; hiện thông báo 'Well 01 reloaded – changed on another PC' [CẦN XÁC NHẬN] theo nội dung thông báo."
+        },
+        {
+          "action": "Trên PC A nhấn Ctrl+Z.",
+          "expected": "Không có bước 'Set PN' cũ nào được hoàn tác; card 2 giữ theo giá trị vừa đọc lại từ file. [CẦN XÁC NHẬN] giá trị card 2 sau khi đọc lại."
+        }
+      ],
+      "expected_result": "Sau khi reload khi take over, lịch sử undo của well bị xóa: Ctrl+Z không hoàn tác bước 'Set PN' trước đó.",
+      "source_refs": [
+        "§AI01EVAL.14.11-p2",
+        "§AI01EVAL.14.11-p3"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-EVAL-007-14",
+      "title": "Chọn liên tiếp nhanh tạo đúng một bước undo cho mỗi thay đổi",
+      "req_ids": [
+        "REQ-AI01EVAL-EVAL-007"
+      ],
+      "covers": [
+        "BR-AI01EVAL-EVAL-007-1"
+      ],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "Error guessing (thao tác lặp nhanh)",
+      "preconditions": [
+        "Well 01 DISH5, AI-01, AI value = 2, annotator value = None, stack Undo trống."
+      ],
+      "test_data": [
+        "Chuỗi chọn nhanh: 3 → 4+ → 1"
+      ],
+      "steps": [
+        {
+          "action": "Chọn lần lượt 3, 4+, 1 trong dropdown 'Set PN' liên tiếp, không chờ giữa các lần.",
+          "expected": "Card 2 hiển thị 1; dropdown hiển thị 1."
+        },
+        {
+          "action": "Nhấn Ctrl+Z một lần.",
+          "expected": "Card 2 hiển thị 4+; dropdown hiển thị 4+."
+        },
+        {
+          "action": "Nhấn Ctrl+Z lần 2 rồi lần 3.",
+          "expected": "Lần 2: card 2 hiển thị 3; lần 3: card 2 hiển thị None."
+        }
+      ],
+      "expected_result": "Ba thay đổi nhanh liên tiếp tạo ba bước undo riêng; mỗi Ctrl+Z hoàn tác đúng một thay đổi.",
+      "source_refs": [
+        "§AI01EVAL.3.8-p6"
+      ]
+    }
+  ],
+  "not_applicable": [
+    {
+      "type": "boundary",
+      "reason": "Business rules của REQ-AI01EVAL-EVAL-007 không có giới hạn số, độ dài hay thời gian. Các giá trị dropdown (None, 0–4+, True/False) là tập rời rạc đã được kiểm ở REQ-AI01EVAL-EVAL-004 và EVAL-005; không có biên để phân tích cho requirement này."
+    }
+  ]
+}

@@ -1,0 +1,751 @@
+{
+ "task_id": "design-r1-REQ-AI01EVAL-EVAL-001",
+ "agent": "testgen:test-designer",
+ "run_dir": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01EVAL",
+ "output": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01EVAL\\work\\out\\design-r1-REQ-AI01EVAL-EVAL-001.json",
+ "schema": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\schemas\\design_result.json",
+ "read": [
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01EVAL\\context\\shared.md",
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01EVAL\\spec_tagged.md",
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\templates\\testcases\\tc-ai-01-pn.json"
+ ],
+ "spec_id": "AI01EVAL",
+ "context_hash": "7b478112625162f77cb53cecc22039430711d0858131afa94727456533150ed1",
+ "extra_hash": "baa0e07a3481476f8c2221cf8bf24a8fc1ad078adc9768dd8b73ae9075edfc36",
+ "data": {
+  "requirement": {
+   "id": "REQ-AI01EVAL-EVAL-001",
+   "title": "Panel Evaluation: vị trí, khung chứa và phạm vi module",
+   "type": "functional",
+   "module": "EVAL",
+   "description": "Panel Evaluation nằm ngay dưới Feedback table, trên các nút Upload, trong phần cuộn của trang; chỉ có ở AI-01 và AI-02. Panel hiển thị dự đoán tổng quát của AI cho well và cho annotator đặt giá trị của mình khi AI sai.",
+   "source_refs": [
+    "§AI01EVAL.3.8-p1",
+    "§AI01EVAL.3.8-p2",
+    "§AI01EVAL.3.8-p4"
+   ],
+   "actors": [
+    "Annotator"
+   ],
+   "preconditions": [
+    "Module AI-01 hoặc AI-02"
+   ],
+   "business_rules": [
+    {
+     "id": "BR-AI01EVAL-EVAL-001-1",
+     "text": "Vị trí: ngay dưới Feedback table, trên các nút Upload, nằm trong phần có thể cuộn của trang."
+    },
+    {
+     "id": "BR-AI01EVAL-EVAL-001-2",
+     "text": "Khung: viền bo góc khoảng 8 px, nền `#f0f0f0`, tiêu đề `Evaluation` căn giữa ở trên cùng (khoảng 21 px, đậm)."
+    },
+    {
+     "id": "BR-AI01EVAL-EVAL-001-3",
+     "text": "Chỉ hiển thị trên AI-01 và AI-02; các module khác không hiện gì ở vị trí này."
+    },
+    {
+     "id": "BR-AI01EVAL-EVAL-001-4",
+     "text": "Panel không có Blastocyst score, Analysis, Treatment... của vùng Evaluation cũ."
+    }
+   ],
+   "acceptance_criteria": [
+    {
+     "id": "AC-AI01EVAL-EVAL-001-1",
+     "text": "AI-01 và AI-02: panel `Evaluation` hiển thị đúng vị trí giữa Feedback table và các nút Upload."
+    },
+    {
+     "id": "AC-AI01EVAL-EVAL-001-2",
+     "text": "Khung có tiêu đề `Evaluation` ở giữa trên cùng, nền `#f0f0f0`, viền bo góc."
+    },
+    {
+     "id": "AC-AI01EVAL-EVAL-001-3",
+     "text": "Các module khác (AI-03...AI-07, AI-09): không có panel Evaluation."
+    },
+    {
+     "id": "AC-AI01EVAL-EVAL-001-4",
+     "text": "Panel cuộn cùng nội dung trang chứ không cố định."
+    }
+   ],
+   "related_req_ids": [
+    "REQ-AI01EVAL-EVAL-002"
+   ],
+   "ambiguities": [
+    "Các kích thước dùng dấu ≈ (8 px, 21 px) không có dung sai.",
+    "Spec không nói rõ trạng thái panel ở AI-08/AI-10 (chỉ nói 'other modules show nothing') (xem Q-010).",
+    "Phần giới thiệu mục 3.8 không có ID riêng (xem Q-001)."
+   ]
+  },
+  "related_requirements": [
+   {
+    "id": "REQ-AI01EVAL-EVAL-002",
+    "title": "Bố cục một hàng: card AI value, card Annotator, dropdown Set",
+    "type": "functional",
+    "module": "EVAL",
+    "description": "Panel gồm một hàng từ trái sang phải với 3 phần tử: card giá trị AI (read-only, caption `AI Predicted`), card giá trị annotator (caption `Annotator`), label + dropdown (hint `Only if AI is wrong`).",
+    "source_refs": [
+     "§AI01EVAL.3.8-p3",
+     "§AI01EVAL.3.8-p4"
+    ],
+    "actors": [
+     "Annotator"
+    ],
+    "preconditions": [
+     "Module AI-01 hoặc AI-02"
+    ],
+    "business_rules": [
+     {
+      "id": "BR-AI01EVAL-EVAL-002-1",
+      "text": "Thứ tự trái → phải: (1) card AI value, (2) card annotator value, (3) label + dropdown."
+     },
+     {
+      "id": "BR-AI01EVAL-EVAL-002-2",
+      "text": "Card 1: read-only, caption `AI Predicted` dưới card; AI-01: giá trị = số PN, tên `PN`; AI-02: giá trị `True`/`False`, tên `Micro PN`."
+     },
+     {
+      "id": "BR-AI01EVAL-EVAL-002-3",
+      "text": "Card 2: caption `Annotator` dưới card; mặc định `None` cho cả AI-01 và AI-02."
+     },
+     {
+      "id": "BR-AI01EVAL-EVAL-002-4",
+      "text": "Phần tử 3: AI-01 label `Set PN`, các lựa chọn `None`, `0`, `1`, `2`, `3`, `4+`; AI-02 label `Set Micro PN`, các lựa chọn `None`, `True`, `False`."
+     },
+     {
+      "id": "BR-AI01EVAL-EVAL-002-5",
+      "text": "Hint `Only if AI is wrong` hiển thị dưới dropdown."
+     },
+     {
+      "id": "BR-AI01EVAL-EVAL-002-6",
+      "text": "Click vào card không làm gì."
+     }
+    ],
+    "acceptance_criteria": [
+     {
+      "id": "AC-AI01EVAL-EVAL-002-1",
+      "text": "AI-01: hàng có card `PN` (AI Predicted), card `PN` (Annotator) mặc định `None`, và `Set PN` với đúng 6 lựa chọn `None`, `0`, `1`, `2`, `3`, `4+`."
+     },
+     {
+      "id": "AC-AI01EVAL-EVAL-002-2",
+      "text": "AI-02: hàng có card `Micro PN` (AI Predicted), card `Micro PN` (Annotator) mặc định `None`, và `Set Micro PN` với đúng 3 lựa chọn `None`, `True`, `False`."
+     },
+     {
+      "id": "AC-AI01EVAL-EVAL-002-3",
+      "text": "Caption `AI Predicted`, `Annotator` và hint `Only if AI is wrong` hiển thị đúng chỗ."
+     },
+     {
+      "id": "AC-AI01EVAL-EVAL-002-4",
+      "text": "Click vào card AI hoặc card Annotator: không có thay đổi nào."
+     }
+    ],
+    "related_req_ids": [
+     "REQ-AI01EVAL-EVAL-001",
+     "REQ-AI01EVAL-EVAL-003",
+     "REQ-AI01EVAL-EVAL-004"
+    ],
+    "ambiguities": [
+     "Spec không nêu có dropdown lựa chọn `5`, `6`... cho PN (chỉ có tối đa `4+`).",
+     "Spec không nói rõ chuỗi hiển thị ở card annotator AI-02 ngoài `True`/`False`/`None` (cùng kiểu với card AI)."
+    ]
+   }
+  ],
+  "role_matrix": [
+   {
+    "role": "Annotator – PC giữ khóa well (editor)",
+    "allowed_actions": [
+     "Khóa/mở khóa frame bằng nút Frame review (AI-01/02/05/09)",
+     "Đặt/xóa giá trị annotator trong panel Evaluation (AI-01/02)",
+     "Vẽ, sửa, thêm/xóa đỉnh, đổi label, Delete, paste, Hide/Show, grade, sửa interval/stage, AI-08/AI-10 Save",
+     "Sync AI Data, Undo/Redo",
+     "Upload Annotation Data (gửi thư mục feedback/)",
+     "Điều hướng well/frame/slice/module, timeline, chọn dòng bảng, zoom/pan, copy"
+    ],
+    "denied_actions": [
+     "Ghi file khi khóa đã bị PC khác chiếm (thay đổi chưa ghi bị bỏ)"
+    ]
+   },
+   {
+    "role": "Annotator – PC chỉ xem (view only)",
+    "allowed_actions": [
+     "Điều hướng well/frame/slice/module, timeline",
+     "Chọn dòng trong bảng, zoom/pan, copy",
+     "Retry lấy khóa nếu khóa trống",
+     "Take over khi khóa held hoặc expired (có xác nhận, mặc định No)"
+    ],
+    "denied_actions": [
+     "Vẽ, sửa, thêm/xóa đỉnh, đổi label, Delete, paste, Hide/Show, grade",
+     "Đặt giá trị Evaluation",
+     "Sửa interval/stage, AI-08/AI-10 Save",
+     "Sync AI Data",
+     "Đổi Frame review (khóa/mở khóa frame)",
+     "Undo/Redo"
+    ]
+   }
+  ],
+  "open_questions": [
+   {
+    "id": "Q-AI01EVAL-001",
+    "question": "Nhiều khối nội dung của spec (mục 3.3 Frame review, phần giới thiệu 3.8, bảng §14.4, các mục 14.7, 14.8, 14.9, 14.10) không có ID đoạn [§...] riêng. Các requirement dựa trên các khối này đang trích ID gần nhất (§AI01EVAL.0-p1, §AI01EVAL.3.8-p1, §AI01EVAL.14.4-p1). Có cần gắn ID cho các khối này để truy vết chính xác không?",
+    "source_refs": [
+     "§AI01EVAL.0-p1",
+     "§AI01EVAL.14.4-p1"
+    ],
+    "impacted_req_ids": [
+     "REQ-AI01EVAL-REVIEW-001",
+     "REQ-AI01EVAL-REVIEW-005",
+     "REQ-AI01EVAL-REVIEW-006",
+     "REQ-AI01EVAL-EVAL-001",
+     "REQ-AI01EVAL-FBFILE-004",
+     "REQ-AI01EVAL-FBFILE-005",
+     "REQ-AI01EVAL-FBFILE-006",
+     "REQ-AI01EVAL-FBFILE-007",
+     "REQ-AI01EVAL-FBFILE-008",
+     "REQ-AI01EVAL-FBFILE-009"
+    ]
+   },
+   {
+    "id": "Q-AI01EVAL-010",
+    "question": "Hàng Frame review và panel Evaluation có hiển thị/ẩn ra sao trên AI-08 và AI-10 (được nhắc ở §14.11 nhưng không có trong các quy tắc 3.3 / 3.8)? Spec chỉ nói AI-01/02/05/09 (Frame review) và AI-01/02 (Evaluation) 'only'.",
+    "source_refs": [
+     "§AI01EVAL.0-p1",
+     "§AI01EVAL.3.8-p4",
+     "§AI01EVAL.14.11-p2"
+    ],
+    "impacted_req_ids": [
+     "REQ-AI01EVAL-REVIEW-004",
+     "REQ-AI01EVAL-EVAL-001"
+    ]
+   }
+  ],
+  "rework": {
+   "current_design": {
+    "req_id": "REQ-AI01EVAL-EVAL-001",
+    "test_cases": [
+     {
+      "id": "TC-AI01EVAL-EVAL-001-01",
+      "title": "Panel Evaluation nằm giữa Feedback table và nút Upload ở AI-01",
+      "req_ids": [
+       "REQ-AI01EVAL-EVAL-001"
+      ],
+      "covers": [
+       "BR-AI01EVAL-EVAL-001-1",
+       "AC-AI01EVAL-EVAL-001-1"
+      ],
+      "type": "happy",
+      "priority": "medium",
+      "technique": "Error guessing (kiểm thứ tự vị trí dọc)",
+      "preconditions": [
+       "Đã đăng nhập ứng dụng, mở dish DISH5 (TL3) có dữ liệu AI-01 đã Sync AI Data.",
+       "Đang ở tab Feedback, sub-tab AI Annotation, chọn well 01 và module AI-01."
+      ],
+      "test_data": [
+       "Dish DISH5 (TL3), well 01, module AI-01 (PN)."
+      ],
+      "steps": [
+       {
+        "action": "Quan sát thứ tự các khối từ trên xuống trong panel phải: bảng Feedback table, khung Evaluation, các nút Upload.",
+        "expected": "Thứ tự từ trên xuống: Feedback table, khung Evaluation, nút Upload Images Data, nút Upload Annotation Data."
+       },
+       {
+        "action": "Đo khoảng cách giữa mép dưới Feedback table và mép trên khung Evaluation.",
+        "expected": "Khung Evaluation nằm ngay dưới Feedback table, không có khối nào xen giữa."
+       }
+      ],
+      "expected_result": "1. Thứ tự từ trên xuống: Feedback table, khung Evaluation, nút Upload Images Data, nút Upload Annotation Data.\n2. Khung Evaluation nằm ngay dưới Feedback table, không có khối nào xen giữa.",
+      "source_refs": [
+       "§AI01EVAL.3.8-p1",
+       "§AI01EVAL.3.8-p4"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-EVAL-001-02",
+      "title": "Panel Evaluation nằm giữa Feedback table và nút Upload ở AI-02",
+      "req_ids": [
+       "REQ-AI01EVAL-EVAL-001"
+      ],
+      "covers": [
+       "BR-AI01EVAL-EVAL-001-1",
+       "AC-AI01EVAL-EVAL-001-1"
+      ],
+      "type": "happy",
+      "priority": "medium",
+      "technique": "Error guessing (kiểm thứ tự vị trí dọc)",
+      "preconditions": [
+       "Đã mở dish DISH5 (TL3) có dữ liệu AI-02 đã Sync AI Data.",
+       "Đang ở tab Feedback, sub-tab AI Annotation, chọn well 01 và module AI-02."
+      ],
+      "test_data": [
+       "Dish DISH5 (TL3), well 01, module AI-02 (microPN)."
+      ],
+      "steps": [
+       {
+        "action": "Quan sát thứ tự các khối từ trên xuống trong panel phải: bảng Feedback table, khung Evaluation, các nút Upload.",
+        "expected": "Thứ tự từ trên xuống: Feedback table, khung Evaluation, nút Upload Images Data, nút Upload Annotation Data."
+       },
+       {
+        "action": "Đo khoảng cách giữa mép dưới Feedback table và mép trên khung Evaluation.",
+        "expected": "Khung Evaluation nằm ngay dưới Feedback table, không có khối nào xen giữa."
+       }
+      ],
+      "expected_result": "1. Thứ tự từ trên xuống: Feedback table, khung Evaluation, nút Upload Images Data, nút Upload Annotation Data.\n2. Khung Evaluation nằm ngay dưới Feedback table, không có khối nào xen giữa.",
+      "source_refs": [
+       "§AI01EVAL.3.8-p1",
+       "§AI01EVAL.3.8-p4"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-EVAL-001-03",
+      "title": "Khung Evaluation: bo góc, nền #f0f0f0, tiêu đề Evaluation căn giữa đậm",
+      "req_ids": [
+       "REQ-AI01EVAL-EVAL-001"
+      ],
+      "covers": [
+       "BR-AI01EVAL-EVAL-001-2",
+       "AC-AI01EVAL-EVAL-001-2"
+      ],
+      "type": "happy",
+      "priority": "low",
+      "technique": "Checklist giao diện",
+      "preconditions": [
+       "Đang ở AI-01, well 01 dish DISH5 (TL3), panel Evaluation hiển thị."
+      ],
+      "test_data": [
+       "Dish DISH5 (TL3), well 01, module AI-01."
+      ],
+      "steps": [
+       {
+        "action": "Quan sát bốn góc của khung Evaluation.",
+        "expected": "Bốn góc bo tròn, bán kính khoảng 8 px."
+       },
+       {
+        "action": "Quan sát màu nền bên trong khung (vùng không có chữ, không có card).",
+        "expected": "Nền màu #f0f0f0."
+       },
+       {
+        "action": "Quan sát tiêu đề ở trên cùng khung.",
+        "expected": "Tiêu đề 'Evaluation' nằm giữa theo chiều ngang, ở trên cùng khung, chữ đậm, cỡ khoảng 21 px."
+       }
+      ],
+      "expected_result": "1. Bốn góc khung bo tròn, bán kính khoảng 8 px.\n2. Nền khung màu #f0f0f0.\n3. Tiêu đề 'Evaluation' căn giữa, ở trên cùng khung, chữ đậm cỡ khoảng 21 px.",
+      "source_refs": [
+       "§AI01EVAL.3.8-p2"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-EVAL-001-04",
+      "title": "Panel Evaluation cuộn cùng nội dung trang",
+      "req_ids": [
+       "REQ-AI01EVAL-EVAL-001"
+      ],
+      "covers": [
+       "BR-AI01EVAL-EVAL-001-1",
+       "AC-AI01EVAL-EVAL-001-4"
+      ],
+      "type": "happy",
+      "priority": "medium",
+      "technique": "Error guessing (cuộn trang)",
+      "preconditions": [
+       "Đang ở AI-01, well 01 dish DISH5 (TL3). Cửa sổ ứng dụng đủ nhỏ để trang có thanh cuộn."
+      ],
+      "test_data": [
+       "Dish DISH5 (TL3), well 01, module AI-01, cửa sổ thấp."
+      ],
+      "steps": [
+       {
+        "action": "Ghi lại vị trí khung Evaluation so với Feedback table khi trang ở đầu.",
+        "expected": "Khung Evaluation nằm ngay dưới Feedback table."
+       },
+       {
+        "action": "Cuộn trang xuống dưới cùng bằng thanh cuộn hoặc con lăn chuột.",
+        "expected": "Khung Evaluation dịch lên cùng với Feedback table và các nút Upload; không đứng yên tại chỗ cố định."
+       },
+       {
+        "action": "Cuộn trang lên lại đầu trang.",
+        "expected": "Khung Evaluation trở về vị trí ban đầu ngay dưới Feedback table."
+       }
+      ],
+      "expected_result": "1. Khung Evaluation nằm ngay dưới Feedback table khi trang ở đầu.\n2. Khi cuộn xuống, khung Evaluation dịch lên cùng nội dung trang, không cố định.\n3. Khi cuộn lên đầu trang, khung trở về vị trí ban đầu.",
+      "source_refs": [
+       "§AI01EVAL.3.8-p1"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-EVAL-001-05",
+      "title": "Panel Evaluation không có Blastocyst score, Analysis, Treatment",
+      "req_ids": [
+       "REQ-AI01EVAL-EVAL-001"
+      ],
+      "covers": [
+       "BR-AI01EVAL-EVAL-001-4"
+      ],
+      "type": "happy",
+      "priority": "medium",
+      "technique": "Checklist nội dung",
+      "preconditions": [
+       "Đang ở AI-01, well 01 dish DISH5 (TL3), panel Evaluation hiển thị."
+      ],
+      "test_data": [
+       "Dish DISH5 (TL3), well 01, module AI-01."
+      ],
+      "steps": [
+       {
+        "action": "Quan sát toàn bộ nội dung bên trong khung Evaluation.",
+        "expected": "Chỉ có hai card (AI Predicted, Annotator) và nhãn Set PN với dropdown; không có Blastocyst score, Analysis, Treatment."
+       },
+       {
+        "action": "Tìm các nhãn 'Blastocyst', 'Analysis', 'Treatment' trong khung và trong vùng lân cận của khung.",
+        "expected": "Không tìm thấy nhãn nào trong khung Evaluation."
+       }
+      ],
+      "expected_result": "1. Khung Evaluation chỉ chứa phần tử của panel mới (card AI Predicted, card Annotator, Set PN dropdown).\n2. Không có Blastocyst score, Analysis, Treatment trong khung.",
+      "source_refs": [
+       "§AI01EVAL.3.8-p1"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-EVAL-001-06",
+      "title": "Kích thước bo góc (≈ 8 px) và tiêu đề (≈ 21 px) không có dung sai",
+      "req_ids": [
+       "REQ-AI01EVAL-EVAL-001"
+      ],
+      "covers": [
+       "BR-AI01EVAL-EVAL-001-2"
+      ],
+      "type": "boundary",
+      "priority": "low",
+      "technique": "BVA (giá trị danh định ≈ 8 px và ≈ 21 px, spec không nêu min/max)",
+      "preconditions": [
+       "Đang ở AI-01, well 01 dish DISH5 (TL3), panel Evaluation hiển thị ở zoom 100%.",
+       "Có công cụ đo ảnh chụp màn hình (đo pixel)."
+      ],
+      "test_data": [
+       "Ảnh chụp màn hình ở zoom 100%, dish DISH5 (TL3), well 01, module AI-01."
+      ],
+      "steps": [
+       {
+        "action": "Đo bán kính bo góc khung Evaluation trên ảnh chụp.",
+        "expected": "Bán kính khoảng 8 px. [CẦN XÁC NHẬN] dung sai cho phép so với 8 px (spec ghi '≈' không có dung sai)."
+       },
+       {
+        "action": "Đo chiều cao chữ tiêu đề 'Evaluation' trên ảnh chụp.",
+        "expected": "Cỡ chữ khoảng 21 px đậm. [CẦN XÁC NHẬN] dung sai cho phép so với 21 px."
+       }
+      ],
+      "expected_result": "1. Bán kính bo góc khoảng 8 px. [CẦN XÁC NHẬN] dung sai.\n2. Cỡ tiêu đề khoảng 21 px đậm. [CẦN XÁC NHẬN] dung sai.",
+      "source_refs": [
+       "§AI01EVAL.3.8-p2"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-EVAL-001-07",
+      "title": "Ranh giới module: AI-02 có panel, AI-03 / AI-07 / AI-09 không có",
+      "req_ids": [
+       "REQ-AI01EVAL-EVAL-001"
+      ],
+      "covers": [
+       "BR-AI01EVAL-EVAL-001-3",
+       "AC-AI01EVAL-EVAL-001-1",
+       "AC-AI01EVAL-EVAL-001-3"
+      ],
+      "type": "boundary",
+      "priority": "medium",
+      "technique": "BVA (ranh giới tập module AI-01 / AI-02 so với module ngoài tập)",
+      "preconditions": [
+       "Đang ở tab Feedback, sub-tab AI Annotation, dish DISH5 (TL3), well 01 đã có dữ liệu AI."
+      ],
+      "test_data": [
+       "Module AI-02 (trong phạm vi), AI-03 (ngoài, sát biên), AI-07 (ngoài), AI-09 (ngoài, module cuối của dãy AC-3)."
+      ],
+      "steps": [
+       {
+        "action": "Chọn module AI-02, quan sát vị trí dưới Feedback table.",
+        "expected": "Có khung Evaluation ngay dưới Feedback table."
+       },
+       {
+        "action": "Chọn module AI-03, quan sát vị trí dưới Feedback table.",
+        "expected": "Không có khung Evaluation nào; vị trí này không hiển thị gì."
+       },
+       {
+        "action": "Chọn lần lượt module AI-07, rồi AI-09, quan sát vị trí dưới Feedback table.",
+        "expected": "Không có khung Evaluation nào ở cả hai module."
+       }
+      ],
+      "expected_result": "1. AI-02: có khung Evaluation ngay dưới Feedback table.\n2. AI-03: không có khung Evaluation.\n3. AI-07 và AI-09: không có khung Evaluation.",
+      "source_refs": [
+       "§AI01EVAL.3.8-p1",
+       "§AI01EVAL.3.8-p4"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-EVAL-001-08",
+      "title": "Chuyển từ AI-01 sang module ngoài phạm vi thì panel biến mất và hiện lại khi quay về",
+      "req_ids": [
+       "REQ-AI01EVAL-EVAL-001"
+      ],
+      "covers": [
+       "BR-AI01EVAL-EVAL-001-3",
+       "AC-AI01EVAL-EVAL-001-3"
+      ],
+      "type": "negative",
+      "priority": "medium",
+      "technique": "State transition (AI-01 → AI-03 → AI-01)",
+      "preconditions": [
+       "Đang ở AI-01, well 01 dish DISH5 (TL3), panel Evaluation đang hiển thị."
+      ],
+      "test_data": [
+       "Dish DISH5 (TL3), well 01, chuyển AI-01 → AI-03 → AI-01."
+      ],
+      "steps": [
+       {
+        "action": "Chọn module AI-03 trong AI Module.",
+        "expected": "Khung Evaluation biến mất hoàn toàn; không còn khung rỗng hay tiêu đề 'Evaluation' còn sót."
+       },
+       {
+        "action": "Chọn lại module AI-01.",
+        "expected": "Khung Evaluation hiện lại ngay dưới Feedback table, đúng vị trí và nội dung như trước."
+       }
+      ],
+      "expected_result": "1. Khi ở AI-03, khung Evaluation biến mất, không còn phần tử sót lại.\n2. Khi quay lại AI-01, khung Evaluation hiện lại ngay dưới Feedback table.",
+      "source_refs": [
+       "§AI01EVAL.3.8-p1",
+       "§AI01EVAL.3.8-p4"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-EVAL-001-09",
+      "title": "Trạng thái panel ở AI-08 và AI-10 (ngoài danh sách module của AC-3)",
+      "req_ids": [
+       "REQ-AI01EVAL-EVAL-001"
+      ],
+      "covers": [],
+      "type": "boundary",
+      "priority": "low",
+      "technique": "BVA (module nằm ngoài tập đã nêu rõ trong AC-3)",
+      "preconditions": [
+       "Đang ở tab Feedback, sub-tab AI Annotation, dish DISH5 (TL3), well 01."
+      ],
+      "test_data": [
+       "Module AI-08 và AI-10."
+      ],
+      "steps": [
+       {
+        "action": "Chọn module AI-08, quan sát vị trí dưới Feedback table.",
+        "expected": "[CẦN XÁC NHẬN] Có hay không khung Evaluation ở AI-08 (spec chỉ nói 'other modules show nothing', xem Q-010)."
+       },
+       {
+        "action": "Chọn module AI-10, quan sát vị trí dưới Feedback table.",
+        "expected": "[CẦN XÁC NHẬN] Có hay không khung Evaluation ở AI-10 (xem Q-010)."
+       }
+      ],
+      "expected_result": "1. AI-08: [CẦN XÁC NHẬN] trạng thái panel Evaluation (Q-010).\n2. AI-10: [CẦN XÁC NHẬN] trạng thái panel Evaluation (Q-010).",
+      "source_refs": [
+       "§AI01EVAL.3.8-p1",
+       "§AI01EVAL.3.8-p4"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-EVAL-001-10",
+      "title": "PC giữ khóa well (editor) thấy panel Evaluation đúng vị trí và khung",
+      "req_ids": [
+       "REQ-AI01EVAL-EVAL-001"
+      ],
+      "covers": [
+       "BR-AI01EVAL-EVAL-001-1",
+       "BR-AI01EVAL-EVAL-001-2",
+       "AC-AI01EVAL-EVAL-001-1",
+       "AC-AI01EVAL-EVAL-001-2"
+      ],
+      "type": "authorization",
+      "priority": "medium",
+      "technique": "Decision table theo vai trò (Annotator – PC giữ khóa)",
+      "preconditions": [
+       "PC A đang giữ khóa well 01 của dish DISH5 (editor).",
+       "Đang ở AI-01, tab Feedback, sub-tab AI Annotation."
+      ],
+      "test_data": [
+       "PC A (editor), dish DISH5 (TL3), well 01, module AI-01."
+      ],
+      "steps": [
+       {
+        "action": "Quan sát vị trí và khung Evaluation trên PC A.",
+        "expected": "Khung Evaluation ngay dưới Feedback table, trên nút Upload; tiêu đề 'Evaluation' ở giữa trên cùng, nền #f0f0f0, viền bo góc."
+       }
+      ],
+      "expected_result": "Trên PC giữ khóa, khung Evaluation hiển thị đúng vị trí và đúng khung (bo góc, nền #f0f0f0, tiêu đề căn giữa).",
+      "source_refs": [
+       "§AI01EVAL.3.8-p1",
+       "§AI01EVAL.3.8-p2",
+       "§AI01EVAL.14.11-p2"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-EVAL-001-11",
+      "title": "PC chỉ xem (view only) vẫn thấy panel đúng vị trí, khối Evaluation bị làm mờ",
+      "req_ids": [
+       "REQ-AI01EVAL-EVAL-001"
+      ],
+      "covers": [
+       "AC-AI01EVAL-EVAL-001-1"
+      ],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Decision table theo vai trò (Annotator – PC chỉ xem)",
+      "preconditions": [
+       "PC B đang ở chế độ view only cho well 01 của dish DISH5 (lock do PC A giữ).",
+       "Đang ở AI-01, tab Feedback, sub-tab AI Annotation."
+      ],
+      "test_data": [
+       "PC B (view only), dish DISH5 (TL3), well 01, module AI-01."
+      ],
+      "steps": [
+       {
+        "action": "Quan sát vị trí khung Evaluation trên PC B.",
+        "expected": "Khung Evaluation vẫn nằm ngay dưới Feedback table, trên các nút Upload, giống PC A."
+       },
+       {
+        "action": "Quan sát trạng thái các điều khiển trong khung Evaluation trên PC B.",
+        "expected": "Các điều khiển của Evaluation bị làm mờ (dimmed), không thao tác được."
+       }
+      ],
+      "expected_result": "1. Trên PC chỉ xem, khung Evaluation vẫn ở đúng vị trí như PC giữ khóa.\n2. Các điều khiển Evaluation bị làm mờ.",
+      "source_refs": [
+       "§AI01EVAL.3.8-p1",
+       "§AI01EVAL.14.11-p2"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-EVAL-001-12",
+      "title": "PC chỉ xem bị chặn khi đặt giá trị Evaluation",
+      "req_ids": [
+       "REQ-AI01EVAL-EVAL-001"
+      ],
+      "covers": [],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Decision table theo vai trò (hành động bị cấm với PC chỉ xem)",
+      "preconditions": [
+       "PC B đang ở chế độ view only cho well 01 của dish DISH5 (lock do PC A giữ).",
+       "Đang ở AI-01, tab Feedback, sub-tab AI Annotation."
+      ],
+      "test_data": [
+       "PC B (view only), dish DISH5 (TL3), well 01, module AI-01, thao tác chọn giá trị 3 trong Set PN."
+      ],
+      "steps": [
+       {
+        "action": "Trên PC B, mở dropdown Set PN và chọn giá trị 3.",
+        "expected": "Giá trị không được ghi; card Annotator vẫn None; xuất hiện toast từ chối."
+       },
+       {
+        "action": "Đọc nội dung toast.",
+        "expected": "Toast có nội dung theo mẫu 'Well 01 is being edited on <PC> (user <user>) since <HH:mm> – view only' (tên PC, user, giờ lấy từ lock thực tế)."
+       }
+      ],
+      "expected_result": "1. Giá trị 3 không được đặt; card Annotator vẫn None.\n2. Toast từ chối hiện đúng mẫu thông báo 'view only' kèm tên PC giữ khóa.",
+      "source_refs": [
+       "§AI01EVAL.14.11-p2",
+       "§AI01EVAL.14.11-p3"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-EVAL-001-13",
+      "title": "Thu nhỏ cửa sổ: panel không đè lên Feedback table hay nút Upload",
+      "req_ids": [
+       "REQ-AI01EVAL-EVAL-001"
+      ],
+      "covers": [
+       "BR-AI01EVAL-EVAL-001-1"
+      ],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "Error guessing (trang ngắn, kích thước cửa sổ)",
+      "preconditions": [
+       "Đang ở AI-01, well 01 dish DISH5 (TL3), panel Evaluation hiển thị."
+      ],
+      "test_data": [
+       "Cửa sổ ứng dụng thu nhỏ chiều cao xuống mức trang phải cuộn."
+      ],
+      "steps": [
+       {
+        "action": "Thu nhỏ chiều cao cửa sổ ứng dụng cho đến khi trang xuất hiện thanh cuộn.",
+        "expected": "Khung Evaluation nằm trong phần cuộn của trang, không đè lên Feedback table."
+       },
+       {
+        "action": "Cuộn đến khi thấy các nút Upload.",
+        "expected": "Khung Evaluation không chồng lên nút Upload Images Data / Upload Annotation Data. [CẦN XÁC NHẬN] nút Upload nằm cố định cuối (spec §2.2 ghi 'pinned to bottom') hay cuộn cùng trang."
+       }
+      ],
+      "expected_result": "1. Khung Evaluation nằm trong phần cuộn, không đè lên Feedback table.\n2. Khung không chồng lên nút Upload. [CẦN XÁC NHẬN] cách hiển thị nút Upload khi cuộn.",
+      "source_refs": [
+       "§AI01EVAL.3.8-p1"
+      ]
+     },
+     {
+      "id": "TC-AI01EVAL-EVAL-001-14",
+      "title": "Đổi module rồi quay lại khi trang đang cuộn: panel vẫn đúng vị trí",
+      "req_ids": [
+       "REQ-AI01EVAL-EVAL-001"
+      ],
+      "covers": [
+       "BR-AI01EVAL-EVAL-001-1",
+       "AC-AI01EVAL-EVAL-001-4"
+      ],
+      "type": "exception",
+      "priority": "low",
+      "technique": "State transition (cuộn → đổi module → quay lại)",
+      "preconditions": [
+       "Đang ở AI-01, well 01 dish DISH5 (TL3), trang đã cuộn xuống cuối."
+      ],
+      "test_data": [
+       "Dish DISH5 (TL3), well 01, chuyển AI-01 → AI-02 → AI-01 khi trang đang cuộn."
+      ],
+      "steps": [
+       {
+        "action": "Chọn module AI-02 khi trang đang cuộn xuống cuối.",
+        "expected": "Khung Evaluation của AI-02 hiển thị ngay dưới Feedback table trong phần cuộn."
+       },
+       {
+        "action": "Chọn lại module AI-01 rồi cuộn lên đầu trang.",
+        "expected": "Khung Evaluation của AI-01 nằm ngay dưới Feedback table; không bị cố định vị trí trong trang."
+       }
+      ],
+      "expected_result": "1. Ở AI-02, khung Evaluation nằm ngay dưới Feedback table trong phần cuộn.\n2. Quay lại AI-01, khung nằm ngay dưới Feedback table, cuộn cùng nội dung trang.",
+      "source_refs": [
+       "§AI01EVAL.3.8-p1"
+      ]
+     }
+    ],
+    "not_applicable": []
+   },
+   "findings": [
+    {
+     "id": "F-AI01EVAL-002",
+     "kind": "contradicts_spec",
+     "severity": "major",
+     "req_id": "REQ-AI01EVAL-EVAL-001",
+     "tc_ids": [
+      "TC-AI01EVAL-EVAL-001-04"
+     ],
+     "detail": "Bước 2 và expected của TC-001-04 khẳng định khi cuộn trang, khung Evaluation 'dịch lên cùng với Feedback table và các nút Upload'. Spec §2.2 mục 7 (context shared.md, không có ID tag) ghi các nút Upload 'pinned to bottom', tức cố định cuối; §3.8-p1 chỉ nói panel nằm trong phần cuộn. Expected của TC-001-04 mâu thuẫn với §2.2 và không có tiền tố [CẦN XÁC NHẬN], nên người đọc hiểu đây là kết quả đã xác nhận. Cùng điểm này TC-001-13 lại gắn [CẦN XÁC NHẬN], nên bộ test mâu thuẫn với chính nó.",
+     "suggestion": "Sửa expected bước 2 của TC-001-04 thành: khung Evaluation cuộn cùng Feedback table và không cố định. Bỏ vế 'và các nút Upload' khỏi expected đã khẳng định. Nếu cần kiểm hành vi nút Upload khi cuộn thì thêm [CẦN XÁC NHẬN] đúng như TC-001-13, hoặc tách thành case riêng.",
+     "source_refs": [
+      "§AI01EVAL.3.8-p1"
+     ]
+    },
+    {
+     "id": "F-AI01EVAL-018",
+     "kind": "duplicate",
+     "severity": "minor",
+     "req_id": "REQ-AI01EVAL-EVAL-001",
+     "tc_ids": [
+      "TC-AI01EVAL-EVAL-001-01",
+      "TC-AI01EVAL-EVAL-001-02"
+     ],
+     "detail": "TC-001-02 (AI-02) có cùng bước, cùng expected với TC-001-01 (AI-01): thứ tự Feedback table, khung Evaluation, Upload và khoảng cách ngay dưới Feedback table. Panel dùng chung một bố cục cho hai module theo AC-001-1, nên hai case chỉ khác module.",
+     "suggestion": "Gộp thành một case kiểm cả AI-01 và AI-02 trong cùng bước, hoặc giữ một case nếu không có khác biệt riêng nào của AI-02.",
+     "source_refs": [
+      "§AI01EVAL.3.8-p1",
+      "§AI01EVAL.3.8-p4"
+     ]
+    }
+   ]
+  }
+ }
+}

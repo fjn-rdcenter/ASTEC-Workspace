@@ -1,0 +1,423 @@
+{
+  "req_id": "REQ-AI01VE-AI01-006",
+  "test_cases": [
+    {
+      "id": "TC-AI01VE-AI01-006-01",
+      "title": "Vẽ 1 region PN: region có đúng 1 nhãn, 1 frame, 1 slice",
+      "req_ids": [
+        "REQ-AI01VE-AI01-006"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-006-1",
+        "AC-AI01VE-AI01-006-1"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Luồng chính",
+      "preconditions": [
+        "AI-01 PN đang mở tab Feedback, well đang xem có dữ liệu AI hoặc trống.",
+        "Đã chọn component Polygon và nhãn PN.",
+        "Đang xem frame 10:00, slice 30/101."
+      ],
+      "test_data": [
+        "Frame 10:00 (HH:MM), slice 30/101.",
+        "Polygon 4 đỉnh trong ảnh: (400,300), (600,300), (600,500), (400,500) theo toạ độ ảnh."
+      ],
+      "steps": [
+        {
+          "action": "Click lần lượt 4 đỉnh tại (400,300), (600,300), (600,500), (400,500) trên ảnh, rồi double-click để kết thúc polygon.",
+          "expected": "Region PN được tạo, bảng thêm đúng 1 hàng mới."
+        },
+        {
+          "action": "Đọc hàng mới trong bảng Feedback table.",
+          "expected": "Label = PN, Time = 10:00, Slice = 30/101; mỗi giá trị chỉ xuất hiện một lần, không có giá trị thứ hai cho nhãn, frame hay slice của region."
+        }
+      ],
+      "expected_result": "Region có đúng 1 nhãn PN, 1 frame (10:00) và 1 slice (30/101); bảng có đúng 1 hàng cho region này.",
+      "source_refs": [
+        "§AI01VE.5.2-p1",
+        "§AI01VE.5.4-p3"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-006-02",
+      "title": "Vẽ 3 region PN liên tiếp trên cùng frame + slice: cả 3 đều được tạo và lưu",
+      "req_ids": [
+        "REQ-AI01VE-AI01-006"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-006-2",
+        "AC-AI01VE-AI01-006-2"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Luồng chính, kiểm tra nhiều region cùng frame + slice",
+      "preconditions": [
+        "AI-01 PN đang mở tab Feedback, đã chọn Polygon và nhãn PN.",
+        "Đang xem frame 10:00, slice 30/101, frame + slice chưa có region nào."
+      ],
+      "test_data": [
+        "Polygon A: vùng (100,100)-(200,200) theo toạ độ ảnh.",
+        "Polygon B: vùng (300,100)-(400,200) theo toạ độ ảnh.",
+        "Polygon C: vùng (500,100)-(600,200) theo toạ độ ảnh.",
+        "Ba polygon không chồng nhau."
+      ],
+      "steps": [
+        {
+          "action": "Vẽ polygon A, rồi vẽ liên tiếp polygon B và polygon C không cần chọn lại công cụ.",
+          "expected": "Mỗi lần vẽ đều tạo region, không lần nào bị từ chối."
+        },
+        {
+          "action": "Quan sát ảnh và bảng Feedback table.",
+          "expected": "Ảnh có badge 1, 2, 3; bảng có 3 hàng, # 1, 2, 3 khớp badge; cả 3 hàng có Label = PN, Time = 10:00, Slice = 30/101."
+        },
+        {
+          "action": "Chuyển sang well khác, rồi quay lại well đang vẽ.",
+          "expected": "Cả 3 region vẫn còn trên ảnh và trong bảng, không region nào bị mất."
+        }
+      ],
+      "expected_result": "Cả 3 region PN được tạo, không bị từ chối, và vẫn còn sau khi chuyển well đi rồi quay lại.",
+      "source_refs": [
+        "§AI01VE.5.2-p1",
+        "§AI01VE.5.4-p3"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-006-03",
+      "title": "Polygon và Key Point cùng nhãn PN trên cùng frame + slice đều được tạo",
+      "req_ids": [
+        "REQ-AI01VE-AI01-006"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-006-2",
+        "AC-AI01VE-AI01-006-2"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "EP (phương pháp vẽ khác nhau cùng một nhãn)",
+      "preconditions": [
+        "AI-01 PN đang mở tab Feedback, đã chọn nhãn PN.",
+        "Đang xem frame 10:00, slice 30/101."
+      ],
+      "test_data": [
+        "Polygon: 1 region vẽ ở vùng (100,100)-(200,200) theo toạ độ ảnh.",
+        "Key Point: 4 đỉnh (400,100), (500,100), (500,200), (400,200) theo toạ độ ảnh, click lại đỉnh đầu để đóng."
+      ],
+      "steps": [
+        {
+          "action": "Chọn Polygon, vẽ region thứ nhất.",
+          "expected": "Region PN thứ nhất được tạo, bảng thêm 1 hàng."
+        },
+        {
+          "action": "Chọn Key Point (nhãn PN giữ nguyên), click 4 đỉnh rồi click lại đỉnh đầu để đóng.",
+          "expected": "Region PN thứ hai được tạo, bảng thêm 1 hàng; bảng và ảnh không ghi tên công cụ."
+        },
+        {
+          "action": "Đọc 2 hàng trong bảng Feedback table.",
+          "expected": "Cả 2 hàng có Label = PN, Time = 10:00, Slice = 30/101."
+        }
+      ],
+      "expected_result": "Hai region PN (một vẽ bằng Polygon, một bằng Key Point) cùng frame + slice đều được tạo; cả hai cùng nhãn PN, cùng frame 10:00 và slice 30/101.",
+      "source_refs": [
+        "§AI01VE.5.2-p1",
+        "§AI01VE.5.4-p3"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-006-04",
+      "title": "Region chỉ gắn với 1 slice: sang slice khác thì region không hiển thị",
+      "req_ids": [
+        "REQ-AI01VE-AI01-006"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-006-1",
+        "AC-AI01VE-AI01-006-1"
+      ],
+      "type": "happy",
+      "priority": "medium",
+      "technique": "Luồng chính, kiểm tra ràng buộc 1 slice",
+      "preconditions": [
+        "AI-01 PN đang mở tab Feedback, đã chọn Polygon và nhãn PN.",
+        "Slice view bật, đang xem frame 10:00, slice 30/101."
+      ],
+      "test_data": [
+        "Polygon vẽ ở vùng (100,100)-(200,200) theo toạ độ ảnh, slice 30/101.",
+        "Slice kế tiếp: 31/101."
+      ],
+      "steps": [
+        {
+          "action": "Vẽ 1 polygon PN ở slice 30/101.",
+          "expected": "Region được tạo ở slice 30/101, bảng có cột Slice = 30/101."
+        },
+        {
+          "action": "Nhấn mũi tên ↑ để sang slice 31/101.",
+          "expected": "Region không hiển thị trên ảnh ở slice 31/101."
+        },
+        {
+          "action": "Nhấn mũi tên ↓ để quay về slice 30/101.",
+          "expected": "Region hiển thị lại đúng vị trí cũ, hàng trong bảng vẫn có Slice = 30/101."
+        }
+      ],
+      "expected_result": "Region chỉ thuộc slice 30/101 nơi nó được vẽ: ở slice 31/101 không hiển thị, quay lại slice 30/101 thì hiển thị lại đúng vị trí.",
+      "source_refs": [
+        "§AI01VE.5.2-p1",
+        "§AI01VE.5.4-p3"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-006-05",
+      "title": "Vẽ khi chưa chọn nhãn (0 nhãn): không tạo region",
+      "req_ids": [
+        "REQ-AI01VE-AI01-006"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-006-1",
+        "AC-AI01VE-AI01-006-1"
+      ],
+      "type": "negative",
+      "priority": "high",
+      "technique": "BVA (số nhãn 0 = min-1), error guessing",
+      "preconditions": [
+        "AI-01 PN đang mở tab Feedback, đã chọn component Polygon.",
+        "Chip PN chưa được bật (chưa chọn nhãn), đang xem frame 10:00, slice 30/101."
+      ],
+      "test_data": [
+        "Kéo chuột trên ảnh từ (100,100) đến (200,200) theo toạ độ ảnh."
+      ],
+      "steps": [
+        {
+          "action": "Kéo chuột trên ảnh để vẽ polygon khi chưa chọn nhãn PN.",
+          "expected": "Hint 'Select a component and a label' hiện; không có region nào được tạo."
+        },
+        {
+          "action": "Đọc bảng Feedback table.",
+          "expected": "Bảng không có hàng mới."
+        }
+      ],
+      "expected_result": "Hint 'Select a component and a label' hiện, không tạo region và không thêm hàng bảng: region không thể được tạo khi thiếu nhãn.",
+      "source_refs": [
+        "§AI01VE.5.2-p1",
+        "§AI01VE.5.4-p3"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-006-06",
+      "title": "Số nhãn tối đa của region là 1: AI-01 chỉ có một chip nhãn PN",
+      "req_ids": [
+        "REQ-AI01VE-AI01-006"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-006-1",
+        "AC-AI01VE-AI01-006-1"
+      ],
+      "type": "boundary",
+      "priority": "medium",
+      "technique": "BVA (số nhãn: max = 1, max+1 không thể chọn)",
+      "preconditions": [
+        "AI-01 PN đang mở tab Feedback, chưa chọn component / nhãn."
+      ],
+      "test_data": [
+        "Nhóm Annotation items của AI-01 chỉ có chip PN."
+      ],
+      "steps": [
+        {
+          "action": "Quan sát nhóm Annotation items trong vùng Annotate.",
+          "expected": "Chỉ có 1 chip 'PN', không có chip nhãn thứ hai."
+        },
+        {
+          "action": "Chọn component Polygon và chip PN, vẽ 1 polygon trên ảnh.",
+          "expected": "Region được tạo với đúng 1 nhãn PN; không có cách nào để gán nhãn thứ hai cho region."
+        }
+      ],
+      "expected_result": "AI-01 không cho chọn nhiều hơn 1 nhãn; region vẽ ra chỉ mang đúng 1 nhãn PN.",
+      "source_refs": [
+        "§AI01VE.5.2-p1",
+        "§AI01VE.5.4-p3"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-006-07",
+      "title": "Số region PN lớn trên cùng frame + slice (25 region): không bị từ chối",
+      "req_ids": [
+        "REQ-AI01VE-AI01-006"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-006-2",
+        "AC-AI01VE-AI01-006-2"
+      ],
+      "type": "boundary",
+      "priority": "medium",
+      "technique": "BVA (không có max trong spec; thử số lớn, ghi nhận ngưỡng cần xác nhận)",
+      "preconditions": [
+        "AI-01 PN đang mở tab Feedback, đã chọn Polygon và nhãn PN.",
+        "Đang xem frame 10:00, slice 30/101, chưa có region nào."
+      ],
+      "test_data": [
+        "25 polygon nhỏ, không chồng nhau, xếp lưới 5 × 5 trên ảnh."
+      ],
+      "steps": [
+        {
+          "action": "Vẽ liên tiếp 25 polygon PN nhỏ theo lưới 5 × 5, không chồng nhau.",
+          "expected": "Mỗi polygon đều tạo region, không lần nào bị từ chối."
+        },
+        {
+          "action": "Đọc bảng Feedback table và badge trên ảnh.",
+          "expected": "Bảng có 25 hàng, # 1 đến 25; badge trên ảnh khớp bảng; mọi hàng có Label = PN, Time = 10:00, Slice = 30/101."
+        }
+      ],
+      "expected_result": "Cả 25 region PN được tạo và hiển thị; [CẦN XÁC NHẬN] ngưỡng tối đa số region trên một frame + slice (spec không nêu, Q-AI01VE-005).",
+      "source_refs": [
+        "§AI01VE.5.2-p1",
+        "§AI01VE.5.4-p3"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-006-08",
+      "title": "Người dùng (annotator) vẽ region Manual PN: region có đúng 1 nhãn, 1 frame, 1 slice",
+      "req_ids": [
+        "REQ-AI01VE-AI01-006",
+        "REQ-AI01VE-AI01-023"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-006-1",
+        "AC-AI01VE-AI01-006-1"
+      ],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Phân quyền: vai trò Người dùng được phép",
+      "preconditions": [
+        "Đăng nhập với vai trò Người dùng (annotator) [CẦN XÁC NHẬN] tài khoản thử nghiệm.",
+        "AI-01 PN đang mở tab Feedback, đã chọn Polygon và nhãn PN.",
+        "Đang xem frame 12:00, slice 60/101."
+      ],
+      "test_data": [
+        "Polygon vẽ ở vùng (150,150)-(250,250) theo toạ độ ảnh."
+      ],
+      "steps": [
+        {
+          "action": "Vẽ 1 polygon PN trên ảnh.",
+          "expected": "Region PN được tạo, bảng thêm 1 hàng."
+        },
+        {
+          "action": "Đọc hàng mới trong bảng Feedback table.",
+          "expected": "Source = Manual, Label = PN, Time = 12:00, Slice = 60/101."
+        }
+      ],
+      "expected_result": "Người dùng vẽ được region PN; region có đúng 1 nhãn PN, 1 frame (12:00) và 1 slice (60/101), Source = Manual.",
+      "source_refs": [
+        "§AI01VE.5.2-p1",
+        "§AI01VE.5.4-p3"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-006-09",
+      "title": "AI (nguồn Auto) sinh region PN: mỗi region có đúng 1 nhãn, 1 frame, 1 slice",
+      "req_ids": [
+        "REQ-AI01VE-AI01-006",
+        "REQ-AI01VE-AI01-023"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-006-1",
+        "AC-AI01VE-AI01-006-1"
+      ],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Phân quyền: vai trò AI (nguồn Auto) được phép sinh region",
+      "preconditions": [
+        "Dish TL3 DISH5, well 01 đã có kết quả AI-01 sinh region PN (Source = Auto).",
+        "Kết quả AI gồm 2 region PN: region 1 ở frame 10:00, slice 30; region 2 ở frame 12:00, slice 60."
+      ],
+      "test_data": [
+        "Region AI 1: frame 10:00, slice 30/101, nhãn PN.",
+        "Region AI 2: frame 12:00, slice 60/101, nhãn PN."
+      ],
+      "steps": [
+        {
+          "action": "Mở well 01 và đọc bảng Feedback table ở frame 10:00.",
+          "expected": "Region AI 1 có Source = Auto, Label = PN, Time = 10:00, Slice = 30/101."
+        },
+        {
+          "action": "Chuyển sang frame 12:00 và đọc bảng Feedback table.",
+          "expected": "Region AI 2 có Source = Auto, Label = PN, Time = 12:00, Slice = 60/101."
+        }
+      ],
+      "expected_result": "Mỗi region AI sinh ra có đúng 1 nhãn PN, 1 frame và 1 slice, Source = Auto.",
+      "source_refs": [
+        "§AI01VE.5.2-p1",
+        "§AI01VE.5.4-p3"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-006-10",
+      "title": "Mất kết nối khi đang vẽ region PN thứ 2: region đã tạo không bị mất",
+      "req_ids": [
+        "REQ-AI01VE-AI01-006"
+      ],
+      "covers": [
+        "AC-AI01VE-AI01-006-2"
+      ],
+      "type": "exception",
+      "priority": "high",
+      "technique": "Error guessing (mất kết nối khi lưu)",
+      "preconditions": [
+        "AI-01 PN đang mở tab Feedback, đã chọn Polygon và nhãn PN.",
+        "Đang xem frame 10:00, slice 30/101, đã vẽ xong region PN thứ nhất."
+      ],
+      "test_data": [
+        "Polygon thứ hai vẽ ở vùng (300,100)-(400,200) theo toạ độ ảnh.",
+        "Ngắt kết nối mạng khi vừa vẽ xong polygon thứ hai."
+      ],
+      "steps": [
+        {
+          "action": "Ngắt kết nối mạng, rồi vẽ polygon PN thứ hai.",
+          "expected": "[CẦN XÁC NHẬN] Thông báo lỗi và trạng thái region thứ hai khi mất kết nối (spec không nêu)."
+        },
+        {
+          "action": "Khôi phục kết nối, rồi đọc bảng Feedback table và ảnh.",
+          "expected": "[CẦN XÁC NHẬN] Region PN thứ nhất vẫn còn và không bị mất; trạng thái region thứ hai sau khi khôi phục."
+        }
+      ],
+      "expected_result": "Region PN thứ nhất đã tạo không bị mất khi mất kết nối; [CẦN XÁC NHẬN] hành vi và thông báo đối với region thứ hai (spec không nêu).",
+      "source_refs": [
+        "§AI01VE.5.2-p1",
+        "§AI01VE.5.4-p3"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-006-11",
+      "title": "Double-click kết thúc polygon: chỉ tạo 1 region, không tạo region trùng",
+      "req_ids": [
+        "REQ-AI01VE-AI01-006"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-006-1"
+      ],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "Error guessing (thao tác lặp: double-click)",
+      "preconditions": [
+        "AI-01 PN đang mở tab Feedback, đã chọn Polygon và nhãn PN.",
+        "Đang xem frame 10:00, slice 30/101, frame + slice chưa có region."
+      ],
+      "test_data": [
+        "Polygon 4 đỉnh: (400,300), (600,300), (600,500), (400,500) theo toạ độ ảnh."
+      ],
+      "steps": [
+        {
+          "action": "Click 4 đỉnh, rồi double-click tại đỉnh cuối để kết thúc polygon.",
+          "expected": "Một region PN được tạo, bảng thêm đúng 1 hàng."
+        },
+        {
+          "action": "Đọc bảng Feedback table và ảnh sau khi double-click.",
+          "expected": "Chỉ có 1 hàng cho region này, badge 1 trên ảnh; không có region trùng lặp."
+        }
+      ],
+      "expected_result": "Double-click kết thúc polygon chỉ tạo đúng 1 region PN (1 nhãn, 1 frame, 1 slice), không sinh region trùng.",
+      "source_refs": [
+        "§AI01VE.5.2-p1",
+        "§AI01VE.5.4-p3"
+      ]
+    }
+  ],
+  "not_applicable": []
+}

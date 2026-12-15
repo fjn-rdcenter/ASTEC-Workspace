@@ -1,0 +1,392 @@
+{
+  "req_id": "REQ-AI01BANG-FBTABLE-015",
+  "test_cases": [
+    {
+      "id": "TC-AI01BANG-FBTABLE-015-01",
+      "title": "AI-05: chuỗi tóm tắt dùng 'cells' với 2 Auto và 1 Manual",
+      "req_ids": [
+        "REQ-AI01BANG-FBTABLE-015"
+      ],
+      "covers": [
+        "BR-AI01BANG-FBTABLE-015-1",
+        "AC-AI01BANG-FBTABLE-015-1"
+      ],
+      "type": "happy",
+      "priority": "medium",
+      "technique": "EP (lớp hợp lệ: AI-05 có 2 Auto + 1 Manual)",
+      "preconditions": [
+        "Đã chọn dish TL3 DISH5, well 01.",
+        "Đã chọn AI Module = AI-05 Cell."
+      ],
+      "test_data": [
+        "Frame 46:11, AI-05: region #1 Auto (Cell), region #2 Auto (Cell), region #3 Manual (Cell), cùng slice 51/101."
+      ],
+      "steps": [
+        {
+          "action": "Nhìn tiêu đề 'Feedback table:' ở phía trên bảng, phía bên phải.",
+          "expected": "Chuỗi tóm tắt hiển thị đúng '3 cells · Auto ×2 · Manual ×1'."
+        },
+        {
+          "action": "Đọc toàn bộ chuỗi tóm tắt.",
+          "expected": "Chuỗi không chứa từ 'regions'; dấu phân cách là ' · ' và số sau '×' là số nguyên."
+        }
+      ],
+      "expected_result": "Chuỗi tóm tắt bên phải tiêu đề bảng hiển thị đúng '3 cells · Auto ×2 · Manual ×1' và không chứa từ 'regions'.",
+      "source_refs": [
+        "§AI01BANG.5.5-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-FBTABLE-015-02",
+      "title": "AI-05: cột Label hiển thị 'Cell' cho mọi hàng",
+      "req_ids": [
+        "REQ-AI01BANG-FBTABLE-015"
+      ],
+      "covers": [
+        "BR-AI01BANG-FBTABLE-015-2"
+      ],
+      "type": "happy",
+      "priority": "low",
+      "technique": "Phân vùng tương đương (nhãn của AI-05)",
+      "preconditions": [
+        "Đã chọn dish TL3 DISH5, well 01.",
+        "Đã chọn AI Module = AI-05 Cell."
+      ],
+      "test_data": [
+        "Frame 46:11, AI-05: region #1 Auto, region #2 Auto, region #3 Manual (cùng nhãn Cell)."
+      ],
+      "steps": [
+        {
+          "action": "Nhìn cột Label của 3 hàng trong bảng.",
+          "expected": "Mỗi hàng hiển thị ô màu và chữ 'Cell'."
+        },
+        {
+          "action": "Đọc nội dung cột Label, không tính ô màu.",
+          "expected": "Không hàng nào hiển thị 'PN' hoặc 'microPN'."
+        }
+      ],
+      "expected_result": "Cả 3 hàng AI-05 hiển thị nhãn 'Cell' (kèm ô màu), không hiển thị 'PN' hay 'microPN'.",
+      "source_refs": [
+        "§AI01BANG.5.5-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-FBTABLE-015-03",
+      "title": "AI-01 và AI-02: nhãn hiển thị 'PN' và 'microPN' đúng module",
+      "req_ids": [
+        "REQ-AI01BANG-FBTABLE-015"
+      ],
+      "covers": [
+        "BR-AI01BANG-FBTABLE-015-2"
+      ],
+      "type": "happy",
+      "priority": "low",
+      "technique": "Phân vùng tương đương (nhãn theo module AI-01, AI-02)",
+      "preconditions": [
+        "Đã chọn dish TL3 DISH5, well 01."
+      ],
+      "test_data": [
+        "AI-01: frame 46:11 có 1 region (PN).",
+        "AI-02: frame 46:11 có 1 region (microPN)."
+      ],
+      "steps": [
+        {
+          "action": "Chọn AI Module = AI-01 PN, đọc cột Label của hàng trong bảng.",
+          "expected": "Nhãn hiển thị 'PN' kèm ô màu."
+        },
+        {
+          "action": "Chọn AI Module = AI-02 microPN, đọc cột Label của hàng trong bảng.",
+          "expected": "Nhãn hiển thị 'microPN' kèm ô màu, không hiển thị 'PN' đứng riêng."
+        }
+      ],
+      "expected_result": "AI-01 hiển thị nhãn 'PN'; AI-02 hiển thị nhãn 'microPN'; cả hai kèm ô màu.",
+      "source_refs": [
+        "§AI01BANG.5.5-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-FBTABLE-015-04",
+      "title": "AI-06 mẫu: bảng có 5 hàng đúng tên nhãn và thứ tự",
+      "req_ids": [
+        "REQ-AI01BANG-FBTABLE-015"
+      ],
+      "covers": [
+        "AC-AI01BANG-FBTABLE-015-2"
+      ],
+      "type": "happy",
+      "priority": "medium",
+      "technique": "Bảng so khớp với mẫu (sample) trong spec",
+      "preconditions": [
+        "Đã chọn dish TL3 DISH5, well 01.",
+        "Đã chọn AI Module = AI-06 ESS."
+      ],
+      "test_data": [
+        "Mẫu AI-06 gồm 5 hàng: Zona Pellucida, Whole embryo, Blastocoel, ICM, Fragment."
+      ],
+      "steps": [
+        {
+          "action": "Nhìn bảng Feedback table của AI-06 từ trên xuống.",
+          "expected": "Bảng có đúng 5 hàng."
+        },
+        {
+          "action": "Đọc tên nhãn của từng hàng theo thứ tự từ trên xuống.",
+          "expected": "Thứ tự là: Zona Pellucida, Whole embryo, Blastocoel, ICM, Fragment."
+        }
+      ],
+      "expected_result": "Bảng AI-06 có 5 hàng theo đúng thứ tự Zona Pellucida, Whole embryo, Blastocoel, ICM, Fragment.",
+      "source_refs": [
+        "§AI01BANG.5.5-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-FBTABLE-015-05",
+      "title": "AI-06 mẫu: cột Source của ICM là Auto và của Fragment là Manual",
+      "req_ids": [
+        "REQ-AI01BANG-FBTABLE-015"
+      ],
+      "covers": [
+        "AC-AI01BANG-FBTABLE-015-2"
+      ],
+      "type": "happy",
+      "priority": "medium",
+      "technique": "Bảng so khớp với mẫu (sample) trong spec",
+      "preconditions": [
+        "Đã chọn dish TL3 DISH5, well 01.",
+        "Đã chọn AI Module = AI-06 ESS, bảng mẫu 5 hàng đang hiển thị."
+      ],
+      "test_data": [
+        "Hàng ICM: Source Auto.",
+        "Hàng Fragment: Source Manual."
+      ],
+      "steps": [
+        {
+          "action": "Nhìn cột Source của hàng ICM.",
+          "expected": "Hiển thị 'Auto'."
+        },
+        {
+          "action": "Nhìn cột Source của hàng Fragment.",
+          "expected": "Hiển thị 'Manual'."
+        },
+        {
+          "action": "Nhìn cột Source của hàng Zona Pellucida, Whole embryo, Blastocoel.",
+          "expected": "[CẦN XÁC NHẬN] Spec ghi '(Auto)' chỉ rõ cho ICM và '(Manual)' cho Fragment; giá trị Source của 3 hàng còn lại chưa được nêu."
+        }
+      ],
+      "expected_result": "Hàng ICM có Source = Auto, hàng Fragment có Source = Manual. [CẦN XÁC NHẬN] Source của Zona Pellucida, Whole embryo, Blastocoel.",
+      "source_refs": [
+        "§AI01BANG.5.5-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-FBTABLE-015-06",
+      "title": "AI-06 mẫu: ô nhãn gồm swatch và chữ đậm có màu nhãn",
+      "req_ids": [
+        "REQ-AI01BANG-FBTABLE-015"
+      ],
+      "covers": [
+        "BR-AI01BANG-FBTABLE-015-3"
+      ],
+      "type": "happy",
+      "priority": "low",
+      "technique": "Quan sát giao diện theo quy tắc hiển thị",
+      "preconditions": [
+        "Đã chọn dish TL3 DISH5, well 01.",
+        "Đã chọn AI Module = AI-06 ESS, bảng mẫu 5 hàng đang hiển thị."
+      ],
+      "test_data": [
+        "Hàng ICM (Auto) và hàng Fragment (Manual)."
+      ],
+      "steps": [
+        {
+          "action": "Nhìn ô Label của hàng ICM.",
+          "expected": "Ô có một swatch (ô màu) đứng trước chữ 'ICM'."
+        },
+        {
+          "action": "Nhìn màu và độ đậm của chữ 'ICM'.",
+          "expected": "Chữ 'ICM' đậm và có màu trùng màu nhãn ICM trong bảng màu §3.5 [CẦN XÁC NHẬN] giá trị mã màu cụ thể (bảng màu không có trong pack)."
+        },
+        {
+          "action": "Lặp lại bước 1–2 với hàng Fragment.",
+          "expected": "Ô Label có swatch và chữ 'Fragment' đậm, màu theo nhãn Fragment [CẦN XÁC NHẬN] mã màu."
+        }
+      ],
+      "expected_result": "Ô Label của mỗi hàng AI-06 gồm swatch và chữ đậm có màu của nhãn; mã màu cụ thể [CẦN XÁC NHẬN].",
+      "source_refs": [
+        "§AI01BANG.5.5-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-FBTABLE-015-07",
+      "title": "AI-05 không có cell nào: chuỗi tóm tắt chưa được spec xác định",
+      "req_ids": [
+        "REQ-AI01BANG-FBTABLE-015"
+      ],
+      "covers": [],
+      "type": "negative",
+      "priority": "low",
+      "technique": "Error guessing (thiếu dữ liệu bắt buộc)",
+      "preconditions": [
+        "Đã chọn dish TL3 DISH5, well 01.",
+        "Đã chọn AI Module = AI-05 Cell, frame 46:11 không có cell nào."
+      ],
+      "test_data": [
+        "AI-05, frame 46:11: 0 cell (không region, không hàng)."
+      ],
+      "steps": [
+        {
+          "action": "Nhìn chuỗi tóm tắt bên phải tiêu đề bảng.",
+          "expected": "[CẦN XÁC NHẬN] Nội dung chuỗi tóm tắt cho AI-05 với 0 cell chưa được spec 015 nêu (REQ-AI01BANG-FBTABLE-008 chỉ nêu cho AI-01)."
+        },
+        {
+          "action": "Nhìn vùng bảng.",
+          "expected": "[CẦN XÁC NHẬN] Trạng thái hiển thị của bảng khi không có hàng nào."
+        }
+      ],
+      "expected_result": "[CẦN XÁC NHẬN] Chuỗi tóm tắt và hiển thị bảng của AI-05 khi không có cell nào.",
+      "source_refs": [
+        "§AI01BANG.5.5-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-FBTABLE-015-08",
+      "title": "Annotator bấm hàng AI-05 để chọn và nhảy frame",
+      "req_ids": [
+        "REQ-AI01BANG-FBTABLE-015"
+      ],
+      "covers": [],
+      "type": "authorization",
+      "priority": "medium",
+      "technique": "Phân quyền (vai trò được phép)",
+      "preconditions": [
+        "Đăng nhập với vai trò Người dùng (annotator).",
+        "Đã chọn dish TL3 DISH5, well 01, AI-05 Cell.",
+        "Đang ở frame 10:00, có region #3 Manual ở frame 46:11."
+      ],
+      "test_data": [
+        "Hàng #3 (Manual, Cell) ở frame 46:11."
+      ],
+      "steps": [
+        {
+          "action": "Click hàng #3 trong bảng.",
+          "expected": "Hàng #3 được chọn; region tương ứng được tô nổi bật trên ảnh."
+        },
+        {
+          "action": "Nhìn thanh frame và marker trên timeline.",
+          "expected": "Frame chuyển sang 46:11 và marker theo frame này."
+        }
+      ],
+      "expected_result": "Annotator click được hàng AI-05: hàng được chọn, region được tô nổi bật và frame nhảy tới 46:11.",
+      "source_refs": [
+        "§AI01BANG.5.5-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-FBTABLE-015-09",
+      "title": "Annotator sửa region AI-05 khi không ở edit mode bị chặn",
+      "req_ids": [
+        "REQ-AI01BANG-FBTABLE-015"
+      ],
+      "covers": [],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Phân quyền (vai trò bị cấm)",
+      "preconditions": [
+        "Đăng nhập với vai trò Người dùng (annotator).",
+        "Đã chọn dish TL3 DISH5, well 01, AI-05 Cell.",
+        "Region #1 (Auto, Cell) ở frame 46:11 đang KHÔNG ở edit mode; bảng hiển thị '3 cells · Auto ×2 · Manual ×1'."
+      ],
+      "test_data": [
+        "Region #1 Auto, Cell, frame 46:11."
+      ],
+      "steps": [
+        {
+          "action": "Kéo 1 đỉnh của region #1 trên ảnh khi chưa double-click hàng để vào edit mode.",
+          "expected": "Hình region #1 không đổi; không có tay nắm đỉnh."
+        },
+        {
+          "action": "Nhìn cột Source của hàng #1 và chuỗi tóm tắt.",
+          "expected": "Source vẫn 'Auto'; chuỗi tóm tắt vẫn '3 cells · Auto ×2 · Manual ×1'."
+        }
+      ],
+      "expected_result": "Region không ở edit mode không đổi hình; Source vẫn Auto và chuỗi tóm tắt không đổi. [CẦN XÁC NHẬN] Thông báo (nếu có) khi thao tác bị chặn.",
+      "source_refs": [
+        "§AI01BANG.5.5-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-FBTABLE-015-10",
+      "title": "Chuyển AI-05 sang AI-06 rồi quay lại: chuỗi tóm tắt và nhãn không lẫn",
+      "req_ids": [
+        "REQ-AI01BANG-FBTABLE-015"
+      ],
+      "covers": [
+        "BR-AI01BANG-FBTABLE-015-1",
+        "AC-AI01BANG-FBTABLE-015-1"
+      ],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "Chuyển trạng thái (AI-05 → AI-06 → AI-05)",
+      "preconditions": [
+        "Đã chọn dish TL3 DISH5, well 01.",
+        "Frame 46:11 có AI-05 với 2 Auto + 1 Manual."
+      ],
+      "test_data": [
+        "AI-05: 2 Auto + 1 Manual (Cell).",
+        "AI-06: mẫu 5 hàng."
+      ],
+      "steps": [
+        {
+          "action": "Chọn AI Module = AI-06 ESS.",
+          "expected": "Bảng hiển thị 5 hàng mẫu AI-06 với nhãn không phải 'Cell'."
+        },
+        {
+          "action": "Chọn lại AI Module = AI-05 Cell.",
+          "expected": "Chuỗi tóm tắt là '3 cells · Auto ×2 · Manual ×1'; nhãn các hàng là 'Cell'."
+        }
+      ],
+      "expected_result": "Sau khi quay lại AI-05, chuỗi tóm tắt vẫn đúng '3 cells · Auto ×2 · Manual ×1' và nhãn các hàng vẫn là 'Cell', không lẫn dữ liệu AI-06.",
+      "source_refs": [
+        "§AI01BANG.5.5-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-FBTABLE-015-11",
+      "title": "Dữ liệu AI-06 không đọc được: hành vi hiển thị chưa được spec xác định",
+      "req_ids": [
+        "REQ-AI01BANG-FBTABLE-015"
+      ],
+      "covers": [],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "Error guessing (lỗi dữ liệu)",
+      "preconditions": [
+        "Đã chọn dish TL3 DISH5, well 01.",
+        "File feedback của AI-06 bị hỏng hoặc không đọc được."
+      ],
+      "test_data": [
+        "File feedback AI-06 của well 01 có nội dung không hợp lệ (JSON lỗi)."
+      ],
+      "steps": [
+        {
+          "action": "Chọn AI Module = AI-06 ESS.",
+          "expected": "[CẦN XÁC NHẬN] Thông báo lỗi và nội dung bảng khi file không đọc được (spec 015 không nêu)."
+        },
+        {
+          "action": "Nhìn chuỗi tóm tắt và các hàng bảng.",
+          "expected": "[CẦN XÁC NHẬN] Chuỗi tóm tắt và số hàng hiển thị khi dữ liệu lỗi."
+        }
+      ],
+      "expected_result": "[CẦN XÁC NHẬN] Thông báo, nội dung bảng và chuỗi tóm tắt của AI-06 khi dữ liệu không đọc được.",
+      "source_refs": [
+        "§AI01BANG.5.5-p1",
+        "§AI01BANG.5.5-p2"
+      ]
+    }
+  ],
+  "not_applicable": [
+    {
+      "type": "boundary",
+      "reason": "BR-AI01BANG-FBTABLE-015-1, -2, -3 và AC-AI01BANG-FBTABLE-015-1, -2 không có giới hạn số, độ dài hay thời gian nào để phân tích biên. Số cell trong AC-1 chỉ là một giá trị cụ thể. Trường hợp số region 0 / 1 thuộc REQ-AI01BANG-FBTABLE-008 (AC-3, ambiguity), không thuộc requirement này."
+    }
+  ]
+}

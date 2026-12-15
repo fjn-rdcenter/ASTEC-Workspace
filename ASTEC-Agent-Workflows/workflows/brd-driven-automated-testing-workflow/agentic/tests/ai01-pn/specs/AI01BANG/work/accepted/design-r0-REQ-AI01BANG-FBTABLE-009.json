@@ -1,0 +1,127 @@
+{
+  "req_id": "REQ-AI01BANG-FBTABLE-009",
+  "test_cases": [
+    {
+      "id": "TC-AI01BANG-FBTABLE-009-01",
+      "title": "Footer hiển thị đúng văn bản gợi ý dưới bảng khi chọn AI-01",
+      "req_ids": [
+        "REQ-AI01BANG-FBTABLE-009"
+      ],
+      "covers": [
+        "BR-AI01BANG-FBTABLE-009-1",
+        "AC-AI01BANG-FBTABLE-009-1"
+      ],
+      "type": "happy",
+      "priority": "low",
+      "technique": "EP (nội dung hiển thị cố định)",
+      "preconditions": [
+        "Module AI-01 PN được chọn trong combobox AI Module.",
+        "Dish TL3 DISH5, well 01 đã 'Sync AI Data' để bảng Feedback có dữ liệu."
+      ],
+      "test_data": [
+        "Dish TL3 DISH5, well 01, module AI-01 PN; bảng có 3 hàng: #1 Auto PN 46:11 51/101, #2 Auto PN 46:11 51/101, #3 Manual PN 46:11 46/101 (mẫu §5.5).",
+        "Văn bản footer chuẩn: `Click a row to highlight its region · double-click to edit` (có dấu '·' giữa hai vế)."
+      ],
+      "steps": [
+        {
+          "action": "Chọn AI-01 PN trong combobox AI Module.",
+          "expected": "Khung Feedback table hiển thị với các hàng của well 01; chân bảng có dòng gợi ý."
+        },
+        {
+          "action": "Nhìn dòng chân (footer) phía dưới bảng và đọc từng ký tự của dòng gợi ý.",
+          "expected": "Footer hiển thị đúng `Click a row to highlight its region · double-click to edit`, đúng chữ hoa/thường, dấu '·' và dấu gạch ngang, không thiếu, không thừa ký tự."
+        }
+      ],
+      "expected_result": "Footer chân bảng hiển thị đúng nguyên văn `Click a row to highlight its region · double-click to edit`.",
+      "source_refs": [
+        "§AI01BANG.5.5-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-FBTABLE-009-02",
+      "title": "Annotator vẫn thấy footer đúng sau khi click hàng bảng để chọn",
+      "req_ids": [
+        "REQ-AI01BANG-FBTABLE-009"
+      ],
+      "covers": [
+        "BR-AI01BANG-FBTABLE-009-1",
+        "AC-AI01BANG-FBTABLE-009-1"
+      ],
+      "type": "authorization",
+      "priority": "low",
+      "technique": "Phân quyền (vai trò được phép: Người dùng annotator)",
+      "preconditions": [
+        "Người dùng (annotator) đang làm việc với module AI-01 PN.",
+        "Frame hiện tại có 2 region: hàng #1 Auto PN và hàng #2 Manual PN (frame 46:11, slice 51/101)."
+      ],
+      "test_data": [
+        "Hàng #1 Auto PN, frame 46:11, slice 51/101.",
+        "Văn bản footer chuẩn: `Click a row to highlight its region · double-click to edit`."
+      ],
+      "steps": [
+        {
+          "action": "Click hàng #1 trong bảng để chọn (thao tác annotator được phép theo ma trận vai trò).",
+          "expected": "Hàng #1 được chọn và region tương ứng được tô nổi bật trên ảnh."
+        },
+        {
+          "action": "Nhìn footer chân bảng sau khi chọn hàng.",
+          "expected": "Footer vẫn hiển thị đúng `Click a row to highlight its region · double-click to edit`."
+        }
+      ],
+      "expected_result": "Sau thao tác click hàng được phép, footer vẫn hiển thị đúng nguyên văn gợi ý.",
+      "source_refs": [
+        "§AI01BANG.5.5-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-FBTABLE-009-03",
+      "title": "Footer giữ nguyên văn bản khi bảng chuyển sang edit mode và thoát edit mode",
+      "req_ids": [
+        "REQ-AI01BANG-FBTABLE-009"
+      ],
+      "covers": [
+        "BR-AI01BANG-FBTABLE-009-1",
+        "AC-AI01BANG-FBTABLE-009-1"
+      ],
+      "type": "exception",
+      "priority": "low",
+      "technique": "Chuyển trạng thái (bình thường -> edit mode -> thoát edit mode)",
+      "preconditions": [
+        "Module AI-01 PN đang được chọn.",
+        "Bảng có hàng #1 Auto PN, frame 46:11, slice 51/101."
+      ],
+      "test_data": [
+        "Hàng #1 Auto PN, frame 46:11, slice 51/101.",
+        "Văn bản footer chuẩn: `Click a row to highlight its region · double-click to edit`."
+      ],
+      "steps": [
+        {
+          "action": "Double-click hàng #1 để vào edit mode.",
+          "expected": "Region #1 ở edit mode, hiển thị tay nắm đỉnh."
+        },
+        {
+          "action": "Nhìn footer chân bảng khi đang ở edit mode.",
+          "expected": "Footer vẫn hiển thị đúng `Click a row to highlight its region · double-click to edit`."
+        },
+        {
+          "action": "Nhấn Esc để thoát edit mode, rồi nhìn footer.",
+          "expected": "Thoát edit mode; footer vẫn hiển thị đúng nguyên văn gợi ý."
+        }
+      ],
+      "expected_result": "Footer hiển thị đúng nguyên văn ở cả trạng thái bình thường, khi đang edit mode và sau khi thoát edit mode.",
+      "source_refs": [
+        "§AI01BANG.5.5-p2"
+      ]
+    }
+  ],
+  "not_applicable": [
+    {
+      "type": "negative",
+      "reason": "Footer là dòng văn bản tĩnh, không nhận đầu vào từ người dùng và không có định dạng nhập liệu. BR và AC của requirement không nêu điều kiện không hợp lệ nào tác động đến nội dung footer. Điểm còn thiếu: spec không nêu footer hiển thị thế nào khi module khác AI-01 được chọn (xem điểm mơ hồ, cần QA lead xác nhận)."
+    },
+    {
+      "type": "boundary",
+      "reason": "business_rules của requirement không có giới hạn số, độ dài hay thời gian nào; nội dung footer là chuỗi cố định nên không có phân tích giá trị biên."
+    }
+  ]
+}

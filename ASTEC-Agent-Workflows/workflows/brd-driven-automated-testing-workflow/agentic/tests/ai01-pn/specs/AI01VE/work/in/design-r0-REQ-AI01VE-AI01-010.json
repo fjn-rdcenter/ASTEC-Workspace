@@ -1,0 +1,390 @@
+{
+ "task_id": "design-r0-REQ-AI01VE-AI01-010",
+ "agent": "testgen:test-designer",
+ "run_dir": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01VE",
+ "output": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01VE\\work\\out\\design-r0-REQ-AI01VE-AI01-010.json",
+ "schema": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\schemas\\design_result.json",
+ "read": [
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01VE\\context\\shared.md",
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01VE\\spec_tagged.md",
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\templates\\testcases\\tc-ai-01-pn.json"
+ ],
+ "spec_id": "AI01VE",
+ "context_hash": "2fbb6a1b44a682f46a69fe57f73b8176a413686bfa35fb06d3be1b4c0d39e410",
+ "extra_hash": "baa0e07a3481476f8c2221cf8bf24a8fc1ad078adc9768dd8b73ae9075edfc36",
+ "data": {
+  "requirement": {
+   "id": "REQ-AI01VE-AI01-010",
+   "title": "Hình Key Point dở dang được giữ khi đổi frame/slice",
+   "type": "functional",
+   "module": "AI01",
+   "description": "Đổi frame hoặc slice (cuộn chuột, thanh trượt, phím mũi tên, timeline, dòng bảng) không hủy hình Key Point đang vẽ dở: hình được giữ theo frame + slice + giếng và quay lại khi ảnh đó hiển thị lại. Chỉ giữ một hình; bắt đầu hình mới ở ảnh khác thì hình cũ bị bỏ. Chip trên ảnh báo hình đang dở. Một số thao tác vẫn hủy hình dở.",
+   "source_refs": [
+    "§AI01VE.5.2-p1"
+   ],
+   "actors": [
+    "Người dùng"
+   ],
+   "preconditions": [
+    "Đang vẽ dở một hình Key Point"
+   ],
+   "business_rules": [
+    {
+     "id": "BR-AI01VE-AI01-010-1",
+     "text": "Đổi frame hoặc slice (wheel, thanh trượt, ← / → / ↑ / ↓, timeline, dòng bảng) không hủy hình Key Point đang vẽ dở."
+    },
+    {
+     "id": "BR-AI01VE-AI01-010-2",
+     "text": "Hình dở được giữ theo frame + slice + giếng và quay lại khi ảnh đó hiển thị lại để tiếp tục vẽ."
+    },
+    {
+     "id": "BR-AI01VE-AI01-010-3",
+     "text": "Chỉ giữ một hình dở; bắt đầu hình mới trên ảnh khác thì hình cũ bị bỏ và hiện gợi ý `Previous unfinished shape discarded`."
+    },
+    {
+     "id": "BR-AI01VE-AI01-010-4",
+     "text": "Khi hình dở đang được giữ, trên đầu ảnh có chip `Unfinished shape on frame F, slice S – Esc to discard`."
+    },
+    {
+     "id": "BR-AI01VE-AI01-010-5",
+     "text": "Esc hủy hình dở đang được giữ."
+    },
+    {
+     "id": "BR-AI01VE-AI01-010-6",
+     "text": "Đổi giếng / dish, đổi công cụ / nhãn / module / tab, vào chế độ edit, và Paste vẫn hủy hình dở."
+    }
+   ],
+   "acceptance_criteria": [
+    {
+     "id": "AC-AI01VE-AI01-010-1",
+     "text": "Vẽ dở Key Point, đổi sang frame khác rồi quay lại frame cũ: hình dở vẫn còn và vẽ tiếp được."
+    },
+    {
+     "id": "AC-AI01VE-AI01-010-2",
+     "text": "Vẽ dở Key Point, đổi slice rồi quay lại: hình dở vẫn còn."
+    },
+    {
+     "id": "AC-AI01VE-AI01-010-3",
+     "text": "Khi hình dở được giữ, chip hiển thị đúng `Unfinished shape on frame F, slice S – Esc to discard` với F và S của hình dở."
+    },
+    {
+     "id": "AC-AI01VE-AI01-010-4",
+     "text": "Có hình dở ở ảnh A, bắt đầu hình mới ở ảnh B: hình ở A bị bỏ và hiện gợi ý `Previous unfinished shape discarded`."
+    },
+    {
+     "id": "AC-AI01VE-AI01-010-5",
+     "text": "Nhấn Esc khi hình dở đang được giữ: hình bị hủy."
+    },
+    {
+     "id": "AC-AI01VE-AI01-010-6",
+     "text": "Đổi giếng, đổi dish, đổi công cụ, đổi nhãn, đổi module, đổi tab, vào edit mode hoặc Paste: hình dở bị hủy."
+    }
+   ],
+   "related_req_ids": [
+    "REQ-AI01VE-AI01-005",
+    "REQ-AI01VE-AI01-009",
+    "REQ-AI01VE-AI01-018"
+   ],
+   "ambiguities": [
+    "Spec nói 'Key Point / Ring' được giữ; không nêu hành vi với hình Polygon dở dang khi đổi frame/slice.",
+    "Spec không nói rõ chip có hiển thị khi người dùng đang xem chính ảnh (frame + slice) của hình dở hay chỉ khi ở ảnh khác.",
+    "Spec không nêu thời gian hiển thị của gợi ý `Previous unfinished shape discarded`."
+   ]
+  },
+  "related_requirements": [
+   {
+    "id": "REQ-AI01VE-AI01-005",
+    "title": "Công cụ Key Point: chỉ là phương pháp vẽ, dữ liệu luôn là polygon",
+    "type": "functional",
+    "module": "AI01",
+    "description": "Với Key Point, người dùng đặt các key point và ứng dụng tự dựng đường bao; kết quả lưu luôn là Polygon. Công cụ đã dùng (Polygon/Key Point) không bao giờ được lưu hay hiển thị. Backspace khi đang vẽ Key Point xóa đỉnh cuối.",
+    "source_refs": [
+     "§AI01VE.5.1-p2",
+     "§AI01VE.5.2-p1"
+    ],
+    "actors": [
+     "Người dùng"
+    ],
+    "preconditions": [
+     "Đã chọn Key Point và nhãn PN"
+    ],
+    "business_rules": [
+     {
+      "id": "BR-AI01VE-AI01-005-1",
+      "text": "Key Point: người dùng đặt các key point, ứng dụng tự dựng đường bao."
+     },
+     {
+      "id": "BR-AI01VE-AI01-005-2",
+      "text": "Kết quả lưu của Key Point là Polygon."
+     },
+     {
+      "id": "BR-AI01VE-AI01-005-3",
+      "text": "Key Point chỉ là phương pháp vẽ; dữ liệu luôn là polygon."
+     },
+     {
+      "id": "BR-AI01VE-AI01-005-4",
+      "text": "Công cụ đã dùng để vẽ không bao giờ được lưu và không bao giờ được hiển thị."
+     },
+     {
+      "id": "BR-AI01VE-AI01-005-5",
+      "text": "Backspace khi đang vẽ hình Key Point xóa đỉnh cuối cùng."
+     }
+    ],
+    "acceptance_criteria": [
+     {
+      "id": "AC-AI01VE-AI01-005-1",
+      "text": "Region vẽ bằng Key Point có dữ liệu là polygon (outer), inner = null."
+     },
+     {
+      "id": "AC-AI01VE-AI01-005-2",
+      "text": "Bảng và dữ liệu lưu không có cột/trường thể hiện công cụ Polygon hay Key Point."
+     },
+     {
+      "id": "AC-AI01VE-AI01-005-3",
+      "text": "Đang vẽ Key Point, nhấn Backspace: đỉnh vừa đặt cuối cùng bị xóa."
+     }
+    ],
+    "related_req_ids": [
+     "REQ-AI01VE-AI01-004",
+     "REQ-AI01VE-AI01-009",
+     "REQ-AI01VE-AI01-023"
+    ],
+    "ambiguities": [
+     "Spec không mô tả thuật toán dựng đường bao từ key point (thứ tự nối, lồi/lõm) trong phạm vi các đoạn này.",
+     "Spec không nêu cách kết thúc hình Key Point (double-click, Enter, ...) trong phạm vi các đoạn này.",
+     "Spec không nêu Backspace khi chỉ còn 0/1 đỉnh hoặc khi vẽ bằng Polygon thì làm gì."
+    ]
+   },
+   {
+    "id": "REQ-AI01VE-AI01-009",
+    "title": "Tạo region PN: kết quả sau khi vẽ xong",
+    "type": "functional",
+    "module": "AI01",
+    "description": "Khi vẽ xong một hình hợp lệ, region hiển thị theo màu nhãn kèm badge, thêm đúng một dòng vào bảng với Source = Manual, Time = frame hiện tại, Slice = slice hiện tại; timeline có/giữ một mốc tại frame hiện tại. Component và nhãn vẫn được chọn để vẽ liên tiếp nhiều region. Esc khi đang vẽ hủy hình dở.",
+    "source_refs": [
+     "§AI01VE.5.2-p1"
+    ],
+    "actors": [
+     "Người dùng"
+    ],
+    "preconditions": [
+     "Đã chọn component và nhãn PN",
+     "Hình đã đóng hợp lệ theo A-3 và A-5"
+    ],
+    "business_rules": [
+     {
+      "id": "BR-AI01VE-AI01-009-1",
+      "text": "Khi vẽ xong, region hiển thị bằng màu nhãn kèm badge."
+     },
+     {
+      "id": "BR-AI01VE-AI01-009-2",
+      "text": "Khi vẽ xong, bảng thêm đúng một dòng."
+     },
+     {
+      "id": "BR-AI01VE-AI01-009-3",
+      "text": "Dòng mới có Source = Manual."
+     },
+     {
+      "id": "BR-AI01VE-AI01-009-4",
+      "text": "Dòng mới có Time = frame hiện tại."
+     },
+     {
+      "id": "BR-AI01VE-AI01-009-5",
+      "text": "Dòng mới có Slice = slice hiện tại."
+     },
+     {
+      "id": "BR-AI01VE-AI01-009-6",
+      "text": "Timeline có/giữ một mốc tại frame hiện tại."
+     },
+     {
+      "id": "BR-AI01VE-AI01-009-7",
+      "text": "Sau khi vẽ xong, component và nhãn vẫn được chọn để vẽ liên tiếp nhiều region."
+     },
+     {
+      "id": "BR-AI01VE-AI01-009-8",
+      "text": "Esc khi đang vẽ hủy hình chưa hoàn tất."
+     }
+    ],
+    "acceptance_criteria": [
+     {
+      "id": "AC-AI01VE-AI01-009-1",
+      "text": "Vẽ xong 1 region: có 1 dòng mới với Source = Manual, Time và Slice đúng với frame/slice đang xem."
+     },
+     {
+      "id": "AC-AI01VE-AI01-009-2",
+      "text": "Region mới có màu PN và badge trên ảnh."
+     },
+     {
+      "id": "AC-AI01VE-AI01-009-3",
+      "text": "Timeline có mốc tại frame hiện tại (nếu đã có thì vẫn giữ)."
+     },
+     {
+      "id": "AC-AI01VE-AI01-009-4",
+      "text": "Sau khi vẽ xong, component và PN vẫn ở trạng thái chọn; vẽ tiếp được region thứ hai ngay."
+     },
+     {
+      "id": "AC-AI01VE-AI01-009-5",
+      "text": "Nhấn Esc giữa chừng khi vẽ: hình dở bị hủy, không có dòng nào được thêm."
+     }
+    ],
+    "related_req_ids": [
+     "REQ-AI01VE-AI01-001",
+     "REQ-AI01VE-AI01-006",
+     "REQ-AI01VE-AI01-010",
+     "REQ-AI01VE-AI01-023"
+    ],
+    "ambiguities": [
+     "Spec không nêu nội dung/định dạng badge của PN trong các đoạn này.",
+     "Spec ghi 'Time = current frame' nhưng không nêu định dạng hiển thị của cột Time trong đoạn này."
+    ]
+   },
+   {
+    "id": "REQ-AI01VE-AI01-018",
+    "title": "Dán một polygon (Ctrl+V)",
+    "type": "functional",
+    "module": "AI01",
+    "description": "Ctrl+V tạo region mới trên frame và slice hiện tại cùng tọa độ ảnh: ID mới, Manual, visible, không có ai_original (kể cả nguồn là Auto). Region mới được chọn và ở edit mode. Cùng frame + slice với nguồn thì lệch +10 px ảnh theo x và y. Chế độ composite: frame hiện tại, slice của region nguồn. Bị từ chối kèm gợi ý ngoài ảnh nếu kích thước ảnh khác nguồn hoặc có đỉnh ra ngoài ảnh (không scale, không clamp). Clipboard sống qua điều hướng frame/slice, chỉ dùng trong module gốc, bị xóa khi đổi giếng hoặc dish. Clipboard rỗng thì im lặng. Có thể undo.",
+    "source_refs": [
+     "§AI01VE.5.4-p1"
+    ],
+    "actors": [
+     "Người dùng"
+    ],
+    "preconditions": [
+     "Clipboard của AI-01 có một polygon"
+    ],
+    "business_rules": [
+     {
+      "id": "BR-AI01VE-AI01-018-1",
+      "text": "Ctrl+V tạo một region mới trên frame và slice hiện tại tại cùng tọa độ ảnh."
+     },
+     {
+      "id": "BR-AI01VE-AI01-018-2",
+      "text": "Region mới có ID mới, Source = Manual, visible, không có ai_original (kể cả khi nguồn là Auto)."
+     },
+     {
+      "id": "BR-AI01VE-AI01-018-3",
+      "text": "Region mới được chọn và ở edit mode."
+     },
+     {
+      "id": "BR-AI01VE-AI01-018-4",
+      "text": "Nếu cùng frame + slice với nguồn thì region mới lệch +10 px ảnh theo cả x và y."
+     },
+     {
+      "id": "BR-AI01VE-AI01-018-5",
+      "text": "Ở chế độ composite: dùng frame hiện tại và chỉ số slice của region nguồn."
+     },
+     {
+      "id": "BR-AI01VE-AI01-018-6",
+      "text": "Bị từ chối kèm gợi ý ngoài ảnh nếu kích thước ảnh khác nguồn hoặc có đỉnh nằm ngoài ảnh (không scale, không clamp)."
+     },
+     {
+      "id": "BR-AI01VE-AI01-018-7",
+      "text": "Clipboard được giữ khi đổi frame/slice (dán nhiều lần được)."
+     },
+     {
+      "id": "BR-AI01VE-AI01-018-8",
+      "text": "Clipboard chỉ dùng trong module gốc của nó."
+     },
+     {
+      "id": "BR-AI01VE-AI01-018-9",
+      "text": "Clipboard bị xóa khi đổi giếng hoặc dish."
+     },
+     {
+      "id": "BR-AI01VE-AI01-018-10",
+      "text": "Clipboard rỗng thì Ctrl+V không làm gì (im lặng)."
+     },
+     {
+      "id": "BR-AI01VE-AI01-018-11",
+      "text": "Thao tác dán có thể undo."
+     }
+    ],
+    "acceptance_criteria": [
+     {
+      "id": "AC-AI01VE-AI01-018-1",
+      "text": "Copy rồi dán trên cùng frame + slice: region mới lệch +10 px ảnh theo x và y, Source = Manual, ID mới, không có ai_original, được chọn và ở edit mode."
+     },
+     {
+      "id": "AC-AI01VE-AI01-018-2",
+      "text": "Copy region Auto rồi dán: region mới là Manual và không có ai_original."
+     },
+     {
+      "id": "AC-AI01VE-AI01-018-3",
+      "text": "Dán ở frame/slice khác: region mới nằm tại cùng tọa độ ảnh trên frame + slice hiện tại (không lệch +10)."
+     },
+     {
+      "id": "AC-AI01VE-AI01-018-4",
+      "text": "Dán khi sau khi dịch +10 px có đỉnh ra ngoài ảnh: bị từ chối, hiện gợi ý ngoài ảnh, không tạo region."
+     },
+     {
+      "id": "AC-AI01VE-AI01-018-5",
+      "text": "Dán khi kích thước ảnh khác ảnh nguồn: bị từ chối với gợi ý ngoài ảnh, không scale."
+     },
+     {
+      "id": "AC-AI01VE-AI01-018-6",
+      "text": "Dán nhiều lần sau một lần copy (kể cả sau khi đổi frame/slice): mỗi lần tạo một region mới."
+     },
+     {
+      "id": "AC-AI01VE-AI01-018-7",
+      "text": "Đổi giếng hoặc dish: clipboard bị xóa, Ctrl+V không làm gì."
+     },
+     {
+      "id": "AC-AI01VE-AI01-018-8",
+      "text": "Clipboard rỗng, Ctrl+V: im lặng, không thay đổi."
+     },
+     {
+      "id": "AC-AI01VE-AI01-018-9",
+      "text": "Ctrl+Z sau khi dán: region mới bị gỡ."
+     }
+    ],
+    "related_req_ids": [
+     "REQ-AI01VE-AI01-008",
+     "REQ-AI01VE-AI01-010",
+     "REQ-AI01VE-AI01-017",
+     "REQ-AI01VE-AI01-019",
+     "REQ-AI01VE-AI01-020"
+    ],
+    "ambiguities": [
+     "Spec không định nghĩa 'composite mode' trong các đoạn này.",
+     "Spec không nêu nội dung gợi ý ngoài ảnh khi dán một region (chỉ có ví dụ cho dán nhiều region).",
+     "Spec không nêu quy tắc khi dán lặp nhiều lần liên tiếp trên cùng frame + slice (lệch +10 so với nguồn hay cộng dồn).",
+     "Spec không nêu tên bước undo cho dán một region."
+    ]
+   }
+  ],
+  "role_matrix": [
+   {
+    "role": "Người dùng (annotator, 'the user' trong spec)",
+    "allowed_actions": [
+     "Chọn component (Polygon, Key Point) và nhãn PN",
+     "Vẽ region PN bằng Polygon hoặc Key Point",
+     "Chọn region bằng click vào region hoặc dòng bảng",
+     "Sửa region ở chế độ edit: kéo đỉnh, kéo cả polygon, kéo bằng badge, thêm đỉnh, xóa đỉnh",
+     "Sao chép / dán một hoặc nhiều region (Ctrl+C / Ctrl+V)",
+     "Ẩn / hiện region bằng biểu tượng mắt",
+     "Xóa region bằng phím Delete hoặc biểu tượng thùng rác, hoàn tác bằng toast Undo"
+    ],
+    "denied_actions": []
+   },
+   {
+    "role": "AI (nguồn Auto)",
+    "allowed_actions": [
+     "Sinh region có Source = Auto"
+    ],
+    "denied_actions": []
+   }
+  ],
+  "open_questions": [
+   {
+    "id": "Q-AI01VE-006",
+    "question": "Hình Polygon (không phải Key Point) đang vẽ dở có được giữ khi đổi frame/slice không? Chip `Unfinished shape ...` có hiện khi đang xem đúng ảnh của hình dở không?",
+    "source_refs": [
+     "§AI01VE.5.2-p1"
+    ],
+    "impacted_req_ids": [
+     "REQ-AI01VE-AI01-010"
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,348 @@
+{
+  "req_id": "REQ-AI01EVAL-WELLLOCK-010",
+  "test_cases": [
+    {
+      "id": "TC-AI01EVAL-WELLLOCK-010-01",
+      "title": "Dish không có thư mục annotation: chọn well không tạo file khóa",
+      "req_ids": [
+        "REQ-AI01EVAL-WELLLOCK-010"
+      ],
+      "covers": [
+        "BR-AI01EVAL-WELLLOCK-010-1",
+        "AC-AI01EVAL-WELLLOCK-010-1"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Phân vùng tương đương (lớp: dish không có thư mục annotation)",
+      "preconditions": [
+        "Dish DISH7 (thư mục dish: D:\\data astec\\result\\20200414155606\\DISH7) không có thư mục annotation (mAnnotationFolder trống).",
+        "Đã mở tab Feedback, sub-tab AI Annotation, module AI-01."
+      ],
+      "test_data": [
+        "Dish: DISH7, TL3, annotation folder trống",
+        "Well: 03, module AI-01"
+      ],
+      "steps": [
+        {
+          "action": "Chọn well 03 trong Well grid.",
+          "expected": "Well 03 được chọn và hiển thị ảnh như bình thường."
+        },
+        {
+          "action": "Mở thư mục D:\\data astec\\result\\20200414155606\\DISH7 bằng Windows Explorer và kiểm tra thư mục con feedback-edit.",
+          "expected": "Không có file feedback-edit\\03-edit.json được tạo."
+        }
+      ],
+      "expected_result": "Sau khi chọn well 03 trong dish không có thư mục annotation, không có file `feedback-edit/03-edit.json` nào được tạo.",
+      "source_refs": [
+        "§AI01EVAL.14.11-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-WELLLOCK-010-02",
+      "title": "Annotator (vai trò PC giữ khóa) vẽ region khi không có thư mục annotation: được phép",
+      "req_ids": [
+        "REQ-AI01EVAL-WELLLOCK-010"
+      ],
+      "covers": [
+        "BR-AI01EVAL-WELLLOCK-010-1",
+        "AC-AI01EVAL-WELLLOCK-010-1"
+      ],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Phân quyền (vai trò: Annotator - PC giữ khóa well, editor)",
+      "preconditions": [
+        "Dish DISH7 không có thư mục annotation.",
+        "Well 03 đã chọn, module AI-01, frame 10:00, slice 30, chưa có region."
+      ],
+      "test_data": [
+        "Component: Polygon, Label: PN",
+        "Frame 10:00, slice 30"
+      ],
+      "steps": [
+        {
+          "action": "Chọn Polygon và chip PN, kéo vòng tròn khoảng 50 px trên ảnh rồi thả.",
+          "expected": "Region đa giác màu PN được tạo, có badge số 1; bảng thêm 1 hàng Source = Manual."
+        },
+        {
+          "action": "Quan sát đầu trang AI Annotation và vùng thông báo.",
+          "expected": "Không có banner 'View only', không có toast nào từ chối thao tác do khóa well."
+        }
+      ],
+      "expected_result": "Annotator vẽ được region trên well 03 của dish không có thư mục annotation; region được tạo và không có thông báo từ chối do khóa well.",
+      "source_refs": [
+        "§AI01EVAL.14.11-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-WELLLOCK-010-03",
+      "title": "PC chỉ xem (vai trò view only) không bị chặn thao tác sửa khi không có thư mục annotation",
+      "req_ids": [
+        "REQ-AI01EVAL-WELLLOCK-010"
+      ],
+      "covers": [
+        "BR-AI01EVAL-WELLLOCK-010-1",
+        "AC-AI01EVAL-WELLLOCK-010-1"
+      ],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Phân quyền (vai trò: Annotator - PC chỉ xem, bị cấm vẽ khi well bị khóa bởi PC khác)",
+      "preconditions": [
+        "Dish DISH7 không có thư mục annotation; PC-LAB2 và PC-LAB3 cùng mở dish DISH7 trên share.",
+        "PC-LAB3 đã chọn well 03, module AI-01, frame 10:00, slice 30."
+      ],
+      "test_data": [
+        "PC-LAB3 (không có khóa well, vì không có thư mục annotation)",
+        "Component: Key Point, Label: PN"
+      ],
+      "steps": [
+        {
+          "action": "Trên PC-LAB3, chọn Key Point và chip PN, click 3 đỉnh trên ảnh rồi nhấn Enter.",
+          "expected": "Region được tạo từ 3 đỉnh; không có thông báo 'is being edited' hoặc 'view only'."
+        },
+        {
+          "action": "Kiểm tra nút Frame review, Sync AI Data và khung Evaluation trên PC-LAB3.",
+          "expected": "Các nút và khung không bị làm mờ do khóa well; bấm được như bình thường."
+        }
+      ],
+      "expected_result": "PC-LAB3 (vai trò chỉ xem trong trường hợp có khóa) vẫn vẽ được region khi dish không có thư mục annotation; không có thông báo khóa và các điều khiển sửa không bị làm mờ.",
+      "source_refs": [
+        "§AI01EVAL.14.11-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-WELLLOCK-010-04",
+      "title": "Dish không có thư mục annotation: không hiện banner View only và không có nút Retry / Take over",
+      "req_ids": [
+        "REQ-AI01EVAL-WELLLOCK-010"
+      ],
+      "covers": [
+        "BR-AI01EVAL-WELLLOCK-010-1",
+        "AC-AI01EVAL-WELLLOCK-010-1"
+      ],
+      "type": "negative",
+      "priority": "high",
+      "technique": "Kiểm tra phủ định (error guessing: tìm banner khóa khi không có khóa)",
+      "preconditions": [
+        "Dish DISH7 không có thư mục annotation.",
+        "Đã mở tab Feedback, sub-tab AI Annotation."
+      ],
+      "test_data": [
+        "Well: 03 và well 01 (chọn lần lượt)"
+      ],
+      "steps": [
+        {
+          "action": "Chọn well 03, nhìn đầu trang AI Annotation.",
+          "expected": "Không có banner 'View only – ...' ở đầu trang."
+        },
+        {
+          "action": "Tìm nút 'Retry' và 'Take over' trên màn hình.",
+          "expected": "Không có nút 'Retry' và không có nút 'Take over'."
+        },
+        {
+          "action": "Chọn well 01, rồi kiểm tra lại đầu trang và các nút như bước 1 và 2.",
+          "expected": "Vẫn không có banner và không có nút 'Retry' / 'Take over'."
+        }
+      ],
+      "expected_result": "Với dish không có thư mục annotation, không hiện banner view only do khóa và không có nút 'Retry' / 'Take over' ở mọi well.",
+      "source_refs": [
+        "§AI01EVAL.14.11-p2",
+        "§AI01EVAL.14.11-p3"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-WELLLOCK-010-05",
+      "title": "Dish không có thư mục annotation: không có hành vi nhả khóa theo 10 phút không thao tác",
+      "req_ids": [
+        "REQ-AI01EVAL-WELLLOCK-010"
+      ],
+      "covers": [
+        "BR-AI01EVAL-WELLLOCK-010-1",
+        "AC-AI01EVAL-WELLLOCK-010-1"
+      ],
+      "type": "boundary",
+      "priority": "medium",
+      "technique": "Giá trị biên (ngưỡng 10 phút không thao tác của khóa well: 9 phút 59 giây, 10 phút 00 giây, 10 phút 01 giây)",
+      "preconditions": [
+        "Dish DISH7 không có thư mục annotation.",
+        "Well 03 đã chọn, module AI-01, frame 10:00, slice 30."
+      ],
+      "test_data": [
+        "Thời điểm không thao tác: 9 phút 59 giây, 10 phút 00 giây, 10 phút 01 giây",
+        "Thao tác sau đó: click trái 1 lần lên ảnh rồi kéo vòng tròn 50 px"
+      ],
+      "steps": [
+        {
+          "action": "Không thao tác chuột, phím, con lăn trong 9 phút 59 giây, rồi kiểm tra đầu trang AI Annotation.",
+          "expected": "Không có banner 'View only – the lock was released after 10 min without input'."
+        },
+        {
+          "action": "Không thao tác thêm đến đúng 10 phút 00 giây, rồi kiểm tra lại đầu trang.",
+          "expected": "Không có banner 'View only – the lock was released after 10 min without input'; không có thông báo nào."
+        },
+        {
+          "action": "Không thao tác thêm đến 10 phút 01 giây, rồi click trái lên ảnh và kéo vòng tròn 50 px.",
+          "expected": "Không có thông báo 'Well 03 reloaded – changed on another PC'; thao tác click và kéo được xử lý, region được tạo."
+        }
+      ],
+      "expected_result": "Sau 10 phút không thao tác, dish không có thư mục annotation không hiện banner nhả khóa và thao tác chuột tiếp theo được xử lý bình thường (không bị dùng để lấy lại khóa và không reload well).",
+      "source_refs": [
+        "§AI01EVAL.14.11-p2",
+        "§AI01EVAL.14.11-p3"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-WELLLOCK-010-06",
+      "title": "Vẽ region khi không có thư mục annotation: không có thông báo liên quan khóa well",
+      "req_ids": [
+        "REQ-AI01EVAL-WELLLOCK-010"
+      ],
+      "covers": [
+        "BR-AI01EVAL-WELLLOCK-010-1",
+        "AC-AI01EVAL-WELLLOCK-010-1"
+      ],
+      "type": "negative",
+      "priority": "medium",
+      "technique": "Error guessing (thao tác ghi khi không có nơi lưu)",
+      "preconditions": [
+        "Dish DISH7 không có thư mục annotation.",
+        "Well 03 đã chọn, module AI-01, frame 10:00, slice 30, chưa có region."
+      ],
+      "test_data": [
+        "Component: Polygon, Label: PN",
+        "Region: vòng tròn 50 px ở giữa ảnh"
+      ],
+      "steps": [
+        {
+          "action": "Vẽ 1 region bằng Polygon và chip PN.",
+          "expected": "Region được tạo trên ảnh và trong bảng."
+        },
+        {
+          "action": "Chờ ít nhất 2 giây rồi kiểm tra thư mục dish DISH7 và vùng thông báo của app.",
+          "expected": "Không có file feedback-edit\\03-edit.json; không có thông báo nào nhắc đến khóa well ('is being edited', 'View only', 'cannot be checked'). [CẦN XÁC NHẬN] Thông báo không lưu được (nếu có) và nội dung hiển thị: spec chỉ ghi 'nothing can be saved, as before'."
+        }
+      ],
+      "expected_result": "Vẽ region trong dish không có thư mục annotation không tạo file khóa và không có thông báo nào nhắc đến khóa well; [CẦN XÁC NHẬN] nội dung thông báo không lưu được, nếu app có hiển thị.",
+      "source_refs": [
+        "§AI01EVAL.14.11-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-WELLLOCK-010-07",
+      "title": "Hai PC cùng mở dish không có thư mục annotation: cả hai không bị khóa",
+      "req_ids": [
+        "REQ-AI01EVAL-WELLLOCK-010"
+      ],
+      "covers": [
+        "BR-AI01EVAL-WELLLOCK-010-1",
+        "AC-AI01EVAL-WELLLOCK-010-1"
+      ],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "Dữ liệu đồng thời (2 PC cùng well trên một dish không có thư mục annotation)",
+      "preconditions": [
+        "Dish DISH7 không có thư mục annotation, thư mục dish trên share được cả PC-LAB2 và PC-LAB3 truy cập.",
+        "PC-LAB2 và PC-LAB3 đã mở dish DISH7."
+      ],
+      "test_data": [
+        "PC-LAB2 (user astec) và PC-LAB3 (user astec)",
+        "Well: 03 trên cả hai PC"
+      ],
+      "steps": [
+        {
+          "action": "Trên PC-LAB2, chọn well 03.",
+          "expected": "Không có banner 'View only' trên PC-LAB2."
+        },
+        {
+          "action": "Trên PC-LAB3, chọn well 03 trong cùng lúc.",
+          "expected": "Không có banner 'View only' trên PC-LAB3; không có thông báo 'is being edited on PC-LAB2'."
+        },
+        {
+          "action": "Kiểm tra thư mục dish DISH7 trên share.",
+          "expected": "Không có file feedback-edit\\03-edit.json nào."
+        }
+      ],
+      "expected_result": "Khi hai PC cùng mở well 03 của dish không có thư mục annotation, cả hai PC đều không bị khóa và không có banner view only; không có file khóa nào được tạo.",
+      "source_refs": [
+        "§AI01EVAL.14.11-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-WELLLOCK-010-08",
+      "title": "Mất kết nối share khi dish không có thư mục annotation: không báo lỗi kiểm tra khóa well",
+      "req_ids": [
+        "REQ-AI01EVAL-WELLLOCK-010"
+      ],
+      "covers": [
+        "BR-AI01EVAL-WELLLOCK-010-1",
+        "AC-AI01EVAL-WELLLOCK-010-1"
+      ],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "Lỗi tích hợp (mất kết nối share đang khi làm việc)",
+      "preconditions": [
+        "Dish DISH7 không có thư mục annotation, nằm trên share.",
+        "Well 03 đã chọn, module AI-01, frame 10:00, slice 30."
+      ],
+      "test_data": [
+        "Ngắt kết nối share đến thư mục D:\\data astec\\result\\20200414155606\\DISH7"
+      ],
+      "steps": [
+        {
+          "action": "Ngắt kết nối mạng tới share chứa dish DISH7.",
+          "expected": "Không xuất hiện banner 'View only – the well lock cannot be checked: <error>'."
+        },
+        {
+          "action": "Chọn Polygon và chip PN, vẽ 1 region trên ảnh well 03.",
+          "expected": "Không có thông báo 'Well 03: the well lock cannot be checked – view only'; thao tác vẽ không bị chặn vì lý do khóa well."
+        }
+      ],
+      "expected_result": "Khi mất kết nối share, dish không có thư mục annotation không hiện lỗi kiểm tra khóa well và không chặn thao tác vẽ vì khóa. [CẦN XÁC NHẬN] Thông báo lỗi kết nối (nếu có) không thuộc phạm vi khóa well và spec không nêu nội dung.",
+      "source_refs": [
+        "§AI01EVAL.14.11-p2",
+        "§AI01EVAL.14.11-p3"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-WELLLOCK-010-09",
+      "title": "Chuyển từ dish có thư mục annotation sang dish không có thư mục annotation: không tạo khóa mới",
+      "req_ids": [
+        "REQ-AI01EVAL-WELLLOCK-010",
+        "REQ-AI01EVAL-WELLLOCK-001"
+      ],
+      "covers": [
+        "BR-AI01EVAL-WELLLOCK-010-1",
+        "AC-AI01EVAL-WELLLOCK-010-1"
+      ],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "Chuyển trạng thái (dish có annotation -> dish không có annotation)",
+      "preconditions": [
+        "Dish DISH5 (D:\\data astec\\result\\20200414155606\\DISH5) có thư mục annotation.",
+        "Dish DISH7 (D:\\data astec\\result\\20200414155606\\DISH7) không có thư mục annotation."
+      ],
+      "test_data": [
+        "Dish A: DISH5, well 01 (có annotation)",
+        "Dish B: DISH7, well 03 (không có annotation)"
+      ],
+      "steps": [
+        {
+          "action": "Mở dish DISH5, chọn well 01 trong tab AI Annotation, rồi kiểm tra thư mục DISH5\\feedback-edit.",
+          "expected": "Có file feedback-edit\\01-edit.json của DISH5 (khóa well được lấy, theo REQ-AI01EVAL-WELLLOCK-001)."
+        },
+        {
+          "action": "Mở dish DISH7, chọn well 03, rồi kiểm tra đầu trang và thư mục DISH7\\feedback-edit.",
+          "expected": "Không có banner View only; không có file feedback-edit\\03-edit.json trong DISH7."
+        },
+        {
+          "action": "Kiểm tra trạng thái file khóa 01-edit.json của DISH5 sau khi rời dish.",
+          "expected": "[CẦN XÁC NHẬN] Spec chỉ ghi khóa được nhả khi đổi dish; spec không nói file 01-edit.json bị xóa hay giữ lại với nội dung gì."
+        }
+      ],
+      "expected_result": "Sau khi chuyển sang DISH7 (không có thư mục annotation), app không tạo file khóa mới cho well 03 và không hiện banner view only; [CẦN XÁC NHẬN] trạng thái file khóa của DISH5 sau khi nhả.",
+      "source_refs": [
+        "§AI01EVAL.14.11-p2"
+      ]
+    }
+  ],
+  "not_applicable": []
+}

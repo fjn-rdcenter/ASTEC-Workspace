@@ -1,0 +1,529 @@
+{
+  "req_id": "REQ-AI01EVAL-WELLLOCK-007",
+  "test_cases": [
+    {
+      "id": "TC-AI01EVAL-WELLLOCK-007-01",
+      "title": "PC chỉ xem tự lấy khóa khi người giữ nhả khóa và hiện toast",
+      "req_ids": [
+        "REQ-AI01EVAL-WELLLOCK-007"
+      ],
+      "covers": [
+        "BR-AI01EVAL-WELLLOCK-007-2",
+        "AC-AI01EVAL-WELLLOCK-007-1"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Chuyển trạng thái (held -> released -> taken)",
+      "preconditions": [
+        "PC-LAB2 (user astec) đang giữ khóa well 03 của DISH5 (TL3, result 20200414155606), đang ở tab AI Annotation.",
+        "PC-LAB3 đang ở view only trên well 03; banner hiện 'View only – well 03 is being edited on PC-LAB2 (user astec) since 10:15'.",
+        "Từ lần đọc cuối của PC-LAB3, không file nào của well 03 bị đổi."
+      ],
+      "test_data": [
+        "Dish DISH5, well 03, TL3, result 20200414155606",
+        "PC giữ khóa: PC-LAB2 (user astec); PC xem: PC-LAB3",
+        "PC-LAB2 nhả khóa lúc 10:15:00 bằng cách chuyển sang tab Details"
+      ],
+      "steps": [
+        {
+          "action": "Trên PC-LAB2, chuyển từ tab AI Annotation sang tab Details (khóa được nhả).",
+          "expected": "PC-LAB2 không còn giữ khóa well 03 (file khóa feedback-edit/03-edit.json không còn mang PC-LAB2)."
+        },
+        {
+          "action": "Trên PC-LAB3, không thao tác chuột/phím, quan sát banner và toast trong tối đa 30 giây.",
+          "expected": "Trong khoảng 30 giây PC-LAB3 tự lấy khóa; hiện toast 'Well 03 is now editable' (không có hậu tố ' – reloaded, changed on another PC' vì file không đổi); banner View only biến mất."
+        }
+      ],
+      "expected_result": "PC-LAB3 tự lấy khóa trong khoảng 30 giây sau khi PC-LAB2 nhả; hiện toast đúng 'Well 03 is now editable' không hậu tố; banner View only biến mất.",
+      "source_refs": [
+        "§AI01EVAL.14.11-p2",
+        "§AI01EVAL.14.11-p3"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-WELLLOCK-007-02",
+      "title": "PC chỉ xem đọc lại dữ liệu người giữ khóa đã lưu khi khóa vẫn còn giữ",
+      "req_ids": [
+        "REQ-AI01EVAL-WELLLOCK-007"
+      ],
+      "covers": [
+        "BR-AI01EVAL-WELLLOCK-007-1",
+        "BR-AI01EVAL-WELLLOCK-007-3",
+        "AC-AI01EVAL-WELLLOCK-007-2"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Luồng chính (đọc lại theo chu kỳ 30 giây)",
+      "preconditions": [
+        "PC-LAB2 (user astec) giữ khóa well 03 và vẫn refresh khóa; PC-LAB2 không nhả khóa trong case.",
+        "PC-LAB3 ở view only trên well 03, frame 10:00, slice 30 đang không có region nào."
+      ],
+      "test_data": [
+        "PC-LAB2 vẽ 1 region Polygon + PN tại frame 10:00, slice 30",
+        "File ghi trên share: feedback/03-ai01-fb.json (well 03, AI-01)",
+        "PC-LAB3 xem cùng well 03, frame 10:00, slice 30"
+      ],
+      "steps": [
+        {
+          "action": "Trên PC-LAB2, vẽ 1 region Polygon + PN tại frame 10:00, slice 30, đợi autosave (khoảng 1 giây).",
+          "expected": "File feedback/03-ai01-fb.json trên share được ghi với region vừa vẽ; PC-LAB2 vẫn giữ khóa."
+        },
+        {
+          "action": "Trên PC-LAB3, không thao tác, đợi tối đa 30 giây để lần kiểm tra lại kế tiếp chạy.",
+          "expected": "PC-LAB3 vẫn view only (banner giữ nguyên, khóa còn held); ảnh tại 10:00 slice 30 hiển thị region mới sau lần kiểm tra lại. [CẦN XÁC NHẬN] Spec không nêu có hiện thông báo khi đọc lại file của người giữ khóa hay không."
+        }
+      ],
+      "expected_result": "Sau lần kiểm tra lại kế tiếp (trong khoảng 30 giây), PC-LAB3 vẫn view only và hiển thị region PN vừa được PC-LAB2 lưu ở 10:00 slice 30; [CẦN XÁC NHẬN] có thông báo hay không khi đọc lại file.",
+      "source_refs": [
+        "§AI01EVAL.14.11-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-WELLLOCK-007-03",
+      "title": "Người giữ nhả khóa đúng 1 giây trước mốc kiểm tra lại: PC chỉ xem lấy khóa ở mốc đó",
+      "req_ids": [
+        "REQ-AI01EVAL-WELLLOCK-007"
+      ],
+      "covers": [
+        "BR-AI01EVAL-WELLLOCK-007-1",
+        "BR-AI01EVAL-WELLLOCK-007-2",
+        "AC-AI01EVAL-WELLLOCK-007-1"
+      ],
+      "type": "boundary",
+      "priority": "high",
+      "technique": "BVA trên chu kỳ 30 giây (nhả khóa cách mốc kiểm tra lại 1 giây về phía trước)",
+      "preconditions": [
+        "PC-LAB2 (user astec) giữ khóa well 03; PC-LAB3 ở view only.",
+        "Các mốc kiểm tra lại của PC-LAB3 cách nhau 30 giây: 10:19:30, 10:20:00, 10:20:30.",
+        "Từ lần đọc cuối của PC-LAB3, không file nào của well 03 bị đổi."
+      ],
+      "test_data": [
+        "PC-LAB2 nhả khóa lúc 10:19:59 (1 giây trước mốc 10:20:00)",
+        "PC-LAB3 xem well 03"
+      ],
+      "steps": [
+        {
+          "action": "Trên PC-LAB2, chuyển sang tab Details lúc 10:19:59 (nhả khóa).",
+          "expected": "PC-LAB2 nhả khóa well 03."
+        },
+        {
+          "action": "Quan sát PC-LAB3 đến mốc 10:20:00 và sau đó 5 giây.",
+          "expected": "PC-LAB3 tự lấy khóa ở mốc 10:20:00 (khoảng 1 giây sau khi nhả); hiện toast 'Well 03 is now editable'; banner View only biến mất."
+        }
+      ],
+      "expected_result": "PC-LAB3 lấy khóa ở mốc kiểm tra lại 10:20:00, khoảng 1 giây sau khi PC-LAB2 nhả; toast 'Well 03 is now editable' hiện đúng.",
+      "source_refs": [
+        "§AI01EVAL.14.11-p2",
+        "§AI01EVAL.14.11-p3"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-WELLLOCK-007-04",
+      "title": "Người giữ nhả khóa đúng 1 giây sau mốc kiểm tra lại: PC chỉ xem lấy khóa ở mốc kế tiếp",
+      "req_ids": [
+        "REQ-AI01EVAL-WELLLOCK-007"
+      ],
+      "covers": [
+        "BR-AI01EVAL-WELLLOCK-007-1",
+        "BR-AI01EVAL-WELLLOCK-007-2",
+        "AC-AI01EVAL-WELLLOCK-007-1"
+      ],
+      "type": "boundary",
+      "priority": "high",
+      "technique": "BVA trên chu kỳ 30 giây (nhả khóa cách mốc kiểm tra lại 1 giây về phía sau)",
+      "preconditions": [
+        "PC-LAB2 (user astec) giữ khóa well 03; PC-LAB3 ở view only.",
+        "Các mốc kiểm tra lại của PC-LAB3 cách nhau 30 giây: 10:20:00, 10:20:30, 10:21:00.",
+        "Từ lần đọc cuối của PC-LAB3, không file nào của well 03 bị đổi."
+      ],
+      "test_data": [
+        "PC-LAB2 nhả khóa lúc 10:20:01 (1 giây sau mốc 10:20:00)",
+        "PC-LAB3 xem well 03"
+      ],
+      "steps": [
+        {
+          "action": "Trên PC-LAB2, chuyển sang tab Details lúc 10:20:01 (nhả khóa).",
+          "expected": "PC-LAB2 nhả khóa well 03."
+        },
+        {
+          "action": "Quan sát PC-LAB3 ở mốc 10:20:00 (trước khi nhả) và ở mốc 10:20:30.",
+          "expected": "Ở mốc 10:20:00 PC-LAB3 vẫn view only (khóa còn held, không có toast). Ở mốc 10:20:30 PC-LAB3 tự lấy khóa, hiện toast 'Well 03 is now editable'."
+        }
+      ],
+      "expected_result": "PC-LAB3 không lấy khóa ở mốc 10:20:00; lấy khóa ở mốc 10:20:30, khoảng 29 giây sau khi nhả (không vượt quá khoảng 30 giây); toast 'Well 03 is now editable' hiện đúng. [CẦN XÁC NHẬN] Dung sai chính xác của chữ 'khoảng 30 giây' nếu mốc kiểm tra lại lệch.",
+      "source_refs": [
+        "§AI01EVAL.14.11-p2",
+        "§AI01EVAL.14.11-p3"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-WELLLOCK-007-05",
+      "title": "Khóa còn được người giữ refresh thì PC chỉ xem không tự lấy khóa, không hiện toast",
+      "req_ids": [
+        "REQ-AI01EVAL-WELLLOCK-007"
+      ],
+      "covers": [
+        "BR-AI01EVAL-WELLLOCK-007-2",
+        "BR-AI01EVAL-WELLLOCK-007-3"
+      ],
+      "type": "negative",
+      "priority": "high",
+      "technique": "Error guessing (điều kiện kích hoạt tự lấy khóa không thỏa)",
+      "preconditions": [
+        "PC-LAB2 (user astec) giữ khóa well 03, vẫn đang ở tab AI Annotation và vẫn refresh khóa mỗi 30 giây.",
+        "PC-LAB3 ở view only trên well 03."
+      ],
+      "test_data": [
+        "Thời gian quan sát: 2 phút (khoảng 4 chu kỳ kiểm tra lại)",
+        "PC-LAB2 không thao tác thay đổi file trong thời gian quan sát"
+      ],
+      "steps": [
+        {
+          "action": "Trên PC-LAB3, quan sát trong 2 phút khi PC-LAB2 vẫn giữ khóa và refresh.",
+          "expected": "Banner 'View only – well 03 is being edited on PC-LAB2 (user astec) since 10:15' vẫn hiện; PC-LAB3 không tự lấy khóa; không có toast 'Well 03 is now editable'."
+        }
+      ],
+      "expected_result": "Trong 2 phút khóa còn được PC-LAB2 giữ: PC-LAB3 vẫn view only, banner giữ nguyên, không có toast 'Well 03 is now editable'.",
+      "source_refs": [
+        "§AI01EVAL.14.11-p2",
+        "§AI01EVAL.14.11-p3"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-WELLLOCK-007-06",
+      "title": "PC chỉ xem bị chặn vẽ khi khóa đang được PC khác giữ",
+      "req_ids": [
+        "REQ-AI01EVAL-WELLLOCK-007"
+      ],
+      "covers": [
+        "BR-AI01EVAL-WELLLOCK-007-3"
+      ],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Phân quyền (vai trò PC chỉ xem, thao tác bị cấm)",
+      "preconditions": [
+        "PC-LAB2 (user astec) giữ khóa well 03; PC-LAB3 ở view only.",
+        "PC-LAB3 đang chọn Polygon + PN, frame 10:00, slice 30."
+      ],
+      "test_data": [
+        "Thao tác: kéo chuột trên ảnh để vẽ 1 Polygon"
+      ],
+      "steps": [
+        {
+          "action": "Trên PC-LAB3, kéo chuột vẽ 1 Polygon trên ảnh well 03.",
+          "expected": "Không vẽ region; hiện toast 'Well 03 is being edited on PC-LAB2 (user astec) since 10:15 – view only'; bảng không thêm hàng."
+        }
+      ],
+      "expected_result": "Thao tác vẽ bị chặn; toast 'Well 03 is being edited on PC-LAB2 (user astec) since 10:15 – view only' hiện; không có region mới, bảng không thêm hàng.",
+      "source_refs": [
+        "§AI01EVAL.14.11-p2",
+        "§AI01EVAL.14.11-p3",
+        "§AI01EVAL.14.11-p4"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-WELLLOCK-007-07",
+      "title": "PC chỉ xem sau khi tự lấy khóa được phép vẽ và lưu",
+      "req_ids": [
+        "REQ-AI01EVAL-WELLLOCK-007"
+      ],
+      "covers": [
+        "BR-AI01EVAL-WELLLOCK-007-2",
+        "AC-AI01EVAL-WELLLOCK-007-1"
+      ],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Phân quyền (vai trò PC giữ khóa, thao tác được phép sau khi tự lấy khóa)",
+      "preconditions": [
+        "PC-LAB3 vừa tự lấy khóa well 03 sau khi PC-LAB2 nhả; toast 'Well 03 is now editable' đã hiện.",
+        "PC-LAB3 chọn Polygon + PN, frame 10:00, slice 30, không có region."
+      ],
+      "test_data": [
+        "Thao tác: kéo chuột vẽ 1 Polygon ở frame 10:00, slice 30"
+      ],
+      "steps": [
+        {
+          "action": "Trên PC-LAB3, kéo chuột vẽ 1 Polygon + PN trên ảnh.",
+          "expected": "Vẽ được region PN; bảng thêm 1 hàng Source = Manual; region được lưu (autosave) vào feedback/03-ai01-fb.json."
+        }
+      ],
+      "expected_result": "Sau khi tự lấy khóa, PC-LAB3 vẽ được region, bảng thêm hàng Manual và file feedback/03-ai01-fb.json được ghi.",
+      "source_refs": [
+        "§AI01EVAL.14.11-p2",
+        "§AI01EVAL.14.11-p3"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-WELLLOCK-007-08",
+      "title": "PC giữ khóa vẫn chỉnh sửa và lưu được khi PC chỉ xem đang kiểm tra lại; PC chỉ xem không ghi file",
+      "req_ids": [
+        "REQ-AI01EVAL-WELLLOCK-007"
+      ],
+      "covers": [
+        "BR-AI01EVAL-WELLLOCK-007-3"
+      ],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Phân quyền (vai trò PC giữ khóa được phép; PC chỉ xem không được ghi)",
+      "preconditions": [
+        "PC-LAB2 (user astec) giữ khóa well 03, đang ở tab AI Annotation.",
+        "PC-LAB3 ở view only trên well 03 và đang chạy kiểm tra lại mỗi 30 giây."
+      ],
+      "test_data": [
+        "PC-LAB2 sửa 1 region Manual (kéo 1 đỉnh) tại frame 10:00, slice 30"
+      ],
+      "steps": [
+        {
+          "action": "Trên PC-LAB2, kéo 1 đỉnh của region tại frame 10:00, slice 30, thả chuột.",
+          "expected": "Region đổi hình trên PC-LAB2; file feedback/03-ai01-fb.json được ghi bởi PC-LAB2; PC-LAB2 vẫn giữ khóa."
+        },
+        {
+          "action": "Trên PC-LAB3, quan sát file feedback/03-ai01-fb.json và trạng thái view only sau một chu kỳ kiểm tra lại.",
+          "expected": "PC-LAB3 không ghi file nào (nội dung file chỉ do PC-LAB2 ghi); PC-LAB3 vẫn view only."
+        }
+      ],
+      "expected_result": "PC-LAB2 sửa và lưu được region; PC-LAB3 không ghi file và vẫn ở trạng thái view only trong lúc kiểm tra lại.",
+      "source_refs": [
+        "§AI01EVAL.14.11-p2",
+        "§AI01EVAL.14.11-p3"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-WELLLOCK-007-09",
+      "title": "PC chỉ xem vẫn điều hướng, chọn dòng, zoom và copy được trong lúc kiểm tra lại",
+      "req_ids": [
+        "REQ-AI01EVAL-WELLLOCK-007"
+      ],
+      "covers": [
+        "BR-AI01EVAL-WELLLOCK-007-1"
+      ],
+      "type": "authorization",
+      "priority": "medium",
+      "technique": "Phân quyền (vai trò PC chỉ xem, thao tác được phép)",
+      "preconditions": [
+        "PC-LAB3 ở view only trên well 03, frame 10:00, slice 30 có 2 region (A, B không chồng nhau).",
+        "PC-LAB2 giữ khóa well 03."
+      ],
+      "test_data": [
+        "Thao tác: chuyển well 03 sang well 04 rồi quay lại; click hàng A trong bảng; zoom bằng bánh xe; Ctrl+C"
+      ],
+      "steps": [
+        {
+          "action": "Trên PC-LAB3, đợi một chu kỳ kiểm tra lại, rồi chuyển well 04 và quay lại well 03; click hàng A; zoom bằng bánh xe; nhấn Ctrl+C.",
+          "expected": "Các thao tác điều hướng, chọn hàng, zoom và copy đều thực hiện được; không có toast chặn; PC-LAB3 vẫn view only."
+        }
+      ],
+      "expected_result": "Điều hướng well, chọn hàng, zoom và copy vẫn hoạt động trong lúc PC-LAB3 kiểm tra lại; PC-LAB3 vẫn view only.",
+      "source_refs": [
+        "§AI01EVAL.14.11-p2",
+        "§AI01EVAL.14.11-p3"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-WELLLOCK-007-10",
+      "title": "Lần kiểm tra lại không kiểm tra được khóa do lỗi mạng share",
+      "req_ids": [
+        "REQ-AI01EVAL-WELLLOCK-007"
+      ],
+      "covers": [
+        "BR-AI01EVAL-WELLLOCK-007-1"
+      ],
+      "type": "exception",
+      "priority": "high",
+      "technique": "Lỗi tích hợp (mất kết nối share khi kiểm tra lại)",
+      "preconditions": [
+        "PC-LAB3 ở view only trên well 03; PC-LAB2 giữ khóa.",
+        "Thư mục dish trên share truy cập được trước khi thử."
+      ],
+      "test_data": [
+        "Mô phỏng mất kết nối share: ngắt mạng PC-LAB3 khỏi share trong khi đang xem well 03"
+      ],
+      "steps": [
+        {
+          "action": "Trên PC-LAB3, ngắt kết nối share; đợi tối đa 30 giây để lần kiểm tra lại chạy.",
+          "expected": "Banner đổi thành 'View only – the well lock cannot be checked: <error>' (<error> là lỗi hệ thống, [CẦN XÁC NHẬN] nội dung hiển thị cụ thể); PC-LAB3 vẫn view only; không có toast 'Well 03 is now editable'; ảnh đang xem không đổi."
+        }
+      ],
+      "expected_result": "Khi không kiểm tra được khóa, banner hiện 'View only – the well lock cannot be checked: <error>'; PC-LAB3 không tự lấy khóa và không có toast Editable; dữ liệu đang xem giữ nguyên.",
+      "source_refs": [
+        "§AI01EVAL.14.11-p3"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-WELLLOCK-007-11",
+      "title": "Khóa của người giữ hết hạn (PC treo) khi đang chỉ xem",
+      "req_ids": [
+        "REQ-AI01EVAL-WELLLOCK-007",
+        "REQ-AI01EVAL-WELLLOCK-003"
+      ],
+      "covers": [
+        "BR-AI01EVAL-WELLLOCK-007-1"
+      ],
+      "type": "exception",
+      "priority": "high",
+      "technique": "Error guessing (người giữ crash, không nhả khóa)",
+      "preconditions": [
+        "PC-LAB2 (user astec) giữ khóa well 03; PC-LAB3 ở view only.",
+        "PC-LAB2 bị tắt đột ngột (không nhả khóa) lúc 10:15."
+      ],
+      "test_data": [
+        "Quan sát sau 6 phút kể từ 10:15 (lần refresh cuối của PC-LAB2 là 10:15)"
+      ],
+      "steps": [
+        {
+          "action": "Trên PC-LAB3, quan sát banner sau khi khóa quá 5 phút không được refresh.",
+          "expected": "Banner đổi thành 'View only – the lock of PC-LAB2 (user astec) expired, last seen 10:15'. [CẦN XÁC NHẬN] Spec chỉ nêu PC chỉ xem tự lấy khóa khi người giữ nhả khóa; chưa nêu PC chỉ xem có tự lấy khóa khi khóa hết hạn hay không. Nút Take over hiện xác nhận, mặc định No."
+        }
+      ],
+      "expected_result": "Banner hiện 'View only – the lock of PC-LAB2 (user astec) expired, last seen 10:15'; [CẦN XÁC NHẬN] có tự lấy khóa khi hết hạn hay không (spec không nêu).",
+      "source_refs": [
+        "§AI01EVAL.14.11-p2",
+        "§AI01EVAL.14.11-p3"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-WELLLOCK-007-12",
+      "title": "Người giữ còn file chưa ghi được thì không nhả khóa, PC chỉ xem không tự lấy khóa",
+      "req_ids": [
+        "REQ-AI01EVAL-WELLLOCK-007"
+      ],
+      "covers": [
+        "BR-AI01EVAL-WELLLOCK-007-2"
+      ],
+      "type": "exception",
+      "priority": "high",
+      "technique": "Chuyển trạng thái không hợp lệ (nhả khóa khi còn dữ liệu chưa ghi)",
+      "preconditions": [
+        "PC-LAB2 (user astec) giữ khóa well 03 và có thay đổi chưa ghi được lên share (ví dụ thư mục feedback/ bị khóa ghi).",
+        "PC-LAB3 ở view only trên well 03."
+      ],
+      "test_data": [
+        "Thư mục feedback/ của DISH5 đặt chế độ chỉ đọc trên share",
+        "PC-LAB2 nhả khóa bằng cách chuyển sang tab Details"
+      ],
+      "steps": [
+        {
+          "action": "Trên PC-LAB2, chuyển sang tab Details khi còn file chưa ghi được; đợi 2 chu kỳ kiểm tra lại của PC-LAB3.",
+          "expected": "PC-LAB2 vẫn giữ khóa well 03 (khóa chưa được nhả); PC-LAB3 không tự lấy khóa; banner View only vẫn hiện; không có toast 'Well 03 is now editable'."
+        },
+        {
+          "action": "Gỡ chế độ chỉ đọc của thư mục feedback/ và để PC-LAB2 ghi xong file.",
+          "expected": "Sau khi file được ghi xong, PC-LAB2 nhả khóa; PC-LAB3 lấy khóa ở lần kiểm tra lại kế tiếp và hiện toast 'Well 03 is now editable'."
+        }
+      ],
+      "expected_result": "Khi còn file chưa ghi được, khóa không được nhả và PC-LAB3 không tự lấy khóa; sau khi ghi xong, PC-LAB3 lấy khóa ở lần kiểm tra lại kế tiếp.",
+      "source_refs": [
+        "§AI01EVAL.14.11-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-WELLLOCK-007-13",
+      "title": "PC chỉ xem tự lấy khóa khi file đã đổi: toast có hậu tố reloaded, lịch sử Undo bị xóa",
+      "req_ids": [
+        "REQ-AI01EVAL-WELLLOCK-007",
+        "REQ-AI01EVAL-WELLLOCK-008"
+      ],
+      "covers": [
+        "BR-AI01EVAL-WELLLOCK-007-2",
+        "AC-AI01EVAL-WELLLOCK-007-1",
+        "BR-AI01EVAL-WELLLOCK-008-1",
+        "BR-AI01EVAL-WELLLOCK-008-3"
+      ],
+      "type": "exception",
+      "priority": "high",
+      "technique": "Tổ hợp điều kiện (nhả khóa + file đã đổi so với lần đọc cuối của PC-LAB3)",
+      "preconditions": [
+        "PC-LAB3 từng giữ khóa well 03, đã có 2 bước Undo trong lịch sử, sau đó chuyển sang view only.",
+        "PC-LAB2 (user astec) đã sửa và ghi file feedback/03-ai01-fb.json sau lần đọc cuối của PC-LAB3.",
+        "PC-LAB2 đang giữ khóa well 03."
+      ],
+      "test_data": [
+        "Bước Undo đã có trên PC-LAB3: 'Set PN' và 'Remove region'",
+        "PC-LAB2 nhả khóa lúc 10:30"
+      ],
+      "steps": [
+        {
+          "action": "Trên PC-LAB2, chuyển sang tab Details (nhả khóa), đợi PC-LAB3 kiểm tra lại.",
+          "expected": "PC-LAB3 tự lấy khóa; hiện toast 'Well 03 is now editable – reloaded, changed on another PC'; well 03 hiển thị dữ liệu khớp file feedback/03-ai01-fb.json mới."
+        },
+        {
+          "action": "Trên PC-LAB3, nhấn Ctrl+Z.",
+          "expected": "Không có bước nào được hoàn lại (lịch sử Undo đã bị xóa khi reload); không có toast 'Undone: ...'."
+        }
+      ],
+      "expected_result": "Toast 'Well 03 is now editable – reloaded, changed on another PC' hiện; dữ liệu well 03 khớp file mới; Ctrl+Z không hoàn lại bước cũ.",
+      "source_refs": [
+        "§AI01EVAL.14.11-p2",
+        "§AI01EVAL.14.11-p3"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-WELLLOCK-007-14",
+      "title": "Hai PC chỉ xem cùng lúc khi khóa được nhả: chỉ một PC tự lấy khóa",
+      "req_ids": [
+        "REQ-AI01EVAL-WELLLOCK-007"
+      ],
+      "covers": [
+        "BR-AI01EVAL-WELLLOCK-007-2"
+      ],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "Dữ liệu đồng thời (hai PC cùng kiểm tra lại và cùng thấy khóa trống)",
+      "preconditions": [
+        "PC-LAB2 (user astec) giữ khóa well 03 và sắp nhả khóa.",
+        "PC-LAB3 và PC-LAB4 (user lab4) đều ở view only trên well 03, kiểm tra lại cùng chu kỳ."
+      ],
+      "test_data": [
+        "PC-LAB2 nhả khóa lúc 10:40:00; mốc kiểm tra lại của PC-LAB3 và PC-LAB4 đều là 10:40:30"
+      ],
+      "steps": [
+        {
+          "action": "Trên PC-LAB2, chuyển sang tab Details lúc 10:40:00; đợi đến 10:41:00 và quan sát PC-LAB3 và PC-LAB4.",
+          "expected": "Chỉ một trong hai PC (PC-LAB3 hoặc PC-LAB4) tự lấy khóa và hiện toast 'Well 03 is now editable'; PC còn lại vẫn view only với banner theo PC giữ khóa mới. [CẦN XÁC NHẬN] Spec không nêu cơ chế xử lý khi hai PC cùng lấy khóa."
+        }
+      ],
+      "expected_result": "Chỉ một PC lấy được khóa; PC còn lại vẫn view only. [CẦN XÁC NHẬN] Cơ chế tranh chấp khi hai PC cùng kiểm tra lại (spec không nêu).",
+      "source_refs": [
+        "§AI01EVAL.14.11-p2",
+        "§AI01EVAL.14.11-p3"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-WELLLOCK-007-15",
+      "title": "Người giữ bỏ quên máy (10 phút không thao tác) nhả khóa, PC chỉ xem tự lấy khóa",
+      "req_ids": [
+        "REQ-AI01EVAL-WELLLOCK-007"
+      ],
+      "covers": [
+        "BR-AI01EVAL-WELLLOCK-007-2",
+        "AC-AI01EVAL-WELLLOCK-007-1"
+      ],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "Timeout (nhả khóa do không có thao tác 10 phút)",
+      "preconditions": [
+        "PC-LAB2 (user astec) giữ khóa well 03, đang ở tab AI Annotation, không có thao tác chuột, phím, cuộn trong 10 phút.",
+        "PC-LAB3 ở view only trên well 03."
+      ],
+      "test_data": [
+        "Thời điểm thao tác cuối của PC-LAB2: 10:50:00; thời điểm nhả khóa dự kiến: 11:00:00"
+      ],
+      "steps": [
+        {
+          "action": "Trên PC-LAB2, không thao tác 10 phút; quan sát banner trên PC-LAB2.",
+          "expected": "Banner trên PC-LAB2 hiện 'View only – the lock was released after 10 min without input'; khóa well 03 được nhả."
+        },
+        {
+          "action": "Trên PC-LAB3, đợi tối đa 30 giây sau khi PC-LAB2 nhả khóa.",
+          "expected": "PC-LAB3 tự lấy khóa; hiện toast 'Well 03 is now editable'; banner View only trên PC-LAB3 biến mất."
+        }
+      ],
+      "expected_result": "Sau 10 phút không có thao tác, PC-LAB2 nhả khóa và PC-LAB3 tự lấy khóa trong khoảng 30 giây, hiện toast 'Well 03 is now editable'.",
+      "source_refs": [
+        "§AI01EVAL.14.11-p2",
+        "§AI01EVAL.14.11-p3"
+      ]
+    }
+  ],
+  "not_applicable": []
+}

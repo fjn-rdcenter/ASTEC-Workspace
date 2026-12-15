@@ -1,0 +1,325 @@
+{
+  "req_id": "REQ-AI01VE-AI01-023",
+  "test_cases": [
+    {
+      "id": "TC-AI01VE-AI01-023-01",
+      "title": "Region PN vẽ bằng Polygon có đủ 12 trường theo mô hình Region",
+      "req_ids": ["REQ-AI01VE-AI01-023"],
+      "covers": ["BR-AI01VE-AI01-023-1"],
+      "type": "happy",
+      "priority": "high",
+      "technique": "EP (kiểm tra đầy đủ trường)",
+      "preconditions": [
+        "Đã mở AI-01 PN, well 01 của dish TL3 DISH5.",
+        "Đã chọn component Polygon và nhãn PN.",
+        "Đang xem frame 10:00, slice 30/101."
+      ],
+      "test_data": [
+        "Frame 10:00 (HH:MM), slice 30/101.",
+        "Polygon: click 4 đỉnh (200,200), (400,200), (400,400), (200,400) trên ảnh, rồi double-click để kết thúc."
+      ],
+      "steps": [
+        {
+          "action": "Click lần lượt 4 đỉnh (200,200), (400,200), (400,400), (200,400) trên ảnh, rồi double-click để kết thúc polygon.",
+          "expected": "Region PN được tạo, bảng thêm 1 hàng."
+        },
+        {
+          "action": "Mở bản ghi region vừa tạo trong dữ liệu feedback của well 01.",
+          "expected": "Bản ghi có đủ 12 trường: id, module, label, frame_time, frame_index, slice, slice_offset, outer, inner, source, hidden, ai_original; không thiếu trường nào. Giá trị hidden khi tạo: [CẦN XÁC NHẬN] (spec không nêu mặc định)."
+        }
+      ],
+      "expected_result": "Bản ghi region PN có đủ 12 trường của mô hình Region. Giá trị mặc định của hidden: [CẦN XÁC NHẬN]. Chi tiết kiểu dữ liệu của từng trường: [CẦN XÁC NHẬN] (mục 5.6 chưa được gắn thẻ trong spec_tagged.md).",
+      "source_refs": ["§AI01VE.0-p1", "§AI01VE.5.2-p1"]
+    },
+    {
+      "id": "TC-AI01VE-AI01-023-02",
+      "title": "Region PN vẽ ở AI-01 có module = AI01 và label = PN",
+      "req_ids": ["REQ-AI01VE-AI01-023"],
+      "covers": ["BR-AI01VE-AI01-023-2", "AC-AI01VE-AI01-023-1"],
+      "type": "happy",
+      "priority": "high",
+      "technique": "EP (lớp hợp lệ của module)",
+      "preconditions": [
+        "Đã mở AI-01 PN, well 01 của dish TL3 DISH5, chưa có region nào ở frame 10:00 slice 30.",
+        "Đã chọn component Polygon và nhãn PN."
+      ],
+      "test_data": [
+        "Polygon: click 4 đỉnh (200,200), (400,200), (400,400), (200,400) trên ảnh, rồi double-click để kết thúc."
+      ],
+      "steps": [
+        {
+          "action": "Vẽ 1 region PN bằng Polygon tại frame 10:00, slice 30.",
+          "expected": "Region PN được tạo và hiển thị màu PN (#E53935) kèm badge."
+        },
+        {
+          "action": "Kiểm tra trường module và label của bản ghi region vừa tạo.",
+          "expected": "module = AI01; label = PN."
+        }
+      ],
+      "expected_result": "Bản ghi region có module = AI01 và label = PN.",
+      "source_refs": ["§AI01VE.5.1-p1", "§AI01VE.3.5-p1", "§AI01VE.5.2-p1"]
+    },
+    {
+      "id": "TC-AI01VE-AI01-023-03",
+      "title": "Region PN do người dùng vẽ có source = Manual và ai_original = null",
+      "req_ids": ["REQ-AI01VE-AI01-023"],
+      "covers": ["AC-AI01VE-AI01-023-1", "BR-AI01VE-AI01-023-4"],
+      "type": "happy",
+      "priority": "high",
+      "technique": "EP (lớp source Manual) và decision",
+      "preconditions": [
+        "Đã mở AI-01 PN, well 01 của dish TL3 DISH5, đã chọn component Polygon và nhãn PN.",
+        "Đang xem frame 10:00, slice 30/101, chưa có region PN nào ở frame này."
+      ],
+      "test_data": [
+        "Polygon: click 4 đỉnh (200,200), (400,200), (400,400), (200,400) trên ảnh, rồi double-click để kết thúc."
+      ],
+      "steps": [
+        {
+          "action": "Vẽ 1 region PN bằng Polygon tại frame 10:00, slice 30.",
+          "expected": "Region PN được tạo, bảng thêm 1 hàng."
+        },
+        {
+          "action": "Kiểm tra trường source và ai_original của bản ghi region vừa tạo.",
+          "expected": "source = Manual; ai_original = null."
+        }
+      ],
+      "expected_result": "Bản ghi region do người dùng vẽ có source = Manual và ai_original = null. Lưu ý: quy tắc Source = Manual khi vẽ mới nằm ở mục 5.4 Create, chưa được gắn thẻ trong spec_tagged.md; cách kiểm tương tự quy tắc Paste (Manual, không có ai_original) tại §AI01VE.5.4-p1.",
+      "source_refs": ["§AI01VE.5.4-p1", "§AI01VE.5.2-p1"]
+    },
+    {
+      "id": "TC-AI01VE-AI01-023-04",
+      "title": "Region PN Auto chưa được sửa có ai_original = null",
+      "req_ids": ["REQ-AI01VE-AI01-023"],
+      "covers": ["AC-AI01VE-AI01-023-2", "BR-AI01VE-AI01-023-5"],
+      "type": "happy",
+      "priority": "high",
+      "technique": "State (trạng thái trước khi sửa)",
+      "preconditions": [
+        "Well 01 của dish TL3 DISH5 có 2 region PN do AI sinh ra (source = Auto). Cách chuẩn bị dữ liệu này: [CẦN XÁC NHẬN] (spec không mô tả thao tác nạp dữ liệu AI).",
+        "Chưa sửa region Auto nào của well 01."
+      ],
+      "test_data": [
+        "Well 01, dish TL3 DISH5, module AI-01 PN, 2 region Auto (A1, A2)."
+      ],
+      "steps": [
+        {
+          "action": "Mở well 01, tab Feedback, module AI-01.",
+          "expected": "Bảng hiển thị 2 region PN có Source = Auto."
+        },
+        {
+          "action": "Kiểm tra trường ai_original của region Auto A1 chưa sửa.",
+          "expected": "ai_original = null."
+        }
+      ],
+      "expected_result": "Region PN Auto chưa được sửa (A1) có ai_original = null.",
+      "source_refs": ["§AI01VE.5.4-p1"]
+    },
+    {
+      "id": "TC-AI01VE-AI01-023-05",
+      "title": "Region lưu frame_time, frame_index, slice, slice_offset của ảnh lúc tạo",
+      "req_ids": ["REQ-AI01VE-AI01-023"],
+      "covers": ["AC-AI01VE-AI01-023-3"],
+      "type": "happy",
+      "priority": "high",
+      "technique": "EP (dữ liệu ảnh lúc tạo)",
+      "preconditions": [
+        "Đã mở AI-01 PN, well 01 của dish TL3 DISH5, đã chọn component Polygon và nhãn PN.",
+        "Đang xem frame 10:00, slice 30/101."
+      ],
+      "test_data": [
+        "Frame 10:00 (HH:MM), slice 30/101, slice offset hiển thị trên viewer tại slice 30.",
+        "Polygon: click 4 đỉnh (200,200), (400,200), (400,400), (200,400), rồi double-click để kết thúc."
+      ],
+      "steps": [
+        {
+          "action": "Vẽ 1 region PN bằng Polygon tại frame 10:00, slice 30.",
+          "expected": "Region PN được tạo."
+        },
+        {
+          "action": "Kiểm tra frame_time, frame_index, slice, slice_offset của bản ghi region vừa tạo.",
+          "expected": "frame_time = 10:00; frame_index = chỉ số của frame 10:00; slice = 30; slice_offset = giá trị µm đang hiển thị của slice 30 lúc tạo."
+        }
+      ],
+      "expected_result": "Bản ghi region có frame_time = 10:00, frame_index của frame 10:00, slice = 30, slice_offset = offset µm của slice 30 tại thời điểm tạo. [CẦN XÁC NHẬN] Quy tắc lấy frame/slice tự động khi tạo (mục 4.2 và 5.4 Create) chưa được gắn thẻ trong spec_tagged.md; định dạng frame_time, frame_index, slice_offset chưa có trong spec.",
+      "source_refs": ["§AI01VE.0-p1", "§AI01VE.5.2-p1"]
+    },
+    {
+      "id": "TC-AI01VE-AI01-023-06",
+      "title": "Region giữ frame_time, frame_index, slice, slice_offset lúc tạo khi chuyển frame / slice",
+      "req_ids": ["REQ-AI01VE-AI01-023"],
+      "covers": ["AC-AI01VE-AI01-023-3"],
+      "type": "happy",
+      "priority": "medium",
+      "technique": "State transition (chuyển frame sau khi tạo)",
+      "preconditions": [
+        "Đã mở AI-01 PN, well 01 của dish TL3 DISH5, đã chọn component Polygon và nhãn PN.",
+        "Đang xem frame 10:00, slice 30/101."
+      ],
+      "test_data": [
+        "Region A vẽ tại frame 10:00, slice 30, bằng Polygon 4 đỉnh (200,200), (400,200), (400,400), (200,400).",
+        "Sau đó chuyển sang frame 12:00, slice 40."
+      ],
+      "steps": [
+        {
+          "action": "Vẽ region A tại frame 10:00, slice 30.",
+          "expected": "Region A được tạo."
+        },
+        {
+          "action": "Chuyển sang frame 12:00, slice 40, rồi kiểm tra bản ghi region A.",
+          "expected": "Region A vẫn có frame_time = 10:00, frame_index của frame 10:00, slice = 30, slice_offset của slice 30 lúc tạo; không bị ghi đè theo frame / slice đang xem."
+        }
+      ],
+      "expected_result": "Sau khi chuyển sang frame 12:00 slice 40, region A vẫn giữ frame_time = 10:00, frame_index của frame 10:00, slice = 30, slice_offset lúc tạo. Nguồn lưu giá trị khi tạo: [CẦN XÁC NHẬN] (chưa gắn thẻ, xem TC-05).",
+      "source_refs": ["§AI01VE.0-p1", "§AI01VE.5.2-p1"]
+    },
+    {
+      "id": "TC-AI01VE-AI01-023-07",
+      "title": "Region vẽ bằng Key Point có outer là Polygon và inner = null",
+      "req_ids": ["REQ-AI01VE-AI01-023"],
+      "covers": ["BR-AI01VE-AI01-023-3"],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Decision (công cụ Key Point, không có Ring)",
+      "preconditions": [
+        "Đã mở AI-01 PN, well 01 của dish TL3 DISH5, đã chọn component Key Point và nhãn PN.",
+        "Đang xem frame 10:00, slice 30/101."
+      ],
+      "test_data": [
+        "Key Point: 4 điểm (200,200), (400,200), (400,400), (200,400) trên ảnh."
+      ],
+      "steps": [
+        {
+          "action": "Click lần lượt 4 điểm trên ảnh, rồi kết thúc hình Key Point bằng thao tác [CẦN XÁC NHẬN] (spec §5.2 chưa nêu cách kết thúc Key Point).",
+          "expected": "Region PN được tạo; bảng và ảnh không hiển thị tên công cụ Key Point."
+        },
+        {
+          "action": "Kiểm tra trường outer và inner của bản ghi region vừa tạo.",
+          "expected": "outer là Polygon 4 đỉnh; inner = null."
+        }
+      ],
+      "expected_result": "Region vẽ bằng Key Point có outer là Polygon (4 đỉnh) và inner = null. Thao tác kết thúc Key Point: [CẦN XÁC NHẬN].",
+      "source_refs": ["§AI01VE.5.2-p1", "§AI01VE.5.1-p1"]
+    },
+    {
+      "id": "TC-AI01VE-AI01-023-08",
+      "title": "Dữ liệu region không có trường lưu công cụ vẽ (Polygon / Key Point)",
+      "req_ids": ["REQ-AI01VE-AI01-023"],
+      "covers": ["BR-AI01VE-AI01-023-6"],
+      "type": "happy",
+      "priority": "medium",
+      "technique": "EP (hai công cụ vẽ cho cùng kết quả dữ liệu)",
+      "preconditions": [
+        "Đã mở AI-01 PN, well 01 của dish TL3 DISH5, đã chọn nhãn PN.",
+        "Đang xem frame 10:00, slice 30/101."
+      ],
+      "test_data": [
+        "Region P1 vẽ bằng Polygon: click 4 đỉnh (200,200), (400,200), (400,400), (200,400), rồi double-click để kết thúc.",
+        "Region K1 vẽ bằng Key Point: 4 điểm (500,200), (700,200), (700,400), (500,400)."
+      ],
+      "steps": [
+        {
+          "action": "Vẽ region P1 bằng Polygon, rồi vẽ region K1 bằng Key Point tại cùng frame 10:00, slice 30 (kết thúc K1 theo thao tác [CẦN XÁC NHẬN]).",
+          "expected": "Hai region được tạo, mỗi region có 1 hàng trong bảng."
+        },
+        {
+          "action": "Kiểm tra trường của bản ghi P1 và K1, và nội dung hiển thị của bảng và ảnh.",
+          "expected": "Bản ghi P1 và K1 không có trường nào thể hiện công cụ Polygon hay Key Point; bảng và ảnh không hiển thị tên công cụ; cả hai có outer là Polygon."
+        }
+      ],
+      "expected_result": "Bản ghi P1 và K1 không có trường lưu công cụ vẽ; bảng và ảnh không hiển thị tên công cụ; cả hai đều có outer là Polygon.",
+      "source_refs": ["§AI01VE.5.2-p1"]
+    },
+    {
+      "id": "TC-AI01VE-AI01-023-09",
+      "title": "Người dùng sửa region Auto: source chuyển Manual, ai_original giữ hình AI trước lần sửa đầu tiên",
+      "req_ids": ["REQ-AI01VE-AI01-023", "REQ-AI01VE-AI01-020"],
+      "covers": ["BR-AI01VE-AI01-023-4", "BR-AI01VE-AI01-023-5", "AC-AI01VE-AI01-023-2"],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Decision table (vai trò Người dùng, region Auto)",
+      "preconditions": [
+        "Well 01 của dish TL3 DISH5 có region Auto A1 ở frame 10:00, slice 30. Cách chuẩn bị: [CẦN XÁC NHẬN] (spec không mô tả thao tác nạp dữ liệu AI).",
+        "Thao tác do vai trò Người dùng (annotator) thực hiện; A1 chưa sửa lần nào."
+      ],
+      "test_data": [
+        "Region Auto A1 ở frame 10:00, slice 30.",
+        "Sửa: kéo 1 đỉnh của A1 khoảng 20 px."
+      ],
+      "steps": [
+        {
+          "action": "Vào edit mode cho region Auto A1 (double-click hàng A1), kéo 1 đỉnh khoảng 20 px rồi thả.",
+          "expected": "Source của A1 chuyển Auto → Manual; hình A1 thay đổi theo đỉnh vừa kéo; ảnh và bảng cập nhật ngay."
+        },
+        {
+          "action": "Kiểm tra trường source và ai_original của A1 sau khi sửa.",
+          "expected": "source = Manual; ai_original chứa hình AI của A1 trước lần sửa đầu tiên (không null)."
+        }
+      ],
+      "expected_result": "Sau khi người dùng sửa region Auto A1: source = Manual; ai_original giữ hình AI gốc trước lần sửa đầu tiên (không null).",
+      "source_refs": ["§AI01VE.5.4-p1"]
+    },
+    {
+      "id": "TC-AI01VE-AI01-023-10",
+      "title": "Region PN do AI sinh ra có source = Auto, module = AI01, label = PN",
+      "req_ids": ["REQ-AI01VE-AI01-023"],
+      "covers": ["BR-AI01VE-AI01-023-4", "AC-AI01VE-AI01-023-2"],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Decision table (vai trò AI, quyền sinh Auto)",
+      "preconditions": [
+        "Well 01 của dish TL3 DISH5 có dữ liệu AI-01 do AI sinh ra. Cách nạp dữ liệu AI: [CẦN XÁC NHẬN] (spec không mô tả).",
+        "Vai trò AI (nguồn Auto) theo ma trận vai trò: được phép sinh region có Source = Auto."
+      ],
+      "test_data": [
+        "Well 01, dish TL3 DISH5, module AI-01 PN."
+      ],
+      "steps": [
+        {
+          "action": "Mở well 01 của dish TL3 DISH5, tab Feedback, module AI-01.",
+          "expected": "Bảng có region PN do AI sinh ra, cột Source = Auto."
+        },
+        {
+          "action": "Kiểm tra trường source, module, label của region do AI sinh ra.",
+          "expected": "source = Auto; module = AI01; label = PN; ai_original = null."
+        }
+      ],
+      "expected_result": "Region PN do AI sinh ra có source = Auto, module = AI01, label = PN và ai_original = null.",
+      "source_refs": ["§AI01VE.5.4-p1", "§AI01VE.5.1-p1"]
+    },
+    {
+      "id": "TC-AI01VE-AI01-023-16",
+      "title": "Mất kết nối hoặc lỗi ghi khi lưu region PN vừa vẽ",
+      "req_ids": ["REQ-AI01VE-AI01-023"],
+      "covers": ["BR-AI01VE-AI01-023-1"],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "Error guessing (lỗi ghi dữ liệu)",
+      "preconditions": [
+        "Đã mở AI-01 PN, well 01 của dish TL3 DISH5, đã chọn component Polygon và nhãn PN.",
+        "Hệ thống lưu feedback không ghi được (mô phỏng lỗi ghi file hoặc mất kết nối tới nơi lưu)."
+      ],
+      "test_data": [
+        "Polygon: click 4 đỉnh (200,200), (400,200), (400,400), (200,400), rồi double-click để kết thúc, tại frame 10:00, slice 30."
+      ],
+      "steps": [
+        {
+          "action": "Vẽ 1 region PN bằng Polygon khi việc ghi feedback gặp lỗi.",
+          "expected": "[CẦN XÁC NHẬN] Thông báo lỗi và trạng thái region (giữ trong bộ nhớ hay bị hủy) chưa có trong spec."
+        }
+      ],
+      "expected_result": "[CẦN XÁC NHẬN] Khi ghi lỗi, thông báo và trạng thái region vừa vẽ chưa có trong spec.",
+      "source_refs": ["§AI01VE.5.2-p1"]
+    }
+  ],
+  "not_applicable": [
+    {
+      "type": "boundary",
+      "reason": "Các business_rules của REQ-AI01VE-AI01-023 không nêu giới hạn số, độ dài hay thời gian nào. module, source, inner, ai_original là tập giá trị liệt kê hoặc null. slice_offset, frame_time, frame_index, slice không có min/max trong spec (ghi nhận là điểm mơ hồ, không tự đặt biên)."
+    },
+    {
+      "type": "negative",
+      "reason": "spec_tagged.md không có quy tắc xác thực hay thông báo lỗi nào cho dữ liệu region PN (module, source, inner, ai_original, slice) khi nạp hoặc tạo. Mọi expected của case âm sẽ là [CẦN XÁC NHẬN], không có căn cứ kiểm, nên các case này đã bị loại (F-AI01VE-088). Đề xuất: bổ sung câu hỏi mở về xác thực khi nạp file feedback, rồi thiết kế lại case âm."
+    }
+  ]
+}

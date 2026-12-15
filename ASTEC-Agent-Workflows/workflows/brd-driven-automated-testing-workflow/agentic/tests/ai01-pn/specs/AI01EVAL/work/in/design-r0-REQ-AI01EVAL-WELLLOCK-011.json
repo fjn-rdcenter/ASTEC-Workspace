@@ -1,0 +1,448 @@
+{
+ "task_id": "design-r0-REQ-AI01EVAL-WELLLOCK-011",
+ "agent": "testgen:test-designer",
+ "run_dir": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01EVAL",
+ "output": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01EVAL\\work\\out\\design-r0-REQ-AI01EVAL-WELLLOCK-011.json",
+ "schema": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\schemas\\design_result.json",
+ "read": [
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01EVAL\\context\\shared.md",
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01EVAL\\spec_tagged.md",
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\templates\\testcases\\tc-ai-01-pn.json"
+ ],
+ "spec_id": "AI01EVAL",
+ "context_hash": "7b478112625162f77cb53cecc22039430711d0858131afa94727456533150ed1",
+ "extra_hash": "baa0e07a3481476f8c2221cf8bf24a8fc1ad078adc9768dd8b73ae9075edfc36",
+ "data": {
+  "requirement": {
+   "id": "REQ-AI01EVAL-WELLLOCK-011",
+   "title": "Bảng thông báo khóa well (tiếng Anh, tr())",
+   "type": "functional",
+   "module": "WELLLOCK",
+   "description": "Các văn bản banner, từ chối, hỏi xác nhận, mất khóa, có thể sửa lại và reload phải dùng đúng chuỗi tiếng Anh của bảng thông báo.",
+   "source_refs": [
+    "§AI01EVAL.14.11-p3"
+   ],
+   "actors": [
+    "Annotator – PC giữ khóa",
+    "Annotator – PC chỉ xem"
+   ],
+   "preconditions": [],
+   "business_rules": [
+    {
+     "id": "BR-AI01EVAL-WELLLOCK-011-1",
+     "text": "Banner, held: `View only – well 03 is being edited on PC-LAB2 (user astec) since 10:15`."
+    },
+    {
+     "id": "BR-AI01EVAL-WELLLOCK-011-2",
+     "text": "Banner, expired: `View only – the lock of PC-LAB2 (user astec) expired, last seen 10:15`."
+    },
+    {
+     "id": "BR-AI01EVAL-WELLLOCK-011-3",
+     "text": "Banner, not checkable: `View only – the well lock cannot be checked: <error>`."
+    },
+    {
+     "id": "BR-AI01EVAL-WELLLOCK-011-4",
+     "text": "Banner, idle: `View only – the lock was released after 10 min without input`."
+    },
+    {
+     "id": "BR-AI01EVAL-WELLLOCK-011-5",
+     "text": "Banner buttons: `Retry` · `Take over` (Take over chỉ cho held / expired)."
+    },
+    {
+     "id": "BR-AI01EVAL-WELLLOCK-011-6",
+     "text": "Refused action: `Well 03 is being edited on PC-LAB2 (user astec) since 10:15 – view only`; not checkable: `Well 03: the well lock cannot be checked – view only`."
+    },
+    {
+     "id": "BR-AI01EVAL-WELLLOCK-011-7",
+     "text": "Take over, held: `Take over well 03 from PC-LAB2 (user astec) (active 1 min ago)?` + `Their unsaved changes may be lost.` (Yes / No, mặc định No)."
+    },
+    {
+     "id": "BR-AI01EVAL-WELLLOCK-011-8",
+     "text": "Take over, expired: `Take over well 03 from PC-LAB2 (user astec) (last seen 10:15)?`."
+    },
+    {
+     "id": "BR-AI01EVAL-WELLLOCK-011-9",
+     "text": "Lock lost: `Well 03 was taken over by PC-LAB3 (user astec) – your last changes were not saved`."
+    },
+    {
+     "id": "BR-AI01EVAL-WELLLOCK-011-10",
+     "text": "Lock lost, other well: `Not saved – n file(s): the well is now edited on PC-LAB3`."
+    },
+    {
+     "id": "BR-AI01EVAL-WELLLOCK-011-11",
+     "text": "Editable again: `Well 03 is now editable` (+ ` – reloaded, changed on another PC`)."
+    },
+    {
+     "id": "BR-AI01EVAL-WELLLOCK-011-12",
+     "text": "Reloaded on select: `Well 03 reloaded – changed on another PC`."
+    }
+   ],
+   "acceptance_criteria": [
+    {
+     "id": "AC-AI01EVAL-WELLLOCK-011-1",
+     "text": "Mỗi tình huống kích hoạt đúng một chuỗi thông báo tương ứng, đúng nguyên văn, đúng dấu gạch ngang `–`."
+    },
+    {
+     "id": "AC-AI01EVAL-WELLLOCK-011-2",
+     "text": "Các giá trị thay đổi theo ngữ cảnh (số well `03`, tên PC, user, giờ, n) được điền đúng."
+    },
+    {
+     "id": "AC-AI01EVAL-WELLLOCK-011-3",
+     "text": "Hộp Take over held có hai nút Yes/No và No là mặc định."
+    }
+   ],
+   "related_req_ids": [
+    "REQ-AI01EVAL-WELLLOCK-004",
+    "REQ-AI01EVAL-WELLLOCK-005",
+    "REQ-AI01EVAL-WELLLOCK-006",
+    "REQ-AI01EVAL-WELLLOCK-008"
+   ],
+   "ambiguities": [
+    "Chưa có văn bản cho toast từ chối khi khóa ở trạng thái 'expired' hoặc 'idle' (xem Q-009).",
+    "Chuỗi dùng ví dụ giá trị (03, PC-LAB2, astec, 10:15); không nêu rõ cách xử lý khi tên PC/user có ký tự đặc biệt hoặc rất dài."
+   ]
+  },
+  "related_requirements": [
+   {
+    "id": "REQ-AI01EVAL-WELLLOCK-004",
+    "title": "Chế độ view only: banner, làm mờ điều khiển, bỏ công cụ vẽ",
+    "type": "functional",
+    "module": "WELLLOCK",
+    "description": "Khi khóa do PC khác giữ, hết hạn, hoặc không kiểm tra được, trang AI Annotation chuyển sang view only: hiện banner, làm mờ các điều khiển sửa, xóa công cụ vẽ đang chọn. Banner có các nút Retry / Take over theo ngữ cảnh.",
+    "source_refs": [
+     "§AI01EVAL.14.11-p2",
+     "§AI01EVAL.14.11-p3"
+    ],
+    "actors": [
+     "Annotator – PC chỉ xem"
+    ],
+    "preconditions": [
+     "Khóa well do PC khác giữ, hết hạn, không kiểm tra được, hoặc đã nhả do idle"
+    ],
+    "business_rules": [
+     {
+      "id": "BR-AI01EVAL-WELLLOCK-004-1",
+      "text": "View only khi: khóa do PC khác giữ, khóa hết hạn, hoặc không kiểm tra được."
+     },
+     {
+      "id": "BR-AI01EVAL-WELLLOCK-004-2",
+      "text": "Banner ở đầu trang AI Annotation."
+     },
+     {
+      "id": "BR-AI01EVAL-WELLLOCK-004-3",
+      "text": "Làm mờ các điều khiển sửa: khối Annotate, Frame review, Sync AI Data, Evaluation."
+     },
+     {
+      "id": "BR-AI01EVAL-WELLLOCK-004-4",
+      "text": "Công cụ vẽ đang chọn bị xóa (cleared)."
+     },
+     {
+      "id": "BR-AI01EVAL-WELLLOCK-004-5",
+      "text": "Banner held: `View only – well 03 is being edited on PC-LAB2 (user astec) since 10:15`."
+     },
+     {
+      "id": "BR-AI01EVAL-WELLLOCK-004-6",
+      "text": "Banner expired: `View only – the lock of PC-LAB2 (user astec) expired, last seen 10:15`."
+     },
+     {
+      "id": "BR-AI01EVAL-WELLLOCK-004-7",
+      "text": "Banner not checkable: `View only – the well lock cannot be checked: <error>`."
+     },
+     {
+      "id": "BR-AI01EVAL-WELLLOCK-004-8",
+      "text": "Banner idle: `View only – the lock was released after 10 min without input`."
+     },
+     {
+      "id": "BR-AI01EVAL-WELLLOCK-004-9",
+      "text": "Nút trên banner: `Retry` và `Take over`; `Take over` chỉ có khi held hoặc expired."
+     }
+    ],
+    "acceptance_criteria": [
+     {
+      "id": "AC-AI01EVAL-WELLLOCK-004-1",
+      "text": "Khóa do PC-LAB2 giữ: banner `View only – well 03 is being edited on PC-LAB2 (user astec) since 10:15`, có `Retry` + `Take over`."
+     },
+     {
+      "id": "AC-AI01EVAL-WELLLOCK-004-2",
+      "text": "Khóa hết hạn: banner `View only – the lock of PC-LAB2 (user astec) expired, last seen 10:15`, có `Retry` + `Take over`."
+     },
+     {
+      "id": "AC-AI01EVAL-WELLLOCK-004-3",
+      "text": "Không kiểm tra được khóa: banner `View only – the well lock cannot be checked: <error>`, chỉ có `Retry`."
+     },
+     {
+      "id": "AC-AI01EVAL-WELLLOCK-004-4",
+      "text": "Nhả do idle: banner `View only – the lock was released after 10 min without input`, chỉ có `Retry`."
+     },
+     {
+      "id": "AC-AI01EVAL-WELLLOCK-004-5",
+      "text": "Ở view only: khối Annotate, Frame review, Sync AI Data, Evaluation bị làm mờ; công cụ vẽ bị bỏ chọn."
+     }
+    ],
+    "related_req_ids": [
+     "REQ-AI01EVAL-WELLLOCK-005",
+     "REQ-AI01EVAL-WELLLOCK-006",
+     "REQ-AI01EVAL-WELLLOCK-011",
+     "REQ-AI01EVAL-REVIEW-001",
+     "REQ-AI01EVAL-EVAL-004"
+    ],
+    "ambiguities": [
+     "Spec nêu `Take over` 'chỉ cho held / expired' nên banner idle và 'not checkable' chỉ có Retry; chưa nêu tường minh trong bảng.",
+     "Mức độ 'dimmed' (disabled hoàn toàn hay chỉ mờ) không nêu rõ."
+    ]
+   },
+   {
+    "id": "REQ-AI01EVAL-WELLLOCK-005",
+    "title": "Từ chối mọi hành động đổi dữ liệu ở view only; giữ điều hướng",
+    "type": "functional",
+    "module": "WELLLOCK",
+    "description": "Ở view only, mọi hành động làm đổi dữ liệu bị từ chối kèm toast nêu người đang giữ khóa; các thao tác điều hướng vẫn hoạt động.",
+    "source_refs": [
+     "§AI01EVAL.14.11-p2",
+     "§AI01EVAL.14.11-p3"
+    ],
+    "actors": [
+     "Annotator – PC chỉ xem"
+    ],
+    "preconditions": [
+     "PC đang ở view only"
+    ],
+    "business_rules": [
+     {
+      "id": "BR-AI01EVAL-WELLLOCK-005-1",
+      "text": "Bị từ chối (kèm toast): vẽ, sửa, thêm/xóa đỉnh, đổi label, Delete, paste, Hide/Show, grade, Evaluation, sửa interval/stage, AI-08/AI-10 Save, Sync AI Data, Frame review, Undo/Redo."
+     },
+     {
+      "id": "BR-AI01EVAL-WELLLOCK-005-2",
+      "text": "Toast khi khóa do PC khác giữ: `Well 03 is being edited on PC-LAB2 (user astec) since 10:15 – view only`."
+     },
+     {
+      "id": "BR-AI01EVAL-WELLLOCK-005-3",
+      "text": "Toast khi không kiểm tra được: `Well 03: the well lock cannot be checked – view only`."
+     },
+     {
+      "id": "BR-AI01EVAL-WELLLOCK-005-4",
+      "text": "Vẫn dùng được: chuyển well / frame / slice / module, timeline, chọn dòng trong bảng, zoom / pan, copy."
+     }
+    ],
+    "acceptance_criteria": [
+     {
+      "id": "AC-AI01EVAL-WELLLOCK-005-1",
+      "text": "Ở view only thử từng hành động đổi dữ liệu trong danh sách: bị từ chối, dữ liệu không đổi, hiện toast đúng văn bản."
+     },
+     {
+      "id": "AC-AI01EVAL-WELLLOCK-005-2",
+      "text": "Undo/Redo bị từ chối (Ctrl+Z / Ctrl+Y) ở view only."
+     },
+     {
+      "id": "AC-AI01EVAL-WELLLOCK-005-3",
+      "text": "Điều hướng (well, frame, slice, module, timeline), chọn dòng bảng, zoom/pan, copy vẫn hoạt động."
+     },
+     {
+      "id": "AC-AI01EVAL-WELLLOCK-005-4",
+      "text": "Thao tác bằng phím tắt hoặc trực tiếp trên ảnh (không qua nút) vẫn bị từ chối."
+     }
+    ],
+    "related_req_ids": [
+     "REQ-AI01EVAL-WELLLOCK-004",
+     "REQ-AI01EVAL-WELLLOCK-011"
+    ],
+    "ambiguities": [
+     "Spec chỉ cho văn bản toast khi 'held' và 'not checkable'; văn bản toast khi 'expired' và khi 'idle' chưa nêu (xem Q-009)."
+    ]
+   },
+   {
+    "id": "REQ-AI01EVAL-WELLLOCK-006",
+    "title": "Retry và Take over",
+    "type": "functional",
+    "module": "WELLLOCK",
+    "description": "`Retry` lấy khóa nếu khóa đang trống. `Take over` (khi held hoặc expired) hỏi xác nhận trước, mặc định No; PC bị chiếm chuyển sang view only ở lần refresh kế hoặc trước lần ghi kế, các thay đổi chưa ghi bị bỏ.",
+    "source_refs": [
+     "§AI01EVAL.14.11-p2",
+     "§AI01EVAL.14.11-p3"
+    ],
+    "actors": [
+     "Annotator – PC chỉ xem",
+     "Annotator – PC giữ khóa"
+    ],
+    "preconditions": [
+     "PC đang ở view only"
+    ],
+    "business_rules": [
+     {
+      "id": "BR-AI01EVAL-WELLLOCK-006-1",
+      "text": "`Retry`: lấy khóa nếu khóa đang trống."
+     },
+     {
+      "id": "BR-AI01EVAL-WELLLOCK-006-2",
+      "text": "`Take over` (khi held hoặc expired) hỏi xác nhận trước; Yes/No, mặc định No."
+     },
+     {
+      "id": "BR-AI01EVAL-WELLLOCK-006-3",
+      "text": "Hỏi khi held: `Take over well 03 from PC-LAB2 (user astec) (active 1 min ago)?` + `Their unsaved changes may be lost.`"
+     },
+     {
+      "id": "BR-AI01EVAL-WELLLOCK-006-4",
+      "text": "Hỏi khi expired: `Take over well 03 from PC-LAB2 (user astec) (last seen 10:15)?`"
+     },
+     {
+      "id": "BR-AI01EVAL-WELLLOCK-006-5",
+      "text": "PC bị chiếm chuyển sang view only ở lần refresh kế tiếp hoặc trước lần ghi kế tiếp; thay đổi chưa ghi bị bỏ."
+     },
+     {
+      "id": "BR-AI01EVAL-WELLLOCK-006-6",
+      "text": "Thông báo trên PC bị chiếm: `Well 03 was taken over by PC-LAB3 (user astec) – your last changes were not saved`; well khác: `Not saved – n file(s): the well is now edited on PC-LAB3`."
+     },
+     {
+      "id": "BR-AI01EVAL-WELLLOCK-006-7",
+      "text": "Khi PC lấy được khóa: `Well 03 is now editable` (+ ` – reloaded, changed on another PC` nếu reload)."
+     }
+    ],
+    "acceptance_criteria": [
+     {
+      "id": "AC-AI01EVAL-WELLLOCK-006-1",
+      "text": "Retry khi khóa còn do PC khác giữ: vẫn view only; khi khóa trống: lấy được khóa, `Well 03 is now editable`."
+     },
+     {
+      "id": "AC-AI01EVAL-WELLLOCK-006-2",
+      "text": "Take over (held): hộp xác nhận đúng văn bản, nút mặc định là No; chọn No thì không có thay đổi."
+     },
+     {
+      "id": "AC-AI01EVAL-WELLLOCK-006-3",
+      "text": "Take over (expired): hộp xác nhận `Take over well 03 from PC-LAB2 (user astec) (last seen 10:15)?`."
+     },
+     {
+      "id": "AC-AI01EVAL-WELLLOCK-006-4",
+      "text": "Chọn Yes: PC mới lấy được khóa; PC cũ thành view only ở refresh kế/ trước lần ghi kế."
+     },
+     {
+      "id": "AC-AI01EVAL-WELLLOCK-006-5",
+      "text": "PC cũ: thay đổi chưa ghi bị bỏ và hiện thông báo `Well 03 was taken over by PC-LAB3 ... your last changes were not saved`."
+     },
+     {
+      "id": "AC-AI01EVAL-WELLLOCK-006-6",
+      "text": "Take over không khả dụng khi lock không kiểm tra được hoặc đã idle (chỉ Retry)."
+     }
+    ],
+    "related_req_ids": [
+     "REQ-AI01EVAL-WELLLOCK-004",
+     "REQ-AI01EVAL-WELLLOCK-007",
+     "REQ-AI01EVAL-WELLLOCK-008",
+     "REQ-AI01EVAL-WELLLOCK-011"
+    ],
+    "ambiguities": [
+     "Điều kiện 'active 1 min ago' trong ví dụ: cách tính/làm tròn thời gian không nêu.",
+     "Spec không nêu rõ chỗ hiển thị các thông báo 'Lock lost' (toast hay dialog)."
+    ]
+   },
+   {
+    "id": "REQ-AI01EVAL-WELLLOCK-008",
+    "title": "Reload khi lấy khóa và kiểm tra khóa trước mỗi lần ghi",
+    "type": "functional",
+    "module": "WELLLOCK",
+    "description": "Khi lấy khóa mà file của well khác với lần cuối PC này đọc/ghi thì đọc lại well từ file và xóa lịch sử undo. Mỗi lần ghi trước hết kiểm tra khóa vẫn thuộc PC này.",
+    "source_refs": [
+     "§AI01EVAL.14.11-p2",
+     "§AI01EVAL.14.11-p3"
+    ],
+    "actors": [
+     "Annotator"
+    ],
+    "preconditions": [
+     "PC lấy được khóa"
+    ],
+    "business_rules": [
+     {
+      "id": "BR-AI01EVAL-WELLLOCK-008-1",
+      "text": "Khi lấy khóa và một file của well khác lần cuối PC này đọc/ghi: đọc lại well từ file, xóa lịch sử undo."
+     },
+     {
+      "id": "BR-AI01EVAL-WELLLOCK-008-2",
+      "text": "Mỗi lần ghi kiểm tra trước rằng khóa vẫn là của PC này."
+     },
+     {
+      "id": "BR-AI01EVAL-WELLLOCK-008-3",
+      "text": "Thông báo `Well 03 is now editable – reloaded, changed on another PC` khi reload lúc lấy khóa."
+     },
+     {
+      "id": "BR-AI01EVAL-WELLLOCK-008-4",
+      "text": "Thông báo `Well 03 reloaded – changed on another PC` khi reload lúc chọn well."
+     }
+    ],
+    "acceptance_criteria": [
+     {
+      "id": "AC-AI01EVAL-WELLLOCK-008-1",
+      "text": "File đã bị PC khác đổi: sau khi lấy khóa, dữ liệu well khớp file mới và Undo không còn bước cũ."
+     },
+     {
+      "id": "AC-AI01EVAL-WELLLOCK-008-2",
+      "text": "File không đổi: không reload, undo giữ nguyên."
+     },
+     {
+      "id": "AC-AI01EVAL-WELLLOCK-008-3",
+      "text": "Khóa bị PC khác chiếm trước khi ghi: lần ghi bị chặn, thay đổi chưa ghi bị bỏ."
+     },
+     {
+      "id": "AC-AI01EVAL-WELLLOCK-008-4",
+      "text": "Thông báo `... – reloaded, changed on another PC` / `Well 03 reloaded – changed on another PC` đúng văn bản."
+     }
+    ],
+    "related_req_ids": [
+     "REQ-AI01EVAL-WELLLOCK-006",
+     "REQ-AI01EVAL-WELLLOCK-007",
+     "REQ-AI01EVAL-WELLLOCK-009"
+    ],
+    "ambiguities": [
+     "Spec không phân biệt rõ khi nào dùng `Well 03 reloaded – changed on another PC` (chọn well) so với hậu tố của `Editable again`."
+    ]
+   }
+  ],
+  "role_matrix": [
+   {
+    "role": "Annotator – PC giữ khóa well (editor)",
+    "allowed_actions": [
+     "Khóa/mở khóa frame bằng nút Frame review (AI-01/02/05/09)",
+     "Đặt/xóa giá trị annotator trong panel Evaluation (AI-01/02)",
+     "Vẽ, sửa, thêm/xóa đỉnh, đổi label, Delete, paste, Hide/Show, grade, sửa interval/stage, AI-08/AI-10 Save",
+     "Sync AI Data, Undo/Redo",
+     "Upload Annotation Data (gửi thư mục feedback/)",
+     "Điều hướng well/frame/slice/module, timeline, chọn dòng bảng, zoom/pan, copy"
+    ],
+    "denied_actions": [
+     "Ghi file khi khóa đã bị PC khác chiếm (thay đổi chưa ghi bị bỏ)"
+    ]
+   },
+   {
+    "role": "Annotator – PC chỉ xem (view only)",
+    "allowed_actions": [
+     "Điều hướng well/frame/slice/module, timeline",
+     "Chọn dòng trong bảng, zoom/pan, copy",
+     "Retry lấy khóa nếu khóa trống",
+     "Take over khi khóa held hoặc expired (có xác nhận, mặc định No)"
+    ],
+    "denied_actions": [
+     "Vẽ, sửa, thêm/xóa đỉnh, đổi label, Delete, paste, Hide/Show, grade",
+     "Đặt giá trị Evaluation",
+     "Sửa interval/stage, AI-08/AI-10 Save",
+     "Sync AI Data",
+     "Đổi Frame review (khóa/mở khóa frame)",
+     "Undo/Redo"
+    ]
+   }
+  ],
+  "open_questions": [
+   {
+    "id": "Q-AI01EVAL-009",
+    "question": "Bảng thông báo chỉ cho văn bản toast từ chối hành động khi khóa 'held' và 'not checkable'. Khi khóa 'expired' hoặc đã nhả do 'idle' thì toast từ chối hiển thị văn bản nào?",
+    "source_refs": [
+     "§AI01EVAL.14.11-p2",
+     "§AI01EVAL.14.11-p3"
+    ],
+    "impacted_req_ids": [
+     "REQ-AI01EVAL-WELLLOCK-005",
+     "REQ-AI01EVAL-WELLLOCK-011"
+    ]
+   }
+  ]
+ }
+}

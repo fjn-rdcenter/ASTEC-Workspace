@@ -1,0 +1,477 @@
+{
+  "req_id": "REQ-AI01EVAL-FBFILE-008",
+  "test_cases": [
+    {
+      "id": "TC-AI01EVAL-FBFILE-008-01",
+      "title": "Đọc file có image_size = ảnh gốc: tọa độ được quy đổi sang pixel hiển thị",
+      "req_ids": [
+        "REQ-AI01EVAL-FBFILE-008"
+      ],
+      "covers": [
+        "BR-AI01EVAL-FBFILE-008-4",
+        "AC-AI01EVAL-FBFILE-008-4"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "EP (lớp hợp lệ: image_size = kích thước gốc)",
+      "preconditions": [
+        "DISH5 TL4, well 03 đã hiển thị ảnh: ảnh gốc 2048x2048 px; kích thước hiển thị giả định 1024x1024 px (tester đo trên viewer và thay giá trị thực nếu khác)",
+        "Session chưa có dữ liệu AI-01 của well 03",
+        "Thư mục DISH5/feedback/ có file 03-ai01-fb.json hợp lệ ngoài trường image_size"
+      ],
+      "test_data": [
+        "03-ai01-fb.json: image_size {width: 2048, height: 2048}; annotations[0]: slice 0, source 'auto', time và shot_time khớp một frame có thật của well 03, points [[1000.0, 500.0], [1500.0, 500.0], [1500.0, 1000.0]]",
+        "Kết quả kỳ vọng tỉ lệ 1024/2048 = 0.5: đỉnh hiển thị (500.0, 250.0), (750.0, 250.0), (750.0, 500.0)"
+      ],
+      "steps": [
+        {
+          "action": "Mở DISH5, well 03, tab Feedback > AI Annotation, chọn module AI-01.",
+          "expected": "Well mở, không có thông báo 'Feedback file not loaded' hay 'image_size ... does not match'."
+        },
+        {
+          "action": "Chuyển đến frame của annotation và slice 0 (UI hiển thị slice 1), đọc tọa độ đỉnh của region vừa nạp trong session.",
+          "expected": "Region được nạp với đỉnh (500.0, 250.0), (750.0, 250.0), (750.0, 500.0) px hiển thị, bằng tọa độ gốc nhân 0.5."
+        }
+      ],
+      "expected_result": "Region được nạp, các đỉnh được quy đổi đúng từ ảnh gốc 2048x2048 sang pixel hiển thị 1024x1024: (500.0, 250.0), (750.0, 250.0), (750.0, 500.0); không có thông báo lỗi.",
+      "source_refs": [
+        "§AI01EVAL.14.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-008-02",
+      "title": "Đọc file có image_size = kích thước hiển thị (file TL4 cũ): tọa độ giữ nguyên",
+      "req_ids": [
+        "REQ-AI01EVAL-FBFILE-008"
+      ],
+      "covers": [
+        "BR-AI01EVAL-FBFILE-008-5",
+        "AC-AI01EVAL-FBFILE-008-5"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "EP (lớp hợp lệ: image_size = kích thước hiển thị)",
+      "preconditions": [
+        "DISH5 TL4, well 04 đã hiển thị ảnh với kích thước hiển thị 1024x1024 px (giả định như TC-01)",
+        "Session chưa có dữ liệu AI-01 của well 04",
+        "Thư mục DISH5/feedback/ có file 04-ai01-fb.json được ghi trước D-129"
+      ],
+      "test_data": [
+        "04-ai01-fb.json: image_size {width: 1024, height: 1024}; annotations[0]: slice 0, source 'manual', time và shot_time khớp một frame có thật của well 04, points [[500.0, 250.0], [750.0, 250.0], [750.0, 500.0]]",
+        "Kết quả kỳ vọng: không nhân tỉ lệ, đỉnh giữ nguyên (500.0, 250.0), (750.0, 250.0), (750.0, 500.0)"
+      ],
+      "steps": [
+        {
+          "action": "Mở DISH5, well 04, tab Feedback > AI Annotation, chọn module AI-01.",
+          "expected": "Well mở, không có thông báo lỗi."
+        },
+        {
+          "action": "Chuyển đến frame của annotation, slice 0, đọc tọa độ đỉnh của region vừa nạp.",
+          "expected": "Đỉnh đúng (500.0, 250.0), (750.0, 250.0), (750.0, 500.0) px hiển thị, không bị nhân tỉ lệ."
+        }
+      ],
+      "expected_result": "Region được nạp, tọa độ đỉnh giữ nguyên (500.0, 250.0), (750.0, 250.0), (750.0, 500.0) px hiển thị khi image_size bằng kích thước hiển thị; không có thông báo lỗi.",
+      "source_refs": [
+        "§AI01EVAL.14.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-008-03",
+      "title": "File JSON hỏng (parse error): không nạp dữ liệu nào và hiện thông báo lỗi",
+      "req_ids": [
+        "REQ-AI01EVAL-FBFILE-008"
+      ],
+      "covers": [
+        "BR-AI01EVAL-FBFILE-008-1",
+        "BR-AI01EVAL-FBFILE-008-3",
+        "AC-AI01EVAL-FBFILE-008-1"
+      ],
+      "type": "negative",
+      "priority": "high",
+      "technique": "Error guessing (file bị cắt cụt giữa chừng)",
+      "preconditions": [
+        "DISH5 TL3, well 05 đã hiển thị ảnh",
+        "Session chưa có dữ liệu AI-01 của well 05",
+        "Thư mục DISH5/feedback/ có file 05-ai01-fb.json bị cắt cụt"
+      ],
+      "test_data": [
+        "05-ai01-fb.json: nội dung dừng giữa mảng annotations (thiếu dấu ']' và '}' cuối), JSON không parse được",
+        "Kết quả kỳ vọng: không có region, event, stage mark hay giá trị Evaluation nào được nạp"
+      ],
+      "steps": [
+        {
+          "action": "Mở DISH5, well 05, tab Feedback > AI Annotation, chọn module AI-01.",
+          "expected": "Hiện thông báo 'Feedback file not loaded – AI-01: <reason>'. [CẦN XÁC NHẬN] nội dung <reason> cho lỗi parse; spec không nêu."
+        },
+        {
+          "action": "Quan sát ảnh, bảng Feedback table và panel Evaluation.",
+          "expected": "Không có region nào trên ảnh; bảng hiển thị 0 regions; card Annotator = None."
+        }
+      ],
+      "expected_result": "Thông báo 'Feedback file not loaded – AI-01: <reason>' hiện ([CẦN XÁC NHẬN] nội dung <reason>); không có region, event, stage mark hay giá trị Evaluation nào được nạp (bảng 0 regions, Annotator = None).",
+      "source_refs": [
+        "§AI01EVAL.14.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-008-04",
+      "title": "File đúng cú pháp JSON nhưng tọa độ không phải số: không load, kể cả phần hợp lệ",
+      "req_ids": [
+        "REQ-AI01EVAL-FBFILE-008"
+      ],
+      "covers": [
+        "BR-AI01EVAL-FBFILE-008-1",
+        "BR-AI01EVAL-FBFILE-008-3"
+      ],
+      "type": "negative",
+      "priority": "high",
+      "technique": "EP (lớp không hợp lệ: kiểu dữ liệu sai trong points)",
+      "preconditions": [
+        "DISH5 TL4, well 06 đã hiển thị ảnh 2048x2048 gốc, hiển thị 1024x1024",
+        "Session chưa có dữ liệu AI-01 của well 06",
+        "Thư mục DISH5/feedback/ có file 06-ai01-fb.json"
+      ],
+      "test_data": [
+        "06-ai01-fb.json: JSON parse được, image_size {width: 2048, height: 2048}; annotations[0].points = [['abc', 500.0], [750.0, 250.0], [750.0, 500.0]] (tọa độ không phải số)",
+        "annotations[1] hợp lệ hoàn toàn (dùng để kiểm tra không nạp một phần file)"
+      ],
+      "steps": [
+        {
+          "action": "Mở DISH5, well 06, tab Feedback > AI Annotation, chọn module AI-01.",
+          "expected": "Hiện thông báo 'Feedback file not loaded – AI-01: <reason>' ([CẦN XÁC NHẬN] nội dung <reason>)."
+        },
+        {
+          "action": "Kiểm tra ảnh và bảng Feedback table.",
+          "expected": "Không region nào được nạp, kể cả region của annotations[1] hợp lệ."
+        }
+      ],
+      "expected_result": "Thông báo 'Feedback file not loaded – AI-01: <reason>' hiện ([CẦN XÁC NHẬN] nội dung <reason>); file không được load một phần, nên không region nào từ 06-ai01-fb.json xuất hiện.",
+      "source_refs": [
+        "§AI01EVAL.14.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-008-05",
+      "title": "time không khớp frame nào của well: file không được load và có thông báo",
+      "req_ids": [
+        "REQ-AI01EVAL-FBFILE-008"
+      ],
+      "covers": [
+        "BR-AI01EVAL-FBFILE-008-1",
+        "BR-AI01EVAL-FBFILE-008-3",
+        "AC-AI01EVAL-FBFILE-008-3"
+      ],
+      "type": "negative",
+      "priority": "high",
+      "technique": "EP (lớp không hợp lệ: time không khớp frame)",
+      "preconditions": [
+        "DISH5 TL4, well 07 đã hiển thị ảnh; tester đã lấy danh sách frame có thật của well 07 (giả định không có frame ở elapsed 0000001)",
+        "Session chưa có dữ liệu AI-01 của well 07",
+        "Thư mục DISH5/feedback/ có file 07-ai01-fb.json"
+      ],
+      "test_data": [
+        "07-ai01-fb.json: annotations[0].time = '0000001' (không trùng frame nào của well 07); shot_time = giá trị của một frame có thật của well 07 (tester lấy từ danh sách frame)",
+        "Các trường khác của entry hợp lệ, image_size {width: 2048, height: 2048}"
+      ],
+      "steps": [
+        {
+          "action": "Mở DISH5, well 07, tab Feedback > AI Annotation, chọn module AI-01.",
+          "expected": "Hiện thông báo 'Feedback file not loaded – AI-01: <reason>'. [CẦN XÁC NHẬN] nội dung <reason> cho time không khớp frame."
+        },
+        {
+          "action": "Kiểm tra ảnh, bảng Feedback table.",
+          "expected": "Không region nào được nạp (bảng 0 regions)."
+        }
+      ],
+      "expected_result": "File 07-ai01-fb.json không được load: thông báo 'Feedback file not loaded – AI-01: <reason>' hiện ([CẦN XÁC NHẬN] nội dung <reason>); không region nào được nạp.",
+      "source_refs": [
+        "§AI01EVAL.14.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-008-06",
+      "title": "shot_time (14 chữ số) lệch 1 giây so với frame: file không được load và có thông báo",
+      "req_ids": [
+        "REQ-AI01EVAL-FBFILE-008"
+      ],
+      "covers": [
+        "BR-AI01EVAL-FBFILE-008-1",
+        "BR-AI01EVAL-FBFILE-008-3",
+        "AC-AI01EVAL-FBFILE-008-3"
+      ],
+      "type": "negative",
+      "priority": "medium",
+      "technique": "EP + error guessing (lệch đúng 1 giây so với frame thật)",
+      "preconditions": [
+        "DISH5 TL4, well 08 đã hiển thị ảnh; well 08 có frame với shot_time 20191203143300",
+        "Session chưa có dữ liệu AI-01 của well 08",
+        "Thư mục DISH5/feedback/ có file 08-ai01-fb.json"
+      ],
+      "test_data": [
+        "08-ai01-fb.json: annotations[0].shot_time = '20191203143301' (lệch 1 giây so với frame có shot_time '20191203143300'); các trường khác hợp lệ, image_size {width: 2048, height: 2048}"
+      ],
+      "steps": [
+        {
+          "action": "Mở DISH5, well 08, tab Feedback > AI Annotation, chọn module AI-01.",
+          "expected": "Hiện thông báo 'Feedback file not loaded – AI-01: <reason>'. [CẦN XÁC NHẬN] nội dung <reason> cho shot_time không khớp frame."
+        },
+        {
+          "action": "Kiểm tra ảnh và bảng Feedback table.",
+          "expected": "Không region nào được nạp."
+        }
+      ],
+      "expected_result": "File 08-ai01-fb.json không được load khi shot_time không khớp frame nào: thông báo 'Feedback file not loaded – AI-01: <reason>' hiện ([CẦN XÁC NHẬN] nội dung <reason>); không region nào được nạp.",
+      "source_refs": [
+        "§AI01EVAL.14.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-008-07",
+      "title": "image_size lệch 1 px so với ảnh gốc (2048x2047): không load, thông báo image_size",
+      "req_ids": [
+        "REQ-AI01EVAL-FBFILE-008"
+      ],
+      "covers": [
+        "BR-AI01EVAL-FBFILE-008-6",
+        "AC-AI01EVAL-FBFILE-008-6"
+      ],
+      "type": "boundary",
+      "priority": "high",
+      "technique": "BVA (ngay ngoài biên khớp: chiều cao = gốc - 1 px)",
+      "preconditions": [
+        "DISH5 TL4, well 09 đã hiển thị ảnh: ảnh gốc 2048x2048 px, hiển thị 1024x1024 px",
+        "Session chưa có dữ liệu AI-01 của well 09",
+        "Thư mục DISH5/feedback/ có file 09-ai01-fb.json hợp lệ ngoài image_size"
+      ],
+      "test_data": [
+        "09-ai01-fb.json: image_size {width: 2048, height: 2047} (lệch 1 px chiều cao); annotations hợp lệ với points [[1000.0, 500.0], [1500.0, 500.0], [1500.0, 1000.0]]",
+        "Thông báo kỳ vọng chứa: 'image_size 2048x2047 does not match the image (2048x2048)'"
+      ],
+      "steps": [
+        {
+          "action": "Mở DISH5, well 09, tab Feedback > AI Annotation, chọn module AI-01.",
+          "expected": "Hiện thông báo chứa đúng 'image_size 2048x2047 does not match the image (2048x2048)'. [CẦN XÁC NHẬN] thông báo này có nằm trong khung 'Feedback file not loaded – AI-01: <reason>' hay không; spec không nêu rõ."
+        },
+        {
+          "action": "Kiểm tra ảnh và bảng Feedback table.",
+          "expected": "Không region nào được nạp, tọa độ không được quy đổi."
+        },
+        {
+          "action": "Sửa 1 region trong session, đợi 2 giây, rồi kiểm tra file 09-ai01-fb.json trên đĩa.",
+          "expected": "[CẦN XÁC NHẬN] Autosave của well 09 có bị tắt sau lỗi image_size hay không; spec chỉ nêu tắt autosave cho file không đọc được hoàn toàn."
+        }
+      ],
+      "expected_result": "File không được load: thông báo chứa 'image_size 2048x2047 does not match the image (2048x2048)'; không region nào được nạp. [CẦN XÁC NHẬN] khung thông báo đầy đủ và trạng thái autosave của well 09 sau lỗi image_size.",
+      "source_refs": [
+        "§AI01EVAL.14.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-008-08",
+      "title": "Sau khi load lỗi, sửa dữ liệu trong session và rời well, đóng app: file lỗi không bị ghi đè",
+      "req_ids": [
+        "REQ-AI01EVAL-FBFILE-008"
+      ],
+      "covers": [
+        "BR-AI01EVAL-FBFILE-008-2",
+        "AC-AI01EVAL-FBFILE-008-2"
+      ],
+      "type": "exception",
+      "priority": "high",
+      "technique": "State transition (đã load lỗi → sửa → rời well → đóng app)",
+      "preconditions": [
+        "DISH5 TL3, well 05 đã load lỗi theo TC-03 (file 05-ai01-fb.json bị cắt cụt), autosave của well 05 AI-01 đang tắt trong session",
+        "Tester ghi lại dung lượng (bytes) và giờ sửa đổi của 05-ai01-fb.json trước khi thao tác",
+        "PC đang giữ khóa well 05 (editor)"
+      ],
+      "test_data": [
+        "Thao tác sửa: vẽ 1 region Polygon + PN trên frame hiện tại; đặt Set PN = 2 trong panel Evaluation"
+      ],
+      "steps": [
+        {
+          "action": "Vẽ 1 region Polygon + PN trên frame hiện tại của well 05.",
+          "expected": "Region hiện trên ảnh trong session."
+        },
+        {
+          "action": "Đặt Set PN = 2 trong panel Evaluation.",
+          "expected": "Card Annotator hiển thị 2 trong session."
+        },
+        {
+          "action": "Đợi 5 giây (vượt thời gian debounce), rồi chuyển sang well 01.",
+          "expected": "05-ai01-fb.json giữ nguyên nội dung, dung lượng và giờ sửa đổi; không tạo file .bak mới."
+        },
+        {
+          "action": "Đóng app, rồi kiểm tra lại 05-ai01-fb.json.",
+          "expected": "File vẫn không đổi; dữ liệu đã sửa chỉ nằm trong session, không được ghi vào file lỗi."
+        }
+      ],
+      "expected_result": "File 05-ai01-fb.json giữ nguyên nội dung, dung lượng và giờ sửa đổi sau khi sửa trong session, rời well và đóng app; không có lần ghi đè nào.",
+      "source_refs": [
+        "§AI01EVAL.14.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-008-09",
+      "title": "Autosave tắt chỉ áp dụng cho dish + well + module lỗi; well và module khác vẫn tự ghi",
+      "req_ids": [
+        "REQ-AI01EVAL-FBFILE-008"
+      ],
+      "covers": [
+        "BR-AI01EVAL-FBFILE-008-2"
+      ],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "State transition + kiểm tra phạm vi (scope)",
+      "preconditions": [
+        "DISH5 TL3: well 05 AI-01 đã load lỗi và autosave tắt trong session (như TC-08)",
+        "Well 01 có file 01-ai01-fb.json hợp lệ, chưa có dữ liệu trong session",
+        "Well 05 có module AI-02 với file 05-ai02-fb.json hợp lệ"
+      ],
+      "test_data": [
+        "Thao tác trên well 01: kéo 1 đỉnh của 1 region AI-01",
+        "Thao tác trên well 05 module AI-02: đổi label 1 region"
+      ],
+      "steps": [
+        {
+          "action": "Chuyển sang well 01, kéo 1 đỉnh của 1 region AI-01, đợi 2 giây.",
+          "expected": "01-ai01-fb.json được ghi với nội dung mới (autosave của well khác không bị ảnh hưởng)."
+        },
+        {
+          "action": "Quay lại well 05 AI-01, sửa 1 region trong session, đợi 2 giây.",
+          "expected": "05-ai01-fb.json không đổi; autosave vẫn tắt cho well 05 AI-01 trong session."
+        },
+        {
+          "action": "Chuyển well 05 sang module AI-02, đổi label 1 region, đợi 2 giây.",
+          "expected": "05-ai02-fb.json được ghi với nội dung mới (module AI-02 không bị tắt autosave); 05-ai01-fb.json vẫn không đổi."
+        }
+      ],
+      "expected_result": "Autosave chỉ tắt cho DISH5 + well 05 + AI-01 trong session: well 01 và module AI-02 của well 05 vẫn được ghi bình thường; 05-ai01-fb.json không đổi.",
+      "source_refs": [
+        "§AI01EVAL.14.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-008-10",
+      "title": "Khởi động lại phiên: file lỗi được đọc lại, thông báo hiện lại, autosave tắt lại",
+      "req_ids": [
+        "REQ-AI01EVAL-FBFILE-008"
+      ],
+      "covers": [
+        "BR-AI01EVAL-FBFILE-008-2",
+        "BR-AI01EVAL-FBFILE-008-3"
+      ],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "Error guessing (phiên mới sau khi thoát app)",
+      "preconditions": [
+        "DISH5 TL3, well 05 có 05-ai01-fb.json bị cắt cụt (như TC-03), đã load lỗi và autosave tắt trong phiên trước",
+        "Phiên trước đã đóng hẳn app; file không đổi"
+      ],
+      "test_data": [
+        "05-ai01-fb.json: nội dung cắt cụt như TC-03"
+      ],
+      "steps": [
+        {
+          "action": "Mở lại app, mở DISH5 well 05, tab Feedback > AI Annotation, chọn module AI-01.",
+          "expected": "Session rỗng nên file được đọc lại; hiện lại thông báo 'Feedback file not loaded – AI-01: <reason>' ([CẦN XÁC NHẬN] nội dung <reason>)."
+        },
+        {
+          "action": "Sửa 1 region trong session, đợi 2 giây, kiểm tra 05-ai01-fb.json.",
+          "expected": "[CẦN XÁC NHẬN] Autosave có tắt lại trong phiên mới hay không; spec chỉ ghi 'trong session' và không nêu cách bật lại ngoài khởi động lại phiên. Tester ghi nhận hành vi thực tế để QA lead xác nhận."
+        }
+      ],
+      "expected_result": "Sau khi khởi động lại phiên, file lỗi được đọc lại và thông báo 'Feedback file not loaded – AI-01: <reason>' hiện lại ([CẦN XÁC NHẬN] nội dung <reason>). [CẦN XÁC NHẬN] trạng thái autosave trong phiên mới.",
+      "source_refs": [
+        "§AI01EVAL.14.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-008-11",
+      "title": "PC giữ khóa well (editor): mở file lỗi thấy thông báo, vẫn vẽ được trong session, file lỗi không bị ghi đè",
+      "req_ids": [
+        "REQ-AI01EVAL-FBFILE-008"
+      ],
+      "covers": [
+        "BR-AI01EVAL-FBFILE-008-2",
+        "BR-AI01EVAL-FBFILE-008-3"
+      ],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Phân quyền: vai trò được phép (Annotator - PC giữ khóa well)",
+      "preconditions": [
+        "PC-LAB1 giữ khóa well 03 (vai trò editor), DISH5 TL4, well 03 AI-01",
+        "Thư mục DISH5/feedback/ có 03-ai01-fb.json bị cắt cụt (như TC-03)",
+        "Tester ghi lại dung lượng và giờ sửa đổi của 03-ai01-fb.json"
+      ],
+      "test_data": [
+        "Thao tác: vẽ 1 Polygon + PN trên frame hiện tại, slice 0"
+      ],
+      "steps": [
+        {
+          "action": "Mở well 03 trên PC-LAB1 (đang giữ khóa), chọn module AI-01.",
+          "expected": "Hiện thông báo 'Feedback file not loaded – AI-01: <reason>' ([CẦN XÁC NHẬN] nội dung <reason>); không region nào được nạp."
+        },
+        {
+          "action": "Vẽ 1 region Polygon + PN trên ảnh.",
+          "expected": "Vẽ được (vai trò editor được phép); region hiện trong session với Source = Manual."
+        },
+        {
+          "action": "Đợi 2 giây, rời well 03, kiểm tra 03-ai01-fb.json.",
+          "expected": "File không đổi về nội dung, dung lượng và giờ sửa đổi."
+        }
+      ],
+      "expected_result": "Editor vẽ được region trong session, thông báo lỗi hiện, và 03-ai01-fb.json không bị ghi đè sau khi rời well.",
+      "source_refs": [
+        "§AI01EVAL.14.4-p1",
+        "§AI01EVAL.14.11-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01EVAL-FBFILE-008-12",
+      "title": "PC chỉ xem (view only): mở file lỗi, thao tác sửa bị từ chối, file lỗi không bị ghi",
+      "req_ids": [
+        "REQ-AI01EVAL-FBFILE-008"
+      ],
+      "covers": [
+        "BR-AI01EVAL-FBFILE-008-2",
+        "BR-AI01EVAL-FBFILE-008-3"
+      ],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Phân quyền: vai trò bị cấm (Annotator - PC chỉ xem)",
+      "preconditions": [
+        "PC-LAB2 đang giữ khóa well 03 (held)",
+        "PC-LAB1 mở DISH5 well 03 AI-01 ở chế độ view only; 03-ai01-fb.json bị cắt cụt (như TC-03)",
+        "Tester ghi lại dung lượng và giờ sửa đổi của 03-ai01-fb.json"
+      ],
+      "test_data": [
+        "Thao tác cấm: vẽ Polygon + PN trên ảnh; đặt Set PN = 2 trong panel Evaluation"
+      ],
+      "steps": [
+        {
+          "action": "Trên PC-LAB1 mở well 03 (view only).",
+          "expected": "Banner 'View only – well 03 is being edited on PC-LAB2 (user astec) since 10:15' hiện. [CẦN XÁC NHẬN] PC view only có hiện thông báo 'Feedback file not loaded – AI-01: <reason>' hay không; spec chưa nêu."
+        },
+        {
+          "action": "Thử vẽ Polygon + PN trên ảnh.",
+          "expected": "Bị từ chối bằng toast 'Well 03 is being edited on PC-LAB2 (user astec) since 10:15 – view only'; không có region mới."
+        },
+        {
+          "action": "Thử đặt Set PN = 2 trong panel Evaluation.",
+          "expected": "Bị từ chối bằng toast tương tự; card Annotator giữ None."
+        },
+        {
+          "action": "Đợi 2 giây, kiểm tra 03-ai01-fb.json.",
+          "expected": "File không đổi về nội dung, dung lượng và giờ sửa đổi."
+        }
+      ],
+      "expected_result": "Mọi thao tác sửa (vẽ, Set PN) bị từ chối bằng toast nêu PC đang giữ khóa, Annotator giữ None, và 03-ai01-fb.json không bị ghi đè. [CẦN XÁC NHẬN] thông báo 'Feedback file not loaded' có hiện trên PC view only hay không.",
+      "source_refs": [
+        "§AI01EVAL.14.4-p1",
+        "§AI01EVAL.14.11-p2",
+        "§AI01EVAL.14.11-p3"
+      ]
+    }
+  ],
+  "not_applicable": []
+}

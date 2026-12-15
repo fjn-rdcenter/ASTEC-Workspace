@@ -1,0 +1,290 @@
+{
+  "req_id": "REQ-AI01BANG-TIMELINE-008",
+  "test_cases": [
+    {
+      "id": "TC-AI01BANG-TIMELINE-008-01",
+      "title": "Chấm frame hiện tại có bán kính 5 px, lớn hơn chấm frame khác",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-008"
+      ],
+      "covers": [
+        "BR-AI01BANG-TIMELINE-008-1",
+        "AC-AI01BANG-TIMELINE-008-1"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "EP (frame hiện tại có region hiển thị) + quan sát trực tiếp kích thước theo spec",
+      "preconditions": [
+        "Module AI-01 được chọn. Well 01, dish TL3 DISH5.",
+        "Frame 10:00 có 1 region hiển thị (A) trên slice 30; frame 12:00 có 1 region hiển thị (B) trên slice 30.",
+        "Đang ở frame 10:00."
+      ],
+      "test_data": [
+        "Frame hiện tại: 10:00 (có region A, slice 30)",
+        "Frame khác có chấm: 12:00 (có region B, slice 30)"
+      ],
+      "steps": [
+        {
+          "action": "Nhìn chấm của frame 10:00 trên label lane (dải mark dưới timeline).",
+          "expected": "Chấm 10:00 có bán kính 5 px."
+        },
+        {
+          "action": "Nhìn chấm của frame 12:00 (frame không hiện tại) trên label lane.",
+          "expected": "Chấm 12:00 nhỏ hơn chấm 10:00; bán kính chấm thường [CẦN XÁC NHẬN: spec không nêu bán kính chấm không phải frame hiện tại]."
+        }
+      ],
+      "expected_result": "1. Chấm frame hiện tại 10:00 có bán kính 5 px.\n2. Chấm 12:00 nhỏ hơn chấm 10:00, bán kính [CẦN XÁC NHẬN].",
+      "source_refs": [
+        "§AI01BANG.3.1-p6"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-008-02",
+      "title": "Chấm frame hiện tại có vòng trắng mảnh và vòng ngoài cùng màu chấm",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-008"
+      ],
+      "covers": [
+        "BR-AI01BANG-TIMELINE-008-2",
+        "BR-AI01BANG-TIMELINE-008-3"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Quan sát trực tiếp cấu trúc vòng (phóng to chấm) theo spec",
+      "preconditions": [
+        "Module AI-01 được chọn. Well 01, dish TL3 DISH5.",
+        "Frame 10:00 có 1 region hiển thị (A) trên slice 30; đang ở frame 10:00."
+      ],
+      "test_data": [
+        "Frame hiện tại: 10:00, màu nhãn PN theo bảng màu chung §3.5"
+      ],
+      "steps": [
+        {
+          "action": "Phóng to chấm 10:00 trên label lane (zoom hệ thống hoặc chụp màn hình rồi phóng to).",
+          "expected": "Phần trong của chấm là màu PN; bao quanh là một vòng trắng mảnh; ngoài cùng là một vòng màu PN. Độ dày vòng trắng và vòng ngoài [CẦN XÁC NHẬN: spec không nêu độ dày các vòng]."
+        },
+        {
+          "action": "Quan sát đường viền nhìn thấy được của chấm 10:00.",
+          "expected": "Đường viền nhìn thấy được là màu PN, không phải màu trắng."
+        }
+      ],
+      "expected_result": "1. Chấm 10:00 gồm: phần trong màu PN, một vòng trắng mảnh, vòng ngoài cùng màu PN; độ dày [CẦN XÁC NHẬN].\n2. Đường viền nhìn thấy được là màu PN.",
+      "source_refs": [
+        "§AI01BANG.3.1-p6"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-008-03",
+      "title": "Khi đổi frame bằng phím →, kiểu chấm lớn chuyển sang frame mới",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-008"
+      ],
+      "covers": [
+        "AC-AI01BANG-TIMELINE-008-2"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Chuyển trạng thái (frame hiện tại A → B → A)",
+      "preconditions": [
+        "Module AI-01 được chọn. Well 01, dish TL3 DISH5.",
+        "Frame 10:00 có 1 region (A) trên slice 30; frame 12:00 có 1 region (B) trên slice 30.",
+        "Đang ở frame 10:00."
+      ],
+      "test_data": [
+        "Frame 10:00 (region A), frame 12:00 (region B)"
+      ],
+      "steps": [
+        {
+          "action": "Nhấn → để sang frame 12:00.",
+          "expected": "Chấm 12:00 là chấm lớn bán kính 5 px có vòng; chấm 10:00 trở về kích thước chấm thường."
+        },
+        {
+          "action": "Nhấn ← để quay về frame 10:00.",
+          "expected": "Chấm 10:00 là chấm lớn bán kính 5 px có vòng; chấm 12:00 trở về kích thước chấm thường."
+        }
+      ],
+      "expected_result": "1. Chấm lớn chuyển sang 12:00; 10:00 về chấm thường.\n2. Chấm lớn quay về 10:00; 12:00 về chấm thường.",
+      "source_refs": [
+        "§AI01BANG.3.1-p4",
+        "§AI01BANG.3.1-p6"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-008-04",
+      "title": "Frame hiện tại có nhiều region trên nhiều slice chỉ có một chấm lớn",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-008",
+        "REQ-AI01BANG-TIMELINE-006"
+      ],
+      "covers": [
+        "BR-AI01BANG-TIMELINE-008-1",
+        "AC-AI01BANG-TIMELINE-008-1",
+        "AC-AI01BANG-TIMELINE-006-2"
+      ],
+      "type": "happy",
+      "priority": "medium",
+      "technique": "EP (nhiều record trên một frame) + kết hợp với quy tắc một chấm mỗi frame",
+      "preconditions": [
+        "Module AI-01 được chọn. Well 01, dish TL3 DISH5.",
+        "Frame 10:00 có 3 region hiển thị: A, B trên slice 30; C trên slice 31.",
+        "Đang ở frame 10:00, slice 30."
+      ],
+      "test_data": [
+        "Frame 10:00: region A (slice 30), region B (slice 30), region C (slice 31)"
+      ],
+      "steps": [
+        {
+          "action": "Nhìn label lane tại frame 10:00.",
+          "expected": "Chỉ có 1 chấm tại 10:00, bán kính 5 px, có vòng; không có chấm thứ hai ở cùng frame."
+        }
+      ],
+      "expected_result": "Đúng 1 chấm lớn bán kính 5 px tại 10:00 (không tách thành 3 chấm theo region hay slice).",
+      "source_refs": [
+        "§AI01BANG.3.1-p4",
+        "§AI01BANG.3.1-p6"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-008-05",
+      "title": "Frame hiện tại có region nhưng tất cả đang ẩn: không có chấm lớn",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-008"
+      ],
+      "covers": [
+        "BR-AI01BANG-TIMELINE-008-1"
+      ],
+      "type": "negative",
+      "priority": "medium",
+      "technique": "EP (lớp không hợp lệ: không có region hiển thị tại frame hiện tại)",
+      "preconditions": [
+        "Module AI-01 được chọn. Well 01, dish TL3 DISH5.",
+        "Frame 10:00 có 2 region (A, B), cả hai đã bị ẩn bằng icon mắt.",
+        "Đang ở frame 10:00."
+      ],
+      "test_data": [
+        "Frame 10:00: region A (ẩn), region B (ẩn)"
+      ],
+      "steps": [
+        {
+          "action": "Nhìn label lane tại frame 10:00.",
+          "expected": "Không có chấm nào tại 10:00 (không chấm lớn, không chấm thường)."
+        }
+      ],
+      "expected_result": "Không có chấm tại frame 10:00; không vẽ chấm lớn vì không có region hiển thị.",
+      "source_refs": [
+        "§AI01BANG.3.1-p4",
+        "§AI01BANG.3.1-p6"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-008-06",
+      "title": "Annotator chọn hàng bảng để nhảy frame, chấm lớn chuyển theo frame mới",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-008"
+      ],
+      "covers": [
+        "AC-AI01BANG-TIMELINE-008-2"
+      ],
+      "type": "authorization",
+      "priority": "medium",
+      "technique": "Phân quyền: vai trò Người dùng (annotator) được phép click hàng bảng để nhảy frame",
+      "preconditions": [
+        "Module AI-01 được chọn, người dùng đăng nhập với vai trò Người dùng (annotator). Well 01, dish TL3 DISH5.",
+        "Frame 10:00 có region A; frame 12:00 có region B (hàng B trong bảng Feedback).",
+        "Đang ở frame 10:00."
+      ],
+      "test_data": [
+        "Hàng B trong Feedback table (frame 12:00, slice 30)"
+      ],
+      "steps": [
+        {
+          "action": "Click hàng B trong Feedback table.",
+          "expected": "Frame chuyển sang 12:00; chấm 12:00 là chấm lớn bán kính 5 px có vòng; chấm 10:00 về chấm thường."
+        }
+      ],
+      "expected_result": "Sau khi click hàng B, chấm lớn nằm ở 12:00 và chấm 10:00 trở về kích thước thường.",
+      "source_refs": [
+        "§AI01BANG.3.1-p6",
+        "§AI01BANG.3.1-p4"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-008-07",
+      "title": "Esc khi đang kéo marker: chấm lớn trở về frame trước khi nhấn",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-008"
+      ],
+      "covers": [
+        "AC-AI01BANG-TIMELINE-008-2"
+      ],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "Chuyển trạng thái: đang kéo marker → huỷ bằng Esc",
+      "preconditions": [
+        "Module AI-01 được chọn. Well 01, dish TL3 DISH5.",
+        "Frame 10:00 có region A; frame 12:00 có region B.",
+        "Đang ở frame 10:00 (frame trước khi nhấn)."
+      ],
+      "test_data": [
+        "Marker đang ở 10:00; kéo marker tới 12:00"
+      ],
+      "steps": [
+        {
+          "action": "Nhấn giữ marker frame hiện tại 10:00 và kéo sang 12:00 (chưa thả chuột).",
+          "expected": "Chấm lớn theo marker tại 12:00 (frame đã snap); chấm 10:00 về chấm thường."
+        },
+        {
+          "action": "Nhấn Esc khi đang kéo.",
+          "expected": "Marker quay về 10:00; chấm lớn quay về 10:00; chấm 12:00 về chấm thường."
+        }
+      ],
+      "expected_result": "1. Chấm lớn theo marker tới 12:00 khi đang kéo.\n2. Esc: chấm lớn và marker quay về 10:00, 12:00 về chấm thường.",
+      "source_refs": [
+        "§AI01BANG.3.1-p4"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-008-08",
+      "title": "Xóa region cuối cùng của frame hiện tại: chấm lớn biến mất, Undo khôi phục",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-008"
+      ],
+      "covers": [
+        "BR-AI01BANG-TIMELINE-008-1",
+        "AC-AI01BANG-TIMELINE-008-1"
+      ],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "Chuyển trạng thái dữ liệu: có region → không region → Undo về có region",
+      "preconditions": [
+        "Module AI-01 được chọn. Well 01, dish TL3 DISH5.",
+        "Frame 10:00 chỉ có 1 region hiển thị (A) trên slice 30.",
+        "Đang ở frame 10:00."
+      ],
+      "test_data": [
+        "Frame 10:00: region A (slice 30) là region duy nhất"
+      ],
+      "steps": [
+        {
+          "action": "Click hàng A trong Feedback table, rồi bấm thùng rác của hàng A.",
+          "expected": "Hàng A và region A bị xóa; không còn chấm tại 10:00; toast có Undo."
+        },
+        {
+          "action": "Nhấn Ctrl+Z.",
+          "expected": "Region A quay lại; chấm 10:00 là chấm lớn bán kính 5 px có vòng."
+        }
+      ],
+      "expected_result": "1. Sau khi xóa, không còn chấm tại 10:00.\n2. Sau Ctrl+Z, chấm 10:00 là chấm lớn bán kính 5 px có vòng.",
+      "source_refs": [
+        "§AI01BANG.3.1-p4",
+        "§AI01BANG.3.1-p6"
+      ]
+    }
+  ],
+  "not_applicable": [
+    {
+      "type": "boundary",
+      "reason": "Requirement không có giới hạn số, độ dài hay thời gian có khoảng min/max để phân tích biên. Giá trị 5 px (BR-1) là kích thước cố định, được kiểm trực tiếp ở TC-AI01BANG-TIMELINE-008-01. Bán kính chấm thường và độ dày vòng chưa có trong spec (ambiguities), nên không thể xác định biên."
+    }
+  ]
+}

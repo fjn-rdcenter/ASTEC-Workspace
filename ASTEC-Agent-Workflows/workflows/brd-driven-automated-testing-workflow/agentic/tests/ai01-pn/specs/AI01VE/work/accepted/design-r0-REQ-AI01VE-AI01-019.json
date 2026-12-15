@@ -1,0 +1,677 @@
+{
+  "req_id": "REQ-AI01VE-AI01-019",
+  "test_cases": [
+    {
+      "id": "TC-AI01VE-AI01-019-01",
+      "title": "Ctrl+V sau khi copy 3 region tạo 3 region mới trên cùng frame + slice",
+      "req_ids": [
+        "REQ-AI01VE-AI01-019"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-019-1",
+        "BR-AI01VE-AI01-019-2",
+        "AC-AI01VE-AI01-019-1"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Luồng chính",
+      "preconditions": [
+        "Đang ở module AI-01, frame 10:00 slice 30 có 3 region A, B, C (không chồng nhau, Source = Manual).",
+        "Đã chọn 3 region A, B, C (cách chọn nhiều region chưa được spec nêu, xem ambiguities)."
+      ],
+      "test_data": [
+        "Frame 10:00, slice 30; bảng có 3 hàng: A (#1), B (#2), C (#3)."
+      ],
+      "steps": [
+        {
+          "action": "Nhấn Ctrl+C khi cả 3 region A, B, C đang được chọn.",
+          "expected": "A, B, C không đổi hình, nhãn, vị trí."
+        },
+        {
+          "action": "Nhấn Ctrl+V trên frame 10:00, slice 30.",
+          "expected": "Có 3 region mới trên frame 10:00 slice 30; bảng tăng từ 3 lên 6 hàng."
+        }
+      ],
+      "expected_result": "Có đúng 3 region mới (ID mới) trên frame 10:00 slice 30; bảng tăng từ 3 lên 6 hàng; A, B, C không đổi.",
+      "source_refs": [
+        "§AI01VE.5.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-019-02",
+      "title": "Ctrl+V nhiều region là một bước undo tên 'Paste 3 regions'",
+      "req_ids": [
+        "REQ-AI01VE-AI01-019"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-019-2",
+        "AC-AI01VE-AI01-019-1"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Luồng chính, kiểm undo",
+      "preconditions": [
+        "Đang ở module AI-01, frame 10:00 slice 30 có A, B, C; đã chọn A, B, C và Ctrl+C.",
+        "Vừa Ctrl+V tạo 3 region mới trên frame 10:00 slice 30."
+      ],
+      "test_data": [
+        "Region mới: A', B', C'."
+      ],
+      "steps": [
+        {
+          "action": "Quan sát toast hoặc tên bước undo sau Ctrl+V.",
+          "expected": "[CẦN XÁC NHẬN] Spec chưa nêu toast khi dán nhiều region; tên bước undo là 'Paste 3 regions'."
+        },
+        {
+          "action": "Nhấn Ctrl+Z một lần.",
+          "expected": "Cả 3 region A', B', C' bị gỡ cùng lúc; A, B, C còn nguyên."
+        }
+      ],
+      "expected_result": "Tên bước undo là 'Paste 3 regions'; một lần Ctrl+Z gỡ cả 3 region mới, A, B, C còn nguyên.",
+      "source_refs": [
+        "§AI01VE.5.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-019-03",
+      "title": "Menu bảng 'Copy 3 regions' sao chép đúng 3 region đã chọn",
+      "req_ids": [
+        "REQ-AI01VE-AI01-019"
+      ],
+      "covers": [
+        "AC-AI01VE-AI01-019-2",
+        "BR-AI01VE-AI01-019-1"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Luồng chính (thao tác qua menu)",
+      "preconditions": [
+        "Đang ở module AI-01, frame 10:00 slice 30 có 3 region A, B, C; đã chọn cả 3."
+      ],
+      "test_data": [
+        "Hàng bảng A (#1), B (#2), C (#3)."
+      ],
+      "steps": [
+        {
+          "action": "Chuột phải lên một hàng trong bảng để mở menu bảng.",
+          "expected": "Menu bảng có mục 'Copy 3 regions'."
+        },
+        {
+          "action": "Chọn 'Copy 3 regions', rồi nhấn Ctrl+V trên frame 10:00 slice 30.",
+          "expected": "Dán đủ 3 region mới, giống kết quả Ctrl+C."
+        }
+      ],
+      "expected_result": "Menu bảng có 'Copy 3 regions' với n = 3 (số region đã chọn); chọn mục này rồi Ctrl+V dán đủ 3 region.",
+      "source_refs": [
+        "§AI01VE.5.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-019-04",
+      "title": "Menu bảng khi chỉ chọn 1 region (n = 1): nhãn mục menu",
+      "req_ids": [
+        "REQ-AI01VE-AI01-019"
+      ],
+      "covers": [
+        "AC-AI01VE-AI01-019-2"
+      ],
+      "type": "boundary",
+      "priority": "medium",
+      "technique": "BVA: n = 1 (biên dưới của số region được chọn)",
+      "preconditions": [
+        "Đang ở module AI-01, frame 10:00 slice 30 có 3 region A, B, C; chỉ chọn A."
+      ],
+      "test_data": [
+        "Hàng bảng A (#1)."
+      ],
+      "steps": [
+        {
+          "action": "Chuột phải lên hàng A trong bảng.",
+          "expected": "[CẦN XÁC NHẬN] Nhãn mục menu khi n = 1: spec chỉ nêu dạng 'Copy n regions' với n = số region đã chọn."
+        },
+        {
+          "action": "Chọn mục copy của menu, rồi nhấn Ctrl+V trên frame 10:00 slice 30.",
+          "expected": "Dán đúng 1 region mới."
+        }
+      ],
+      "expected_result": "Mục menu có n = 1 theo quy tắc n = số region đã chọn; nhãn số ít [CẦN XÁC NHẬN]. Dán tạo đúng 1 region mới.",
+      "source_refs": [
+        "§AI01VE.5.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-019-05",
+      "title": "Sao chép nhiều region theo thứ tự bảng, không theo thứ tự chọn",
+      "req_ids": [
+        "REQ-AI01VE-AI01-019"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-019-1"
+      ],
+      "type": "happy",
+      "priority": "medium",
+      "technique": "Luồng chính, kiểm thứ tự",
+      "preconditions": [
+        "Đang ở module AI-01, frame 10:00 slice 30 có 3 region: hàng #1 = A, #2 = B, #3 = C."
+      ],
+      "test_data": [
+        "Thứ tự chọn: C trước, rồi A, rồi B."
+      ],
+      "steps": [
+        {
+          "action": "Chọn lần lượt C, A, B để có cả 3 region được chọn, rồi nhấn Ctrl+C.",
+          "expected": "Cả 3 region được chọn; A, B, C không đổi."
+        },
+        {
+          "action": "Nhấn Ctrl+V trên frame 10:00 slice 30 và đọc thứ tự các hàng mới trong bảng.",
+          "expected": "Có 3 region mới; thứ tự hàng mới: [CẦN XÁC NHẬN] (spec chỉ nêu thứ tự bảng khi sao chép)."
+        }
+      ],
+      "expected_result": "Ba region được sao chép theo thứ tự bảng A, B, C, không theo thứ tự chọn; thứ tự các hàng mới sau dán [CẦN XÁC NHẬN].",
+      "source_refs": [
+        "§AI01VE.5.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-019-06",
+      "title": "Dán nhiều region cùng frame + slice: mỗi region lệch +10 px theo x và y",
+      "req_ids": [
+        "REQ-AI01VE-AI01-019"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-019-3"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Luồng chính",
+      "preconditions": [
+        "Đang ở module AI-01, frame 10:00 slice 30 có A, B, C; đã chọn cả 3 và Ctrl+C."
+      ],
+      "test_data": [
+        "Đỉnh đầu của A (100, 200) px ảnh; của B (400, 200) px ảnh; của C (250, 500) px ảnh."
+      ],
+      "steps": [
+        {
+          "action": "Nhấn Ctrl+V trên cùng frame 10:00 slice 30.",
+          "expected": "Có 3 region mới A', B', C'."
+        },
+        {
+          "action": "Đọc đỉnh đầu của A', B', C'.",
+          "expected": "A' (110, 210), B' (410, 210), C' (260, 510) px ảnh."
+        }
+      ],
+      "expected_result": "Mỗi region dán có tọa độ bằng nguồn cộng (+10 px, +10 px): A' (110, 210), B' (410, 210), C' (260, 510) px ảnh, theo quy tắc dán một region.",
+      "source_refs": [
+        "§AI01VE.5.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-019-07",
+      "title": "Chế độ composite: mỗi region dán giữ slice của region nguồn",
+      "req_ids": [
+        "REQ-AI01VE-AI01-019"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-019-3"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Luồng chính, chế độ composite",
+      "preconditions": [
+        "Chế độ composite đang bật; frame 10:00 có A ở slice 30 và B ở slice 31; đã chọn A, B và Ctrl+C."
+      ],
+      "test_data": [
+        "Frame hiện tại sau khi chuyển: 12:00 (khác frame nguồn 10:00)."
+      ],
+      "steps": [
+        {
+          "action": "Chuyển sang frame 12:00 và nhấn Ctrl+V.",
+          "expected": "Có 2 region mới ở frame 12:00."
+        },
+        {
+          "action": "Kiểm slice của từng region mới.",
+          "expected": "A' ở slice 30; B' ở slice 31."
+        }
+      ],
+      "expected_result": "A' được dán ở frame 12:00 slice 30 và B' ở frame 12:00 slice 31 (frame hiện tại, slice của từng region nguồn).",
+      "source_refs": [
+        "§AI01VE.5.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-019-08",
+      "title": "Dán nhiều region từ nguồn Auto: Source = Manual, không có ai_original",
+      "req_ids": [
+        "REQ-AI01VE-AI01-019"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-019-3"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Luồng chính, chuyển đổi nguồn",
+      "preconditions": [
+        "Đang ở module AI-01, frame 10:00 slice 30 có A, B với Source = Auto (sau 'Sync AI Data'); đã chọn A, B và Ctrl+C."
+      ],
+      "test_data": [
+        "Dish TL3 DISH5, well 01."
+      ],
+      "steps": [
+        {
+          "action": "Nhấn Ctrl+V trên frame 10:00 slice 30.",
+          "expected": "Có 2 region mới A', B'."
+        },
+        {
+          "action": "Kiểm Source và ai_original của A', B'; kiểm A, B gốc.",
+          "expected": "A', B' có Source = Manual và không có ai_original; A, B vẫn Source = Auto."
+        }
+      ],
+      "expected_result": "Hai region dán có Source = Manual, không có ai_original; A, B gốc vẫn Source = Auto.",
+      "source_refs": [
+        "§AI01VE.5.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-019-09",
+      "title": "Dán nhiều region sang frame khác: giữ tọa độ ảnh, không lệch +10 px",
+      "req_ids": [
+        "REQ-AI01VE-AI01-019"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-019-3"
+      ],
+      "type": "happy",
+      "priority": "medium",
+      "technique": "Luồng chính, khác frame",
+      "preconditions": [
+        "Frame 10:00 slice 30 có A, B; đã chọn A, B và Ctrl+C. Frame 12:00 slice 30 chưa có region."
+      ],
+      "test_data": [
+        "Đỉnh đầu của A (100, 200) px ảnh; của B (400, 200) px ảnh."
+      ],
+      "steps": [
+        {
+          "action": "Chuyển sang frame 12:00 slice 30 và nhấn Ctrl+V.",
+          "expected": "Có 2 region mới A', B' ở frame 12:00 slice 30."
+        },
+        {
+          "action": "Đọc đỉnh đầu của A', B'.",
+          "expected": "A' (100, 200), B' (400, 200) px ảnh (không lệch)."
+        }
+      ],
+      "expected_result": "Các region dán ở frame 12:00 slice 30 có cùng tọa độ ảnh với nguồn, không cộng 10 px.",
+      "source_refs": [
+        "§AI01VE.5.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-019-10",
+      "title": "Dán 3 region, 1 region ra ngoài ảnh: dán 2 và hiện gợi ý '2 of 3 regions pasted – 1 outside the image'",
+      "req_ids": [
+        "REQ-AI01VE-AI01-019"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-019-4",
+        "AC-AI01VE-AI01-019-3"
+      ],
+      "type": "negative",
+      "priority": "high",
+      "technique": "Error guessing: một region vi phạm giới hạn ảnh",
+      "preconditions": [
+        "Frame 10:00 slice 30 có A, B, C; đã chọn cả 3 và Ctrl+C. A, B nằm trong ảnh; C sát mép phải ảnh."
+      ],
+      "test_data": [
+        "Ảnh 1024 × 1024 px. Đỉnh đầu A (100, 200), B (400, 200), C có x lớn nhất 1015 px (sau +10 px = 1025 px, ra ngoài ảnh)."
+      ],
+      "steps": [
+        {
+          "action": "Nhấn Ctrl+V trên frame 10:00 slice 30.",
+          "expected": "Chỉ 2 region A', B' được dán; C' không được tạo."
+        },
+        {
+          "action": "Đọc gợi ý hiện trên ảnh.",
+          "expected": "Hiện gợi ý '2 of 3 regions pasted – 1 outside the image'."
+        }
+      ],
+      "expected_result": "Dán được 2 region (A', B'), không tạo C'; hiện gợi ý đúng '2 of 3 regions pasted – 1 outside the image'.",
+      "source_refs": [
+        "§AI01VE.5.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-019-11",
+      "title": "Dán 3 region đều ra ngoài ảnh: không tạo region nào, gợi ý theo dạng '0 of 3'",
+      "req_ids": [
+        "REQ-AI01VE-AI01-019"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-019-4"
+      ],
+      "type": "boundary",
+      "priority": "medium",
+      "technique": "BVA: số region ra ngoài = n (biên trên)",
+      "preconditions": [
+        "Frame 10:00 slice 30 có A, B, C; cả 3 region có đỉnh x lớn nhất sau khi +10 px vượt ảnh; đã chọn cả 3 và Ctrl+C."
+      ],
+      "test_data": [
+        "Ảnh 1024 × 1024 px; x lớn nhất của A, B, C lần lượt 1015, 1016, 1018 px."
+      ],
+      "steps": [
+        {
+          "action": "Nhấn Ctrl+V trên frame 10:00 slice 30.",
+          "expected": "Không region mới nào được tạo; bảng và ảnh không đổi."
+        },
+        {
+          "action": "Đọc gợi ý hiện trên ảnh.",
+          "expected": "[CẦN XÁC NHẬN] Nội dung gợi ý khi 0 of 3 region được dán (spec chưa nêu, xem Q-AI01VE-009)."
+        }
+      ],
+      "expected_result": "Không tạo region nào; gợi ý khi cả 3 region đều ra ngoài [CẦN XÁC NHẬN].",
+      "source_refs": [
+        "§AI01VE.5.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-019-12",
+      "title": "Ranh giới +10 px: đỉnh cách mép 11 px được dán; đỉnh đúng mép sau dịch cần xác nhận",
+      "req_ids": [
+        "REQ-AI01VE-AI01-019"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-019-3",
+        "BR-AI01VE-AI01-019-4"
+      ],
+      "type": "boundary",
+      "priority": "medium",
+      "technique": "BVA: khoảng cách đỉnh tới mép phải sau dịch +10 px = 1 px trong ảnh và = 0 px (mép)",
+      "preconditions": [
+        "Frame 10:00 slice 30 có A và B; đã chọn A, B và Ctrl+C. Cùng frame + slice nên áp dụng +10 px."
+      ],
+      "test_data": [
+        "Ảnh 1024 × 1024 px (pixel cuối x = 1023). A có x lớn nhất 1013 px (sau +10 = 1023, trong ảnh). B có x lớn nhất 1014 px (sau +10 = 1024, đúng mép)."
+      ],
+      "steps": [
+        {
+          "action": "Nhấn Ctrl+V trên cùng frame 10:00 slice 30.",
+          "expected": "A' được dán với x lớn nhất 1023 px."
+        },
+        {
+          "action": "Kiểm B' (đỉnh x = 1024 px, đúng mép ảnh).",
+          "expected": "[CẦN XÁC NHẬN] B' có được dán hay bị coi là ra ngoài ảnh; spec không nêu trường hợp đỉnh đúng mép."
+        }
+      ],
+      "expected_result": "A' được dán (đỉnh 1023 px trong ảnh). Với B' đúng mép (1024 px): [CẦN XÁC NHẬN] có được dán không và gợi ý theo kết quả đó.",
+      "source_refs": [
+        "§AI01VE.5.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-019-13",
+      "title": "Sau khi dán nhiều region: tất cả được chọn và không ở edit mode",
+      "req_ids": [
+        "REQ-AI01VE-AI01-019"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-019-5",
+        "AC-AI01VE-AI01-019-4"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Luồng chính, kiểm trạng thái sau dán",
+      "preconditions": [
+        "Frame 10:00 slice 30 có A, B, C đã copy; trước khi dán không có region nào được chọn."
+      ],
+      "test_data": [
+        "3 region dán: A', B', C'."
+      ],
+      "steps": [
+        {
+          "action": "Nhấn Ctrl+V dán 3 region.",
+          "expected": "Cả A', B', C' được chọn."
+        },
+        {
+          "action": "Quan sát xem region nào đang ở edit mode.",
+          "expected": "Không region nào ở edit mode."
+        }
+      ],
+      "expected_result": "Cả 3 region dán đều ở trạng thái được chọn, không region nào ở edit mode.",
+      "source_refs": [
+        "§AI01VE.5.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-019-14",
+      "title": "Copy đúng 1 region rồi dán: region mới được chọn và ở edit mode",
+      "req_ids": [
+        "REQ-AI01VE-AI01-019"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-019-6",
+        "AC-AI01VE-AI01-019-5"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Luồng chính, số region = 1",
+      "preconditions": [
+        "Frame 10:00 slice 30 có region A; chỉ chọn A."
+      ],
+      "test_data": [
+        "Region A, Source = Manual."
+      ],
+      "steps": [
+        {
+          "action": "Nhấn Ctrl+C rồi Ctrl+V.",
+          "expected": "Xuất hiện đúng 1 region mới A', lệch +10 px so với A."
+        },
+        {
+          "action": "Quan sát trạng thái của A'.",
+          "expected": "A' được chọn và ở edit mode."
+        }
+      ],
+      "expected_result": "Region mới A' được chọn và ở edit mode.",
+      "source_refs": [
+        "§AI01VE.5.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-019-15",
+      "title": "Vai trò Người dùng được phép sao chép và dán nhiều region",
+      "req_ids": [
+        "REQ-AI01VE-AI01-019"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-019-1",
+        "BR-AI01VE-AI01-019-2",
+        "AC-AI01VE-AI01-019-1"
+      ],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Phân quyền: vai trò được phép (Người dùng)",
+      "preconditions": [
+        "Đăng nhập với vai trò Người dùng (annotator), module AI-01, frame 10:00 slice 30 có 3 region A, B, C."
+      ],
+      "test_data": [
+        "Chọn A, B, C."
+      ],
+      "steps": [
+        {
+          "action": "Chọn A, B, C rồi nhấn Ctrl+C.",
+          "expected": "Thao tác được thực hiện, không bị chặn."
+        },
+        {
+          "action": "Nhấn Ctrl+V trên frame 10:00 slice 30.",
+          "expected": "Tạo 3 region mới; tên bước undo 'Paste 3 regions'."
+        }
+      ],
+      "expected_result": "Người dùng sao chép và dán được 3 region, không bị chặn; tên bước undo 'Paste 3 regions'.",
+      "source_refs": [
+        "§AI01VE.5.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-019-16",
+      "title": "Vai trò AI (nguồn Auto): quyền sao chép / dán nhiều region chưa được spec nêu",
+      "req_ids": [
+        "REQ-AI01VE-AI01-019"
+      ],
+      "covers": [],
+      "type": "authorization",
+      "priority": "medium",
+      "technique": "Phân quyền: vai trò liên quan không có hành động cấm được liệt kê",
+      "preconditions": [
+        "Ma trận vai trò có vai trò AI (nguồn Auto) với allowed_actions = 'Sinh region có Source = Auto' và denied_actions rỗng."
+      ],
+      "test_data": [
+        "Region do AI sinh, Source = Auto."
+      ],
+      "steps": [
+        {
+          "action": "Đối chiếu ma trận vai trò với hành động sao chép / dán nhiều region của AI.",
+          "expected": "[CẦN XÁC NHẬN] Spec không liệt kê hành động cấm cho AI; chưa xác định AI có bị chặn copy / paste hay không."
+        }
+      ],
+      "expected_result": "[CẦN XÁC NHẬN] Quyền của vai trò AI đối với sao chép / dán nhiều region (ma trận vai trò không liệt kê hành động cấm).",
+      "source_refs": [
+        "§AI01VE.5.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-019-17",
+      "title": "Đổi giếng hoặc dish sau khi copy nhiều region: clipboard bị xóa, Ctrl+V không làm gì",
+      "req_ids": [
+        "REQ-AI01VE-AI01-019",
+        "REQ-AI01VE-AI01-018"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-018-9",
+        "AC-AI01VE-AI01-018-7"
+      ],
+      "type": "exception",
+      "priority": "high",
+      "technique": "Chuyển trạng thái: clipboard qua đổi giếng",
+      "preconditions": [
+        "Module AI-01, well 01 có frame 10:00 slice 30 với A, B, C; đã chọn cả 3 và Ctrl+C (clipboard có 3 region)."
+      ],
+      "test_data": [
+        "Đổi sang well 02, rồi quay lại well 01."
+      ],
+      "steps": [
+        {
+          "action": "Chọn well 02 rồi quay lại well 01.",
+          "expected": "Clipboard đã bị xóa."
+        },
+        {
+          "action": "Nhấn Ctrl+V trên frame 10:00 slice 30.",
+          "expected": "Không tạo region nào, không có thay đổi."
+        }
+      ],
+      "expected_result": "Sau khi đổi giếng, Ctrl+V không tạo region nào (clipboard đã bị xóa, im lặng).",
+      "source_refs": [
+        "§AI01VE.5.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-019-18",
+      "title": "Xóa region nguồn sau khi copy nhiều region rồi Ctrl+V",
+      "req_ids": [
+        "REQ-AI01VE-AI01-019"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-019-1"
+      ],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "Dữ liệu thay đổi giữa copy và dán",
+      "preconditions": [
+        "Frame 10:00 slice 30 có A, B, C; đã chọn cả 3 và Ctrl+C."
+      ],
+      "test_data": [
+        "Xóa region A bằng phím Delete sau khi copy."
+      ],
+      "steps": [
+        {
+          "action": "Chọn A rồi nhấn Delete để xóa A.",
+          "expected": "A bị xóa khỏi ảnh và bảng."
+        },
+        {
+          "action": "Nhấn Ctrl+V trên frame 10:00 slice 30.",
+          "expected": "[CẦN XÁC NHẬN] Spec không nêu việc dán có còn dùng dữ liệu đã copy của A sau khi A bị xóa; nếu dán, A' giữ hình đã copy."
+        }
+      ],
+      "expected_result": "[CẦN XÁC NHẬN] Ảnh hưởng của việc xóa region nguồn sau khi copy nhiều region đến lần dán.",
+      "source_refs": [
+        "§AI01VE.5.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-019-19",
+      "title": "Dán nhiều region khi kích thước ảnh khác ảnh nguồn: không region nào được dán, không scale",
+      "req_ids": [
+        "REQ-AI01VE-AI01-019",
+        "REQ-AI01VE-AI01-018"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-019-3",
+        "BR-AI01VE-AI01-018-6"
+      ],
+      "type": "negative",
+      "priority": "medium",
+      "technique": "Error guessing: kích thước ảnh không khớp nguồn",
+      "preconditions": [
+        "Clipboard có 2 region A, B được copy từ ảnh 1024 × 1024 px; frame hiện tại là ảnh 1000 × 1000 px (khác kích thước nguồn)."
+      ],
+      "test_data": [
+        "Ảnh nguồn 1024 × 1024 px; ảnh hiện tại 1000 × 1000 px."
+      ],
+      "steps": [
+        {
+          "action": "Nhấn Ctrl+V trên frame hiện tại.",
+          "expected": "Không region nào được dán; không scale tọa độ, không cắt."
+        },
+        {
+          "action": "Đọc gợi ý hiện trên ảnh.",
+          "expected": "Hiện gợi ý ngoài ảnh; nội dung gợi ý khi nhiều region [CẦN XÁC NHẬN]."
+        }
+      ],
+      "expected_result": "Không region nào được dán, không scale; hiện gợi ý ngoài ảnh [CẦN XÁC NHẬN] (nội dung khi dán nhiều region).",
+      "source_refs": [
+        "§AI01VE.5.4-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-019-20",
+      "title": "Dán 3 region, 1 ra ngoài ảnh: tên bước undo khi số region được dán khác số region đã chọn",
+      "req_ids": [
+        "REQ-AI01VE-AI01-019"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-019-2",
+        "BR-AI01VE-AI01-019-4"
+      ],
+      "type": "boundary",
+      "priority": "medium",
+      "technique": "BVA: số region ra ngoài = 1 (biên dưới của nhóm có region bị bỏ)",
+      "preconditions": [
+        "Frame 10:00 slice 30 có A, B, C; C sát mép phải ảnh (x lớn nhất 1015 px, sau +10 px vượt ảnh); đã chọn cả 3 và Ctrl+C."
+      ],
+      "test_data": [
+        "Ảnh 1024 × 1024 px."
+      ],
+      "steps": [
+        {
+          "action": "Nhấn Ctrl+V trên frame 10:00 slice 30.",
+          "expected": "2 region A', B' được dán."
+        },
+        {
+          "action": "Kiểm tên bước undo (Ctrl+Z hoặc toast).",
+          "expected": "[CẦN XÁC NHẬN] Tên là 'Paste 2 regions' hay 'Paste 3 regions' khi có region bị bỏ (spec chỉ nêu 'Paste n regions')."
+        }
+      ],
+      "expected_result": "Hai region được dán trong một bước undo; tên bước undo [CẦN XÁC NHẬN].",
+      "source_refs": [
+        "§AI01VE.5.4-p1"
+      ]
+    }
+  ],
+  "not_applicable": []
+}

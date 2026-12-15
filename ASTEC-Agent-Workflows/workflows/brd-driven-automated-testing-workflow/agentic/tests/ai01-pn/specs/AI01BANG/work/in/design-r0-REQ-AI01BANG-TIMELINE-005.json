@@ -1,0 +1,191 @@
+{
+ "task_id": "design-r0-REQ-AI01BANG-TIMELINE-005",
+ "agent": "testgen:test-designer",
+ "run_dir": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01BANG",
+ "output": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01BANG\\work\\out\\design-r0-REQ-AI01BANG-TIMELINE-005.json",
+ "schema": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\schemas\\design_result.json",
+ "read": [
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01BANG\\context\\shared.md",
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01BANG\\spec_tagged.md",
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\templates\\testcases\\tc-ai-01-pn.json"
+ ],
+ "spec_id": "AI01BANG",
+ "context_hash": "c7bb568cc0dd6d901b545b578315698a60a0f2c04612650ad4f0e6a05837c506",
+ "extra_hash": "baa0e07a3481476f8c2221cf8bf24a8fc1ad078adc9768dd8b73ae9075edfc36",
+ "data": {
+  "requirement": {
+   "id": "REQ-AI01BANG-TIMELINE-005",
+   "title": "Đường dọc \"現在\" cắt toàn bộ timeline và không kéo được",
+   "type": "functional",
+   "module": "TIMELINE",
+   "description": "Một đường dọc \"現在\" đi qua toàn bộ chiều cao timeline; đường này không phải marker kéo thả.",
+   "source_refs": [
+    "§AI01BANG.3.1-p3",
+    "§AI01BANG.3.1-p4"
+   ],
+   "actors": [
+    "Người dùng (annotator)"
+   ],
+   "preconditions": [
+    "Timeline được hiển thị"
+   ],
+   "business_rules": [
+    {
+     "id": "BR-AI01BANG-TIMELINE-005-1",
+     "text": "Đường dọc \"現在\" cắt qua toàn bộ timeline."
+    },
+    {
+     "id": "BR-AI01BANG-TIMELINE-005-2",
+     "text": "Đường \"現在\" giữ nguyên khi có marker frame hiện tại và không kéo được."
+    }
+   ],
+   "acceptance_criteria": [
+    {
+     "id": "AC-AI01BANG-TIMELINE-005-1",
+     "text": "Đường \"現在\" chạy suốt chiều cao timeline."
+    },
+    {
+     "id": "AC-AI01BANG-TIMELINE-005-2",
+     "text": "Kéo thử đường \"現在\" không làm đổi frame hay vị trí đường."
+    }
+   ],
+   "related_req_ids": [
+    "REQ-AI01BANG-TIMELINE-001",
+    "REQ-AI01BANG-TIMELINE-013"
+   ],
+   "ambiguities": [
+    "Spec không định nghĩa \"現在\" tương ứng thời điểm nào (xem Q-002) nên chưa xác định được vị trí đường."
+   ]
+  },
+  "related_requirements": [
+   {
+    "id": "REQ-AI01BANG-TIMELINE-001",
+    "title": "Dải Legend và cờ \"現在\" của timeline",
+    "type": "functional",
+    "module": "TIMELINE",
+    "description": "Dải ngang trên cùng của timeline (Y 0–14 px) hiển thị chú thích màu của module đang chọn (AI-01) và cờ \"現在\" kèm số giờ.",
+    "source_refs": [
+     "§AI01BANG.3.1-p1",
+     "§AI01BANG.3.1-p2"
+    ],
+    "actors": [
+     "Người dùng (annotator)"
+    ],
+    "preconditions": [
+     "Tab Feedback > AI Annotation đang mở, module AI-01 PN được chọn",
+     "Giếng hiện tại có ít nhất một frame"
+    ],
+    "business_rules": [
+     {
+      "id": "BR-AI01BANG-TIMELINE-001-1",
+      "text": "Các dải ngang xếp từ trên xuống: Legend + cờ \"現在\" (Y 0–14 px), Label lane (Y 17–29 px), Phase band (Y 31–53 px), Image availability (Y 53–59 px), Hour axis (Y 62–80 px)."
+     },
+     {
+      "id": "BR-AI01BANG-TIMELINE-001-2",
+      "text": "Dải Legend hiển thị chú thích màu của module đang hoạt động."
+     },
+     {
+      "id": "BR-AI01BANG-TIMELINE-001-3",
+      "text": "Cờ \"現在\" có dạng `現在 : <hours>h`, ví dụ `現在 : 186h`."
+     }
+    ],
+    "acceptance_criteria": [
+     {
+      "id": "AC-AI01BANG-TIMELINE-001-1",
+      "text": "Với module AI-01, dải trên cùng hiển thị legend màu và cờ theo đúng định dạng `現在 : <hours>h`."
+     },
+     {
+      "id": "AC-AI01BANG-TIMELINE-001-2",
+      "text": "Năm dải được vẽ đúng thứ tự trên xuống và đúng khoảng Y quy định, không chồng lấn."
+     }
+    ],
+    "related_req_ids": [
+     "REQ-AI01BANG-TIMELINE-005"
+    ],
+    "ambiguities": [
+     "Spec không nêu nội dung cụ thể của legend cho AI-01 (ô màu nào, nhãn chữ gì).",
+     "Spec không nói giá trị <hours> trong cờ \"現在\" tính từ mốc nào (frame hiện tại hay thời gian thực), làm tròn thế nào."
+    ]
+   },
+   {
+    "id": "REQ-AI01BANG-TIMELINE-013",
+    "title": "Marker frame hiện tại",
+    "type": "functional",
+    "module": "TIMELINE",
+    "description": "Một đường dọc mảnh có tam giác nhỏ ở trên thể hiện frame đang hiển thị và theo mọi cách đổi frame.",
+    "source_refs": [
+     "§AI01BANG.3.1-p4"
+    ],
+    "actors": [
+     "Người dùng (annotator)"
+    ],
+    "preconditions": [
+     "Có frame hiện tại"
+    ],
+    "business_rules": [
+     {
+      "id": "BR-AI01BANG-TIMELINE-013-1",
+      "text": "Marker là đường dọc màu #333, dày 1.5 px, đi qua label lane và phase band, có tam giác nhỏ phía trên."
+     },
+     {
+      "id": "BR-AI01BANG-TIMELINE-013-2",
+      "text": "Marker theo mọi cách đổi frame khác (slider, ←/→, nhảy từ hàng của bảng)."
+     },
+     {
+      "id": "BR-AI01BANG-TIMELINE-013-3",
+      "text": "Các mark (chấm...) vẫn hiển thị dưới marker."
+     }
+    ],
+    "acceptance_criteria": [
+     {
+      "id": "AC-AI01BANG-TIMELINE-013-1",
+      "text": "Đổi frame bằng slider, phím ←/→ hoặc click hàng bảng: marker di chuyển tới frame mới."
+     },
+     {
+      "id": "AC-AI01BANG-TIMELINE-013-2",
+      "text": "Marker không che mất chấm mark ở cùng vị trí."
+     }
+    ],
+    "related_req_ids": [
+     "REQ-AI01BANG-TIMELINE-014",
+     "REQ-AI01BANG-TIMELINE-015",
+     "REQ-AI01BANG-TIMELINE-005"
+    ],
+    "ambiguities": []
+   }
+  ],
+  "role_matrix": [
+   {
+    "role": "Người dùng (annotator)",
+    "allowed_actions": [
+     "Hover timeline để xem tooltip",
+     "Click/nhấn trong phạm vi hợp lệ để nhảy tới frame gần nhất",
+     "Kéo marker frame hiện tại để scrub; Esc để huỷ kéo",
+     "Click hàng bảng để chọn và nhảy tới frame/slice; double-click để vào edit mode",
+     "Sửa region (kéo đỉnh, thêm đỉnh trên cạnh, Delete vertex bằng chuột phải) khi đang ở edit mode",
+     "Hide / Remove region bằng biểu tượng mắt / thùng rác"
+    ],
+    "denied_actions": [
+     "Click vào vùng mờ trước frame đầu / sau frame cuối (bị bỏ qua)",
+     "Kéo đường \"現在\" (không kéo được)",
+     "Sửa record không ở edit mode (chỉ record đang ở edit mode sửa được, §3.6)",
+     "Thao tác kéo vi phạm A-3 / A-5 (bị từ chối khi thả)"
+    ]
+   }
+  ],
+  "open_questions": [
+   {
+    "id": "Q-AI01BANG-002",
+    "question": "Cờ và đường \"現在\" biểu thị thời điểm nào (giờ thời gian thực, giờ của frame hiện tại hay mốc khác)? Số <hours> làm tròn thế nào?",
+    "source_refs": [
+     "§AI01BANG.3.1-p2",
+     "§AI01BANG.3.1-p3"
+    ],
+    "impacted_req_ids": [
+     "REQ-AI01BANG-TIMELINE-001",
+     "REQ-AI01BANG-TIMELINE-005"
+    ]
+   }
+  ]
+ }
+}

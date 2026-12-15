@@ -1,0 +1,460 @@
+{
+  "req_id": "REQ-AI01VE-AI01-002",
+  "test_cases": [
+    {
+      "id": "TC-AI01VE-AI01-002-01",
+      "title": "Hiển thị đúng 2 component và 1 annotation item của AI-01 PN",
+      "req_ids": [
+        "REQ-AI01VE-AI01-002"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-002-1",
+        "BR-AI01VE-AI01-002-2"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Kiểm tra theo danh sách cấu hình (exact match)",
+      "preconditions": [
+        "Mở module AI-01 PN"
+      ],
+      "test_data": [
+        "Module: AI-01 PN"
+      ],
+      "steps": [
+        {
+          "action": "Nhìn hàng Components trong khối Annotate.",
+          "expected": "Hàng Components có đúng 2 nút: Polygon, Key Point."
+        },
+        {
+          "action": "Nhìn hàng Annotation items trong khối Annotate.",
+          "expected": "Hàng Annotation items có đúng 1 chip: PN."
+        }
+      ],
+      "expected_result": "Components có đúng 2 nút Polygon, Key Point; Annotation items có đúng 1 chip PN; không có component hay nhãn nào khác.",
+      "source_refs": [
+        "§AI01VE.5.1-p1",
+        "§AI01VE.5.1-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-002-02",
+      "title": "Khi mở module chưa có component và nhãn nào được chọn",
+      "req_ids": [
+        "REQ-AI01VE-AI01-002"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-002-6",
+        "AC-AI01VE-AI01-002-1"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Kiểm tra trạng thái ban đầu",
+      "preconditions": [
+        "Chưa mở module AI-01 PN trong phiên làm việc hiện tại"
+      ],
+      "test_data": [
+        "Module: AI-01 PN"
+      ],
+      "steps": [
+        {
+          "action": "Mở module AI-01 PN.",
+          "expected": "Nút Polygon, nút Key Point và chip PN đều ở trạng thái chưa chọn (không nhấn)."
+        },
+        {
+          "action": "Quan sát toàn bộ hàng Components và hàng Annotation items.",
+          "expected": "Không có component hay nhãn nào đang được chọn."
+        }
+      ],
+      "expected_result": "Polygon, Key Point và chip PN đều ở trạng thái chưa chọn; không component và không nhãn nào được chọn.",
+      "source_refs": [
+        "§AI01VE.5.1-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-002-03",
+      "title": "Chọn Key Point khi đang chọn Polygon thì Polygon tự bỏ chọn",
+      "req_ids": [
+        "REQ-AI01VE-AI01-002"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-002-3",
+        "AC-AI01VE-AI01-002-2"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Chuyển trạng thái nhóm loại trừ",
+      "preconditions": [
+        "Mở module AI-01 PN, chưa chọn gì"
+      ],
+      "test_data": [
+        "Component: Polygon, sau đó Key Point"
+      ],
+      "steps": [
+        {
+          "action": "Bấm nút Polygon.",
+          "expected": "Polygon ở trạng thái chọn."
+        },
+        {
+          "action": "Bấm nút Key Point.",
+          "expected": "Key Point ở trạng thái chọn; Polygon ở trạng thái chưa chọn."
+        }
+      ],
+      "expected_result": "Chỉ Key Point được chọn; Polygon ở trạng thái chưa chọn.",
+      "source_refs": [
+        "§AI01VE.5.1-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-002-04",
+      "title": "Bấm lại component đang chọn thì bỏ chọn, không component nào được chọn",
+      "req_ids": [
+        "REQ-AI01VE-AI01-002"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-002-4",
+        "AC-AI01VE-AI01-002-3"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Chuyển trạng thái (toggle)",
+      "preconditions": [
+        "Mở module AI-01 PN, chưa chọn gì"
+      ],
+      "test_data": [
+        "Component: Polygon"
+      ],
+      "steps": [
+        {
+          "action": "Bấm nút Polygon.",
+          "expected": "Polygon ở trạng thái chọn."
+        },
+        {
+          "action": "Bấm lại nút Polygon.",
+          "expected": "Polygon ở trạng thái chưa chọn; Key Point cũng chưa chọn."
+        }
+      ],
+      "expected_result": "Polygon bỏ chọn; không component nào được chọn.",
+      "source_refs": [
+        "§AI01VE.5.1-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-002-05",
+      "title": "Chip PN bật ở lần bấm thứ nhất và tắt ở lần bấm thứ hai",
+      "req_ids": [
+        "REQ-AI01VE-AI01-002"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-002-5",
+        "AC-AI01VE-AI01-002-4"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Chuyển trạng thái (toggle 2 lần)",
+      "preconditions": [
+        "Mở module AI-01 PN, chip PN chưa chọn"
+      ],
+      "test_data": [
+        "Annotation item: PN"
+      ],
+      "steps": [
+        {
+          "action": "Bấm chip PN lần 1.",
+          "expected": "Chip PN ở trạng thái bật (đang chọn)."
+        },
+        {
+          "action": "Bấm chip PN lần 2.",
+          "expected": "Chip PN ở trạng thái tắt (chưa chọn)."
+        }
+      ],
+      "expected_result": "Lần 1 chip PN bật; lần 2 chip PN tắt.",
+      "source_refs": [
+        "§AI01VE.5.1-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-002-06",
+      "title": "Chọn component và chip PN cùng lúc, nhóm component không kéo theo chip PN",
+      "req_ids": [
+        "REQ-AI01VE-AI01-002"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-002-3",
+        "BR-AI01VE-AI01-002-5"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Bảng quyết định (component x annotation item)",
+      "preconditions": [
+        "Mở module AI-01 PN, chưa chọn gì"
+      ],
+      "test_data": [
+        "Component: Polygon, sau đó Key Point",
+        "Annotation item: PN"
+      ],
+      "steps": [
+        {
+          "action": "Bấm nút Polygon, rồi bấm chip PN.",
+          "expected": "Polygon và chip PN cùng ở trạng thái chọn."
+        },
+        {
+          "action": "Bấm nút Key Point.",
+          "expected": "Key Point được chọn, Polygon bỏ chọn; chip PN vẫn ở trạng thái chọn."
+        }
+      ],
+      "expected_result": "Polygon và PN có thể được chọn cùng lúc; khi đổi component, chip PN không bị bỏ chọn.",
+      "source_refs": [
+        "§AI01VE.5.1-p1",
+        "§AI01VE.5.1-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-002-07",
+      "title": "Khối Annotate đúng tiêu đề, bố cục và không có biểu tượng Copy / Download",
+      "req_ids": [
+        "REQ-AI01VE-AI01-002"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-002-7",
+        "AC-AI01VE-AI01-002-5"
+      ],
+      "type": "happy",
+      "priority": "low",
+      "technique": "Kiểm tra giao diện theo spec",
+      "preconditions": [
+        "Mở module AI-01 PN"
+      ],
+      "test_data": [
+        "Module: AI-01 PN"
+      ],
+      "steps": [
+        {
+          "action": "Nhìn tiêu đề của khối Annotate.",
+          "expected": "Tiêu đề khối là 'Annotate'."
+        },
+        {
+          "action": "Nhìn góc trên bên phải của khối Annotate.",
+          "expected": "Không có biểu tượng Copy hay Download."
+        },
+        {
+          "action": "Nhìn các hàng trong khối Annotate.",
+          "expected": "Có hàng 'Components' và hàng 'Annotation items', mỗi hàng gồm nhãn và hàng nút."
+        }
+      ],
+      "expected_result": "Tiêu đề khối là 'Annotate'; không có biểu tượng Copy / Download; hai hàng 'Components' và 'Annotation items' dạng nhãn + hàng nút.",
+      "source_refs": [
+        "§AI01VE.5.1-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-002-08",
+      "title": "Bật chip PN khi chưa chọn component thì component không bị ảnh hưởng",
+      "req_ids": [
+        "REQ-AI01VE-AI01-002"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-002-5"
+      ],
+      "type": "negative",
+      "priority": "medium",
+      "technique": "Error guessing (thao tác lệch thứ tự)",
+      "preconditions": [
+        "Mở module AI-01 PN, chưa chọn gì"
+      ],
+      "test_data": [
+        "Annotation item: PN"
+      ],
+      "steps": [
+        {
+          "action": "Bấm chip PN khi chưa chọn component nào.",
+          "expected": "Chip PN ở trạng thái bật."
+        },
+        {
+          "action": "Quan sát hàng Components.",
+          "expected": "Polygon và Key Point vẫn ở trạng thái chưa chọn."
+        }
+      ],
+      "expected_result": "Chip PN bật; Polygon và Key Point vẫn chưa chọn.",
+      "source_refs": [
+        "§AI01VE.5.1-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-002-09",
+      "title": "Số component đang chọn không bao giờ vượt quá 1 (BVA: 0, 1, không đạt 2)",
+      "req_ids": [
+        "REQ-AI01VE-AI01-002"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-002-3"
+      ],
+      "type": "boundary",
+      "priority": "high",
+      "technique": "BVA (min = 0, max = 1, max+1 = 2 phải không đạt được)",
+      "preconditions": [
+        "Mở module AI-01 PN, chưa chọn gì"
+      ],
+      "test_data": [
+        "Chuỗi bấm: Polygon, Key Point, Key Point, Polygon"
+      ],
+      "steps": [
+        {
+          "action": "Đếm số component đang chọn khi mở module.",
+          "expected": "0 component được chọn (min)."
+        },
+        {
+          "action": "Bấm Polygon.",
+          "expected": "1 component được chọn: Polygon (max)."
+        },
+        {
+          "action": "Bấm Key Point.",
+          "expected": "Vẫn 1 component: Key Point; Polygon bỏ chọn. Không có trạng thái 2 component cùng lúc (max+1)."
+        },
+        {
+          "action": "Bấm Key Point lần nữa, rồi bấm Polygon.",
+          "expected": "Sau Key Point lần nữa: 0 component. Sau Polygon: 1 component (Polygon)."
+        }
+      ],
+      "expected_result": "Số component đang chọn qua các bước là 0, 1, 1, 0, 1; không bao giờ là 2.",
+      "source_refs": [
+        "§AI01VE.5.1-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-002-10",
+      "title": "Người dùng (annotator) được chọn component và nhãn PN",
+      "req_ids": [
+        "REQ-AI01VE-AI01-002"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-002-3",
+        "BR-AI01VE-AI01-002-5"
+      ],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Phân quyền (vai trò Người dùng, quyền được phép)",
+      "preconditions": [
+        "Đăng nhập với vai trò Người dùng (annotator)",
+        "Mở module AI-01 PN"
+      ],
+      "test_data": [
+        "Component: Polygon, Key Point",
+        "Annotation item: PN"
+      ],
+      "steps": [
+        {
+          "action": "Bấm nút Polygon.",
+          "expected": "Polygon được chọn."
+        },
+        {
+          "action": "Bấm nút Key Point.",
+          "expected": "Key Point được chọn; Polygon bỏ chọn."
+        },
+        {
+          "action": "Bấm chip PN.",
+          "expected": "Chip PN bật."
+        }
+      ],
+      "expected_result": "Người dùng chọn được component (Polygon, Key Point) và nhãn PN; trạng thái hiển thị đúng sau mỗi thao tác.",
+      "source_refs": [
+        "§AI01VE.5.1-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-002-11",
+      "title": "AI (nguồn Auto) sinh region không làm thay đổi trạng thái chọn của người dùng",
+      "req_ids": [
+        "REQ-AI01VE-AI01-002"
+      ],
+      "covers": [],
+      "type": "authorization",
+      "priority": "medium",
+      "technique": "Phân quyền (vai trò AI, quyền được phép: sinh region Source = Auto)",
+      "preconditions": [
+        "Module AI-01 PN có region Source = Auto (AI đã sinh region)",
+        "Người dùng chưa chọn component và nhãn"
+      ],
+      "test_data": [
+        "Module: AI-01 PN",
+        "Region: Source = Auto"
+      ],
+      "steps": [
+        {
+          "action": "Mở module AI-01 PN có region Source = Auto, quan sát hàng Components và chip PN.",
+          "expected": "[CẦN XÁC NHẬN] Spec không nêu AI sinh region Source = Auto có làm thay đổi trạng thái chọn component/nhãn của người dùng hay không; chỉ nêu AI được sinh region Source = Auto."
+        }
+      ],
+      "expected_result": "[CẦN XÁC NHẬN] Spec không nêu tác động của AI (vai trò AI, quyền sinh region Source = Auto) lên trạng thái chọn component/nhãn; cần QA lead xác nhận kỳ vọng.",
+      "source_refs": [
+        "§AI01VE.5.1-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-002-12",
+      "title": "Mở lại module AI-01 PN thì không có component và nhãn nào được chọn",
+      "req_ids": [
+        "REQ-AI01VE-AI01-002"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-002-6",
+        "AC-AI01VE-AI01-002-1"
+      ],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "Chuyển trạng thái (mở lại module)",
+      "preconditions": [
+        "Ở module AI-01 PN đã chọn Polygon và chip PN"
+      ],
+      "test_data": [
+        "Module: AI-01 PN, sau đó AI-02 rồi quay lại AI-01 PN"
+      ],
+      "steps": [
+        {
+          "action": "Chuyển sang module AI-02.",
+          "expected": "Module AI-02 mở."
+        },
+        {
+          "action": "Quay lại module AI-01 PN.",
+          "expected": "Polygon, Key Point và chip PN đều ở trạng thái chưa chọn."
+        }
+      ],
+      "expected_result": "Khi mở lại module AI-01 PN, không component và không nhãn nào được chọn.",
+      "source_refs": [
+        "§AI01VE.5.1-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-002-13",
+      "title": "[CẦN XÁC NHẬN] Trạng thái chọn khi chuyển tab, giếng hoặc dish",
+      "req_ids": [
+        "REQ-AI01VE-AI01-002"
+      ],
+      "covers": [],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "Điểm mơ hồ của spec (error guessing)",
+      "preconditions": [
+        "Ở module AI-01 PN đã chọn Polygon và chip PN"
+      ],
+      "test_data": [
+        "Tab: Image, rồi quay lại Feedback",
+        "Well khác, rồi quay lại well hiện tại"
+      ],
+      "steps": [
+        {
+          "action": "Chuyển sang tab Image, rồi quay lại tab Feedback.",
+          "expected": "[CẦN XÁC NHẬN] Spec không nêu trạng thái chọn có được giữ khi chuyển tab; ghi nhận trạng thái thực tế."
+        },
+        {
+          "action": "Chọn well khác, rồi quay lại well hiện tại.",
+          "expected": "[CẦN XÁC NHẬN] Spec không nêu trạng thái chọn có được giữ khi chuyển giếng; ghi nhận trạng thái thực tế."
+        }
+      ],
+      "expected_result": "[CẦN XÁC NHẬN] Spec chưa nêu trạng thái chọn component/nhãn có được giữ khi chuyển tab, giếng hoặc dish hay không (xem điểm mơ hồ của REQ-AI01VE-AI01-002).",
+      "source_refs": [
+        "§AI01VE.5.1-p2"
+      ]
+    }
+  ],
+  "not_applicable": []
+}

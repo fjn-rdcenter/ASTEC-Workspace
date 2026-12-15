@@ -1,0 +1,303 @@
+{
+  "req_id": "REQ-AI01BANG-TIMELINE-005",
+  "test_cases": [
+    {
+      "id": "TC-AI01BANG-TIMELINE-005-01",
+      "title": "Đường 現在 chạy suốt chiều cao timeline qua mọi dải",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-005"
+      ],
+      "covers": [
+        "BR-AI01BANG-TIMELINE-005-1",
+        "AC-AI01BANG-TIMELINE-005-1"
+      ],
+      "type": "happy",
+      "priority": "low",
+      "technique": "Quan sát theo spec (kiểm hiển thị)",
+      "preconditions": [
+        "Timeline được hiển thị trong tab Feedback > AI Annotation",
+        "Module AI-01 PN được chọn",
+        "Giếng hiện tại có ít nhất một frame"
+      ],
+      "test_data": [
+        "Dish DISH5 (TL3), giếng 01, module AI-01 PN",
+        "Timeline 0–240 h, frame hiện tại 46:11"
+      ],
+      "steps": [
+        {
+          "action": "Quan sát toàn bộ chiều cao timeline, từ mép trên (Y 0) tới đáy dải Hour axis (Y 80).",
+          "expected": "Thấy một đường dọc 現在 chạy liên tục từ Y 0 tới Y 80."
+        },
+        {
+          "action": "Đối chiếu đường 現在 với từng dải: Legend + cờ, Label lane, Phase band, Image availability, Hour axis.",
+          "expected": "Đường 現在 cắt qua cả 5 dải, không dừng hoặc ngắt quãng ở dải nào."
+        },
+        {
+          "action": "Ghi vị trí x của đường 現在 và đối chiếu với các mốc giờ trên Hour axis.",
+          "expected": "[CẦN XÁC NHẬN] Vị trí x của đường 現在 tương ứng giờ nào; spec chưa định nghĩa 現在 là thời điểm nào (Q-AI01BANG-002)."
+        }
+      ],
+      "expected_result": "Đường 現在 chạy suốt chiều cao timeline (Y 0–80) và cắt qua cả 5 dải; [CẦN XÁC NHẬN] vị trí x của đường theo Q-AI01BANG-002.",
+      "source_refs": [
+        "§AI01BANG.3.1-p2",
+        "§AI01BANG.3.1-p3"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-005-02",
+      "title": "Đường 現在 cùng hiển thị với marker frame hiện tại",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-005"
+      ],
+      "covers": [
+        "BR-AI01BANG-TIMELINE-005-2"
+      ],
+      "type": "happy",
+      "priority": "medium",
+      "technique": "Quan sát theo spec (kiểm đồng thời hai thành phần)",
+      "preconditions": [
+        "Timeline được hiển thị, module AI-01 PN được chọn",
+        "Giếng 01 của dish DISH5 có frame hiện tại"
+      ],
+      "test_data": [
+        "Dish DISH5 (TL3), giếng 01, frame hiện tại 46:11"
+      ],
+      "steps": [
+        {
+          "action": "Chọn frame 46:11 bằng slider và quan sát timeline.",
+          "expected": "Hiển thị marker frame hiện tại (đường #333 dày 1.5 px có tam giác phía trên) và đường 現在 cùng lúc."
+        },
+        {
+          "action": "So sánh vị trí hai đường với trạng thái trước khi có marker.",
+          "expected": "Đường 現在 vẫn ở vị trí đã có, không bị marker thay thế hay che mất."
+        }
+      ],
+      "expected_result": "Đường 現在 và marker frame hiện tại cùng hiển thị; đường 現在 giữ nguyên vị trí, không bị marker thay thế.",
+      "source_refs": [
+        "§AI01BANG.3.1-p4"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-005-03",
+      "title": "Đổi frame bằng slider: đường 現在 đứng yên, marker di chuyển",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-005",
+        "REQ-AI01BANG-TIMELINE-013"
+      ],
+      "covers": [
+        "BR-AI01BANG-TIMELINE-005-2",
+        "AC-AI01BANG-TIMELINE-005-2",
+        "BR-AI01BANG-TIMELINE-013-2"
+      ],
+      "type": "happy",
+      "priority": "medium",
+      "technique": "Chuyển trạng thái (đổi frame)",
+      "preconditions": [
+        "Timeline đang hiển thị đường 現在 và marker frame hiện tại",
+        "Module AI-01 PN, giếng 01 của dish DISH5 (TL3)"
+      ],
+      "test_data": [
+        "Frame ban đầu 46:11, frame đích 68:00"
+      ],
+      "steps": [
+        {
+          "action": "Ghi lại vị trí x của đường 現在 và vị trí marker ở frame 46:11.",
+          "expected": "Ghi nhận: đường 現在 tại x0; marker tại frame 46:11."
+        },
+        {
+          "action": "Kéo slider frame sang 68:00.",
+          "expected": "Marker chuyển tới frame 68:00; đường 現在 vẫn ở x0 đã ghi."
+        }
+      ],
+      "expected_result": "Sau khi đổi frame bằng slider, marker chuyển tới frame 68:00 còn đường 現在 giữ nguyên vị trí x0.",
+      "source_refs": [
+        "§AI01BANG.3.1-p4"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-005-04",
+      "title": "Click trên đường 現在 không đổi vị trí đường",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-005"
+      ],
+      "covers": [
+        "BR-AI01BANG-TIMELINE-005-2"
+      ],
+      "type": "negative",
+      "priority": "medium",
+      "technique": "Error guessing (thao tác không hợp lệ trên đường 現在)",
+      "preconditions": [
+        "Timeline đang hiển thị, module AI-01 PN, giếng 01 của dish DISH5 (TL3)",
+        "Frame hiện tại 46:11, đường 現在 tại x0 đã ghi nhận"
+      ],
+      "test_data": [
+        "Click đơn (không kéo) tại đúng x0 trên đường 現在, trong vùng hợp lệ của timeline"
+      ],
+      "steps": [
+        {
+          "action": "Click một lần tại đúng vị trí đường 現在 (x0), không kéo.",
+          "expected": "[CẦN XÁC NHẬN] Click trên đường 現在 nhảy tới frame gần nhất hay bị bỏ qua; spec chưa nêu rõ đường 現在 có chặn click-to-navigate không."
+        },
+        {
+          "action": "Quan sát vị trí đường 現在 sau khi click.",
+          "expected": "Đường 現在 vẫn ở x0; không có đường nào được kéo theo chuột."
+        }
+      ],
+      "expected_result": "Đường 現在 vẫn ở vị trí x0 sau khi click; [CẦN XÁC NHẬN] hành vi chuyển frame khi click trúng đường 現在.",
+      "source_refs": [
+        "§AI01BANG.3.1-p3",
+        "§AI01BANG.3.1-p4"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-005-05",
+      "title": "Annotator kéo được marker frame hiện tại, còn đường 現在 thì không",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-005",
+        "REQ-AI01BANG-TIMELINE-013"
+      ],
+      "covers": [
+        "BR-AI01BANG-TIMELINE-013-2",
+        "BR-AI01BANG-TIMELINE-005-2"
+      ],
+      "type": "authorization",
+      "priority": "medium",
+      "technique": "Phân quyền (vai trò được phép)",
+      "preconditions": [
+        "Đăng nhập với vai trò Người dùng (annotator)",
+        "Tab Feedback > AI Annotation, module AI-01 PN, giếng 01 của dish DISH5 (TL3)",
+        "Frame hiện tại 46:11"
+      ],
+      "test_data": [
+        "Marker frame 46:11, kéo ngang qua 3 frame sang phải"
+      ],
+      "steps": [
+        {
+          "action": "Nhấn giữ marker frame hiện tại (đường #333) và kéo ngang qua 3 frame sang phải, rồi thả.",
+          "expected": "Marker theo con trỏ và snap tới frame gần nhất; frame hiện tại đổi theo marker."
+        },
+        {
+          "action": "Quan sát đường 現在 sau khi thả.",
+          "expected": "Đường 現在 vẫn ở vị trí cũ, không đổi."
+        }
+      ],
+      "expected_result": "Annotator kéo được marker và frame hiện tại đổi theo; đường 現在 không đổi vị trí.",
+      "source_refs": [
+        "§AI01BANG.3.1-p4"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-005-06",
+      "title": "Annotator bị chặn khi kéo đường 現在",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-005"
+      ],
+      "covers": [
+        "BR-AI01BANG-TIMELINE-005-2",
+        "AC-AI01BANG-TIMELINE-005-2"
+      ],
+      "type": "authorization",
+      "priority": "medium",
+      "technique": "Phân quyền (vai trò bị cấm)",
+      "preconditions": [
+        "Đăng nhập với vai trò Người dùng (annotator)",
+        "Tab Feedback > AI Annotation, module AI-01 PN, giếng 01 của dish DISH5 (TL3)",
+        "Frame hiện tại 46:11, đường 現在 tại x0 đã ghi nhận"
+      ],
+      "test_data": [
+        "Nhấn giữ đường 現在 tại x0, kéo sang phải 40 px trong vùng hợp lệ"
+      ],
+      "steps": [
+        {
+          "action": "Nhấn giữ đường 現在 (không phải marker) tại x0 và kéo sang phải 40 px, rồi thả.",
+          "expected": "Đường 現在 không theo con trỏ; không có thao tác kéo nào bắt đầu."
+        },
+        {
+          "action": "Quan sát frame hiện tại và vị trí đường 現在.",
+          "expected": "Frame vẫn 46:11, marker không đổi; đường 現在 vẫn ở x0."
+        }
+      ],
+      "expected_result": "Annotator không kéo được đường 現在: đường vẫn ở x0 và frame hiện tại vẫn 46:11.",
+      "source_refs": [
+        "§AI01BANG.3.1-p4"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-005-07",
+      "title": "Kéo marker đi qua đường 現在: đường 現在 không bị kéo theo",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-005",
+        "REQ-AI01BANG-TIMELINE-013"
+      ],
+      "covers": [
+        "BR-AI01BANG-TIMELINE-005-2",
+        "AC-AI01BANG-TIMELINE-005-2"
+      ],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "Trạng thái đồng thời (kéo đang diễn ra)",
+      "preconditions": [
+        "Timeline đang hiển thị đường 現在 và marker frame hiện tại",
+        "Module AI-01 PN, giếng 01 của dish DISH5 (TL3)",
+        "Frame hiện tại 46:11, đường 現在 tại x0 đã ghi nhận"
+      ],
+      "test_data": [
+        "Marker tại 46:11, kéo sang phải qua x0 rồi tới frame 68:00"
+      ],
+      "steps": [
+        {
+          "action": "Nhấn giữ marker tại 46:11 và bắt đầu kéo sang phải.",
+          "expected": "Marker bắt đầu theo con trỏ."
+        },
+        {
+          "action": "Kéo tiếp qua vị trí x0 của đường 現在 tới frame 68:00, rồi thả.",
+          "expected": "Marker tiếp tục theo con trỏ và kết thúc ở frame 68:00; đường 現在 vẫn ở x0."
+        }
+      ],
+      "expected_result": "Marker tiếp tục theo con trỏ tới frame 68:00 dù đi qua đường 現在; đường 現在 vẫn ở x0.",
+      "source_refs": [
+        "§AI01BANG.3.1-p4"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-005-08",
+      "title": "Giếng không có frame: đường 現在 hiển thị khi thiếu marker",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-005"
+      ],
+      "covers": [
+        "BR-AI01BANG-TIMELINE-005-2"
+      ],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "Trạng thái không hợp lệ (vi phạm precondition)",
+      "preconditions": [
+        "Timeline được hiển thị, module AI-01 PN được chọn",
+        "Giếng không có frame nào (vi phạm precondition 'Giếng hiện tại có ít nhất một frame')"
+      ],
+      "test_data": [
+        "Giếng 02 của dish DISH5 không có frame"
+      ],
+      "steps": [
+        {
+          "action": "Mở giếng 02 không có frame và quan sát timeline.",
+          "expected": "[CẦN XÁC NHẬN] Đường 現在 có hiển thị khi không có frame hiện tại hay không; spec không nêu."
+        },
+        {
+          "action": "Quan sát thông báo hoặc hành vi bất thường của timeline.",
+          "expected": "[CẦN XÁC NHẬN] Thông báo hoặc hành vi khi giếng không có frame; spec không nêu."
+        }
+      ],
+      "expected_result": "[CẦN XÁC NHẬN] Trạng thái đường 現在 và hành vi timeline khi giếng không có frame hiện tại.",
+      "source_refs": [
+        "§AI01BANG.3.1-p4"
+      ]
+    }
+  ],
+  "not_applicable": [
+    {
+      "type": "boundary",
+      "reason": "BR-AI01BANG-TIMELINE-005-1 và -2 cùng AC-AI01BANG-TIMELINE-005-1 và -2 không chứa giới hạn số, độ dài hay thời gian nào. Các giới hạn Y của dải thuộc REQ-AI01BANG-TIMELINE-001; khoảng hit area ±6 px của marker thuộc REQ-AI01BANG-TIMELINE-013. Không sinh case biên cho requirement này."
+    }
+  ]
+}

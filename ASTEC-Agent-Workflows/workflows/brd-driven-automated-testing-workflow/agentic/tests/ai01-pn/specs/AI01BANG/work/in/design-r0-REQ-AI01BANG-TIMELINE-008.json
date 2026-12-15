@@ -1,0 +1,147 @@
+{
+ "task_id": "design-r0-REQ-AI01BANG-TIMELINE-008",
+ "agent": "testgen:test-designer",
+ "run_dir": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01BANG",
+ "output": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01BANG\\work\\out\\design-r0-REQ-AI01BANG-TIMELINE-008.json",
+ "schema": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\schemas\\design_result.json",
+ "read": [
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01BANG\\context\\shared.md",
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01BANG\\spec_tagged.md",
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\templates\\testcases\\tc-ai-01-pn.json"
+ ],
+ "spec_id": "AI01BANG",
+ "context_hash": "c7bb568cc0dd6d901b545b578315698a60a0f2c04612650ad4f0e6a05837c506",
+ "extra_hash": "baa0e07a3481476f8c2221cf8bf24a8fc1ad078adc9768dd8b73ae9075edfc36",
+ "data": {
+  "requirement": {
+   "id": "REQ-AI01BANG-TIMELINE-008",
+   "title": "Chấm của frame hiện tại được vẽ lớn hơn kèm vòng",
+   "type": "functional",
+   "module": "TIMELINE",
+   "description": "Tại frame đang hiển thị, chấm AI-01 to hơn và có vòng trắng mảnh cùng vòng ngoài màu chấm.",
+   "source_refs": [
+    "§AI01BANG.3.1-p6"
+   ],
+   "actors": [
+    "Người dùng (annotator)"
+   ],
+   "preconditions": [
+    "Frame hiện tại có ≥ 1 region hiển thị"
+   ],
+   "business_rules": [
+    {
+     "id": "BR-AI01BANG-TIMELINE-008-1",
+     "text": "Chấm của frame hiện tại có bán kính 5 px."
+    },
+    {
+     "id": "BR-AI01BANG-TIMELINE-008-2",
+     "text": "Chấm có vòng trắng mảnh bên ngoài và một vòng ngoài cùng màu chấm."
+    },
+    {
+     "id": "BR-AI01BANG-TIMELINE-008-3",
+     "text": "Đường viền nhìn thấy được là màu chấm (làm rõ D-201)."
+    }
+   ],
+   "acceptance_criteria": [
+    {
+     "id": "AC-AI01BANG-TIMELINE-008-1",
+     "text": "Chấm ở frame hiện tại lớn hơn chấm ở các frame khác (bán kính 5 px)."
+    },
+    {
+     "id": "AC-AI01BANG-TIMELINE-008-2",
+     "text": "Khi đổi frame, kiểu chấm lớn chuyển sang frame mới."
+    }
+   ],
+   "related_req_ids": [
+    "REQ-AI01BANG-TIMELINE-006"
+   ],
+   "ambiguities": [
+    "Spec không nêu bán kính chấm thường và độ dày các vòng."
+   ]
+  },
+  "related_requirements": [
+   {
+    "id": "REQ-AI01BANG-TIMELINE-006",
+    "title": "Label lane: mỗi frame có ≥ 1 region hiển thị có một dấu chấm (AI-01)",
+    "type": "functional",
+    "module": "TIMELINE",
+    "description": "Label lane của AI-01 vẽ đúng một chấm màu nhãn tại mỗi frame có ít nhất một region hiển thị trên bất kỳ slice nào.",
+    "source_refs": [
+     "§AI01BANG.3.1-p4",
+     "§AI01BANG.3.1-p5",
+     "§AI01BANG.3.1-p6"
+    ],
+    "actors": [
+     "Người dùng (annotator)"
+    ],
+    "preconditions": [
+     "Module AI-01 được chọn"
+    ],
+    "business_rules": [
+     {
+      "id": "BR-AI01BANG-TIMELINE-006-1",
+      "text": "AI-01: chấm tròn đặc, màu nhãn theo bảng màu chung, tại mọi frame có ≥ 1 region (visible)."
+     },
+     {
+      "id": "BR-AI01BANG-TIMELINE-006-2",
+      "text": "Tính region trên bất kỳ slice nào của frame đó."
+     },
+     {
+      "id": "BR-AI01BANG-TIMELINE-006-3",
+      "text": "Nhiều record trên một frame vẫn chỉ một mark; tooltip hiển thị số lượng."
+     },
+     {
+      "id": "BR-AI01BANG-TIMELINE-006-4",
+      "text": "Frame không có record thì không hiển thị gì."
+     },
+     {
+      "id": "BR-AI01BANG-TIMELINE-006-5",
+      "text": "Không dùng một màu chung cho mọi module; màu theo nhãn/nhóm của bảng màu chung."
+     }
+    ],
+    "acceptance_criteria": [
+     {
+      "id": "AC-AI01BANG-TIMELINE-006-1",
+      "text": "Frame có 1 region trên 1 slice: có đúng 1 chấm."
+     },
+     {
+      "id": "AC-AI01BANG-TIMELINE-006-2",
+      "text": "Frame có nhiều region trên nhiều slice: vẫn đúng 1 chấm, tooltip hiển thị số lượng."
+     },
+     {
+      "id": "AC-AI01BANG-TIMELINE-006-3",
+      "text": "Frame không có region: không có chấm."
+     }
+    ],
+    "related_req_ids": [
+     "REQ-AI01BANG-TIMELINE-007",
+     "REQ-AI01BANG-TIMELINE-008",
+     "REQ-AI01BANG-TIMELINE-011"
+    ],
+    "ambiguities": [
+     "Màu của nhãn PN nằm ở bảng màu chung §3.5, không có trong spec này."
+    ]
+   }
+  ],
+  "role_matrix": [
+   {
+    "role": "Người dùng (annotator)",
+    "allowed_actions": [
+     "Hover timeline để xem tooltip",
+     "Click/nhấn trong phạm vi hợp lệ để nhảy tới frame gần nhất",
+     "Kéo marker frame hiện tại để scrub; Esc để huỷ kéo",
+     "Click hàng bảng để chọn và nhảy tới frame/slice; double-click để vào edit mode",
+     "Sửa region (kéo đỉnh, thêm đỉnh trên cạnh, Delete vertex bằng chuột phải) khi đang ở edit mode",
+     "Hide / Remove region bằng biểu tượng mắt / thùng rác"
+    ],
+    "denied_actions": [
+     "Click vào vùng mờ trước frame đầu / sau frame cuối (bị bỏ qua)",
+     "Kéo đường \"現在\" (không kéo được)",
+     "Sửa record không ở edit mode (chỉ record đang ở edit mode sửa được, §3.6)",
+     "Thao tác kéo vi phạm A-3 / A-5 (bị từ chối khi thả)"
+    ]
+   }
+  ],
+  "open_questions": []
+ }
+}

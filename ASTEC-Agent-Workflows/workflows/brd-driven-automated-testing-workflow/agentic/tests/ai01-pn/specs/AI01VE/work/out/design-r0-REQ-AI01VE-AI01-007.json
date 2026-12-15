@@ -1,0 +1,247 @@
+{
+  "req_id": "REQ-AI01VE-AI01-007",
+  "test_cases": [
+    {
+      "id": "TC-AI01VE-AI01-007-01",
+      "title": "Đóng hình Polygon với đúng 3 đỉnh không tự cắt tạo region",
+      "req_ids": ["REQ-AI01VE-AI01-007"],
+      "covers": ["BR-AI01VE-AI01-007-1", "BR-AI01VE-AI01-007-2", "AC-AI01VE-AI01-007-2"],
+      "type": "happy",
+      "priority": "high",
+      "technique": "EP (lớp hợp lệ: 3 đỉnh, không tự cắt)",
+      "preconditions": [
+        "Ảnh đang hiển thị frame 10:00, slice 30; chưa có region PN nào ở frame/slice này.",
+        "Đã chọn công cụ Polygon và nhãn PN."
+      ],
+      "test_data": [
+        "Đỉnh A (100, 100), B (300, 100), C (200, 250) (tọa độ màn hình px), không tự cắt."
+      ],
+      "steps": [
+        {
+          "action": "Click đỉnh A (100, 100), click đỉnh B (300, 100), click đỉnh C (200, 250).",
+          "expected": "Hình đang vẽ có 3 đỉnh, chưa đóng."
+        },
+        {
+          "action": "Double-click tại đỉnh C để kết thúc hình.",
+          "expected": "Hình đóng; một region PN được tạo tại frame 10:00, slice 30."
+        }
+      ],
+      "expected_result": "Hình đóng và tạo đúng 1 region PN (có badge số) ở frame 10:00, slice 30; bảng thêm 1 hàng Source = Manual.",
+      "source_refs": ["§AI01VE.5.2-p1"]
+    },
+    {
+      "id": "TC-AI01VE-AI01-007-02",
+      "title": "Cố đóng hình khi chỉ có 2 đỉnh bị từ chối, không tạo region",
+      "req_ids": ["REQ-AI01VE-AI01-007"],
+      "covers": ["BR-AI01VE-AI01-007-1", "BR-AI01VE-AI01-007-3", "AC-AI01VE-AI01-007-1"],
+      "type": "negative",
+      "priority": "high",
+      "technique": "BVA (min-1 = 2 đỉnh), error guessing",
+      "preconditions": [
+        "Ảnh đang hiển thị frame 10:00, slice 30; chưa có region PN nào ở frame/slice này.",
+        "Đã chọn công cụ Polygon và nhãn PN."
+      ],
+      "test_data": [
+        "Đỉnh A (100, 100), B (300, 100) (tọa độ màn hình px)."
+      ],
+      "steps": [
+        {
+          "action": "Click đỉnh A (100, 100), click đỉnh B (300, 100).",
+          "expected": "Hình đang vẽ có 2 đỉnh, chưa đóng."
+        },
+        {
+          "action": "Double-click tại vị trí B để cố đóng hình.",
+          "expected": "Hình không đóng; báo lỗi Error (cannot close shape) [CẦN XÁC NHẬN] nội dung thông báo hiển thị cho người dùng."
+        },
+        {
+          "action": "Nhấn Enter.",
+          "expected": "Hình không đóng; báo lỗi Error (cannot close shape) [CẦN XÁC NHẬN] nội dung thông báo."
+        },
+        {
+          "action": "Click lại đỉnh A (điểm đầu tiên).",
+          "expected": "Hình không đóng; báo lỗi Error (cannot close shape) [CẦN XÁC NHẬN] nội dung thông báo."
+        }
+      ],
+      "expected_result": "Với 2 đỉnh, mọi cách cố đóng (double-click, Enter, click đỉnh đầu) đều không đóng được hình; không tạo region nào; bảng và ảnh không thay đổi; hệ thống ghi nhận Error (cannot close shape) [CẦN XÁC NHẬN] nội dung thông báo hiển thị (Q-AI01VE-001).",
+      "source_refs": ["§AI01VE.5.2-p1"]
+    },
+    {
+      "id": "TC-AI01VE-AI01-007-03",
+      "title": "Key Point: Backspace làm còn 2 đỉnh thì Enter không đóng được hình",
+      "req_ids": ["REQ-AI01VE-AI01-007", "REQ-AI01VE-AI01-005"],
+      "covers": ["BR-AI01VE-AI01-007-1", "AC-AI01VE-AI01-007-1"],
+      "type": "negative",
+      "priority": "medium",
+      "technique": "BVA (vượt xuống dưới min: 3 → 2 đỉnh), state transition (đang vẽ → vi phạm min)",
+      "preconditions": [
+        "Ảnh đang hiển thị frame 10:00, slice 30; chưa có region PN nào ở frame/slice này.",
+        "Đã chọn công cụ Key Point và nhãn PN."
+      ],
+      "test_data": [
+        "Key point P1 (100, 100), P2 (300, 100), P3 (200, 250) (tọa độ màn hình px)."
+      ],
+      "steps": [
+        {
+          "action": "Click P1, P2, P3 để đặt 3 key point.",
+          "expected": "Đang vẽ với 3 đỉnh, chưa đóng."
+        },
+        {
+          "action": "Nhấn Backspace 1 lần.",
+          "expected": "Đỉnh cuối (P3) bị xóa, còn 2 đỉnh, vẫn đang vẽ."
+        },
+        {
+          "action": "Nhấn Enter.",
+          "expected": "Hình không đóng; báo lỗi Error (cannot close shape) [CẦN XÁC NHẬN] nội dung thông báo; không tạo region."
+        }
+      ],
+      "expected_result": "Sau Backspace còn 2 đỉnh, Enter không đóng được hình, không tạo region và không thêm hàng bảng.",
+      "source_refs": ["§AI01VE.5.2-p1", "§AI01VE.5.4-p1"]
+    },
+    {
+      "id": "TC-AI01VE-AI01-007-04",
+      "title": "Đóng hình tự cắt (hình nơ) bị từ chối, không tạo region",
+      "req_ids": ["REQ-AI01VE-AI01-007"],
+      "covers": ["BR-AI01VE-AI01-007-2", "BR-AI01VE-AI01-007-3", "AC-AI01VE-AI01-007-3"],
+      "type": "negative",
+      "priority": "high",
+      "technique": "Error guessing (hình nơ), EP (lớp không hợp lệ: cạnh cắt nhau)",
+      "preconditions": [
+        "Ảnh đang hiển thị frame 10:00, slice 30; chưa có region PN nào ở frame/slice này.",
+        "Đã chọn công cụ Polygon và nhãn PN."
+      ],
+      "test_data": [
+        "Đỉnh A (100, 100), B (300, 300), C (300, 100), D (100, 300) theo thứ tự click (tọa độ màn hình px). Cạnh AB và cạnh CD cắt nhau tại (200, 200)."
+      ],
+      "steps": [
+        {
+          "action": "Click lần lượt A, B, C, D.",
+          "expected": "Hình đang vẽ có 4 đỉnh, chưa đóng."
+        },
+        {
+          "action": "Double-click tại D để cố đóng hình.",
+          "expected": "Hình không đóng; báo lỗi Error (cannot close shape) [CẦN XÁC NHẬN] nội dung thông báo; không tạo region."
+        }
+      ],
+      "expected_result": "Hình nơ không đóng được; không tạo region nào; không thêm hàng bảng; hệ thống ghi nhận Error (cannot close shape) [CẦN XÁC NHẬN] nội dung thông báo.",
+      "source_refs": ["§AI01VE.5.2-p1"]
+    },
+    {
+      "id": "TC-AI01VE-AI01-007-05",
+      "title": "Polygon 4 đỉnh không tự cắt (min+1) đóng được và tạo region",
+      "req_ids": ["REQ-AI01VE-AI01-007"],
+      "covers": ["BR-AI01VE-AI01-007-1", "BR-AI01VE-AI01-007-2"],
+      "type": "boundary",
+      "priority": "medium",
+      "technique": "BVA (min+1 = 4 đỉnh)",
+      "preconditions": [
+        "Ảnh đang hiển thị frame 10:00, slice 30; chưa có region PN nào ở frame/slice này.",
+        "Đã chọn công cụ Polygon và nhãn PN."
+      ],
+      "test_data": [
+        "Đỉnh A (100, 100), B (300, 100), C (300, 300), D (100, 300) (hình vuông, không tự cắt)."
+      ],
+      "steps": [
+        {
+          "action": "Click lần lượt A, B, C, D rồi double-click tại D.",
+          "expected": "Hình đóng; một region PN được tạo."
+        }
+      ],
+      "expected_result": "Hình vuông 4 đỉnh không tự cắt được đóng và tạo đúng 1 region PN.",
+      "source_refs": ["§AI01VE.5.2-p1"]
+    },
+    {
+      "id": "TC-AI01VE-AI01-007-06",
+      "title": "3 đỉnh thẳng hàng (diện tích 0) khi đóng hình chưa xác định",
+      "req_ids": ["REQ-AI01VE-AI01-007"],
+      "covers": ["BR-AI01VE-AI01-007-1", "BR-AI01VE-AI01-007-2"],
+      "type": "boundary",
+      "priority": "medium",
+      "technique": "Error guessing (đỉnh thẳng hàng, diện tích bằng 0)",
+      "preconditions": [
+        "Ảnh đang hiển thị frame 10:00, slice 30; chưa có region PN nào ở frame/slice này.",
+        "Đã chọn công cụ Polygon và nhãn PN."
+      ],
+      "test_data": [
+        "Đỉnh A (100, 100), B (200, 100), C (300, 100) thẳng hàng (tọa độ màn hình px)."
+      ],
+      "steps": [
+        {
+          "action": "Click lần lượt A, B, C rồi double-click tại C.",
+          "expected": "[CẦN XÁC NHẬN] hình có đóng và tạo region hay bị từ chối; spec không nêu cách xử lý đỉnh thẳng hàng (diện tích 0)."
+        }
+      ],
+      "expected_result": "[CẦN XÁC NHẬN] Spec không nêu kết quả khi 3 đỉnh thẳng hàng (diện tích 0): có được đóng hay bị từ chối với Error (cannot close shape) (Q-AI01VE-005).",
+      "source_refs": ["§AI01VE.5.2-p1"]
+    },
+    {
+      "id": "TC-AI01VE-AI01-007-07",
+      "title": "Thao tác lặp double-click khi hình tự cắt không tạo region trùng",
+      "req_ids": ["REQ-AI01VE-AI01-007"],
+      "covers": ["BR-AI01VE-AI01-007-3", "AC-AI01VE-AI01-007-3"],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "Thao tác lặp (double-click liên tiếp), error guessing",
+      "preconditions": [
+        "Ảnh đang hiển thị frame 10:00, slice 30; chưa có region PN nào ở frame/slice này.",
+        "Đã chọn công cụ Polygon và nhãn PN."
+      ],
+      "test_data": [
+        "Đỉnh A (100, 100), B (300, 300), C (300, 100), D (100, 300) (hình nơ, tự cắt tại (200, 200))."
+      ],
+      "steps": [
+        {
+          "action": "Click lần lượt A, B, C, D.",
+          "expected": "Hình đang vẽ có 4 đỉnh, chưa đóng."
+        },
+        {
+          "action": "Double-click tại D, rồi double-click lại tại D ngay sau đó (2 lần liên tiếp).",
+          "expected": "Cả hai lần đều không đóng hình; báo lỗi Error (cannot close shape) [CẦN XÁC NHẬN] nội dung thông báo."
+        },
+        {
+          "action": "Quan sát danh sách region và bảng ở frame 10:00, slice 30.",
+          "expected": "Không có region nào được tạo; không có hàng nào được thêm."
+        }
+      ],
+      "expected_result": "Lặp double-click trên hình tự cắt không tạo region và không tạo hàng bảng nào; không có region trùng.",
+      "source_refs": ["§AI01VE.5.2-p1"]
+    },
+    {
+      "id": "TC-AI01VE-AI01-007-08",
+      "title": "Sau khi đóng hình tự cắt thất bại, sửa thành hình hợp lệ rồi đóng tạo đúng 1 region",
+      "req_ids": ["REQ-AI01VE-AI01-007"],
+      "covers": ["BR-AI01VE-AI01-007-3", "AC-AI01VE-AI01-007-2", "AC-AI01VE-AI01-007-3"],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "State transition (đóng thất bại → sửa → đóng hợp lệ), error guessing",
+      "preconditions": [
+        "Ảnh đang hiển thị frame 10:00, slice 30; chưa có region PN nào ở frame/slice này.",
+        "Đã chọn công cụ Polygon và nhãn PN."
+      ],
+      "test_data": [
+        "Đỉnh A (100, 100), B (300, 300), C (300, 100), D (100, 300) (hình nơ); sau đó đổi D thành D' (100, 250) để hình không tự cắt (tọa độ màn hình px)."
+      ],
+      "steps": [
+        {
+          "action": "Click lần lượt A, B, C, D rồi double-click tại D.",
+          "expected": "Hình không đóng; báo lỗi Error (cannot close shape); không tạo region."
+        },
+        {
+          "action": "Quan sát trạng thái hình đang vẽ sau khi đóng thất bại.",
+          "expected": "[CẦN XÁC NHẬN] hình còn giữ lại để sửa hay bị hủy (Q-AI01VE-001)."
+        },
+        {
+          "action": "Sửa đỉnh cho hợp lệ theo test_data (D' (100, 250)) rồi đóng hình (double-click).",
+          "expected": "Hình đóng; tạo đúng 1 region PN."
+        }
+      ],
+      "expected_result": "Đóng hình tự cắt thất bại không tạo region; sau khi sửa thành hình không tự cắt và đóng, chỉ tạo đúng 1 region PN. [CẦN XÁC NHẬN] trạng thái hình sau thất bại (giữ hay hủy) vì spec không nêu.",
+      "source_refs": ["§AI01VE.5.2-p1"]
+    }
+  ],
+  "not_applicable": [
+    {
+      "type": "authorization",
+      "reason": "Ma trận vai trò chỉ liệt kê 2 vai trò: Người dùng (được vẽ region bằng Polygon/Key Point) và AI (chỉ sinh region Source = Auto), với denied_actions rỗng cho cả hai. Quy tắc A-3 không phân biệt vai trò và không có hành động bị cấm nào để kiểm chặn. Luồng vẽ được phép của Người dùng đã được phủ bởi TC-AI01VE-AI01-007-01 (happy). Spec không nêu quy tắc A-3 áp dụng riêng cho region do AI sinh ra (Auto), nên không sinh case cho vai trò AI."
+    }
+  ]
+}

@@ -1,0 +1,133 @@
+{
+ "task_id": "design-r0-REQ-AI01BANG-FBTABLE-012",
+ "agent": "testgen:test-designer",
+ "run_dir": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01BANG",
+ "output": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01BANG\\work\\out\\design-r0-REQ-AI01BANG-FBTABLE-012.json",
+ "schema": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\schemas\\design_result.json",
+ "read": [
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01BANG\\context\\shared.md",
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01BANG\\spec_tagged.md",
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\templates\\testcases\\tc-ai-01-pn.json"
+ ],
+ "spec_id": "AI01BANG",
+ "context_hash": "c7bb568cc0dd6d901b545b578315698a60a0f2c04612650ad4f0e6a05837c506",
+ "extra_hash": "baa0e07a3481476f8c2221cf8bf24a8fc1ad078adc9768dd8b73ae9075edfc36",
+ "data": {
+  "requirement": {
+   "id": "REQ-AI01BANG-FBTABLE-012",
+   "title": "Chuột phải vào đỉnh: Delete vertex",
+   "type": "functional",
+   "module": "FBTABLE",
+   "description": "Trong edit mode, chuột phải vào một đỉnh mở menu `Delete vertex`.",
+   "source_refs": [
+    "§AI01BANG.5.5-p2"
+   ],
+   "actors": [
+    "Người dùng (annotator)"
+   ],
+   "preconditions": [
+    "Region đang ở edit mode"
+   ],
+   "business_rules": [
+    {
+     "id": "BR-AI01BANG-FBTABLE-012-1",
+     "text": "Chuột phải vào một đỉnh cho tuỳ chọn `Delete vertex` (D-158)."
+    }
+   ],
+   "acceptance_criteria": [
+    {
+     "id": "AC-AI01BANG-FBTABLE-012-1",
+     "text": "Chuột phải lên đỉnh hiện menu `Delete vertex`; chọn thì đỉnh bị xoá."
+    }
+   ],
+   "related_req_ids": [
+    "REQ-AI01BANG-FBTABLE-011"
+   ],
+   "ambiguities": [
+    "Spec không nêu số đỉnh tối thiểu (xoá đỉnh khi chỉ còn 3 đỉnh) và có undo không."
+   ]
+  },
+  "related_requirements": [
+   {
+    "id": "REQ-AI01BANG-FBTABLE-011",
+    "title": "Chế độ edit: thao tác trên region/đỉnh/cạnh/badge kể cả khi đang chọn công cụ vẽ",
+    "type": "functional",
+    "module": "FBTABLE",
+    "description": "Ở edit mode, nhấn lên region, đỉnh, cạnh (thêm đỉnh) hoặc badge là sửa region dù công cụ vẽ đang được chọn.",
+    "source_refs": [
+     "§AI01BANG.5.5-p2"
+    ],
+    "actors": [
+     "Người dùng (annotator)"
+    ],
+    "preconditions": [
+     "Một region AI-01 đang ở edit mode",
+     "Có công cụ vẽ đang chọn (kịch bản kiểm thử)"
+    ],
+    "business_rules": [
+     {
+      "id": "BR-AI01BANG-FBTABLE-011-1",
+      "text": "Ở edit mode, press lên region, đỉnh, cạnh hoặc badge của nó sẽ sửa region đó dù công cụ vẽ đang chọn."
+     },
+     {
+      "id": "BR-AI01BANG-FBTABLE-011-2",
+      "text": "Press trên cạnh thêm một đỉnh (D-151)."
+     }
+    ],
+    "acceptance_criteria": [
+     {
+      "id": "AC-AI01BANG-FBTABLE-011-1",
+      "text": "Chọn công cụ vẽ, vào edit mode, kéo đỉnh: đỉnh di chuyển và không bắt đầu shape mới."
+     },
+     {
+      "id": "AC-AI01BANG-FBTABLE-011-2",
+      "text": "Nhấn trên cạnh: thêm đỉnh mới."
+     },
+     {
+      "id": "AC-AI01BANG-FBTABLE-011-3",
+      "text": "Kéo badge/region trong edit mode: region được sửa."
+     }
+    ],
+    "related_req_ids": [
+     "REQ-AI01BANG-FBTABLE-010",
+     "REQ-AI01BANG-FBTABLE-012",
+     "REQ-AI01BANG-FBTABLE-013"
+    ],
+    "ambiguities": [
+     "Khoảng cách tính là \"trên cạnh\" (6 px theo D-153) nằm ở đoạn không có ID."
+    ]
+   }
+  ],
+  "role_matrix": [
+   {
+    "role": "Người dùng (annotator)",
+    "allowed_actions": [
+     "Hover timeline để xem tooltip",
+     "Click/nhấn trong phạm vi hợp lệ để nhảy tới frame gần nhất",
+     "Kéo marker frame hiện tại để scrub; Esc để huỷ kéo",
+     "Click hàng bảng để chọn và nhảy tới frame/slice; double-click để vào edit mode",
+     "Sửa region (kéo đỉnh, thêm đỉnh trên cạnh, Delete vertex bằng chuột phải) khi đang ở edit mode",
+     "Hide / Remove region bằng biểu tượng mắt / thùng rác"
+    ],
+    "denied_actions": [
+     "Click vào vùng mờ trước frame đầu / sau frame cuối (bị bỏ qua)",
+     "Kéo đường \"現在\" (không kéo được)",
+     "Sửa record không ở edit mode (chỉ record đang ở edit mode sửa được, §3.6)",
+     "Thao tác kéo vi phạm A-3 / A-5 (bị từ chối khi thả)"
+    ]
+   }
+  ],
+  "open_questions": [
+   {
+    "id": "Q-AI01BANG-009",
+    "question": "Xoá đỉnh bằng `Delete vertex` có giới hạn số đỉnh tối thiểu không, và có bước undo riêng không?",
+    "source_refs": [
+     "§AI01BANG.5.5-p2"
+    ],
+    "impacted_req_ids": [
+     "REQ-AI01BANG-FBTABLE-012"
+    ]
+   }
+  ]
+ }
+}

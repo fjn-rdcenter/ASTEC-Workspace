@@ -1,0 +1,514 @@
+{
+  "req_id": "REQ-AI01VE-AI01-001",
+  "test_cases": [
+    {
+      "id": "TC-AI01VE-AI01-001-01",
+      "title": "Region PN vẽ xong có viền/tô màu nền #E53935",
+      "req_ids": [
+        "REQ-AI01VE-AI01-001"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-001-1",
+        "BR-AI01VE-AI01-001-3",
+        "AC-AI01VE-AI01-001-1"
+      ],
+      "type": "happy",
+      "priority": "medium",
+      "technique": "Happy path, kiểm giá trị màu cụ thể",
+      "preconditions": [
+        "Mở module AI-01 PN trên tab Feedback > AI Annotation.",
+        "Well 01 của dish TL3 DISH5 đã có dữ liệu AI (Sync AI Data) hoặc well trống để vẽ mới."
+      ],
+      "test_data": [
+        "Component: Polygon; nhãn: PN",
+        "Frame 10:00 (HH:MM đã trôi qua kể từ insemination), slice 30/101",
+        "Vẽ 1 polygon bằng thao tác kéo chuột khoảng 50 px trên ảnh"
+      ],
+      "steps": [
+        {
+          "action": "Chọn component Polygon và nhãn PN, kéo chuột trên ảnh khoảng 50 px rồi thả.",
+          "expected": "Region đa giác xuất hiện trên ảnh."
+        },
+        {
+          "action": "Đo màu viền (stroke) của region vừa vẽ bằng công cụ lấy màu pixel trên ảnh.",
+          "expected": "Màu viền region là #E53935."
+        },
+        {
+          "action": "Đo màu tô (fill) của vùng bên trong region vừa vẽ.",
+          "expected": "Màu tô cùng tông #E53935 (độ trong suốt không kiểm, spec không nêu)."
+        }
+      ],
+      "expected_result": "Region PN vừa vẽ có màu viền và màu tô theo màu nền #E53935.",
+      "source_refs": [
+        "§AI01VE.3.5-p1",
+        "§AI01VE.3.5-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-001-02",
+      "title": "Chữ nhãn PN trong bảng Feedback dùng màu chữ #B71C1C",
+      "req_ids": [
+        "REQ-AI01VE-AI01-001"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-001-2",
+        "BR-AI01VE-AI01-001-4",
+        "AC-AI01VE-AI01-001-2"
+      ],
+      "type": "happy",
+      "priority": "low",
+      "technique": "Happy path, kiểm giá trị màu chữ",
+      "preconditions": [
+        "Mở module AI-01 PN trên tab Feedback > AI Annotation.",
+        "Frame 10:00 có ít nhất 1 region nhãn PN."
+      ],
+      "test_data": [
+        "Frame 10:00, slice 30/101, 1 region PN (Source = Manual)"
+      ],
+      "steps": [
+        {
+          "action": "Nhìn cột Label của hàng region PN trong bảng Feedback.",
+          "expected": "Tên nhãn 'PN' hiển thị màu chữ #B71C1C."
+        },
+        {
+          "action": "Đo màu chữ 'PN' bằng công cụ lấy màu pixel.",
+          "expected": "Màu chữ là #B71C1C, đậm hơn màu nền #E53935."
+        }
+      ],
+      "expected_result": "Chữ nhãn PN trong bảng Feedback có màu #B71C1C.",
+      "source_refs": [
+        "§AI01VE.3.5-p1",
+        "§AI01VE.3.5-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-001-03",
+      "title": "Badge số của region PN có chữ màu #B71C1C",
+      "req_ids": [
+        "REQ-AI01VE-AI01-001"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-001-2",
+        "BR-AI01VE-AI01-001-4",
+        "AC-AI01VE-AI01-001-2"
+      ],
+      "type": "happy",
+      "priority": "low",
+      "technique": "Happy path, kiểm giá trị màu chữ trên badge",
+      "preconditions": [
+        "Mở module AI-01 PN trên tab Feedback > AI Annotation.",
+        "Frame 10:00 có ít nhất 1 region nhãn PN."
+      ],
+      "test_data": [
+        "Frame 10:00, slice 30/101, region PN số 1"
+      ],
+      "steps": [
+        {
+          "action": "Nhìn badge số (số 1) gắn trên region PN trên ảnh.",
+          "expected": "Badge hiển thị số '1' bằng chữ màu #B71C1C."
+        },
+        {
+          "action": "Đo màu chữ số trên badge bằng công cụ lấy màu pixel.",
+          "expected": "Màu chữ trên badge là #B71C1C."
+        }
+      ],
+      "expected_result": "Chữ trên badge của region PN có màu #B71C1C.",
+      "source_refs": [
+        "§AI01VE.3.5-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-001-04",
+      "title": "Chấm timeline của frame có region PN dùng màu #E53935",
+      "req_ids": [
+        "REQ-AI01VE-AI01-001"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-001-3",
+        "AC-AI01VE-AI01-001-3"
+      ],
+      "type": "happy",
+      "priority": "low",
+      "technique": "Happy path, kiểm giá trị màu chấm timeline",
+      "preconditions": [
+        "Mở module AI-01 PN trên tab Feedback > AI Annotation.",
+        "Có 1 region PN ở frame 10:00."
+      ],
+      "test_data": [
+        "Frame 10:00 có 1 region PN; timeline 0–240 h"
+      ],
+      "steps": [
+        {
+          "action": "Nhìn dải timeline phía trên bảng AI Module.",
+          "expected": "Có chấm tại vị trí 10:00."
+        },
+        {
+          "action": "Đo màu chấm 10:00 bằng công cụ lấy màu pixel.",
+          "expected": "Màu chấm là #E53935."
+        }
+      ],
+      "expected_result": "Chấm timeline của frame 10:00 có màu #E53935.",
+      "source_refs": [
+        "§AI01VE.3.5-p1",
+        "§AI01VE.3.5-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-001-05",
+      "title": "Chip PN chưa nhấn có màu nền #E53935, không dùng màu chữ",
+      "req_ids": [
+        "REQ-AI01VE-AI01-001"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-001-3",
+        "BR-AI01VE-AI01-001-5",
+        "AC-AI01VE-AI01-001-3"
+      ],
+      "type": "happy",
+      "priority": "low",
+      "technique": "Happy path, trạng thái chưa nhấn",
+      "preconditions": [
+        "Mở module AI-01 PN trên tab Feedback > AI Annotation.",
+        "Chưa nhấn chip PN trong vùng Annotate."
+      ],
+      "test_data": [
+        "Chip 'PN' trong dòng Annotation items ở trạng thái chưa nhấn"
+      ],
+      "steps": [
+        {
+          "action": "Nhìn chip 'PN' trong dòng Annotation items khi chưa nhấn.",
+          "expected": "Chip có màu nền #E53935."
+        },
+        {
+          "action": "Đo màu nền của chip 'PN' bằng công cụ lấy màu pixel.",
+          "expected": "Màu nền là #E53935, không phải #B71C1C."
+        }
+      ],
+      "expected_result": "Chip PN chưa nhấn có màu nền #E53935 và không dùng màu chữ #B71C1C.",
+      "source_refs": [
+        "§AI01VE.3.5-p1",
+        "§AI01VE.3.5-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-001-06",
+      "title": "Chip PN khi đang nhấn (pressed): màu cần xác nhận",
+      "req_ids": [
+        "REQ-AI01VE-AI01-001"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-001-5"
+      ],
+      "type": "happy",
+      "priority": "low",
+      "technique": "Error guessing theo ambiguity của spec",
+      "preconditions": [
+        "Mở module AI-01 PN trên tab Feedback > AI Annotation."
+      ],
+      "test_data": [
+        "Chip 'PN' ở trạng thái đang nhấn (pressed)"
+      ],
+      "steps": [
+        {
+          "action": "Nhấn chip 'PN' và giữ trạng thái nhấn; quan sát màu chip.",
+          "expected": "[CẦN XÁC NHẬN] Spec không nêu màu chip PN khi đang nhấn; chỉ spec nêu chip AI-01 giữ màu nền. Cần BA xác nhận màu pressed trước khi kiểm màu tuyệt đối."
+        },
+        {
+          "action": "Kiểm tra màu chip khi đang nhấn có phải màu chữ #B71C1C hay không.",
+          "expected": "[CẦN XÁC NHẬN] Xác nhận với BA rằng chip AI-01 khi nhấn vẫn giữ màu nền (không chuyển sang #B71C1C)."
+        }
+      ],
+      "expected_result": "[CẦN XÁC NHẬN] Màu chip PN khi đang nhấn chưa được spec nêu cụ thể; cần BA xác nhận (BR-5 chỉ định chip giữ màu nền).",
+      "source_refs": [
+        "§AI01VE.3.5-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-001-07",
+      "title": "Mọi nơi cùng lấy màu từ một bảng màu trung tâm, không lệch",
+      "req_ids": [
+        "REQ-AI01VE-AI01-001"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-001-1",
+        "BR-AI01VE-AI01-001-2",
+        "BR-AI01VE-AI01-001-6",
+        "AC-AI01VE-AI01-001-1",
+        "AC-AI01VE-AI01-001-2",
+        "AC-AI01VE-AI01-001-3"
+      ],
+      "type": "happy",
+      "priority": "medium",
+      "technique": "Consistency check, so sánh đồng thời nhiều vị trí",
+      "preconditions": [
+        "Mở module AI-01 PN trên tab Feedback > AI Annotation.",
+        "Frame 10:00 có 1 region PN, chip PN và timeline có chấm 10:00."
+      ],
+      "test_data": [
+        "Frame 10:00, slice 30/101, 1 region PN (Source = Auto)"
+      ],
+      "steps": [
+        {
+          "action": "Đo màu nền ở 3 nơi: viền/tô region PN, chấm timeline 10:00, chip 'PN' chưa nhấn.",
+          "expected": "Cả 3 nơi cùng #E53935."
+        },
+        {
+          "action": "Đo màu chữ ở 2 nơi: chữ 'PN' trong bảng và số trên badge.",
+          "expected": "Cả 2 nơi cùng #B71C1C."
+        }
+      ],
+      "expected_result": "Màu PN đồng nhất trên ảnh, nút, chữ bảng và timeline: nền #E53935, chữ #B71C1C.",
+      "source_refs": [
+        "§AI01VE.3.5-p1",
+        "§AI01VE.3.5-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-001-08",
+      "title": "Region của nhãn khác AI-01 (AI-02 microPN) không dùng màu PN #E53935",
+      "req_ids": [
+        "REQ-AI01VE-AI01-001"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-001-1"
+      ],
+      "type": "negative",
+      "priority": "low",
+      "technique": "EP, lớp không hợp lệ: nhãn khác PN",
+      "preconditions": [
+        "Mở module AI-02 microPN trên tab Feedback > AI Annotation."
+      ],
+      "test_data": [
+        "Module AI-02, component Polygon, nhãn microPN, frame 10:00"
+      ],
+      "steps": [
+        {
+          "action": "Vẽ 1 region bằng Polygon với nhãn microPN.",
+          "expected": "Region microPN hiển thị màu #D81B60 theo bảng màu, không phải #E53935."
+        },
+        {
+          "action": "Đo màu viền region microPN vừa vẽ.",
+          "expected": "Màu viền là #D81B60, không có màu #E53935."
+        }
+      ],
+      "expected_result": "Region của nhãn microPN không mang màu PN #E53935; màu theo bảng màu AI-02 #D81B60.",
+      "source_refs": [
+        "§AI01VE.3.5-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-001-09",
+      "title": "Người dùng vẽ region PN bằng Key Point: màu viền #E53935 và badge #B71C1C",
+      "req_ids": [
+        "REQ-AI01VE-AI01-001"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-001-1",
+        "AC-AI01VE-AI01-001-1"
+      ],
+      "type": "authorization",
+      "priority": "medium",
+      "technique": "Phân quyền: vai trò Người dùng, hành động được phép (vẽ region bằng Key Point)",
+      "preconditions": [
+        "Vai trò Người dùng (annotator) đăng nhập và mở module AI-01 PN.",
+        "Frame 10:00 chưa có region."
+      ],
+      "test_data": [
+        "Component: Key Point; nhãn: PN; đặt 4 đỉnh trong ảnh rồi click lại đỉnh đầu để đóng"
+      ],
+      "steps": [
+        {
+          "action": "Chọn component Key Point và nhãn PN, đặt 4 đỉnh rồi click lại đỉnh đầu (trong 8 px).",
+          "expected": "Tạo 1 region PN, Source = Manual."
+        },
+        {
+          "action": "Đo màu viền region và màu chữ số trên badge.",
+          "expected": "Viền #E53935; chữ badge #B71C1C."
+        }
+      ],
+      "expected_result": "Region PN do Người dùng vẽ bằng Key Point có viền #E53935 và badge chữ #B71C1C.",
+      "source_refs": [
+        "§AI01VE.3.5-p1",
+        "§AI01VE.3.5-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-001-10",
+      "title": "Người dùng dán region PN (Ctrl+V): region dán giữ màu #E53935",
+      "req_ids": [
+        "REQ-AI01VE-AI01-001"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-001-1",
+        "AC-AI01VE-AI01-001-1"
+      ],
+      "type": "authorization",
+      "priority": "low",
+      "technique": "Phân quyền: vai trò Người dùng, hành động được phép (sao chép / dán region)",
+      "preconditions": [
+        "Vai trò Người dùng mở module AI-01 PN, frame 10:00 có region PN A (đã chọn)."
+      ],
+      "test_data": [
+        "Region PN A ở frame 10:00 slice 30/101; dán sang frame 12:00 slice 40/101"
+      ],
+      "steps": [
+        {
+          "action": "Chọn region A, nhấn Ctrl+C, sang frame 12:00 rồi nhấn Ctrl+V.",
+          "expected": "Region dán mới xuất hiện ở frame 12:00."
+        },
+        {
+          "action": "Đo màu viền region dán mới.",
+          "expected": "Viền region dán là #E53935."
+        }
+      ],
+      "expected_result": "Region PN được dán bởi Người dùng giữ màu nền #E53935.",
+      "source_refs": [
+        "§AI01VE.3.5-p1",
+        "§AI01VE.3.5-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-001-11",
+      "title": "AI (nguồn Auto) sinh region PN: màu #E53935 và badge #B71C1C",
+      "req_ids": [
+        "REQ-AI01VE-AI01-001"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-001-1",
+        "AC-AI01VE-AI01-001-1"
+      ],
+      "type": "authorization",
+      "priority": "medium",
+      "technique": "Phân quyền: vai trò AI (nguồn Auto), hành động được phép (sinh region Source = Auto)",
+      "preconditions": [
+        "Well 01 dish TL3 DISH5 có kết quả AI-01 chưa được người dùng sửa (Sync AI Data)."
+      ],
+      "test_data": [
+        "Dish TL3 DISH5, well 01, module AI-01, region Auto ở frame 10:00"
+      ],
+      "steps": [
+        {
+          "action": "Mở well 01 sau 'Sync AI Data' và xem region có Source = Auto trên frame 10:00.",
+          "expected": "Region Auto hiển thị trên ảnh với nhãn PN."
+        },
+        {
+          "action": "Đo màu viền region Auto và màu chữ số trên badge.",
+          "expected": "Viền #E53935; chữ badge #B71C1C."
+        }
+      ],
+      "expected_result": "Region PN do AI sinh (Source = Auto) có viền #E53935, giống region Manual.",
+      "source_refs": [
+        "§AI01VE.3.5-p1",
+        "§AI01VE.3.5-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-001-12",
+      "title": "Chuyển tab Image và đổi well rồi quay lại: màu PN không lệch",
+      "req_ids": [
+        "REQ-AI01VE-AI01-001"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-001-6",
+        "AC-AI01VE-AI01-001-1",
+        "AC-AI01VE-AI01-001-2"
+      ],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "Trạng thái chuyển đổi: tab và well thay đổi giữa chừng",
+      "preconditions": [
+        "Mở module AI-01 PN, frame 10:00 có 1 region PN, chip PN đang chưa nhấn."
+      ],
+      "test_data": [
+        "Well 01 và well 02 của dish TL3 DISH5"
+      ],
+      "steps": [
+        {
+          "action": "Chuyển sang tab Image rồi quay lại tab Feedback.",
+          "expected": "Region PN, số trên badge và chữ 'PN' trong bảng giữ màu #E53935 (viền/tô) và #B71C1C (chữ)."
+        },
+        {
+          "action": "Đổi sang well 02 rồi quay lại well 01.",
+          "expected": "Màu region PN, chip PN và chấm timeline vẫn là #E53935; chữ bảng và badge vẫn là #B71C1C."
+        }
+      ],
+      "expected_result": "Sau khi chuyển tab và well, màu PN vẫn đúng bảng màu trung tâm, không lệch.",
+      "source_refs": [
+        "§AI01VE.3.5-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-001-13",
+      "title": "Region PN Auto đã sửa thành Manual vẫn giữ màu #E53935",
+      "req_ids": [
+        "REQ-AI01VE-AI01-001"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-001-1",
+        "AC-AI01VE-AI01-001-1"
+      ],
+      "type": "exception",
+      "priority": "low",
+      "technique": "State transition: Auto -> Manual sau khi sửa",
+      "preconditions": [
+        "Well 01 dish TL3 DISH5 đã 'Sync AI Data', có region Auto PN ở frame 10:00."
+      ],
+      "test_data": [
+        "Region Auto PN ở frame 10:00 slice 30/101; thao tác: kéo 1 đỉnh khoảng 20 px"
+      ],
+      "steps": [
+        {
+          "action": "Double-click hàng region Auto, kéo 1 đỉnh khoảng 20 px rồi thả.",
+          "expected": "Source của region chuyển Auto -> Manual."
+        },
+        {
+          "action": "Đo màu viền region sau khi sửa.",
+          "expected": "Viền vẫn là #E53935."
+        }
+      ],
+      "expected_result": "Region PN đã sửa từ Auto sang Manual vẫn có màu nền #E53935.",
+      "source_refs": [
+        "§AI01VE.3.5-p1"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-001-14",
+      "title": "Bảng màu trung tâm không tải được: hành vi hiển thị màu cần xác nhận",
+      "req_ids": [
+        "REQ-AI01VE-AI01-001"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-001-6"
+      ],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "Error guessing: lỗi tài nguyên cấu hình màu",
+      "preconditions": [
+        "Mở module AI-01 PN; bảng màu trung tâm không đọc được (giả lập lỗi tài nguyên theo hướng dẫn QA lead)."
+      ],
+      "test_data": [
+        "Bảng màu trung tâm không đọc được; module AI-01, frame 10:00 có 1 region PN"
+      ],
+      "steps": [
+        {
+          "action": "Mở module AI-01 PN khi bảng màu trung tâm lỗi.",
+          "expected": "[CẦN XÁC NHẬN] Spec không nêu hành vi khi bảng màu trung tâm không tải được (thông báo, màu dự phòng)."
+        },
+        {
+          "action": "Quan sát màu region PN và chip PN.",
+          "expected": "[CẦN XÁC NHẬN] Spec không nêu màu hiển thị khi lỗi bảng màu; cần BA/QA lead xác định."
+        }
+      ],
+      "expected_result": "[CẦN XÁC NHẬN] Hành vi hiển thị màu PN khi bảng màu trung tâm lỗi chưa được spec nêu.",
+      "source_refs": [
+        "§AI01VE.3.5-p2"
+      ]
+    }
+  ],
+  "not_applicable": [
+    {
+      "type": "boundary",
+      "reason": "Các business_rules của REQ-AI01VE-AI01-001 là giá trị màu cố định (#E53935, #B71C1C), không có giới hạn số, độ dài hay thời gian nào để phân tích biên. Giá trị màu được kiểm đúng ở các case happy (TC-...-01 đến -07)."
+    }
+  ]
+}

@@ -1,0 +1,380 @@
+{
+  "req_id": "REQ-AI01VE-AI01-003",
+  "test_cases": [
+    {
+      "id": "TC-AI01VE-AI01-003-01",
+      "title": "Chọn đủ component Polygon và nhãn PN, click lên ảnh thì bắt đầu vẽ",
+      "req_ids": [
+        "REQ-AI01VE-AI01-003"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-003-1",
+        "AC-AI01VE-AI01-003-4"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "EP (lớp hợp lệ: component + nhãn đều được chọn)",
+      "preconditions": [
+        "Mở module AI-01 PN",
+        "Ảnh đang hiển thị frame + slice hiện tại, chưa có hình đang vẽ dở"
+      ],
+      "test_data": [
+        "Dish DISH3, well 07, module AI-01 PN, frame 10:00, slice 30",
+        "Component: Polygon; annotation item: PN"
+      ],
+      "steps": [
+        {
+          "action": "Quan sát khối Annotate ngay sau khi mở module.",
+          "expected": "Polygon, Key Point và chip PN đều ở trạng thái chưa chọn."
+        },
+        {
+          "action": "Nhấn Polygon, rồi nhấn chip PN.",
+          "expected": "Polygon và chip PN ở trạng thái đã chọn."
+        },
+        {
+          "action": "Click 1 lần lên vùng ảnh trống (không giữ Space).",
+          "expected": "Ảnh bắt đầu vẽ hình mới bằng Polygon; không hiện gợi ý 'Select a component and a label'."
+        }
+      ],
+      "expected_result": "Với Polygon và PN đã chọn, click lên ảnh thì ảnh bắt đầu vẽ hình mới và không hiện gợi ý 'Select a component and a label'.",
+      "source_refs": [
+        "§AI01VE.5.1-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-003-02",
+      "title": "Chọn đủ component Key Point và nhãn PN, click lên ảnh thì bắt đầu vẽ",
+      "req_ids": [
+        "REQ-AI01VE-AI01-003"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-003-1",
+        "AC-AI01VE-AI01-003-4"
+      ],
+      "type": "happy",
+      "priority": "medium",
+      "technique": "EP (lớp hợp lệ khác: component Key Point)",
+      "preconditions": [
+        "Mở module AI-01 PN",
+        "Ảnh đang hiển thị frame + slice hiện tại, chưa có hình đang vẽ dở"
+      ],
+      "test_data": [
+        "Dish DISH3, well 07, module AI-01 PN, frame 10:00, slice 30",
+        "Component: Key Point; annotation item: PN"
+      ],
+      "steps": [
+        {
+          "action": "Nhấn Key Point, rồi nhấn chip PN.",
+          "expected": "Key Point và chip PN ở trạng thái đã chọn; Polygon chưa chọn."
+        },
+        {
+          "action": "Click 1 lần lên vùng ảnh trống.",
+          "expected": "Ảnh bắt đầu vẽ hình mới bằng Key Point; không hiện gợi ý 'Select a component and a label'."
+        }
+      ],
+      "expected_result": "Với Key Point và PN đã chọn, click lên ảnh thì ảnh bắt đầu vẽ hình mới và không hiện gợi ý 'Select a component and a label'.",
+      "source_refs": [
+        "§AI01VE.5.1-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-003-03",
+      "title": "Chọn đủ component và nhãn, giữ Space và kéo thì ảnh được pan, không tạo hình",
+      "req_ids": [
+        "REQ-AI01VE-AI01-003"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-003-3",
+        "AC-AI01VE-AI01-003-5"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "EP (lớp hợp lệ: component + nhãn đều được chọn, thao tác pan)",
+      "preconditions": [
+        "Mở module AI-01 PN",
+        "Ảnh đang hiển thị frame + slice hiện tại, đã zoom sao cho ảnh có thể pan"
+      ],
+      "test_data": [
+        "Dish DISH3, well 07, module AI-01 PN, frame 10:00, slice 30",
+        "Component: Polygon; annotation item: PN; kéo chuột trái 80 px theo chiều ngang trong khi giữ Space"
+      ],
+      "steps": [
+        {
+          "action": "Nhấn Polygon, rồi nhấn chip PN.",
+          "expected": "Polygon và chip PN ở trạng thái đã chọn."
+        },
+        {
+          "action": "Giữ phím Space, nhấn giữ chuột trái trên ảnh và kéo 80 px theo chiều ngang, rồi thả chuột và thả Space.",
+          "expected": "Ảnh được pan theo chiều kéo."
+        },
+        {
+          "action": "Quan sát bảng Feedback table và ảnh sau khi thả chuột.",
+          "expected": "Không có hình mới trên ảnh; bảng không thêm hàng nào."
+        }
+      ],
+      "expected_result": "Với component và nhãn đã chọn, giữ Space và kéo thì ảnh được pan; không có hình nào được tạo và bảng không thêm hàng.",
+      "source_refs": [
+        "§AI01VE.5.1-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-003-04",
+      "title": "Chưa chọn gì, click lên ảnh thì không có hình nào bắt đầu và hiện gợi ý",
+      "req_ids": [
+        "REQ-AI01VE-AI01-003"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-003-1",
+        "BR-AI01VE-AI01-003-2",
+        "AC-AI01VE-AI01-003-1"
+      ],
+      "type": "negative",
+      "priority": "high",
+      "technique": "Bảng quyết định (component = không, nhãn = không)",
+      "preconditions": [
+        "Mở module AI-01 PN",
+        "Ảnh đang hiển thị frame + slice hiện tại, chưa có region"
+      ],
+      "test_data": [
+        "Dish DISH3, well 07, module AI-01 PN, frame 10:00, slice 30",
+        "Không chọn component, không chọn chip PN"
+      ],
+      "steps": [
+        {
+          "action": "Quan sát khối Annotate, xác nhận không có component và chip PN nào được chọn.",
+          "expected": "Polygon, Key Point và chip PN đều ở trạng thái chưa chọn."
+        },
+        {
+          "action": "Click 1 lần lên vùng ảnh trống.",
+          "expected": "Không có hình nào bắt đầu; hiện gợi ý 'Select a component and a label' [CẦN XÁC NHẬN: thời gian hiển thị và vị trí hiển thị của gợi ý]."
+        }
+      ],
+      "expected_result": "Khi chưa chọn component và nhãn, click lên ảnh thì không có hình nào bắt đầu và hiện gợi ý 'Select a component and a label' [CẦN XÁC NHẬN: thời gian hiển thị và vị trí hiển thị của gợi ý].",
+      "source_refs": [
+        "§AI01VE.5.1-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-003-05",
+      "title": "Chỉ chọn component Polygon, chưa chọn nhãn PN, click lên ảnh thì không vẽ và hiện gợi ý",
+      "req_ids": [
+        "REQ-AI01VE-AI01-003"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-003-1",
+        "BR-AI01VE-AI01-003-2",
+        "AC-AI01VE-AI01-003-2"
+      ],
+      "type": "negative",
+      "priority": "high",
+      "technique": "Bảng quyết định (component = có, nhãn = không)",
+      "preconditions": [
+        "Mở module AI-01 PN",
+        "Ảnh đang hiển thị frame + slice hiện tại, chưa có region"
+      ],
+      "test_data": [
+        "Dish DISH3, well 07, module AI-01 PN, frame 10:00, slice 30",
+        "Component: Polygon; chip PN không chọn"
+      ],
+      "steps": [
+        {
+          "action": "Nhấn Polygon, không nhấn chip PN.",
+          "expected": "Polygon ở trạng thái đã chọn; chip PN ở trạng thái chưa chọn."
+        },
+        {
+          "action": "Click 1 lần lên vùng ảnh trống.",
+          "expected": "Không vẽ hình nào; hiện gợi ý 'Select a component and a label' [CẦN XÁC NHẬN: thời gian hiển thị và vị trí hiển thị của gợi ý]."
+        }
+      ],
+      "expected_result": "Khi chỉ có component Polygon được chọn, click lên ảnh thì không vẽ hình nào và hiện gợi ý 'Select a component and a label' [CẦN XÁC NHẬN: thời gian hiển thị và vị trí hiển thị của gợi ý].",
+      "source_refs": [
+        "§AI01VE.5.1-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-003-06",
+      "title": "Chỉ chọn chip PN, chưa chọn component, click lên ảnh thì không vẽ và hiện gợi ý",
+      "req_ids": [
+        "REQ-AI01VE-AI01-003"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-003-1",
+        "BR-AI01VE-AI01-003-2",
+        "AC-AI01VE-AI01-003-3"
+      ],
+      "type": "negative",
+      "priority": "high",
+      "technique": "Bảng quyết định (component = không, nhãn = có)",
+      "preconditions": [
+        "Mở module AI-01 PN",
+        "Ảnh đang hiển thị frame + slice hiện tại, chưa có region"
+      ],
+      "test_data": [
+        "Dish DISH3, well 07, module AI-01 PN, frame 10:00, slice 30",
+        "Chip PN: đã chọn; component: Polygon và Key Point đều chưa chọn"
+      ],
+      "steps": [
+        {
+          "action": "Nhấn chip PN, không nhấn component nào.",
+          "expected": "Chip PN ở trạng thái đã chọn; Polygon và Key Point ở trạng thái chưa chọn."
+        },
+        {
+          "action": "Click 1 lần lên vùng ảnh trống.",
+          "expected": "Không vẽ hình nào; hiện gợi ý 'Select a component and a label' [CẦN XÁC NHẬN: thời gian hiển thị và vị trí hiển thị của gợi ý]."
+        }
+      ],
+      "expected_result": "Khi chỉ chip PN được chọn, click lên ảnh thì không vẽ hình nào và hiện gợi ý 'Select a component and a label' [CẦN XÁC NHẬN: thời gian hiển thị và vị trí hiển thị của gợi ý].",
+      "source_refs": [
+        "§AI01VE.5.1-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-003-07",
+      "title": "Bỏ chọn component sau khi đã chọn đủ, click lên ảnh thì không vẽ và hiện gợi ý",
+      "req_ids": [
+        "REQ-AI01VE-AI01-003",
+        "REQ-AI01VE-AI01-002"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-003-1",
+        "BR-AI01VE-AI01-003-2",
+        "BR-AI01VE-AI01-002-4"
+      ],
+      "type": "negative",
+      "priority": "medium",
+      "technique": "Chuyển trạng thái (đủ điều kiện → thiếu component bằng bấm lại component)",
+      "preconditions": [
+        "Mở module AI-01 PN",
+        "Ảnh đang hiển thị frame + slice hiện tại, chưa có region"
+      ],
+      "test_data": [
+        "Dish DISH3, well 07, module AI-01 PN, frame 10:00, slice 30",
+        "Component: Polygon (chọn rồi bỏ chọn); chip PN: đã chọn"
+      ],
+      "steps": [
+        {
+          "action": "Nhấn Polygon, nhấn chip PN, rồi nhấn lại Polygon để bỏ chọn.",
+          "expected": "Polygon ở trạng thái chưa chọn; chip PN vẫn ở trạng thái đã chọn; không component nào được chọn."
+        },
+        {
+          "action": "Click 1 lần lên vùng ảnh trống.",
+          "expected": "Không vẽ hình nào; hiện gợi ý 'Select a component and a label' [CẦN XÁC NHẬN: thời gian hiển thị và vị trí hiển thị của gợi ý]."
+        }
+      ],
+      "expected_result": "Sau khi bỏ chọn component, dù chip PN vẫn được chọn, click lên ảnh thì không vẽ hình nào và hiện gợi ý 'Select a component and a label' [CẦN XÁC NHẬN: thời gian hiển thị và vị trí hiển thị của gợi ý].",
+      "source_refs": [
+        "§AI01VE.5.1-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-003-08",
+      "title": "Chỉ chọn component, chưa chọn nhãn, giữ Space và kéo (trạng thái chưa rõ hành vi pan)",
+      "req_ids": [
+        "REQ-AI01VE-AI01-003"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-003-1",
+        "BR-AI01VE-AI01-003-3"
+      ],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "Error guessing; làm rõ Q-AI01VE-004 (pan khi chưa chọn đủ công cụ)",
+      "preconditions": [
+        "Mở module AI-01 PN",
+        "Ảnh đang hiển thị frame + slice hiện tại, đã zoom sao cho ảnh có thể pan"
+      ],
+      "test_data": [
+        "Dish DISH3, well 07, module AI-01 PN, frame 10:00, slice 30",
+        "Component: Polygon; chip PN không chọn; kéo chuột trái 80 px khi giữ Space"
+      ],
+      "steps": [
+        {
+          "action": "Nhấn Polygon, không nhấn chip PN.",
+          "expected": "Polygon ở trạng thái đã chọn; chip PN ở trạng thái chưa chọn."
+        },
+        {
+          "action": "Giữ phím Space, nhấn giữ chuột trái trên ảnh và kéo 80 px theo chiều ngang, rồi thả chuột và thả Space.",
+          "expected": "Không có hình mới nào được tạo. [CẦN XÁC NHẬN: spec chưa nêu ảnh có được pan khi chỉ chọn component hay không; ghi nhận hành vi quan sát được]."
+        }
+      ],
+      "expected_result": "Khi chỉ chọn component (chưa chọn nhãn), giữ Space và kéo thì không có hình mới nào được tạo; [CẦN XÁC NHẬN: spec chưa nêu ảnh có được pan trong trường hợp này hay không].",
+      "source_refs": [
+        "§AI01VE.5.1-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-003-09",
+      "title": "Người dùng (annotator) chọn đủ component và nhãn PN, click lên ảnh thì được bắt đầu vẽ",
+      "req_ids": [
+        "REQ-AI01VE-AI01-003"
+      ],
+      "covers": [
+        "BR-AI01VE-AI01-003-1",
+        "AC-AI01VE-AI01-003-4"
+      ],
+      "type": "authorization",
+      "priority": "high",
+      "technique": "Phân quyền (vai trò được phép: Người dùng)",
+      "preconditions": [
+        "Đăng nhập với vai trò Người dùng (annotator)",
+        "Mở module AI-01 PN"
+      ],
+      "test_data": [
+        "Dish DISH3, well 07, module AI-01 PN, frame 10:00, slice 30",
+        "Component: Key Point; annotation item: PN"
+      ],
+      "steps": [
+        {
+          "action": "Nhấn Key Point, rồi nhấn chip PN.",
+          "expected": "Key Point và chip PN ở trạng thái đã chọn."
+        },
+        {
+          "action": "Click 1 lần lên vùng ảnh trống.",
+          "expected": "Ảnh bắt đầu vẽ hình mới; thao tác được chấp nhận, không hiện gợi ý 'Select a component and a label'."
+        }
+      ],
+      "expected_result": "Người dùng (annotator) chọn đủ component và nhãn PN thì click lên ảnh bắt đầu vẽ hình mới.",
+      "source_refs": [
+        "§AI01VE.5.1-p2"
+      ]
+    },
+    {
+      "id": "TC-AI01VE-AI01-003-10",
+      "title": "Vai trò AI (nguồn Auto): điều kiện chọn component và nhãn có áp dụng hay không",
+      "req_ids": [
+        "REQ-AI01VE-AI01-003"
+      ],
+      "covers": [],
+      "type": "authorization",
+      "priority": "medium",
+      "technique": "Phân quyền (vai trò AI, quyền sinh region Source = Auto); làm rõ ambiguity",
+      "preconditions": [
+        "Mở module AI-01 PN ở well đã có dữ liệu AI (đã Sync AI Data)",
+        "Chưa chọn component và chưa chọn chip PN"
+      ],
+      "test_data": [
+        "Dish DISH3, well 07 (đã có region Source = Auto), module AI-01 PN, frame 10:00, slice 30"
+      ],
+      "steps": [
+        {
+          "action": "Mở well đã có region Source = Auto, quan sát các region do AI sinh và trạng thái khối Annotate.",
+          "expected": "Region Source = Auto hiển thị theo dữ liệu AI. [CẦN XÁC NHẬN: spec không nêu region Auto có phụ thuộc điều kiện chọn component / nhãn của Người dùng hay không.]"
+        },
+        {
+          "action": "Click 1 lần lên vùng ảnh trống khi chưa chọn component và nhãn.",
+          "expected": "[CẦN XÁC NHẬN: spec chỉ nêu vai trò AI được sinh region Source = Auto; không nêu việc AI có bị chặn hoặc được miễn điều kiện bắt đầu vẽ thủ công.]"
+        }
+      ],
+      "expected_result": "[CẦN XÁC NHẬN: spec không nêu vai trò AI (nguồn Auto) có chịu điều kiện chọn component và nhãn khi bắt đầu vẽ hay không.]",
+      "source_refs": [
+        "§AI01VE.5.1-p2"
+      ]
+    }
+  ],
+  "not_applicable": [
+    {
+      "type": "boundary",
+      "reason": "BR-AI01VE-AI01-003-1, -2, -3 và AC-AI01VE-AI01-003-1..5 không có giới hạn số, độ dài hay thời gian nào để áp dụng phân tích giá trị biên. Điều kiện là nhị phân (đủ / thiếu component, đủ / thiếu nhãn) và đã được phủ bởi các case negative và happy (TC-AI01VE-AI01-003-04 đến -07)."
+    }
+  ]
+}

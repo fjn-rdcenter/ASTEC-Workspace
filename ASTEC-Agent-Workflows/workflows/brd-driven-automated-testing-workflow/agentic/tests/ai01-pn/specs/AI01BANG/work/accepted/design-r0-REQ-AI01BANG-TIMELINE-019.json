@@ -1,0 +1,560 @@
+{
+  "req_id": "REQ-AI01BANG-TIMELINE-019",
+  "test_cases": [
+    {
+      "id": "TC-AI01BANG-TIMELINE-019-01",
+      "title": "Tooltip hiện cạnh marker khi kéo, đúng định dạng HH:MM · Frame n/N",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-019"
+      ],
+      "covers": [
+        "BR-AI01BANG-TIMELINE-019-1"
+      ],
+      "type": "happy",
+      "priority": "medium",
+      "technique": "State transition (trạng thái Đang kéo) / happy path",
+      "preconditions": [
+        "AI-01 PN đang được chọn, well 01 dish TL3 DISH5 có đủ frame (N = 120).",
+        "Marker đang ở frame hiện tại, không đang kéo."
+      ],
+      "test_data": [
+        "Well 01, dish TL3 DISH5, N = 120 frame.",
+        "Frame đích: frame có nhãn HH:MM = 46:11 trên timeline."
+      ],
+      "steps": [
+        {
+          "action": "Nhấn giữ marker (đường dọc #333 trên label lane / phase band hoặc tam giác phía trên) và kéo sang phải vượt ngưỡng kéo.",
+          "expected": "Marker bắt đầu di chuyển theo con trỏ, con trỏ là bàn tay nắm."
+        },
+        {
+          "action": "Giữ chuột, kéo tới vị trí snap vào frame có HH:MM 46:11.",
+          "expected": "Tooltip hiện cạnh marker, nội dung '46:11 · Frame n/120' với n là số thứ tự của frame đã snap."
+        },
+        {
+          "action": "Đối chiếu nội dung tooltip với marker và viewer ảnh.",
+          "expected": "HH:MM và n/N khớp frame đã snap; viewer hiển thị đúng frame đó."
+        }
+      ],
+      "expected_result": "Khi đang kéo marker, tooltip nằm cạnh marker, nội dung đúng dạng 'HH:MM · Frame n/N' (ví dụ '46:11 · Frame n/120') của frame đã snap, khớp với viewer.",
+      "source_refs": [
+        "§AI01BANG.3.1-p4"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-019-02",
+      "title": "Tooltip cập nhật theo frame snap khi kéo qua nhiều frame",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-019"
+      ],
+      "covers": [
+        "AC-AI01BANG-TIMELINE-019-1",
+        "BR-AI01BANG-TIMELINE-019-1"
+      ],
+      "type": "happy",
+      "priority": "medium",
+      "technique": "State transition (đổi frame snap trong lúc kéo)",
+      "preconditions": [
+        "AI-01 PN, well 01 dish TL3 DISH5, N = 120 frame.",
+        "Marker ở frame 1/120 (frame đầu), không đang kéo."
+      ],
+      "test_data": [
+        "Chuỗi frame đi qua khi kéo: frame 1/120 -> frame 30/120 -> frame 75/120."
+      ],
+      "steps": [
+        {
+          "action": "Nhấn giữ marker ở frame 1/120 và kéo sang vị trí snap frame 30/120.",
+          "expected": "Tooltip hiện 'HH:MM · Frame 30/120' với HH:MM của frame 30."
+        },
+        {
+          "action": "Tiếp tục kéo tới vị trí snap frame 75/120.",
+          "expected": "Tooltip đổi thành 'HH:MM · Frame 75/120' với HH:MM của frame 75; không còn giá trị của frame 30."
+        },
+        {
+          "action": "Kéo qua khoảng giữa hai frame bất kỳ (chưa tới frame kế tiếp).",
+          "expected": "Marker vẫn nằm ở frame đã snap, tooltip không hiện giá trị trung gian (không có frame lẻ)."
+        }
+      ],
+      "expected_result": "Mỗi lần frame snap thay đổi, tooltip đổi theo 'HH:MM · Frame n/N' của frame mới; giữa hai frame tooltip không hiện giá trị trung gian.",
+      "source_refs": [
+        "§AI01BANG.3.1-p4"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-019-03",
+      "title": "Hover tooltip thông thường bị chặn khi đang kéo marker",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-019",
+        "REQ-AI01BANG-TIMELINE-011"
+      ],
+      "covers": [
+        "BR-AI01BANG-TIMELINE-019-2",
+        "AC-AI01BANG-TIMELINE-011-2"
+      ],
+      "type": "happy",
+      "priority": "medium",
+      "technique": "State transition (đang kéo ghi đè hover)",
+      "preconditions": [
+        "AI-01 PN, well 01 dish TL3 DISH5, có ít nhất 1 chấm mark (ví dụ PN ×2 ở frame 12/120).",
+        "Marker đang ở frame 1/120."
+      ],
+      "test_data": [
+        "Chấm mark PN ×2 nằm ở frame 12/120 trên label lane."
+      ],
+      "steps": [
+        {
+          "action": "Nhấn giữ marker và kéo sang vị trí snap gần frame 12/120.",
+          "expected": "Chỉ tooltip kéo 'HH:MM · Frame n/N' hiện cạnh marker."
+        },
+        {
+          "action": "Trong lúc vẫn giữ chuột, rê con trỏ qua chấm mark PN ×2 ở frame 12/120.",
+          "expected": "Không có tooltip hover thông thường (nhãn và số lượng mark) xuất hiện; chỉ còn tooltip kéo."
+        }
+      ],
+      "expected_result": "Trong lúc kéo marker, tooltip hover thông thường không hiện; chỉ tooltip 'HH:MM · Frame n/N' của frame đã snap được hiển thị.",
+      "source_refs": [
+        "§AI01BANG.3.1-p3",
+        "§AI01BANG.3.1-p4"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-019-04",
+      "title": "Hover tooltip thông thường hoạt động lại sau khi thả marker",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-019",
+        "REQ-AI01BANG-TIMELINE-011"
+      ],
+      "covers": [
+        "BR-AI01BANG-TIMELINE-019-2"
+      ],
+      "type": "happy",
+      "priority": "medium",
+      "technique": "State transition (kéo -> thả -> hover)",
+      "preconditions": [
+        "AI-01 PN, well 01 dish TL3 DISH5, có chấm mark PN ×2 ở frame 12/120.",
+        "Vừa kéo marker xong và đã thả chuột tại frame 12/120."
+      ],
+      "test_data": [
+        "Chấm mark PN ×2 ở frame 12/120."
+      ],
+      "steps": [
+        {
+          "action": "Thả chuột khi marker đang ở frame 12/120, rê con trỏ ra khỏi timeline rồi rê lại vào chấm mark PN ×2 (không nhấn).",
+          "expected": "Tooltip hover thông thường hiện trở lại, gồm HH:MM, Frame n/N và mark PN ×2."
+        }
+      ],
+      "expected_result": "Sau khi thả marker, không còn kéo; tooltip hover thông thường hoạt động trở lại khi rê chuột qua timeline mà không nhấn.",
+      "source_refs": [
+        "§AI01BANG.3.1-p3",
+        "§AI01BANG.3.1-p4"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-019-05",
+      "title": "Nhấn marker rồi thả dưới ngưỡng kéo không tạo tooltip kéo",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-019"
+      ],
+      "covers": [
+        "BR-AI01BANG-TIMELINE-019-1"
+      ],
+      "type": "negative",
+      "priority": "medium",
+      "technique": "Error guessing (thao tác nhỏ dưới ngưỡng)",
+      "preconditions": [
+        "AI-01 PN, well 01 dish TL3 DISH5, N = 120 frame.",
+        "Marker đang ở frame 40/120."
+      ],
+      "test_data": [
+        "Nhấn marker rồi di chuyển chuột 1-2 px trước khi thả (dưới ngưỡng kéo của ứng dụng)."
+      ],
+      "steps": [
+        {
+          "action": "Nhấn marker tại frame 40/120, di chuyển 1-2 px rồi thả chuột.",
+          "expected": "Không có tooltip kéo 'HH:MM · Frame n/N' xuất hiện; marker vẫn ở frame 40/120."
+        },
+        {
+          "action": "Kiểm tra frame hiện tại trên viewer sau khi thả.",
+          "expected": "Frame không đổi; không có frame mới được yêu cầu."
+        }
+      ],
+      "expected_result": "Press và release dưới ngưỡng kéo không tạo tooltip kéo, marker và frame hiện tại không đổi.",
+      "source_refs": [
+        "§AI01BANG.3.1-p4"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-019-06",
+      "title": "Esc khi đang kéo marker huỷ kéo và trả marker về frame trước khi nhấn",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-019"
+      ],
+      "covers": [
+        "BR-AI01BANG-TIMELINE-019-1",
+        "AC-AI01BANG-TIMELINE-019-1"
+      ],
+      "type": "negative",
+      "priority": "high",
+      "technique": "State transition (đang kéo -> Esc)",
+      "preconditions": [
+        "AI-01 PN, well 01 dish TL3 DISH5, N = 120 frame.",
+        "Đang ở Edit mode trên một region (để kiểm tra Esc không thoát edit mode)."
+      ],
+      "test_data": [
+        "Frame trước khi nhấn marker: F0 = 40/120.",
+        "Frame kéo tới: F1 = 75/120."
+      ],
+      "steps": [
+        {
+          "action": "Nhấn giữ marker tại F0 = 40/120 và kéo tới F1 = 75/120.",
+          "expected": "Tooltip hiện 'HH:MM · Frame 75/120' cạnh marker."
+        },
+        {
+          "action": "Nhấn Esc khi chuột vẫn giữ.",
+          "expected": "Marker quay về F0 = 40/120 và viewer hiển thị F0. [CẦN XÁC NHẬN] nội dung và vị trí tooltip sau khi Esc (ẩn hay hiện theo F0)."
+        },
+        {
+          "action": "Thả chuột.",
+          "expected": "Không có frame nào khác F0 được yêu cầu; Edit mode vẫn đang bật."
+        }
+      ],
+      "expected_result": "Esc huỷ kéo: marker và viewer quay về F0 = 40/120, không yêu cầu frame khác; Edit mode được giữ. [CẦN XÁC NHẬN] trạng thái tooltip sau Esc.",
+      "source_refs": [
+        "§AI01BANG.3.1-p4"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-019-07",
+      "title": "Tooltip tại frame đầu tiên (min) hiển thị Frame 1/N",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-019"
+      ],
+      "covers": [
+        "BR-AI01BANG-TIMELINE-019-1",
+        "AC-AI01BANG-TIMELINE-019-1"
+      ],
+      "type": "boundary",
+      "priority": "high",
+      "technique": "BVA (min của vùng hợp lệ: frame đầu)",
+      "preconditions": [
+        "AI-01 PN, well 01 dish TL3 DISH5, N = 120 frame.",
+        "Marker ở frame 40/120."
+      ],
+      "test_data": [
+        "Frame đầu: n = 1, N = 120.",
+        "Vị trí kéo: đúng frame đầu (x của frame 1)."
+      ],
+      "steps": [
+        {
+          "action": "Nhấn giữ marker và kéo tới đúng frame đầu tiên.",
+          "expected": "Tooltip hiện 'HH:MM · Frame 1/120' với HH:MM của frame đầu."
+        },
+        {
+          "action": "Giữ chuột, không kéo thêm.",
+          "expected": "Marker đứng ở frame đầu, tooltip giữ nguyên 'Frame 1/120'."
+        }
+      ],
+      "expected_result": "Khi snap vào frame đầu, tooltip hiển thị 'HH:MM · Frame 1/120' của frame đầu.",
+      "source_refs": [
+        "§AI01BANG.3.1-p4"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-019-08",
+      "title": "Kéo ra trước frame đầu (min-1) vẫn snap frame đầu, tooltip giữ Frame 1/N",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-019"
+      ],
+      "covers": [
+        "BR-AI01BANG-TIMELINE-019-1",
+        "AC-AI01BANG-TIMELINE-019-1"
+      ],
+      "type": "boundary",
+      "priority": "medium",
+      "technique": "BVA (min-1: con trỏ ngoài vùng hợp lệ)",
+      "preconditions": [
+        "AI-01 PN, well 01 dish TL3 DISH5, N = 120 frame.",
+        "Marker ở frame 40/120."
+      ],
+      "test_data": [
+        "Vị trí kéo: con trỏ nằm trong vùng mờ trước frame đầu."
+      ],
+      "steps": [
+        {
+          "action": "Nhấn giữ marker và kéo con trỏ sang vùng mờ trước frame đầu.",
+          "expected": "Marker không đi trước frame đầu; tooltip hiện 'HH:MM · Frame 1/120'."
+        }
+      ],
+      "expected_result": "Con trỏ ngoài phạm vi phía trước frame đầu: marker snap vào frame đầu, tooltip hiển thị 'Frame 1/120'.",
+      "source_refs": [
+        "§AI01BANG.3.1-p4"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-019-09",
+      "title": "Tooltip tại frame cuối (max) hiển thị Frame N/N",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-019"
+      ],
+      "covers": [
+        "BR-AI01BANG-TIMELINE-019-1",
+        "AC-AI01BANG-TIMELINE-019-1"
+      ],
+      "type": "boundary",
+      "priority": "high",
+      "technique": "BVA (max của vùng hợp lệ: frame cuối)",
+      "preconditions": [
+        "AI-01 PN, well 01 dish TL3 DISH5, N = 120 frame.",
+        "Marker ở frame 40/120."
+      ],
+      "test_data": [
+        "Frame cuối: n = 120, N = 120, HH:MM = 18:30."
+      ],
+      "steps": [
+        {
+          "action": "Nhấn giữ marker và kéo tới đúng frame cuối.",
+          "expected": "Tooltip hiện '18:30 · Frame 120/120'; marker dừng tại 18:30."
+        }
+      ],
+      "expected_result": "Khi snap vào frame cuối, tooltip hiển thị '18:30 · Frame 120/120'.",
+      "source_refs": [
+        "§AI01BANG.3.1-p4"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-019-10",
+      "title": "Kéo ra sau frame cuối (max+1) vẫn snap frame cuối, tooltip giữ Frame N/N",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-019"
+      ],
+      "covers": [
+        "BR-AI01BANG-TIMELINE-019-1",
+        "AC-AI01BANG-TIMELINE-019-1"
+      ],
+      "type": "boundary",
+      "priority": "medium",
+      "technique": "BVA (max+1: con trỏ ngoài vùng hợp lệ)",
+      "preconditions": [
+        "AI-01 PN, well 01 dish TL3 DISH5, N = 120 frame.",
+        "Marker ở frame 40/120."
+      ],
+      "test_data": [
+        "Frame cuối: HH:MM = 18:30, N = 120.",
+        "Vị trí kéo: con trỏ nằm trong vùng mờ sau frame cuối."
+      ],
+      "steps": [
+        {
+          "action": "Nhấn giữ marker và kéo con trỏ sang vùng mờ sau frame cuối.",
+          "expected": "Marker dừng tại frame cuối 18:30, không đi sau frame cuối; tooltip hiện '18:30 · Frame 120/120'."
+        }
+      ],
+      "expected_result": "Con trỏ ngoài phạm vi phía sau frame cuối: marker snap vào frame cuối, tooltip hiển thị '18:30 · Frame 120/120'.",
+      "source_refs": [
+        "§AI01BANG.3.1-p4"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-019-11",
+      "title": "Hover (không nhấn) chỉ hiện tooltip hover, không hiện tooltip kéo",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-019"
+      ],
+      "covers": [
+        "BR-AI01BANG-TIMELINE-019-1"
+      ],
+      "type": "authorization",
+      "priority": "medium",
+      "technique": "Phân quyền (vai trò Người dùng (annotator): được hover timeline)",
+      "preconditions": [
+        "Đăng nhập với vai trò Người dùng (annotator), AI-01 PN, well 01 dish TL3 DISH5.",
+        "Không đang kéo marker."
+      ],
+      "test_data": [
+        "Rê chuột qua timeline tại frame 46/120 mà không nhấn."
+      ],
+      "steps": [
+        {
+          "action": "Rê chuột qua timeline tại vị trí frame 46/120, không nhấn chuột.",
+          "expected": "Chỉ tooltip hover thông thường hiện; không có tooltip kéo 'HH:MM · Frame n/N' cạnh marker."
+        }
+      ],
+      "expected_result": "Khi chỉ hover (không kéo), tooltip kéo không xuất hiện; vai trò annotator vẫn xem được tooltip hover.",
+      "source_refs": [
+        "§AI01BANG.3.1-p3",
+        "§AI01BANG.3.1-p4"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-019-12",
+      "title": "Vai trò annotator không kéo được đường 現在 nên không có tooltip kéo",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-019"
+      ],
+      "covers": [
+        "BR-AI01BANG-TIMELINE-019-1"
+      ],
+      "type": "authorization",
+      "priority": "medium",
+      "technique": "Phân quyền (hành động bị cấm: kéo đường 現在)",
+      "preconditions": [
+        "Đăng nhập với vai trò Người dùng (annotator), AI-01 PN, well 01 dish TL3 DISH5.",
+        "Marker ở frame 40/120, đường 現在 nằm ở 186h."
+      ],
+      "test_data": [
+        "Nhấn giữ đường 現在 (cờ 現在 : 186h) và kéo ngang."
+      ],
+      "steps": [
+        {
+          "action": "Nhấn giữ đường 現在 và kéo ngang sang trái/phải.",
+          "expected": "Đường 現在 không di chuyển; không có tooltip kéo 'HH:MM · Frame n/N' xuất hiện."
+        },
+        {
+          "action": "Kiểm tra vị trí marker và frame hiện tại sau khi thả.",
+          "expected": "Marker vẫn ở frame 40/120; frame không đổi."
+        }
+      ],
+      "expected_result": "Đường 現在 không kéo được: không có tooltip kéo, marker và frame hiện tại không đổi.",
+      "source_refs": [
+        "§AI01BANG.3.1-p3",
+        "§AI01BANG.3.1-p4"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-019-13",
+      "title": "Mất focus cửa sổ khi đang kéo kết thúc drag tại frame snap cuối",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-019"
+      ],
+      "covers": [
+        "BR-AI01BANG-TIMELINE-019-1"
+      ],
+      "type": "exception",
+      "priority": "high",
+      "technique": "Error guessing (mất focus giữa chừng)",
+      "preconditions": [
+        "AI-01 PN, well 01 dish TL3 DISH5, N = 120 frame.",
+        "Đang kéo marker, tooltip đang hiện."
+      ],
+      "test_data": [
+        "Kéo marker tới frame 75/120, rồi nhấn Alt+Tab khi chuột vẫn giữ."
+      ],
+      "steps": [
+        {
+          "action": "Nhấn giữ marker, kéo tới frame 75/120 (tooltip hiện 'Frame 75/120'), rồi nhấn Alt+Tab sang cửa sổ khác.",
+          "expected": "Drag kết thúc như thả chuột tại frame snap cuối 75/120; marker đứng ở frame 75/120 và viewer hiển thị frame đó."
+        },
+        {
+          "action": "Quan sát tooltip sau khi drag kết thúc.",
+          "expected": "[CẦN XÁC NHẬN] tooltip kéo ẩn hay vẫn hiện sau khi drag kết thúc."
+        }
+      ],
+      "expected_result": "Mất focus khi đang kéo: drag kết thúc như release tại frame snap cuối 75/120, marker và viewer ở frame đó. [CẦN XÁC NHẬN] trạng thái tooltip sau khi kết thúc.",
+      "source_refs": [
+        "§AI01BANG.3.1-p4"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-019-14",
+      "title": "Đổi well khi đang kéo kết thúc drag không yêu cầu frame nào",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-019"
+      ],
+      "covers": [
+        "BR-AI01BANG-TIMELINE-019-1"
+      ],
+      "type": "exception",
+      "priority": "high",
+      "technique": "Error guessing (đổi ngữ cảnh giữa chừng)",
+      "preconditions": [
+        "AI-01 PN, well 01 dish TL3 DISH5 và well 02 có đủ frame.",
+        "Đang kéo marker, tooltip đang hiện."
+      ],
+      "test_data": [
+        "Kéo marker tới frame 75/120 của well 01, sau đó đổi sang well 02 khi chuột vẫn giữ."
+      ],
+      "steps": [
+        {
+          "action": "Nhấn giữ marker, kéo tới frame 75/120 của well 01, rồi đổi sang well 02 khi chuột vẫn giữ.",
+          "expected": "Drag kết thúc ngay, không yêu cầu frame nào của danh sách frame cũ; viewer không đổi sang frame của well cũ."
+        },
+        {
+          "action": "Thả chuột và quan sát marker, tooltip.",
+          "expected": "[CẦN XÁC NHẬN] trạng thái tooltip và vị trí marker trên well 02 sau khi thả chuột."
+        }
+      ],
+      "expected_result": "Đổi well khi đang kéo: drag kết thúc không yêu cầu frame nào. [CẦN XÁC NHẬN] trạng thái tooltip và marker sau khi thả.",
+      "source_refs": [
+        "§AI01BANG.3.1-p4"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-019-15",
+      "title": "Đổi frame bằng slider khi đang kéo không làm marker nhảy, tooltip vẫn theo con trỏ",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-019"
+      ],
+      "covers": [
+        "AC-AI01BANG-TIMELINE-019-1",
+        "BR-AI01BANG-TIMELINE-019-1"
+      ],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "State transition (thay đổi frame ngoài trong lúc kéo)",
+      "preconditions": [
+        "AI-01 PN, well 01 dish TL3 DISH5, N = 120 frame.",
+        "Đang kéo marker, tooltip đang hiện 'Frame 75/120'."
+      ],
+      "test_data": [
+        "Trong lúc giữ chuột trên marker, bấm → (frame kế) bằng bàn phím hoặc kéo slider horizontal."
+      ],
+      "steps": [
+        {
+          "action": "Nhấn giữ marker, kéo tới frame 75/120, rồi trong khi vẫn giữ chuột đổi frame bằng phím →.",
+          "expected": "Marker không nhảy theo frame mới; vẫn ở vị trí snap của con trỏ."
+        },
+        {
+          "action": "Tiếp tục kéo chuột tới frame 80/120 rồi thả.",
+          "expected": "Tooltip cập nhật 'HH:MM · Frame 80/120'; drag thắng đến khi thả, sau khi thả marker theo frame hiện tại."
+        }
+      ],
+      "expected_result": "Đổi frame từ bên ngoài khi đang kéo: marker không nhảy, tooltip vẫn theo frame snap của con trỏ cho tới khi thả.",
+      "source_refs": [
+        "§AI01BANG.3.1-p4"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-019-16",
+      "title": "Kéo ra ngoài widget timeline theo chiều dọc vẫn bám frame snap",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-019"
+      ],
+      "covers": [
+        "AC-AI01BANG-TIMELINE-019-1"
+      ],
+      "type": "exception",
+      "priority": "low",
+      "technique": "Error guessing (con trỏ ra ngoài vùng widget)",
+      "preconditions": [
+        "AI-01 PN, well 01 dish TL3 DISH5, N = 120 frame.",
+        "Marker ở frame 40/120."
+      ],
+      "test_data": [
+        "Kéo marker tới frame 75/120, sau đó đưa con trỏ lên trên/xuống dưới khỏi widget timeline khi vẫn giữ chuột."
+      ],
+      "steps": [
+        {
+          "action": "Nhấn giữ marker, kéo tới frame 75/120, rồi đưa con trỏ ra ngoài widget timeline theo chiều dọc khi vẫn giữ chuột.",
+          "expected": "Marker vẫn bám frame snap gần con trỏ nhất (75/120 hoặc frame gần đó), không đứng yên."
+        },
+        {
+          "action": "Quan sát nội dung tooltip khi con trỏ ở ngoài widget.",
+          "expected": "[CẦN XÁC NHẬN] tooltip có hiển thị khi con trỏ nằm ngoài widget timeline hay không và nội dung của nó."
+        }
+      ],
+      "expected_result": "Kéo ra ngoài widget theo chiều dọc: marker vẫn bám frame snap. [CẦN XÁC NHẬN] hiển thị tooltip khi con trỏ ngoài widget.",
+      "source_refs": [
+        "§AI01BANG.3.1-p4"
+      ]
+    }
+  ],
+  "not_applicable": []
+}

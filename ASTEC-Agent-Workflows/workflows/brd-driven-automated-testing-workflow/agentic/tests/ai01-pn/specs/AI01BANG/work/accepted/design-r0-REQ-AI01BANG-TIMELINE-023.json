@@ -1,0 +1,373 @@
+{
+  "req_id": "REQ-AI01BANG-TIMELINE-023",
+  "test_cases": [
+    {
+      "id": "TC-AI01BANG-TIMELINE-023-01",
+      "title": "Chuyển frame bằng timeline giữ nguyên slice",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-023"
+      ],
+      "covers": [
+        "BR-AI01BANG-TIMELINE-023-1",
+        "AC-AI01BANG-TIMELINE-023-1"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Quy tắc nghiệp vụ (chỉ frame đổi, slice giữ)",
+      "preconditions": [
+        "Giếng có nhiều frame; well 01 có 20 frame, frame 3 = 10:00, frame 7 = 12:00.",
+        "AI-01 đang chọn, slice view bật."
+      ],
+      "test_data": [
+        "Well 01, frame hiện tại 10:00 (frame 3/20), slice 30/101.",
+        "Frame đích 12:00 (frame 7/20) bấm trên timeline."
+      ],
+      "steps": [
+        {
+          "action": "Đứng ở frame 10:00, đặt slice slider ở slice 30/101.",
+          "expected": "Slice label hiển thị 30/101."
+        },
+        {
+          "action": "Click lên dải timeline tại vị trí 12:00.",
+          "expected": "Viewer hiển thị frame 12:00 (frame 7/20); marker timeline nằm tại 12:00."
+        },
+        {
+          "action": "Quan sát slice slider và nhãn slice.",
+          "expected": "Slice vẫn là 30/101; slice slider không đổi vị trí."
+        }
+      ],
+      "expected_result": "Sau khi chuyển frame bằng timeline: viewer ở frame 12:00, slice vẫn 30/101, slice slider không đổi.",
+      "source_refs": [
+        "§AI01BANG.3.1-p4"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-023-02",
+      "title": "Chuyển frame bằng timeline giữ nguyên chế độ composite",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-023"
+      ],
+      "covers": [
+        "BR-AI01BANG-TIMELINE-023-1"
+      ],
+      "type": "happy",
+      "priority": "medium",
+      "technique": "Quy tắc nghiệp vụ (chế độ composite không đổi)",
+      "preconditions": [
+        "Giếng có nhiều frame; well 01 có 20 frame.",
+        "AI-01 đang chọn, slice view TẮT (chế độ composite)."
+      ],
+      "test_data": [
+        "Well 01, frame hiện tại 10:00 (frame 3/20), slice view tắt.",
+        "Frame đích 12:00 (frame 7/20) bấm trên timeline."
+      ],
+      "steps": [
+        {
+          "action": "Tắt slice view, đứng ở frame 10:00.",
+          "expected": "Slice view tắt; slice slider không hiển thị hoặc không điều khiển được ảnh."
+        },
+        {
+          "action": "Click lên dải timeline tại 12:00.",
+          "expected": "Viewer hiển thị frame 12:00; slice view vẫn tắt, chế độ composite không đổi."
+        }
+      ],
+      "expected_result": "Sau khi chuyển frame bằng timeline ở chế độ composite: viewer ở frame 12:00, slice view vẫn tắt.",
+      "source_refs": [
+        "§AI01BANG.3.1-p4"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-023-03",
+      "title": "Shape chưa hoàn tất còn nguyên khi quay lại frame của nó",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-023"
+      ],
+      "covers": [
+        "BR-AI01BANG-TIMELINE-023-2",
+        "AC-AI01BANG-TIMELINE-023-2"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Chuyển trạng thái (shape dở: vẽ → chuyển frame → quay lại)",
+      "preconditions": [
+        "Giếng có nhiều frame; AI-01 đang chọn, công cụ Key Point + PN.",
+        "Frame 10:00 (frame 3/20) chưa có region."
+      ],
+      "test_data": [
+        "Ở frame 10:00, click 3 đỉnh tại (400,300), (480,300), (440,380) trên ảnh, chưa đóng shape.",
+        "Frame khác: 12:00 (frame 7/20)."
+      ],
+      "steps": [
+        {
+          "action": "Ở frame 10:00, click 3 đỉnh (chưa đóng shape).",
+          "expected": "3 đỉnh tạm hiển thị, shape đang vẽ; chưa có hàng mới trong bảng."
+        },
+        {
+          "action": "Click lên dải timeline tại 12:00.",
+          "expected": "Viewer chuyển sang frame 12:00."
+        },
+        {
+          "action": "Click lên dải timeline tại 10:00 (quay lại frame ban đầu).",
+          "expected": "Viewer về frame 10:00; shape chưa hoàn tất còn đủ 3 đỉnh tại đúng vị trí cũ."
+        },
+        {
+          "action": "Click thêm 1 đỉnh rồi đóng shape bằng double-click.",
+          "expected": "Shape hoàn tất thành 1 region ở frame 10:00; bảng thêm 1 hàng ở frame 10:00."
+        }
+      ],
+      "expected_result": "Sau khi chuyển sang frame khác rồi quay lại bằng timeline: shape chưa hoàn tất còn nguyên 3 đỉnh ở frame 10:00 và có thể hoàn tất như bình thường.",
+      "source_refs": [
+        "§AI01BANG.3.1-p4"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-023-04",
+      "title": "Edit mode được giữ khi chuyển frame bằng click timeline",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-023"
+      ],
+      "covers": [
+        "BR-AI01BANG-TIMELINE-023-3",
+        "AC-AI01BANG-TIMELINE-023-3"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Quy tắc nghiệp vụ (edit mode được giữ)",
+      "preconditions": [
+        "Giếng có nhiều frame; AI-01, có region Manual A tại frame 10:00 (frame 3/20).",
+        "Region A đang ở edit mode (double-click hàng A trong bảng)."
+      ],
+      "test_data": [
+        "Region A tại frame 10:00, slice 30/101.",
+        "Frame đích 12:00 (frame 7/20) bấm trên timeline."
+      ],
+      "steps": [
+        {
+          "action": "Double-click hàng A trong bảng để vào edit mode.",
+          "expected": "Region A hiển thị tay nắm đỉnh (edit mode)."
+        },
+        {
+          "action": "Click lên dải timeline tại 12:00.",
+          "expected": "Viewer chuyển sang frame 12:00."
+        },
+        {
+          "action": "Quan sát trạng thái edit mode.",
+          "expected": "Vẫn ở edit mode; không thoát edit mode khi chuyển frame."
+        }
+      ],
+      "expected_result": "Đang edit mode, chuyển frame bằng click timeline: viewer sang frame 12:00 và vẫn ở edit mode.",
+      "source_refs": [
+        "§AI01BANG.3.1-p4"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-023-05",
+      "title": "Edit mode được giữ khi chuyển frame bằng kéo marker timeline",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-023"
+      ],
+      "covers": [
+        "BR-AI01BANG-TIMELINE-023-3"
+      ],
+      "type": "happy",
+      "priority": "high",
+      "technique": "Quy tắc nghiệp vụ (edit mode được giữ khi scrub)",
+      "preconditions": [
+        "Giếng có nhiều frame; AI-01, region A (Manual) tại frame 10:00 đang ở edit mode."
+      ],
+      "test_data": [
+        "Marker tại frame 10:00 (frame 3/20), kéo marker tới frame 12:00 (frame 7/20) rồi thả."
+      ],
+      "steps": [
+        {
+          "action": "Nhấn giữ marker frame hiện tại (10:00) và kéo sang 12:00, thả chuột.",
+          "expected": "Viewer hiển thị frame 12:00 sau khi thả (frame cuối được yêu cầu khi thả)."
+        },
+        {
+          "action": "Quan sát trạng thái edit mode.",
+          "expected": "Vẫn ở edit mode; region A vẫn đang được sửa."
+        }
+      ],
+      "expected_result": "Đang edit mode, kéo marker timeline để chuyển frame: sau khi thả, viewer ở frame 12:00 và vẫn ở edit mode.",
+      "source_refs": [
+        "§AI01BANG.3.1-p4"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-023-06",
+      "title": "Nhấn vùng mờ ngoài frame hợp lệ không làm mất shape dở",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-023",
+        "REQ-AI01BANG-TIMELINE-012"
+      ],
+      "covers": [
+        "BR-AI01BANG-TIMELINE-023-2",
+        "AC-AI01BANG-TIMELINE-023-2"
+      ],
+      "type": "negative",
+      "priority": "medium",
+      "technique": "Error guessing (thao tác không hợp lệ trên timeline)",
+      "preconditions": [
+        "Giếng có nhiều frame, well 01 có frame đầu là 0:00 và frame cuối 18:30.",
+        "AI-01 đang chọn, Key Point + PN, đã click 2 đỉnh tại frame 10:00 (chưa đóng)."
+      ],
+      "test_data": [
+        "Vùng mờ trước frame đầu trên dải timeline (ngoài hit area marker).",
+        "Frame đang xem 10:00 (frame 3/20)."
+      ],
+      "steps": [
+        {
+          "action": "Nhấn chuột vào vùng mờ trước frame đầu trên timeline rồi thả.",
+          "expected": "Không chuyển frame; viewer vẫn ở 10:00."
+        },
+        {
+          "action": "Quan sát shape đang vẽ.",
+          "expected": "2 đỉnh tạm vẫn còn tại frame 10:00; không có hàng mới trong bảng."
+        }
+      ],
+      "expected_result": "Nhấn vùng mờ ngoài frame hợp lệ bị bỏ qua: viewer vẫn ở frame 10:00 và shape dở còn 2 đỉnh.",
+      "source_refs": [
+        "§AI01BANG.3.1-p4"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-023-07",
+      "title": "Người dùng (annotator) chuyển frame bằng timeline chỉ đổi frame",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-023"
+      ],
+      "covers": [
+        "BR-AI01BANG-TIMELINE-023-1"
+      ],
+      "type": "authorization",
+      "priority": "medium",
+      "technique": "Ma trận vai trò (vai trò được phép)",
+      "preconditions": [
+        "Đăng nhập với vai trò Người dùng (annotator); giếng có nhiều frame; AI-01, slice view bật, slice 30/101."
+      ],
+      "test_data": [
+        "Frame hiện tại 10:00 (frame 3/20), slice 30/101.",
+        "Thao tác kéo marker từ 10:00 sang 12:00 (frame 7/20)."
+      ],
+      "steps": [
+        {
+          "action": "Kéo marker timeline từ 10:00 sang 12:00 rồi thả.",
+          "expected": "Viewer chuyển sang frame 12:00."
+        },
+        {
+          "action": "Quan sát slice slider.",
+          "expected": "Slice vẫn 30/101."
+        }
+      ],
+      "expected_result": "Annotator được phép chuyển frame bằng timeline; chỉ frame đổi, slice giữ nguyên 30/101.",
+      "source_refs": [
+        "§AI01BANG.3.1-p4"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-023-08",
+      "title": "Chuyển frame bằng timeline không cho phép sửa region khi không ở edit mode",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-023"
+      ],
+      "covers": [],
+      "type": "authorization",
+      "priority": "medium",
+      "technique": "Ma trận vai trò (hành động bị cấm: sửa record không ở edit mode)",
+      "preconditions": [
+        "Đăng nhập với vai trò Người dùng (annotator); AI-01; giếng có nhiều frame.",
+        "Region A (Manual) tại frame 10:00, KHÔNG ở edit mode (chỉ được chọn)."
+      ],
+      "test_data": [
+        "Region A tại frame 10:00 (frame 3/20); đỉnh cần kéo: đỉnh góc trên của A.",
+        "Frame đích 12:00 (frame 7/20)."
+      ],
+      "steps": [
+        {
+          "action": "Click lên dải timeline tại 12:00, rồi quay lại 10:00 bằng timeline.",
+          "expected": "Viewer ở frame 10:00; region A vẫn chỉ được chọn, không có tay nắm đỉnh."
+        },
+        {
+          "action": "Nhấn giữ đỉnh góc trên của A và kéo ~20 px rồi thả.",
+          "expected": "A không đổi hình; không vào edit mode; kéo chỉ pan ảnh."
+        }
+      ],
+      "expected_result": "Sau khi chuyển frame bằng timeline khi không ở edit mode, annotator không sửa được region A (bị chặn); A không đổi hình.",
+      "source_refs": [
+        "§AI01BANG.3.1-p4"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-023-09",
+      "title": "Đổi well khi đang có shape dở sau khi chuyển frame bằng timeline",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-023"
+      ],
+      "covers": [],
+      "type": "exception",
+      "priority": "high",
+      "technique": "Error guessing (trạng thái không hợp lệ: đổi ngữ cảnh khi shape dở)",
+      "preconditions": [
+        "Giếng có nhiều frame; well 01 và well 02 cùng dish; AI-01, Key Point + PN.",
+        "Đã click 2 đỉnh tại frame 10:00 (chưa đóng shape)."
+      ],
+      "test_data": [
+        "Well 01, frame 10:00 (frame 3/20), shape dở 2 đỉnh.",
+        "Chuyển sang frame 12:00 bằng timeline, sau đó chọn well 02 trên lưới well."
+      ],
+      "steps": [
+        {
+          "action": "Click lên dải timeline tại 12:00 khi shape dở 2 đỉnh.",
+          "expected": "Viewer ở frame 12:00; shape dở vẫn còn (theo BR chuyển frame)."
+        },
+        {
+          "action": "Chọn well 02 trên lưới well, rồi quay lại well 01 và chuyển timeline về 10:00.",
+          "expected": "[CẦN XÁC NHẬN] Spec §3.1-p4 chỉ nêu shape dở được giữ khi chuyển frame bằng timeline; spec không nêu shape dở có còn sau khi đổi well hay không. Cần QA lead xác nhận kết quả mong đợi."
+        }
+      ],
+      "expected_result": "[CẦN XÁC NHẬN] Sau khi chuyển frame bằng timeline khi shape dở, rồi đổi well: spec không nêu rõ shape dở có được giữ hay bị huỷ; cần xác nhận hành vi đổi well.",
+      "source_refs": [
+        "§AI01BANG.3.1-p4"
+      ]
+    },
+    {
+      "id": "TC-AI01BANG-TIMELINE-023-10",
+      "title": "Chuyển frame bằng timeline khi frame đích lỗi tải",
+      "req_ids": [
+        "REQ-AI01BANG-TIMELINE-023"
+      ],
+      "covers": [],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "Error guessing (mất kết nối / lỗi tải frame khi đang có shape dở)",
+      "preconditions": [
+        "Giếng có nhiều frame; AI-01, Key Point + PN; đã click 2 đỉnh tại frame 10:00 (chưa đóng shape).",
+        "Giả lập mất kết nối khi tải frame 12:00."
+      ],
+      "test_data": [
+        "Frame 10:00 (frame 3/20) có shape dở 2 đỉnh.",
+        "Frame đích 12:00 (frame 7/20) tải lỗi do mất kết nối."
+      ],
+      "steps": [
+        {
+          "action": "Ngắt mạng, click lên dải timeline tại 12:00.",
+          "expected": "[CẦN XÁC NHẬN] Spec không nêu thông báo lỗi và trạng thái hiển thị khi frame đích không tải được."
+        },
+        {
+          "action": "Khôi phục mạng, click lên dải timeline tại 10:00.",
+          "expected": "Viewer về frame 10:00; shape dở còn 2 đỉnh tại đúng vị trí cũ."
+        }
+      ],
+      "expected_result": "[CẦN XÁC NHẬN] Khi frame đích lỗi tải: thông báo và trạng thái viewer chưa có trong spec. Sau khi có mạng và quay lại frame 10:00, shape dở còn 2 đỉnh.",
+      "source_refs": [
+        "§AI01BANG.3.1-p4"
+      ]
+    }
+  ],
+  "not_applicable": [
+    {
+      "type": "boundary",
+      "reason": "Các business rules và acceptance criteria của REQ-AI01BANG-TIMELINE-023 không chứa giới hạn số, độ dài hay thời gian nào (chỉ mô tả giữ slice, composite, shape dở, edit mode). Giới hạn vùng hợp lệ của timeline (trước frame đầu / sau frame cuối) thuộc REQ-AI01BANG-TIMELINE-012, không thuộc phạm vi requirement này."
+    }
+  ]
+}

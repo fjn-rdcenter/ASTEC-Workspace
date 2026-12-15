@@ -1,0 +1,626 @@
+{
+ "task_id": "design-r2-REQ-AI01BANG-TIMELINE-001",
+ "agent": "testgen:test-designer",
+ "run_dir": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01BANG",
+ "output": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01BANG\\work\\out\\design-r2-REQ-AI01BANG-TIMELINE-001.json",
+ "schema": "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\schemas\\design_result.json",
+ "read": [
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01BANG\\context\\shared.md",
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\workflows\\brd-driven-automated-testing-workflow\\agentic\\tests\\ai01-pn\\specs\\AI01BANG\\spec_tagged.md",
+  "D:\\ASTEC-Workspace\\ASTEC-Agent-Workflows\\templates\\testcases\\tc-ai-01-pn.json"
+ ],
+ "spec_id": "AI01BANG",
+ "context_hash": "c7bb568cc0dd6d901b545b578315698a60a0f2c04612650ad4f0e6a05837c506",
+ "extra_hash": "baa0e07a3481476f8c2221cf8bf24a8fc1ad078adc9768dd8b73ae9075edfc36",
+ "data": {
+  "requirement": {
+   "id": "REQ-AI01BANG-TIMELINE-001",
+   "title": "Dải Legend và cờ \"現在\" của timeline",
+   "type": "functional",
+   "module": "TIMELINE",
+   "description": "Dải ngang trên cùng của timeline (Y 0–14 px) hiển thị chú thích màu của module đang chọn (AI-01) và cờ \"現在\" kèm số giờ.",
+   "source_refs": [
+    "§AI01BANG.3.1-p1",
+    "§AI01BANG.3.1-p2"
+   ],
+   "actors": [
+    "Người dùng (annotator)"
+   ],
+   "preconditions": [
+    "Tab Feedback > AI Annotation đang mở, module AI-01 PN được chọn",
+    "Giếng hiện tại có ít nhất một frame"
+   ],
+   "business_rules": [
+    {
+     "id": "BR-AI01BANG-TIMELINE-001-1",
+     "text": "Các dải ngang xếp từ trên xuống: Legend + cờ \"現在\" (Y 0–14 px), Label lane (Y 17–29 px), Phase band (Y 31–53 px), Image availability (Y 53–59 px), Hour axis (Y 62–80 px)."
+    },
+    {
+     "id": "BR-AI01BANG-TIMELINE-001-2",
+     "text": "Dải Legend hiển thị chú thích màu của module đang hoạt động."
+    },
+    {
+     "id": "BR-AI01BANG-TIMELINE-001-3",
+     "text": "Cờ \"現在\" có dạng `現在 : <hours>h`, ví dụ `現在 : 186h`."
+    }
+   ],
+   "acceptance_criteria": [
+    {
+     "id": "AC-AI01BANG-TIMELINE-001-1",
+     "text": "Với module AI-01, dải trên cùng hiển thị legend màu và cờ theo đúng định dạng `現在 : <hours>h`."
+    },
+    {
+     "id": "AC-AI01BANG-TIMELINE-001-2",
+     "text": "Năm dải được vẽ đúng thứ tự trên xuống và đúng khoảng Y quy định, không chồng lấn."
+    }
+   ],
+   "related_req_ids": [
+    "REQ-AI01BANG-TIMELINE-005"
+   ],
+   "ambiguities": [
+    "Spec không nêu nội dung cụ thể của legend cho AI-01 (ô màu nào, nhãn chữ gì).",
+    "Spec không nói giá trị <hours> trong cờ \"現在\" tính từ mốc nào (frame hiện tại hay thời gian thực), làm tròn thế nào."
+   ]
+  },
+  "related_requirements": [
+   {
+    "id": "REQ-AI01BANG-TIMELINE-005",
+    "title": "Đường dọc \"現在\" cắt toàn bộ timeline và không kéo được",
+    "type": "functional",
+    "module": "TIMELINE",
+    "description": "Một đường dọc \"現在\" đi qua toàn bộ chiều cao timeline; đường này không phải marker kéo thả.",
+    "source_refs": [
+     "§AI01BANG.3.1-p3",
+     "§AI01BANG.3.1-p4"
+    ],
+    "actors": [
+     "Người dùng (annotator)"
+    ],
+    "preconditions": [
+     "Timeline được hiển thị"
+    ],
+    "business_rules": [
+     {
+      "id": "BR-AI01BANG-TIMELINE-005-1",
+      "text": "Đường dọc \"現在\" cắt qua toàn bộ timeline."
+     },
+     {
+      "id": "BR-AI01BANG-TIMELINE-005-2",
+      "text": "Đường \"現在\" giữ nguyên khi có marker frame hiện tại và không kéo được."
+     }
+    ],
+    "acceptance_criteria": [
+     {
+      "id": "AC-AI01BANG-TIMELINE-005-1",
+      "text": "Đường \"現在\" chạy suốt chiều cao timeline."
+     },
+     {
+      "id": "AC-AI01BANG-TIMELINE-005-2",
+      "text": "Kéo thử đường \"現在\" không làm đổi frame hay vị trí đường."
+     }
+    ],
+    "related_req_ids": [
+     "REQ-AI01BANG-TIMELINE-001",
+     "REQ-AI01BANG-TIMELINE-013"
+    ],
+    "ambiguities": [
+     "Spec không định nghĩa \"現在\" tương ứng thời điểm nào (xem Q-002) nên chưa xác định được vị trí đường."
+    ]
+   }
+  ],
+  "role_matrix": [
+   {
+    "role": "Người dùng (annotator)",
+    "allowed_actions": [
+     "Hover timeline để xem tooltip",
+     "Click/nhấn trong phạm vi hợp lệ để nhảy tới frame gần nhất",
+     "Kéo marker frame hiện tại để scrub; Esc để huỷ kéo",
+     "Click hàng bảng để chọn và nhảy tới frame/slice; double-click để vào edit mode",
+     "Sửa region (kéo đỉnh, thêm đỉnh trên cạnh, Delete vertex bằng chuột phải) khi đang ở edit mode",
+     "Hide / Remove region bằng biểu tượng mắt / thùng rác"
+    ],
+    "denied_actions": [
+     "Click vào vùng mờ trước frame đầu / sau frame cuối (bị bỏ qua)",
+     "Kéo đường \"現在\" (không kéo được)",
+     "Sửa record không ở edit mode (chỉ record đang ở edit mode sửa được, §3.6)",
+     "Thao tác kéo vi phạm A-3 / A-5 (bị từ chối khi thả)"
+    ]
+   }
+  ],
+  "open_questions": [
+   {
+    "id": "Q-AI01BANG-002",
+    "question": "Cờ và đường \"現在\" biểu thị thời điểm nào (giờ thời gian thực, giờ của frame hiện tại hay mốc khác)? Số <hours> làm tròn thế nào?",
+    "source_refs": [
+     "§AI01BANG.3.1-p2",
+     "§AI01BANG.3.1-p3"
+    ],
+    "impacted_req_ids": [
+     "REQ-AI01BANG-TIMELINE-001",
+     "REQ-AI01BANG-TIMELINE-005"
+    ]
+   },
+   {
+    "id": "Q-AI01BANG-003",
+    "question": "Nội dung legend cho AI-01 và màu của nhãn PN là gì (bảng màu §3.5 không có trong spec này)?",
+    "source_refs": [
+     "§AI01BANG.3.1-p2",
+     "§AI01BANG.3.1-p4"
+    ],
+    "impacted_req_ids": [
+     "REQ-AI01BANG-TIMELINE-001",
+     "REQ-AI01BANG-TIMELINE-006",
+     "REQ-AI01BANG-FBTABLE-004"
+    ]
+   }
+  ],
+  "rework": {
+   "current_design": {
+    "req_id": "REQ-AI01BANG-TIMELINE-001",
+    "test_cases": [
+     {
+      "id": "TC-AI01BANG-TIMELINE-001-01",
+      "title": "Dải trên cùng hiển thị legend màu của AI-01 PN",
+      "req_ids": [
+       "REQ-AI01BANG-TIMELINE-001"
+      ],
+      "covers": [
+       "BR-AI01BANG-TIMELINE-001-2",
+       "AC-AI01BANG-TIMELINE-001-1"
+      ],
+      "type": "happy",
+      "priority": "medium",
+      "technique": "EP (module AI-01 hợp lệ, giếng có frame)",
+      "preconditions": [
+       "Tab Feedback > AI Annotation đang mở",
+       "Module AI-01 PN được chọn",
+       "Giếng hiện tại có ít nhất một frame"
+      ],
+      "test_data": [
+       "Module: AI-01 PN",
+       "Giếng 01 của một dish có ít nhất 1 frame"
+      ],
+      "steps": [
+       {
+        "action": "Nhìn dải ngang trên cùng của timeline (Y 0–14 px).",
+        "expected": "Dải hiển thị chú thích màu (legend) của AI-01 PN; không có nội dung nào khác của timeline chen vào Y 0–14 ngoài cờ 現在."
+       },
+       {
+        "action": "So sánh legend với bảng màu của AI-01 PN.",
+        "expected": "[CẦN XÁC NHẬN] Ô màu và nhãn chữ của legend AI-01 PN (spec không nêu, Q-AI01BANG-003)."
+       }
+      ],
+      "expected_result": "Dải Y 0–14 hiển thị legend màu của AI-01 PN. Nội dung cụ thể (ô màu, nhãn chữ) [CẦN XÁC NHẬN] theo Q-AI01BANG-003.",
+      "source_refs": [
+       "§AI01BANG.3.1-p2"
+      ]
+     },
+     {
+      "id": "TC-AI01BANG-TIMELINE-001-02",
+      "title": "Cờ 現在 hiển thị đúng định dạng `現在 : <hours>h`",
+      "req_ids": [
+       "REQ-AI01BANG-TIMELINE-001"
+      ],
+      "covers": [
+       "BR-AI01BANG-TIMELINE-001-3",
+       "AC-AI01BANG-TIMELINE-001-1"
+      ],
+      "type": "happy",
+      "priority": "medium",
+      "technique": "EP (định dạng chuỗi hợp lệ)",
+      "preconditions": [
+       "Tab Feedback > AI Annotation đang mở",
+       "Module AI-01 PN được chọn",
+       "Giếng hiện tại có ít nhất một frame"
+      ],
+      "test_data": [
+       "Module: AI-01 PN",
+       "Mẫu định dạng trong spec: `現在 : 186h`"
+      ],
+      "steps": [
+       {
+        "action": "Nhìn cờ 現在 nằm trong dải trên cùng (Y 0–14 px).",
+        "expected": "Cờ hiển thị trong dải Y 0–14 dưới dạng `現在 : <số>h`, có khoảng trắng hai bên dấu ':'."
+       },
+       {
+        "action": "Đối chiếu chuỗi cờ với mẫu `現在 : 186h`.",
+        "expected": "Chuỗi có tiền tố `現在 : ` và hậu tố `h`, không có đơn vị hay ký tự khác. Giá trị số hiện tại [CẦN XÁC NHẬN] theo Q-AI01BANG-002 (mốc thời gian và cách làm tròn)."
+       }
+      ],
+      "expected_result": "Cờ 現在 hiển thị đúng dạng `現在 : <hours>h` trong dải Y 0–14. Giá trị số [CẦN XÁC NHẬN] theo Q-AI01BANG-002.",
+      "source_refs": [
+       "§AI01BANG.3.1-p2"
+      ]
+     },
+     {
+      "id": "TC-AI01BANG-TIMELINE-001-03",
+      "title": "Năm dải xếp đúng thứ tự trên xuống với Y quy định",
+      "req_ids": [
+       "REQ-AI01BANG-TIMELINE-001"
+      ],
+      "covers": [
+       "BR-AI01BANG-TIMELINE-001-1",
+       "AC-AI01BANG-TIMELINE-001-2"
+      ],
+      "type": "happy",
+      "priority": "medium",
+      "technique": "Quan sát bố cục theo Y (EP theo từng dải)",
+      "preconditions": [
+       "Tab Feedback > AI Annotation đang mở",
+       "Module AI-01 PN được chọn",
+       "Giếng hiện tại có ít nhất một frame"
+      ],
+      "test_data": [
+       "Module: AI-01 PN",
+       "Design size 2000 × 1124 px, đo Y theo pixel của widget timeline"
+      ],
+      "steps": [
+       {
+        "action": "Đo vị trí dải Legend + cờ 現在 ở trên cùng.",
+        "expected": "Nằm ở Y 0–14 px, đứng đầu danh sách dải."
+       },
+       {
+        "action": "Đo Label lane.",
+        "expected": "Nằm ở Y 17–29 px, ngay dưới dải Legend."
+       },
+       {
+        "action": "Đo Phase band.",
+        "expected": "Nằm ở Y 31–53 px; phân chia 0–20 h / 20–68 h / 68–168 h / 168–240 h."
+       },
+       {
+        "action": "Đo Image availability.",
+        "expected": "Nằm ở Y 53–59 px; tối = có ảnh (画像あり), sáng = chưa có ảnh (画像なし)."
+       },
+       {
+        "action": "Đo Hour axis.",
+        "expected": "Nằm ở Y 62–80 px, tick tại 0, 20, 68, 168, 240 h, nằm dưới cùng."
+       }
+      ],
+      "expected_result": "Thứ tự từ trên xuống: Legend + 現在 (Y 0–14), Label lane (Y 17–29), Phase band (Y 31–53), Image availability (Y 53–59), Hour axis (Y 62–80). Các dải không chồng lấn (điểm chạm Y=53 xem TC-AI01BANG-TIMELINE-001-05).",
+      "source_refs": [
+       "§AI01BANG.3.1-p1",
+       "§AI01BANG.3.1-p2"
+      ]
+     },
+     {
+      "id": "TC-AI01BANG-TIMELINE-001-04",
+      "title": "Biên Y của dải Legend: Y=0 và Y=14 thuộc dải, Y=15 nằm ngoài",
+      "req_ids": [
+       "REQ-AI01BANG-TIMELINE-001"
+      ],
+      "covers": [
+       "BR-AI01BANG-TIMELINE-001-1"
+      ],
+      "type": "boundary",
+      "priority": "low",
+      "technique": "BVA (min = 0, max = 14, min-1 / max+1 quanh vùng 15–16)",
+      "preconditions": [
+       "Tab Feedback > AI Annotation đang mở",
+       "Module AI-01 PN được chọn",
+       "Giếng hiện tại có ít nhất một frame"
+      ],
+      "test_data": [
+       "Y = 0 (mép trên), Y = 14 (mép dưới của dải Legend), Y = 15 và Y = 16 (khoảng trống trước Label lane)"
+      ],
+      "steps": [
+       {
+        "action": "Kiểm nội dung legend / cờ 現在 tại Y = 0.",
+        "expected": "Legend và cờ bắt đầu từ Y = 0 (sát mép trên widget)."
+       },
+       {
+        "action": "Kiểm nội dung tại Y = 14.",
+        "expected": "Phần legend và cờ vẫn nằm trong dải, không bị cắt ở Y = 14."
+       },
+       {
+        "action": "Kiểm nội dung tại Y = 15 và Y = 16.",
+        "expected": "Không có nội dung của dải Legend; Label lane bắt đầu ở Y = 17."
+       }
+      ],
+      "expected_result": "Legend + 現在 nằm trọn trong Y 0–14. Y 15–16 không có nội dung của dải này. Label lane bắt đầu ở Y = 17.",
+      "source_refs": [
+       "§AI01BANG.3.1-p2"
+      ]
+     },
+     {
+      "id": "TC-AI01BANG-TIMELINE-001-05",
+      "title": "Điểm chạm Y=53 giữa Phase band và Image availability",
+      "req_ids": [
+       "REQ-AI01BANG-TIMELINE-001"
+      ],
+      "covers": [
+       "AC-AI01BANG-TIMELINE-001-2",
+       "BR-AI01BANG-TIMELINE-001-1"
+      ],
+      "type": "boundary",
+      "priority": "medium",
+      "technique": "BVA (max của Phase band = 53, min của Image availability = 53)",
+      "preconditions": [
+       "Tab Feedback > AI Annotation đang mở",
+       "Module AI-01 PN được chọn",
+       "Giếng hiện tại có ít nhất một frame"
+      ],
+      "test_data": [
+       "Y = 52, Y = 53, Y = 54, Y = 59, Y = 60, Y = 61"
+      ],
+      "steps": [
+       {
+        "action": "Kiểm Phase band tại Y = 52 và Y = 53 (mép đáy).",
+        "expected": "Phase band kết thúc ở Y = 53."
+       },
+       {
+        "action": "Kiểm Image availability tại Y = 53 (mép đỉnh) và Y = 54.",
+        "expected": "Image availability bắt đầu ở Y = 53. [CẦN XÁC NHẬN] Spec ghi hai dải cùng chạm tại Y = 53 (Phase 31–53, Image 53–59), chưa nói đây là 1 px chung hay phải tách để không chồng lấn (AC-2)."
+       },
+       {
+        "action": "Kiểm Y = 59 và Y = 60–61.",
+        "expected": "Image availability kết thúc ở Y = 59; Y = 60–61 không thuộc dải Image availability."
+       }
+      ],
+      "expected_result": "Phase band kết thúc ở Y = 53 và Image availability bắt đầu ở Y = 53, Image availability kết thúc ở Y = 59. [CẦN XÁC NHẬN] cách xử lý điểm chạm Y = 53 để đạt 'không chồng lấn' (AC-2).",
+      "source_refs": [
+       "§AI01BANG.3.1-p2"
+      ]
+     },
+     {
+      "id": "TC-AI01BANG-TIMELINE-001-06",
+      "title": "Biên Y của Label lane: Y=17 và Y=29",
+      "req_ids": [
+       "REQ-AI01BANG-TIMELINE-001"
+      ],
+      "covers": [
+       "BR-AI01BANG-TIMELINE-001-1"
+      ],
+      "type": "boundary",
+      "priority": "low",
+      "technique": "BVA (min = 17, max = 29, min-1 = 16, max+1 = 30)",
+      "preconditions": [
+       "Tab Feedback > AI Annotation đang mở",
+       "Module AI-01 PN được chọn",
+       "Giếng hiện tại có ít nhất một frame"
+      ],
+      "test_data": [
+       "Y = 16, Y = 17, Y = 29, Y = 30"
+      ],
+      "steps": [
+       {
+        "action": "Kiểm Label lane tại Y = 16 và Y = 17.",
+        "expected": "Label lane không có vạch ở Y = 16; vạch label bắt đầu ở Y = 17."
+       },
+       {
+        "action": "Kiểm Label lane tại Y = 29 và Y = 30.",
+        "expected": "Vạch label kết thúc ở Y = 29; Y = 30 nằm ngoài Label lane, trước Phase band (Y = 31)."
+       }
+      ],
+      "expected_result": "Label lane nằm trọn trong Y 17–29, không có nội dung ở Y 16 và Y 30.",
+      "source_refs": [
+       "§AI01BANG.3.1-p2"
+      ]
+     },
+     {
+      "id": "TC-AI01BANG-TIMELINE-001-07",
+      "title": "Biên Y của Hour axis: Y=62 và Y=80",
+      "req_ids": [
+       "REQ-AI01BANG-TIMELINE-001"
+      ],
+      "covers": [
+       "BR-AI01BANG-TIMELINE-001-1"
+      ],
+      "type": "boundary",
+      "priority": "low",
+      "technique": "BVA (min = 62, max = 80, max+1 = 81)",
+      "preconditions": [
+       "Tab Feedback > AI Annotation đang mở",
+       "Module AI-01 PN được chọn",
+       "Giếng hiện tại có ít nhất một frame"
+      ],
+      "test_data": [
+       "Y = 61, Y = 62, Y = 80, Y = 81"
+      ],
+      "steps": [
+       {
+        "action": "Kiểm Hour axis tại Y = 61 và Y = 62.",
+        "expected": "Hour axis không có nội dung ở Y = 61; bắt đầu ở Y = 62."
+       },
+       {
+        "action": "Kiểm Hour axis tại Y = 80 và Y = 81.",
+        "expected": "Tick và nhãn giờ nằm trong Y 62–80; không có nội dung của Hour axis tại Y = 81."
+       }
+      ],
+      "expected_result": "Hour axis nằm trọn trong Y 62–80. Không có nội dung ở Y 61 và Y 81.",
+      "source_refs": [
+       "§AI01BANG.3.1-p2"
+      ]
+     },
+     {
+      "id": "TC-AI01BANG-TIMELINE-001-08",
+      "title": "Legend đổi theo module đang hoạt động khi chuyển sang AI-02",
+      "req_ids": [
+       "REQ-AI01BANG-TIMELINE-001"
+      ],
+      "covers": [
+       "BR-AI01BANG-TIMELINE-001-2"
+      ],
+      "type": "happy",
+      "priority": "medium",
+      "technique": "State transition (AI-01 -> AI-02)",
+      "preconditions": [
+       "Tab Feedback > AI Annotation đang mở",
+       "Module AI-01 PN đang được chọn",
+       "Giếng hiện tại có ít nhất một frame",
+       "AI-02 microPN có trong danh sách module"
+      ],
+      "test_data": [
+       "Chuyển từ AI-01 PN sang AI-02 microPN"
+      ],
+      "steps": [
+       {
+        "action": "Chọn AI-02 microPN trong combobox AI Module.",
+        "expected": "Dải Legend (Y 0–14) đổi sang chú thích của AI-02; không còn legend của AI-01."
+       },
+       {
+        "action": "So sánh legend AI-02 với legend AI-01 ở bước trước.",
+        "expected": "[CẦN XÁC NHẬN] Nội dung legend của AI-02 (spec không nêu, Q-AI01BANG-003)."
+       }
+      ],
+      "expected_result": "Sau khi chọn AI-02, dải Legend hiển thị chú thích của module đang hoạt động (AI-02), không còn legend của AI-01. Nội dung cụ thể [CẦN XÁC NHẬN] theo Q-AI01BANG-003.",
+      "source_refs": [
+       "§AI01BANG.3.1-p2"
+      ]
+     },
+     {
+      "id": "TC-AI01BANG-TIMELINE-001-09",
+      "title": "Người dùng (annotator) được xem legend và cờ 現在",
+      "req_ids": [
+       "REQ-AI01BANG-TIMELINE-001"
+      ],
+      "covers": [
+       "BR-AI01BANG-TIMELINE-001-2",
+       "BR-AI01BANG-TIMELINE-001-3"
+      ],
+      "type": "authorization",
+      "priority": "medium",
+      "technique": "Phân quyền: vai trò Người dùng (annotator) được phép xem (ma trận vai trò)",
+      "preconditions": [
+       "Đăng nhập với vai trò Người dùng (annotator)",
+       "Tab Feedback > AI Annotation đang mở",
+       "Giếng hiện tại có ít nhất một frame"
+      ],
+      "test_data": [
+       "Tài khoản vai trò Người dùng (annotator)",
+       "Module AI-01 PN, giếng 01 có ít nhất 1 frame"
+      ],
+      "steps": [
+       {
+        "action": "Chọn module AI-01 PN và quan sát dải trên cùng của timeline.",
+        "expected": "Dải Y 0–14 hiển thị legend của AI-01 PN và cờ `現在 : <hours>h` như TC-AI01BANG-TIMELINE-001-01 và -02."
+       }
+      ],
+      "expected_result": "Người dùng (annotator) xem được legend AI-01 PN và cờ `現在 : <hours>h` ở dải Y 0–14. Nội dung legend [CẦN XÁC NHẬN] theo Q-AI01BANG-003; giá trị số [CẦN XÁC NHẬN] theo Q-AI01BANG-002.",
+      "source_refs": [
+       "§AI01BANG.3.1-p2"
+      ]
+     },
+     {
+      "id": "TC-AI01BANG-TIMELINE-001-10",
+      "title": "Giếng không có frame: dải Legend và cờ 現在 ở trạng thái không xác định",
+      "req_ids": [
+       "REQ-AI01BANG-TIMELINE-001"
+      ],
+      "covers": [
+       "BR-AI01BANG-TIMELINE-001-2",
+       "BR-AI01BANG-TIMELINE-001-3"
+      ],
+      "type": "exception",
+      "priority": "medium",
+      "technique": "Error guessing (vi phạm precondition: giếng không có frame)",
+      "preconditions": [
+       "Tab Feedback > AI Annotation đang mở",
+       "Module AI-01 PN được chọn"
+      ],
+      "test_data": [
+       "Giếng 02 không có frame nào"
+      ],
+      "steps": [
+       {
+        "action": "Chọn giếng 02 (không có frame) trong khi module AI-01 PN đang chọn.",
+        "expected": "[CẦN XÁC NHẬN] Dải Legend và cờ 現在 hiển thị thế nào khi giếng không có frame (spec chỉ nêu điều kiện có ít nhất một frame, không nêu hành vi khi vi phạm)."
+       },
+       {
+        "action": "Quan sát thông báo, trạng thái hiển thị của dải Y 0–14.",
+        "expected": "[CẦN XÁC NHẬN] Thông báo hoặc trạng thái hiển thị cụ thể (liên quan Q-AI01BANG-002 về mốc thời gian của cờ)."
+       }
+      ],
+      "expected_result": "[CẦN XÁC NHẬN] Hành vi của dải Legend và cờ 現在 khi giếng không có frame. Spec không nêu thông báo hay trạng thái cụ thể.",
+      "source_refs": [
+       "§AI01BANG.3.1-p2"
+      ]
+     }
+    ],
+    "not_applicable": [
+     {
+      "type": "negative",
+      "reason": "Requirement không có trường nhập hay thao tác đầu vào của người dùng: dải Legend và cờ 現在 là hiển thị thuần. Điều kiện vi phạm duy nhất được nêu (giếng không có frame) đã xét ở TC-AI01BANG-TIMELINE-001-10 (exception). Spec không nêu thông báo lỗi nào cho đầu vào không hợp lệ."
+     }
+    ]
+   },
+   "findings": [
+    {
+     "id": "F-AI01BANG-029",
+     "kind": "not_traceable",
+     "severity": "major",
+     "req_id": "REQ-AI01BANG-TIMELINE-001",
+     "tc_ids": [
+      "TC-AI01BANG-TIMELINE-001-09",
+      "TC-AI01BANG-TIMELINE-002-08",
+      "TC-AI01BANG-TIMELINE-003-09",
+      "TC-AI01BANG-TIMELINE-003-10",
+      "TC-AI01BANG-TIMELINE-004-15",
+      "TC-AI01BANG-TIMELINE-004-16",
+      "TC-AI01BANG-TIMELINE-004-17",
+      "TC-AI01BANG-TIMELINE-005-05",
+      "TC-AI01BANG-TIMELINE-005-06",
+      "TC-AI01BANG-TIMELINE-006-03",
+      "TC-AI01BANG-TIMELINE-006-11",
+      "TC-AI01BANG-TIMELINE-007-12",
+      "TC-AI01BANG-TIMELINE-007-13",
+      "TC-AI01BANG-TIMELINE-008-06",
+      "TC-AI01BANG-TIMELINE-009-07",
+      "TC-AI01BANG-TIMELINE-009-08",
+      "TC-AI01BANG-TIMELINE-009-09",
+      "TC-AI01BANG-TIMELINE-010-12",
+      "TC-AI01BANG-TIMELINE-010-13",
+      "TC-AI01BANG-TIMELINE-010-14",
+      "TC-AI01BANG-TIMELINE-011-02",
+      "TC-AI01BANG-TIMELINE-012-09",
+      "TC-AI01BANG-TIMELINE-012-10",
+      "TC-AI01BANG-TIMELINE-013-09",
+      "TC-AI01BANG-TIMELINE-014-12",
+      "TC-AI01BANG-TIMELINE-015-09",
+      "TC-AI01BANG-TIMELINE-015-10",
+      "TC-AI01BANG-TIMELINE-016-08",
+      "TC-AI01BANG-TIMELINE-016-09",
+      "TC-AI01BANG-TIMELINE-017-07",
+      "TC-AI01BANG-TIMELINE-018-10",
+      "TC-AI01BANG-TIMELINE-018-11",
+      "TC-AI01BANG-TIMELINE-018-12",
+      "TC-AI01BANG-TIMELINE-019-11",
+      "TC-AI01BANG-TIMELINE-019-12",
+      "TC-AI01BANG-TIMELINE-020-07",
+      "TC-AI01BANG-TIMELINE-021-12",
+      "TC-AI01BANG-TIMELINE-021-13",
+      "TC-AI01BANG-TIMELINE-021-14",
+      "TC-AI01BANG-TIMELINE-023-07",
+      "TC-AI01BANG-TIMELINE-023-08",
+      "TC-AI01BANG-TIMELINE-024-05",
+      "TC-AI01BANG-TIMELINE-025-10",
+      "TC-AI01BANG-TIMELINE-025-11",
+      "TC-AI01BANG-TIMELINE-025-12",
+      "TC-AI01BANG-TIMELINE-025-13"
+     ],
+     "detail": "46 case gắn type 'authorization' khẳng định 'được phép' hoặc 'bị chặn' theo vai trò 'Người dùng (annotator)' hoặc 'AI'. Spec AI01BANG chỉ nêu một actor và không có ma trận phân quyền, nên không có căn cứ cho các kỳ vọng này. Phần lớn case thực chất kiểm hành vi thường (hover, click, kéo, ẩn, xoá) hoặc quy tắc đã nêu trong spec, nên nhãn phân quyền làm sai lệch độ phủ, người đọc sẽ tưởng đã có ma trận vai trò. Ví dụ TC-009-08 khẳng định 'vai trò AI được phép tạo record'.",
+     "suggestion": "Đổi type các case này sang happy/negative/exception/boundary theo hành vi thực và bỏ cụm 'vai trò ... được phép/bị chặn' khỏi technique và expected. Chỉ giữ 'authorization' khi BA cung cấp ma trận vai trò có ID tương ứng; hỏi BA có vai trò nào ngoài annotator không.",
+     "source_refs": [
+      "§AI01BANG.0-p1",
+      "§AI01BANG.3.1-p4"
+     ]
+    },
+    {
+     "id": "F-AI01BANG-040",
+     "kind": "duplicate",
+     "severity": "minor",
+     "req_id": "REQ-AI01BANG-TIMELINE-001",
+     "tc_ids": [
+      "TC-AI01BANG-TIMELINE-005-08",
+      "TC-AI01BANG-TIMELINE-013-08"
+     ],
+     "detail": "Trạng thái giếng không có frame được kiểm ba lần: TC-001-10, TC-005-08 và TC-013-08. Cả ba cùng gắn [CẦN XÁC NHẬN] cho một điều spec chưa nêu, nên trùng ý.",
+     "suggestion": "Giữ TC-001-10 và bỏ TC-005-08, TC-013-08. Gom câu hỏi mở về giếng rỗng vào một mục duy nhất.",
+     "source_refs": [
+      "§AI01BANG.3.1-p2",
+      "§AI01BANG.3.1-p4"
+     ]
+    }
+   ]
+  }
+ }
+}

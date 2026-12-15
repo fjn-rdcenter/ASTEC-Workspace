@@ -1,0 +1,284 @@
+{
+  "findings": [
+    {
+      "id": "",
+      "kind": "missing_coverage",
+      "severity": "major",
+      "req_id": "REQ-AI01BANG-FBTABLE-003",
+      "tc_ids": [],
+      "detail": "Quy tắc §4.1 (context/shared.md, không có ID): khi người dùng sửa hình một record Auto thì Source chuyển thành Manual (ai_original được giữ lại). Đây là giá trị cột Source hiển thị sau khi sửa, nhưng không TC nào của REQ-003 kiểm chuyển Auto sang Manual trên cột Source. Ambiguity của REQ-003 loại điều này 'không thuộc spec này', trong khi §4.1 nằm trong context được nạp. Chỉ TC-AI01BANG-FBTABLE-012-02 (thuộc REQ-012, covers rỗng) kiểm gián tiếp qua thao tác xoá đỉnh.",
+      "suggestion": "Thêm TC thuộc REQ-003: region Auto ở frame 46:11 slice 51/101, double-click hàng, kéo một đỉnh rồi thả. Kỳ vọng: cột Source của hàng đổi từ Auto sang Manual; Time và Slice không đổi; chuỗi tóm tắt giảm Auto ×1 và tăng Manual ×1. Bỏ câu 'Quy tắc Auto chuyển thành Manual ... không thuộc spec này' khỏi ambiguities của REQ-003 hoặc ghi rõ nguồn §4.1.",
+      "source_refs": [
+        "§AI01BANG.5.5-p1"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "missing_coverage",
+      "severity": "major",
+      "req_id": "REQ-AI01BANG-FBTABLE-010",
+      "tc_ids": [],
+      "detail": "Quy tắc thứ tự hàng (§3.6, không có ID, D-202): sắp theo frame tăng dần, rồi slice GIẢM dần (slice cao nhất lên trên), rồi thứ tự tạo. Không TC nào kiểm thứ tự này. TC-AI01BANG-FBTABLE-014-01 chỉ đọc thứ tự của mẫu (51/101 trước 46/101) nên không phân biệt được với thứ tự khác. REQ-010 ambiguities loại 'thứ tự hàng' vì không có ID, nhưng spec đã có quy tắc rõ và cột # phụ thuộc thứ tự tạo.",
+      "suggestion": "Thêm TC (thuộc REQ-010 hoặc REQ-001): (a) region ở frame 12:00 vẽ trước, region ở frame 10:00 vẽ sau, kỳ vọng hàng 10:00 đứng trên; (b) cùng frame 46:11, region ở slice 46/101 vẽ trước, region ở slice 51/101 vẽ sau, kỳ vọng hàng 51/101 đứng trên; (c) cùng frame và slice, kiểm thứ tự tạo. Bỏ lý do 'không có đoạn ID' khỏi ambiguities của REQ-010.",
+      "source_refs": [
+        "§AI01BANG.5.5-p1",
+        "§AI01BANG.5.5-p2"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "missing_coverage",
+      "severity": "major",
+      "req_id": "REQ-AI01BANG-FBTABLE-010",
+      "tc_ids": [],
+      "detail": "Chọn nhiều hàng và menu chuột phải (§3.6, không có ID): Ctrl+click bật/tắt một hàng, Shift+click chọn khoảng, Ctrl+A chọn cả bảng; chuột phải mở 'Copy n regions' và 'Delete n regions'; xoá nhiều là một bước Undo, toast '3 regions removed', không hỏi xác nhận. Không TC nào kiểm các quy tắc này, và REQ-010 ambiguities loại chúng. Xoá hàng loạt không xác nhận là thao tác mất dữ liệu nên bỏ sót có thể làm lọt lỗi.",
+      "suggestion": "Thêm TC: Shift+click chọn 3 hàng, chuột phải, chọn 'Delete 3 regions', kỳ vọng cả 3 hàng và region biến mất, toast '3 regions removed', một Ctrl+Z khôi phục đủ 3. Thêm TC: Ctrl+click bỏ một hàng khỏi lựa chọn; TC: Ctrl+A chọn toàn bộ hàng. Đưa các mục này vào REQ-010 hoặc một requirement riêng, không để ở ambiguities.",
+      "source_refs": [
+        "§AI01BANG.5.5-p2"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "missing_coverage",
+      "severity": "minor",
+      "req_id": "REQ-AI01BANG-FBTABLE-010",
+      "tc_ids": [],
+      "detail": "Highlight hàng thuộc frame và slice đang xem (§3.6, D-165): nền #D6E6FB và thanh 3 px #1976D2 bên trái; hàng cùng frame khác slice có nền #EEF4FC và không có thanh. Hover hàng (§2.3, D-164): region hiện viền 3 px màu nhãn, không halo, chỉ khi region hiển thị ở frame và slice hiện tại; không đổi lựa chọn và không tạo bước undo. Không TC nào kiểm hai quy tắc này.",
+      "suggestion": "Thêm 3 TC ngắn: (a) hàng của frame và slice đang xem có nền #D6E6FB và thanh trái; (b) hàng cùng frame khác slice có nền #EEF4FC và không có thanh; (c) rê chuột lên hàng thì region hiện viền 3 px không halo và lựa chọn không đổi; hàng của region đang ẩn không hiện gì trên ảnh.",
+      "source_refs": [
+        "§AI01BANG.5.5-p2"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "ambiguous",
+      "severity": "minor",
+      "req_id": "REQ-AI01BANG-FBTABLE-005",
+      "tc_ids": [
+        "TC-AI01BANG-FBTABLE-005-01",
+        "TC-AI01BANG-FBTABLE-005-03",
+        "TC-AI01BANG-FBTABLE-005-05",
+        "TC-AI01BANG-FBTABLE-005-06",
+        "TC-AI01BANG-FBTABLE-005-07",
+        "TC-AI01BANG-FBTABLE-005-08",
+        "TC-AI01BANG-FBTABLE-005-09"
+      ],
+      "detail": "Các bước thao tác (vẽ region) có expected rỗng: TC-005-01 bước 1; TC-005-03 bước 1 và bước 2; TC-005-05, -06, -07, -08, -09 bước 1. Bước không có expected không xác định được đạt hay không; chỉ expected cuối gián tiếp kiểm được kết quả.",
+      "suggestion": "Điền expected cho từng bước rỗng, ví dụ 'Region PN hiện trên ảnh tại frame 46:11, slice 51/101 và có một hàng mới trong bảng'. Với TC-005-03 bước 2: 'Region B được tạo ở slice 46/101, hàng B có Time 46:11 và Slice 46/101'.",
+      "source_refs": [
+        "§AI01BANG.5.5-p1"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "not_traceable",
+      "severity": "minor",
+      "req_id": "REQ-AI01BANG-FBTABLE-005",
+      "tc_ids": [
+        "TC-AI01BANG-FBTABLE-005-09"
+      ],
+      "detail": "TC-AI01BANG-FBTABLE-005-09 kiểm 'chữ số 3 trong Time' nhưng spec không có quy tắc nào theo chữ số: §5.5-p1 chỉ yêu cầu HH:MM, §3.6 chỉ yêu cầu monospace. Expected duy nhất là [CẦN XÁC NHẬN]. Mục ambiguity 'có chữ số 3' của REQ-005 cũng không có căn cứ trong spec; phần có căn cứ là giờ ≥ 100, đã nằm ở TC-005-08.",
+      "suggestion": "Xoá TC-AI01BANG-FBTABLE-005-09 và bỏ cụm 'hoặc có chữ số 3' khỏi ambiguities của REQ-005.",
+      "source_refs": [
+        "§AI01BANG.5.5-p1"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "ambiguous",
+      "severity": "minor",
+      "req_id": "REQ-AI01BANG-FBTABLE-005",
+      "tc_ids": [
+        "TC-AI01BANG-FBTABLE-005-07",
+        "TC-AI01BANG-FBTABLE-005-08"
+      ],
+      "detail": "TC-005-07 đặt 'HH max = 2 chữ số: 99' làm biên trên, và TC-005-08 gọi 100:00 là 'vượt giới hạn 2 chữ số'. Spec không có giới hạn 99 giờ: trục thời gian là 0–240 h (§AI01BANG.3.1-p2, các vạch đến 240 h) và ví dụ '現在 : 186h' cũng có 3 chữ số giờ. Biên trên của trục thời gian là 240 h, nên thiếu một case ở vùng 100–240 h ngoài 100:00.",
+      "suggestion": "Sửa technique của TC-005-07 thành 'giá trị 2 chữ số thông thường' và thêm TC cho biên trên của trục 0–240 h (ví dụ 239:59) với expected [CẦN XÁC NHẬN] nếu chưa rõ cách hiển thị. Sửa TC-005-08 bỏ cụm 'vượt giới hạn 2 chữ số'.",
+      "source_refs": [
+        "§AI01BANG.3.1-p2"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "wrong_expected",
+      "severity": "major",
+      "req_id": "REQ-AI01BANG-FBTABLE-002",
+      "tc_ids": [
+        "TC-AI01BANG-FBTABLE-002-06"
+      ],
+      "detail": "TC-002-06 kiểm kéo tạo region mới (Polygon, kéo từ mép ảnh) bị từ chối, với expected 'không tạo region mới, bảng không thêm hàng, A và B không đổi số'. §AI01BANG.5.5-p2 chỉ nói drag vi phạm A-3/A-5 trong edit mode bị từ chối và region 'trở về hình dạng trước đó'; spec không nêu hành vi khi vẽ mới vượt ảnh. Expected này là tự suy ra và không có [CẦN XÁC NHẬN]. Case cũng nằm sai requirement: nội dung thuộc REQ-013 (edit mode), không thuộc REQ-002.",
+      "suggestion": "Chuyển TC sang REQ-013 và viết lại theo đúng quy tắc edit mode (region có sẵn đang ở edit mode, kéo đỉnh ra ngoài ảnh). Nếu giữ kịch bản vẽ mới, expected phải ghi '[CẦN XÁC NHẬN] hành vi khi vẽ mới vượt ảnh (spec không nêu)'.",
+      "source_refs": [
+        "§AI01BANG.5.5-p2"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "not_traceable",
+      "severity": "minor",
+      "req_id": "REQ-AI01BANG-FBTABLE-005",
+      "tc_ids": [
+        "TC-AI01BANG-FBTABLE-005-12",
+        "TC-AI01BANG-FBTABLE-005-13"
+      ],
+      "detail": "Expected của hai TC là các thông báo 'Insemination time is not set for this dish' và 'Frame 2 (<time folder>) is before insemination', lấy từ §14.3 (context/shared.md, không có ID). source_refs của cả hai chỉ ghi '§AI01BANG.5.5-p1', đoạn này không chứa thông báo nào nên nguồn không truy được. Covers để rỗng dù hai case kiểm quy tắc lưu file thất bại.",
+      "suggestion": "Ghi nguồn đúng là §14.3 trong context và gắn ID cho đoạn §14.3 trong spec_tagged.md nếu có thể, rồi cập nhật source_refs. Điền covers bằng BR liên quan nếu có; nếu không có BR trong requirement này, ghi rõ trong detail rằng case thuộc quy tắc lưu file.",
+      "source_refs": [
+        "§AI01BANG.5.5-p1"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "wrong_expected",
+      "severity": "minor",
+      "req_id": "REQ-AI01BANG-FBTABLE-008",
+      "tc_ids": [
+        "TC-AI01BANG-FBTABLE-008-03",
+        "TC-AI01BANG-FBTABLE-008-08",
+        "TC-AI01BANG-FBTABLE-008-09"
+      ],
+      "detail": "TC-008-03 bước 1 và TC-008-09 bước 1 ghi cứng toast 'Region removed'; spec không có chuỗi này (§4.3 chỉ nêu toast có nút Undo và tên bước 'Remove region'; §3.6 chỉ có '3 regions removed' cho xoá nhiều). TC-008-08 expected_result khẳng định '1 region(s) · Auto ×0 · Manual ×1', ghi cứng '(s)' trong khi spec không nêu dạng số ít; bước của chính case đã đánh dấu [CẦN XÁC NHẬN] nên expected không nhất quán.",
+      "suggestion": "TC-008-03 và TC-008-09: thay 'Region removed' bằng '[CẦN XÁC NHẬN] nội dung toast, có nút Undo'. TC-008-08: expected_result chỉ khẳng định phần số liệu '1 … · Auto ×0 · Manual ×1'; phần từ 'regions' hay 'region' để [CẦN XÁC NHẬN].",
+      "source_refs": [
+        "§AI01BANG.5.5-p2"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-AI01BANG-FBTABLE-010",
+      "tc_ids": [
+        "TC-AI01BANG-FBTABLE-002-08",
+        "TC-AI01BANG-FBTABLE-003-04",
+        "TC-AI01BANG-FBTABLE-005-11",
+        "TC-AI01BANG-FBTABLE-006-07",
+        "TC-AI01BANG-FBTABLE-010-12",
+        "TC-AI01BANG-FBTABLE-011-08",
+        "TC-AI01BANG-FBTABLE-014-06",
+        "TC-AI01BANG-FBTABLE-015-09"
+      ],
+      "detail": "Cùng một ý: kéo đỉnh region không ở edit mode bị chặn (BR-010-4). Tám TC có cùng thao tác kéo đỉnh và kỳ vọng hình không đổi; chỉ khác cột được đọc sau thao tác (#/badge, Source, Time, Slice, trạng thái chọn, AI-05, hàng 3 của mẫu AI-01). Vì vậy đây là một lớp tương đương bị lặp.",
+      "suggestion": "Giữ TC-AI01BANG-FBTABLE-010-12 làm case chuẩn cho BR-010-4. Gộp các kiểm tra cột còn lại vào bước đọc giá trị của TC đó hoặc giữ mỗi TC một cột riêng nhưng bỏ thao tác kéo trùng lặp. Gắn covers đúng cho TC-005-11, 006-07, 014-06, 015-09 (đang rỗng hoặc không khớp BR cụ thể).",
+      "source_refs": [
+        "§AI01BANG.5.5-p2"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-AI01BANG-FBTABLE-011",
+      "tc_ids": [
+        "TC-AI01BANG-FBTABLE-011-01",
+        "TC-AI01BANG-FBTABLE-011-07",
+        "TC-AI01BANG-FBTABLE-013-07",
+        "TC-AI01BANG-FBTABLE-013-10"
+      ],
+      "detail": "Cùng lớp: kéo đỉnh hợp lệ trong edit mode được chấp nhận, đỉnh di chuyển và không bắt đầu shape mới (BR-011-1). Các TC đều kéo một đỉnh khoảng 20 px rồi thả. TC-011-07 và TC-013-10 chỉ khác vai trò hoặc công cụ; TC-013-07 chỉ thêm kiểm 'không hiện cảnh báo'.",
+      "suggestion": "Giữ TC-011-01 (Polygon) và TC-011-05 (Key Point) để phủ hai lớp công cụ. Gộp kiểm 'không hiện cảnh báo' của TC-013-07 vào TC-011-01. Gộp TC-013-10 và TC-011-07 thành một TC phân quyền annotator.",
+      "source_refs": [
+        "§AI01BANG.5.5-p2"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-AI01BANG-FBTABLE-011",
+      "tc_ids": [
+        "TC-AI01BANG-FBTABLE-011-09",
+        "TC-AI01BANG-FBTABLE-013-11"
+      ],
+      "detail": "Cùng kịch bản: đang kéo đỉnh (TC-011-09) hoặc kéo vi phạm A-5 (TC-013-11) thì Alt+Tab mất focus rồi thả. Cả hai đều để kết quả [CẦN XÁC NHẬN] cho cùng một điều spec chưa nêu (mất focus giữa lúc kéo).",
+      "suggestion": "Giữ một TC duy nhất (đề xuất giữ TC-013-11 vì thuộc quy tắc release của REQ-013) và gửi câu hỏi 'mất focus giữa lúc kéo' cho QA lead một lần.",
+      "source_refs": [
+        "§AI01BANG.5.5-p2"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-AI01BANG-FBTABLE-013",
+      "tc_ids": [
+        "TC-AI01BANG-FBTABLE-013-03",
+        "TC-AI01BANG-FBTABLE-013-09",
+        "TC-AI01BANG-FBTABLE-008-04"
+      ],
+      "detail": "TC-013-09 (annotator kéo vi phạm bị từ chối khi thả) lặp TC-013-03 về hành vi; spec chỉ có vai trò annotator nên vai trò không đổi kết quả. TC-008-04 cũng là kéo vi phạm bị từ chối khi thả, chỉ khác ở việc kiểm chuỗi tóm tắt không đổi; TC nằm ở REQ-008 nhưng covers BR-008-1 (định dạng chuỗi) trong khi case không kiểm định dạng.",
+      "suggestion": "Bỏ TC-013-09 hoặc gộp vai trò vào TC-013-03. Chuyển TC-008-04 sang REQ-013 thành bước kiểm 'chuỗi tóm tắt không đổi' của TC-013-03, và bỏ BR-008-1 khỏi covers.",
+      "source_refs": [
+        "§AI01BANG.5.5-p2"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-AI01BANG-FBTABLE-002",
+      "tc_ids": [
+        "TC-AI01BANG-FBTABLE-002-09",
+        "TC-AI01BANG-FBTABLE-014-02"
+      ],
+      "detail": "Cùng kiểm mâu thuẫn Q-AI01BANG-005: số # của region đầu tiên trên slice 46/101 (quy tắc ghi 1, mẫu ghi 3). Cả hai đều để expected [CẦN XÁC NHẬN] và không kết luận Pass/Fail, nên chạy cả hai không thêm thông tin.",
+      "suggestion": "Giữ một TC duy nhất (đề xuất giữ TC-014-02 vì thuộc requirement mẫu) và bỏ TC còn lại. Khi Q-005 được trả lời, cập nhật expected của TC giữ lại.",
+      "source_refs": [
+        "§AI01BANG.5.5-p1",
+        "§AI01BANG.5.5-p2"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-AI01BANG-FBTABLE-008",
+      "tc_ids": [
+        "TC-AI01BANG-FBTABLE-008-01",
+        "TC-AI01BANG-FBTABLE-014-03",
+        "TC-AI01BANG-FBTABLE-008-06",
+        "TC-AI01BANG-FBTABLE-014-04"
+      ],
+      "detail": "TC-014-03 kiểm lại chuỗi '3 regions · Auto ×2 · Manual ×1' trên dữ liệu mẫu, cùng lớp với TC-008-01. TC-014-04 có cùng dữ liệu (2 Auto, 0 Manual) và cùng expected '2 regions · Auto ×2 · Manual ×0' với TC-008-06.",
+      "suggestion": "Giữ TC-008-01 và TC-008-06 làm case chuẩn cho chuỗi tóm tắt. Trong REQ-014, giữ kiểm tra khớp 3 hàng (TC-014-01) và đối chiếu chuỗi như một bước của TC-014-01; bỏ TC-014-03 và TC-014-04.",
+      "source_refs": [
+        "§AI01BANG.5.5-p2"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-AI01BANG-FBTABLE-010",
+      "tc_ids": [
+        "TC-AI01BANG-FBTABLE-010-11",
+        "TC-AI01BANG-FBTABLE-014-05",
+        "TC-AI01BANG-FBTABLE-015-08"
+      ],
+      "detail": "Cùng một kiểm tra: annotator click một hàng thì hàng được chọn, viewer nhảy tới frame và slice của hàng, region được tô nổi bật. TC-014-05 (hàng 3 của AI-01) và TC-015-08 (hàng #3 của AI-05) chỉ khác module. TC-010-11 gộp thêm double-click. TC-014-05 và TC-015-08 có covers rỗng.",
+      "suggestion": "Giữ TC-010-11 làm case phân quyền cho BR-010-1. Bỏ TC-014-05 và TC-015-08, hoặc chuyển thành một bước của TC chọn module AI-05 nếu cần kiểm nhãn Cell.",
+      "source_refs": [
+        "§AI01BANG.5.5-p2"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "ambiguous",
+      "severity": "minor",
+      "req_id": "REQ-AI01BANG-FBTABLE-013",
+      "tc_ids": [
+        "TC-AI01BANG-FBTABLE-013-01",
+        "TC-AI01BANG-FBTABLE-013-02",
+        "TC-AI01BANG-FBTABLE-013-03",
+        "TC-AI01BANG-FBTABLE-013-04",
+        "TC-AI01BANG-FBTABLE-013-05",
+        "TC-AI01BANG-FBTABLE-013-06"
+      ],
+      "detail": "Định nghĩa A-3 và A-5 không có trong spec (Q-AI01BANG-006). test_data ghi nhận điều này, nhưng expected vẫn khẳng định chắc chắn: cảnh báo hiện, thả thì bị từ chối. Ví dụ A-5 được hiểu là 'chạm ngoài ảnh' và A-3 là 'tự cắt' là giả định chưa được spec xác nhận. Ngoài ra TC-013-01 và TC-013-02 có bước 'Nhấn giữ đỉnh' với expected rỗng.",
+      "suggestion": "Ghi phụ thuộc vào Q-AI01BANG-006 ngay đầu expected (ví dụ '[CẦN XÁC NHẬN] theo định nghĩa A-5 sau khi Q-006 được trả lời') hoặc đánh dấu các TC này là blocked. Điền expected cho bước nhấn giữ đỉnh (ví dụ 'Đỉnh P1 được chọn và region A vào trạng thái kéo').",
+      "source_refs": [
+        "§AI01BANG.5.5-p2"
+      ]
+    }
+  ]
+}

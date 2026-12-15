@@ -1,0 +1,269 @@
+{
+  "findings": [
+    {
+      "id": "",
+      "kind": "missing_coverage",
+      "severity": "major",
+      "req_id": "REQ-AI01EVAL-REVIEW-002",
+      "tc_ids": [],
+      "detail": "Lý do not_applicable (type negative) cho REQ-002 viết 'Spec không nêu hành vi Undo khi stack trống'. Spec có nêu: §4.3 ghi 'Nothing to undo / redo → no toast'. Không có case nào kiểm Undo/Redo khi stack rỗng (không toast, trạng thái khóa frame không đổi), nên lý do not_applicable không thuyết phục.",
+      "suggestion": "Bỏ lý do 'spec không nêu' khỏi not_applicable. Thêm case: khi stack undo của well/module đang trống, bấm Ctrl+Z và Ctrl+Y thì không có toast và trạng thái frame không đổi.",
+      "source_refs": [
+        "§4.3 (context/shared.md)",
+        "§AI01EVAL.0-p1"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "missing_coverage",
+      "severity": "major",
+      "req_id": "REQ-AI01EVAL-REVIEW-003",
+      "tc_ids": [],
+      "detail": "REQ-003 áp dụng cho AI-01, AI-02, AI-05, AI-09 (precondition), và §14.9 cho biết file kết quả AI-02 (NN-ai02.json) cũng được đọc bằng Sync AI Data. Mọi case Sync (TC-003-01 đến TC-003-21, TC-001-14) đều chạy trên AI-01. Không có case nào kiểm frame Locked của AI-02 không bị Sync thay đổi, hay frame Open của AI-02 được Sync đúng (region Auto thay, Manual giữ). Rủi ro mất dữ liệu khóa ở AI-02 không được phủ.",
+      "suggestion": "Thêm case AI-02 (microPN): frame Locked giữ nguyên mọi region sau Sync (tương tự TC-003-02), và frame Open có kết quả AI đổi thì region Auto được thay, region Manual giữ nguyên (tương tự TC-003-01). Nếu Sync không áp dụng cho AI-05/AI-09 thì ghi rõ điều đó trong not_applicable.",
+      "source_refs": [
+        "§14.9 (context/shared.md)",
+        "§AI01EVAL.0-p1"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "not_traceable",
+      "severity": "major",
+      "req_id": "REQ-AI01EVAL-REVIEW-006",
+      "tc_ids": [
+        "TC-AI01EVAL-REVIEW-006-03"
+      ],
+      "detail": "TC khai báo covers BR-AI01EVAL-REVIEW-006-2 (khóa trong session thắng khóa đọc từ file), nhưng chính expected thừa nhận không phân biệt được 'session thắng' với 'file thắng': file đã autosave đúng bằng khóa session nên đọc lại file hay giữ session đều cho cùng kết quả. BR-2 thực tế không được kiểm nhưng vẫn được tính là phủ. Spec cũng chưa rõ: §14.8 ghi session thắng khi well đã có dữ liệu session, còn §14.11 (Reload on take) ghi đọc lại file khi PC chiếm lại khóa.",
+      "suggestion": "Xác nhận với đội spec bên nào thắng khi well có dữ liệu session và file lock bị sửa ngoài app. Sau khi có câu trả lời, viết case phân biệt được rồi mới khai báo BR-2 trong covers. Hiện tại: bỏ BR-AI01EVAL-REVIEW-006-2 khỏi covers và chuyển thành câu hỏi mở [CẦN XÁC NHẬN].",
+      "source_refs": [
+        "§AI01EVAL.14.4-p1",
+        "§14.8 (context/shared.md)",
+        "§AI01EVAL.14.11-p2"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "not_traceable",
+      "severity": "minor",
+      "req_id": "REQ-AI01EVAL-REVIEW-006",
+      "tc_ids": [
+        "TC-AI01EVAL-REVIEW-006-01",
+        "TC-AI01EVAL-REVIEW-006-02",
+        "TC-AI01EVAL-REVIEW-006-03",
+        "TC-AI01EVAL-REVIEW-006-04",
+        "TC-AI01EVAL-REVIEW-006-05",
+        "TC-AI01EVAL-REVIEW-006-06",
+        "TC-AI01EVAL-REVIEW-006-07",
+        "TC-AI01EVAL-REVIEW-006-08",
+        "TC-AI01EVAL-REVIEW-006-09",
+        "TC-AI01EVAL-REVIEW-006-10",
+        "TC-AI01EVAL-REVIEW-006-11",
+        "TC-AI01EVAL-REVIEW-006-12",
+        "TC-AI01EVAL-REVIEW-006-13",
+        "TC-AI01EVAL-REVIEW-006-14",
+        "TC-AI01EVAL-REVIEW-006-15",
+        "TC-AI01EVAL-REVIEW-006-16"
+      ],
+      "detail": "Tất cả TC của REQ-006 trích §AI01EVAL.14.4-p1. Đoạn này trong spec_tagged là quy tắc 'không có region thì annotations: []' (mục 14.4 về region), không nói về đọc file khóa. Quy tắc đọc file khóa nằm ở §14.10 (không có ID đoạn), là nguồn mà REQ-005 đang dùng.",
+      "suggestion": "Thay source_refs bằng '§14.10 (spec_tagged.md, không có ID đoạn)' như REQ-005 (kèm §AI01EVAL.14.11-p2 khi case liên quan khóa well). Nếu đội spec gắn ID cho §14.10 thì dùng ID đó.",
+      "source_refs": [
+        "§AI01EVAL.14.4-p1",
+        "§14.10 (spec_tagged.md, không có ID đoạn)"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-AI01EVAL-REVIEW-001",
+      "tc_ids": [
+        "TC-AI01EVAL-REVIEW-001-14",
+        "TC-AI01EVAL-REVIEW-003-02"
+      ],
+      "detail": "Cùng lớp tương đương: frame Locked x Sync AI Data -> mọi region giữ nguyên và nút vẫn Locked (BR-AI01EVAL-REVIEW-003-1, AC-AI01EVAL-REVIEW-003-1). TC-001-14 (region Auto A, B và Manual C) và TC-003-02 (Auto C đã kéo, Manual D, Auto E đã xóa, nút Locked) kiểm cùng một ý.",
+      "suggestion": "Giữ TC-AI01EVAL-REVIEW-003-02 (đã kiểm đủ các loại region và nút Locked) và bỏ TC-AI01EVAL-REVIEW-001-14 khỏi REQ-001.",
+      "source_refs": [
+        "§AI01EVAL.0-p1"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-AI01EVAL-REVIEW-003",
+      "tc_ids": [
+        "TC-AI01EVAL-REVIEW-001-01",
+        "TC-AI01EVAL-REVIEW-001-02",
+        "TC-AI01EVAL-REVIEW-001-15",
+        "TC-AI01EVAL-REVIEW-003-03",
+        "TC-AI01EVAL-REVIEW-003-04",
+        "TC-AI01EVAL-REVIEW-003-15"
+      ],
+      "detail": "TC-003-03 và TC-003-04 kiểm đúng chuyển Open -> Locked và Locked -> Open bằng nút, giống TC-001-01 và TC-001-02. TC-003-15 và TC-001-15 cùng kiểm PC giữ khóa (editor) bấm Open -> Locked, không có toast từ chối, và TC-001-01 đã chạy với precondition editor nên cũng phủ điều này.",
+      "suggestion": "Giữ TC-001-01 và TC-001-02 làm nguồn duy nhất cho chuyển trạng thái nút. Gộp vai trò editor vào TC-001-01 (đã có trong precondition) và xóa TC-001-15. Xóa TC-003-03, TC-003-04, TC-003-15, hoặc thay bằng case khác có ý khác.",
+      "source_refs": [
+        "§AI01EVAL.0-p1",
+        "§AI01EVAL.14.11-p2"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-AI01EVAL-REVIEW-001",
+      "tc_ids": [
+        "TC-AI01EVAL-REVIEW-001-16",
+        "TC-AI01EVAL-REVIEW-002-08",
+        "TC-AI01EVAL-REVIEW-003-16",
+        "TC-AI01EVAL-REVIEW-004-05",
+        "TC-AI01EVAL-REVIEW-005-17"
+      ],
+      "detail": "Cùng lớp tương đương: PC chỉ xem (view only) bấm Frame review trên frame Open -> nút vẫn Open, toast từ chối nêu PC đang giữ khóa, không đổi khóa frame. Năm TC đều kiểm điều này và chỉ khác ở phần phụ (làm mờ, không tạo bước undo, không ghi file lock).",
+      "suggestion": "Giữ TC-001-16 làm case chính và bổ sung vào đó hai kiểm tra phụ: không tạo bước undo (từ TC-002-08) và không ghi file lock (từ TC-005-17). Xóa TC-002-08, TC-003-16, TC-005-17; giữ phần 'làm mờ' đã có trong TC-001-16 hoặc TC-004-05 (chọn một).",
+      "source_refs": [
+        "§AI01EVAL.14.11-p2",
+        "§AI01EVAL.14.11-p3"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-AI01EVAL-REVIEW-002",
+      "tc_ids": [
+        "TC-AI01EVAL-REVIEW-002-10",
+        "TC-AI01EVAL-REVIEW-003-20",
+        "TC-AI01EVAL-REVIEW-005-19"
+      ],
+      "detail": "Cùng lớp tương đương: PC có thay đổi khóa chưa ghi, PC khác take over well, rồi autosave hoặc làm mới thì hiện toast 'was taken over ... your last changes were not saved' và thay đổi chưa ghi bị bỏ. TC-002-10 và TC-003-20 gần như giống hệt nhau (PC-LAB2 khóa, PC-LAB3 take over, toast). TC-005-19 khác góc nhìn (kiểm tra quyền trước khi ghi file khóa) nhưng cùng expected và kiểm thêm file không bị ghi đè.",
+      "suggestion": "Giữ TC-005-19 (kiểm cả việc không ghi đè file lock) và xóa TC-002-10 và TC-003-20.",
+      "source_refs": [
+        "§AI01EVAL.14.11-p2",
+        "§AI01EVAL.14.11-p3"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-AI01EVAL-REVIEW-001",
+      "tc_ids": [
+        "TC-AI01EVAL-REVIEW-001-19",
+        "TC-AI01EVAL-REVIEW-002-12"
+      ],
+      "detail": "Cùng lớp: bấm đúp nhanh nút Frame review. TC-001-19 để expected có [CẦN XÁC NHẬN] về số bước undo và cơ chế chống bấm lặp; TC-002-12 khẳng định chắc chắn 'Hai lần bấm tạo hai bước undo'. Spec chỉ nói mỗi lần bấm tạo một bước undo, không nói double-click có được ghi như hai lần bấm hay không, nên hai TC mâu thuẫn về mức chắc chắn.",
+      "suggestion": "Gộp thành một case (giữ TC-001-19). Đưa expected về 'mỗi lần bấm đổi trạng thái một lần, nút cuối là Open' và giữ [CẦN XÁC NHẬN] cho số bước undo và chống bấm lặp. Xóa TC-002-12.",
+      "source_refs": [
+        "§AI01EVAL.0-p1"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "duplicate",
+      "severity": "minor",
+      "req_id": "REQ-AI01EVAL-REVIEW-005",
+      "tc_ids": [
+        "TC-AI01EVAL-REVIEW-005-10",
+        "TC-AI01EVAL-REVIEW-005-22"
+      ],
+      "detail": "TC-005-10 (lock frame TL4 14 chữ số 20191203143300, kiểm file có đúng time folder) là phần đầu của TC-005-22 (cùng frame, cùng DISH7, khóa rồi đọc lại). TC-005-22 kiểm thêm vòng đọc lại nên bao trùm TC-005-10.",
+      "suggestion": "Xóa TC-005-10 hoặc giữ TC-005-10 và bỏ bước khóa/đọc đầu của TC-005-22. Chỉ giữ một case cho lớp TL4 14 chữ số.",
+      "source_refs": [
+        "§14.10 (spec_tagged.md, không có ID đoạn)",
+        "§14.3 (context/shared.md)"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "not_traceable",
+      "severity": "minor",
+      "req_id": "REQ-AI01EVAL-REVIEW-002",
+      "tc_ids": [
+        "TC-AI01EVAL-REVIEW-002-10",
+        "TC-AI01EVAL-REVIEW-002-11"
+      ],
+      "detail": "Cả hai TC khai báo covers BR-AI01EVAL-REVIEW-002-1 (khóa frame tạo bước undo 'Lock frame'), nhưng steps và expected không kiểm bước undo nào. TC-002-10 kiểm thay đổi khóa chưa ghi bị bỏ khi mất khóa well (§14.11). TC-002-11 kiểm lỗi ghi file khóa (§14.7, §14.10).",
+      "suggestion": "Đổi covers: TC-002-10 bỏ BR-002-1 và dùng quy tắc mất khóa well của §14.11. TC-002-11 bỏ BR-002-1 và dùng BR-AI01EVAL-REVIEW-005-5. Hoặc thêm bước Undo để kiểm đúng bước 'Lock frame' vừa tạo.",
+      "source_refs": [
+        "§AI01EVAL.14.11-p2",
+        "§14.7 (context/shared.md)"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "ambiguous",
+      "severity": "minor",
+      "req_id": "REQ-AI01EVAL-REVIEW-002",
+      "tc_ids": [
+        "TC-AI01EVAL-REVIEW-002-09"
+      ],
+      "detail": "Expected 'Không hoàn tác; hiển thị toast ...' chỉ đúng khi stack undo của PC-LAB3 có ít nhất một bước. Precondition không cho biết có bước nào. Theo §4.3, khi không có gì để undo thì không có toast, nên expected có thể sai trong trường hợp này.",
+      "suggestion": "Thêm precondition: PC-LAB3 có ít nhất một bước undo (ví dụ 'Lock frame' đã tạo trước khi mất quyền editor). Nếu muốn kiểm trường hợp stack rỗng, viết case riêng theo §4.3 (không toast, không đổi trạng thái).",
+      "source_refs": [
+        "§4.3 (context/shared.md)",
+        "§AI01EVAL.14.11-p2"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "wrong_expected",
+      "severity": "minor",
+      "req_id": "REQ-AI01EVAL-REVIEW-003",
+      "tc_ids": [
+        "TC-AI01EVAL-REVIEW-003-07"
+      ],
+      "detail": "Expected 'toast Region removed kèm Undo' dùng nội dung toast không có trong spec. §4.3 chỉ nói 'short toast with Undo' và tên bước 'Remove region'. Chuỗi 'Region removed' là tự bịa.",
+      "suggestion": "Đổi expected thành 'hiển thị toast ngắn có nút Undo' (theo §4.3) và đánh dấu [CẦN XÁC NHẬN] cho nội dung chữ của toast.",
+      "source_refs": [
+        "§4.3 (context/shared.md)",
+        "§AI01EVAL.0-p1"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "ambiguous",
+      "severity": "minor",
+      "req_id": "REQ-AI01EVAL-REVIEW-003",
+      "tc_ids": [
+        "TC-AI01EVAL-REVIEW-003-09"
+      ],
+      "detail": "Step 'Bấm icon mắt của region A để ẩn' mô tả một điều khiển Hide không có trong spec. Spec chỉ nêu thao tác 'Hide' (§14.2 Hide / Show; mục 3.6 không có trong file). Vị trí và hình dạng điều khiển không kiểm chứng được từ spec.",
+      "suggestion": "Ghi thao tác theo tên điều khiển thật trong spec (mục 3.6), hoặc đánh dấu [CẦN XÁC NHẬN] cho vị trí và icon. Không ghi 'icon mắt' như thông tin đã xác định.",
+      "source_refs": [
+        "§14.2 (context/shared.md)",
+        "§AI01EVAL.0-p1"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "ambiguous",
+      "severity": "minor",
+      "req_id": "REQ-AI01EVAL-REVIEW-005",
+      "tc_ids": [
+        "TC-AI01EVAL-REVIEW-005-15"
+      ],
+      "detail": "Expected ghi 'Spec không nêu hành vi của file lock khi thư mục dish không tồn tại'. §14.1 (context/shared.md) nêu: thư mục dish thiếu là lỗi và không tạo gì. Thư mục feedback/ chứa file lock (§14.10) nên quy tắc này áp dụng được, expected có thể nêu luôn 'không tạo thư mục hay file' thay vì để trống.",
+      "suggestion": "Viết expected: không tạo thư mục feedback/ và không tạo file lock; báo lỗi. Chỉ giữ [CẦN XÁC NHẬN] cho nội dung thông báo lỗi.",
+      "source_refs": [
+        "§14.1 (context/shared.md)",
+        "§14.10 (spec_tagged.md, không có ID đoạn)"
+      ]
+    },
+    {
+      "id": "",
+      "kind": "not_traceable",
+      "severity": "minor",
+      "req_id": "REQ-AI01EVAL-REVIEW-004",
+      "tc_ids": [
+        "TC-AI01EVAL-REVIEW-004-03"
+      ],
+      "detail": "source_refs §AI01EVAL.3.8-p4 là bảng của panel Evaluation (AI-01 / AI-02), không liên quan đến việc hàng Frame review hiện hay ẩn trên AI-08 / AI-10. §AI01EVAL.14.11-p2 chỉ nhắc AI-08 / AI-10 Save, không nói về hàng Frame review. Căn cứ đúng là §AI01EVAL.0-p1 và bảng module ở §9.",
+      "suggestion": "Thay source_refs bằng §AI01EVAL.0-p1 và '§9 (context/shared.md)'. Bỏ §AI01EVAL.3.8-p4 và §AI01EVAL.14.11-p2.",
+      "source_refs": [
+        "§AI01EVAL.0-p1",
+        "§9 (context/shared.md)"
+      ]
+    }
+  ]
+}
