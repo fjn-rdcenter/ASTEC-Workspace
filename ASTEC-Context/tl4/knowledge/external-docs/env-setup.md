@@ -1,7 +1,7 @@
 ---
 type: reference
 owner: quan-nm2
-updated: 2026-12-10
+updated: 2026-12-15
 sources: [doc:ENV-SETUP]
 authority: not stated
 ---
@@ -35,13 +35,17 @@ Step-by-step setup of a Windows developer PC for `TL-4_TimeLapse`: Qt 6.10.2 (on
 - Encoding (screenshot UTF-8 B3): Default encoding `UTF-8`, UTF-8 BOM `Keep If Already Present`, line endings `Windows (CRLF)`.
 
 ## Key facts — libraries
+- OpenCV: copy the folder `opencv4.12.0` from `T:\AST\PJ-AST-202601-0001 (Labo)\99_Others\TL-4_TimeLapse_SOFT\opencv4.12.0` into `C:\local\` (ENV-SETUP - Library B3-C4). The delivered TL4 build expects OpenCV 4.12 in `C:/local/opencv4.12.0/build`.
+- SentechSDK: install from `…\TL-4_TimeLapse_SOFT\STC-BCS500POE\SentechSDK(v1.2.2).zip\SentechSDK(v1.2.2)` (Library B7-C8). The camera model folder name is `STC-BCS500POE`. The TL4 source also bundles SentechSDK (StApi v1.2).
+- Qt version differs between sources: this sheet 6.10.2, the DEV-PC list 6.9.3 with Qt Creator 17.0.2 ([dev-pc-config.md](../../../shared/knowledge/external-docs/dev-pc-config.md)), the build machine 6.9.1. Open: [design-vs-software.md](../design-vs-software.md) C-55.
 
 ## Copilot (sheet CopilotForQt) — ❌ NOT USED (user decision 2026-11-03, AI-Policy P8)
 - Tool: **GitHub Copilot** (`copilot.vim`, `https://github.com/github/copilot.vim.git`, or the copy in share `…\TL-4_TimeLapse_SOFT\CopilotForQt`) (CopilotForQt C1, B45).
-- Steps: 1 install `node-v24.5.0-x64.msi`, `nvim-win64.msi` (B3-B25); 3 `mkdir "%USERPROFILE%\AppData\Local\nvim\pack\github\start"` (B48-B49); 4 unzip, rename `copilot.vim-release` → `copilot.vim` (B68-B69); 5 copy `init.vim` to `%USERPROFILE%\AppData\Local\nvim` (B84); 5.1 put the user's own PC login into `init.vim` (proxy auth; URL-encode special chars) (B100-B109) `[MASKED]`; 5.2 set  to the company SSL certificate `.pem` (B134).
-- 6 Qt Creator `Tool > External > Configure > Environment > System`:  /  = company proxy with user login `[MASKED]`, `NO_PROXY=localhost,127.0.0.1`, `NODE_EXTRA_CA_CERTS=<path to company .pem>` (path contains a user name `[MASKED]`) (B215-B221).
+- Steps: 1 install `node-v24.5.0-x64.msi`, `nvim-win64.msi` (B3-B25); 3 `mkdir "%USERPROFILE%\AppData\Local\nvim\pack\github\start"` (B48-B49); 4 unzip, rename `copilot.vim-release` → `copilot.vim` (B68-B69); 5 copy `init.vim` to `%USERPROFILE%\AppData\Local\nvim` (B84); 5.1 put the user's own PC login into `init.vim` (proxy auth; URL-encode special chars) (B100-B109) `[MASKED]`; 5.2 set `NODE_EXTRA_CA_CERTS` to the company SSL certificate `.pem` (B134).
+- 6 Qt Creator `Tool > External > Configure > Environment > System`: `HTTP_PROXY` / `HTTPS_PROXY` = company proxy with user login `[MASKED]`, `NO_PROXY=localhost,127.0.0.1`, `NODE_EXTRA_CA_CERTS=<path to company .pem>` (path contains a user name `[MASKED]`) (B215-B221).
+- 7 Neovim `:Copilot setup` → sign in with a GitHub account + device code; `:Copilot status` = `ready` (B282-B434).
 - 8 Qt Creator 17: `Help > About Plugin` → enable Copilot (B482-B483); `Tool -> External -> Configure -> Copilot`: Enable Copilot, Node.js path = `node.exe`, path to `language-service.js` in `\copilot-language-server\dist`, Auto request, Reject unauthorized, Apply (B534-B541).
-- Use: Qt logs in to GitHub Copilot ("Sign out XXX" = OK); write a comment in a  (e.g. `// Function to calculate factorial`), Copilot sends it to its server and returns hint text, Tab accepts; status in `General Messages` (B603-B607).
+- Use: Qt logs in to GitHub Copilot ("Sign out XXX" = OK); write a comment in a `.cpp` file (e.g. `// Function to calculate factorial`), Copilot sends it to its server and returns hint text, Tab accepts; status in `General Messages` (B603-B607).
 
 ## Parameters
 | Name | Value | Ref |

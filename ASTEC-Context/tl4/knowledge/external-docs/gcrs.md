@@ -1,7 +1,7 @@
 ---
 type: reference
 owner: quan-nm2
-updated: 2026-12-10
+updated: 2026-12-15
 sources: [doc:GCRS]
 authority: customer-old-design
 ---
@@ -76,3 +76,11 @@ Numbering offset vs DS651: GCRS 3.20 = DS651 4.19 (offset +1 from dish-in on, be
 - ⚠️ Speed-range text has no lower bound for Y/Z and is reused for accel/decel times (unit unclear), same as DS651 4.36.
 - 3.73 補足 contains the maintenance/factory passcodes → `[MASKED]` (AI-Policy P4); not copied.
 - 263 embedded screen images not inspected (UI mock-ups); text contains field definitions only, no patient records.
+
+## Conflicts listed in design-vs-software
+
+Differences recorded in [design-vs-software.md](../design-vs-software.md) that involve this document and are not discussed above:
+
+- C-16: Mark E text left in documents
+- C-40: Motor speed-range text
+- C-81: Screen baseline GCRS vs DS651

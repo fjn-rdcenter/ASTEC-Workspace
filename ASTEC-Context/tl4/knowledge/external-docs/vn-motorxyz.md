@@ -1,7 +1,7 @@
 ---
 type: reference
 owner: AIIC
-updated: 2026-12-10
+updated: 2026-12-15
 sources: [doc:VN-MotorXYZ]
 authority: AIIC
 ---
@@ -75,3 +75,13 @@ Old AIIC Excel design, information only: the delivered TL4 software wins ([desig
 ## Open points
 - ⚠️ Z-axis conflict (model, motor, max speed 2.5 vs 1.25 mm/s) unresolved; BD takes models from this file and marks ⚠️ (Ctx §1.4 N4).
 - ⚠️ ID share "15 set by assembler" is an assumption in the file (Mô tả D446 "Cho rằng…").
+
+## Conflicts listed in design-vs-software
+
+Differences recorded in [design-vs-software.md](../design-vs-software.md) that involve this document and are not discussed above:
+
+- C-30: Motor RS-485 parameters
+- C-31: Z stage / Z motor model, Z max speed
+- C-32: 028Eh accel / decel unit; comm parameters 1386h / 1388h / 138Ah
+- C-34: HM-60262E page numbers cited by VN-MotorXYZ
+- C-39: ID share on the AZ mini drivers

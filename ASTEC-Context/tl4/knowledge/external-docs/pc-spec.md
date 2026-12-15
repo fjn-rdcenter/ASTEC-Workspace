@@ -1,7 +1,7 @@
 ---
 type: reference
 owner: quan-nm2
-updated: 2026-12-10
+updated: 2026-12-15
 sources: [doc:PC-SPEC]
 authority: not stated
 ---
@@ -42,3 +42,9 @@ Author not stated. Information only: the delivered TL4 software wins.
 - ⚠️ Right configuration ships with FreeDOS — a Windows license/install would be needed for TL-4 (Windows app) (Suy luận; not stated in the sheet).
 - ⚠️ Date: folder 2026-10-01 vs workbook metadata 2025-11-27 — the content may predate the folder.
 - No prices / quantities / delivery info in the source.
+
+## Conflicts listed in design-vs-software
+
+Differences recorded in [design-vs-software.md](../design-vs-software.md) that involve this document and are not discussed above:
+
+- C-91: Replacement PC
