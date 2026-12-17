@@ -7,6 +7,11 @@
       "name": "testgen",
       "source": "./plugins/testgen",
       "description": "BRD-driven test design (Phase 1): orchestrator + subagent sinh test case có truy vết từ BRD/spec."
+    },
+    {
+      "name": "runtc",
+      "source": "./plugins/runtc",
+      "description": "Chạy test case ngôn ngữ tự nhiên trên app thật (web/desktop/src): khám phá bằng Windows-MCP, replay bằng Robot Framework, tự heal."
     }
   ]
 }

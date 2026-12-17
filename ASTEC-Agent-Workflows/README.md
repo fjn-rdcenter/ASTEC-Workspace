@@ -38,5 +38,35 @@ Mở Claude Code từ `ASTEC-Workspace/` (trust thư mục, chấp nhận cài p
 | Workflow | Gọi bằng | Hướng dẫn |
 |---|---|---|
 | BRD-driven test design (Phase 1) | `/testgen:brd-test-design <spec...\|project.yaml>` | [docs/guides/testgen.md](docs/guides/testgen.md) |
+| Chạy test case trên app thật | `/runtc:run-tc <file test case> [TC-ID\|all]` | [Mục runtc bên dưới](#runtc--chạy-test-case-trên-app-thật), chi tiết ở [plugins/runtc/README.md](plugins/runtc/README.md) |
 
 Xem `workflows/<ten-workflow>/README.md` cho từng workflow cụ thể, `docs/` cho hướng dẫn và kế hoạch.
+
+## runtc — chạy test case trên app thật
+
+Plugin `runtc` đọc file test case viết bằng ngôn ngữ tự nhiên (`.xlsx` có sheet `TestCases`, hoặc `reviewed_bundle.json` của testgen) rồi để Claude Code tự thao tác trên app thật (desktop Windows hoặc web) và ghi kết quả từng TC: `PASS`, `PASS_HEALED`, `FAIL_BUG`, `BLOCKED`, `NEEDS_REVIEW`. Claude Code là AI duy nhất trong plugin. Windows-MCP dùng để khám phá app, Robot Framework dùng để chạy lại.
+
+### Cài đặt
+
+Cần Windows 10/11 và Claude Code. Chạy một lệnh trong PowerShell từ thư mục `ASTEC-Workspace/`, không cần quyền admin:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File ASTEC-Agent-Workflows\plugins\runtc\setup.ps1          # chỉ app desktop Windows
+powershell -ExecutionPolicy Bypass -File ASTEC-Agent-Workflows\plugins\runtc\setup.ps1 -Web     # desktop + web (thêm khoảng 1 GB)
+```
+
+Script [`setup.ps1`](plugins/runtc/setup.ps1) cài [uv](https://docs.astral.sh/uv/) (uv tự lo Python), tạo venv `%USERPROFILE%\runtc-venv` có robotframework, robotframework-flaui và openpyxl, rồi đặt biến `RUNTC_VENV`, đăng ký Windows-MCP và cài plugin `runtc@astec`. Với `-Web`, script cài thêm Node.js, robotframework-browser và trình duyệt Playwright. Chạy lại script không sao, phần nào đã có thì giữ nguyên. Cài xong, mở lại Claude Code.
+
+### Dùng
+
+```
+/runtc:run-tc <file test case> [all|TC-ID|tiền tố] [--sut <url|exe|thư mục src>] [--out <thư mục>] [--save]
+
+/runtc:run-tc D:/du-an/testcases.xlsx TC-LOGIN-01
+/runtc:run-tc D:/du-an/testcases.xlsx all --save          # lưu runtc_report.xlsx
+```
+
+- Mặc định chạy thẳng (`--once`), không sinh script. Thêm `--repeat` để sinh script Robot, các lần sau chạy lại không tốn token.
+- Trước khi chạy, đóng app cần test và dọn file output cũ. Không dùng chuột hay bàn phím trong lúc Claude điều khiển desktop.
+- Kết quả và backup nằm trong `<out>/runtc/`. Thư mục này đã có trong `.gitignore`, không commit.
+- Quy tắc heal, trạng thái và lệnh `rtkit`: xem [plugins/runtc/README.md](plugins/runtc/README.md).

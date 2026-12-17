@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# rtkit wrapper: chạy scripts/rtkit.py bằng python của venv Robot (RUNTC_VENV).
+DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+PY=""
+[ -n "$RUNTC_VENV" ] && PY="$RUNTC_VENV/Scripts/python.exe"
+if [ -z "$PY" ] || [ ! -x "$PY" ]; then
+  if [ -x "$DIR/python" ]; then
+    PY="$DIR/python"
+  else
+    PY="$(command -v python3 || command -v python)"
+  fi
+fi
+if [ -z "$PY" ] || ! "$PY" -c "import openpyxl" >/dev/null 2>&1; then
+  echo "{\"ok\":false,\"message\":\"Thiếu openpyxl trong venv ($PY), chạy: $PY -m pip install openpyxl\"}"
+  exit 1
+fi
+export PYTHONIOENCODING=utf-8
+exec "$PY" "$DIR/../scripts/rtkit.py" "$@"
