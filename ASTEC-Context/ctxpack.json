@@ -47,6 +47,13 @@
 			"leader": "hoc-nt",
 			"repos": "astec-ai-rd-adapter",
 			"codeowners": []
+		},
+		"embryo-explorer": {
+			"prefix": "EEX",
+			"owner": "quan-nm2 (internal ASTEC project, shares the ASTEC context)",
+			"leader": "quan-nm2",
+			"repos": "Embryo Explorer (separate Embryo workspace)",
+			"codeowners": []
 		}
 	}
 }

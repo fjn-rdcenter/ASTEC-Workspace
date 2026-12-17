@@ -18,6 +18,7 @@ Each version lists its changes with a scope label, `[shared]` or `[<scope>]`. A 
 - [image-intelligence] Add the database file names (Viewer database.sqlite3, Engine database400.sqlite3, Transfer database_transfer.sqlite3) to internal-channels and engine-settings
 - [image-intelligence] Add the old Viewer build-PC setup guide (VW-INSTALL) as viewer-install-guide-old
 - [image-intelligence] Add component facts from the old index to system-overview (CNTK 2.3, EMR API FastAPI, Transfer mails, WiX v4 installer)
+- [embryo-explorer] Add scope embryo-explorer (prefix EEX; owner and context leader quan-nm2; internal ASTEC project, code in the separate Embryo workspace)
 
 ## 2026.12.10-01 (2026-12-10)
 
