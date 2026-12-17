@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 # rtkit wrapper: chạy scripts/rtkit.py bằng python của venv Robot (RUNTC_VENV).
 DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-PY="${RUNTC_VENV:-/d/Documents/Test/astec-robot/venv}/Scripts/python.exe"
-if [ ! -x "$PY" ]; then
+PY=""
+[ -n "$RUNTC_VENV" ] && PY="$RUNTC_VENV/Scripts/python.exe"
+if [ -z "$PY" ] || [ ! -x "$PY" ]; then
   if [ -x "$DIR/python" ]; then
     PY="$DIR/python"
   else

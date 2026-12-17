@@ -8,8 +8,12 @@ Documentation     Thư viện keyword điều khiển giao diện Microsoft Exce
 ...               - Không dùng Sleep trần; chỉ chờ tường minh (Wait Until ...) hoặc settle <= 0.5s sau phím.
 ...               - Giao diện Excel tiếng Anh (Name của nút/hộp thoại: "Microsoft Excel", "Save", "Don't Save").
 ...
+...               - Keyword dùng chung (Dua App Len Truoc, Dat Clipboard, Ghi Va Doc Lai O Mot Dong, Chup Man Hinh Neu Loi...)
+...                 nằm ở desktop.resource (được import ở dưới).
+...
 ...               CÁCH DÙNG: Resource  keywords/excel.resource ; Suite Setup: Mo Excel Voi File  ${TESTCASE_FILE}
-Library           FlaUILibrary    screenshot_on_failure=True
+Resource          desktop.resource
+Library           FlaUILibrary    screenshot_on_failure=True    screenshot_suffix=png
 Library           Process
 Library           OperatingSystem
 Library           String
@@ -157,9 +161,3 @@ Dong Excel
         Terminate Process    ${EXCEL_HANDLE}    kill=True
     END
     Set Suite Variable    ${EXCEL_HANDLE}    ${NONE}
-
-Chup Man Hinh Neu Loi
-    [Documentation]    Dùng làm Test Teardown: nếu test FAIL thì chụp màn hình desktop vào ${OUTPUT DIR}.
-    IF    '${TEST STATUS}' == 'FAIL'
-        Run Keyword And Ignore Error    FlaUILibrary.Take Screenshot
-    END

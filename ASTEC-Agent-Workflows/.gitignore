@@ -3,3 +3,9 @@ __pycache__/
 *.pyc
 *.egg-info/
 .pytest_cache/
+
+# Kết quả chạy thử runtc / testgen trên máy cá nhân: không commit
+workflows/**/runtc/
+workflows/**/runtc-*/
+workflows/**/runtc_report.xlsx
+workflows/brd-driven-automated-testing-workflow/agentic/tests/*/tools/
