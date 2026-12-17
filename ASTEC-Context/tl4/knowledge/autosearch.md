@@ -17,6 +17,9 @@ AutoSearch (オートサーチ) runs after a dish is put into a drawer. It finds
 | Search flow, anchors, grid, per-well detection, AF, centre correction | AIIC |
 | Dish-in screens, task queue, result handling, failure retry, Manual search | Khối 3 (context only on this page) |
 
+- Split by function, decided 2026-11-02: [project-overview.md](../../shared/knowledge/project-overview.md#tl4-by-function). Khối 3 owns all screens, including Dish-in and the retry that leads to Manual search.
+- Per-well flow: Detect Well → Correct Well Center → AutoFocus → Detect Embryo (old flow: AutoFocus first). A failed well is logged, its image saved, and the search continues; one retry after the dish re-fit. ASTEC agreed on 29/09 and 03/11 ([openproject-docs-qa.md](openproject-docs-qa.md)).
+
 - Priority of sources: delivered software > old AIIC Excel ([vn-imageproc](external-docs/vn-imageproc.md)) > Pulstec documents ([ds651](external-docs/ds651.md), [ds652](external-docs/ds652.md), reference only). Decision of the PL-BrSE, 2026-11-09: "everything follows the latest code; documents may be old".
 - Design document: DD-ASR (sheets P1–P18, Data Spec, Error Table).
 - Related pages: [autofocus](autofocus.md), [settings-ini](settings-ini.md), [errors-messages](errors-messages.md), [xyz-stage-motor](xyz-stage-motor.md), [image-scale-pixel-mm](image-scale-pixel-mm.md).

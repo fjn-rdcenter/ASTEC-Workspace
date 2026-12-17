@@ -76,6 +76,7 @@ Rules P1 to P12 are also written POLICY-1 to POLICY-12, for example `🚫 AI-Pol
 
 ## Intellectual property
 
+- Under Japanese law, purely AI-generated parts without human creative contribution may not be protected by copyright (日本法では、人の創作的寄与がない純粋な AI 生成部分は著作物にならない可能性). The three measures below secure the rights (④).
 - Rights to deliverables belong to ASTEC under the existing contract. A memorandum will state that this includes AI-generated parts (④).
 - Every PR records the human spec and decisions apart from the AI proposal (P12). This is also how FJS shows that it can explain the generated code. Time to understand and verify AI code is part of the development estimate (④).
 - An SCA or license scan checks similarity with third-party code before delivery (④).

@@ -100,6 +100,8 @@ The visualisation notebooks (NB-CV and NB-DC, Google Colab, code only, outputs r
 
 ## Conflicts
 
+- ⚠️ F-RC v3.1 on the 229-TL set, two result sets: logic 95,36% with RC1 59 / RC2 70, pipeline 82,02% (P3-R - slides 53-54) vs logic 87,86% with RC1 70 / RC2 59, pipeline 80,53% (P4-R - slides 72-73). P4-R explains only that 11 embryos moved from RC2 to RC1, not the lower v3.1 result ([Phase 3–4](../timeline/2026-phase-3-4.md); [Q-AAI-005](../open-questions.md); old KB OP-055).
+- ⚠️ Phase 4 label: "F-RC v5.0" 80,53% → 85,29% (milestone report) vs F-RC v4.0 80,53% → 86,42% (Phase 4 report) ([AI R&D milestones](../../../shared/knowledge/domain/ai-rd-process-and-milestones.md)).
 - ⚠️ Version name: `AI04-R` section title "F-RC (v3.1)" but its text and result rows say "v2.1"; `AI04-M` calls the same numbers (229 set: 100% / 93.22% / 92.85% / 95.36%) "v3.1" (AI04-R - F-RC v3.1 vs AI04-M - slide 14). Not resolved; page uses "v2.1 (= v3.1)".
 - ⚠️ Phase 3 supplement set: 38 embryos (0 / 12 / 26) (AI04-R; AI04-M - slides 8, 11) vs 36 embryos (0 / 8 / 28, "Phase 3.1") in `AI04-M` slide 10, whose totals are 234 / 255 instead of 229 (AI04-M - slide 10). Both kept; slide 10 numbers are not used above.
 - ⚠️ Early full pipeline, A-RC: Normal 59.02% / RC1 25.45% / RC2 78.12% on 60 / 55 / 64 (AI04-R - F-RC v1.0) vs Normal 68.06% / RC1 73.65% / RC2 1.35% (AI04-M - slide 15; 35 / 14 / 50 correct in both).

@@ -71,7 +71,8 @@ Remaining problem (all phases): accuracy at "abnormal" counts 3, 5 and for frame
 
 ## Conflicts
 
-- None between sources (one source used). Differences with existing KB are listed under Open points.
+- Within AI05-R: none (one source). Differences with existing KB are listed under Open points.
+- ⚠️ Phase 4 label: "FJS-AI05 v5.0" 87,60% → 88,20% (milestone report) vs v6.0 → v7.0 (Phase 4 report) ([AI R&D milestones](../../../shared/knowledge/domain/ai-rd-process-and-milestones.md); [Q-AAI-005](../open-questions.md)).
 
 ## Open points
 

@@ -1,7 +1,7 @@
 ---
 type: reference
 owner: AIIC
-updated: 2026-12-10
+updated: 2026-12-17
 sources: [doc:VI-ASTEC-ApplicationDevelopementReport#slides-2-8, doc:20251027_Report#slides-44-61]
 ---
 # Release history as reported to ASTEC
@@ -27,7 +27,7 @@ Releases 1.0.51 to 1.0.79 are not in the reports.
 
 | Work | Period | Man-months | Status in the report |
 |---|---|---|---|
-| LifeWhisperer model integration on Python 3.7 (results then match the web version) | 2025-03-17 – 03-31 | 1 | done |
+| LifeWhisperer model integration redone on Python 3.7, because the inference results on Python 3.10 deviated from the LifeWhisperer web version (results then match the web version) | 2025-03-17 – 03-31 | 1 | done |
 | Oocyte model integration | 2025-04-01 – 04-28 | 2 | done |
 | Feedback function (Image Intelligence, demo app, Transfer) | 2025-05-05 – 07-16 | 10 | done |
 | AI result display and polygon labelling | 2025-07-01 – 08-18 | 6 | in progress |
@@ -41,7 +41,7 @@ Releases 1.0.51 to 1.0.79 are not in the reports.
 
 These are not classified as project items yet (PL-BrSE, 2026-11-18). Facts only.
 
-- **Astec Oocyte Intelligence** 1.0.0 (2025-12-31): licence (online only), login, patient management (also from a memory card), oocyte analysis, results, export, an API to share patient data with Image Intelligence. 1.0.1 (2026-02-11): account management, new licence module (online and offline, checks the oocyte right), several images per patient, Excel export; reading TL3 / TL4 memory cards removed.
+- **Astec Oocyte Intelligence** 1.0.0 (2025-12-31): licence (online only), login, patient management (also from a memory card), oocyte analysis, results, export, an API to share patient data with Image Intelligence. 1.0.1 (2026-02-11): account management, new licence module (online and offline, checks the oocyte right), several images per patient, Excel export; images are added manually only: reading patient data from a memory card in TL3 / TL4 structure was removed because it needed too much dummy data in `dishinfo.ini` (AD-R - slide 6).
 - **LifeWhisperer web app** 3.0.13 (2025-12-18): prepaid information and purchase flow for clinics, tax at payment, test and staging environments. Not in production yet (JP, SG, CA, EU), waiting for ASTEC acceptance.
 - **Labelling tool**: polygon and ellipse labels.
 

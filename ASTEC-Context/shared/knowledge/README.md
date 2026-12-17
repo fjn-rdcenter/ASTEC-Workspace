@@ -10,6 +10,10 @@
 | `howto/` | Shared procedures, such as investigating an issue across parts | You investigate or operate across parts |
 | `external-docs/` | Summaries of external documents that cover several products, such as the development PC configuration | You set up a developer PC or need the tool versions of a product |
 
+## Not in this context
+
+- Claude productivity report of the 4 teams: moved to its own area in KB 2026.11.11-02 and not migrated here. The 50 % / 35 % automation thresholds are no longer used (dropped by decision of 2026-11-11).
+
 ## Source priority
 
 Which source to trust, in this order:
