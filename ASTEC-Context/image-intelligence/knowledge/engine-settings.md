@@ -1,7 +1,7 @@
 ---
 type: reference
 owner: quan-nm2
-updated: 2026-12-15
+updated: 2026-12-17
 sources: [doc:astec-kb-engine-analysis-params, doc:astec-kb-engine-ai-models, user:quan-nm2@2026-11-12]
 ---
 # Engine settings and analysis versions
@@ -12,8 +12,9 @@ The settings of the Image Intelligence Engine as read from the delivered softwar
 
 - Only `AnalysisParam_ver700.ini` in `%APPDATA%/Astec/image analyzer engine/` is used. Older files (ver140 to ver600) are never read. The installer puts ver700 there.
 - Engine database file (`db_file_name`): **`database400.sqlite3`** in the same folder, unchanged from ver400 to ver700. Older settings files named `database140.sqlite3` (ver140), `database200.sqlite3` (ver200) and `database300.sqlite3` (ver300). The Viewer has its own `database.sqlite3` and never opens the Engine database ([internal-channels.md](internal-channels.md)).
+- Up to Engine 1.0.80, a missing settings file made the Engine show 「設定ファイルが見つかりませんでした…アプリケーションを終了します」 (settings file not found, the application ends) and quit.
 - Since December 2026 the Engine restores a missing or broken settings file from its backup or from a built-in copy before reading it. A file is valid when it parses, has no NUL byte and holds the 7 required keys.
-- The settings dialog changes only: GPU temperature limit, long and short sleep times, language, analysis version (a change of version restarts the Engine).
+- The settings dialog changes only: GPU temperature limit, long and short sleep times, language, analysis version. It writes them back to the same settings file; a change of analysis version then restarts the Engine. Release 1.0.46 (2026-01-29) fixed the Engine not restarting after a pipeline version change ([release-history.md](release-history.md)).
 - The installer writes `Language=Japanese` at every installation, which overwrites the earlier language choice.
 
 ## Analysis versions
@@ -25,7 +26,7 @@ The settings of the Image Intelligence Engine as read from the delivered softwar
 
 Any other value falls back to 4.2. With 4.2 the Engine's own model files are not used.
 
-Version 1.0 models (names only): EmbryoArea, PNContour_v1.2.0, PNLikelihood_v1.2.0, CellContour, Early, Irregular, State, Stage, ICM, TEContour, TEGrade. A second copy ("暫定最終版", provisional final) has different ICM and State files. No code or setting points to it. Model weights and numbers are never described (PL-BrSE, 2026-11-12).
+Version 1.0 models (names only), CNTK 2.3: EmbryoArea, PNContour_v1.2.0, PNLikelihood_v1.2.0, CellContour, Early, Irregular, State, Stage, ICM, TEContour, TEGrade. The `model/` folder holds 13 files but only these 11 distinct models: `model1_v1.2.0` is byte-identical to `PNContour_v1.2.0` and `model2_v1.2.0` to `PNLikelihood_v1.2.0` (the built-in default names). Only analysis version 1.0 loads them. A second copy ("暫定最終版", provisional final) has different ICM and State files. No code or setting points to it. Model weights and numbers are never described (PL-BrSE, 2026-11-12).
 
 ## Main values
 

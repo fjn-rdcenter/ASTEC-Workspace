@@ -1,7 +1,7 @@
 ---
 type: reference
 owner: AIIC
-updated: 2026-12-10
+updated: 2026-12-17
 sources: [doc:AI03-technical-report-20260701, doc:AI03-presentation-20260707, doc:dc_visualizer-notebook]
 ---
 # AI03: Direct Cleavage (DC)
@@ -88,6 +88,7 @@ The DC / RC visualisation notebook (NB-DC, Google Colab, code only, outputs remo
 
 ## Conflicts
 
+- ⚠️ Phase 4 label: "F-DC v5.0" 96,87% → 98,43% on 128 new embryos (milestone report) vs F-DC v4.1 for the same result (Phase 4 report, AI03-R) ([AI R&D milestones](../../../shared/knowledge/domain/ai-rd-process-and-milestones.md); [Q-AAI-005](../open-questions.md)). Phase 5 rewrote the F-DC code as v4.0, same rules and results as v3.1 ([Phase 5](../timeline/2026-phase-5.md)).
 - ⚠️ Conflict: F-DC v1.0 Normal logic accuracy 98,82% with 167 correct (AI03-R - F-DC v1.0 result table) vs 97,63% with the same 167 correct (AI03-R - v1.0 / v2.0 comparison table). 167/169 computes to 98,82%; 97,63% is the ASTEC-logic value. Not resolved here.
 - ⚠️ Conflict: DC2 accuracy of F-DC v4.1 = 92% with 23 correct of 25 (AI03-R - F-DC v4.1) vs 62% for the same 23 correct (AI03-S - slide 26 table). The same slide also shows totals 367 / 485 / 490 that do not match the 128-TL set; its v3.1 / v4.1 overall rows (96,87% / 98,43%) match AI03-R.
 - ⚠️ Conflict: size of the 413-TL set: Normal 191 / DC1 148 / DC2 74 (AI03-R - Dữ liệu) vs 194 / 146 / 73 (AI03-S - slide 25).

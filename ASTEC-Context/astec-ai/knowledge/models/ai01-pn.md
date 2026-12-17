@@ -1,7 +1,7 @@
 ---
 type: reference
 owner: AIIC
-updated: 2026-12-10
+updated: 2026-12-17
 sources: [doc:AI01-technical-report-20260630, doc:AI01-presentation-20260707]
 ---
 # AI01: PN detection
@@ -134,6 +134,7 @@ With decision rules, 250 timelapses, Overall (1PN / 2PN / MultiPN per rule: see 
 ## Conflicts
 
 - ⚠️ v4.0 date and metrics: 2026/02/25, Overall 87,79% (AI01-R - P3) vs 2026/02/13, Overall 88,32% (AI01-R - P4); AI01-S slide 13 shows 88.3%, 2026/02.
+- ⚠️ v4.0 in other reports: deployed on TL3/4 2026/03/12 (P4-R - slide 8, [Phase 3–4](../timeline/2026-phase-3-4.md)); 2025/12/29, Max 0h→24h 90,43% on the 250-TL set (P2512-R - slide 14, [Phase 2](../timeline/2025-phase-2.md)). No value is final: [Q-AAI-005](../open-questions.md) (old KB OP-006, OP-053).
 - ⚠️ VERSION 1 date: 2025/05/14 (frame table, AI01-R - P1) vs 2025/03/12 (decision-logic tables, AI01-R - P1).
 - ⚠️ Training frames total: 41577 (AI01-R - P1; also 14707 + 19588 + 7282) vs 41557 (pattern table, AI01-R - P1).
 - ⚠️ Test set size: 461 (100 / 100 / 100 / 161, AI01-R - P3) vs 460 (100 / 97 / 102 / 161, AI01-R - P4; AI01-S slide 2 = 460).
