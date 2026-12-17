@@ -4,7 +4,7 @@ title: AI usage policy
 owner: quan-nm2
 status: draft
 version: 0.2
-updated: 2026-12-10
+updated: 2026-12-17
 sources: [doc:astec-ai-policy-mail#1-5, user:quan-nm2@2026-11-03, user:quan-nm2@2026-11-09, user:quan-nm2@2026-11-19, user:quan-nm2@2026-12-01]
 ---
 # AI usage policy

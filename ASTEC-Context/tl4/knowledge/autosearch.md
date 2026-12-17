@@ -1,7 +1,7 @@
 ---
 type: explanation
 owner: quan-nm2
-updated: 2026-12-10
+updated: 2026-12-17
 sources: [doc:astec-kb-tl4-autosearch]
 ---
 # AutoSearch after dish-in

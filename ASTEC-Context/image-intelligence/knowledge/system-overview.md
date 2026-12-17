@@ -1,7 +1,7 @@
 ---
 type: explanation
 owner: quan-nm2
-updated: 2026-12-15
+updated: 2026-12-17
 sources: [doc:astec-kb-image-intelligence-notes, doc:astec-kb-data-flow-tl4-image-intelligence, doc:VI-ASTEC-ApplicationDevelopementReport, user:quan-nm2@2026-11-06, user:quan-nm2@2026-11-12, user:quan-nm2@2026-11-19, doc:astec-kb-image-intelligence-index#components]
 ---
 # image-intelligence: overview

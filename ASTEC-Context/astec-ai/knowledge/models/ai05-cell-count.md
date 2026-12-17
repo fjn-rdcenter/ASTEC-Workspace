@@ -1,7 +1,7 @@
 ---
 type: reference
 owner: AIIC
-updated: 2026-12-10
+updated: 2026-12-17
 sources: [doc:AI05-technical-report-20260630]
 ---
 # AI05: cell count (割卵数の特定)

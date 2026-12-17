@@ -1,7 +1,7 @@
 ---
 type: reference
 owner: quan-nm2
-updated: 2026-12-15
+updated: 2026-12-17
 sources: [doc:astec-kb-engine-analysis-params, doc:astec-kb-engine-ai-models, user:quan-nm2@2026-11-12]
 ---
 # Engine settings and analysis versions

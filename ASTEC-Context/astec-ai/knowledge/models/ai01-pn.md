@@ -1,7 +1,7 @@
 ---
 type: reference
 owner: AIIC
-updated: 2026-12-10
+updated: 2026-12-17
 sources: [doc:AI01-technical-report-20260630, doc:AI01-presentation-20260707]
 ---
 # AI01: PN detection

@@ -1,7 +1,7 @@
 ---
 type: reference
 owner: AIIC
-updated: 2026-12-10
+updated: 2026-12-17
 sources: [doc:AI03-technical-report-20260701, doc:AI03-presentation-20260707, doc:dc_visualizer-notebook]
 ---
 # AI03: Direct Cleavage (DC)

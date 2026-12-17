@@ -1,7 +1,7 @@
 ---
 type: reference
 owner: AIIC
-updated: 2026-12-10
+updated: 2026-12-17
 sources: [doc:AI04-technical-report-20260630, doc:AI04-presentation-20260707, doc:AI04-RC-report-20260312, doc:cleavage_visualizer-notebook, doc:dc_visualizer-notebook]
 ---
 # AI04: Reverse Cleavage (RC)

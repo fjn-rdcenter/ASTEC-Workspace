@@ -1,7 +1,7 @@
 ---
 type: reference
 owner: quan-nm2
-updated: 2026-12-10
+updated: 2026-12-17
 sources: [doc:astec-kb-conflicts#C-100-C-102, doc:P2510-R, doc:P2512-R, doc:AI-model-explain-VN_20260707]
 ---
 # Open questions (astec-ai)
