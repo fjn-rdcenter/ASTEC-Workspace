@@ -43,8 +43,9 @@ Write-Host "==> Set RUNTC_VENV=$Venv" -ForegroundColor Cyan
 [Environment]::SetEnvironmentVariable('RUNTC_VENV', $Venv, 'User')
 $env:RUNTC_VENV = $Venv
 
-# 5. Windows-MCP (lets Claude see and drive the desktop) + the plugin itself
-$workspace = (Resolve-Path "$PSScriptRoot\..\..\..").Path   # ASTEC-Workspace (declares the astec marketplace)
+# 5. Windows-MCP (lets Claude see and drive the desktop). The runtc plugin itself is enabled for the team
+#    in ASTEC-Workspace/.claude/settings.json (runtc@astec), so this script does not install it.
+$workspace = (Resolve-Path "$PSScriptRoot\..\..\..").Path   # ASTEC-Workspace
 if (Test-Cmd claude) {
     $ErrorActionPreference = 'Continue'   # PS 5.1: redirected native stderr must not throw
     & claude mcp get windows-mcp *> $null
@@ -53,11 +54,8 @@ if (Test-Cmd claude) {
     if (-not $registered) {
         Invoke-Step 'Register Windows-MCP' { claude mcp add windows-mcp -s user '--' uvx --python 3.14 windows-mcp serve }
     } else { Write-Host '==> Windows-MCP already registered' -ForegroundColor Cyan }
-    Push-Location $workspace
-    try { Invoke-Step 'Install plugin runtc@astec' { claude plugin install runtc@astec --scope local } }
-    finally { Pop-Location }
 } else {
-    Write-Warning 'claude CLI not found: install Claude Code, then run this script again for Windows-MCP and the plugin.'
+    Write-Warning 'claude CLI not found: install Claude Code, then run this script again for Windows-MCP.'
 }
 
 # 6. Check

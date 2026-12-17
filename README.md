@@ -18,6 +18,7 @@ Mỗi workflow được đóng gói thành một **plugin** trong marketplace n�
 | Plugin | Việc | Gọi bằng | Hướng dẫn |
 |---|---|---|---|
 | `testgen` | Sinh test case có truy vết từ BRD/spec, dừng ở cổng duyệt để QA duyệt trên Excel | `/testgen:brd-test-design <spec...\|project.yaml>` | [docs/guides/testgen.md](ASTEC-Agent-Workflows/docs/guides/testgen.md) |
+| `runtc` | Chạy test case ngôn ngữ tự nhiên trên app thật (desktop Windows, web), ghi kết quả từng TC | `/runtc:run-tc <file test case> [all\|TC-ID]` | [docs/guides/runtc.md](ASTEC-Agent-Workflows/docs/guides/runtc.md) |
 
 Nguyên tắc chung của các workflow:
 - Dùng chung cho mọi project. Phần đặc thù của project nằm ở Project Context hoặc adapter, không viết cứng vào workflow.
@@ -38,7 +39,8 @@ Cách đóng góp context: xem [ASTEC-Context/README.md](ASTEC-Context/README.md
 
 1. `git pull`.
 2. Cài phần code của workflow cần dùng (một lần), xem hướng dẫn của từng workflow. Với `testgen`: mục 1 của
-   [docs/guides/testgen.md](ASTEC-Agent-Workflows/docs/guides/testgen.md).
+   [docs/guides/testgen.md](ASTEC-Agent-Workflows/docs/guides/testgen.md). Với `runtc`: chạy `setup.ps1` một lần, xem
+   [docs/guides/runtc.md](ASTEC-Agent-Workflows/docs/guides/runtc.md).
 3. Mở Claude Code tại thư mục này: `claude`.
    - Chấp nhận **trust** thư mục. Chỉ khi đã trust, quyền trong `.claude/settings.json` mới có hiệu lực.
    - Chấp nhận cài marketplace `astec` và các plugin khi được hỏi.

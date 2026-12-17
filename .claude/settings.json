@@ -5,7 +5,8 @@
     }
   },
   "enabledPlugins": {
-    "testgen@astec": true
+    "testgen@astec": true,
+    "runtc@astec": true
   },
   "permissions": {
     "allow": ["Bash(tgkit:*)"]

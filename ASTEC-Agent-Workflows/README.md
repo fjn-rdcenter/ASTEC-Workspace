@@ -17,7 +17,7 @@ Workflow được thiết kế theo hướng dùng chung cho ASTEC. Các đặc 
 | `.claude/rules/` | Quy tắc dùng chung cho MỌI workflow (Claude Code tự nạp vào mọi phiên, nên chỉ đặt quy tắc thật sự chung) |
 | `.claude/settings.json` | Cấu hình Claude Code cho dự án |
 | `.claude-plugin/marketplace.json` | Marketplace nội bộ `astec`: danh sách plugin, mỗi plugin là một workflow |
-| `plugins/<workflow>/` | Plugin của workflow: skill orchestrator, subagent, hook, tài liệu tham chiếu. Hiện có `testgen/` (quy tắc thiết kế test ở `plugins/testgen/references/`) |
+| `plugins/<workflow>/` | Plugin của workflow: skill orchestrator, subagent, hook, tài liệu tham chiếu. Hiện có `testgen/` (quy tắc thiết kế test ở `plugins/testgen/references/`) và `runtc/` (skill `run-tc`, subagent `tc-runner`, keyword Robot, lệnh `rtkit` trong `bin/`) |
 | `workflows/` | Định nghĩa workflow và hướng dẫn Agent Teams. Hiện có `brd-driven-automated-testing-workflow/` |
 | `scripts/` | Script đồng bộ context, kiểm tra và thực thi |
 | `adapters/` | Adapter riêng cho từng project: `autofocus/`, `tl3-tl4/`, `ai/` |
@@ -38,7 +38,7 @@ Mở Claude Code từ `ASTEC-Workspace/` (trust thư mục, chấp nhận cài p
 | Workflow | Gọi bằng | Hướng dẫn |
 |---|---|---|
 | BRD-driven test design (Phase 1) | `/testgen:brd-test-design <spec...\|project.yaml>` | [docs/guides/testgen.md](docs/guides/testgen.md) |
-| Chạy test case trên app thật | `/runtc:run-tc <file test case> [TC-ID\|all]` | [Mục runtc bên dưới](#runtc--chạy-test-case-trên-app-thật), chi tiết ở [plugins/runtc/README.md](plugins/runtc/README.md) |
+| Chạy test case trên app thật | `/runtc:run-tc <file test case> [TC-ID\|all]` | [docs/guides/runtc.md](docs/guides/runtc.md), chi tiết kỹ thuật ở [plugins/runtc/README.md](plugins/runtc/README.md) |
 
 Xem `workflows/<ten-workflow>/README.md` cho từng workflow cụ thể, `docs/` cho hướng dẫn và kế hoạch.
 
@@ -55,7 +55,7 @@ powershell -ExecutionPolicy Bypass -File ASTEC-Agent-Workflows\plugins\runtc\set
 powershell -ExecutionPolicy Bypass -File ASTEC-Agent-Workflows\plugins\runtc\setup.ps1 -Web     # desktop + web (thêm khoảng 1 GB)
 ```
 
-Script [`setup.ps1`](plugins/runtc/setup.ps1) cài [uv](https://docs.astral.sh/uv/) (uv tự lo Python), tạo venv `%USERPROFILE%\runtc-venv` có robotframework, robotframework-flaui và openpyxl, rồi đặt biến `RUNTC_VENV`, đăng ký Windows-MCP và cài plugin `runtc@astec`. Với `-Web`, script cài thêm Node.js, robotframework-browser và trình duyệt Playwright. Chạy lại script không sao, phần nào đã có thì giữ nguyên. Cài xong, mở lại Claude Code.
+Script [`setup.ps1`](plugins/runtc/setup.ps1) cài [uv](https://docs.astral.sh/uv/) (uv tự lo Python), tạo venv `%USERPROFILE%\runtc-venv` có robotframework, robotframework-flaui và openpyxl, rồi đặt biến `RUNTC_VENV` và đăng ký Windows-MCP. Plugin `runtc@astec` được bật cho cả nhóm qua `.claude/settings.json`, nên script không cài riêng. Với `-Web`, script cài thêm Node.js, robotframework-browser và trình duyệt Playwright. Chạy lại script không sao, phần nào đã có thì giữ nguyên. Cài xong, mở lại Claude Code.
 
 ### Dùng
 
