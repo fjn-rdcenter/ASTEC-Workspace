@@ -19,6 +19,7 @@ Each version lists its changes with a scope label, `[shared]` or `[<scope>]`. A 
 - [image-intelligence] Add the old Viewer build-PC setup guide (VW-INSTALL) as viewer-install-guide-old
 - [image-intelligence] Add component facts from the old index to system-overview (CNTK 2.3, EMR API FastAPI, Transfer mails, WiX v4 installer)
 - [embryo-explorer] Add scope embryo-explorer (prefix EEX; owner and context leader quan-nm2; internal ASTEC project, code in the separate Embryo workspace)
+- [embryo-explorer] Migrate the Embryo Explorer app knowledge from KB 2026.12.02-05: system overview, decisions, open questions Q-EEX-001…027, app screens, content model and catalogue, figures, content pipeline, translation, quality and tests, build and release, how-to change and rebuild, external docs (release 1.1.1, docs v0.4)
 
 ## 2026.12.10-01 (2026-12-10)
 
